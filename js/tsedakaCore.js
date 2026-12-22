@@ -1,4 +1,4 @@
-// Tsédaka et maasser : le calcul du maasser (postes, taux, dons, solde), les questions pratiques, les huit degrés et les textes.
+// Tsédaka et maasser : la boîte virtuelle, le calcul du maasser (postes, taux, dons, solde), les questions pratiques, les huit degrés et les textes.
 // Pur : testable sous `npm test`. L'écran est js/app/tsedaka.js.
 // Demande de Ruben (décembre 2026) : le même service que maasser.com (Torah-Box). Les postes du calcul et les sujets des questions en viennent ; tous les textes
 // sont rédigés ici, et le calcul est refait (centimes entiers : leur 10 % de 110 donne 12 à cause des nombres à virgule).
@@ -7,10 +7,11 @@
 // Vérifié dans les textes de l'application : Choul'han Aroukh Yoré Dé'a 247 à 259, Rambam (dons aux pauvres, ch. 10), Michna Beroura 694, et les pages du Talmud citées.
 // À RELIRE PAR UN RAV : tout ce qui porte `review: true` (champ caché, jamais affiché) ; les décisionnaires contemporains (Iguerot Moché, Yabia Omer, Chévet HaLévi,
 // Chévet Haké'hati, Min'hat Yits'hak, Beora'h Tsédaka…) sont cités d'après maasser.com, sans avoir été vérifiés dans les livres.
+// À RELIRE PAR UN RAV aussi : mettre une pièce dans la boîte virtuelle avec l'intention de donner engage-t-il comme une promesse (Yoré Dé'a 257:3-4) ? D'où BOX_NOTE (« bli néder »).
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory();
-    else root.TsedakaCore = factory();
-}(typeof self !== 'undefined' ? self : this, function () {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./tsedakaCoins.js'));
+    else root.TsedakaCore = factory(root.TsedakaCoins);
+}(typeof self !== 'undefined' ? self : this, function (Coins) {
     // Typographie française : insécable avant « : », fine insécable avant « ; ? ! », insécable avant « % » (celles des guillemets sont écrites dans les textes).
     function fr(x) {
         if (typeof x === 'string') return x.replace(/ (:)/g, '\u00a0$1').replace(/ ([;?!])/g, '\u202f$1').replace(/(\d) (%|€)/g, '$1\u00a0$2');
@@ -20,7 +21,8 @@
     }
 
     // --- Le calcul -------------------------------------------------------------------------------------------------------------------------------
-    var CURRENCIES = [['EUR', '€'], ['USD', '$'], ['ILS', '₪'], ['CHF', 'CHF'], ['GBP', '£'], ['CAD', '$ CA']];
+    var CURRENCIES = [['EUR', '€', 'Euro'], ['ILS', '₪', 'Shekel israélien (NIS)'], ['USD', '$', 'Dollar américain'], ['CAD', '$ CA', 'Dollar canadien'], ['GBP', '£', 'Livre sterling'],
+        ['MAD', 'DH', 'Dirham marocain'], ['CHF', 'CHF', 'Franc suisse']];
     var RATES = [10, 20];
 
     var INCOME = fr([
@@ -58,6 +60,7 @@
     ]);
 
     var MAX_CENTS = 1e11;
+    var DAY = /^\d{4}-\d\d-\d\d$/;
     // « 1 234,56 », « 1.234,56 », « 1,234.56 », « 1234.5 » → centimes entiers ; 0 pour un champ vide, illisible ou négatif.
     // Un seul séparateur suivi d'exactement trois chiffres sépare les milliers (« 1.234 » = 1234).
     function parseAmount(text) {
@@ -78,13 +81,14 @@
     function currency(code) { return CURRENCIES.some(function (c) { return c[0] === code; }) ? code : 'EUR'; }
     function format(cents, code) {
         var whole = cents % 100 === 0;
-        return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency(code), currencyDisplay: 'narrowSymbol', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(cents / 100);
+        var text = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency(code), currencyDisplay: 'narrowSymbol', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(cents / 100);
+        return text.replace('MAD', 'DH');   // comme on l'écrit au Maroc
     }
     // La valeur d'un champ de saisie : « 1234,5 », sans symbole ; vide pour zéro.
     function inputValue(cents) { return cents ? (cents % 100 ? (cents / 100).toFixed(2).replace('.', ',') : String(cents / 100)) : ''; }
 
     function sum(list, values) { return list.reduce(function (t, x) { return t + ((values && values[x.id]) || 0); }, 0); }
-    // Un mois : { in: {poste: centimes}, out: {…}, tight, rate, gifts: [{ id, day, amount, to }] } → les totaux, en centimes.
+    // Un mois : { in: {poste: centimes}, out: {…}, tight, rate, gifts: [{ id, day, amount, to, off }] } → les totaux, en centimes.
     // Le maasser est arrondi à l'unité supérieure, pour ne jamais donner moins que le compte.
     function compute(month) {
         var m = month || {};
@@ -92,7 +96,7 @@
         var costs = sum(COSTS, m.out) + (m.tight ? sum(HOME, m.out) : 0);
         var base = Math.max(0, income - costs);
         var rate = RATES.indexOf(m.rate) >= 0 ? m.rate : 10;
-        var given = (m.gifts || []).reduce(function (t, g) { return t + g.amount; }, 0);
+        var given = (m.gifts || []).reduce(function (t, g) { return t + (g.off ? 0 : g.amount); }, 0);   // `off` : un don noté hors maasser
         var due = Math.ceil(base * rate / 10000) * 100;
         return { income: income, costs: costs, base: base, rate: rate, due: due, given: given, left: due - given };
     }
@@ -115,14 +119,16 @@
         return {
             in: cleanValues(INCOME, x.in), out: cleanValues(COSTS.concat(HOME), x.out), tight: x.tight === true, rate: x.rate === 20 ? 20 : 10,
             gifts: (Array.isArray(x.gifts) ? x.gifts : []).filter(function (g) { return g && Number.isInteger(g.amount) && g.amount > 0; }).map(function (g, i) {
-                return { id: String(g.id || i), day: /^\d{4}-\d\d-\d\d$/.test(g.day) ? g.day : '', amount: Math.min(g.amount, MAX_CENTS), to: String(g.to || '').slice(0, 80) };
+                var gift = { id: String(g.id || i), day: DAY.test(g.day) ? g.day : '', amount: Math.min(g.amount, MAX_CENTS), to: String(g.to || '').slice(0, 80) };
+                if (g.off === true) gift.off = true;
+                return gift;
             })
         };
     }
     function normalize(raw) {
         var r = raw && typeof raw === 'object' ? raw : {}, months = {};
         Object.keys(r.months && typeof r.months === 'object' ? r.months : {}).forEach(function (k) { if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k)) months[k] = normalizeMonth(r.months[k]); });
-        return { v: 1, currency: currency(r.currency), rate: r.rate === 20 ? 20 : 10, months: months };
+        return { v: 1, currency: currency(r.currency), rate: r.rate === 20 ? 20 : 10, months: months, box: normalizeBox(r.box), boxes: normalizeBoxes(r.boxes, currency(r.currency)) };
     }
     function isEmpty(m) { return !m || (!Object.keys(m.in).length && !Object.keys(m.out).length && !m.gifts.length); }
     function monthOf(book, key) { return book.months[key] || normalizeMonth({ rate: book.rate }); }
@@ -139,6 +145,67 @@
         var list = Object.keys(book.months).filter(function (k) { return !isEmpty(book.months[k]); }).sort().reverse().map(function (k) { return Object.assign({ key: k }, compute(book.months[k])); });
         return { months: list, left: list.reduce(function (t, m) { return t + m.left; }, 0), given: list.reduce(function (t, m) { return t + m.given; }, 0) };
     }
+
+    // --- La boîte de tsédaka virtuelle ---------------------------------------------------------------------------------------------------------------
+    // Idée du frère de Ruben (décembre 2026) : on y met des pièces après la prière ou l'étude, puis on donne vraiment la somme et l'on vide la boîte.
+    // { total: centimes, count: pièces mises, since: jour de la première, coins: les dernières pièces (celles que l'on dessine et que l'on peut reprendre) }.
+    // Rien de la boîte ne compte dans le maasser tant que l'argent n'est pas donné (giveBox).
+    var BOX_SHOWN = 56;
+    // Les pièces d'une monnaie (js/tsedakaCoins.js), avec leur nom lu à voix haute ; `quickCoins` : les cinq de la feuille du Siddour.
+    function coins(code) {
+        var cur = currency(code);
+        return Coins.list(cur).map(function (c) { c.name = c.value >= 100 ? format(c.value, cur) : c.value + '\u00a0' + c.minorName; return c; });
+    }
+    function quickCoins(code) { var q = Coins.quick(currency(code)); return coins(code).filter(function (c) { return q.indexOf(c.value) >= 0; }); }
+    // Une boîte par monnaie : des pièces ne changent pas de valeur parce qu'on change de monnaie. `box` est celle de la monnaie choisie, `boxes` garde les autres.
+    function setCurrency(book, code) {
+        var next = currency(code);
+        if (next === book.currency) return book;
+        if (book.box.total) book.boxes[book.currency] = book.box;
+        book.currency = next;
+        book.box = book.boxes[next] || emptyBox();
+        delete book.boxes[next];
+        return book;
+    }
+    function normalizeBoxes(raw, current) {
+        var out = {};
+        CURRENCIES.forEach(function (c) { var b = c[0] !== current && raw && typeof raw === 'object' ? normalizeBox(raw[c[0]]) : null; if (b && b.total) out[c[0]] = b; });
+        return out;
+    }
+    function emptyBox() { return { total: 0, count: 0, since: '', coins: [] }; }
+    function normalizeBox(raw) {
+        var b = raw && typeof raw === 'object' ? raw : {};
+        if (!Number.isInteger(b.total) || b.total <= 0) return emptyBox();
+        var total = Math.min(b.total, MAX_CENTS);
+        var list = (Array.isArray(b.coins) ? b.coins : []).filter(function (v) { return Number.isInteger(v) && v > 0; }).slice(-BOX_SHOWN);
+        if (list.reduce(function (t, v) { return t + v; }, 0) > total) list = [];
+        return { total: total, count: Math.max(Number.isInteger(b.count) ? b.count : 0, list.length), since: DAY.test(b.since) ? b.since : '', coins: list };
+    }
+    function addCoin(box, value, day) {
+        if (box.total + value > MAX_CENTS) return box;
+        return { total: box.total + value, count: box.count + 1, since: box.total ? box.since : day, coins: box.coins.concat(value).slice(-BOX_SHOWN) };
+    }
+    function takeCoin(box) {
+        if (!box.coins.length) return box;
+        var total = box.total - box.coins[box.coins.length - 1];
+        return total > 0 ? { total: total, count: box.count - 1, since: box.since, coins: box.coins.slice(0, -1) } : emptyBox();
+    }
+    // Une somme en pièces, des plus grosses aux plus petites : ce qui reste dans la boîte après un don plus petit qu'elle.
+    function change(cents, code) {
+        var out = [], left = cents;
+        coins(code).reverse().forEach(function (c) { while (left >= c.value && out.length < BOX_SHOWN) { out.push(c.value); left -= c.value; } });
+        return out;
+    }
+    // L'argent est donné : le don entre dans le carnet de son mois (`off` : hors maasser), et la boîte garde ce qui n'a pas été donné. gift : { id, day, amount, to, off }.
+    function giveBox(book, gift) {
+        var key = gift.day.slice(0, 7), month = monthOf(book, key), left = Math.max(0, book.box.total - gift.amount);
+        month.gifts.unshift(gift);
+        book.months[key] = normalizeMonth(month);
+        var rest = left ? change(left, book.currency) : [];
+        book.box = left ? { total: left, count: rest.length, since: gift.day, coins: rest } : emptyBox();
+        return book;
+    }
+    var BOX_NOTE = fr("Un aide-mémoire : aucun argent ne passe par l'application. Pour que ces pièces ne vous engagent pas comme un vœu, dites une fois «\u00a0bli néder\u00a0».");
 
     // --- Les questions pratiques ---------------------------------------------------------------------------------------------------------------------
     var YD = "Choulhan Aroukh, Yoré Dé'a ";
@@ -239,6 +306,7 @@
     return {
         fr: fr, CURRENCIES: CURRENCIES, RATES: RATES, INCOME: INCOME, COSTS: COSTS, HOME: HOME, parseAmount: parseAmount, format: format, inputValue: inputValue, compute: compute,
         monthKey: monthKey, shiftMonth: shiftMonth, monthLabel: monthLabel, normalize: normalize, normalizeMonth: normalizeMonth, isEmpty: isEmpty, monthOf: monthOf,
-        previousFilled: previousFilled, copyFrom: copyFrom, summary: summary, QUESTIONS: QUESTIONS, INTRO: INTRO, DEGREES: DEGREES, CARDS: CARDS, TEXTS: TEXTS
+        previousFilled: previousFilled, copyFrom: copyFrom, summary: summary,
+        BOX_SHOWN: BOX_SHOWN, BOX_NOTE: BOX_NOTE, setCurrency: setCurrency, coins: coins, quickCoins: quickCoins, normalizeBox: normalizeBox, addCoin: addCoin, takeCoin: takeCoin, change: change, giveBox: giveBox, QUESTIONS: QUESTIONS, INTRO: INTRO, DEGREES: DEGREES, CARDS: CARDS, TEXTS: TEXTS
     };
 }));

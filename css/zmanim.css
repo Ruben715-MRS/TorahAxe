@@ -12,7 +12,7 @@
     gap: 4px;
     padding: 4px;
     border-radius: 14px;
-    background: var(--selected-tint);
+    background: var(--surface-2);
 }
 .zm-seg-btn {
     border: 0;
@@ -25,8 +25,7 @@
     padding: 9px 4px;
     cursor: pointer;
 }
-.zm-seg-btn.is-on { background: var(--surface); color: var(--primary-blue); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14); }
-:root[data-theme="dark"] .zm-seg-btn.is-on { color: var(--text-dark); }
+.zm-seg-btn.is-on { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .zm-seg-btn:focus-visible, .zm-r:focus-visible, .zm-banner:focus-visible, .zm-week-day:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
 
 /* --- Liste des horaires --- */

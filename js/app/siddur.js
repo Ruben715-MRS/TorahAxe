@@ -2334,6 +2334,7 @@ function sdRenderReader(body) {
         });
         sdAddPhonetics(content);
         sdMarkSounds(content);
+        sdAddTsedaka(content);
         sdAddNav(wrap);
         sdAddInterFab(wrap);
         if (!bar.querySelector('.sd-parts')) { const tabs = sdPartsNav(); if (tabs) bar.insertBefore(tabs, bar.querySelector('.sd-read-prog')); }
@@ -2345,6 +2346,31 @@ function sdRenderReader(body) {
         toolClear(content);
         content.appendChild(sdEl('p', 'tool-msg', t('tools.sd_load_failed')));
     });
+}
+
+// La boîte de tsédaka (js/app/tsedaka.js) : un bouton « Donner » sous la consigne de Vayévarekh David (« trois pièces à la tsédaka », rite séfarade), et un autre
+// à la fin d'un office de semaine, dans tous les rites. Jamais un jour de Chabbat ou de fête, ni dans leurs offices : on n'y touche pas à l'argent.
+const SD_COINS_RUBRIC = /מטבעות לצדקה|trois pièces à la tsédaka/;
+function sdTsedakaDay() { return !(sdCtx.flags.shabbat || sdCtx.flags.yomTov || sdCtx.flags.roshHashana); }
+// Un office entier, pas une de ses parties lue seule : au moins la moitié de son groupe (l'Arvit 'Habad n'a qu'une partie ; un jour d'occasion en ajoute ou en retire).
+function sdWeekdayOffice() {
+    const ids = sdView.ids;
+    if (ids.some(id => /^(chabbat-|regalim-amida|rcho-)/.test(id))) return false;
+    return sdIndex.groups.some(g => SD_PRAYERS.indexOf(g.id) >= 0 && g.sections.filter(s => ids.indexOf(s.id) >= 0).length * 2 >= g.sections.length);
+}
+function sdTsedakaButton(cls, label, done) {
+    const b = sdEl('button', 'sd-tsedaka-btn' + (cls ? ' ' + cls : ''), label);
+    b.type = 'button';
+    b.lang = 'fr';
+    b.dir = 'ltr';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.onclick = () => tsOpenBoxSheet(done);
+    return b;
+}
+function sdAddTsedaka(content) {
+    if (!sdTsedakaDay()) return;
+    content.querySelectorAll('.sd-small-rub').forEach(r => { if (SD_COINS_RUBRIC.test(r.textContent)) r.after(sdTsedakaButton('', 'Donner', 'Reprendre la prière')); });
+    if (sdWeekdayOffice()) content.appendChild(sdTsedakaButton('is-end', 'Mettre une pièce à la tsédaka', 'Terminé'));
 }
 
 // Précédent / suivant dans le groupe d'une section lue seule.

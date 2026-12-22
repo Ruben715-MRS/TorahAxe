@@ -99,10 +99,8 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 .sim-day small { font-size: 11px; color: var(--muted-text); }
 .sim-day strong { font-size: 16px; }
 .sim-day-shabbat { background: color-mix(in srgb, #b45309 12%, var(--surface)); }
-.sim-day.active { background: var(--primary-blue); color: #fff; }
-.sim-day.active small { color: rgba(255, 255, 255, 0.85); }
-:root[data-theme="dark"] .sim-day.active { background: var(--accent-soft); color: #0d1626; }
-:root[data-theme="dark"] .sim-day.active small { color: #0d1626; }
+.sim-day.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
+.sim-day.active small { color: inherit; }
 
 /* La frise du jour : le ciel (nuit, aube, jour, coucher), les fenêtres des prières dessous, et le curseur. */
 .sim-frise { display: flex; flex-direction: column; gap: 8px; }
@@ -144,8 +142,8 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 .sim-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sim-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sim-grid-steps { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); }
-.sim-tile { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 8px 6px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink-soft, var(--text-dark)); font: inherit; font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; transition: background 0.15s, color 0.15s; }
-.sim-tile.active { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.sim-tile { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 8px 6px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface-2); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; text-align: center; cursor: pointer; transition: background 0.15s, color 0.15s; }
+.sim-tile.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); border-color: var(--primary-blue); }
 .sim-tile-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
 .sim-tile-dot-shacharit { background: #C98A1B; }
 .sim-tile-dot-mincha { background: #2F6FB3; }
@@ -156,5 +154,5 @@ html.sim-on .sim-shortcut { background: color-mix(in srgb, #b45309 12%, var(--su
 /* La ligne du lieu : toute la largeur, comme une ligne de réglage. */
 .sim-place-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; }
 .sim-place-row strong { font-weight: 700; color: var(--primary-blue); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:root[data-theme="dark"] .sim-place-row strong { color: #9cc0e0; }
+:root[data-theme="dark"] .sim-place-row strong { color: var(--accent-light); }
 .sim-seg { width: 100%; }

@@ -88,17 +88,18 @@ function scOpen(item) {
     const tg = ShortcutsCore.parseTarget(item.k);
     SC_TARGETS[tg.tool + ':' + tg.kind].open(tg.value);
 }
-// Le bouton « ★ Ajouter … à mes raccourcis » d'une fenêtre de choix, dessiné dans `slot` pour l'endroit `item` ({ k, fr, he }, ou null : rien).
+// Le bouton « ★ Ajouter … à mes raccourcis » d'une fenêtre de choix, dessiné dans `slot` pour l'endroit `item` ({ k, fr, he }, une rubrique par son identifiant, ou null : rien).
 function scPinSlot(slot, item) {
     if (!slot) return;
     toolClear(slot);
-    if (!item || !scKnown(item.k)) return;
-    const on = scIsPinned(item.k);
+    const key = ShortcutsCore.keyOf(item);
+    if (!item || !scKnown(key)) return;
+    const on = scIsPinned(key), name = typeof item === 'string' ? HOME_ENTRIES[item].fr : item.fr;
     const b = scBtn('sc-pin' + (on ? ' is-on' : ''), () => { scToggle(item); scPinSlot(slot, item); });
     const ico = scEl('span', 'sc-pin-star');
     ico.appendChild(scIcon(SC_PATHS.star));
     b.appendChild(ico);
-    b.appendChild(scEl('span', '', on ? t('shortcuts.pin_on', { name: item.fr }) : t('shortcuts.pin_add', { name: item.fr })));
+    b.appendChild(scEl('span', '', on ? t('shortcuts.pin_on', { name: name }) : t('shortcuts.pin_add', { name: name })));
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     slot.appendChild(b);
 }

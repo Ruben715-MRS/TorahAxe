@@ -12,17 +12,17 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : Choul'han Aroukh avec Michna Broura, Talmud de Jérusalem, Midrach, carte Tsédaka, jeux redessinés. Siddour, Zmanim et étude réunis.
+Nouveau : réveil de Chabbat, « Ma boîte » de tsédaka, Halakha pratique, Téhilim par intention, Rachi en français sur les Psaumes. Siddour, Zmanim et étude réunis.
 
 ## Description (4 000)
 
-TorahAxe réunit dans une seule application tout ce qu'il faut pour vivre et étudier au quotidien : le Siddour, les horaires de votre lieu, les textes avec leurs commentaires, une bibliothèque, le calendrier, des outils variés et des jeux pour apprendre en s'amusant.
+TorahAxe réunit dans une seule application le Siddour, les horaires de votre lieu, les textes et leurs commentaires, une bibliothèque, le calendrier, des outils et des jeux.
 
 AUJOURD'HUI
 • La prière du moment : l'application sait quel office dire, et s'il y a Tahanoun, Hallel ou un ajout du jour.
 • Les horaires du jour pour n'importe quel lieu : aube, Chéma, Minha, coucher, sortie des étoiles, allumage et sortie de Chabbat. Les opinions de calcul se règlent.
 • Le jour hébraïque exact, qui change à la tombée de la nuit, la paracha de la semaine et l'étude du jour : Daf Yomi, Michna Yomit, Téhilim, Mitsva du jour.
-• Des rappels : bougies de Chabbat, compte de l'Omer, Roch 'Hodech, Birkat haLévana, et vos propres horaires.
+• Des rappels : bougies de Chabbat, compte de l'Omer, Roch 'Hodech, Birkat haLévana, et vos propres horaires. Un réveil de Chabbat et de Yom Tov, qui s'arrête seul.
 
 LE SIDDOUR
 • Séfarade (Edot haMizra'h), ashkénaze ou 'Habad, selon votre rite.
@@ -33,7 +33,7 @@ LES TEXTES
 • Le Tikkoun : le rouleau de la Torah, paracha après paracha.
 • Le Tanakh : Chné Mikra, Onkelos et 13 commentateurs, de Rachi au Malbim.
 • La Michna : les 63 traités, avec Rambam, Bartenura, Tosafot Yom Tov…
-• Le Talmud : les 37 traités de la Guémara, avec Rachi et Tossafot, et la page comme dans l'imprimé pour une partie de Berakhot et Chabbat.
+• Le Talmud : les 37 traités de la Guémara, avec Rachi et Tossafot, et la page comme dans l'imprimé pour une partie de Berakhot, Chabbat et Erouvin.
 • Touchez un mot pour son sens et son analyse.
 • Les lectures des fêtes, des jeûnes et des Chabbatot spéciaux.
 
@@ -44,7 +44,8 @@ LA BIBLIOTHÈQUE
 
 COMPRENDRE ET EXPLORER
 • Les 613 commandements avec leurs sources, les bénédictions de 605 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
-• La Tsédaka : calcul du maasser et carnet des dons.
+• La Tsédaka : boîte virtuelle, calcul du maasser, carnet des dons.
+• Halakha pratique : les notes du Siddour, par thème.
 • Le calendrier hébraïque : convertir une date, les fêtes de l'année, la règle du calendrier.
 • Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, sept cartes du Levant biblique, le Michkan et le Temple.
 • Les tombeaux et hilloulot de 250 grands maîtres, sur un planisphère.
@@ -64,9 +65,68 @@ DATES PERSONNELLES
 Hazkarot, anniversaires hébraïques, bar et bat-mitsva : l'application calcule chaque année la date et vous le rappelle.
 
 VOS DONNÉES
-Pas de compte, pas de publicité, pas de suivi : vos réglages et vos dates restent sur votre appareil. L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
+Pas de compte, pas de publicité, pas de suivi : vos réglages et vos dates restent sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
 
-TorahAxe est un outil d'étude et de pratique juive quotidienne. Pour une décision de halakha, consultez votre rav.
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 4.3 (build 10)
+
+- Version : 4.3
+- Build : 10
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+
+## Quoi de neuf dans la version 4.3 (4 000)
+
+Nouveautés de la version 4.3
+
+Réveil de Chabbat et de Yom Tov
+• Un réveil avant Chaharit et un avant Min'ha, qui s'arrêtent seuls, sans toucher au téléphone.
+• Dix-sept sonneries à écouter : airs séfarades de Tunisie, airs ashkénazes et airs juifs connus, ou un air différent à chaque réveil.
+• Une vérification la veille, une heure avant l'allumage. Le mode Silence doit être désactivé pour que la sonnerie s'entende.
+• À régler dans Réglages › Lieu et rappels.
+
+Tsédaka : « Ma boîte »
+• Touchez les pièces pour remplir votre boîte virtuelle, puis « J'ai donné » : le don s'inscrit dans votre carnet.
+• Sept monnaies, avec leurs pièces et leurs billets dessinés.
+• Un accès depuis le Siddour, les jours de semaine.
+
+Siddour et halakha
+• Halakha pratique (Explorer) : toutes les notes de halakha du Siddour au même endroit, par thème et par situation, pour les trois rites.
+• De nouvelles notes : Omer, Birkat haLévana, Havdala, Birkat haGomel, Birkat haMazon, Amida manquée, deuil…
+• Tikoun 'Hatsot guidé : ce qui se dit cette nuit, et à quelle heure.
+• Séli'hot séfarades : un sommaire de 38 parties. Des consignes restées en hébreu sont traduites.
+
+Téhilim et Tanakh
+• Lecture par mois, par semaine ou par intention, avec le jour précédent et le suivant.
+• Tous les réglages dans « Aa » : taille du texte, traduction, phonétique, numéros des versets.
+• Rachi sur les Psaumes, en français.
+
+Talmud
+• Page comme dans l'imprimé : Erouvin fait son entrée, et de nouvelles pages de Berakhot et de Chabbat.
+• Touchez un mot : le dictionnaire couvre désormais les 15 000 formes les plus fréquentes du Talmud, et davantage.
+
+Horaires
+• Touchez une heure pour la voir à la seconde.
+• Fin du Chéma et de la Téfila selon le Maguen Avraham et le Gra sur l'accueil.
+• Rabénou Tam à 72 minutes proportionnelles par défaut, et des arrondis revus.
+
+Hilloulot et dates personnelles
+• Les hilloulot dans « Aujourd'hui », avec leur page, et de nouveaux maîtres.
+• Kaddich : un rappel quotidien pour le minyan et la progression, mois par mois.
+
+Glossaire : « Mot juste »
+• Un dictionnaire inversé : 312 mots français précis et leur équivalent hébreu.
+
+Réglages et confort
+• Des Réglages plus clairs, avec un sommaire de huit catégories.
+• Sauvegarde iCloud facultative, sans compte dans TorahAxe.
+• La couleur choisie s'applique à toute l'application, en clair comme en sombre.
+• Des boutons « Tout afficher » et « Tout masquer » dans les panneaux d'affichage.
+• Widgets de l'écran verrouillé corrigés et plus lisibles.
+• Corrections et nombreuses améliorations.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
 ## Version 4.2 (build 9)
 

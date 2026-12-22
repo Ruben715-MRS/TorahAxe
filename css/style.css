@@ -2,36 +2,44 @@
    --accent : la couleur profonde (cartes pleines, titres, liens) ; --accent-2 : la fin des dégradés ; --accent-hi : le halo des
    dégradés et les boutons pleins du thème sombre ; --accent-sun : le soleil de la frise des Zmanim ; --accent-dark : les cartes
    pleines du thème sombre ; --accent-light / -soft / -pale : textes et filets clairs du thème sombre ; --accent-rgb : ombres teintées ;
-   --accent-tint(-dark) : la teinte de sélection. Les tuiles colorées d'Étude, Explorer et Jouer gardent leurs couleurs propres. */
+   --accent-tint(-dark) : la teinte de sélection ; --accent-fill : les boutons choisis sous un texte blanc (4,5:1 au moins).
+   Les fonds pâles suivent aussi : chaque teinte autre que le bleu redonne --surface-2 et --bg-color ici, et les surfaces du thème sombre
+   juste après le bloc :root[data-theme="dark"] (même clarté que le bleu, donc mêmes contrastes : tests/accentSurfaces.test.js). Les tuiles colorées d'Étude, Explorer et Jouer gardent leurs couleurs propres. */
 :root, :root[data-accent="blue"] {
     --accent: #001a4b; --accent-2: #0a2766; --accent-hi: #2a5db0; --accent-sun: #123471; --accent-dark: #17346b;
     --accent-light: #8fb8e8; --accent-soft: #7fa6c9; --accent-pale: #a4c6ff;
     --accent-rgb: 0, 26, 75; --accent-tint: #EAF1F6; --accent-tint-dark: rgba(127, 166, 201, 0.18);
+    --accent-fill: #2F5BC4;
 }
 :root[data-accent="green"] {
     --accent: #0f3d2e; --accent-2: #1a5240; --accent-hi: #2f8a66; --accent-sun: #1d4a3a; --accent-dark: #1f5a45;
     --accent-light: #8fd4b4; --accent-soft: #7ab89c; --accent-pale: #a6e3c6;
     --accent-rgb: 15, 61, 46; --accent-tint: #E6F1EC; --accent-tint-dark: rgba(122, 184, 156, 0.18);
+    --accent-fill: #1f7e5b; --surface-2: #ebf7f1; --bg-color: #f1f5f3;
 }
 :root[data-accent="burgundy"] {
     --accent: #5c1424; --accent-2: #741c30; --accent-hi: #b03a55; --accent-sun: #6b1e2e; --accent-dark: #7d2436;
     --accent-light: #e8a0b0; --accent-soft: #c98593; --accent-pale: #f2b8c4;
     --accent-rgb: 92, 20, 36; --accent-tint: #F5E8EB; --accent-tint-dark: rgba(201, 133, 147, 0.18);
+    --accent-fill: #b03a55; --surface-2: #fef0f1; --bg-color: #f7f3f3;
 }
 :root[data-accent="terracotta"] {
     --accent: #8a3214; --accent-2: #a03f1c; --accent-hi: #d0683c; --accent-sun: #94401f; --accent-dark: #a64a28;
     --accent-light: #f0b08f; --accent-soft: #d4967a; --accent-pale: #f7c4a6;
     --accent-rgb: 138, 50, 20; --accent-tint: #F8ECE6; --accent-tint-dark: rgba(212, 150, 122, 0.18);
+    --accent-fill: #b65123; --surface-2: #fef1ec; --bg-color: #f7f3f1;
 }
 :root[data-accent="raspberry"] {
     --accent: #7a1a4a; --accent-2: #91245a; --accent-hi: #c4437f; --accent-sun: #852a56; --accent-dark: #9a2e64;
     --accent-light: #eba3c6; --accent-soft: #cf88ab; --accent-pale: #f4bcd7;
     --accent-rgb: 122, 26, 74; --accent-tint: #F6E8EF; --accent-tint-dark: rgba(207, 136, 171, 0.18);
+    --accent-fill: #be3e7a; --surface-2: #fdf0f4; --bg-color: #f7f3f4;
 }
 :root[data-accent="walnut"] {
     --accent: #3e2a1e; --accent-2: #553a29; --accent-hi: #8f6440; --accent-sun: #4d3627; --accent-dark: #5a4030;
     --accent-light: #d9b896; --accent-soft: #bf9f80; --accent-pale: #e6cbae;
     --accent-rgb: 62, 42, 30; --accent-tint: #F1EBE6; --accent-tint-dark: rgba(191, 159, 128, 0.18);
+    --accent-fill: #8f6440; --surface-2: #fcf2ea; --bg-color: #f6f3f1;
 }
 
 :root {
@@ -73,6 +81,11 @@
     --btn-secondary-bg: #CCCCCC;
     --btn-secondary-text: #333333;
     --selected-tint: var(--accent-tint);
+    /* La case choisie d'une bande de choix (onglets, filtres, réglages) : blanche sur le fond pâle --surface-2, partout. En sombre, où le blanc
+       éblouirait, elle prend la couleur de l'app. Toute nouvelle bande lit ces trois jetons (tests/segmentedChoice.test.js). */
+    --seg-on: var(--surface);
+    --seg-on-text: var(--text-dark);
+    --seg-on-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
     --modal-overlay-bg: rgba(0, 0, 0, 0.5);
     --locked-bg: #9AA4AD;
     /* Glassmorphisme (design "Tailored Executive") : verre dépoli utilisé sur les
@@ -1356,7 +1369,7 @@ textarea.form-input {
     font-size: 11px;
     font-weight: 700;
     color: var(--primary-blue);
-    background: rgba(107, 142, 173, 0.14);
+    background: color-mix(in srgb, var(--accent-soft) 18%, transparent);
     border-radius: 999px;
     padding: 2px 8px;
     margin-left: 6px;
@@ -1365,7 +1378,7 @@ textarea.form-input {
 /* Le bleu marine de la marque, posé en texte sur une surface sombre : 1,2:1 —
    la pastille « ×1.1 » des jeux y était invisible. Un bleu clair du même ton. */
 :root[data-theme="dark"] .combo-chip {
-    color: #A9C7E6;
+    color: var(--accent-light);
 }
 
 .mode-lock-icon {
@@ -5874,7 +5887,7 @@ textarea.form-input {
 /* En sombre, le verre du bouton ⚙︎ est posé sur un fond plein : un lecteur de contraste (axe) lit le verre
    translucide comme un aplat clair et signale à tort son icône. Le rendu reste le même, en plus franc. */
 :root[data-theme="dark"] .settings-btn {
-    background: #1B212B;
+    background: var(--surface);
 }
 
 .settings-btn:active {
@@ -5937,57 +5950,60 @@ textarea.form-input {
 .segmented {
     display: flex;
     flex-shrink: 0;
+    gap: 2px;
+    padding: 3px;
     border: 1px solid var(--rule);
-    border-radius: 9999px;
-    overflow: hidden;
+    border-radius: 22px;
+    background: var(--surface-2);
 }
 
 .segmented button {
     flex: 1;
-    background: var(--surface);
+    background: transparent;
     border: none;
-    border-right: 1px solid var(--rule);
-    padding: 10px 6px;
+    border-radius: 18px;
+    padding: 8px 6px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink-soft);
+    color: var(--text-dark);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-}
-
-.segmented button:last-child {
-    border-right: none;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .segmented button.active {
-    background: var(--primary-blue);
-    color: #fff;
+    background: var(--seg-on);
+    color: var(--seg-on-text);
+    box-shadow: var(--seg-on-shadow);
 }
 
 /* Le choix du profil d'accueil : quatre cases en rectangle, un profil par coin (haut gauche, haut droit, bas gauche,
-   bas droit). Même habillage que .segmented : la case active est en bleu. */
+   bas droit). Même habillage que .segmented. */
 .profile-choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    background: var(--surface-2);
 }
 
 .profile-choices button {
-    background: var(--surface);
-    border: 1px solid var(--rule);
+    background: transparent;
+    border: none;
     border-radius: 14px;
     padding: 14px 8px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--ink-soft);
+    color: var(--text-dark);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .profile-choices button.active {
-    background: var(--primary-blue);
-    border-color: var(--primary-blue);
-    color: #fff;
+    background: var(--seg-on);
+    color: var(--seg-on-text);
+    box-shadow: var(--seg-on-shadow);
 }
 
 /* Premier lancement : le choix du profil d'accueil (js/app/first-profile.js), avant le tutoriel. */
@@ -6146,12 +6162,34 @@ textarea.form-input {
     --btn-secondary-bg: #2B323D;
     --btn-secondary-text: #E7E9EC;
     --selected-tint: var(--accent-tint-dark);
+    --seg-on: var(--accent-fill);
+    --seg-on-text: #fff;
     --modal-overlay-bg: rgba(0, 0, 0, 0.7);
     --locked-bg: #3B4350;
     /* Verre plus discret en thème sombre : un liseré clair trop marqué
                romprait l'ambiance, l'ombre doit rester noire (pas teintée navy). */
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    /* Champs de saisie et recherche. */
+    --field-bg: #17233A;
+    --field-border: #2A3B5C;
+}
+
+/* Thème sombre : les surfaces prennent la teinte choisie, à la même clarté que celles du bleu nuit. */
+:root[data-theme="dark"][data-accent="green"] {
+    --bg-color: #111814; --surface: #19241e; --card-bg: #19241e; --surface-2: #212d27; --border-soft: #2b3a32; --btn-secondary-bg: #29352f; --locked-bg: #39463f; --paper: #161e1a; --rule: #28342e; --axis: #384840; --hand-bg: #283c32; --field-bg: #0f291e; --field-border: #1e4434; --recit-paper: #171d1a; --recit-rule: #2d3832; --recit-box: #1f2824;
+}
+:root[data-theme="dark"][data-accent="burgundy"] {
+    --bg-color: #1b1314; --surface: #291d1f; --card-bg: #291d1f; --surface-2: #322627; --border-soft: #413133; --btn-secondary-bg: #3a2e2f; --locked-bg: #4d3e40; --paper: #22191a; --rule: #3a2d2e; --axis: #503e40; --hand-bg: #453033; --field-bg: #341b1f; --field-border: #533035; --recit-paper: #20191a; --recit-rule: #3e3133; --recit-box: #2d2324;
+}
+:root[data-theme="dark"][data-accent="terracotta"] {
+    --bg-color: #1b1411; --surface: #281e1a; --card-bg: #281e1a; --surface-2: #322722; --border-soft: #40322c; --btn-secondary-bg: #3a2f2a; --locked-bg: #4d3f3a; --paper: #221a16; --rule: #3a2e29; --axis: #4f3f39; --hand-bg: #45322a; --field-bg: #341d14; --field-border: #533225; --recit-paper: #201917; --recit-rule: #3d322e; --recit-box: #2d2320;
+}
+:root[data-theme="dark"][data-accent="raspberry"] {
+    --bg-color: #1b1316; --surface: #281d21; --card-bg: #281d21; --surface-2: #32262a; --border-soft: #403136; --btn-secondary-bg: #3a2e32; --locked-bg: #4c3e43; --paper: #22191c; --rule: #392d31; --axis: #4f3e44; --hand-bg: #443037; --field-bg: #331b24; --field-border: #51303d; --recit-paper: #1f191b; --recit-rule: #3d3135; --recit-box: #2c2326;
+}
+:root[data-theme="dark"][data-accent="walnut"] {
+    --bg-color: #1a1510; --surface: #271f18; --card-bg: #271f18; --surface-2: #312820; --border-soft: #3f332a; --btn-secondary-bg: #393028; --locked-bg: #4b4038; --paper: #211a15; --rule: #392e27; --axis: #4d4136; --hand-bg: #433326; --field-bg: #311f0e; --field-border: #50351e; --recit-paper: #1f1a16; --recit-rule: #3c332c; --recit-box: #2c241e;
 }
 
 /* Cartes d'événements (.entry-title) : la version « Tailored Executive »
@@ -6194,11 +6232,11 @@ textarea.form-input {
 }
 
 :root[data-theme="dark"] .axis-card.selected {
-    border-color: #5dade2;
+    border-color: var(--accent-light);
 }
 
 :root[data-theme="dark"] .axis-card.selected h3::before {
-    color: #5dade2;
+    color: var(--accent-light);
 }
 
 /* Repère de placement en pointillés (.slot-label), qui indique où
@@ -6215,13 +6253,13 @@ textarea.form-input {
 
 @media (hover: hover) {
     :root[data-theme="dark"] .slot:hover .slot-caret {
-        background: #5dade2 !important;
+        background: var(--accent-light) !important;
     }
 
     :root[data-theme="dark"] .slot:hover .slot-label {
-        background: rgba(93, 173, 226, 0.15) !important;
-        border-color: #5dade2 !important;
-        color: #5dade2 !important;
+        background: var(--accent-tint-dark) !important;
+        border-color: var(--accent-light) !important;
+        color: var(--accent-light) !important;
     }
 }
 
@@ -6382,16 +6420,16 @@ textarea.form-input {
            l'arrière-plan sombre : on lui substitue une variante sombre de la
            même surface pour rester harmonieux avec le reste de l'interface. */
 :root[data-theme="dark"] .game-bar {
-    background: rgba(27, 33, 43, 0.85) !important;
+    background: color-mix(in srgb, var(--surface) 85%, transparent) !important;
 }
 
 .timer-chip {
-    background: #ecf5fe !important;
+    background: var(--surface-2) !important;
     color: var(--accent) !important;
 }
 
 :root[data-theme="dark"] .timer-chip {
-    background: #17233A !important;
+    background: var(--field-bg) !important;
     color: var(--text-dark) !important;
 }
 
@@ -6458,7 +6496,7 @@ textarea.form-input {
     width: 12px !important;
     height: 12px !important;
     border-radius: 50% !important;
-    background: #dbe4ed !important;
+    background: color-mix(in srgb, var(--accent) 14%, #fff) !important;
     border: 2px solid #ffffff !important;
     transform: none !important;
     left: 1px !important;
@@ -6548,8 +6586,8 @@ textarea.form-input {
            formulaire natif que certains navigateurs mobiles pourraient réappliquer. */
 :root[data-theme="dark"] .search-bar,
 :root[data-theme="dark"] .search-results {
-    background: #17233A !important;
-    border-color: #2A3B5C !important;
+    background: var(--field-bg) !important;
+    border-color: var(--field-border) !important;
 }
 
 :root[data-theme="dark"] .search-bar-input {
@@ -6561,8 +6599,8 @@ textarea.form-input {
            etc.) : en mode sombre, même fond marine que la barre de recherche, avec le texte clair du thème. */
 :root[data-theme="dark"] .form-input,
 :root[data-theme="dark"] #daily-pseudo-input {
-    background: #17233A !important;
-    border-color: #2A3B5C !important;
+    background: var(--field-bg) !important;
+    border-color: var(--field-border) !important;
     color: var(--text-dark) !important;
 }
 
@@ -6905,9 +6943,15 @@ body::after {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: var(--wp-motif);
     opacity: var(--wp-motif-alpha);
 }
+/* Le tracé sert de masque : il prend la couleur de l'app. */
+html[data-motif]:not([data-motif="none"]) body::after {
+    background-color: var(--accent);
+    -webkit-mask-image: var(--wp-motif);
+    mask-image: var(--wp-motif);
+}
+:root[data-theme="dark"][data-motif]:not([data-motif="none"]) body::after { background-color: var(--text-dark); }
 
 /* Les mêmes surfaces unies laissent passer le motif, comme le fond. */
 html[data-motif]:not([data-motif="none"]) #screen-game,
@@ -6943,7 +6987,7 @@ textarea {
 .settings-cats .ui-row { min-height: 52px; gap: 11px; }
 .settings-cats .ui-row-text { flex: 1 0 auto; }
 .settings-cat-icon { flex: none; width: 21px; height: 21px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-:root[data-theme="dark"] .settings-cat-icon { stroke: #9cc0e0; }
+:root[data-theme="dark"] .settings-cat-icon { stroke: var(--accent-light); }
 .settings-cat-value { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; color: var(--muted-text); }
 @media (max-width: 350px) { .settings-cat-value { display: none; } }   /* très petit écran : le nom entier plutôt qu'une valeur coupée */
 
@@ -13218,8 +13262,10 @@ select.tool-input {
     background-size: 6px 6px, 6px 6px;
     background-repeat: no-repeat;
 }
-[dir="rtl"] select.tool-input {
-    background-position: 21px 50%, 15px 50%;
+/* De droite à gauche : la flèche passe à gauche, du côté de la marge réservée par padding-inline-end. */
+[dir="rtl"] select.tool-input,
+.measures-converter.is-he select.tool-input {
+    background-position: 15px 50%, 21px 50%;
 }
 select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
 
@@ -13958,9 +14004,13 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     font-size: 13px;
 }
 
+.tool-history-chip[aria-pressed="false"] {
+    background: var(--surface-2);
+}
+
 .tool-history-chip[aria-pressed="true"] {
     border-color: var(--text-dark);
-    background: var(--surface-2);
+    background: var(--surface);
     font-weight: 700;
     box-shadow: var(--card-shadow);
 }
@@ -14062,8 +14112,9 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 }
 
 .tool-history-modes .tool-history-chip[aria-pressed="true"] {
-    background: var(--surface);
-    box-shadow: var(--card-shadow);
+    background: var(--seg-on);
+    color: var(--seg-on-text);
+    box-shadow: var(--seg-on-shadow);
 }
 
 /* --- Écusson d'équipe (js/teamBadge.js, éditeur dans js/app/team.js) --- */
@@ -15610,21 +15661,23 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     height: 42px;
     border: 1px solid var(--glass-border);
     border-radius: 21px;
-    overflow: hidden;
-    background: var(--glass-bg);
+    box-sizing: border-box;
+    gap: 2px;
+    padding: 3px;
+    background: var(--surface-2);
     box-shadow: var(--card-shadow);
 }
 .gen-lang-btn {
     min-width: 44px;
     border: 0;
+    border-radius: 18px;
     background: transparent;
     color: var(--text-dark);
     font-size: 20px;
     font-weight: bold;
     cursor: pointer;
 }
-.gen-lang-btn + .gen-lang-btn { border-left: 1px solid var(--glass-border); }
-.gen-lang-btn[aria-pressed="true"] { background: #2563eb; color: #fff; }
+.gen-lang-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .gen-bar { width: 100%; max-width: 720px; padding: 0 16px; box-sizing: border-box; }
 .gen-results { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .gen-result { border: 1px solid #94a3b8; border-radius: 14px; padding: 4px 10px; color: #0f172a; cursor: pointer; }
@@ -16358,6 +16411,8 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .measures-converter.is-he .tool-small,
 .measures-converter.is-he .tool-field label,
 .measures-converter.is-he .tool-msg { text-align: right; }
+/* Les notes restées en français gardent leur ponctuation à sa place. */
+.measures-converter.is-he :is(.tool-small, .tool-msg, .tool-row-note) { unicode-bidi: plaintext; }
 .measures-converter.is-he #tool-measures-value { direction: ltr; text-align: left; }
 .measures-body { display: flex; flex-direction: column; gap: 22px; margin-top: 14px; }
 .measures-lesson { border-top: 1px solid var(--border-soft); padding-top: 16px; }
@@ -17555,7 +17610,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 /* Michna et Talmud : leurs choix « Voyelles » et « Disposition » prennent l'habillage en bande du Tanakh (.ben-rites). */
 .reader-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
 .reader-seg .tool-history-chip { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; }
-.reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .reader-size-row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
 .reader-size-row .reader-size-btn { flex: none; width: 44px; height: 44px; min-width: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--primary-blue); font: 700 13px var(--font-main); cursor: pointer; }
 .reader-size-row .reader-size-big { font-size: 20px; }
@@ -17806,11 +17861,11 @@ body > .list-screen.reader-screen { padding-top: 0; }
 /* A–Z et Auteurs : la liste et son index */
 .lib-with-rail { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 6px; align-items: start; }
 .lib-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.lib-letter { margin: 12px 2px 2px; font-size: 1.05em; font-weight: 700; color: #4f46e5; border-bottom: 1px solid var(--border, #cbd5e1); scroll-margin-top: 8px; }
-:root[data-theme="dark"] .lib-letter { color: #a5b4fc; }
+.lib-letter { margin: 12px 2px 2px; font-size: 1.05em; font-weight: 700; color: var(--accent-fill); border-bottom: 1px solid var(--border, #cbd5e1); scroll-margin-top: 8px; }
+:root[data-theme="dark"] .lib-letter { color: var(--accent-pale); }
 .lib-rail { position: sticky; top: 12px; display: flex; flex-direction: column; align-items: center; max-height: 80vh; overflow: hidden; }
-.lib-rail-letter { background: none; border: 0; padding: 1px 0; width: 20px; font: inherit; font-size: 0.68em; font-weight: 700; color: #4f46e5; cursor: pointer; line-height: 1.35; }
-:root[data-theme="dark"] .lib-rail-letter { color: #a5b4fc; }
+.lib-rail-letter { background: none; border: 0; padding: 1px 0; width: 20px; font: inherit; font-size: 0.68em; font-weight: 700; color: var(--accent-fill); cursor: pointer; line-height: 1.35; }
+:root[data-theme="dark"] .lib-rail-letter { color: var(--accent-pale); }
 
 /* === Zmanim (écran de l'Atelier, js/app/zmanim.js) : une carte « ciel » en tête, puis les horaires par moment de la journée ===
    Fond marine et or du design « Tailored Executive » (ui/tailored_executive/DESIGN.md) ; les autres surfaces suivent le thème (jetons). */
@@ -18058,7 +18113,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
    prend la couleur du badge de son niveau, la même que sur les fiches. */
 .ui-seg { display: flex; gap: 2px; margin: 8px 0; padding: 3px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
 .ui-seg-btn { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 38px; margin: 0; padding: 4px 6px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.15; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ui-seg-btn[aria-pressed="true"] .ui-seg-dot { display: none; }
+:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"] .ui-seg-dot { display: none; }
 .ui-seg-btn.is-stacked { flex: 1 1 0; flex-direction: column; gap: 1px; }
 .ui-seg-btn.is-stacked .ui-seg-label { white-space: normal; overflow-wrap: anywhere; }
 .ui-seg-sub { font-size: 11.5px; font-weight: 500; opacity: 0.8; white-space: nowrap; }
@@ -18070,21 +18125,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .ui-seg-btn[data-level="no"] .ui-seg-dot { background: #ef4444; }
 .ui-seg-btn[data-level="ok"] .ui-seg-dot { background: #22c55e; }
 .ui-seg-btn[data-level="must"] .ui-seg-dot { background: #eab308; }
-.ui-seg-btn[aria-pressed="true"] { font-weight: 800; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
-.ui-seg-btn[aria-pressed="true"][data-level="all"] { background: var(--primary-blue); color: #fff; }
-.ui-seg-btn[aria-pressed="true"][data-level="consensus"] { background: #dcfce7; color: #14532d; }
-.ui-seg-btn[aria-pressed="true"][data-level="opinion"] { background: #fef3c7; color: #78350f; }
-.ui-seg-btn[aria-pressed="true"][data-level="tradition"] { background: #e0e7ff; color: #312e81; }
-.ui-seg-btn[aria-pressed="true"][data-level="no"] { background: #fee2e2; color: #7f1d1d; }
-.ui-seg-btn[aria-pressed="true"][data-level="ok"] { background: #dcfce7; color: #14532d; }
-.ui-seg-btn[aria-pressed="true"][data-level="must"] { background: #fef9c3; color: #713f12; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="all"] { background: #2F5BC4; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="consensus"] { background: #14532d; color: #dcfce7; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="opinion"] { background: #78350f; color: #fef3c7; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="tradition"] { background: #312e81; color: #e0e7ff; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="no"] { background: #7f1d1d; color: #fee2e2; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="ok"] { background: #14532d; color: #dcfce7; }
-:root[data-theme="dark"] .ui-seg-btn[aria-pressed="true"][data-level="must"] { background: #713f12; color: #fef9c3; }
+.ui-seg-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .ui-list { margin: 8px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .ui-list-head + .ui-list { margin-top: 0; }
 .ui-list-foot { margin: 6px 4px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-text); }
@@ -18111,7 +18152,7 @@ button.ui-row:active { background: var(--surface-2); }
 /* La liste déroulante d'une ligne : seule la valeur se voit, en bleu, suivie d'un petit chevron. */
 .ui-row.has-select > .ui-row-text { flex: 1 1 40%; }
 .ui-row-select { flex: 0 0 auto; min-width: 0; max-width: 60%; margin: 0; padding: 4px 0; border: 0; background: transparent none; -webkit-appearance: none; appearance: none; box-shadow: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; text-align: right; text-align-last: right; text-overflow: ellipsis; cursor: pointer; }
-:root[data-theme="dark"] .ui-row-select { color: #9cc0e0; }
+:root[data-theme="dark"] .ui-row-select { color: var(--accent-light); }
 .ui-row-select:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 6px; }
 .ui-row-chev { flex: 0 0 auto; margin-inline-start: -6px; color: var(--muted-text); font-size: 13px; }
 /* Une liste à fleur de sa carte (bandeau d'une haftara, carte d'une bénédiction finale) : ni cadre ni fond, un trait fin au-dessus de chaque ligne. */
@@ -18124,12 +18165,12 @@ button.ui-row:active { background: var(--surface-2); }
 .ui-row.has-select.is-stacked { position: relative; }
 .ui-row.has-select.is-stacked > .ui-row-text { flex: 1 1 auto; }
 .ui-row-current { margin-top: 2px; color: var(--primary-blue); font-size: 14px; font-weight: 600; line-height: 1.35; }
-:root[data-theme="dark"] .ui-row-current { color: #9cc0e0; }
+:root[data-theme="dark"] .ui-row-current { color: var(--accent-light); }
 .ui-row.has-select.is-stacked > .ui-row-select { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; opacity: 0; }
 .ui-row.has-select.is-stacked:has(.ui-row-select:focus-visible) { outline: 2px solid var(--primary-blue); outline-offset: -2px; }
 /* Une heure dans une ligne (Réglages, rappel de citation) : l'heure en bleu à droite, « Retirer » discret à côté ; « Ajouter une heure » en bleu. */
 .ui-row-time { flex: 0 0 auto; margin: 0; padding: 4px 0; border: 0; background: transparent; box-shadow: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-:root[data-theme="dark"] .ui-row-time, :root[data-theme="dark"] .ui-row.is-action { color: #9cc0e0; }
+:root[data-theme="dark"] .ui-row-time, :root[data-theme="dark"] .ui-row.is-action { color: var(--accent-light); }
 .ui-row-remove { flex: 0 0 auto; margin: 0; padding: 6px 4px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 13px; cursor: pointer; }
 .ui-row.is-action { color: var(--primary-blue); font-weight: 600; }
 /* Les sept jours de la semaine sur une seule ligne, à parts égales. */
@@ -18481,18 +18522,18 @@ button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); out
 .zm-rem-days { margin-top: 4px; }
 
 /* Le 'hamets, la veille de Pessah (écran Zmanim) */
-.zm-hamets { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, #e8f1ff 0%, #d7e6ff 100%); border: 1px solid #b8d0f5; color: #0b1f4d; }
-.zm-hamets-title { margin: 0; font-size: 15px; font-weight: 700; color: #0b1f4d; }
+.zm-hamets { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--accent-hi) 10%, #fff) 0%, color-mix(in srgb, var(--accent-hi) 18%, #fff) 100%); border: 1px solid color-mix(in srgb, var(--accent-hi) 34%, #fff); color: var(--accent); }
+.zm-hamets-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--accent); }
 .zm-hamets-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px 10px; align-items: center; }
-.zm-hamets-head { font-size: 12px; font-weight: 700; color: #35507f; text-align: center; }
+.zm-hamets-head { font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--accent) 88%, #fff); text-align: center; }
 .zm-hamets-name { font-size: 14px; }
 .zm-hamets-time { font-size: 20px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
-.zm-hamets .tool-small { color: #35507f; }
+.zm-hamets .tool-small { color: color-mix(in srgb, var(--accent) 88%, #fff); }
 .zm-hamets-note { padding: 10px 14px; border-radius: 14px; background: #fff7d6; border: 1px solid #ecd36a; color: #3a2e00; font-size: 14px; }
 .zm-hamets-note p { margin: 0; }
-:root[data-theme="dark"] .zm-hamets { background: #14284f; border-color: #2a4a86; color: #e8f0ff; }
-:root[data-theme="dark"] .zm-hamets-title { color: #e8f0ff; }
-:root[data-theme="dark"] .zm-hamets-head, :root[data-theme="dark"] .zm-hamets .tool-small { color: #a9c0ee; }
+:root[data-theme="dark"] .zm-hamets { background: color-mix(in srgb, var(--accent-dark) 70%, #0b0f17); border-color: var(--accent-dark); color: #fff; }
+:root[data-theme="dark"] .zm-hamets-title { color: #fff; }
+:root[data-theme="dark"] .zm-hamets-head, :root[data-theme="dark"] .zm-hamets .tool-small { color: var(--accent-pale); }
 
 /* Boussole du Kotel (js/app/kotel.js) */
 #screen-tool-kotel { --kt-gold: #d4a017; --kt-gold-light: #fed65b; --kt-gold-dark: #96621a; --kt-navy: var(--primary-blue); --kt-near: #63b583; }
@@ -18795,7 +18836,7 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
     margin-top: 4px;
     padding: 14px;
     border-radius: 16px;
-    background: linear-gradient(135deg, var(--primary-blue), #0a2d6e);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
     color: #fff;
     text-decoration: none;
     box-shadow: var(--card-shadow);
@@ -18812,17 +18853,11 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
     font-weight: 600;
 }
 
-/* Réglages › Apparence : notes alignées à gauche sous chaque contrôle ; en sombre, la case active prend
-   un bleu plus clair, au texte blanc lisible (le bleu de marque foncé se fond dans le fond sombre). */
+/* Réglages › Apparence : notes alignées à gauche sous chaque contrôle . */
 .settings-group .modal-desc {
     text-align: left;
     font-size: 14px;
     margin: 10px 0 0;
-}
-
-:root[data-theme="dark"] .segmented button.active {
-    background: #2F5BC4;
-    color: #fff;
 }
 
 /* Réglages › Lecture et étude : titre de section et bouton-lien vers les réglages Zmanim. */
@@ -18846,12 +18881,6 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
     font-weight: 600;
     color: var(--text-dark);
     cursor: pointer;
-}
-
-:root[data-theme="dark"] .profile-choices button.active {
-    background: #2F5BC4;
-    border-color: #2F5BC4;
-    color: #fff;
 }
 
 /* Réglages › Données et À propos. */
@@ -18974,7 +19003,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .ben-source { margin-top: 4px; }
 .ben-rites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
 .ben-rite { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--text-dark); cursor: pointer; }
-.ben-rite[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.ben-rite[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .ben-rite-info { margin: 0; }
 /* La halakha générale : un dépliant en carte, des rubriques à liseré, l'ordre Maga Esh en pastilles colorées, des points à puces, des sources en étiquettes. */
 .ben-halakha { margin: 0; padding: 4px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); box-shadow: var(--card-shadow); font-size: 14px; line-height: 1.5; color: var(--text-dark); }
@@ -19057,10 +19086,14 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .chr-toolbar { display: flex; align-items: center; gap: 6px; min-height: 42px; }
 @media (max-width: 560px) { .chr-toolbar, .chr-searchrow { margin-left: 50px; } }
 .chr-toolbar.hidden, .chr-searchrow.hidden { display: none; }
-.chr-seg { display: flex; flex: none; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); overflow: hidden; }
-.chr-bar .chr-seg .tool-history-chip { min-height: 34px; min-width: 34px; padding: 2px 9px; border: 0; border-radius: 0; font-size: 13px; box-shadow: none; }
+.chr-seg { display: flex; flex: none; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface-2); overflow: hidden; }
+.chr-bar .chr-seg .tool-history-chip { min-height: 34px; min-width: 34px; padding: 2px 9px; border: 0; border-radius: 0; background: transparent; font-size: 13px; box-shadow: none; }
 .chr-bar .chr-seg .tool-history-chip + .tool-history-chip { border-left: 1px solid var(--border-soft); }
-.chr-bar .chr-seg .tool-history-chip[aria-pressed="true"] { background: var(--selected-tint); font-weight: 800; }
+.chr-bar .chr-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
+/* Héb. | Civ. : une bande de choix comme les autres, la case choisie posée dans la bande, sans trait de séparation. − | + : deux boutons, blancs comme leurs voisins. */
+#tool-chr-modes { gap: 2px; padding: 2px; }
+.chr-bar #tool-chr-modes .tool-history-chip { min-height: 30px; border: 0; border-radius: 15px; }
+#tool-chr-zoom { background: var(--surface); }
 .chr-bar .chr-seg .tool-history-chip.is-date { font-size: 18px; padding: 0 10px; }
 .chr-bar .chr-seg .tool-history-chip:disabled { opacity: 0.35; }
 .chr-bar .chr-tb-search { flex: none; min-width: 40px; min-height: 36px; padding: 0 8px; font-size: 16px; }
@@ -19204,9 +19237,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 /* Compte de l'Omer */
 .omer-body { display: flex; flex-direction: column; gap: 12px; padding-bottom: 28px; align-items: stretch; }
 .omer-count-fr { text-align: center; margin: 0; opacity: .85; }
-.omer-modes { display: flex; gap: 8px; }
-.omer-mode { flex: 1; padding: 10px 8px; border-radius: 12px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; opacity: .6; }
-.omer-mode.is-on { opacity: 1; font-weight: 700; background: rgba(127,127,127,.18); }
+.omer-modes { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
+.omer-mode { flex: 1; padding: 10px 8px; border-radius: 10px; border: 0; background: transparent; color: var(--text-dark); font: inherit; }
+.omer-mode.is-on { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 700; }
 .omer-text { display: flex; flex-direction: column; gap: 8px; }
 .omer-he { font-size: 1.5rem; line-height: 1.9; margin: 0; }
 .omer-he-count { font-size: 1.8rem; font-weight: 700; text-align: center; }
@@ -19251,12 +19284,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .teh-day-text small { font-size: 13px; font-weight: 400; color: var(--muted-text); }
 .teh-day-arrow { flex: 0 0 auto; width: 40px; height: 44px; margin: -4px -8px; padding: 0; border: none; background: transparent; color: var(--accent); font-size: 24px; font-weight: 700; line-height: 1; }
 .teh-day-arrow:disabled { opacity: .35; }
-.teh-seg { display: flex; margin: 0; border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; background: var(--surface); }
-.teh-seg-btn { flex: 1; min-height: 44px; padding: 9px 4px; border: none; background: transparent; color: var(--accent); font-weight: 700; font-size: 13px; }
-.teh-seg-btn.active { background: var(--accent); color: #fff; }
-.teh-tabs { display: flex; gap: 6px; }
-.teh-tab { flex: 1; padding: 9px 4px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--accent); font-weight: 700; font-size: 13px; }
-.teh-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.teh-seg { display: flex; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
+.teh-seg-btn { flex: 1; min-height: 44px; padding: 9px 4px; border: none; border-radius: 9px; background: transparent; color: var(--text-dark); font-weight: 700; font-size: 13px; }
+.teh-seg-btn.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
+.teh-tabs { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
+.teh-tab { flex: 1; padding: 9px 4px; border-radius: 999px; border: 0; background: transparent; color: var(--text-dark); font-weight: 700; font-size: 13px; }
+.teh-tab.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .teh-sec { display: flex; flex-direction: column; gap: 12px; }
 .teh-card { background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
 .teh-card.teh-gold { border: 1px solid #e6c87a; background: #fffaf0; }
@@ -19264,11 +19297,11 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .teh-he { font-family: "Times New Roman", serif; direction: rtl; text-align: right; font-size: calc(21px * var(--teh-k, 1)); line-height: 1.9; margin: 10px 0 4px; }
 .teh-tr { font-size: calc(14px * var(--teh-k, 1)); line-height: 1.5; color: #5a4a00; font-style: italic; margin: 2px 0 8px; }
 .teh-fr { font-size: calc(14px * var(--teh-k, 1)); line-height: 1.5; color: #444; margin: 2px 0 10px; }
-.teh-psalm-title { color: #1a3fd4; text-align: center; font-size: 22px; font-weight: 800; margin: 6px 0 10px; font-family: Georgia, serif; }
+.teh-psalm-title { color: var(--accent-fill); text-align: center; font-size: 22px; font-weight: 800; margin: 6px 0 10px; font-family: Georgia, serif; }
 .teh-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.teh-chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface); font-weight: 700; color: var(--accent); }
-.teh-chip.active { background: var(--accent); color: #fff; }
-.teh-vnum { display: inline-block; min-width: 20px; height: 20px; border-radius: 50%; background: #eef1f6; color: #666; font-size: 11px; text-align: center; line-height: 20px; margin: 0 2px; vertical-align: middle; }
+.teh-chip { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface-2); font-weight: 700; color: var(--accent); }
+.teh-chip.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); border-color: var(--text-dark); }
+.teh-vnum { display: inline-block; min-width: 20px; height: 20px; border-radius: 50%; background: var(--surface-2); color: #666; font-size: 11px; text-align: center; line-height: 20px; margin: 0 2px; vertical-align: middle; }
 .teh-nav { display: flex; gap: 8px; }
 .teh-nav button { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--surface); font-weight: 700; color: var(--accent); }
 .teh-nav button:disabled { opacity: .4; }
@@ -19365,10 +19398,9 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .han-bar button:active { opacity: .7; }
 
 /* --- Généalogie biblique : les trois présentations (Fiche · Lignées · Arbre), voir js/app/genealogy.js --- */
-.gen-views { display: inline-flex; margin-top: 8px; padding: 3px; gap: 2px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); }
+.gen-views { display: inline-flex; margin-top: 8px; padding: 3px; gap: 2px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
 .gen-view-btn { min-height: 34px; padding: 4px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
-.gen-view-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
-:root[data-theme="dark"] .gen-view-btn[aria-pressed="true"] { background: var(--text-dark); color: var(--bg-color); }
+.gen-view-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 #screen-tool-genealogy:not([data-view="tree"]) .gen-tree-only,
 #screen-tool-genealogy:not([data-view="tree"]) .gen-dir-btn,
 #screen-tool-genealogy[data-view="family"] .gen-actions { display: none; }
@@ -19637,8 +19669,6 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .ben-rites[hidden] { display: none; }
 #screen-tool-tanakh .ben-rites { margin: 10px 0; }
 #screen-tool-tanakh .ben-rite { white-space: nowrap; font-size: 13.5px; }
-/* En sombre, la case active prend le bleu des contrôles segmentés des réglages (sinon elle se fond dans la bande). */
-:root[data-theme="dark"] .ben-rite[aria-pressed="true"] { background: #2F5BC4; color: #fff; }
 .lib-modes .ben-rite { padding-inline: 2px; white-space: nowrap; }
 
 /* Glossaire de la vie juive : la catégorie sous le nom (étiquette discrète), les autres écritures, et les renvois */
@@ -19701,12 +19731,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-map-wrap { position: relative; }
 /* La vue et les frontières : une rangée juste au-dessus de la carte, pour que rien ne cache un point (ni le bouton retour de l'écran, ni les commandes). */
 .kev-map-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
-.kev-map-views { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); }
+.kev-map-views { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
 .kev-map-pill { min-height: 38px; padding: 4px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.kev-map-views .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
-.kev-map-tools > .kev-map-pill { min-height: 46px; border: 1px solid var(--border-soft); background: var(--surface); }
+.kev-map-views .kev-map-pill[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
+.kev-map-tools > .kev-map-pill { min-height: 46px; border: 1px solid var(--border-soft); background: var(--surface-2); }
 .kev-map-tools > .kev-map-pill::before { content: '▢ '; }
-.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); border-color: var(--text-dark); }
+.kev-map-tools > .kev-map-pill[aria-pressed="true"] { background: var(--surface); color: var(--text-dark); border-color: var(--text-dark); }
 .kev-map-tools > .kev-map-pill[aria-pressed="true"]::before { content: '✓ '; }
 .kev-legend { position: absolute; left: 8px; bottom: 8px; right: 8px; width: fit-content; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); color: var(--text-dark); font-size: 12px; font-weight: 600; z-index: 3; pointer-events: none; }
 .kev-legend-item { display: flex; align-items: center; gap: 5px; }
@@ -19723,10 +19753,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-label.is-country.is-he { font-size: 12.5px; font-weight: 700; }
 .kev-label.is-sea.is-he { font-size: 13px; font-style: normal; }
 /* Le bouton A / א, au bout de la ligne des filtres : même hauteur et même bord que les filtres. */
-.kev-lang { display: flex; gap: 2px; margin-left: auto; padding: 3px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); }
+.kev-lang { display: flex; gap: 2px; margin-left: auto; padding: 3px; min-height: 44px; box-sizing: border-box; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
 .kev-lang-btn { min-width: 34px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .kev-lang-btn.is-he { font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 18px; line-height: 1; }
-.kev-lang-btn[aria-pressed="true"] { background: var(--text-dark); color: var(--surface); }
+.kev-lang-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .kev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
 .kev-list-title { margin: 0; font-size: 17px; color: var(--text-dark); }
 .kev-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }
@@ -19994,7 +20024,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .gen-sheet-card .gen-cat-menu { border: 0; padding: 0; margin: 0; }
 /* Commandes de l'arbre : colonne de boutons ronds au pouce, à droite de l'écran */
 .gen-tree-tools { position: fixed; right: 12px; bottom: calc(var(--sab) + 84px); z-index: 50; display: flex; flex-direction: column; gap: 8px; }
-.gen-tree-tools button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #0a1a48; color: #fff; font-size: 20px; font-weight: 700; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.35); cursor: pointer; }
+.gen-tree-tools button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--accent); color: #fff; font-size: 20px; font-weight: 700; line-height: 1; box-shadow: 0 2px 6px rgba(0,0,0,.35); cursor: pointer; }
 :root[data-theme="dark"] .gen-tree-tools button { background: var(--text-dark); color: var(--bg-color); }
 #screen-tool-genealogy:not([data-view="tree"]) .gen-tree-tools { display: none; }
 /* Bandeau de la personne choisie, en bas */
@@ -20055,11 +20085,10 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .tool-tabs.is-menu { display: block; padding: 0; border: 0; background: none; }
 .tool-tabs-select { width: 100%; font-weight: 600; }
 .tool-tab { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
-.tool-tab[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font-weight: 800; }
+.tool-tab[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
 .tool-tab-icon { flex: none; line-height: 1; }
 .tool-tabs.is-stack .tool-tab { flex-direction: column; gap: 2px; min-height: 54px; font-size: 13px; }
 .tool-tabs.is-stack .tool-tab-icon { font-size: 18px; }
-:root[data-theme="dark"] .tool-tab[aria-pressed="true"] { background: #2F5BC4; color: #fff; }
 
 .tool-subtabs { display: flex; margin: 2px 0 12px; border-bottom: 1px solid var(--border-soft); }
 .tool-subtab { flex: 1 1 0; min-width: 0; min-height: 44px; margin-bottom: -1px; padding: 8px 4px; border: 0; border-bottom: 2.5px solid transparent; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; }
@@ -20180,7 +20209,8 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* L'écran « Textes sauvegardés ». */
 .saved-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
-.saved-filters .tool-history-chip.is-on { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.saved-filters .tool-history-chip:not(.is-on) { background: var(--surface-2); }
+.saved-filters .tool-history-chip.is-on { background: var(--surface); border-color: var(--text-dark); color: var(--text-dark); font-weight: 700; }
 :root[data-theme="dark"] .saved-filters .tool-history-chip.is-on { background: var(--surface-2); border-color: var(--saved-gold); color: var(--text-dark); }
 .saved-empty { padding: 18px 4px; text-align: center; }
 .saved-empty-title { font-weight: 700; margin: 0 0 6px; }
@@ -20210,7 +20240,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .progress-tabs { margin: 0 0 4px; }
 .progress-next { display: flex; flex-direction: column; gap: 8px; width: 100%; text-align: start; font: inherit; color: var(--text-dark); cursor: pointer; margin-bottom: 8px; }
 .progress-next.is-first { background: var(--accent); border-color: var(--accent); color: #fff; }
-.progress-next.is-first .tool-small, .progress-next.is-first .he { color: #c9d4e8; }
+.progress-next.is-first .tool-small, .progress-next.is-first .he { color: color-mix(in srgb, var(--accent-pale) 45%, #fff); }
 .progress-next.is-first .lexgame-bar { background: rgba(255, 255, 255, 0.2); }
 .progress-next.is-first .lexgame-bar i { background: #e8b931; }
 .progress-next-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -20325,7 +20355,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .siyoum-body { display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; }
 .siyoum-mazal { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--accent); color: #fff; text-align: center; }
 .siyoum-mazal strong { font-size: 20px; }
-.siyoum-mazal span { color: #c9d4e8; font-size: 14px; }
+.siyoum-mazal span { color: color-mix(in srgb, var(--accent-pale) 45%, #fff); font-size: 14px; }
 .siyoum-diploma { padding: 10px; border-radius: 8px; background: #FBFAF7; box-shadow: 0 12px 34px rgba(var(--accent-rgb), 0.18); color: #1F2933; }
 .siyoum-frame { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; border: 1.5px solid #b08a2e; outline: 0.75px solid #d9c48e; outline-offset: -7px; border-radius: 3px; text-align: center; }
 .siyoum-frame p, .siyoum-frame h3 { margin: 0; }
@@ -20446,8 +20476,6 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 :root[data-theme="dark"] .teh-link,
 :root[data-theme="dark"] .teh-day-arrow,
 :root[data-theme="dark"] .teh-nav button,
-:root[data-theme="dark"] .teh-seg-btn:not(.active),
-:root[data-theme="dark"] .teh-tab:not(.active),
 :root[data-theme="dark"] .zm-cal-back,
 :root[data-theme="dark"] .zm-time.is-next .zm-time-value,
 :root[data-theme="dark"] .zm-today { color: var(--accent-soft); }
@@ -20563,7 +20591,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-body { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .tf-rite { margin: 0; font-size: 14px; color: var(--muted-text); }
 .tf-link { padding: 0; border: 0; background: none; font: inherit; color: var(--primary-blue); text-decoration: underline; cursor: pointer; }
-:root[data-theme="dark"] .tf-link { color: #9fc0ff; }
+:root[data-theme="dark"] .tf-link { color: var(--accent-pale); }
 .tf-steps { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .tf-step, .tf-card { padding: 14px 16px; border: 1px solid var(--border-soft); border-radius: 18px; background: var(--surface); box-shadow: var(--card-shadow); color: var(--text-dark); }
 .tf-step-head { display: flex; align-items: center; gap: 10px; }
@@ -20667,7 +20695,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .ts-month-name { font-size: 17px; color: var(--text-dark); }
 .ts-month-btn { width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--primary-blue); font-size: 26px; line-height: 1; cursor: pointer; }
 .ts-month-btn:disabled { opacity: .25; cursor: default; }
-:root[data-theme="dark"] .ts-month-btn { color: #9fc0ff; }
+:root[data-theme="dark"] .ts-month-btn { color: var(--accent-pale); }
 .ts-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .ts-total { margin-inline-end: 4px; font-size: 13px; font-weight: 700; color: var(--text-dark); font-variant-numeric: tabular-nums; }
 .ts-head + .ui-list { margin-top: 0; }
@@ -20681,19 +20709,19 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .ts-info[aria-expanded="true"] { background: var(--primary-blue); border-color: transparent; color: #fff; }
 .ts-row-note { flex: 1 0 100%; margin: 6px 0 2px; font-size: 13px; line-height: 1.45; color: var(--muted-text); }
 .ts-row-note[hidden] { display: none; }
-.ts-result { margin: 14px 0 6px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #0b1a4a, #1c2c6e); color: #fff; }
+.ts-result { margin: 14px 0 6px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
 .ts-result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
 .ts-result-main { display: flex; flex-direction: column; min-width: 0; }
 .ts-result-label { font-size: 13px; opacity: .85; }
 .ts-result-due { font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ts-rates { flex: 0 0 auto; display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(255, 255, 255, .14); }
 .ts-rate { min-width: 54px; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 9px; background: none; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-.ts-rate[aria-pressed="true"] { background: #fff; color: #0b1a4a; }
+.ts-rate[aria-pressed="true"] { background: #fff; color: var(--accent); }
 .ts-line { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: 14px; }
 .ts-line-value { font-weight: 600; font-variant-numeric: tabular-nums; }
 .ts-line.is-strong { margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .22); font-size: 16px; font-weight: 700; }
 .ts-result-note { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
-.ts-result-btn { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 9999px; background: #fff; color: #0b1a4a; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.ts-result-btn { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 9999px; background: #fff; color: var(--accent); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .ts-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .ts-form-amount { flex: 1 1 0; min-width: 0; }
 .ts-form-to { flex: 1.4 1 0; min-width: 0; }
@@ -20708,6 +20736,51 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .ts-src { margin: 0; padding: 0 14px 12px; }
 .ts-degrees { padding: 0; list-style: none; }
 .ts-story { margin-top: 8px; }
+
+/* La boîte de tsédaka : une boîte vitrée où tombent les pièces, et les pièces à toucher (aussi dans la feuille du Siddour, .ts-sheet). */
+#ts-tabs { grid-template-columns: repeat(5, auto); gap: 2px; }
+#ts-tabs > .tool-tab { grid-column: span 1; min-width: 0; padding-inline: 2px; font-size: 13px; white-space: nowrap; }
+.ts-box-sum { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 12px 0; text-align: center; }
+.ts-box-total { font-size: 42px; line-height: 1.1; font-weight: 800; color: var(--primary-blue); font-variant-numeric: tabular-nums; }
+.ts-box-since { font-size: 14px; color: var(--muted-text); }
+:root[data-theme="dark"] .ts-box-total, :root[data-theme="dark"] .ts-sheet-total { color: var(--text-dark); }
+.ts-box { --ts-metal: var(--accent); --ts-slot: color-mix(in srgb, var(--accent) 45%, #000); --ts-glass: color-mix(in srgb, var(--accent-hi) 15%, #fff); --ts-he: var(--accent); width: 270px; margin: 0 auto 18px; }
+:root[data-theme="dark"] .ts-box { --ts-metal: var(--accent-hi); --ts-slot: color-mix(in srgb, var(--accent) 60%, #000); --ts-glass: var(--field-bg); --ts-he: var(--accent-pale); }
+.ts-box-lid { position: relative; height: 36px; margin: 0 8px; border-radius: 12px 12px 4px 4px; background: var(--ts-metal); }
+.ts-box-lid::after { content: ''; position: absolute; left: 50%; top: 14px; width: 76px; height: 8px; margin-left: -38px; border-radius: 4px; background: var(--ts-slot); }
+.ts-box-glass { position: relative; box-sizing: border-box; height: 196px; margin: 0 16px; overflow: hidden; border: 4px solid var(--ts-metal); border-width: 0 4px; background: var(--ts-glass); }
+.ts-box-he { position: absolute; inset: 20px 0 auto; font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 44px; line-height: 1; font-weight: 700; text-align: center; color: var(--ts-he); }
+.ts-box-foot { height: 18px; border-radius: 5px; background: var(--ts-metal); }
+.ts-coin { display: flex; align-items: center; justify-content: center; max-width: 100%; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.ts-coin svg, .ts-pile-coin svg { display: block; width: 100%; height: auto; overflow: visible; font-family: Inter, sans-serif; }
+.ts-coin svg { filter: drop-shadow(0 2px 1px rgba(20, 29, 35, .3)); }
+.ts-coin:active svg { transform: translateY(2px); filter: none; }
+.ts-coin:focus-visible { outline: 3px solid var(--primary-blue); outline-offset: 2px; border-radius: 12px; }
+:root[data-theme="dark"] .ts-coin:focus-visible { outline-color: var(--accent-pale); }
+.ts-pile-coin { position: absolute; }
+.ts-coins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px; place-items: center; }
+.ts-coins.is-quick { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ts-box-undo { display: block; min-height: 44px; margin: 0 auto; padding: 0 14px; border: 0; background: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.ts-box-undo[hidden] { display: none; }
+:root[data-theme="dark"] .ts-box-undo { color: var(--accent-pale); }
+.ts-coins + .ts-box-undo { margin-top: 12px; }
+.ts-box-undo:disabled, #ts-box-give:disabled { opacity: .4; cursor: default; }
+.ts-box-pin { margin-top: 10px; }
+#ts-box-give + .ui-list { margin-top: 14px; }
+.ts-give { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.ts-give-label { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--text-dark); }
+.ts-give .tool-input { width: 100%; box-sizing: border-box; margin: 0; }
+.ts-give .ui-list { margin-top: 12px; }
+.ts-give-total { display: block; }
+.ts-sheet { display: flex; flex-direction: column; gap: 14px; }
+.ts-sheet-total { font-size: 34px; line-height: 1; font-weight: 800; text-align: center; color: var(--primary-blue); font-variant-numeric: tabular-nums; }
+.ts-sheet-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 15px; color: var(--muted-text); }
+.ts-sheet-line .ts-box-undo { margin: 0; }
+.ts-sheet .action-btn-wide { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .ts-pile-coin.is-new { animation: ts-drop .5s cubic-bezier(.5, 0, .9, .6) both; }
+}
+@keyframes ts-drop { from { transform: translateY(-190px); } 68% { transform: none; } 82% { transform: translateY(-8px); } to { transform: none; } }
 
 /* Réglages › Apparence › Couleur : trois rangées de deux pastilles, le nom à droite ; la pastille choisie porte un anneau et une coche. */
 .ap-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
@@ -20833,9 +20906,8 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-cover-best { flex: none; margin: 0; font-size: 11px; line-height: 1.2; text-align: center; opacity: .95; }
 .game-cover-best b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
 
-/* Les bandes de choix des réglages : pleine largeur, sans marge propre ; la bande « Seul | À plusieurs » a son choix bien coloré. */
+/* Les bandes de choix des réglages : pleine largeur, sans marge propre. */
 .game-setup > .tool-tabs, .game-setup > .tool-subtabs { align-self: stretch; width: auto; margin: 0; }
-.tool-tabs.game-mode > .tool-tab[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
 .game-setup > .tool-small { margin: 0; text-align: left; }
 .game-setup > label { align-self: flex-start; }
 
@@ -20902,9 +20974,9 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 .multi-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px; border-top: 1px solid var(--border-soft); }
 .multi-list > .multi-row:first-child { border-top: 0; }
 .multi-label { font-weight: 700; color: var(--text-dark); }
-.multi-count { display: flex; gap: 4px; margin-left: auto; }
-.multi-count-btn { width: 36px; height: 34px; border: 0; border-radius: 9px; background: var(--surface-2); color: var(--text-dark); font: inherit; font-weight: 700; cursor: pointer; }
-.multi-count-btn[aria-pressed="true"] { background: var(--primary-blue); color: #fff; }
+.multi-count { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); margin-left: auto; }
+.multi-count-btn { width: 36px; height: 34px; border: 0; border-radius: 9px; background: transparent; color: var(--text-dark); font: inherit; font-weight: 700; cursor: pointer; }
+.multi-count-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .multi-names { display: flex; flex-direction: column; gap: 0; }
 .multi-dot { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
 .multi-name { flex: 1; min-width: 0; padding: 8px 0; border: 0; background: transparent; color: var(--text-dark); font: inherit; font-size: 16px; outline: none; }
@@ -20915,8 +20987,6 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 .game-play .btn.btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
 /* Une barre d'action sans bouton visible (rien à réviser, jeu encore en chargement) disparaît. */
 .game-dock:not(:has(> .btn:not(.hidden))) { display: none; }
-:root[data-theme="dark"] .tool-tabs.game-mode > .tool-tab[aria-pressed="true"],
-:root[data-theme="dark"] .multi-count-btn[aria-pressed="true"] { background: var(--accent-hi); }
 
 /* L'écran de fin (refonte de décembre 2026) : la carte de résultat, les gains en lignes, le classement à plusieurs, la barre « Retour | Rejouer ». */
 .game-screen > .arcade-over.game-over:not(.hidden) { flex: 1 0 auto; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; }

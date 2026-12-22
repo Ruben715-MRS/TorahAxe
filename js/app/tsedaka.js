@@ -1,13 +1,14 @@
 // =========================================================================
-// === TSÉDAKA ET MAASSER : le calcul du mois, le carnet des dons, les questions, les huit degrés (outil « tsedaka ») ===
+// === TSÉDAKA ET MAASSER : la boîte virtuelle, le calcul du mois, le carnet des dons, les questions, les huit degrés (outil « tsedaka ») ===
 // =========================================================================
-// Quatre onglets : « Calcul » (les revenus, les frais, 10 ou 20 %), « Dons » (ce qu'on a donné, ce qu'il reste, mois par mois), « Questions » et « Tsédaka ».
+// Cinq onglets : « Ma boîte » (des pièces à toucher ; le Siddour ouvre la même en feuille, tsOpenBoxSheet), « Calcul » (les revenus, les frais, 10 ou 20 %), « Dons » (ce qu'on a donné, ce qu'il reste, mois par mois), « Questions » et « Repères ».
 // Le contenu et les calculs viennent de js/tsedakaCore.js ; l'apparence, des listes de lignes (js/app/ui-rows.js) et des cartes des Téfilines (tf-*).
 // Les montants sont gardés sur l'appareil (TS_KEY) et dans les sauvegardes de la personne. Tout ce qui s'affiche passe par textContent, jamais par du HTML.
 
 const TS_KEY = 'maasserLedger';
 const TS_SCREEN = 'screen-tool-tsedaka';
-let tsTab = 'calcul';
+let tsTab = 'boite';
+let tsGiving = false;   // l'écran « J'ai donné », à la place de la boîte
 let tsMonth = null;
 let tsBook = null;
 
@@ -34,7 +35,8 @@ function tsSymbol() { return TsedakaCore.CURRENCIES.find(c => c[0] === tsBook.cu
 function toolTsedakaInit() {
     tsLoad();
     tsMonth = tsNow();
-    tsTab = 'calcul';
+    tsTab = 'boite';
+    tsGiving = false;
     tsRender();
 }
 
@@ -46,19 +48,229 @@ function tsRender() {
     tabs.id = 'ts-tabs';
     tabs.setAttribute('aria-label', 'Rubriques de la tsédaka');
     toolTabs(tabs, [
+        { id: 'boite', label: 'Ma boîte', btnId: 'ts-tab-boite' },
         { id: 'calcul', label: 'Calcul', btnId: 'ts-tab-calcul' },
         { id: 'dons', label: 'Dons', btnId: 'ts-tab-dons' },
         { id: 'questions', label: 'Questions', btnId: 'ts-tab-questions' },
-        { id: 'tsedaka', label: 'Tsédaka', btnId: 'ts-tab-tsedaka' }
+        { id: 'tsedaka', label: 'Repères', btnId: 'ts-tab-tsedaka' }
     ], tsTab, id => tsGo(id));
     body.appendChild(tabs);
-    ({ calcul: tsRenderCalc, dons: tsRenderGifts, questions: tsRenderQuestions, tsedaka: tsRenderTsedaka })[tsTab](body);
+    ({ boite: tsGiving ? tsRenderGive : tsRenderBox, calcul: tsRenderCalc, dons: tsRenderGifts, questions: tsRenderQuestions, tsedaka: tsRenderTsedaka })[tsTab](body);
 }
 function tsGo(tab) {
     tsTab = tab;
+    tsGiving = false;
     tsRender();
     const screen = document.getElementById(TS_SCREEN);
     if (screen) screen.scrollTop = 0;
+}
+
+// --- Ma boîte --------------------------------------------------------------------------------------------------------------------------------------
+// Le dessin de la pièce (js/tsedakaCoins.js), posé forme par forme.
+function tsCoinFace(el, coin, width) {
+    const NS = 'http://www.w3.org/2000/svg', art = TsedakaCoins.draw(coin);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + art.box.join(' '));
+    svg.setAttribute('aria-hidden', 'true');
+    art.nodes.forEach(([tag, attrs, text]) => {
+        const e = document.createElementNS(NS, tag);
+        Object.keys(attrs).forEach(k => { if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]); });
+        if (text) e.textContent = text;
+        svg.appendChild(e);
+    });
+    el.style.width = Math.round(width) + 'px';
+    el.appendChild(svg);
+    return el;
+}
+// Le réglage de la monnaie, dans « Ma boîte » et dans « Calcul ».
+function tsCurrencyList() {
+    const list = uiList(), others = Object.keys(tsBook.boxes).map(c => TsedakaCore.format(tsBook.boxes[c].total, c) + (/^(USD|CAD)$/.test(c) ? ' (' + c + ')' : ''));
+    list.appendChild(uiSelectRow({
+        id: 'ts-currency', title: 'Monnaie', sub: others.length ? 'Gardé dans vos autres boîtes\u00a0: ' + others.join(', ') : '',
+        options: TsedakaCore.CURRENCIES.map(c => [c[0], c[2]]), value: tsBook.currency,
+        // Ne pas redonner le focus à la liste après le nouveau dessin : sur iPhone, cela la rouvre aussitôt.
+        onChange: v => { TsedakaCore.setCurrency(tsBook, v); tsSave(); tsRender(); }
+    }));
+    return list;
+}
+// Les pièces à toucher ; `onAdd(pièce)` après chaque ajout. La vibration partout, le son seulement dans la boîte (pas pendant la prière).
+function tsCoinGrid(coins, onAdd) {
+    const grid = uiNode('div', 'ts-coins');
+    coins.forEach(coin => {
+        const b = tsCoinFace(uiNode('button', 'ts-coin'), coin, coin.width);
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Mettre ' + coin.name + ' dans la boîte');
+        b.onclick = () => {
+            tsBook.box = TsedakaCore.addCoin(tsBook.box, coin.value, tsToday());
+            tsSave();
+            if (typeof triggerHaptic === 'function') triggerHaptic('light');
+            onAdd(coin);
+        };
+        grid.appendChild(b);
+    });
+    return grid;
+}
+function tsUndoCoin() { tsBook.box = TsedakaCore.takeCoin(tsBook.box); tsSave(); }
+function tsBoxSince(box) {
+    if (!box.total) return 'La boîte est vide : touchez une pièce.';
+    return box.count + (box.count > 1 ? ' pièces' : ' pièce') + (box.since ? ' depuis le ' + tsDay(box.since) : '');
+}
+// La tuile du raccourci « Tsédaka » (js/app/shortcuts.js) : la somme en attente, ou rien.
+function tsBoxCaption() {
+    tsLoad();
+    return tsBook.box.total ? tsMoney(tsBook.box.total) + ' à donner' : '';
+}
+// Chaque pièce garde sa place d'après son rang : au-delà de BOX_SHOWN, les nouvelles recouvrent les plus anciennes.
+function tsDrawPile(pile, dropLast) {
+    toolClear(pile);
+    const box = tsBook.box, known = TsedakaCore.coins(tsBook.currency);
+    box.coins.forEach((value, i) => {
+        const coin = known.find(c => c.value === value) || { metal: 'silver', label: '', width: 54 };   // une pièce retirée de la liste depuis
+        const slot = (box.count - box.coins.length + i) % TsedakaCore.BOX_SHOWN, row = Math.floor(slot / 7);
+        const el = tsCoinFace(uiNode('span', 'ts-pile-coin' + (dropLast && i === box.coins.length - 1 ? ' is-new' : '')), coin, coin.width * (coin.note ? 0.55 : 0.62));
+        el.style.left = (4 + (slot % 7) * 31 + (row % 2) * 5) + 'px';
+        el.style.bottom = (5 + row * 20 + (slot * 5) % 4) + 'px';
+        pile.appendChild(el);
+    });
+}
+function tsRenderBox(body) {
+    const sum = uiNode('div', 'ts-box-sum');
+    sum.setAttribute('aria-live', 'polite');
+    const total = uiNode('strong', 'ts-box-total');
+    total.id = 'ts-box-total';
+    const since = uiNode('span', 'ts-box-since');
+    sum.append(total, since);
+    const box = uiNode('div', 'ts-box');
+    box.setAttribute('aria-hidden', 'true');
+    const he = uiNode('span', 'ts-box-he', 'צדקה');
+    he.lang = 'he';
+    he.dir = 'rtl';
+    const glass = uiNode('div', 'ts-box-glass');
+    const pile = uiNode('div', 'ts-pile');
+    glass.append(he, pile);
+    box.append(uiNode('div', 'ts-box-lid'), glass, uiNode('div', 'ts-box-foot'));
+    const undo = uiNode('button', 'ts-box-undo', 'Reprendre la dernière pièce');
+    undo.type = 'button';
+    undo.id = 'ts-box-undo';
+    const give = uiNode('button', 'action-btn-wide', 'J\'ai donné\u00a0: vider la boîte');
+    give.type = 'button';
+    give.id = 'ts-box-give';
+    const update = dropLast => {
+        total.textContent = tsMoney(tsBook.box.total);
+        since.textContent = tsBoxSince(tsBook.box);
+        undo.disabled = !tsBook.box.coins.length;
+        give.disabled = !tsBook.box.total;
+        tsDrawPile(pile, dropLast);
+    };
+    undo.onclick = () => { tsUndoCoin(); update(false); };
+    give.onclick = () => { tsGiving = true; tsRender(); const s = document.getElementById(TS_SCREEN); if (s) s.scrollTop = 0; };
+    body.append(sum, box, tsCoinGrid(TsedakaCore.coins(tsBook.currency), () => { update(true); if (typeof playCoinSound === 'function') playCoinSound(); }), undo, give);
+    body.appendChild(tsCurrencyList());
+    // L'accès rapide : le raccourci « Tsédaka » de l'étoile ouvre cet écran.
+    const pin = uiNode('div', 'ts-box-pin');
+    pin.id = 'ts-box-pin';
+    body.appendChild(pin);
+    if (typeof scPinSlot === 'function') scPinSlot(pin, 'tsedaka');
+    body.appendChild(uiListFoot(TsedakaCore.BOX_NOTE));
+    update(false);
+}
+
+// « J'ai donné » : le montant réel, à qui, dans le maasser ou non ; le don entre dans le carnet et la boîte se vide.
+function tsRenderGive(body) {
+    const box = tsBook.box;
+    tsMonth = tsNow();
+    const head = uiNode('section', 'ts-result');
+    head.appendChild(uiNode('span', 'ts-result-label', 'Dans ma boîte'));
+    head.appendChild(uiNode('strong', 'ts-result-due ts-give-total', tsMoney(box.total)));
+    head.appendChild(uiNode('p', 'ts-result-note', tsBoxSince(box)));
+    body.appendChild(head);
+    const form = uiNode('form', 'ts-give');
+    const field = (id, label, input) => {
+        const l = uiNode('label', 'ts-give-label', label);
+        l.htmlFor = input.id = id;
+        input.className = 'tool-input';
+        input.type = 'text';
+        input.autocomplete = 'off';
+        form.append(l, input);
+        return input;
+    };
+    const amount = field('ts-give-amount', 'Montant réellement donné (' + tsSymbol() + ')', uiNode('input'));
+    amount.inputMode = 'decimal';
+    amount.value = TsedakaCore.inputValue(box.total);
+    const to = field('ts-give-to', 'À qui (facultatif)', uiNode('input'));
+    to.maxLength = 80;
+    to.placeholder = 'Une association, une personne…';
+    let counts = true;
+    const list = uiList();
+    list.appendChild(uiSwitchRow({ id: 'ts-give-maasser', title: 'Compter dans mon maasser', sub: ' ', checked: true, onChange: on => { counts = on; update(); } }));
+    const sub = list.querySelector('.ui-row-sub');
+    const rest = uiNode('p', 'ui-list-foot');
+    rest.setAttribute('aria-live', 'polite');
+    const update = () => {
+        const cents = TsedakaCore.parseAmount(amount.value), r = TsedakaCore.compute(tsCurrent());
+        sub.textContent = !counts ? 'Le don est noté à part, sans toucher au maasser.'
+            : r.left > 0 ? TsedakaCore.monthLabel(tsMonth) + '\u00a0: reste ' + tsMoney(r.left) + ' à donner, puis ' + tsMoney(Math.max(0, r.left - cents)) + '.'
+                : 'Le don entre dans votre carnet du mois.';
+        rest.textContent = cents && cents < box.total ? 'Vous donnez moins que la boîte\u00a0: ' + tsMoney(box.total - cents) + ' y resteront.' : 'La boîte repartira de zéro. Le don reste noté dans l\'onglet «\u00a0Dons\u00a0».';
+    };
+    amount.oninput = update;
+    const ok = uiNode('button', 'action-btn-wide', 'Noter ce don');
+    ok.type = 'submit';
+    ok.id = 'ts-give-ok';
+    const back = () => { tsGiving = false; tsRender(); };
+    const link = (text, id, run) => { const b = uiNode('button', 'ts-box-undo', text); b.type = 'button'; b.id = id; b.onclick = run; return b; };
+    form.append(list, rest, ok, link('Pas encore', 'ts-give-cancel', back), link('Vider sans noter de don', 'ts-give-empty', () => {
+        if (!window.confirm('Vider la boîte sans noter de don ?')) return;
+        tsBook.box = TsedakaCore.normalizeBox(null);
+        tsSave();
+        back();
+    }));
+    form.onsubmit = e => {
+        e.preventDefault();
+        const cents = TsedakaCore.parseAmount(amount.value);
+        if (!cents) { amount.focus(); if (typeof showToast === 'function') showToast('Indiquez le montant du don.'); return; }
+        const gift = { id: String(Date.now()), day: tsToday(), amount: cents, to: to.value.trim() };
+        if (!counts) gift.off = true;
+        TsedakaCore.giveBox(tsBook, gift);
+        tsSave();
+        if (typeof triggerHaptic === 'function') triggerHaptic('success');
+        if (typeof showToast === 'function') showToast('Don de ' + tsMoney(cents) + ' noté dans vos dons.');
+        back();
+    };
+    body.appendChild(form);
+    update();
+}
+
+// La même boîte en feuille, sans quitter la prière (js/app/siddur.js) : sans son. `done` : le bouton qui referme.
+function tsOpenBoxSheet(done) {
+    tsLoad();
+    sdSheet('Ma boîte de tsédaka', body => {
+        let added = [];
+        const total = uiNode('strong', 'ts-sheet-total');
+        const line = uiNode('div', 'ts-sheet-line');
+        const note = uiNode('span');
+        note.setAttribute('aria-live', 'polite');
+        const undo = uiNode('button', 'ts-box-undo', 'Annuler');
+        undo.type = 'button';
+        const update = () => {
+            total.textContent = tsMoney(tsBook.box.total);
+            note.textContent = added.length ? added.length + (added.length > 1 ? ' pièces ajoutées' : ' pièce ajoutée') + '\u00a0: ' + tsMoney(added.reduce((t, v) => t + v, 0)) : 'Touchez une pièce.';
+            undo.hidden = !added.length;
+        };
+        undo.onclick = () => { tsUndoCoin(); added.pop(); update(); };
+        line.append(note, undo);
+        const ok = uiNode('button', 'action-btn-wide', done);
+        ok.type = 'button';
+        ok.onclick = () => sdCloseSheet(true);
+        const see = uiNode('button', 'ts-box-undo', 'Voir ma boîte');
+        see.type = 'button';
+        see.onclick = () => { sdCloseSheet(); openTool('tsedaka', 'screen-tool-siddur'); };
+        const grid = tsCoinGrid(TsedakaCore.quickCoins(tsBook.currency), coin => { added.push(coin.value); update(); });
+        grid.classList.add('is-quick');
+        body.classList.add('ts-sheet');
+        body.append(total, grid, line, ok, see);
+        update();
+    });
 }
 
 // --- Le mois affiché ------------------------------------------------------------------------------------------------------------------------------
@@ -161,11 +373,7 @@ function tsRenderCalc(body) {
     body.appendChild(result);
     tsUpdateResult();
 
-    const more = uiList();
-    more.appendChild(uiSelectRow({
-        id: 'ts-currency', title: 'Monnaie', options: TsedakaCore.CURRENCIES.map(c => [c[0], c[0] === c[1] ? c[0] : c[1] + ' · ' + c[0]]), value: tsBook.currency,
-        onChange: v => { tsBook.currency = v; tsSave(); tsRender(); }
-    }));
+    const more = tsCurrencyList();
     const clear = uiNode('button', 'ui-row is-action');
     clear.type = 'button';
     clear.id = 'ts-clear';
@@ -289,7 +497,7 @@ function tsRenderGifts(body) {
             const row = uiNode('div', 'ui-row');
             const text = uiNode('span', 'ui-row-text');
             text.appendChild(uiNode('span', 'ui-row-title', g.to || 'Don'));
-            if (g.day) text.appendChild(uiNode('span', 'ui-row-sub', 'Noté le ' + tsDay(g.day)));
+            if (g.day) text.appendChild(uiNode('span', 'ui-row-sub', 'Noté le ' + tsDay(g.day) + (g.off ? ' · hors maasser' : '')));
             row.appendChild(text);
             row.appendChild(uiNode('span', 'ui-row-value', tsMoney(g.amount)));
             const del = uiNode('button', 'ui-row-remove', 'Retirer');
@@ -340,7 +548,7 @@ function tsRenderQuestions(body) {
     body.appendChild(uiListFoot('Un résumé pour apprendre : pour un cas particulier, demandez à votre rabbin.'));
 }
 
-// --- Tsédaka -------------------------------------------------------------------------------------------------------------------------------------------
+// --- Repères -------------------------------------------------------------------------------------------------------------------------------------------
 function tsCard(c) {
     const card = uiNode('section', 'tf-card');
     card.appendChild(uiNode('h3', 'tf-card-title', c.title));
