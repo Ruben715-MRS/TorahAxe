@@ -152,6 +152,8 @@ PLACES = {
     'rostov': ('Rostov-sur-le-Don (Russie)', 47.2223, 39.7199, 'ville'),
     'dinov': ('Dynów (Dinov, Pologne)', 49.8138, 22.2381, 'ville'),
     # Marseille : la section juive du cimetière Saint-Pierre (dite cimetière israélite de la Timone), coordonnées du cimetière (precision « site »).
+    'altona': ('Altona (Hambourg)', 53.5500, 9.9350, 'ville'),
+    'francfort': ('Francfort-sur-le-Main', 50.1109, 8.6821, 'ville'),
     'timone': ('Cimetière israélite de la Timone, Marseille', 43.2844, 5.4065, 'site'),
 }
 
@@ -192,6 +194,8 @@ put('kochi', 241); put('boukhara', 242); put('almaty', 243); put('harbin', 244)
 put('breslev', 245); put('loubavitch', 246, 247); put('rostov', 248); put('tiberiade', 249); put('dinov', 250)
 # Ajouts (lignes 251 et 252 du tableur) : Marseille, cimetière israélite de la Timone.
 put('timone', 251, 252)
+# Ajouts (lignes 253 à 261 du tableur, décembre 2026). La ligne 253 (Rabbi Yaakov Culi) n'a pas de point : sépulture non retrouvée.
+put('altona', 254); put('cracovie', 255, 256, 260); put('hannopil', 257); put('lublin', 258); put('francfort', 259); put('har_hamenuhot', 261)
 # Les lignes 131 (maître vivant, exclu) ne figurent pas ici ; les indices de PLACE_OF suivent le tableur, 131 compris (décalage géré plus bas).
 
 # Ligne -> identifiant dans la chaîne de transmission (js/transmissionCore.js) ; vérifié par tests/kevarimCore.test.js.
