@@ -13262,8 +13262,10 @@ select.tool-input {
     background-size: 6px 6px, 6px 6px;
     background-repeat: no-repeat;
 }
-[dir="rtl"] select.tool-input {
-    background-position: 21px 50%, 15px 50%;
+/* De droite à gauche : la flèche passe à gauche, du côté de la marge réservée par padding-inline-end. */
+[dir="rtl"] select.tool-input,
+.measures-converter.is-he select.tool-input {
+    background-position: 15px 50%, 21px 50%;
 }
 select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
 
