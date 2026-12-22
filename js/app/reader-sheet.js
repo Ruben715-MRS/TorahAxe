@@ -225,3 +225,13 @@ function readerOptionLabel(btn, label, content) {
     btn.appendChild(content());
     btn.setAttribute('aria-label', label);
 }
+
+// « Tout afficher » / « Tout masquer » d'un panneau : chaque case proposée (ni cachée ni grisée) est mise dans l'état voulu, comme si on l'avait touchée.
+// `selector` : les cases visées, les aides à la lecture (`.reader-switch`) ou les commentateurs (`.tanakh-comm-list`).
+function readerSheetSetAll(sheetId, selector, on) {
+    document.querySelectorAll('#' + sheetId + ' ' + selector + ' input[type="checkbox"]').forEach(input => {
+        if (input.checked === on || input.disabled || input.closest('[hidden]:not(.reader-sheet)')) return;
+        input.checked = on;
+        input.dispatchEvent(new Event('change'));
+    });
+}

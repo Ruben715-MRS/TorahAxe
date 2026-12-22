@@ -8,7 +8,7 @@
 const TOOL_SCREENS = {
     biblical: 'screen-tool-biblical', measures: 'screen-tool-measures', commandments: 'screen-tool-commandments',
     korbanot: 'screen-tool-korbanot', hebrewCalendar: 'screen-tool-hebrew-calendar', zmanim: 'screen-tool-zmanim',
-    siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', tefilin: 'screen-tool-tefilin', mezouza: 'screen-tool-mezouza', tsedaka: 'screen-tool-tsedaka', mishkan: 'screen-tool-mishkan',
+    siddur: 'screen-tool-siddur', kotel: 'screen-tool-kotel', tefilin: 'screen-tool-tefilin', mezouza: 'screen-tool-mezouza', halakha: 'screen-tool-halakha', tsedaka: 'screen-tool-tsedaka', mishkan: 'screen-tool-mishkan',
     statuts: 'screen-tool-statuts', tsaraat: 'screen-tool-tsaraat', gematria: 'screen-tool-gematria',
     tanakh: 'screen-tool-tanakh', michna: 'screen-tool-michna', talmud: 'screen-tool-talmud', lexicon: 'screen-tool-lexicon', letters: 'screen-tool-letters', glossary: 'screen-tool-glossary', gemara: 'screen-tool-gemara', metiers: 'screen-tool-metiers',
     genealogy: 'screen-tool-genealogy', transmission: 'screen-tool-transmission', hassidout: 'screen-tool-hassidout',
@@ -64,6 +64,7 @@ function toolSuggestFill(box, opts) {
         row.onclick = item.onPick;
         box.appendChild(row);
     });
+    if (!opts.allLabel) return;                 // rien d'autre à montrer : pas de dernière ligne
     const all = document.createElement('button');
     all.type = 'button';
     all.className = 'lex-sugg-row lex-sugg-all';
@@ -206,7 +207,7 @@ function openTool(id, from) {
     const init = {
         biblical: toolBiblicalInit, measures: toolMeasuresInit, commandments: toolCommandmentsInit,
         korbanot: toolKorbanotInit, hebrewCalendar: toolHebrewCalendarInit, zmanim: toolZmanimInit,
-        siddur: toolSiddurInit, kotel: toolKotelInit, tefilin: () => toolTefilinInit(), mezouza: () => toolMezouzaInit(), tsedaka: () => toolTsedakaInit(), mishkan: toolMishkanInit, statuts: toolStatutsInit,
+        siddur: toolSiddurInit, kotel: toolKotelInit, tefilin: () => toolTefilinInit(), mezouza: () => toolMezouzaInit(), halakha: () => toolHalakhaInit(), tsedaka: () => toolTsedakaInit(), mishkan: toolMishkanInit, statuts: toolStatutsInit,
         tsaraat: toolTsaraatInit, gematria: toolGematriaInit, tanakh: toolTanakhInit, michna: toolMichnaInit, talmud: toolTalmudInit, lexicon: toolLexiconInit, letters: toolLettersInit, glossary: toolGlossaryInit, metiers: toolMetiersInit,
         gemara: toolGemaraInit, genealogy: toolGenealogyInit, transmission: toolTransmissionInit,
         hassidout: toolHassidoutInit, library: toolLibraryInit, kevarim: toolKevarimInit, chronologie: toolChronologieInit, foodlaws: toolFoodLawsInit, benedictions: toolBenedictionsInit, periods: toolPeriodsInit,

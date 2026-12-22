@@ -68,6 +68,7 @@ function openTehilim(fromScreen, plan) {
     tehilimReturn = fromScreen || 'screen-main';
     showScreen('screen-tehilim', 'forward');
     tehilimGo(0, plan || tehilimPlan());
+    tehilimShow(tehilimView().start);   // seulement à l'ouverture : changer de jour ou de découpage ramène à la lecture
 }
 
 // Affiche la part du jour situé à `offset` jours d'aujourd'hui (0 : aujourd'hui). `fixed` reste le jour présent : c'est lui que l'on marque « étudié ».
@@ -92,7 +93,7 @@ function tehilimGoIntent(id) {
 function tehilimBack() { sdCloseSheet(); gamesBackTo(tehilimReturn); }
 
 // --- Réglages d'affichage (propres à cet écran) ------------------------------------------------------------------
-// Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu.
+// Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu, versets numérotés (`num`), ouverture sur la lecture (`start`).
 const TEHILIM_VIEW_KEY = 'tehilimView';
 // La taille de l'hébreu, en px (le reste du texte suit) ; 21 par défaut.
 const TEHILIM_SIZES = [18, 21, 24, 28, 32, 37];
@@ -101,10 +102,10 @@ function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
+            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { tr: false, fr: false, int: false, layout: 'text', size: TEHILIM_SIZE_DEFAULT };
+    return { tr: false, fr: false, int: false, num: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
@@ -122,6 +123,12 @@ function tehilimSetLayout(layout) {
     tehilimSaveView(v);
     tehilimApplyView();
     tehilimRenderReading();
+}
+// L'onglet montré à la prochaine ouverture ; l'écran en cours ne bouge pas.
+function tehilimSetStart(start) {
+    const v = tehilimView();
+    v.start = start;
+    tehilimSaveView(v);
 }
 function tehilimResize(delta) {
     const v = tehilimView();
@@ -204,6 +211,14 @@ function tehilimFillDisplay(box) {
     note.hidden = !v.int;
     box.appendChild(note);
     segment('tehilim.layout_label', [['text', 'tehilim.layout_text'], ['verses', 'tehilim.layout_verses']], v.layout, tehilimSetLayout);
+    // Les numéros n'existent que dans le texte continu : « Verset par verset » n'en a pas besoin.
+    if (v.layout === 'text') box.appendChild(sdSwitch(t('tehilim.view_num'), v.num, () => tehilimToggle('num')));
+    // « Tout afficher » / « Tout masquer » : les interrupteurs ci-dessus (les numéros seulement quand leur ligne est proposée).
+    const setAll = on => {
+        ['tr', 'fr', 'int'].concat(v.layout === 'text' ? ['num'] : []).forEach(key => { if (!!tehilimView()[key] !== on) tehilimToggle(key); });
+        redraw();
+    };
+    box.appendChild(uiShowHideButtons(() => setAll(true), () => setAll(false)));
 
     box.appendChild(tehilimEl('p', 'sd-sheet-sub', t('tehilim.sheet_psalms')));
     segment('tehilim.plan_label', [['month', 'tehilim.plan_month'], ['week', 'tehilim.plan_week']], st.plan, tehilimSetPlan);
@@ -213,6 +228,10 @@ function tehilimFillDisplay(box) {
         id: 'tehilim-for', title: t('tehilim.for_label'), value: st.intent || '',
         options: [['', t('tehilim.for_day')]].concat(TehilimIntentions.LISTS.map(l => [l.id, t('tehilim.for_' + l.id)])),
         onChange: id => { tehilimGoIntent(id); redraw(); const again = document.getElementById('tehilim-for'); if (again) again.focus({ preventScroll: true }); }
+    }));
+    pick.appendChild(uiSelectRow({
+        id: 'tehilim-start', title: t('tehilim.start_label'), value: v.start,
+        options: [['intro', t('tehilim.tab_intro')], ['read', t('tehilim.tab_read')]], onChange: tehilimSetStart
     }));
     box.appendChild(pick);
     if (st.intent) return;      // une intention n'a ni jour ni flèches
@@ -339,7 +358,7 @@ function tehilimRender() {
     openBtn.onclick = () => {
         if (typeof tanakhOpenAt === 'function') {
             toolReturns.tanakh = 'screen-tehilim';
-            tanakhOpenAt('psaumes', tehilimState.psalms[0].n - 1, 'he');
+            tanakhOpenAt('psaumes', tehilimState.psalms[0].n - 1, 'both');
         }
     };
     secEnd.appendChild(openBtn);
@@ -431,15 +450,14 @@ function tehilimRenderReading() {
     const verses = he.slice(from - 1, to);
     const frs = fr.slice(from - 1, to);
     if (v.layout === 'text') {
-        // Texte continu, comme dans le Tanakh : les versets se suivent dans un même paragraphe, chacun précédé de son petit numéro.
+        // Texte continu, comme dans le Tanakh : les versets se suivent dans un même paragraphe, chacun précédé de son petit numéro (sauf s'il est masqué dans « Aa »).
         const hp = tehilimEl('p', 'teh-he teh-flow');
         hp.lang = 'he';
         hp.dir = 'rtl';
         verses.forEach((txt, i) => {
             if (i > 0) hp.appendChild(document.createTextNode(' '));
-            const n = tehilimEl('span', 'teh-vnum', String(from + i));
-            hp.appendChild(n);
-            hp.appendChild(document.createTextNode(' ' + txt));
+            if (v.num) hp.append(tehilimEl('span', 'teh-vnum', String(from + i)), ' ');
+            hp.appendChild(document.createTextNode(txt));
         });
         box.appendChild(hp);
         if (typeof TranslitCore !== 'undefined') {

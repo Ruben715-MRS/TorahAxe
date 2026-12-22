@@ -2079,9 +2079,6 @@ function sdOpenDisplay() {
             (on) => { if (typeof readerLookupToggle === 'function') readerLookupToggle('siddur', on); });
         lk.querySelector('button').id = 'sd-lookup';
         body.appendChild(lk);
-        const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
-        nm.querySelector('button').id = 'sd-name';
-        body.appendChild(nm);
         const fabSw = sdSwitch('Bouton « Puis-je répondre ? »', sdPrefs.fab, (on) => {
             sdPrefs.fab = on;
             sdSavePrefs();
@@ -2093,6 +2090,27 @@ function sdOpenDisplay() {
         fabSw.querySelector('button').id = 'sd-fab-pref';
         body.appendChild(fabSw);
         body.appendChild(sdEl('p', 'sd-sheet-note sd-opt-hint', 'Masqué, le tableau des interruptions reste dans l\'accueil du Siddour, rubrique « Outils ».'));
+        // « Tout afficher » / « Tout masquer » : les aides à la lecture seulement. Les voyelles, l'écriture du Nom, la langue des consignes et les circonstances (deuil, minyan) sont
+        // des choix, pas des éléments à montrer : ces deux boutons n'y touchent pas.
+        const aids = [[sounds, 'sounds'], [fr, 'fr'], [ph, 'phon'], [jx, 'jx'], [fabSw, 'fab']];
+        const setAids = on => {
+            aids.forEach(([, key]) => { sdPrefs[key] = on; });
+            if (typeof readerLookupToggle === 'function') readerLookupToggle('siddur', on);
+            sdSavePrefs();
+            aids.map(([row]) => row).concat(lk).forEach(row => {
+                const sw = row.querySelector('button');
+                sw.classList.toggle('is-on', on);
+                sw.setAttribute('aria-checked', on ? 'true' : 'false');
+            });
+            const fab = toolEl('sd-fab');
+            if (!on && fab) fab.remove();
+            if (on && !fab && toolEl('sd-reader')) sdAddInterFab(toolEl('sd-reader'));
+            sdRerender();
+        };
+        body.appendChild(uiShowHideButtons(() => setAids(true), () => setAids(false)));
+        const nm = sdSwitch('Nom divin écrit יְהֹוָה avec « אדני »', sdPrefs.name !== 'source', (on) => { sdPrefs.name = on ? 'adonai' : 'source'; sdSavePrefs(); sdRerender(); });
+        nm.querySelector('button').id = 'sd-name';
+        body.appendChild(nm);
         const heRub = sdSwitch('Consignes en hébreu (comme le livre)', sdPrefs.heRub, (on) => { sdPrefs.heRub = on; sdSavePrefs(); sdRerender(); });
         heRub.querySelector('button').id = 'sd-herub';
         body.appendChild(heRub);
@@ -4018,6 +4036,48 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
+// Les femmes et la prière : le texte séfarade, ou celui des deux autres rites.
+function sdHalakhaWomen() { return SiddurHalakhaMore.note('femmes', sdRite()) || SiddurHalakhaData.WOMEN; }
+
+// Les notes que le Siddour affiche autrement (Tahanoun, Zimoun, eaux finales, et deux autres), en un encadré pour « Halakha pratique » : les femmes et la prière (profil femme, à Modé ani) et les règles « si l'on s'est
+// trompé » des ajouts de la Amida (sous chaque ajout, SD_ERR_NOTES et SD_TEXT_NOTES). Les textes sont les mêmes, pas des copies.
+function sdHalakhaMade(kind) {
+    const own = { femmes: () => sdHalakhaCard(sdHalakhaWomen()), kaparot: () => sdHalakhaCard(SiddurHalakhaMore.note('kaparot', sdRite())), tahanoun: sdTahanounHalakha, mayim: sdMayimHalakha, zimoun: sdZimounHalakha }[kind];
+    if (own) return own();
+    const of = (word) => (SD_TEXT_NOTES.find(n => n.re.test(word)) || {}).t;
+    return sdHalakhaCard({
+        summary: 'Un ajout oublié, ou dit par erreur',
+        blocks: [
+            { h: 'La pluie et la rosée', items: [['En hiver', SD_ERR_NOTES.dewWinter], ['En été', SD_ERR_NOTES.dewSummer]] },
+            { h: 'La bénédiction des années', items: [['En hiver', SD_ERR_NOTES.barechWinter], ['En été', SD_ERR_NOTES.barechSummer]] },
+            { h: 'Les dix jours de pénitence', items: [['« Zokhrénou »', of('זכרנו לחיים')], ['« Mi kamokha », « Oukhtov », « Béséfer \'haïm »', of('וכתוב לחיים')], ['« Hamélekh hakadoch »', of('המלך הקדוש')], ['« Hamélekh hamichpat »', of('המלך המשפט')]] },
+            { h: 'Roch \'Hodech, fêtes et jeûnes', items: [['« Yaalé véyavo »', of('יעלה ויבא')], ['« Al hanissim »', of('על הנסים')], ['« Anénou »', of('עננו')], ['« Na\'hem »', of('נחם')]] }
+        ]
+    });
+}
+
+// Les notes de halakha d'un texte, telles que le lecteur les affiche (celles de js/siddurHalakhaData.js et les longues consignes repliées) : l'écran « Halakha pratique »
+// (js/app/halakha.js) les montre sans les recopier. Le texte est rendu hors de la page, avec des réglages neutres, et seules ses notes sont rendues : [<details>, …].
+function sdHalakhaNotesOf(id) {
+    sdLoadPrefs();
+    return sdLoadIndex().then(() => Promise.all([sdLoadSection(id), sdLoadFr(id), sdLoadMourning()])).then(([section, fr]) => {
+        const keep = { view: sdView, prefs: sdPrefs, ctx: sdCtx, day: sdDayCtx, place: sdPlace, cur: sdCurSection };
+        section.fr_t = fr;
+        try {
+            sdView = { mode: 'reader', ids: [id], title: '', trim: {}, rayon: null };
+            sdPrefs = Object.assign({}, sdPrefs, { heRub: false, fr: false, all: false, hideOff: false });
+            sdComputeContext();
+            // Un jour sans Tahanoun, le Siddour retire le Vidouï et ses notes : ici on les veut toujours.
+            sdCtx = sdDayCtx = Object.assign({}, sdCtx, { flags: Object.assign({}, sdCtx.flags, { noTachanun: false, noTachanunCal: false, tachanunMorning: false }) });
+            const box = sdRenderSection(section);
+            sdFoldRubrics(box, id);
+            return Array.from(box.querySelectorAll('.sd-halakha'));
+        } finally {
+            sdView = keep.view; sdPrefs = keep.prefs; sdCtx = keep.ctx; sdDayCtx = keep.day; sdPlace = keep.place; sdCurSection = keep.cur;
+        }
+    });
+}
+
 // « Chéma Kolénou » : la prière personnelle. Rien dans le texte de la prière sauf l'astérisque (séfarade) : un dépliant fermé, dont l'introduction est le petit texte, puis la halakha.
 // Les autres rites n'ont que l'introduction, avant la conclusion « Ki Ata choméa ».
 function sdPersoCard(id) {
@@ -4608,8 +4668,8 @@ function sdRenderSection(section) {
     }
     if (section.about) box.appendChild(sdAboutCard(section.about));
     if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = 'fr'; box.appendChild(tn); }
-    const halakha = typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' ? SiddurHalakhaData.forSection(section.id) : null;       // la halakha séfarade, pour le rite séfarade seulement
-    if (halakha) box.appendChild(sdHalakhaCard(halakha));
+    // Les notes de halakha de la page dans ce rite (js/siddurHalakhaData.js, puis js/siddurHalakhaMore.js).
+    if (typeof SiddurHalakhaMore !== 'undefined') SiddurHalakhaMore.all(section.id, sdRite()).forEach(h => box.appendChild(sdHalakhaCard(h)));
     // La mise des téfilines (les trois rites), profil « Homme » seulement : le guide pas à pas, les halakhot et le miroir (js/app/tefilin.js) ; le retour ramène ici.
     if (typeof openTefilinGuide === 'function' && typeof profileGender === 'function' && profileGender() === 'm' && typeof TefilinCore !== 'undefined' && TefilinCore.SIDDUR_SECTIONS.indexOf(section.id) >= 0) {
         const guide = sdEl('button', 'sd-tefilin-guide');
@@ -4620,8 +4680,9 @@ function sdRenderSection(section) {
         guide.onclick = () => openTefilinGuide('screen-tool-siddur');
         box.appendChild(guide);
     }
-    // Profil femme : les lois de la prière des femmes, tout au début du siddour séfarade (Modé Ani).
-    if (typeof SiddurHalakhaData !== 'undefined' && sdRite() === 'sefarade' && section.id === 'modeh-ani' && typeof profileGender === 'function' && profileGender() === 'f') box.appendChild(sdHalakhaCard(SiddurHalakhaData.WOMEN));
+    // Profil femme : les lois de la prière des femmes, tout au début du siddour (Modé Ani).
+    const womenAt = { sefarade: 'modeh-ani', ashkenaze: 'reveil-debut', habad: 'birkhot-hachahar' }[sdRite()];
+    if (typeof SiddurHalakhaMore !== 'undefined' && section.id === womenAt && typeof profileGender === 'function' && profileGender() === 'f') box.appendChild(sdHalakhaCard(sdHalakhaWomen()));
     const counter = { n: 1 };
     // Le profil (homme / femme, js/app/first-profile.js) : la version du texte qui le concerne ; les indices restent ceux du livre.
     const gender = typeof profileGender === 'function' ? profileGender() : null;

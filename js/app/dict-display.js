@@ -6,7 +6,7 @@
 // interrupteur par élément : ceux de l'écran (le bouton « S'entraîner », les filtres) et ceux des fiches (transcription, nature, fréquence…). Le mot et sa
 // traduction restent toujours affichés. Tout est affiché par défaut ; ce qu'on cache est gardé sur l'appareil (js/dictDisplayCore.js).
 // Cacher, c'est une classe `dd-hide-<clé>` sur l'écran (css/style.css) : rien n'est recalculé, et la recherche ne change pas. Les cartes portent des classes
-// (`lex-tr`, `lex-pos` ou `glo-cat`, `lex-level`, `lex-note`, `lex-ref`, `lex-origin`, `glo-aliases`, `glo-rel`, `glo-go`, `lex-chip-root`, `lex-chip-gem`, `lex-chip-heb`) que ces règles visent.
+// (`lex-tr`, `lex-pos` ou `glo-cat`, `lex-level`, `lex-note`, `lex-ref`, `lex-origin`, `glo-fr-word`, `glo-aliases`, `glo-rel`, `glo-go`, `lex-chip-root`, `lex-chip-gem`, `lex-chip-heb`) que ces règles visent.
 // Quand plus aucun élément de fiche n'est affiché, le mot et sa traduction passent sur une seule ligne (classe `dd-compact`).
 // Cacher les filtres les remet à zéro (un filtre caché qui continuerait d'agir ferait croire à une liste incomplète).
 // Les textes sont sous `tools.dd_*` de ui/fr.json. Le panneau est construit ici, une fois par écran, sans innerHTML.
@@ -21,7 +21,7 @@ const DICT_DISPLAY = {
     glossary: {
         storage: 'glossaryDisplay', screen: 'screen-tool-glossary', button: 'tool-glossary-display-btn',
         screenKeys: ['filters'],
-        cardKeys: ['translit', 'pos', 'alias', 'rel', 'go'],
+        cardKeys: ['translit', 'pos', 'french', 'alias', 'rel', 'go'],
         onHide: key => { if (key === 'filters' && typeof glossaryDisplayFiltersOff === 'function') glossaryDisplayFiltersOff(); }
     },
     gemara: {
@@ -93,6 +93,15 @@ function dictDisplaySwitch(id, key) {
     return label;
 }
 
+// « Tout masquer » : tous les interrupteurs s'éteignent ; il reste le mot et sa traduction.
+function dictDisplayHideAll(id) {
+    const keys = dictDisplayKeys(id);
+    dictDisplayState[id] = DictDisplayCore.none(keys);
+    dictDisplaySave(id);
+    dictDisplayApply(id);
+    keys.forEach(key => DICT_DISPLAY[id].onHide(key));
+}
+
 // Construit le panneau (une fois) dans l'écran, lit les réglages gardés et les applique. Appelé à l'ouverture de l'écran.
 function dictDisplayInit(id) {
     const cfg = DICT_DISPLAY[id];
@@ -136,17 +145,7 @@ function dictDisplayInit(id) {
         note.className = 'tool-small';
         note.textContent = t('tools.dd_always');
         panel.appendChild(note);
-        const reset = document.createElement('button');
-        reset.type = 'button';
-        reset.className = 'reader-row';
-        reset.onclick = () => dictDisplayReset(id);
-        const resetText = document.createElement('span');
-        resetText.className = 'reader-row-text';
-        const resetName = document.createElement('span');
-        resetName.textContent = t('tools.dd_reset');
-        resetText.appendChild(resetName);
-        reset.appendChild(resetText);
-        panel.appendChild(reset);
+        panel.appendChild(uiShowHideButtons(() => dictDisplayReset(id), () => dictDisplayHideAll(id)));
         sheet.append(backdrop, panel);
         screen.appendChild(sheet);
     }

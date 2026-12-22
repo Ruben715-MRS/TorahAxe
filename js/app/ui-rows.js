@@ -46,6 +46,18 @@ function uiSwitchRow(o) {
     return row;
 }
 
+// « Tout afficher » et « Tout masquer », côte à côte à parts égales : la même paire dans tous les panneaux à interrupteurs d'affichage.
+function uiShowHideButtons(onShow, onHide) {
+    const box = uiNode('div', 'dd-actions');
+    [['tools.dd_reset', onShow], ['tools.dd_none', onHide]].forEach(([labelKey, action]) => {
+        const btn = uiNode('button', 'reader-sheet-done', t(labelKey));
+        btn.type = 'button';
+        btn.onclick = action;
+        box.appendChild(btn);
+    });
+    return box;
+}
+
 // Une ligne qui mène ailleurs : { title, sub, onClick, id } ; un chevron à droite.
 function uiLinkRow(o) {
     const row = uiNode('button', 'ui-row is-link');
