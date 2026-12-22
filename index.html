@@ -1833,7 +1833,10 @@
     <!-- ÉCRAN : TÉHILIM DU JOUR (contenu construit par js/app/tehilim.js) -->
     <div id="screen-tehilim" class="list-screen hidden">
         <button class="back-btn" onclick="tehilimBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
-        <h2 class="header-title" data-i18n="tehilim.title">Téhilim du jour</h2>
+        <div class="sd-topbtns">
+            <button type="button" class="sd-read-aa" id="tehilim-display" aria-haspopup="dialog" aria-label="Réglages de la lecture" data-i18n-attr="aria-label:tehilim.display" onclick="tehilimOpenDisplay()">Aa</button>
+        </div>
+        <h2 class="header-title teh-head"><span data-i18n="tehilim.title">Téhilim du jour</span><small id="tehilim-sub"></small></h2>
         <div id="tehilim-body" class="omer-body han-body"></div>
     </div>
 

@@ -19219,25 +19219,22 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 
 /* Téhilim du jour (écran dédié, js/app/tehilim.js) : présentation de la maquette v2 — carte beige à bordure dorée,
    étiquette dorée en majuscules, hébreu large, phonétique italique olive, français gris foncé.
-   Les boutons Phonétique / Traduction réutilisent .han-toggle (Hanouka) ; seuls les masquages propres à cet écran sont redéfinis. */
+   Les réglages (texte, découpage, jour) sont dans la feuille « Aa » (.sd-sheet, css/siddur.css). */
 .teh-hide-tr .teh-tr, .teh-hide-fr .teh-fr { display: none; }
-.teh-subrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.teh-plan { margin: 0 0 10px; }
+.list-screen > .header-title.teh-head:not(.sr-only):not(#zm-title):not(#sd-title) { flex-direction: column; align-items: flex-start; justify-content: center; padding-right: 54px; }
+.teh-head small { font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--muted-text); }
+.teh-day-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; text-align: center; line-height: 1.3; }
+.teh-day-text b { font-weight: 700; }
+.teh-day-text small { font-size: 13px; font-weight: 400; color: var(--muted-text); }
 .teh-day-arrow { flex: 0 0 auto; width: 40px; height: 44px; margin: -4px -8px; padding: 0; border: none; background: transparent; color: var(--accent); font-size: 24px; font-weight: 700; line-height: 1; }
 .teh-day-arrow:disabled { opacity: .35; }
-.teh-sub { flex: 1 1 auto; min-width: 0; color: var(--muted-text); font-size: 13px; line-height: 1.3; margin: 0; }
-.teh-range { flex: 0 0 auto; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-.teh-seg { display: flex; margin: 12px 0 0; border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; background: var(--surface); }
-.teh-seg-btn { flex: 1; padding: 9px 4px; border: none; background: transparent; color: var(--accent); font-weight: 700; font-size: 13px; }
+.teh-seg { display: flex; margin: 0; border: 1px solid var(--border-soft); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.teh-seg-btn { flex: 1; min-height: 44px; padding: 9px 4px; border: none; background: transparent; color: var(--accent); font-weight: 700; font-size: 13px; }
 .teh-seg-btn.active { background: var(--accent); color: #fff; }
-.teh-tabs { display: flex; gap: 6px; margin-top: 10px; }
+.teh-tabs { display: flex; gap: 6px; }
 .teh-tab { flex: 1; padding: 9px 4px; border-radius: 999px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--accent); font-weight: 700; font-size: 13px; }
 .teh-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.teh-progress { margin-top: 12px; }
-.teh-bar { height: 6px; background: #dde3ec; border-radius: 99px; overflow: hidden; }
-.teh-fill { height: 100%; background: #d4a017; }
-.teh-proglabel { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted-text); margin-top: 6px; }
-.teh-sec { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.teh-sec { display: flex; flex-direction: column; gap: 12px; }
 .teh-card { background: var(--surface); border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
 .teh-card.teh-gold { border: 1px solid #e6c87a; background: #fffaf0; }
 .teh-label { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a6d00; font-weight: 800; }

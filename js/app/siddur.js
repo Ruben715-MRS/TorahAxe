@@ -653,7 +653,8 @@ function sdCloseSheet(animate) {
     setTimeout(done, 400);
 }
 
-function sdSheet(title, build) {
+// `host` : l'écran qui porte la feuille (le Siddour par défaut ; aussi les Téhilim du jour).
+function sdSheet(title, build, host) {
     sdLookupClose();
     // Une feuille déjà ouverte (un autre jour de Hanouka, un autre onglet…) change de contenu sur place : pas de nouvelle montée.
     const renew = !!sdSheetEl && sdSheetEl.isConnected && !sdSheetEl.classList.contains('is-closing');
@@ -680,7 +681,7 @@ function sdSheet(title, build) {
     build(content);
     sheet.appendChild(content);
     scrim.appendChild(sheet);
-    toolEl('screen-tool-siddur').appendChild(scrim);
+    (host || toolEl('screen-tool-siddur')).appendChild(scrim);
     sdSheetEl = scrim;
     close.focus();
 }
