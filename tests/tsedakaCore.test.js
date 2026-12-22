@@ -94,3 +94,55 @@ test('le branchement : la carte remplace le Kotel, qui reste accessible ailleurs
     assert.match(read('js/app/shortcuts.js'), /id === 'kotel'/);
     assert.doesNotMatch(read('js/app/tsedaka.js') + read('js/tsedakaCore.js'), /innerHTML/);
 });
+
+test('la boîte : pièces, reprise, limites', () => {
+    let b = T.normalizeBox(null);
+    assert.deepEqual(b, { total: 0, count: 0, since: '', coins: [] });
+    b = T.addCoin(b, 10, '2026-12-03');
+    b = T.addCoin(b, 200, '2026-12-05');
+    assert.deepEqual(b, { total: 210, count: 2, since: '2026-12-03', coins: [10, 200] });
+    assert.deepEqual(T.takeCoin(b), { total: 10, count: 1, since: '2026-12-03', coins: [10] });
+    assert.equal(T.takeCoin(T.takeCoin(b)).since, '', 'boîte vide : la date repart avec la prochaine pièce');
+    assert.equal(T.takeCoin(T.normalizeBox(null)).total, 0);
+    for (let i = 0; i < 100; i++) b = T.addCoin(b, 5, '2026-12-06');
+    assert.deepEqual([b.total, b.count, b.coins.length], [710, 102, T.BOX_SHOWN], 'le total garde les pièces qu\'on ne dessine plus');
+    assert.deepEqual(T.normalizeBox(JSON.parse(JSON.stringify(b))), b);
+    [3, 'x', { total: -1 }, { total: 1.5 }, { total: 'a' }].forEach(x => assert.equal(T.normalizeBox(x).total, 0));
+    assert.deepEqual(T.normalizeBox({ total: 50, coins: [100, 'x', null] }).coins, [], 'des pièces qui dépassent le total : abîmées');
+});
+
+test('vider la boîte : le don entre au carnet, dans le maasser ou à part, et le reste demeure', () => {
+    const book = () => T.normalize({ months: { '2026-12': { in: { salaire: 100000 } } }, box: { total: 1840, count: 3, since: '2026-12-03', coins: [1000, 500, 200] } });
+    const all = T.giveBox(book(), { id: '1', day: '2026-12-22', amount: 1840, to: 'x' });
+    assert.equal(all.box.total, 0);
+    assert.equal(T.compute(all.months['2026-12']).left, 10000 - 1840);
+    const off = T.normalize(JSON.parse(JSON.stringify(T.giveBox(book(), { id: '1', day: '2026-12-22', amount: 1840, to: '', off: true }))));
+    assert.equal(off.months['2026-12'].gifts[0].off, true);
+    assert.equal(T.compute(off.months['2026-12']).left, 10000, 'hors maasser');
+    const part = T.giveBox(book(), { id: '1', day: '2026-12-22', amount: 1000, to: '' });
+    assert.deepEqual([part.box.total, part.box.coins], [840, [500, 200, 100, 20, 20]]);
+    assert.equal(T.giveBox(book(), { id: '1', day: '2027-01-02', amount: 5000, to: '' }).box.total, 0, 'donner plus que la boîte');
+    assert.equal(T.normalize({ months: {} }).box.total, 0, 'un carnet d\'avant la boîte');
+});
+
+test('les pièces de chaque monnaie', () => {
+    T.CURRENCIES.forEach(([code]) => {
+        const c = T.coins(code);
+        assert.equal(c.length, 8, code);
+        assert.deepEqual(c.map(x => x.value), c.map(x => x.value).sort((a, b) => a - b), code);
+        assert.equal(T.quickCoins(code).length, 5, code);
+        assert.ok(T.quickCoins(code).every(x => !x.note), code);
+    });
+    assert.deepEqual(T.coins('EUR').map(c => c.label), ['5 c', '10 c', '20 c', '50 c', '1 €', '2 €', '5 €', '10 €'].map(s => s.replace(' ', '\u00a0')));
+});
+
+test('la boîte s\'ouvre du Siddour et de l\'étoile', () => {
+    const siddur = read('js/app/siddur.js');
+    assert.match(siddur, /sdAddTsedaka\(content\)/);
+    assert.match(siddur, /tsOpenBoxSheet\(done\)/);
+    const rubric = new RegExp(siddur.match(/const SD_COINS_RUBRIC = \/(.*)\/;/)[1]);
+    assert.match(read('data/siddur/chacharit-pessoukei.json'), rubric, 'la consigne est toujours dans le texte');
+    assert.match(siddur.match(/'כשיאמר "בכל" [^']*': '((?:[^'\\]|\\.)*)'/)[1], rubric, 'et dans sa traduction');
+    assert.match(read('js/app/home.js'), /tsedaka: \{.*exLive: \(\) => tsBoxCaption\(\)/);
+    assert.match(read('js/app/tsedaka.js'), /scPinSlot\(pin, 'tsedaka'\)/);
+});

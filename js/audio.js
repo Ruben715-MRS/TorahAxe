@@ -86,6 +86,14 @@ function playNote(ctx, freq, startTime, duration, opts = {}) {
     osc.stop(startTime + duration + 0.04);
 }
 
+// Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.
+function playCoinSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.3;   // à l'arrivée de la pièce
+    [[2637, 0, 0.05], [3951, 0.012, 0.035], [2960, 0.1, 0.025]].forEach(n => playNote(ctx, n[0], now + n[1], 0.22, { type: 'triangle', volume: n[2], attack: 0.003 }));
+}
+
 function playCardSlideSound() {
     const ctx = getAudioCtx();
     if (!ctx) return;

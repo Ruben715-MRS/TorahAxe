@@ -607,3 +607,9 @@
 :root[data-theme="dark"] .hl-btn { border-color: var(--accent-soft); color: var(--accent-light); }
 :root[data-theme="dark"] .hl-btn.is-main { background: var(--accent-soft); color: #0b1220; }
 .hl-btn:focus-visible, .hl-now:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }
+
+/* Le bouton de la boîte de tsédaka : sous la consigne « trois pièces à la tsédaka », et à la fin d'un office de semaine (js/app/siddur.js, sdAddTsedaka). */
+.sd-tsedaka-btn { display: block; min-height: 44px; margin: 6px 0 10px; margin-right: auto; padding: 0 20px; border: 0; border-radius: 9999px; background: var(--primary-blue); color: #fff; font: 700 15px/1.2 Inter, sans-serif; cursor: pointer; }
+:root[data-theme="dark"] .sd-tsedaka-btn:not(.is-end) { background: var(--accent-soft); color: #0b1220; }
+.sd-tsedaka-btn.is-end { width: 100%; margin: 24px 0 8px; min-height: 48px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); }
+.sd-tsedaka-btn:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; }

@@ -473,7 +473,7 @@ function fbSet(key, on) {
 }
 function fbRender(body) {
     if (typeof appSettings === 'undefined') return;
-    [['sound', 'Sons', 'Les petits sons des jeux (frise, roue…).'], ['haptics', 'Vibrations', 'Le retour tactile des jeux et du Kotel.']].forEach(function (d) {
+    [['sound', 'Sons', 'Les petits sons des jeux (frise, roue…) et de la boîte de tsédaka.'], ['haptics', 'Vibrations', 'Le retour tactile des jeux, du Kotel et de la boîte de tsédaka.']].forEach(function (d) {
         const on = appSettings[d[0]] !== false;
         const seg = document.createElement('div');
         seg.className = 'segmented';
