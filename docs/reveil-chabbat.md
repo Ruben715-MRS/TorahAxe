@@ -4,6 +4,7 @@ Banc d'essai, dans les versions de **débogage** seulement (absent de l'App Stor
 Écran : Réglages › Lieu et rappels › « Réveil de Chabbat (essai) » (`js/app/wake-alarm.js`).
 
 - iPhone : `ios/App/App/WakeTestPlugin.swift`, sous `#if DEBUG` ; à lancer depuis Xcode 26.1 ou plus récent (AlarmKit).
+  **Product › Scheme › Edit Scheme… › Run › Info › Build Configuration : Debug** (en Release, l'essai est absent), à remettre sur Release ensuite.
 - Android : `android/app/src/debug/` ; `npm run android:debug`.
 - Sonnerie : `scripts/build_wake_sound.js`.
 
