@@ -39,8 +39,6 @@
 	<string>public.app-category.reference</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSAlarmKitUsageDescription</key>
-	<string>TorahAxe programme le réveil que vous choisissez pour Chabbat et Yom Tov.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>TorahAxe ajoute les fêtes, jeûnes, Chabbat et dates que vous choisissez dans un calendrier « TorahAxe » de votre app Calendrier. Seul ce calendrier est lu ou modifié ; rien n'est envoyé hors de votre appareil.</string>
 	<key>NSCalendarsUsageDescription</key>
