@@ -1352,6 +1352,17 @@ function sdUpdateReadBar() {
     const found = sdFindSection(id);
     const name = toolEl('sd-read-name'), sub = toolEl('sd-read-sub');
     if (!found || !name || !sub) return;
+    const outline = sdOutline();
+    if (outline) {
+        // la partie du texte qu'on lit : son nom, et son rang
+        let at = 0;
+        outline.forEach((p, k) => { const h = document.getElementById('sd-out-' + p.at); if (h && h.getBoundingClientRect().top <= limit + 8) at = k; });
+        name.textContent = outline[at].fr;
+        sub.textContent = sdCleanTitle(found.section.fr).replace(/\s*\([^)]*\)\s*$/, '') + ' · ' + (at + 1) + ' sur ' + outline.length;
+        const nav = toolEl('sd-parts'), cur = String(outline[at].at);
+        if (nav && nav.dataset.cur !== cur) { nav.dataset.cur = cur; sdShowPart(nav, cur); }
+        return;
+    }
     name.textContent = found.section.fr;
     if (sdView.ids.length > 1) sub.textContent = sdView.title + ' · ' + (sdTabIds().indexOf(id) + 1) + ' sur ' + sdTabIds().length;
     else {
@@ -1370,8 +1381,19 @@ function sdSingleParts(found) {
     return SiddurCore.partsFor(found.section.id, sdView.rayon && sdView.rayon.ids, found.group.sections, sid => { const f = sdFindSection(sid); return f ? { fr: f.section.fr, he: f.section.he } : null; });
 }
 function sdInRayon(found) { return !!(sdView.rayon && sdView.rayon.ids.indexOf(found.section.id) !== -1 && sdView.rayon.ids.length > 1); }
+// Un long texte lu seul (Séli'hot séfarades) : ses parties, d'après les titres posés dans le texte (js/siddurOutlineData.js) ; null pour les autres.
+let sdOutlineOpen = null;
+function sdOutline() {
+    return sdView.ids.length === 1 && sdOutlineOpen && sdOutlineOpen.id === sdView.ids[0] && sdOutlineOpen.parts.length ? sdOutlineOpen.parts : null;
+}
+function sdOutlineGo(at) {
+    const target = document.getElementById('sd-out-' + at);
+    if (target) target.scrollIntoView({ block: 'start' });
+}
 function sdPartsList() {
     if (!sdIndex) return null;
+    if (sdOutline()) return sdOutline().map(p => ({ id: String(p.at), fr: p.fr }));
+    if (sdView.ids.length === 1 && SiddurOutline.has(sdView.ids[0])) return null;      // pas encore chargé
     if (sdView.ids.length > 1) return sdTabIds().map(id => { const f = sdFindSection(id); return { id, fr: f ? f.section.fr : id }; });
     const found = sdFindSection(sdView.ids[0]);
     if (!found || found.group.id === 'zemirot-chabbat') return null;
@@ -1384,14 +1406,17 @@ function sdPartsNav() {
     const nav = sdEl('nav', 'sd-parts');
     nav.id = 'sd-parts';
     nav.setAttribute('aria-label', 'Parties de l\'office');
-    const multi = sdView.ids.length > 1;
+    const outline = !!sdOutline();
+    const multi = outline || sdView.ids.length > 1;
+    if (outline) nav.setAttribute('aria-label', 'Parties du texte');
     list.forEach(it => {
         const b = sdEl('button', 'sd-part', sdShortName(it.fr));
         b.type = 'button';
         b.dataset.id = it.id;
         if (!multi && it.id === sdView.ids[0]) b.setAttribute('aria-current', 'true');
         b.onclick = () => {
-            if (multi) { const target = document.getElementById('sd-sec-' + it.id); if (target) target.scrollIntoView({ block: 'start' }); }
+            if (outline) sdOutlineGo(it.id);
+            else if (multi) { const target = document.getElementById('sd-sec-' + it.id); if (target) target.scrollIntoView({ block: 'start' }); }
             else if (it.id !== sdView.ids[0]) sdOpen([it.id], it.fr, null, sdView.rayon);
         };
         nav.appendChild(b);
@@ -2199,6 +2224,20 @@ function sdOpenToc() {
     const found = sdFindSection(sdView.ids[0]);
     if (single && found && found.group.id === 'zemirot-chabbat') { sdOpenZemirot(found.section.tab || 'soir', found.section.id); return; }
     const current = toolEl('sd-read-name') ? toolEl('sd-read-name').textContent : '';
+    const outline = sdOutline();
+    if (outline) {
+        sdSheet(sdShortName(found ? found.section.fr : sdView.title), (body) => {
+            const list = sdEl('div', 'home-rows sd-outline');
+            outline.forEach(p => {
+                const isCurrent = p.fr === current;
+                const b = sdRowButton({ he: p.he, title: p.fr, desc: [p.note, isCurrent ? 'En cours de lecture' : ''].filter(Boolean).join(' · ') }, () => { sdCloseSheet(); sdOutlineGo(p.at); });
+                if (isCurrent) b.setAttribute('aria-current', 'true');
+                list.appendChild(b);
+            });
+            body.appendChild(list);
+        });
+        return;
+    }
     sdSheet(single && found ? (sdInRayon(found) ? sdView.rayon.title : sdCleanTitle(found.group.fr)) : sdView.title, (body) => {
         const list = sdEl('div', 'home-rows');
         let items;
@@ -4722,10 +4761,23 @@ function sdRenderSection(section) {
     let i = 0;
     // Le Chéma (séfarade) : la longue consigne d'intention est remplacée par un dépliant de halakha, à la même place.
     const chemaAt = sdRite() === 'sefarade' && typeof SiddurHalakhaData !== 'undefined' && /^(arvit-chema|chabbat-arvit-chema|chabbat-ch-chema|chacharit-chema)$/.test(section.id) ? bares.findIndex(b => /^יאמר הקריאת שמע באימה/.test(b)) : -1;
+    const outline = SiddurOutline.of(section.id, section.segments), outlineAt = {};
+    outline.forEach(p => { outlineAt[p.at] = p; });
+    if (outline.length) sdOutlineOpen = { id: section.id, parts: [] };       // rempli à mesure que les titres sont posés
     while (i < trees.length) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil
+        const part = outlineAt[i];
+        if (part) {
+            const h = sdEl('h4', 'sd-sec-head sd-out-head');
+            h.id = 'sd-out-' + part.at;
+            const name = sdEl('span', '', part.fr);
+            if (part.note) name.appendChild(sdEl('small', '', part.note));
+            h.appendChild(name);
+            out.appendChild(h);
+            sdOutlineOpen.parts.push(part);
+        }
         if (i === dreamAt) { dreamAt = -1; out.appendChild(sdDreamBlock()); }
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl && tahanFirst && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }
