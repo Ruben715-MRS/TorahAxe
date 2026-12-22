@@ -306,7 +306,7 @@
 יוֹחָנָן|Yohanan|nom propre|Yohanan|Rabbi Yohanan, grand Sage d’Israël de l’époque de la Guémara.
 שִׁמְעוֹן|Chimon|nom propre|Chimon|Rabbi Chimon (bar Yohaï), Sage de la Michna, sauf autre précision.
 רָבָא|Rava|nom propre|Rava|Sage de Babylonie, contradicteur habituel d’Abbayé.
-רַבָּה|Rabba|nom propre|Rabba|Sage de Babylonie (Rabba bar Nahmani), maître d’Abbayé et de Rava. Aussi l’adjectif « grande ».
+רַבָּה|Rabba|nom propre|Rabba|Sage de Babylonie (Rabba bar Nahmani). Abbayé et Rava, enfants, étudiaient devant lui (Berakhot 48a). Aussi l’adjectif « grande ».
 אַבָּיֵי|Abbayé|nom propre|Abbayé|Sage de Babylonie, contradicteur habituel de Rava.
 אֱלִיעֶזֶר|Eliézer|nom propre|Eliézer|Rabbi Eliézer (ben Hyrcanos), Sage de la Michna, sauf autre précision.
 אֶלְעָזָר|Elazar|nom propre|Elazar|Nom de plusieurs Sages de la Michna et de la Guémara.
@@ -715,7 +715,7 @@
 יְשַׁלֵּם|yechalèm|verbe|il paiera
 הוֹשַׁעְיָא|Hochaya|nom propre|Hochaya
 חִיצוֹן|hitson|adjectif|extérieur
-מִינִין|minin|nom|espèces / hérétiques
+מִינִין|minin|nom|espèces / hérétiques, sectaires
 מִינוֹ|mino|nom|son espèce|מִין בְּמִינוֹ : une espèce mêlée à la même espèce.
 נִיכָּר|nikar|adjectif|reconnaissable
 מְפוֹרָשׁ|meforach|adjectif|explicite, détaillé
@@ -1119,7 +1119,7 @@
 טוֹבִיָּה|Toviya|nom propre|Toviya
 אֲחוֹתָהּ|ahota|nom|sa sœur
 אֵיזִיל|èzil|verbe|j’irai
-מַחְסֵיָא|Mahassya|nom propre|Mahassya|מָתָא מַחְסֵיָא : Mata Mehassya, ville de Babylonie, près de Soura.
+מַחְסֵיָא|Mahassya|nom propre|Mahassya|מָתָא מַחְסֵיָא : Mata Mahassya, ville de Babylonie, près de Soura.
 רְחָבָה|rehava|adjectif|large
 רָחָב|rahav|adjectif|large
 דַּיָּינִין|dayanin|nom|juges
@@ -2727,7 +2727,7 @@
 שְׁלִיחוּתַיְיהוּ|chelihoutayehou|nom|leur mission|שְׁלִיחוּתַיְיהוּ קָא עָבְדִינַן : nous agissons en leur nom.
 הַלְוֵינִי|halvèni|verbe|prête-moi !
 הִלְוִיתַנִי|hilvitani|verbe|tu m’as prêté
-מוּמָר|moumar|nom|renégat, transgresseur habituel / échangé, mis à la place (offrande)
+מוּמָר|moumar|nom|transgresseur habituel, renégat / échangé, mis à la place (offrande)
 סְחִיטָה|sehita|nom|fait de presser, d’essorer
 אַגּוּמְרֵי|agoumrè|expression|sur des braises
 אוֹנְסוֹ|onso|nom|son cas de force majeure
@@ -2993,7 +2993,7 @@
 מָן|man|nom|manne / qui ?
 שִׁשִּׁית|chichit|nombre|sixième
 נַעֲלוֹ|naalo|nom|sa chaussure
-מִינִים|minim|nom|espèces / hérétiques
+מִינִים|minim|nom|espèces / hérétiques, sectaires
 רֶחֶם|rèhèm|nom|matrice, utérus
 נֶתֶר|nètèr|nom|natron (sorte de savon)
 גַּרְגֶּרֶת|garguèret|nom|trachée
@@ -3162,7 +3162,7 @@
 נְבָרֵךְ|nevarèkh|verbe|bénissons
 לְהַבְחִין הִבְחִין|lehavhin|verbe|distinguer, discerner
 עִיכּוּל|ikoul|nom|digestion / fait d’être consumé
-אִיצְטְבָא|itsteva|nom|banc, plate-forme, portique
+אִיצְטְבָא|itsteva|nom|plate-forme, banc de pierre / portique
 מִינַּסְבָא|minasva|verbe|elle se marie (araméen)
 יְלִיד|yelid|nom|né de, natif|יְלִיד בַּיִת : esclave né dans la maison.
 יְבִיאֶנּוּ|yevièno|verbe|il l’apportera
@@ -3767,7 +3767,7 @@
 נִתְנַבְּאוּ|nitnabeou|verbe|ils ont prophétisé
 יֹשְׁבֵי|yochvè|nom|habitants de
 מַמְטֵי|mamtè|verbe|il fait parvenir, il apporte (araméen)
-דְּרָרָא|derara|nom|enjeu, lien (araméen)|דְּרָרָא דְמָמוֹנָא : un enjeu financier réel.
+דְּרָרָא|derara|nom|enjeu, lien (araméen)|דְּרָרָא דְמָמוֹנָא : un enjeu financier réel, le risque d’une perte injuste.
 רַבְנָא|Ravna|nom propre|Ravna (titre, « notre maître »)
 אִיַּיקַּר|iyakar|verbe|il a renchéri, il est devenu cher (araméen)
 פְּקוּעָה|pekoua|adjectif|(bête) ouverte|בֶּן פְּקוּעָה : petit trouvé vivant dans une bête abattue.
@@ -3920,7 +3920,7 @@
 שַׁרְיָין|charyan|verbe|elles sont permises (araméen)
 רִבּוּיָא|ribouya|nom|inclusion, ajout (araméen)
 לֵיתוֹ|lèto|verbe|qu’ils viennent (araméen)
-אֲרַמִּית|aramit|adjectif|araméenne, non-juive / en araméen
+אֲרַמִּית|aramit|adjectif|non-juive, araméenne / en araméen
 יִקְנוּ|yiknou|verbe|ils acquerront
 אַחֵינוּ|ahènou|nom|nos frères
 הֶיקֵּישָׁא|hèkècha|nom|rapprochement (de deux sujets du verset) (araméen)
@@ -3932,7 +3932,7 @@
 גָּזְרִי|gazri|verbe|ils décrètent (araméen)
 חַכִּים|hakim|adjectif|sage (araméen)
 טָעַן|taan|verbe|il a plaidé / il a chargé
-רִיכְבָּא|rikhba|nom|rangée de palmiers entrelacés (araméen)
+רִיכְבָּא|rikhba|nom|rangée de palmiers entrelacés, greffés l’un sur l’autre (araméen)
 נֶאֶנְסוּ|nèènsou|verbe|ils ont été victimes d’un cas de force majeure
 שְׂפָתֶיךָ|sefatèkha|nom|tes lèvres
 קָנָהוּ|kanahou|verbe|il l’a acheté, il l’a acquis
@@ -4039,7 +4039,7 @@
 חׇפְשִׁי|hofchi|adjectif|libre
 וְיַצִּיב יַצִּיב|(ve)yatsiv|adjectif|(et) ferme, établi
 חַמֵּי|hamè|nom|eaux chaudes de|חַמֵּי טְבֶרְיָה : les sources chaudes de Tibériade.
-לּוּל לוּל|loul|nom|lucarne d’escalier, puits (dans un étage) / poulailler
+לּוּל לוּל|loul|nom|lucarne d’escalier, ouverture (dans un étage) / creux dans le sol (près de l’autel) / poulailler
 מוּנָא|Mouna|nom propre|Rabbi Mouna (Mana)
 מִתְקַיְּימִין|mitkayemin|verbe|ils s’accomplissent, ils subsistent
 שְׁלָלָהּ|chelala|nom|son butin
@@ -4391,7 +4391,7 @@
 אִישְׁתְּרִי אִישְׁתְּרַי|ichteri|verbe|il a été permis (araméen)
 עִילָּאֵי|ilaè|adjectif|supérieurs, d’en haut (araméen)
 מְכוּסָּה|mekhoussa|adjectif|couverte
-כֵּיפֵי|kèfè|nom|pierres, rochers / boucles d’oreilles, anneaux / arches d’un pont (araméen)
+כֵּיפֵי|kèfè|nom|pierres, rochers / boucles d’oreilles, anneaux / arches d’un pont (araméen)|כֵּיפֵי דְעַכּוֹ : les coraux d’Acre ou, selon un autre avis, ses rochers (Rachi, Ketoubot 112a).
 בְּעוֹדָן|beodan|expression|tant qu’ils sont encore
 עוֹדָהּ|oda|expression|elle est encore
 עוֹדָן|odan|expression|ils sont encore
@@ -4472,7 +4472,7 @@
 וְנִקָּה נִקָּה|(ve)nika|verbe|(et) il sera acquitté / il a nettoyé
 הָוְויָין|havyan|verbe|ils sont, elles sont (araméen)
 מִשְׁתַּבַּח|michtabah|verbe|il vante, il fait l’éloge (araméen)
-אַהֲלָא|ahala|nom|aloès ; plante à soude (araméen)
+אַהֲלָא|ahala|nom|plante à soude (pour laver) / aloès (araméen)
 בִּיסְנָא|Bisna|nom propre|Bisna
 חֲבִיל חָבִיל|havil|verbe|il endommage (araméen)
 פִּילֵי|pilè|nom|fentes, fissures (araméen)
@@ -4495,7 +4495,7 @@
 אַקְרַאי|akraï|expression|par hasard, occasionnel (araméen)
 לְכַוֵּין|lekhavèn|verbe|diriger, avoir l’intention
 עֲמוּקִּים|amoukim|adjectif|profonds
-פַּחִים|pahim|nom|pièges / fièvres|צִנִּים פַּחִים : le froid et la chaleur (dont l’homme doit se garder).
+פַּחִים|pahim|nom|pièges / fièvres|צִנִּים פַּחִים : le froid et la chaleur, dont l’homme doit se garder (Rachi, Ketoubot 30a) ; en Bava Metsia 107b, Rachi explique : un froid qui souffle.
 חֲלִילָה|halila|expression|loin de là !, quelle horreur !|חוֹזֵר חֲלִילָה : et ainsi de suite, en recommençant.
 יָשְׁבָה|yachva|verbe|elle s’est assise, elle est restée
 גִּירָא|guira|nom|flèche (araméen)
@@ -4526,10 +4526,10 @@
 אִיגַּרְתָּא|igarta|nom|lettre (araméen)
 כְּנָפֶיהָ|kenafèha|nom|ses ailes (à elle)
 כְּנָפָיו|kenafav|nom|ses ailes
-הַרְסָנָא|harsana|nom|petits poissons frits à la farine (araméen)|כָּסָא דְּהַרְסָנָא : un plat de poissons hachés.
-בַּרְקָא|barka|adjectif|éclair / blanc, brillant / taie sur l’œil (araméen)
+הַרְסָנָא|harsana|nom|friture de petits poissons à la farine (araméen)|כָּסָא דְּהַרְסָנָא : un plat de poissons hachés.
+בַּרְקָא|barka|adjectif|éclair / blanc, brillant / taie sur l’œil (araméen)|נִירָא בַּרְקָא : un fil blanc (Chabbat 67a).
 מַעֲמִידָהּ|maamida|verbe|il la place, il la maintient
-מַחְווֹנִיתָא|mahvonita|nom|(l’homme) qui indique les limites des champs (araméen)|בַּר מַחְווֹנִיתָא : employé qui sait à qui appartient chaque champ (Rachbam, Bava Batra 68a).
+מַחְווֹנִיתָא|mahvonita|nom|(l’homme) qui indique les limites des champs (araméen)|בַּר מַחְווֹנִיתָא : employé qui sait à qui appartient chaque champ (Rachbam, Bava Batra 68a). C’est l’explication de סַנְטֵר ; Rabbénou Hananel y voit le gardien de la ville.
 יָדֵינוּ|yadènou|nom|nos mains
 נִסְתַּלְּקָה|nistalka|verbe|elle a été enlevée, elle s’est retirée
 לְּחָיַיִם לְחָיַיִם|lehayayim|nom|mâchoires (part du cohen)
@@ -4746,7 +4746,7 @@
 זִבְחִי|zivhi|nom|mon sacrifice
 דַּי|daï|adverbe|assez, il suffit
 כְּדַי|kedaï|expression|afin de, assez pour / digne (qu’on s’appuie sur lui)
-בָּאוָת|baot|nom|chouette (parmi les oiseaux) / taupe (parmi les rampants)|Selon Rachi (‘Houlin 63a), pour le mot תִּנְשֶׁמֶת.
+בָּאוָת|baot|nom|chouette, oiseau qui crie la nuit (parmi les oiseaux) / taupe (parmi les rampants)|Selon Rachi (‘Houlin 63a), pour le mot תִּנְשֶׁמֶת.
 מִכְרָהּ|mikhra|nom|sa vente (à elle)
 שְׂעֹרִים|seorim|nom|orge
 זַכִּי|zaki|verbe|il a donné le droit, il a fait acquérir (araméen)
@@ -4957,7 +4957,7 @@
 הַנַּחַל|hanahal|nom|le torrent, la vallée
 חֲזָרַת|hazarat|nom|le retour de
 בְּצוּרַת|betsourat|expression|par la forme de|צוּרַת הַפֶּתַח : la « forme d’une porte ».
-כְּשׁוּתָא|kechouta|nom|cuscute ou houblon (plante à bière) (araméen)
+כְּשׁוּתָא|kechouta|nom|houblon (selon Rachi) / cuscute (araméen)|Plante à bière.
 בָּלוּל|baloul|adjectif|mélangé, pétri (avec l’huile)
 ` };
 });
