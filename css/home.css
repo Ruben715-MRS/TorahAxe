@@ -148,7 +148,7 @@ body > #screen-main {
     color: var(--muted-text);
 }
 
-/* --- Carte « À cette heure » --- */
+/* --- Carte « À cette heure » --- */
 .home-hero {
     background: var(--home-navy);
     color: var(--home-on-navy);
@@ -171,7 +171,7 @@ body > #screen-main {
 .home-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .home-hero-name { font-size: 30px; font-weight: 800; line-height: 1.1; }
 .home-hero-name.is-long { font-size: 23px; line-height: 1.2; }
-/* Le nom sur deux lignes (« Chaharit de » / « Roch 'Hodech », « שחרית של » / « ראש חודש ») : même taille en français et en hébreu, sans coupure dans une ligne. */
+/* Le nom sur deux lignes (« Chaharit de » / « Roch 'Hodech », « שחרית של » / « ראש חודש ») : même taille en français et en hébreu, sans coupure dans une ligne. */
 .home-hero-name.is-two, .home-hero-he.is-two { font-size: 24px; line-height: 1.25; white-space: nowrap; }
 .home-hero-he { font-family: var(--home-heb); font-size: 30px; font-weight: 700; direction: rtl; line-height: 1.1; }
 .home-hero-text { margin: 0; font-size: 14px; line-height: 1.45; opacity: 0.9; }
@@ -197,7 +197,7 @@ body > #screen-main {
     cursor: pointer;
 }
 .home-hero-btn:active { transform: scale(0.98); }
-/* La ligne des boutons de la carte principale : « Commencer » à gauche, « Tout le Siddour » à droite, de même largeur. */
+/* La ligne des boutons de la carte principale : « Commencer » à gauche, « Tout le Siddour » à droite, de même largeur. */
 .home-hero-btns { display: flex; gap: 8px; }
 .home-hero-candles { margin: 0; font-size: 14px; font-weight: 600; color: #f3d9a0; }
 /* Texte centré, marges latérales réduites ; si le libellé ne tient pas, il passe à la ligne au lieu de déborder à droite. */
@@ -261,7 +261,7 @@ body > #screen-main {
 
 /* --- Cartes d'information --- */
 .home-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.home-card-wide { grid-column: 1 / -1; }   /* une carte seule sur sa rangée (« À réviser ») */
+.home-card-wide { grid-column: 1 / -1; }   /* une carte seule sur sa rangée (« À réviser ») */
 .home-card {
     border: 1px solid var(--border-soft);
     background: var(--surface);
@@ -624,7 +624,7 @@ div.home-card:active { background: var(--surface); }
 .home-bhm-card small, .home-bhm-card .home-card-visual { color: #e2d6cb; }
 .home-bhm-card .bhm-ring .fast-ring-fill { stroke: #d9b98a; }
 
-/* --- Grands écrans (iPad) : la colonne s'élargit (--page-max) ; « Aujourd'hui » se range en colonnes (homeArrangeToday, js/app/home.js) ;
+/* --- Grands écrans (iPad) : la colonne s'élargit (--page-max) ; « Aujourd'hui » se range en colonnes (homeArrangeToday, js/app/home.js) ;
    dans Étude, Explorer et Jouer, les lignes deviennent des cartes en grille. --- */
 @media (min-width: 700px) {
     .home-pane { padding-inline: 36px; }
@@ -658,7 +658,7 @@ div.home-card:active { background: var(--surface); }
     .home-content:not(.is-today) .home-rows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* --- Onglet « Jouer » : une carte par jeu, avec un exemple de sa question (homeGameCards, homeGameExample, js/app/home.js). ---
+/* --- Onglet « Jouer » : une carte par jeu, avec un exemple de sa question (homeGameCards, homeGameExample, js/app/home.js). ---
    Chaque rayon a sa couleur (--gx) ; le fond des vignettes en est un mélange avec la surface, donc lisible en clair comme en sombre. */
 .home-games, .home-text, .home-minis { --gx: #2456a6; }
 .home-games { display: grid; gap: 10px; }
@@ -769,7 +769,7 @@ div.home-card:active { background: var(--surface); }
 /* Le bandeau d'Explorer arrive avec la frise : son titre et sa carte prennent place dans la colonne comme les autres blocs. */
 .home-season { display: contents; }
 
-/* Le Chemin : un bandeau bleu nuit, la progression en étoiles et « Continuer ». */
+/* Le Chemin : un bandeau bleu nuit, la progression en étoiles et « Continuer ». */
 .home-path-banner {
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 16px 18px;
     border: 0; border-radius: 20px; color: #fff; font: inherit; text-align: start; cursor: pointer;
@@ -830,7 +830,7 @@ div.home-card:active { background: var(--surface); }
 .chem-card .chem-fr { font-size: calc(16px * var(--reader-scale, 1)); line-height: 1.65; }
 .chem-card .chem-he { font-family: var(--home-heb); font-size: calc(20px * var(--reader-scale, 1)); line-height: 1.9; text-align: right; }
 .chem-credits { opacity: 0.8; }
-/* « À retenir » : l'idée du jour, en tête de la carte, avant le texte. */
+/* « À retenir » : l'idée du jour, en tête de la carte, avant le texte. */
 .chem-rest { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--selected-tint); color: var(--text); font-size: 14px; line-height: 1.45; }
 .chem-card .chem-key { border-inline-start: 3px solid var(--home-gold); padding: 8px 12px; border-radius: 0 8px 8px 0; background: rgba(184, 134, 11, 0.09); }
 .chem-read { align-self: flex-start; }
@@ -1053,7 +1053,7 @@ div.home-card:active { background: var(--surface); }
 .plan-durations { flex-wrap: wrap; }
 .plan-until { display: flex; align-items: center; gap: 10px; }
 .plan-until > span { flex: none; }
-/* Le champ prend le reste de la ligne : « Ou jusqu'au : » et le sélecteur restent côte à côte, même sur un petit écran. */
+/* Le champ prend le reste de la ligne : « Ou jusqu'au : » et le sélecteur restent côte à côte, même sur un petit écran. */
 .plan-until input[type="date"], .plan-until input[type="date"][data-empty="true"] { flex: 1 1 0; min-width: 0; }
 .plan-until input { min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border-color, rgba(0, 0, 0, 0.2)); background: var(--card-bg, #fff); color: inherit; font: inherit; }
 .plan-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
@@ -1071,7 +1071,7 @@ div.home-card:active { background: var(--surface); }
 .plan-siyoum-he { display: block; margin: 2px 0 0 1.4em; text-align: left; }
 
 /* === Mes raccourcis : la page de l'étoile (js/app/shortcuts.js) === */
-/* L'étoile est un bouton rond comme la loupe et les réglages : même couleur, même contour (le doré, dans l'app, veut dire « choisi »). */
+/* L'étoile est un bouton rond comme la loupe et les réglages : même couleur, même contour (le doré, dans l'app, veut dire « choisi »). */
 .sc-body { gap: 14px; }
 .sc-body .home-section-title { margin: 0; }
 .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 4px 0; }
@@ -1102,7 +1102,7 @@ div.home-card:active { background: var(--surface); }
 .sc-prayers { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
 .sc-note { margin: 0 4px; font-size: 13.5px; line-height: 1.45; color: var(--muted-text); }
 .sc-tip { margin: 18px 8px 0; font-size: 12.5px; line-height: 1.45; color: var(--muted-text); text-align: center; }
-/* La feuille « Modifier » : les raccourcis (monter, descendre, retirer), puis toutes les rubriques des onglets. */
+/* La feuille « Modifier » : les raccourcis (monter, descendre, retirer), puis toutes les rubriques des onglets. */
 .sc-edit-body { display: flex; flex-direction: column; }
 .sc-group { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 2px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-text); }
 .sc-group:first-child { margin-top: 2px; }
@@ -1122,7 +1122,7 @@ div.home-card:active { background: var(--surface); }
 /* L'appui long : les cartes ne déclenchent ni la sélection du texte ni le menu du système. */
 #home-content [data-entry] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
-/* --- Ma bar mitsva : le bandeau de « Mes raccourcis » et sa feuille (js/app/bar-mitsva.js) --- */
+/* --- Ma bar mitsva : le bandeau de « Mes raccourcis » et sa feuille (js/app/bar-mitsva.js) --- */
 .bm-slot:empty { display: none; }
 .bm-slot { margin: 0 0 14px; }
 .bm-banner .home-path-go { white-space: nowrap; }
@@ -1155,7 +1155,7 @@ div.home-card:active { background: var(--surface); }
 .bm-foot button { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .dates-bm-btn { width: 100%; margin: 6px 0 10px; }
 
-/* --- Les endroits précis : « ★ Ajouter … à mes raccourcis » dans les fenêtres de choix des lecteurs (js/app/shortcuts.js) --- */
+/* --- Les endroits précis : « ★ Ajouter … à mes raccourcis » dans les fenêtres de choix des lecteurs (js/app/shortcuts.js) --- */
 .sc-pin-slot:empty { display: none; }
 .sc-pin-slot { margin: 0 0 12px; }
 .sc-pin { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 14px; border: 1px dashed var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; text-align: start; cursor: pointer; }
@@ -1209,24 +1209,46 @@ div.home-card:active { background: var(--surface); }
 .quote-rem-time input[type=time] { min-height: 40px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; }
 .quote-rem-time .settings-link-btn { width: auto; min-height: 40px; padding: 0 14px; }
 
-/* === Le Choul'han Aroukh (js/app/choulhan.js) : les simanim, le Rema en couleur, la Michna Broura sous le se'if === */
+/* === Le Choul'han Aroukh (js/app/choulhan.js) : les simanim, le Rema à part, la Michna Broura sous le se'if === */
 .chl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin: 0 0 10px; }
 .chl-siman { min-height: 40px; padding: 6px 2px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
 .chl-siman:active { opacity: .7; }
 .chl-siman.is-current { border-color: var(--home-gold); color: var(--home-gold); }
 .chl-options { margin: 0 0 10px; }
-.chl-heb-n { display: inline-block; margin-left: 8px; unicode-bidi: isolate; font-family: var(--home-heb); color: var(--home-gold); }
-.chl-card .chl-seif { gap: 6px; margin-bottom: 10px; }
-.chl-card.has-rema .chl-rema { color: var(--home-gold); }
-.chl-mb-btn { align-self: flex-start; padding: 4px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: none; color: var(--muted-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.chl-mb-btn.is-open { border-color: var(--home-gold); color: var(--home-gold); }
-.chl-mb { margin: 2px 0 4px; padding: 4px 12px; border-right: 3px solid var(--home-gold); border-radius: 8px; background: rgba(150, 98, 26, 0.07); }
+.chl-options .ui-row[hidden] { display: none; }
+/* La page d'un siman : son titre, puis chaque se'if ; le texte du Mehaber sans fond, le Rema et la Michna Broura chacun dans son bloc. */
+.chl-card { --chl-mb: #8fb8f0; --chl-mb-bg: rgba(143, 184, 240, 0.1); --chl-on-gold: #1a1300; }
+:root:not([data-theme="dark"]) .chl-card { --chl-mb: #2f5f9e; --chl-mb-bg: rgba(47, 95, 158, 0.07); --chl-on-gold: #fff; }
+.chl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 4px 10px; border-bottom: 2px solid var(--home-gold); }
+.chl-head h3 { margin: 0; font-size: 20px; font-weight: 800; color: var(--text-dark); }
+.chl-heb-n { font-family: var(--home-heb); font-size: 22px; font-weight: 700; color: var(--home-gold); }
+.chl-card .chl-seif { gap: 8px; margin: 14px 0 0; }
+.chl-seif-head { display: flex; align-items: center; gap: 10px; }
+.chl-seif-head h4 { display: flex; flex: 1; align-items: center; gap: 10px; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); white-space: nowrap; }
+.chl-seif-head h4::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
+.chl-badge { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 4px; border-radius: 999px; background: var(--home-gold); color: var(--chl-on-gold); font-family: var(--home-heb); font-size: 17px; font-weight: 700; }
+.chl-text { display: flex; flex-direction: column; gap: 10px; }
+.chl-card .chl-text .chem-he { margin: 0; }
+.chl-card .chl-main { padding: 0 4px; }
+.chl-rema { direction: rtl; display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-right: 4px solid var(--border-soft); border-radius: 10px; }
+.chl-label { direction: ltr; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
+.chl-label-he { font-family: var(--home-heb); font-size: 16px; letter-spacing: 0; }
+.chl-card.has-rema .chl-rema { border-right-color: var(--home-gold); background: rgba(150, 98, 26, 0.09); }
+.chl-card.has-rema .chl-label { color: var(--home-gold); }
+.chl-src { font-size: 0.72em; color: var(--muted-text); }
+.chl-mb-btn { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; }
+.chl-mb-btn b { color: var(--chl-mb); }
+.chl-mb-btn small { font-size: 13px; font-weight: 600; color: var(--muted-text); }
+.chl-mb-btn small::after { content: ' ›'; }
+.chl-mb-btn[aria-expanded="true"] small::after { content: ' ⌄'; }
+.chl-mb { direction: rtl; padding: 2px 12px; border-right: 4px solid var(--chl-mb); border-radius: 10px; background: var(--chl-mb-bg); }
 .chl-mb[hidden] { display: none; }
-.chl-mb .chl-mb-text { margin: 6px 0; font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.8; }
-.chl-mb .chl-mb-text { font-family: var(--home-heb); text-align: right; }
+.chl-card .chl-mb .chl-mb-text { margin: 0; padding: 10px 0; font-family: var(--home-heb); font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.8; text-align: right; }
+.chl-mb .chl-mb-text + .chl-mb-text { border-top: 1px solid var(--border-soft); }
+.chl-mb-n { margin-left: 4px; color: var(--chl-mb); }
 
 
-/* Android : les dessins vectoriels (SVG) des cartes d'Explorer (et de Jouer) laissaient des « tuiles fantômes » au défilement : titre absent, boutons ronds
+/* Android : les dessins vectoriels (SVG) des cartes d'Explorer (et de Jouer) laissaient des « tuiles fantômes » au défilement : titre absent, boutons ronds
    recopiés au milieu de la page, cartes en double ou superposées. Mesuré sur l'émulateur Android (décembre 2026) : le défaut disparaît dès que ces SVG
    sont masqués, et aussi quand chacun a sa propre couche de rendu (will-change) ; retirer les flous d'arrière-plan ou les ombres n'y
    changeait rien. Chaque dessin a donc sa couche, sur Android seulement (classe posée par index.html) : l'apparence ne change pas. */

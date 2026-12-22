@@ -12,11 +12,11 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Touchez un mot de la Bible : analyse grammaticale et traduction. Sources cliquables, Talmud en page classique, jeûnes détaillés. Siddour, Zmanim, jeux.
+Nouveau : Choul'han Aroukh avec Michna Broura, Talmud de Jérusalem, Midrach, carte Tsédaka, jeux redessinés. Siddour, Zmanim et étude réunis.
 
 ## Description (4 000)
 
-TorahAxe réunit dans une seule application tout ce qu'il faut pour vivre et étudier au quotidien : le Siddour, les horaires de votre lieu, les textes avec leurs commentaires, le calendrier, et des jeux pour apprendre en s'amusant.
+TorahAxe réunit dans une seule application tout ce qu'il faut pour vivre et étudier au quotidien : le Siddour, les horaires de votre lieu, les textes avec leurs commentaires, une bibliothèque, le calendrier, des outils variés et des jeux pour apprendre en s'amusant.
 
 AUJOURD'HUI
 • La prière du moment : l'application sait quel office dire, et s'il y a Tahanoun, Hallel ou un ajout du jour.
@@ -26,18 +26,25 @@ AUJOURD'HUI
 
 LE SIDDOUR
 • Séfarade (Edot haMizra'h), ashkénaze ou 'Habad, selon votre rite.
-• Chaharit, Minha, Arvit, Chabbat et fêtes, Birkat haMazon, bénédictions, compte de l'Omer, avec la traduction française.
+• Chaharit, Minha, Arvit, Chabbat et fêtes, Birkat haMazon, bénédictions, compte de l'Omer, avec traduction française (complétée surtout en rite séfarade).
 • Voyelles et sons particuliers mis en évidence, choix de la police, défilement automatique.
 
 LES TEXTES
 • Le Tikkoun : le rouleau de la Torah, paracha après paracha.
-• Le Tanakh, verset par verset, avec les commentaires et le Targoum Onkelos.
+• Le Tanakh : Chné Mikra, Onkelos et 13 commentateurs, de Rachi au Malbim.
 • La Michna : les 63 traités, avec Rambam, Bartenura, Tosafot Yom Tov…
-• Le Talmud : les 37 traités de la Guémara, avec Rachi et Tossafot.
+• Le Talmud : les 37 traités de la Guémara, avec Rachi et Tossafot, et la page comme dans l'imprimé pour une partie de Berakhot et Chabbat.
+• Touchez un mot pour son sens et son analyse.
 • Les lectures des fêtes, des jeûnes et des Chabbatot spéciaux.
+
+LA BIBLIOTHÈQUE
+• Le Choul'han Aroukh avec le Rema et la Michna Broura.
+• Le Talmud de Jérusalem, Midrach Rabba, Tan'houma.
+• Michné Torah, Zohar, Tanya, 'Hinoukh, Messilat Yécharim, Kouzari, Néfech Ha'Haïm, Likouté Moharan…
 
 COMPRENDRE ET EXPLORER
 • Les 613 commandements avec leurs sources, les bénédictions de 605 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
+• La Tsédaka : calcul du maasser et carnet des dons.
 • Le calendrier hébraïque : convertir une date, les fêtes de l'année, la règle du calendrier.
 • Les Sages de Moïse à nos jours, la Hassidout, la généalogie biblique, la chronologie, sept cartes du Levant biblique, le Michkan et le Temple.
 • Les tombeaux et hilloulot de 250 grands maîtres, sur un planisphère.
@@ -46,18 +53,63 @@ COMPRENDRE ET EXPLORER
 
 LE CHEMIN ET LES JEUX
 • Le Chemin : un parcours guidé dans l'ordre de la vie juive. Les fondations, puis la journée, Chabbat, l'année et la maison. Chaque réponse est expliquée, avec sa source.
-• 18 jeux : quiz de la paracha, verset en désordre, Qui suis-je ?, Mitsva express, la roue des fêtes, Sur la carte, Pur ou impur ?, Quelle bénédiction ?…
+• 19 jeux, seul ou à plusieurs : quiz de la paracha, verset en désordre, Qui suis-je ?, Mitsva express, la roue des fêtes, Sur la carte, Pur ou impur ?, Quelle bénédiction ?…
 • Un défi chaque jour, des révisions au bon moment, une série de jours et des badges.
 • Des frises et de longs récits d'histoire : Bar Kokhba, l'expulsion d'Espagne, l'affaire Dreyfus, la création de l'État d'Israël.
 
 WIDGETS
-Sur l'écran d'accueil et l'écran verrouillé : la date hébraïque et la paracha, le prochain horaire, les Zmanim du jour, Chabbat et fêtes, l'étude du jour, le compte de l'Omer, vos dates personnelles, les hilloulot et les fêtes à venir.
+Sur l'écran d'accueil et l'écran verrouillé : la date hébraïque et la paracha, le prochain horaire, les Zmanim du jour, Chabbat et fêtes, l'étude du jour, le compte de l'Omer, vos dates personnelles, les hilloulot, les fêtes à venir et la citation du jour.
 
 DATES PERSONNELLES
 Hazkarot, anniversaires hébraïques, bar et bat-mitsva : l'application calcule chaque année la date et vous le rappelle.
 
-VOS DONNÉES RESTENT CHEZ VOUS
-Pas de compte, pas de publicité, aucune collecte : tout est gardé sur votre appareil, et presque tout fonctionne sans connexion.
+VOS DONNÉES
+Pas de compte, pas de publicité, pas de suivi : vos réglages et vos dates restent sur votre appareil. L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
+
+TorahAxe est un outil d'étude et de pratique juive quotidienne. Pour une décision de halakha, consultez votre rav.
+
+## Version 4.2 (build 9)
+
+- Version : 4.2
+- Build : 9
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+
+## Quoi de neuf dans la version 4.2 (4 000)
+
+Nouveautés de la version 4.2
+
+Le Choul'han Aroukh
+• Les quatre parties, avec le Rema en couleur et la Michna Broura (simanim 1 à 697) reliée à chaque se'if.
+• Des titres et des blocs plus clairs, un réglage « Afficher le Rema » et des boutons A− / A+.
+• Les références citées dans l'application s'ouvrent d'un toucher.
+
+Une bibliothèque agrandie
+• Le Talmud de Jérusalem : 39 traités, en hébreu avec la traduction française de Schwab.
+• Un rayon Midrach : Midrach Rabba et Tan'houma, dont l'édition Buber.
+• Application plus légère : les livres et le Choul'han Aroukh se téléchargent à la demande (pack « Bibliothèque »).
+
+Explorer : la Tsédaka
+• Calcul du maasser, carnet des dons, questions et les huit degrés.
+
+Talmud et Michna
+• « Page (tsourat ha-daf) » : de nombreuses nouvelles pages de Berakhot et de Chabbat, disposées comme dans l'imprimé.
+• Touchez un mot : le sens simple s'affiche d'abord, avec un dictionnaire de la Guémara enrichi.
+• Michna : un nouveau glossaire de l'hébreu des Sages et bien moins de faux sens.
+
+Des jeux redessinés
+• Nouveaux écrans de réglage, de partie et de résultats.
+• À plusieurs sur le même téléphone : chaque joueur a sa couleur.
+
+Navigation et Tikkoun
+• Balayez de gauche à droite pour revenir en arrière.
+• Tikkoun : touchez le texte pour changer les voyelles (ou choisissez le bouton).
+• Tikkoun : ouverture plus rapide, barre de progression et lignes bien ajustées dès le premier affichage.
+
+Et aussi
+• Plus de boucles avec le bouton Retour entre deux écrans reliés.
+• Citations : la référence et le verset s'ouvrent d'un toucher.
+• Corrections et nombreuses améliorations.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
@@ -111,8 +163,6 @@ TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre r
 
 ## Notes pour l'équipe (à ne pas coller dans App Store Connect)
 
-- Dans la description, la rubrique WIDGETS mentionne encore « le prochain horaire », retiré en 4.1 : retirer ces trois mots.
-- Ajouter dans LES TEXTES : « Touchez un mot du Tanakh pour son analyse grammaticale. »
 - Notes de version : « Quoi de neuf » est limité à 4 000 caractères ; le texte ci-dessus en fait moins de 3 000.
 
 ## Quoi de neuf dans la version 3.1 (4 000)

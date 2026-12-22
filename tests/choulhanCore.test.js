@@ -55,3 +55,22 @@ test('les chiffres hébreux des simanim', () => {
     assert.strictEqual(C.hebrewNumber(250), 'רנ');
     assert.strictEqual(C.hebrewNumber(697), 'תרצז');
 });
+
+test('Choul\'han Aroukh : les blocs d\'un se\'if, avec et sans le Rema', () => {
+    const seif = ['אבג:', 'הַגָּה: דהו (טור) הגה: זחט', 'יכל', 'מנס', '.'];
+    assert.deepStrictEqual(C.blocks(seif, true), [
+        { rema: false, text: 'אבג:' },
+        { rema: true, paras: ['הַגָּה: דהו (טור)', 'הגה: זחט'] },
+        { rema: false, text: 'יכל' },
+        { rema: true, paras: ['מנס.'] }
+    ]);
+    // Sans le Rema, les morceaux du Mehaber se rejoignent.
+    assert.deepStrictEqual(C.blocks(seif, false), [{ rema: false, text: 'אבג: יכל.' }]);
+    assert.deepStrictEqual(C.blocks(['', 'הגה: אב'], false), []);
+});
+
+test('Choul\'han Aroukh : les sources entre parenthèses et la forme d\'un se\'if katan', () => {
+    assert.deepStrictEqual(C.splitSources('אבג (טור) דה.'), [{ text: 'אבג ', source: false }, { text: '(טור)', source: true }, { text: ' דה.', source: false }]);
+    assert.deepStrictEqual(C.mbParts('(יב) לאשפה - אבל אסור - כלל'), { letter: 'יב', lemma: 'לאשפה', rest: 'אבל אסור - כלל' });
+    assert.strictEqual(C.mbParts('משנת סופרים'), null);
+});

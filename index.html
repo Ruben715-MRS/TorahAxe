@@ -455,7 +455,7 @@
 <div id="screen-tool-choulhan" class="list-screen hidden">
         <button class="back-btn" onclick="choulhanBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title" id="chl-title" data-i18n="choulhan.title">Choul'han Aroukh</h2>
-        <p class="modes-header-subtitle" data-i18n="choulhan.intro">Le code de la loi juive de Rabbi Yossef Caro, avec les gloses du Rema en couleur et, pour Ora'h 'Haïm, la Michna Broura sous chaque se'if.</p>
+        <p class="modes-header-subtitle" data-i18n="choulhan.intro">Le code de la loi juive de Rabbi Yossef Caro, avec les gloses du Rema à part et, pour Ora'h 'Haïm, la Michna Broura sous chaque se'if.</p>
         <div class="tool-panel chem-panel">
             <p class="tool-msg" id="tool-chl-msg" role="status"></p>
             <div id="chl-body" class="chem-body sef-body"></div>
@@ -901,6 +901,10 @@
         </header>
         <p class="tool-msg torah-reader-msg" id="torah-reader-msg" role="status"></p>
         <button type="button" class="btn hidden torah-reader-retry" id="torah-reader-retry" onclick="toolTorahReaderInit()" data-i18n="tools.torah_retry">Réessayer</button>
+        <div class="tk-loading hidden" id="torah-reader-loading">
+            <p class="tk-loading-text" id="torah-reader-loading-text" role="status" data-i18n="tools.torah_loading">Chargement du texte…</p>
+            <div class="tk-loading-bar" id="torah-reader-loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="torah-reader-loading-text"><i></i></div>
+        </div>
         <div class="tk-book" id="torah-reader-body" aria-label="Texte de la Torah"></div>
         <div class="tk-toggle">
             <button type="button" class="tk-annotations-toggle" id="torah-reader-vowels" aria-pressed="true" onclick="torahReaderToggleVowels()"><span class="tk-toggle-off" lang="he" aria-hidden="true">א</span><span class="tk-toggle-on" lang="he" aria-hidden="true">אֶ֨</span></button>

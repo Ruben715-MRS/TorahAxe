@@ -426,7 +426,7 @@ function appendVerseLinks(parent, ref) {
 
 // Un passage du Choul'han Aroukh, du Rema ou de la Michna Broura : un lien vers le siman (au se'if ou au se'if katan cité).
 function choulhanLink(seg, screen) {
-    return cmdLink(seg.text, () => choulhanOpenAt(seg.part, seg.siman, screen, seg.seif ? seg.seif - 1 : undefined, { direct: true, katan: seg.katan }));
+    return cmdLink(seg.text, () => choulhanOpenAt(seg.part, seg.siman, screen, seg.seif ? seg.seif - 1 : undefined, { direct: true, katan: seg.katan, rema: /Rema/.test(seg.text) }));
 }
 // Met dans `parent` le texte dont les références au Choul'han Aroukh sont des liens ; `rest` s'occupe des autres morceaux.
 function appendChoulhanLinks(parent, str, screen, rest) {
