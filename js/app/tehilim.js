@@ -68,6 +68,7 @@ function openTehilim(fromScreen, plan) {
     tehilimReturn = fromScreen || 'screen-main';
     showScreen('screen-tehilim', 'forward');
     tehilimGo(0, plan || tehilimPlan());
+    tehilimShow(tehilimView().start);   // seulement à l'ouverture : changer de jour ou de découpage ramène à la lecture
 }
 
 // Affiche la part du jour situé à `offset` jours d'aujourd'hui (0 : aujourd'hui). `fixed` reste le jour présent : c'est lui que l'on marque « étudié ».
@@ -92,7 +93,7 @@ function tehilimGoIntent(id) {
 function tehilimBack() { sdCloseSheet(); gamesBackTo(tehilimReturn); }
 
 // --- Réglages d'affichage (propres à cet écran) ------------------------------------------------------------------
-// Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu, versets numérotés (`num`).
+// Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu, versets numérotés (`num`), ouverture sur la lecture (`start`).
 const TEHILIM_VIEW_KEY = 'tehilimView';
 // La taille de l'hébreu, en px (le reste du texte suit) ; 21 par défaut.
 const TEHILIM_SIZES = [18, 21, 24, 28, 32, 37];
@@ -101,10 +102,10 @@ function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
+            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { tr: false, fr: false, int: false, num: true, layout: 'text', size: TEHILIM_SIZE_DEFAULT };
+    return { tr: false, fr: false, int: false, num: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
@@ -122,6 +123,12 @@ function tehilimSetLayout(layout) {
     tehilimSaveView(v);
     tehilimApplyView();
     tehilimRenderReading();
+}
+// L'onglet montré à la prochaine ouverture ; l'écran en cours ne bouge pas.
+function tehilimSetStart(start) {
+    const v = tehilimView();
+    v.start = start;
+    tehilimSaveView(v);
 }
 function tehilimResize(delta) {
     const v = tehilimView();
@@ -215,6 +222,10 @@ function tehilimFillDisplay(box) {
         id: 'tehilim-for', title: t('tehilim.for_label'), value: st.intent || '',
         options: [['', t('tehilim.for_day')]].concat(TehilimIntentions.LISTS.map(l => [l.id, t('tehilim.for_' + l.id)])),
         onChange: id => { tehilimGoIntent(id); redraw(); const again = document.getElementById('tehilim-for'); if (again) again.focus({ preventScroll: true }); }
+    }));
+    pick.appendChild(uiSelectRow({
+        id: 'tehilim-start', title: t('tehilim.start_label'), value: v.start,
+        options: [['intro', t('tehilim.tab_intro')], ['read', t('tehilim.tab_read')]], onChange: tehilimSetStart
     }));
     box.appendChild(pick);
     if (st.intent) return;      // une intention n'a ni jour ni flèches

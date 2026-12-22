@@ -14,3 +14,9 @@ test('Téhilim : numéros affichés par défaut, même avec des réglages enregi
     assert.strictEqual(view('{"num":false}').num, false);
     assert.ok(/if \(v\.num\) hp\.append\(tehilimEl\('span', 'teh-vnum'/.test(src));
 });
+
+test('Téhilim : on commence par la lecture, sauf si l\'on a choisi l\'introduction', () => {
+    [null, '{"num":false}', '{"start":"end"}'].forEach(x => assert.strictEqual(view(x).start, 'read'));
+    assert.strictEqual(view('{"start":"intro"}').start, 'intro');
+    assert.ok(/function openTehilim[\s\S]*?tehilimShow\(tehilimView\(\)\.start\)/.test(src));
+});
