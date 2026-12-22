@@ -13,10 +13,10 @@
 })(typeof self !== 'undefined' ? self : this, function (Data) {
     'use strict';
 
-    var A = '\u05B7', Q = '\u05B8', E = '\u05B6', TS = '\u05B5', I = '\u05B4', O = '\u05B9';
+    var A = '\u05B7', Q = '\u05B8', E = '\u05B6', TS = '\u05B5', I = '\u05B4', O = '\u05B9', U = '\u05BC';
     var VOWEL = { '\u05B1': E, '\u05B2': A, '\u05B3': Q, '\u05C7': Q, '\u05BA': O };
     // Les voyelles possibles d'un préfixe collé ('' : chva, ou וּ).
-    var PREFIX_VOWELS = { 'ו': ['', A, Q, I, E, TS], 'ד': ['', A, I, E], 'ש': [E], 'ה': [A, Q, E], 'ב': ['', A, Q, I, E, TS], 'ל': ['', A, Q, I, E, TS], 'כ': ['', A, Q, I, E, TS], 'מ': [I, TS] };
+    var PREFIX_VOWELS = { 'ו': ['', U, A, Q, I, E, TS], 'ד': ['', A, I, E], 'ש': [E], 'ה': [A, Q, E], 'ב': ['', A, Q, I, E, TS], 'ל': ['', A, Q, I, E, TS], 'כ': ['', A, Q, I, E, TS], 'מ': [I, TS] };
 
     // Le mot en une suite de { c : lettre (שׂ distingué de שׁ), v : sa voyelle ou '' } ; daguesh, chva, accents et ponctuation ne comptent pas.
     function parse(word) {
@@ -27,6 +27,7 @@
             if (!last) return;
             if (ch === '\u05C2') last.c = 'שׂ';
             else if ((ch >= '\u05B1' && ch <= '\u05BB') || ch === '\u05C7') last.v = VOWEL[ch] || ch;
+            else if (ch === U && last.c === 'ו' && !last.v) last.v = U;   // וּ se lit « ou » : שׁוּק (marché) n'est pas שׁוֹק (cuisse)
         });
         return out;
     }
@@ -64,7 +65,7 @@
             var allowed = p.length >= 3 && PREFIX_VOWELS[p[0].c];
             if (!allowed || (!bare && allowed.indexOf(p[0].v) < 0)) return [];
             p = p.slice(1);
-            var hit = find(p);
+            var hit = !bare && !hasVowels(p) ? [] : find(p).filter(function (e) { return e.pos !== 'sigle'; });   // un sigle (וַה׳) n'a pas de préfixe à retirer
             if (hit.length) return hit;
         }
         return [];

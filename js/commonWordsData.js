@@ -230,7 +230,7 @@
 דִּבְרֵי|divrè|nom|les paroles de, selon l’avis de
 תַּנָּא|tana|nom|le Tanna (Sage de l’époque de la Michna)
 תָּנָא תְּנָא|tana|verbe|il a enseigné
-תָּנוּ|tanou|verbe|ils ont enseigné|תָּנוּ רַבָּנַן : « nos maîtres ont enseigné » (annonce une braïta).
+תָּנוּ תְּנוּ|tanou|verbe|ils ont enseigné|תָּנוּ רַבָּנַן : « nos maîtres ont enseigné » (annonce une braïta).
 שְׁמַע|chema|verbe|écoute ! apprends ! / le Chéma (la prière)|קוֹרִין אֶת שְׁמַע : on récite le Chéma. שְׁמַע מִינַּהּ : apprends-en.
 תָּא|ta|verbe|viens !|תָּא שְׁמַע : « viens, écoute » (annonce une preuve).
 שְׁנָא|chena|verbe|c’est différent|מַאי שְׁנָא : en quoi est-ce différent ?
@@ -626,5 +626,456 @@
 כִּיפֵּר|kipèr|verbe|il a fait l’expiation
 מְסַפְּקָא|mesapka|expression|(la question) reste dans le doute
 תַּחְלִיפָא|Tahlifa|nom propre|Tahlifa|Nom de plusieurs Sages.
+# --- Formes fréquentes restées sans fiche précise (22/12/2026), relevées dans leur contexte et contrôlées avec le dictionnaire de Jastrow
+חוֹרִין|horin|nom|liberté|בֶּן חוֹרִין : homme libre.
+חִנָּם|hinam|adverbe|gratuitement / en vain, sans raison
+דִּינֵי|dinè|nom|les lois de, les jugements de|דִּינֵי מָמוֹנוֹת : procès d’argent ; דִּינֵי נְפָשׁוֹת : procès capitaux.
+דִּינוֹ|dino|nom|sa loi, son jugement|בֵּית דִּינוֹ : son tribunal.
+פְּלוֹנִי|ploni|nom|un tel
+בִּידֵיהּ|bidè|expression|dans sa main, en son pouvoir|לָא הֲוָה בִּידֵיהּ : il n’avait pas (de réponse) en main.
+לִידֵיהּ|lidè|expression|à sa main, sur sa main
+יְדֵיהּ|yedè|nom|sa main
+בְּיָדְךָ|beyadkha|expression|dans ta main, en ta possession
+בְּיָדָם|beyadam|expression|dans leur main, en leur pouvoir
+יָדֶיהָ|yadéha|nom|ses mains (à elle)|מַעֲשֵׂה יָדֶיהָ : le produit de son travail.
+נִטְמָא|nitma|verbe|il est devenu impur
+מִיטַּמֵּא|mitamè|verbe|il devient impur
+יִטְמָא|yitma|verbe|il deviendra impur
+טְמֵאִים|temèim|adjectif|impurs
+טְהוֹרוֹת|tehorot|adjectif|pures
+טְהוֹרִים|tehorim|adjectif|purs
+שֵׁילָא|Chila|nom propre|Chila|Rav Chila, Sage de Babylonie.
+הִנִּיחַ|hiniah|verbe|il a laissé / il a posé
+מַנַּח|manah|verbe|il pose
+מֵעֵת|mèèt leèt|expression|מֵעֵת לְעֵת : de l’heure à la même heure, soit vingt-quatre heures
+יִשְׂרָאֵל|Israël|nom propre|Israël / un Israélite (ni prêtre ni Lévite)
+יוֹכִיחַ|yokhiah|verbe|il prouve|פְּלוֹנִי יוֹכִיחַ : « tel cas prouve le contraire », formule de réfutation.
+תּוֹכִיחַ|tokhiah|verbe|elle prouve|Formule de réfutation : « tel cas prouve le contraire ».
+יוֹכִיחוּ|yokhihou|verbe|ils prouvent|Formule de réfutation : « tels cas prouvent le contraire ».
+שָׂדֵהוּ|sadèhou|nom|son champ
+קַלִּים|kalim|adjectif|légers|קָדָשִׁים קַלִּים : sacrifices de sainteté moindre.
+אַחֲרִיתִי|ahariti|adjectif|une autre
+מִיפְרַךְ|mifrakh|verbe|réfuter|אִיכָּא לְמִיפְרַךְ : on peut réfuter (la comparaison).
+יִשָּׂא|yissa|verbe|il portera / il épousera|לֹא יִשָּׂא וְיִתֵּן : il ne fera pas de commerce.
+מַכְשִׁיר|makhchir|verbe|il déclare valable
+נִיהֲלֵיהּ|nihalè|pronom|à lui, pour lui
+נָח|nah|verbe|il s’est reposé|נָח נַפְשֵׁיהּ : il est décédé.
+עַמְרָם|Amram|nom propre|Amram
+אֲסִיר|assir|adjectif|interdit
+אֲסִירָא|assira|adjectif|interdite
+שַׁרְיָא|charya|adjectif|permise
+מָמוֹנוֹת|mamonot|nom|affaires d’argent|דִּינֵי מָמוֹנוֹת : procès d’argent.
+מוֹדֵי|modè|verbe|il admet, il reconnaît
+מוֹדוּ|modou|verbe|ils admettent
+הוֹדוּ|hodou|verbe|remerciez, louez ! / ils ont admis
+חוֹל|hol|nom|sable / profane, jour ordinaire
+חוּלּוֹ|houlo|nom|sa partie profane|חוּלּוֹ שֶׁל מוֹעֵד : les jours intermédiaires de la fête (Hol hamoèd).
+שְׁבוּעַת|chevouat|nom|le serment de
+שִׁבְעַת|chivat|nombre|sept (de)
+בִּיבִי|Bivi|nom propre|Bivi|Rav Bivi, Sage de Babylonie.
+לָאוִין|lavin|nom|interdictions (commandements négatifs)
+כֶפֶל כֶּפֶל|kèfel|nom|le double|תַּשְׁלוּמֵי כֶפֶל : le remboursement au double que doit le voleur.
+אִיקָא|Ika|nom propre|Ika
+חִינָּנָא|Hinena|nom propre|Hinena
+קָאָתֵי|kaatè|verbe|il vient, il vise à
+אוּר|our|nom|feu
+מְנָהָנֵי|menahanè|expression|d’où (tire-t-on) ces|Contraction de מְנָא הָנֵי. מְנָהָנֵי מִילֵּי : d’où apprend-on ces choses ?
+רֵישָׁא|rècha|nom|début, première partie
+נִכְתּוֹב|nikhtov|verbe|que (la Torah) écrive !
+מִיכְתַּב|mikhtav|verbe|écrire
+שָׁוִין|chavin|adjectif|égaux / ils sont d’accord
+שִׁינּוּי|chinouï|nom|changement, modification
+גָּזְרִינַן|gazrinan|verbe|nous décrétons
+לִפְנֵיהֶם|lifnèhem|préposition|devant eux, avant eux
+שִׁימִי|Chimi|nom propre|Chimi
+שְׂכָרוֹ|sekharo|nom|son salaire, sa récompense
+יְתֵירָה|yetèra|adjectif|supplémentaire, en trop
+יַתִּירָא|yatira|adjectif|supplémentaire, en trop
+יְחֶזְקֵאל|Yehezkèl|nom propre|Yehezkèl (Ézéchiel)
+אֶתְכֶם|ètkhem|pronom|vous (complément)
+זַרְעוֹ|zaro|nom|sa descendance / sa semence
+מוֹנֶה|monè|verbe|il compte
+מוֹנִין|monin|verbe|on compte
+מִנְיוֹמֵי|Minyomè|nom propre|Minyomè
+אוֹי|oï|interjection|malheur !
+יִשָּׁבַע|yichava|verbe|il jurera
+נִשְׁבָּעִין|nichbaïn|verbe|ils jurent
+צָרָתָהּ|tsarata|nom|sa co-épouse
+חוּצָה|houtsa|adverbe|à l’extérieur|חוּצָה לָאָרֶץ : hors de la terre d’Israël.
+לְתוֹכָהּ|letokha|préposition|à l’intérieur d’elle
+תְּרוּמַת|teroumat|nom|le prélèvement de|תְּרוּמַת מַעֲשֵׂר : la part de la dîme donnée au Cohen.
+נֶאֱמָנִין|nèèmanin|adjectif|dignes de foi
+נֶאֱמֶנֶת|nèèmènet|adjectif|digne de foi (féminin)
+מְהֵימְנָא|mehèmna|adjectif|digne de foi
+רֵעֵהוּ|rèèhou|nom|son prochain
+בָּטְלָה|batla|verbe|elle est annulée
+בָּטְלוּ|batlou|verbe|ils ont été annulés
+מְשַׁלְּמִין|mechalmin|verbe|ils paient
+יְשַׁלֵּם|yechalèm|verbe|il paiera
+הוֹשַׁעְיָא|Hochaya|nom propre|Hochaya
+חִיצוֹן|hitson|adjectif|extérieur
+מִינִין|minin|nom|espèces / hérétiques
+מִינוֹ|mino|nom|son espèce|מִין בְּמִינוֹ : une espèce mêlée à la même espèce.
+נִיכָּר|nikar|adjectif|reconnaissable
+מְפוֹרָשׁ|meforach|adjectif|explicite, détaillé
+דַּקָּה|daka|adjectif|fine|בְּהֵמָה דַּקָּה : petit bétail (moutons et chèvres).
+אִילְעָא|Ilaa|nom propre|Ilaa
+אִלְעַאי|Ilaï|nom propre|Ilaï|Père de Rabbi Yehouda, Sage de la Michna.
+רְאִי|reï|nom|aspect, caractère|לֹא רְאִי זֶה כִּרְאִי זֶה : le cas de l’un n’est pas comme celui de l’autre.
+חַטָּאוֹת|hataot|nom|sacrifices d’expiation / fautes
+חַטָּאתוֹ|hatato|nom|son sacrifice d’expiation / sa faute
+חָטְאוּ|hatou|verbe|ils ont fauté
+חָטָא|hata|verbe|il a fauté
+חוֹטֵא|hotè|nom|celui qui faute, pécheur
+חֶצְיָהּ|hètsya|nom|sa moitié
+שַׁיַּיר|chayar|verbe|il a laissé, il a réservé
+שִׁירַיִם|chirayim|nom|restes, ce qui reste
+טָרַח|tarah|verbe|il s’est donné de la peine
+טַעְמַיְיהוּ|taamayehou|nom|leur raison
+לְטַעְמַיְיהוּ|letaamayehou|expression|(ils suivent) leur propre raisonnement
+הוּתְּרָה|houtra|verbe|elle a été permise
+הוּתַּר|houtar|verbe|il a été permis
+עֲרוּפָה|aroufa|adjectif|à la nuque brisée|עֶגְלָה עֲרוּפָה : la génisse dont on brise la nuque (Dt 21).
+יוּמָת|youmat|verbe|il sera mis à mort
+יָמוּתוּ|yamoutou|verbe|ils mourront / qu’on les laisse mourir
+מְגַלֵּחַ|megalèah|verbe|il se rase
+שׁוֹמֶרֶת|chomèret|verbe|celle qui garde, qui attend|שׁוֹמֶרֶת יָבָם : la veuve qui attend le lévirat.
+אַתּוּן|atoun|pronom|vous
+סִימָנָיךְ|simanakh|nom|ton signe, ton repère|וְסִימָנָיךְ : « et voici ton moyen de t’en souvenir ».
+תִּנָּשֵׂא|tinassè|verbe|elle se mariera
+נִשֵּׂאת|nissèt|verbe|elle s’est mariée
+עָנוּשׁ|anouch|adjectif|puni, passible|עָנוּשׁ כָּרֵת : passible de retranchement.
+דְּבֵיתְהוּ|devèthou|nom|sa femme (littéralement « de sa maison »)
+צְבָאוֹת|tsevaot|nom|armées / (Hachem) Tsevaot
+נַפְשָׁךְ|nafchakh|nom|ta volonté|מִמָּה נַפְשָׁךְ : quoi que tu choisisses, dans les deux cas.
+נַפְשְׁךָ|nafchekha|nom|ton âme / ta volonté|אִם נַפְשְׁךָ לוֹמַר : si tu veux dire.
+פְּרָס|pras|nom|récompense / demi-pain|כְּדֵי אֲכִילַת פְּרָס : le temps de manger un demi-pain.
+קָפֵיד|kafèd|verbe|il est pointilleux, il tient à
+עֶרְוַת|èrvat|nom|la nudité de|עֶרְוַת דָּבָר : une chose indécente.
+יִקַּח|yikah|verbe|il prendra
+לִיקַּח|likah|verbe|prendre / acheter
+וַיִּקַּח|vayikah|verbe|il prit
+מְלַמְּדִין|melamdin|verbe|ils enseignent|שְׁנֵי כְתוּבִים הַבָּאִין כְּאֶחָד אֵין מְלַמְּדִין : deux versets qui disent la même chose ne servent pas de modèle.
+לִימֵּד|limèd|verbe|il a enseigné / cela nous apprend
+אֶעֱשֶׂה|èèssè|verbe|je ferai
+נַעֲבֵיד|naavèd|verbe|que nous fassions / qu’il fasse
+קָעָבֵיד|kaavèd|verbe|il fait
+מֶעְבַּד|mèbad|verbe|faire
+יַעֲלוּ|yaalou|verbe|ils monteront
+לְהַעֲלוֹת|lehaalot|verbe|faire monter
+אַוְיָא|Avya|nom propre|Avya|Rav Avya, Sage de Babylonie.
+אֳכָלִין|okhalin|nom|aliments
+חֶסְרוֹן|hisaron|nom|manque, perte|חֶסְרוֹן כִּיס : une perte d’argent.
+תַּקִּינוּ|takinou|verbe|ils ont institué
+לְהוֹדִיעֲךָ|lehodiakha|verbe|pour te faire savoir
+מוּמָא|mouma|nom|défaut physique
+יִקְרַב|yikrav|verbe|il s’approchera / il sera offert
+קְרֵיבִין|kerèvin|verbe|ils sont offerts
+גּוֹלֶה|golè|verbe|il part en exil
+כְּוָתֵיהּ|kevatè|préposition|comme lui, selon son avis
+רָאֲתָה|raata|verbe|elle a vu
+זִבְחֵי|zivhè|nom|les sacrifices de
+עָרֵי|arè|nom|les villes de
+סְרֵי|serè|nombre|-ze (de onze à dix-neuf)|תְּמָנֵי סְרֵי : dix-huit.
+תַּמְנֵי|tamnè|nombre|huit
+טוֹל|tol|verbe|prends !
+מַתַּן|matan|nom|le don de|מַתַּן תּוֹרָה : le don de la Torah.
+אַהֲנִי|ahani|verbe|il a été utile, il a un effet
+גִּיטִּיךְ|guitikh|nom|ton acte de divorce
+עֶזְרָא|Èzra|nom propre|Èzra (Esdras)
+שְׁבָטִים|chevatim|nom|tribus
+יִכָּנֵס|yikanès|verbe|il entrera
+לִיכָּנֵס|likanès|verbe|entrer
+אַמְרִיתַהּ|amrita|verbe|je l’ai dite
+אַמְרוּהָ|amrouha|verbe|ils l’ont dite
+שׁוֹרוֹ|choro|nom|son bœuf
+מֵימָר|mèmar|verbe|dire
+לִיךְ|likh|pronom|à toi (féminin)
+פַּזִּי|Pazi|nom propre|Pazi
+כֵּלָיו|kèlav|nom|ses ustensiles, ses affaires
+קׇרְבָּנוֹ|korbano|nom|son sacrifice
+מוֹרֶה|morè|verbe|rebelle / il enseigne, il tranche la loi|בֵּן סוֹרֵר וּמוֹרֶה : le fils dévoyé et rebelle (Dt 21).
+סוֹרֵר|sorèr|adjectif|dévoyé|בֵּן סוֹרֵר וּמוֹרֶה : le fils dévoyé et rebelle (Dt 21).
+גּוּרְיָא|Gourya|nom propre|Gourya
+מְשַׁמֵּט|mechamèt|verbe|il annule (les dettes, l’année de la chemita)
+אָבִיא|avi|verbe|j’apporterai / j’inclurai
+אָכַלְתִּי|akhalti|verbe|j’ai mangé
+גֵּז|guèz|nom|tonte|רֵאשִׁית הַגֵּז : les prémices de la tonte.
+מַתְנָא|Matena|nom propre|Matena|Rav Matena, Sage de Babylonie. Aussi : « un don ».
+מַעְשַׂר מַעֲשַׂר|maassar|nom|la dîme de
+בְּתֵירָא בְּתִירָא|Betèra|nom propre|Betèra|רַבִּי יְהוּדָה בֶּן בְּתֵירָא : Rabbi Yehouda ben Betèra.
+מַאֲכָל|maakhal|nom|nourriture
+יִקְרָא|yikra|verbe|il lira, il appellera
+וַיִּקְרָא|vayikra|verbe|il appela / Vayikra (le Lévitique)
+נִיתַּן|nitan|verbe|il a été donné
+נִיתְּנָה|nitena|verbe|elle a été donnée
+נִיתְּנוּ|nitenou|verbe|ils ont été donnés
+נָתְנָה|natena|verbe|elle a donné
+לַח|lah|adjectif|humide, frais
+מְחַלְּלִין|mehalelin|verbe|on profane / on rachète (la dîme)
+אֲבִימִי|Avimi|nom propre|Avimi
+בַּעֲלַת|baalat|nom|celle qui a, la propriétaire de|בַּעֲלַת מוּם : qui a un défaut physique.
+קְבָרוֹת|kevarot|nom|tombes|בֵּית הַקְּבָרוֹת : le cimetière.
+מְאוֹרָסָה|meorassa|adjectif|fiancée (par les kidouchin)
+וְלָדוֹת|veladot|nom|enfants, petits|דְּמֵי וְלָדוֹת : la valeur des enfants à naître.
+מְחַיְּיבִין|mehayevin|verbe|on oblige, on déclare redevable
+מְחַיְּיבוֹ|mehayevo|verbe|tu le condamnes, il le rend redevable
+הֵילָךְ|hèlakh|expression|le voici, tiens !
+מְעַבְּרִין|meabrin|verbe|on rend (l’année) embolismique / on agrandit la limite (d’une ville)
+הוּרְצָה|hourtsa|verbe|il a été agréé
+יָפֵר|yafèr|verbe|il annulera (un vœu)
+מֵיפֵר מֵפֵר|mèfèr|verbe|il annule (un vœu)
+הָפֵר|hafèr|verbe|annuler (un vœu)
+מֵעִיד|mèïd|verbe|il témoigne
+עֲבוּד|avoud|verbe|ils ont fait
+זִקְנֵי|ziknè|nom|les anciens de
+סוֹמֵךְ|somèkh|verbe|il appuie (ses mains sur la bête) / il soutient
+לִסְמוֹךְ|lismokh|verbe|s’appuyer, appuyer
+סְמִיךְ|semikh|adjectif|voisin, qui suit immédiatement
+מְנַחֵם|Menahem|nom propre|Menahem
+מַעֲרָבִית|maaravit|adjectif|occidentale
+נַעֲנָה|naana|verbe|il a pris la parole / il a été exaucé
+מְצוּיָה|metsouya|adjectif|fréquente, courante|רוּחַ מְצוּיָה : un vent ordinaire.
+מְצוּיִין|metsouyin|adjectif|fréquents, présents
+אֱלֹהֵיכֶם|Èlohèkhem|nom|votre Dieu
+אַלְפֵי|alfè|nombre|milliers (de)
+עַמִּי|ami|nom|mon peuple
+עַמּוֹ|amo|nom|son peuple
+קָרוּי|karouï|adjectif|appelé
+נָפְלָה|nafla|verbe|elle est tombée
+נְהַרְדָּעֵי|Nehardaè|nom propre|les Sages de Nehardéa
+נְהַרְדְּעָא|Nehardéa|nom propre|Nehardéa|Ville de Babylonie, siège d’une grande académie.
+הָרִים|harim|nom|montagnes
+רוֹמִי|Romi|nom propre|Rome
+מִיל|mil|nom|un mil (deux mille coudées, environ un kilomètre)
+תִּיקּוּן|tikoun|nom|réparation, amélioration|מִפְּנֵי תִּיקּוּן הָעוֹלָם : pour le bon ordre du monde.
+חֲלַשׁ|halach|verbe|il est tombé malade
+תַּנְחוּם|Tanhoum|nom propre|Tanhoum
+חָנִין|Hanin|nom propre|Hanin
+צְאוּ|tseou|verbe|sortez !
+זְבִינֵי|zevinè|nom|vente, marchandise
+שִׁישָׁא|Chicha|nom propre|Chicha / marbre|רַב שִׁישָׁא בְּרֵיהּ דְּרַב אִידִי : Rav Chicha fils de Rav Idi. Le nom commun veut dire « marbre ».
+מָצָאתִי|matsati|verbe|j’ai trouvé
+כִּיפּוּרִים|kipourim|nom|expiation|יוֹם הַכִּיפּוּרִים : le jour de Kippour.
+אַבְדִּימִי|Avdimi|nom propre|Avdimi
+צְבִי|tsevi|nom|cerf, gazelle
+שִׁגְגַת|chigegat|nom|la faute involontaire de
+מְלַאכְתּוֹ|melakhto|nom|son travail
+מְעָרֵב|mearèv|verbe|il fait un érouv / il mélange
+נָאָה|naa|adjectif|belle
+קָמִיבַּעְיָא|kamibaaya|expression|(la question) se pose
+דָּמְיָין|damyan|verbe|elles ressemblent
+תִּמְצֵי|timtsè|expression|אִם תִּמְצֵי לוֹמַר : si tu en viens à dire (en admettant une réponse à la question précédente)
+דַּרְכֵי|darkhè|nom|les chemins de, les usages de|דַּרְכֵי שָׁלוֹם : pour maintenir la paix ; דַּרְכֵי הָאֱמוֹרִי : pratiques superstitieuses.
+קִים|kim|verbe|établi, certain|קִים לִי : je sais avec certitude.
+עֵרֶךְ|èrekh|nom|valeur, estimation (fixée par la Torah)
+צוּרַת|tsourat|nom|la forme de
+שִׁכְבַת|chikhvat|nom|couche|שִׁכְבַת זֶרַע : émission séminale.
+קַטִּינָא|Katina|nom propre|Katina|Rav Katina, Sage de Babylonie.
+נָגַח|nagah|verbe|il a encorné
+וַיַּרְא|vayar|verbe|il vit
+אֲבוֹתָיו|avotav|nom|ses pères, ses ancêtres
+רְחוֹקָה|rehoka|adjectif|lointaine
+נִדַּחַת|nidahat|adjectif|égarée|עִיר הַנִּדַּחַת : la ville entraînée à l’idolâtrie (Dt 13).
+מִשְׁחָה|michha|nom|onction|שֶׁמֶן הַמִּשְׁחָה : l’huile d’onction.
+אִיסִי|Issi|nom propre|Issi|Issi ben Yehouda, Sage de la Michna.
+עֲלֵי|alè|préposition|sur
+נִדְרֵי|nidrè|nom|les vœux de
+נְדָרֶיהָ|nedaréha|nom|ses vœux (à elle)
+מְעַלֵּי|mealè|adjectif|bon, excellent
+יוֹרְשֵׁי|yorechè|nom|les héritiers de
+מַפְּקִינַן|mapkinan|verbe|nous faisons sortir, nous retirons
+בְּעֵינֵיהּ|beènè|expression|tel quel, en l’état / dans son œil
+מָאנֵי|manè|nom|ustensiles, vêtements
+מֶמֶל|Mèmel|nom propre|Mèmel|Rabbi Abba bar Mèmel, Sage de la Guémara.
+שְׁתֵּים|chetèm|nombre|deux|שְׁתֵּים עֶשְׂרֵה : douze.
+שְׁנֵים|chenèm|nombre|deux|שְׁנֵים עָשָׂר : douze.
+מְרוּבִּין|meroubin|adjectif|nombreux, abondants
+שִׁיתִּין|chitin|nombre|soixante
+עֵינֶיךָ|ènékha|nom|tes yeux
+כַּסְפּוֹ|kaspo|nom|son argent
+מֵטִיב|mètiv|verbe|celui qui fait le bien / il arrange (les lampes)|הַטּוֹב וְהַמֵּטִיב : « qui est bon et fait le bien », bénédiction.
+יָצָאת|yatsat|verbe|elle est exclue, elle sort (de la règle)
+מְנַסְיָא|Menassia|nom propre|Menassia|Rabbi Chimon ben Menassia, Sage de la Michna.
+אוֹמְרִין|omrin|verbe|ils disent, on dit
+לִינָה|lina|nom|le fait de passer la nuit
+יֹאכְלוּ|yokhlou|verbe|ils mangeront
+חֵפֶץ|hèfets|nom|objet, article
+רְבִיעַ|revia|nom|un quart
+יֶשְׁנוֹ|yechno|verbe|il est, il existe
+מַעֲשָׂיו|maassav|nom|ses actes
+פָּרָשַׁת|parachat|nom|le passage de, la section de
+רְשׁוּתָא|rechouta|nom|autorité, autorisation / domaine
+יִפְחוֹת|yifhot|verbe|il diminuera|לֹא יִפְחוֹת מִ : pas moins de.
+חוּטִין|houtin|nom|fils (de tissu)
+בַּל|bal|adverbe|ne… pas (interdiction)|בַּל תּוֹסִיף : l’interdit d’ajouter aux commandements.
+בּוֹעֵל|boèl|verbe|il a une relation (avec une femme)
+דָּרוֹם|darom|nom|sud
+גִּיד|guid|nom|tendon, nerf|גִּיד הַנָּשֶׁה : le nerf sciatique, interdit.
+קָדֵים|kadèm|verbe|il devance, il précède
+מוּעָט|mouat|adjectif|peu, petite quantité
+מוּעָטִין|mouatin|adjectif|peu nombreux
+עוֹבֵד|ovèd|verbe|il travaille, il sert
+תְּנָאוֹ|tenao|nom|sa condition
+מְחַוַּורְתָּא|mehavarta|expression|(la réponse) claire est|אֶלָּא מְחַוַּורְתָּא : « il est donc clair que… ».
+שָׂרָה|Sara|nom propre|Sara
+קָדָשָׁיו|kodachav|nom|ses choses saintes
+אֶתְנַן|ètnan|nom|salaire (d’une prostituée)
+תְּפִלָּתוֹ|tefilato|nom|sa prière
+תְּפִלַּת|tefilat|nom|la prière de
+דָּמָן|daman|nom|leur sang
+פַּפֵּי|Papè|nom propre|Papè|Rav Papè, Sage de Babylonie.
+טוֹבַת|tovat|nom|le bienfait de|טוֹבַת הֲנָאָה : l’avantage de choisir à qui l’on donne.
+יִגַּע|yiga|verbe|il touchera
+נָגַע|naga|verbe|il a touché
+יְמָמָא|yemama|nom|jour (par opposition à la nuit)
+בִּימָמָא|bimama|expression|de jour, pendant le jour
+מְנַשְּׁיָא|Menachya|nom propre|Menachya
+מְזוֹנֵי|mezonè|nom|nourriture, pension alimentaire
+גִּילּוּי|guilouï|nom|découverte, dévoilement|גִּילּוּי עֲרָיוֹת : les unions interdites.
+בֵּיתֵיהּ|bètè|nom|sa maison
+מָרִימָר|Marèmar|nom propre|Marèmar|Sage de Babylonie.
+רָקָב|rakav|nom|poussière de cadavre
+מְסַכְּכִין|mesakekhin|verbe|on couvre (la soucca)
+בֵּינָהּ|bèna|préposition|entre elle
+תָּבֹא|tavo|verbe|elle viendra
+גְּמִיר|guemir|verbe|il a appris, il sait par tradition
+גָּמְרִינַן|gamrinan|verbe|nous apprenons, nous déduisons
+מְעֵי|meè|nom|les entrailles de
+מֵעַיִים|mèayim|nom|intestins, ventre
+קְרָאָה|keraa|nom|son verset|מַאי קְרָאָה : quel en est le verset ?
+דָּרְשִׁי|darchi|verbe|ils interprètent
+רֵישֵׁיהּ|rèchè|nom|sa tête|פָּסֵיק רֵישֵׁיהּ : conséquence inévitable d’un acte.
+רָעִים|raïm|adjectif|mauvais
+שְׁעָרִים|chearim|nom|portes / prix du marché
+קוֹלוֹ|kolo|nom|sa voix, son son
+שְׁחָטָהּ|chehata|verbe|il l’a abattue
+זִילוּ|zilou|verbe|allez !
+קָנֵיס|kanès|verbe|il condamne à une amende
+תֵּדַע|tèda|verbe|sache-le (en voici la preuve)
+אַחֲרוֹנָה|aharona|adjectif|dernière
+נִזְקָקִין|nizkakin|verbe|on s’occupe de, on traite (l’affaire de)
+תִּסְתַּיֵּים|tistayèm|expression|qu’on en conclue
+שְׁנָתוֹ|chenato|nom|son année|בֶּן שְׁנָתוֹ : dans sa première année.
+מָלִיחַ|maliah|adjectif|salé
+מַזְכִּיר|mazkir|verbe|il mentionne
+מְלֹאת|melot|verbe|accomplissement, achèvement
+# --- Fiches fausses données par rapprochement, relues le 22/12/2026
+לְשׁוּם|lechoum|préposition|au titre de, en l’honneur de
+חַי|haï|adjectif|vivant / cru
+הֲוַאי|havaï|verbe|j’étais
+מִנְחַת|minhat|nom|l’offrande de farine de
+בְּנִי|beni|nom|mon fils
+בִּתִּי|biti|nom|ma fille
+רִבּוֹנוֹ|ribono|nom|maître|רִבּוֹנוֹ שֶׁל עוֹלָם : Maître du monde !
+חָנָן|Hanan|nom propre|Hanan
+חָנָא|Hana|nom propre|Hana
+נֶדֶר|nèder|nom|vœu
+אֹהֶל|ohel|nom|tente / toit qui transmet l’impureté d’un mort
+פְּנִים|penim|nom|intérieur|בִּפְנִים : à l’intérieur ; לִפְנִים : vers l’intérieur, ou autrefois.
+פָּנִים|panim|nom|visage, face|לֶחֶם הַפָּנִים : les pains de proposition.
+פָּנַי|panaï|nom|mon visage|בְּפָנַי : en ma présence.
+לְפָנַי|lefanaï|préposition|devant moi
+עֲבֵירָה|avèra|nom|transgression, faute
+עֲבֵירוֹת|avèrot|nom|transgressions, fautes
+לִכְתּוֹב|likhtov|verbe|écrire / que (la Torah) écrive
+כָּתוּב|katouv|adjectif|écrit / le verset
+מַעֲלֶה|maalè|verbe|il fait monter, il élève
+מַעֲלָה מַעְלָה|maala|nom|degré, qualité / en haut
+מוֹצִיא|motsi|verbe|il fait sortir / il acquitte (quelqu’un de son obligation)
+עַבְדּוֹ|avdo|nom|son esclave
+עַבְדִּי|avdi|nom|mon esclave, mon serviteur
+עַבְדֵי|avdè|nom|les esclaves de
+בָּאוּ|baou|verbe|ils sont venus
+עוּקְבָא|Oukva|nom propre|Oukva|Mar Oukva, chef de l’exil et Sage de Babylonie.
+שָׁלֵם|chalèm|adjectif|entier, complet
+חָבִית|havit|nom|tonneau, jarre
+בָּטֵל|batèl|adjectif|annulé, nul
+יָלְדָה|yalda|verbe|elle a accouché
+כְּעֵין|keèn|préposition|comme, à la manière de
+מֵעֵין|mèèn|préposition|semblable à, qui résume
+לָבָן|lavan|adjectif|blanc / Lavan (nom propre)
+לְבָנָה|levana|adjectif|blanche / la lune
+יֹאשִׁיָּה|Yochiya|nom propre|Yochiya|Rabbi Yochiya, Sage de la Michna ; aussi le roi Yochiyahou (Josias).
+הַב|hav|verbe|donne !
+הָבֵא|havè|verbe|apporte !
+כִּסֵּא|kissè|nom|trône, siège
+מֵתוּ|mètou|verbe|ils sont morts
+מֵתִים|mètim|nom|morts
+דָּמָהּ|dama|nom|son sang (à elle)
+דָּמוּ|damou|verbe|ils ressemblent
+כּוֹפִין|kofin|verbe|on contraint
+לֶחִי|lèhi|nom|poteau (à l’entrée d’une ruelle, pour l’érouv) / joue
+לִשְׁמָן|lichman|expression|en leur nom, dans leur intention
+שָׁמִין|chamin|verbe|on évalue
+מַנִּיחַ|maniah|verbe|il pose, il laisse
+בָּעֵינָא|baèna|verbe|je demande, je veux
+מִלְחָמָה|milhama|nom|guerre
+מְשַׁרְשְׁיָא|Mecharchia|nom propre|Mecharchia|Rav Mecharchia, Sage de Babylonie.
+תְּלָתִין|telatin|nombre|trente
+גִּידֵּל|Guidèl|nom propre|Guidèl / il a élevé, fait pousser
+חָלָל|halal|nom|mort (tué par l’épée) / creux, cavité / né d’une union interdite à un Cohen
+בָּאֵשׁ|baèch|expression|par le feu, dans le feu
+הָוְיָין|havyan|verbe|elles sont
+שַׁעַר|chaar|nom|porte / prix du marché
+מוֹתַר|motar|nom|le surplus de
+לִמְכּוֹר|limkor|verbe|vendre
+קֶרִי|kèri|nom|émission séminale nocturne
+הַלָּה|hala|pronom|celui-là, l’autre
+לִגְמָרֵי|ligmarè|adverbe|complètement
+כְּמוֹתוֹ|kemoto|préposition|comme lui
+רֵיחַ|rèah|nom|odeur
+בֶּדֶק|bèdek|nom|réparation, entretien|בֶּדֶק הַבַּיִת : l’entretien du Temple.
+בְּרֵירָה|berèra|nom|choix|יֵשׁ בְּרֵירָה : principe selon lequel un choix ultérieur vaut rétroactivement.
+קְדוּשַּׁת|kedouchat|nom|la sainteté de
+קְדוּשָּׁה|kedoucha|nom|sainteté
+קִידּוּשֵׁי|kidouchè|nom|les kidouchin de (première étape du mariage)
+קוֹדֶשׁ|kodech|nom|sainteté, chose sainte
+מַצּוֹת|matsot|nom|pains azymes
+אָבֵל|avèl|nom|endeuillé
+כְּפַר|kefar|nom|village (de)
+מִנְיָן|minyan|nom|nombre
+כְּשֵׁירָה|kechèra|adjectif|valable, apte (féminin)
+זִיבָה|ziva|nom|écoulement (qui rend impur)
+מִמֵּילָא|mimèla|adverbe|de soi-même, par conséquent
+מָסַר|massar|verbe|il a transmis, il a remis
+דֶּשֶׁן|dèchen|nom|cendre (de l’autel)
+נְשִׂיאָה|Nessia|nom|le Prince|רַבִּי יְהוּדָה נְשִׂיאָה : Rabbi Yehouda Nessia, petit-fils de Rabbi.
+טָבַל|taval|verbe|il s’est immergé (au mikvé)
+סוֹפֵג|sofèg|verbe|il reçoit, il absorbe|סוֹפֵג אֶת הָאַרְבָּעִים : il reçoit les quarante coups.
+עוּבָּר|oubar|nom|embryon, fœtus
+כְּלָלָא|kelala|nom|règle générale
+בָּרִי|bari|adjectif|certain / en bonne santé
+כֶּלֶב|kèlev|nom|chien
+עֵשָׂו|Èssav|nom propre|Èssav (Ésaü)
+מֵי|mè|nom|les eaux de
+הֲוָיָה|havaya|nom|existence, manière d’être
+לִשְׁתּוֹת|lichtot|verbe|boire
+בְּבַת|bevat ahat|expression|בְּבַת אַחַת : en une seule fois
+מִכְּדֵי|mikhdè|conjonction|puisque, voyons
+שַׁלְמֵי|chalmè|nom|les sacrifices de paix de
+שְׁכִיחַ|chekhiah|adjectif|fréquent, courant
+הַעֲמָדָה|haamada|nom|fait de mettre debout, de présenter
+חֶלְקוֹ|hèlko|nom|sa part
+שׁוֹק|chok|nom|cuisse, patte arrière
+פֶּטֶר|pèter|nom|premier-né (qui « ouvre » la matrice)
+מֶחֱצָה|mèhètsa|nom|moitié
+שְׁמָשׁוֹת|chemachot|nom|soleils|בֵּין הַשְּׁמָשׁוֹת : le crépuscule.
+מִשְׁכָּן|michkan|nom|le Tabernacle
+גּוֹאֵל|goèl|nom|celui qui rachète / proche parent
+נֶהֱרָג|nèhèrag|verbe|il est mis à mort
+זַכַּאי|zakaï|adjectif|Zakkaï (nom propre) / innocent, quitte / qui a droit à|רַבָּן יוֹחָנָן בֶּן זַכַּאי : Rabban Yohanan ben Zakkaï.
+מַפֶּלֶת|mapèlet|nom|celle qui fait une fausse couche / éboulement
+אַרֵישָׁא|arècha|expression|sur la première partie|אַ (contraction de עַל, « sur ») + רֵישָׁא (« le début » d’une Michna).
+עֶשְׂרִים|esrim|nombre|vingt
+מֵעֶשְׂרִים|mèesrim|nombre|de vingt, plus de vingt
+וַה|vaHachem|sigle|et Hachem|וַה׳ : le Nom divin, abrégé.
+עָבְדִי|avdè|verbe|ils font
+שׁוּק|chouk|nom|marché, place publique
+שַׁלֵּם|chalèm|verbe|payer, rembourser
+בַּטֵּל|batèl|verbe|annuler
+מִלְוָה|milva|nom|prêt
+לָוָה|lava|verbe|il a emprunté
+לְמַעוּטֵי לְמַעוֹטֵי|lemaoutè|verbe|pour exclure
 ` };
 });
