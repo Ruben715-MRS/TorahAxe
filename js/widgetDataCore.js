@@ -71,6 +71,7 @@
             today: 'Aujourd\'hui', tomorrow: 'Demain', inDays: 'Dans {n} jours',
             shabbat: 'Chabbat',
             dafSiyum: function (n) { return n === 0 ? 'Dernier jour du traité : siyoum !' : 'Jours restants dans le traité : ' + n; },
+            tehilimWeekday: function (wd) { return ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Chabbat'][wd] + ' · cycle de la semaine'; },
             tehilimDay: function (n) { return 'Jour ' + n + ' du mois hébraïque'; },
             omerCount: function (n) { return n + (n === 1 ? ' jour' : ' jours') + ' du Omer'; },
             dateShort: function (type) { return type === 'hazkara' ? 'Hazkara' : 'Anniversaire'; },
@@ -219,9 +220,9 @@
         var daf = Z.dafYomi(fixed);
         if (daf) out.daf = { text: daf.masechet + ' ' + daf.daf, he: daf.he + ' ' + HC.hebrewNumeral(daf.daf), sub: text.dafSiyum(daf.daysLeft) };
         var h = HC.hebrewFromFixed(fixed);
-        var month = HC.monthsOf(h.year).filter(function (m) { return m.id === h.month; })[0];
-        var r = Z.tehilimOfDay(h.day, month ? month.days : 30);
-        if (r) out.tehilim = { text: r.length === 3 ? r[0] + ' (' + r[1] + '–' + r[2] + ')' : r[0] + '–' + r[1], sub: text.tehilimDay(h.day) };
+        var week = input.tehilimPlan === 'week';   // le découpage choisi dans l'écran Téhilim : par mois (défaut) ou par semaine
+        var r = Z.tehilimPart(h, week ? 'week' : 'month');
+        if (r) out.tehilim = { text: r.length === 3 ? r[0] + ' (' + r[1] + '–' + r[2] + ')' : r[0] + '–' + r[1], sub: week ? text.tehilimWeekday(HC.weekdayOf(fixed)) : text.tehilimDay(h.day) };
         var mishna = input.mishnaOf ? input.mishnaOf(fixed) : null;
         if (mishna) out.mishna = mishna;
         var mitsva = input.mitsvaOf ? input.mitsvaOf(fixed) : null;

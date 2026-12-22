@@ -199,3 +199,22 @@ test('jeûne du 17 Tamouz et Chabbat à Marseille, comme CalJ', () => {
 test('Rabénou Tam du 26 décembre 2026 à Marseille, comme CalJ', () => {
     assert.strictEqual(Z.formatTime(Z.rounded(Z.zmanim(MARSEILLE, 2026, 12, 26), 'rabbenuTam'), MARSEILLE.tz), '18:02');
 });
+
+test('Téhilim par semaine : tout le livre, sans trou, du dimanche au Chabbat ; par mois, rien ne change', () => {
+    const H = require('../js/hebrewCalendarCore.js');
+    const Zm = require('../js/zmanimCore.js');
+    let next = 1;
+    Zm.TEHILIM_WEEK.forEach(([a, b]) => { assert.strictEqual(a, next); assert.ok(b >= a); next = b + 1; });
+    assert.strictEqual(Zm.TEHILIM_WEEK.length, 7);
+    assert.strictEqual(next, 151);
+    const at = (y, m, d, plan) => Zm.tehilimPart(H.hebrewFromFixed(H.fixedOfGregorian(y, m, d)), plan);
+    assert.deepStrictEqual(at(2026, 12, 20, 'week'), [1, 29]);      // dimanche
+    assert.deepStrictEqual(at(2026, 12, 22, 'week'), [51, 72]);     // mardi
+    assert.deepStrictEqual(at(2026, 12, 26, 'week'), [120, 150]);   // Chabbat
+    for (let i = 0; i < 400; i++) {                                 // tous les mois, Adar I et II compris
+        const h = H.hebrewFromFixed(H.fixedOfGregorian(2026, 12, 20) + i);
+        assert.deepStrictEqual(Zm.tehilimPart(h, 'week'), Zm.TEHILIM_WEEK[i % 7]);
+        const days = H.monthsOf(h.year).find(m => m.id === h.month).days;
+        assert.deepStrictEqual(Zm.tehilimPart(h, 'month'), Zm.tehilimOfDay(h.day, days));
+    }
+});

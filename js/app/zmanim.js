@@ -1100,20 +1100,16 @@ function zmStoredIsrael() {
     try { return profileIsrael(ZmanimCore.normalizePlace(JSON.parse(localStorage.getItem('zmanimPlace') || 'null'))); } catch (e) { return profileIsrael(null); }
 }
 
-function zmTehilimText(h) {
-    const months = HebrewCalendarCore.monthsOf(h.year);
-    const month = months.filter(m => m.id === h.month)[0];
-    const r = ZmanimCore.tehilimOfDay(h.day, month ? month.days : 30);
+function zmTehilimText(h, plan) {
+    const r = ZmanimCore.tehilimPart(h, plan);
     if (!r) return '';
     if (r.length === 3) return r[0] + ' (' + r[1] + '–' + r[2] + ')';
     return r[0] + '–' + r[1];
 }
 
 // Le premier psaume du jour (le 119e est coupé en deux : on arrive au 119e).
-function zmTehilimStart(h) {
-    const months = HebrewCalendarCore.monthsOf(h.year);
-    const month = months.filter(m => m.id === h.month)[0];
-    const r = ZmanimCore.tehilimOfDay(h.day, month ? month.days : 30);
+function zmTehilimStart(h, plan) {
+    const r = ZmanimCore.tehilimPart(h, plan);
     return r ? r[0] : 1;
 }
 

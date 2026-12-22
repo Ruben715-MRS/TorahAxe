@@ -326,3 +326,10 @@ test('Widget « À venir » : le calendrier s\'ouvre sur la fête ou le jeûne
     assert.deepStrictEqual(at(2026, 12, 8), { id: 'hanouka', year: 5787 });
     assert.deepStrictEqual(at(2027, 9, 25), { id: 'rosh', year: 5788 });
 });
+
+test('Widget : les Téhilim suivent le découpage choisi (par semaine)', () => {
+    const HC = require('../js/hebrewCalendarCore.js');
+    const text = { dafSiyum: () => '', tehilimDay: () => 'mois', tehilimWeekday: wd => 'jour ' + wd };
+    const out = W.studyOf(HC.fixedOfGregorian(2026, 12, 22), { tehilimPlan: 'week' }, text);
+    assert.deepStrictEqual(out.tehilim, { text: '51–72', sub: 'jour 2' });
+});

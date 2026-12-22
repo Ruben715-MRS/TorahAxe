@@ -5,7 +5,8 @@
 // Avant, la carte ouvrait le lecteur du Tanakh au premier psaume seulement, sans introduction,
 // sans conclusion et sans borne de fin. Ici : l'introduction (Psaume 95, 1-3), les psaumes du jour
 // en entier, puis la conclusion (Psaume 14, 7 + Psaume 37, 39-40).
-// Le calcul des psaumes ne change pas : ZmanimCore.tehilimOfDay (js/zmanimCore.js) — division mensuelle
+// Deux découpages au choix (clé TEHILIM_PLAN_KEY) : par mois (défaut) ou par semaine ; les flèches montrent
+// la part d'un autre jour. Le calcul est dans ZmanimCore.tehilimPart (js/zmanimCore.js) — division mensuelle
 // en 30 jours, Psaume 119 coupé sur deux jours (versets 1-96 puis 97-176), jours 29 et 30 réunis quand
 // le mois en a 29. Textes hébreu + français : data/tanakh/psaumes.json (Bible du Rabbinat 1899) ;
 // phonétique : TranslitCore.transliterate (js/translitCore.js).
@@ -28,15 +29,24 @@ const TEHILIM_CONCL_HE = 'מִי יִתֵּן מִצִּיּוֹן יְשׁוּ�
 
 // Les psaumes du jour : [{ n, from, to }] (numéros de versets, à partir de 1). [début, fin] : chaque
 // psaume en entier ; [119, début, fin] : le Psaume 119 coupé.
-function tehilimDayPsalms(h) {
-    const months = HebrewCalendarCore.monthsOf(h.year);
-    const month = months.filter(m => m.id === h.month)[0];
-    const r = ZmanimCore.tehilimOfDay(h.day, month ? month.days : 30);
+function tehilimDayPsalms(h, plan) {
+    const r = ZmanimCore.tehilimPart(h, plan);
     if (!r) return [];
     if (r.length === 3) return [{ n: r[0], from: r[1], to: r[2] }];
     const out = [];
     for (let n = r[0]; n <= r[1]; n++) out.push({ n: n, from: 1, to: 0 });
     return out;
+}
+
+// Le découpage choisi : 'month' (le livre en un mois hébraïque, défaut) ou 'week' (en une semaine). L'accueil et le widget le suivent.
+const TEHILIM_PLAN_KEY = 'torahaxe_tehilim_plan_v1';
+function tehilimPlan() {
+    try { return localStorage.getItem(TEHILIM_PLAN_KEY) === 'week' ? 'week' : 'month'; } catch (e) { return 'month'; }
+}
+function tehilimSetPlan(plan) {
+    try { localStorage.setItem(TEHILIM_PLAN_KEY, plan); } catch (e) { /* valable pour cette visite */ }
+    if (typeof widgetsRefresh === 'function') widgetsRefresh();
+    tehilimGo(tehilimState.offset, plan);
 }
 
 // Le jour hébraïque du moment : celui de l'accueil (même lieu, même date), sinon celui de l'appareil.
@@ -53,12 +63,20 @@ function tehilimToday() {
     return { fixed: fixed, hebrew: HebrewCalendarCore.hebrewFromFixed(fixed) };
 }
 
-function openTehilim(fromScreen) {
+// `plan` (facultatif) : le découpage à montrer pour cette visite, sans changer le choix enregistré (le cycle du mois, js/app/cycles.js).
+function openTehilim(fromScreen, plan) {
     tehilimReturn = fromScreen || 'screen-main';
-    const today = tehilimToday();
-    const psalms = tehilimDayPsalms(today.hebrew);
-    tehilimState = { fixed: today.fixed, hebrew: today.hebrew, psalms: psalms, idx: 0, section: 'read' };
     showScreen('screen-tehilim', 'forward');
+    tehilimGo(0, plan || tehilimPlan());
+}
+
+// Affiche la part du jour situé à `offset` jours d'aujourd'hui (0 : aujourd'hui). `fixed` reste le jour présent : c'est lui que l'on marque « étudié ».
+const TEHILIM_MAX_OFFSET = 30;
+function tehilimGo(offset, plan) {
+    const today = tehilimToday();
+    let h = today.hebrew;
+    if (offset) h = HebrewCalendarCore.hebrewFromFixed(CalendarYearCore.hebrewToFixed(h.year, h.month, h.day) + offset);
+    tehilimState = { fixed: today.fixed, hebrew: h, plan: plan, offset: offset, psalms: tehilimDayPsalms(h, plan), idx: 0, section: 'read' };
     tehilimRender();
 }
 
@@ -130,13 +148,47 @@ function tehilimRender() {
     const range = st.psalms.length === 1
         ? t('tehilim.range_one', { n: st.psalms[0].n, a: st.psalms[0].from, b: st.psalms[0].to })
         : t('tehilim.range', { a: st.psalms[0].n, b: st.psalms[st.psalms.length - 1].n });
-    const dateText = (typeof hcalHebrewText === 'function' ? hcalHebrewText(h) : h.day + ' ' + h.month + ' ' + h.year)
-        + ' · ' + t('tehilim.day_n', { n: h.day });
+    const hebrewText = typeof hcalHebrewText === 'function' ? hcalHebrewText(h) : h.day + ' ' + h.month + ' ' + h.year;
+    const weekday = HebrewCalendarCore.weekdayOf(CalendarYearCore.hebrewToFixed(h.year, h.month, h.day));
+    const dateText = st.plan === 'week' ? t('tehilim.wd_' + weekday) + ' · ' + hebrewText : hebrewText + ' · ' + t('tehilim.day_n', { n: h.day });
 
+    // Le découpage : Par mois à gauche, Par semaine à droite.
+    const plans = tehilimEl('div', 'teh-seg teh-plan');
+    plans.setAttribute('role', 'group');
+    plans.setAttribute('aria-label', t('tehilim.plan_label'));
+    ['month', 'week'].forEach(id => {
+        const b = tehilimEl('button', 'teh-seg-btn' + (st.plan === id ? ' active' : ''), t('tehilim.plan_' + id));
+        b.type = 'button';
+        b.setAttribute('aria-pressed', st.plan === id ? 'true' : 'false');
+        b.onclick = () => tehilimSetPlan(id);
+        plans.appendChild(b);
+    });
+    body.appendChild(plans);
+
+    const dayArrow = (step, sign, label) => {
+        const b = tehilimEl('button', 'teh-day-arrow', sign);
+        b.type = 'button';
+        b.setAttribute('aria-label', t(label));
+        b.disabled = Math.abs(st.offset + step) > TEHILIM_MAX_OFFSET;
+        b.onclick = () => {
+            tehilimGo(st.offset + step, st.plan);
+            const again = body.querySelectorAll('.teh-day-arrow')[step < 0 ? 0 : 1];
+            if (again) again.focus({ preventScroll: true });
+        };
+        return b;
+    };
     const subrow = tehilimEl('div', 'teh-subrow');
-    subrow.appendChild(tehilimEl('p', 'teh-sub', dateText));
+    subrow.appendChild(dayArrow(-1, '‹', 'tehilim.day_prev'));
+    subrow.appendChild(tehilimEl('p', 'teh-sub', dateText.replace(/ (?!·)/g, '\u00a0').replace(/·\u00a0/g, '· ')));
     subrow.appendChild(tehilimEl('span', 'teh-range', range));
+    subrow.appendChild(dayArrow(1, '›', 'tehilim.day_next'));
     body.appendChild(subrow);
+    if (st.offset) {
+        const back = tehilimEl('button', 'teh-link', t('tehilim.back_today'));
+        back.type = 'button';
+        back.onclick = () => tehilimGo(0, st.plan);
+        body.appendChild(back);
+    }
 
     // Phonétique / Traduction : exactement les mêmes boutons que Hanouka (.han-toggle).
     const toggles = tehilimEl('div', 'han-toggles');
@@ -237,7 +289,7 @@ function tehilimRender() {
         if (typeof studyToggle === 'function') studyToggle('tehilim', tehilimState.fixed);
         tehilimRenderDone(doneBtn);
     };
-    secEnd.appendChild(doneBtn);
+    if (!st.offset) secEnd.appendChild(doneBtn);   // la case « étudié » est celle d'aujourd'hui : pas de bouton sur un autre jour
     const openBtn = tehilimEl('button', 'teh-link', t('tehilim.open_tanakh'));
     openBtn.type = 'button';
     openBtn.onclick = () => {
@@ -304,13 +356,18 @@ function tehilimRenderTexts(book) {
     sentences(TEHILIM_CONCL_HE).forEach((p, i) => tehilimVerseBlock(tehilimEls.conclBox, p, conclFr[i] || ''));
 }
 
+// Le verset tel qu'on le lit : le qere remplace le mot écrit, sans les signes de la source (un mot relié par un maqaf, « אֶת־ », reste ; « écrit#[lu] », et cinq versets en « écrit־[lu־] » ou « [lu] »).
+function tehilimQere(verse) {
+    return verse.replace(/[^\s\[\]#־]+(?:#|־)\[([^\]]*)\]/g, '$1').replace(/[\[\]]/g, '');
+}
+
 function tehilimRenderReading() {
     if (!tehilimEls || !tehilimBook || !tehilimState) return;
     const st = tehilimState;
     const v = tehilimView();
     const total = st.psalms.length;
     const cur = st.psalms[st.idx];
-    const he = tehilimBook.chapters[cur.n - 1] || [];
+    const he = (tehilimBook.chapters[cur.n - 1] || []).map(tehilimQere);
     const fr = (tehilimBook.french || [])[cur.n - 1] || [];
     const from = cur.from || 1;
     const to = cur.to || he.length;
