@@ -594,6 +594,8 @@ function sdSeasonItems(ctx) {
         out.push(Object.assign({}, row, { desc: desc }, ids ? { ids: ids } : {}));
     };
     const daysTo = (month, day) => CalendarYearCore.hebrewToFixed(h.year, month, day) - ctx.fixed;
+    const hz = sdHatsotNow();
+    if (hz) add('g:hatsot', t('tools.sd_hz_now', { what: sdHatsotName(hz), time: ZmanimCore.formatTime(hz.end, hz.place.tz, 'fr') }));
     // Le vendredi avant l'allumage, puis le samedi soir : l'accueil et la sortie de Chabbat
     const civil = sdCivilFixed();
     const civilWeekday = HebrewCalendarCore.weekdayOf(civil);
@@ -968,6 +970,69 @@ function sdDayNoteLabels(ctx, base) {
         .map(dayNote).map(id => id === 'omer' ? t('tools.sd_note_omer', { n: ctx.omer }) : t(noteKey(id))));
 }
 
+// --- Le Tikoun 'Hatsot guidé -------------------------------------------------------------------------------------------------------------------
+// La nuit (js/hatsotCore.js) : son contexte, ce qui s'y dit ({ rahel, lea, why }), ses heures, et si c'est l'heure.
+let sdHatsotView = null;     // la nuit du Tikoun 'Hatsot ouvert, ou null
+const SD_HATSOT_PART = /^(leshem-yihoud|tikoun-rahel|tikoun-lea)$/;
+function sdHatsot() {
+    const place = sdReadPlace(), now = Clock.now(), d = new Date(now);
+    const n = HatsotCore.night(place, now, zmStoredOpts(), { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: d.getHours() });
+    const israel = profileIsrael(place);
+    const ctx = sdApplyCircumstances(SiddurCore.contextFor(n.fixed, israel, sdCtxOpts()));
+    // l'instant où l'on dirait le Tikoun : maintenant si c'est l'heure, sinon le milieu de la nuit (sans lieu : minuit et demi à la montre)
+    const at = n.start !== null ? Math.max(now, n.start) : new Date(d.getFullYear(), d.getMonth(), d.getDate() + (d.getHours() < 6 ? 0 : 1), 0, 30).getTime();
+    const p = HatsotCore.plan({ ctx, at, personal: !!(sdPrefs.house || sdPrefs.noTah) });
+    let afternoon = false;
+    if (place) {
+        const c = ZmanimCore.civilDateOf(place.tz, now);
+        const day = SiddurCore.contextFor(CalendarYearCore.gregorianToFixed(c.year, c.month, c.day), israel, sdCtxOpts());
+        afternoon = HatsotCore.afternoon(day, ZmanimCore.zmanim(place, c.year, c.month, c.day, zmStoredOpts()), now);
+    }
+    return { ctx, place, start: n.start, end: n.end, now: n.now, rahel: p.rahel, lea: p.lea, why: p.why, afternoon };
+}
+function sdHatsotName(hz) { return t('tools.sd_hz_' + (hz.rahel && hz.lea ? 'both' : hz.rahel ? 'rahel' : hz.lea ? 'lea' : 'none')); }
+// À proposer maintenant (« En ce moment », accueil) : de 'Hatsot laïla à l'aube, les nuits où il se dit ; pas au profil « Femme » (les avis diffèrent, le guide le dit).
+function sdHatsotNow() {
+    if (typeof profileGender === 'function' && profileGender() === 'f') return null;
+    const hz = sdHatsot();
+    return hz.now && (hz.rahel || hz.lea) ? hz : null;
+}
+// Le guide en tête de la lecture : ce qui se dit cette nuit et pourquoi, puis les heures.
+function sdHatsotGuide(hz) {
+    const box = sdEl('div', 'sd-hatsot');
+    box.id = 'sd-hatsot';
+    box.lang = 'fr';
+    const list = uiList();
+    const line = (title, sub, value) => {
+        const row = uiNode('div', 'ui-row is-value');
+        row.appendChild(uiRowText(title, sub));
+        if (value) row.appendChild(uiNode('span', 'ui-row-value', value));
+        list.appendChild(row);
+    };
+    if (hz.afternoon) line(t('tools.sd_hz_afternoon'), t('tools.sd_hz_afternoon_why'), t('tools.sd_hz_rahel'));
+    line(t('tools.sd_hz_night'), t('tools.sd_hz_why_' + hz.why), sdHatsotName(hz));
+    if (hz.rahel || hz.lea) {
+        const time = ms => ZmanimCore.formatTime(ms, hz.place.tz, 'fr');
+        if (hz.start !== null && hz.end !== null) line(t('tools.sd_hz_time'), t('tools.sd_hz_time_sub'), time(hz.start) + ' – ' + time(hz.end));
+        else line(t('tools.sd_hz_time'), t(hz.place ? 'tools.sd_hz_time_sub' : 'tools.sd_hz_no_place'));
+    }
+    box.appendChild(list);
+    const foot = typeof profileGender === 'function' && profileGender() === 'f' ? 'women' : hz.rahel && hz.lea ? 'cases' : '';
+    if (foot) box.appendChild(uiListFoot(t('tools.sd_hz_foot_' + foot)));
+    return box;
+}
+// La partie qui ne se dit pas cette nuit : repliée sous son titre (le titre reste, pour la barre des parties). Rien n'est retiré du livre.
+function sdHatsotFold(sec, id, hz) {
+    const said = id === 'tikoun-rahel' ? hz.rahel || hz.afternoon : id === 'tikoun-lea' ? hz.lea : hz.rahel || hz.lea || hz.afternoon;
+    if (said || sdPrefs.all) return;
+    const fold = sdEl('details', 'sd-fold');
+    const sum = sdEl('summary');
+    sum.appendChild(sdEl('span', 'sd-fold-lab', t('tools.sd_hz_fold')));
+    fold.appendChild(sum);
+    Array.from(sec.children).forEach(k => { if (!k.classList.contains('sd-sec-head')) fold.appendChild(k); });
+    sec.appendChild(fold);
+}
+
 function sdRender() {
     sdLookupClose();
     sdEnforceGender();
@@ -989,6 +1054,12 @@ function sdRender() {
         const c = sdShabbatContext(sdCtx);
         if (c !== sdCtx) sdShabbatNote = 'Variantes du Chabbat du ' + hcalGregorianText(c.fixed, { weekday: undefined }) + '.';
         sdCtx = c;
+    }
+    // Le Tikoun 'Hatsot se lit avec le jour hébraïque de sa nuit (celle qui vient, si on l'ouvre dans la journée).
+    sdHatsotView = null;
+    if (sdView.mode === 'reader' && sdView.ids.length && sdView.ids.every(id => SD_HATSOT_PART.test(id))) {
+        sdHatsotView = sdHatsot();
+        sdCtx = sdHatsotView.ctx; sdDayCtx = sdCtx;
     }
     if (screen) screen.classList.toggle('is-reading', sdView.mode === 'reader');
     if (screen && sdView.mode !== 'reader') screen.classList.remove('sd-chrome-off');
@@ -2195,7 +2266,13 @@ function sdRenderReader(body) {
         toolClear(content);
         if (sdShabbatNote) content.appendChild(sdEl('p', 'sd-fr-note', sdShabbatNote));
         if (sdPrefs.fr) content.appendChild(sdEl('p', 'sd-fr-note', t('tools.sd_fr_note')));
-        sections.forEach(section => { const sec = sdRenderSection(section); sdVowelTitles(sec); content.appendChild(sec); });
+        if (sdHatsotView) content.appendChild(sdHatsotGuide(sdHatsotView));
+        sections.forEach(section => {
+            const sec = sdRenderSection(section);
+            sdVowelTitles(sec);
+            if (sdHatsotView && sections.length > 1) sdHatsotFold(sec, section.id, sdHatsotView);
+            content.appendChild(sec);
+        });
         sdAddPhonetics(content);
         sdMarkSounds(content);
         sdAddNav(wrap);

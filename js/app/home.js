@@ -1140,6 +1140,14 @@ function homeHero(content, day, countdown) {
         bed.textContent = t('welcome.bedtime');
         hero.appendChild(bed);
     }
+    // De 'Hatsot laïla à l'aube : le Tikoun 'Hatsot, avec ce qui s'en dit cette nuit.
+    const hz = service.base === 'arvit' ? sdHatsotNow() : null;
+    if (hz) {
+        const b = hButton('home-hero-btn secondary home-hero-bed', () => openSiddurPrayer('hatsot'));
+        b.id = 'home-hatsot';
+        b.textContent = t('tools.sd_hz_home', { what: sdHatsotName(hz) });
+        hero.appendChild(b);
+    }
     content.appendChild(hero);
     return service;
 }
