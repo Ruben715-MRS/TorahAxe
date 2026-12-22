@@ -108,7 +108,7 @@ test('formes fréquentes relues : chacune a son sens, pas celui d\'un homographe
         'תְּנוּ': /^donnez/, 'תָּנוּ': /enseigné/, 'הֲוַאי': /elle était/, 'מָרָה': /fiel/, 'מָרַהּ': /maître/, 'פְּלַח': /^sers/, 'פָּלַח': /il sert/, 'מִיתְנָא': /corde/, 'חָלִים': /sain/, 'מְלוֹ': /accomplis/, 'דָּרֵי': /rangées/
     };
     Object.keys(want).forEach(w => assert.match(guemara(w)[0] || '', want[w], w));
-    [['נִשְׁאַל', /sage/], ['עֲלֵה', /feuille/], ['תְּהִי', /sois/], ['מְצַלֵּי', /couché/]].forEach(([w, r]) =>
+    [['נִשְׁאַל', /sage/], ['עֲלֵה', /feuille/], ['תְּהִי', /sois/], ['מַצְלֵי', /penché/], ['מְצַלֵּי', /^il prie/]].forEach(([w, r]) =>
         assert.ok(T.lookup(G, L.normalizeHebrew, w, C).direct[0].fr.some(x => r.test(x)), w));   // sens secondaires
     assert.ok(!/averti/.test(guemara('הַמּוֹעֵד')[0]));   // הַמּוּעָד : le bœuf averti
     ['ה׳', 'בַּה׳', 'לַה׳'].forEach(w => assert.match(guemara(w)[0], /Hachem/, w));   // le Nom divin, ni « en elle » ni l'école de Hillel

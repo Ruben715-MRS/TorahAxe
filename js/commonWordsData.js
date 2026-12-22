@@ -1569,7 +1569,8 @@
 לְהַשְׁלִים|lehachlim|verbe|compléter, achever
 שְׂעוֹרָה|seora|nom|orge, grain d’orge
 תַעֲשׂוּן תַּעֲשׂוּן|taassoun|verbe|vous ferez
-מְצַלֵּי|metsalè|verbe|il prie / il est couché, penché sur le côté (araméen)
+מְצַלֵּי|metsalè|verbe|il prie (araméen)
+מַצְלֵי|matslè|verbe|il est penché (sur le côté) / il incline, il penche / il fausse (le jugement) (araméen)
 יְשִׁיבָה|yechiva|nom|académie, école / fait de s’asseoir
 בִּגְדוֹ|bigdo|nom|son vêtement
 בְּגָדָיו|begadav|nom|ses vêtements
