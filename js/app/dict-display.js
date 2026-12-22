@@ -93,6 +93,15 @@ function dictDisplaySwitch(id, key) {
     return label;
 }
 
+// « Tout masquer » : tous les interrupteurs s'éteignent ; il reste le mot et sa traduction.
+function dictDisplayHideAll(id) {
+    const keys = dictDisplayKeys(id);
+    dictDisplayState[id] = DictDisplayCore.none(keys);
+    dictDisplaySave(id);
+    dictDisplayApply(id);
+    keys.forEach(key => DICT_DISPLAY[id].onHide(key));
+}
+
 // Construit le panneau (une fois) dans l'écran, lit les réglages gardés et les applique. Appelé à l'ouverture de l'écran.
 function dictDisplayInit(id) {
     const cfg = DICT_DISPLAY[id];
@@ -136,17 +145,18 @@ function dictDisplayInit(id) {
         note.className = 'tool-small';
         note.textContent = t('tools.dd_always');
         panel.appendChild(note);
-        const reset = document.createElement('button');
-        reset.type = 'button';
-        reset.className = 'reader-row';
-        reset.onclick = () => dictDisplayReset(id);
-        const resetText = document.createElement('span');
-        resetText.className = 'reader-row-text';
-        const resetName = document.createElement('span');
-        resetName.textContent = t('tools.dd_reset');
-        resetText.appendChild(resetName);
-        reset.appendChild(resetText);
-        panel.appendChild(reset);
+        // « Tout afficher » et « Tout masquer », côte à côte à parts égales.
+        const actions = document.createElement('div');
+        actions.className = 'dd-actions';
+        [['tools.dd_reset', dictDisplayReset], ['tools.dd_none', dictDisplayHideAll]].forEach(([labelKey, action]) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'reader-sheet-done';
+            btn.textContent = t(labelKey);
+            btn.onclick = () => action(id);
+            actions.appendChild(btn);
+        });
+        panel.appendChild(actions);
         sheet.append(backdrop, panel);
         screen.appendChild(sheet);
     }
