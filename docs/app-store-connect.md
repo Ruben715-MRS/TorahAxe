@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : les quatre mondes à Cha'harit, la lecture de la Torah de Chabbat en un bouton, la page du Talmud en plein écran et des activités en direct réglables.
+Nouveau : les quatre mondes à Cha'harit, la Torah de Chabbat en un bouton, la page du Talmud en plein écran et les téfilines redessinées étape par étape.
 
 ## Description (4 000)
 
@@ -103,6 +103,7 @@ Lecture et réglages
 
 Explorer
 • Tombeaux : la liste se groupe par mois, par lettre ou par siècle, avec un menu pour y aller directement.
+• Téfilines : des dessins plus réalistes à chaque étape, avec l'étui brodé, les boîtiers en relief et les sept tours numérotés. À la dernière étape, le livre présente « Kadech Li » et « Véhaya ki yéviakha ».
 • Mézouza : de nouveaux dessins pour le parchemin, le montant et la hauteur.
 
 Corrections
