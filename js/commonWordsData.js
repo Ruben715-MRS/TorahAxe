@@ -102,6 +102,21 @@
 בְּמֵת|bemèt|expression|au contact d’un mort
 כּוֹפֵר|kofèr|verbe|il nie
 מִשְׁתְּמַע|michtema|verbe|on comprend, il s’entend (araméen)
+דְּמַסֵּיק|demassèk|verbe|il conclut, qui conclut / qui fait monter
+בָּבָא|bava|nom|clause, partie (d’une Michna) / porte / Bava (nom propre)
+בְּכִי|bekhi|particule|de cette façon (בְּכִי הַאי גַּוְנָא : dans un tel cas) / pleurs
+מַקְשֶׁה מַקְשֵׁה|makchè|verbe|il objecte, il soulève une difficulté
+רָחֵל|rahel|nom|Rahel (Rachel) / brebis
+קָנְיָא קַנְיָא|kanya|verbe|(l’engagement) acquiert, est valable (araméen) / roseau, tige
+אַסְמַכְתָּא|asmakhta|nom|appui (d’une règle sur un verset) / engagement sans intention ferme
+לְהַקְדִּישׁ|lehakdich|verbe|consacrer (au Temple) / dire le Qaddich
+הֶיקֵּשָׁא הֶקֵּשָׁא|hekècha|nom|rapprochement (de deux passages), analogie (araméen)
+מֵהֶיקֵּשָׁא|mehekècha|nom|du rapprochement (de deux passages) (araméen)
+קַרְנָא|karna|nom|capital (le principal d’une somme) / corne (araméen)
+מְסָמָא|mesama|adjectif|(אֶבֶן מְסָמָא) grosse pierre, lourde dalle
+דְּאִיתָא|deïta|verbe|qui existe, qui se trouve (araméen) / comme il est dit
+לִפְרוֹשׁ|lifroch|verbe|se séparer, s’éloigner, s’abstenir
+לַחֲרוֹשׁ|laharoch|verbe|labourer
 # --- Prépositions, particules, mots de liaison
 אֶת אֵת|èt|particule|(annonce le complément d’objet)|Ne se traduit pas en français : « קוֹרִין אֶת שְׁמַע », on récite le Chéma.
 אַתְּ|at|pronom|toi, tu|En araméen, pour un homme ou une femme ; en hébreu, pour une femme.
