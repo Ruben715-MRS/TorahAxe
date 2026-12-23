@@ -4062,6 +4062,33 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
+// Les quatre mondes de Cha'harit (SiddurCore.WORLDS) : un dépliant comme les notes de halakha, au titre en majuscules et centré, comme dans le siddour imprimé.
+// Sa classe n’est pas celle des notes de halakha : l’écran Halakha pratique ne doit pas le reprendre.
+function sdWorldCard(world) {
+    const fold = sdEl('details', 'sd-about sd-world');
+    const sum = sdEl('summary');
+    sum.lang = 'fr';
+    sum.appendChild(sdEl('span', 'sd-world-title', world.title));
+    if (world.end) {
+        const end = sdEl('span', 'sd-world-end', '(' + world.end[0]);
+        end.appendChild(sdEl('em', '', world.end[1]));
+        end.appendChild(document.createTextNode(')'));
+        sum.appendChild(end);
+    }
+    const he = sdEl('span', 'sd-world-he', sdText(world.he));
+    he.lang = 'he'; he.dir = 'rtl';
+    sum.appendChild(he);
+    fold.appendChild(sum);
+    world.rows.forEach(r => {
+        const row = sdEl('p', 'sd-about-row');
+        row.lang = 'fr';
+        row.appendChild(sdEl('strong', '', r[0] + '. '));
+        row.appendChild(document.createTextNode(r[1]));
+        fold.appendChild(row);
+    });
+    return fold;
+}
+
 // Les femmes et la prière : le texte séfarade, ou celui des deux autres rites.
 function sdHalakhaWomen() { return SiddurHalakhaMore.note('femmes', sdRite()) || SiddurHalakhaData.WOMEN; }
 
@@ -4905,6 +4932,7 @@ function sdRenderSection(section) {
     const outline = SiddurOutline.of(section.id, section.segments), outlineAt = {};
     outline.forEach(p => { outlineAt[p.at] = p; });
     if (outline.length) sdOutlineOpen = { id: section.id, parts: [] };       // rempli à mesure que les titres sont posés
+    const world = sefarade ? SiddurCore.WORLDS[section.id] : null;      // les quatre mondes (Cha'harit séfarade)
     while (i < trees.length) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
@@ -4919,6 +4947,7 @@ function sdRenderSection(section) {
             out.appendChild(h);
             sdOutlineOpen.parts.push(part);
         }
+        if (world && i === world.at) out.appendChild(sdWorldCard(world));
         if (i === dreamAt) { dreamAt = -1; out.appendChild(sdDreamBlock()); }
         if (i === 0 && banner) { box.appendChild(sdBannerEl(banner)); i++; continue; }
         if (tahan && !tahanCtrl && tahanFirst && !(section.id === 'minha-vidoui' && sdMinhaNoTahanoun(sdCtx))) { tahanCtrl = true; box.appendChild(sdTahanounControls()); }

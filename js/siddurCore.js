@@ -893,7 +893,53 @@
         return -1;
     }
 
+    // Les quatre mondes (Arba Olamot) de Cha'harit séfarade de semaine : un titre replié avant le segment `at` de chaque section, aux places du siddour imprimé
+    // (photos de Ruben). `end` : où le monde s'achève ([avant, nom en italique] ; absent pour l'Atsilout, la Amida seule). Trois mondes à la montée, l'Atsilout,
+    // puis les trois mêmes au retour. Explications d'après le texte fourni par Ruben. **À relire par un rav** (note pour le développeur : jamais affichée).
+    var WORLD_ASSIYA = { title: 'LE MONDE DE L\u2019ACTION', he: 'עוֹלַם הָעֲשִׂיָּה' };
+    var WORLD_YETSIRA = { title: 'LE MONDE DE LA FORMATION', he: 'עוֹלַם הַיְּצִירָה' };
+    var WORLD_BERIA = { title: 'LE MONDE DE LA CRÉATION', he: 'עוֹלַם הַבְּרִיאָה' };
+    var WORLD_ATSILOUT = { title: 'LE MONDE DE L\u2019ÉMANATION', he: 'עוֹלַם הָאֲצִילוּת' };
+    var RETURN = ['Le mouvement de retour', 'La prière ne s\u2019arrête pas au sommet. Après la Amida, on redescend progressivement (Tahanoun, lecture de la Torah, Ouva lé-Tsion, Alénou) pour rapporter la clarté spirituelle acquise en haut jusque dans le monde de l\u2019Action, celui de notre journée concrète.'];
+    function worldNote(world, at, end, rows) { return { at: at, title: world.title, he: world.he, end: end, rows: rows }; }
+    var WORLDS = {
+        'chacharit-debut': worldNote(WORLD_ASSIYA, 3, ['D\u2019ici jusqu\u2019à ', 'Baroukh chéamar'], [
+            ['Les quatre mondes', 'La prière du matin est une ascension à travers les quatre mondes décrits par la Kabbale, comme l\u2019échelle de Yaakov : on ne passe pas d\u2019un coup des soucis matériels à la présence divine. Chaque partie correspond à un niveau de réalité, à une partie de l\u2019âme et à un degré de conscience.'],
+            ['Assiya (l\u2019Action)', 'C\u2019est le monde matériel, celui de la réalité concrète et de l\u2019effort quotidien. Il commence avec les bénédictions du matin et va jusqu\u2019aux Korbanot, le récit des sacrifices.'],
+            ['L\u2019enjeu', 'On remercie D.ieu pour le fonctionnement du corps (Acher yatsar) et l\u2019éveil des sens. Les Korbanot rappellent la maîtrise de l\u2019instinct matériel.'],
+            ['Niveau de l\u2019âme', 'Le Néfech, l\u2019âme vitale.']
+        ]),
+        'chacharit-pessoukei': worldNote(WORLD_YETSIRA, 1, ['D\u2019ici jusqu\u2019au ', 'Yotser'], [
+            ['Yetsira (la Formation)', 'C\u2019est le monde des émotions, des sentiments et des forces angéliques. Il correspond aux Pessouké dézimra, de Baroukh chéamar à Yichtaba\u2019h.'],
+            ['L\u2019enjeu', 'En chantant les psaumes de David, on éveille l\u2019enthousiasme, la gratitude et l\u2019émerveillement devant la création. Le cœur s\u2019ouvre et se prépare.'],
+            ['Niveau de l\u2019âme', 'Le Roua\u2019h, l\u2019esprit, l\u2019âme des émotions.']
+        ]),
+        'chacharit-chema': worldNote(WORLD_BERIA, 1, ['D\u2019ici jusqu\u2019à ', 'Gaal Yisraël'], [
+            ['Beria (la Création)', 'C\u2019est le monde de l\u2019intellect pur, de la compréhension et du Trône divin. Il correspond aux bénédictions du Chéma (Yotser or, Ahavat olam, Émet véyatsiv) et au Chéma lui-même.'],
+            ['L\u2019enjeu', 'On médite sur l\u2019ordre du monde, l\u2019amour divin et le don de la Torah, pour aboutir dans le Chéma à l\u2019acceptation consciente du joug du Ciel.'],
+            ['Niveau de l\u2019âme', 'La Néchama, l\u2019âme de l\u2019intelligence et de l\u2019esprit.']
+        ]),
+        'chacharit-amida': worldNote(WORLD_ATSILOUT, 1, null, [
+            ['Atsilout (l\u2019Émanation)', 'C\u2019est le monde de la proximité divine absolue, sans séparation ni intermédiaire. Il correspond à la Amida.'],
+            ['L\u2019enjeu', 'On se tient debout, les pieds joints (comme les anges), en silence, face à face avec D.ieu. On ne parle plus de Lui à la troisième personne : on s\u2019adresse à Lui directement.'],
+            ['Niveau de l\u2019âme', 'La \u2019Haya, l\u2019étincelle divine.']
+        ]),
+        'chacharit-achre': worldNote(WORLD_BERIA, 1, ['D\u2019ici jusqu\u2019à ', 'Téfila léDavid'], [
+            RETURN,
+            ['Beria (la Création)', 'En redescendant, on repasse d\u2019abord par le monde de l\u2019intellect et de la compréhension, celui de la Néchama.']
+        ]),
+        'chacharit-beit-yaakov': worldNote(WORLD_YETSIRA, 1, ['D\u2019ici jusqu\u2019à ', 'Qavé el Hachem'], [
+            RETURN,
+            ['Yetsira (la Formation)', 'On repasse par le monde des émotions et des sentiments, celui du Roua\u2019h.']
+        ]),
+        'chacharit-qave': worldNote(WORLD_ASSIYA, 1, ['D\u2019ici jusqu\u2019à ', '\u2019Alénou léchabéa\u2019h'], [
+            RETURN,
+            ['Assiya (l\u2019Action)', 'On revient au monde matériel, celui du Néfech : la journée concrète, où l\u2019on emporte ce que la prière a apporté.']
+        ])
+    };
+
     return {
+        WORLDS: WORLDS,
         DREAM: DREAM, dreamAnchor: dreamAnchor,
         searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,

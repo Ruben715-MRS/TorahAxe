@@ -204,6 +204,15 @@
 .sd-about[open] { padding-bottom: 12px; }
 .sd-about > summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .sd-about-row { margin: 0 0 8px; }
+/* Les quatre mondes : le titre centré, sur une ou plusieurs lignes selon la largeur */
+.sd-world:not([open]) { background: transparent; box-shadow: none; }
+.sd-world > summary { list-style: none; flex-wrap: wrap; justify-content: center; align-content: center; column-gap: 6px; padding: 4px 0; text-align: center; }
+.sd-world > summary::-webkit-details-marker { display: none; }
+.sd-world > summary::after { content: "›"; flex: none; font-size: 17px; font-weight: 400; color: var(--muted-text); }
+.sd-world[open] > summary::after { transform: rotate(90deg); }
+.sd-world-title { flex-basis: 100%; }
+.sd-world-end { font-weight: 400; font-size: 13px; }
+.sd-world-he { font-family: var(--sd-font, 'HX Frank', 'HX Torah', serif); font-size: 17px; }
 .sd-about-row strong { color: var(--primary-blue); }
 :root[data-theme="dark"] .sd-about-row strong { color: var(--accent-light); }
 .sd-about-fr { margin: 4px 0 8px; }
