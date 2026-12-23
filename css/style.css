@@ -21063,3 +21063,21 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .home-dedication-names { margin: 0; font-size: 14px; line-height: 1.5; }
 .home-dedication-names + .home-dedication-label { margin-top: 6px; }
 .home-dedication-names span { display: inline-block; margin-right: .15em; }
+.home-dedication-add { display: block; margin: 4px 0 0 auto; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.dedication-sheet { width: min(440px, 94vw); max-height: 90vh; overflow-y: auto; }
+.dedication-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 8px 0; }
+.dedication-modes button, .dedication-day { border: 1px solid var(--border-soft, #dde2ea); background: var(--surface); color: inherit; font: inherit; border-radius: 10px; cursor: pointer; }
+.dedication-modes button { padding: 8px; }
+.dedication-modes button[aria-pressed="true"], .dedication-day[aria-pressed="true"] { background: var(--primary-blue, var(--accent)); border-color: transparent; color: #fff; }
+.dedication-nav { display: flex; justify-content: space-between; align-items: center; }
+.dedication-nav button { min-width: 44px; min-height: 40px; border: 0; background: none; color: inherit; font-size: 22px; cursor: pointer; }
+.dedication-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.dedication-weekday { font-size: 11px; opacity: .6; }
+.dedication-day { padding: 3px 0; line-height: 1.2; }
+.dedication-day small { display: block; font-size: 10px; opacity: .7; }
+.dedication-day:disabled, .dedication-nav button:disabled { opacity: .3; cursor: default; }
+.dedication-summary { font-size: 13px; margin: 8px 0; }
+.dedication-form select, .dedication-form input[type="text"] { width: 100%; min-width: 0; min-height: 40px; padding: 6px 8px; border: 1px solid var(--border-soft, #dde2ea); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; font-size: 16px; }
+.dedication-names-row { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+.dedication-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-top: 8px; }
+.dedication-message { font-size: 13px; margin: 8px 0 0; min-height: 1em; }

@@ -114,6 +114,15 @@
     </div>
 
     <!-- MODALE : LA CITATION DU JOUR (contenu construit par js/app/quote.js) -->
+    <div class="modal-overlay hidden" id="modal-dedication" onclick="if (event.target === this) dedicationsClose()" role="dialog" aria-modal="true" aria-labelledby="dedication-title">
+        <div class="modal-content dedication-sheet">
+            <div class="quote-head">
+                <h2 class="header-title" id="dedication-title">Dédier l’étude</h2>
+                <button type="button" class="quote-close" id="dedication-close" onclick="dedicationsClose()" aria-label="Fermer">✕</button>
+            </div>
+            <div id="dedication-body"></div>
+        </div>
+    </div>
     <div class="modal-overlay hidden" id="modal-quote" onclick="if (event.target === this) quoteCloseSheet()" role="dialog" aria-modal="true" aria-labelledby="quote-title">
         <div class="modal-content quote-sheet">
             <div class="quote-head">

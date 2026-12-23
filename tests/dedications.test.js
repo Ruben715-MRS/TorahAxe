@@ -59,3 +59,16 @@ test('serveur : ajout réservé à l’administrateur, affichage des seules déd
     assert.deepStrictEqual(await day('2027-01-09'), []);
     assert.strictEqual((await call('/v1/dedications?date=hier')).status, 400);
 });
+
+const H = require('../js/hebrewCalendarCore.js');
+
+test('réservation : mois hébraïque, semaine du dimanche au Chabbat, 24 h d’avance', () => {
+    const today = H.fixedOfGregorian(2026, 12, 23);   // mercredi 13 Tévet 5787
+    const g = Core.monthGrid(H, today);
+    assert.deepStrictEqual([g.month, g.days, g.lead, Core.civilOfFixed(g.first)], ['Tevet', 29, H.weekdayOf(g.first), { year: 2026, month: 12, day: 11 }]);
+    assert.strictEqual(Core.period(H, 'day', today + 1, today).allowed, false);
+    assert.strictEqual(Core.period(H, 'day', today + 2, today).allowed, true);
+    assert.strictEqual(Core.period(H, 'week', today + 2, today).allowed, false);   // la semaine en cours a déjà commencé
+    const week = Core.period(H, 'week', today + 7, today);
+    assert.deepStrictEqual([Core.civilOfFixed(week.start), Core.civilOfFixed(week.end), week.allowed], [{ year: 2026, month: 12, day: 27 }, { year: 2027, month: 1, day: 2 }, true]);
+});

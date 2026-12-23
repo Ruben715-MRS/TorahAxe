@@ -54,5 +54,29 @@
         }).filter(function (g) { return g.names.length; });
     }
 
-    return { TYPES: TYPES, NAME_MAX: NAME_MAX, cleanName: cleanName, isDate: isDate, dateKey: dateKey, clean: clean, group: group };
+    // --- Réservation -----------------------------------------------------------------------------------------------------------------------
+    // Les jours sont des « jours fixes » (HebrewCalendarCore.fixedOfGregorian) : des entiers qu'on peut ajouter.
+    var LEAD_DAYS = 2;   // on réserve au moins 24 h à l'avance : à partir d'après-demain
+
+    function civilOfFixed(fixed) {
+        var d = new Date((fixed - 719163) * 86400000);
+        return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+    }
+
+    // Le mois hébraïque qui contient un jour : { year, month, first, days, lead } (lead : cases vides avant le 1er, dimanche en tête).
+    function monthGrid(H, fixed) {
+        var h = H.hebrewFromFixed(fixed);
+        var first = fixed - (h.day - 1);
+        var days = H.monthsOf(h.year).filter(function (m) { return m.id === h.month; })[0].days;
+        return { year: h.year, month: h.month, first: first, days: days, lead: H.weekdayOf(first) };
+    }
+
+    // La période choisie en touchant un jour : ce jour, ou sa semaine du dimanche au Chabbat. allowed : elle commence assez tard.
+    function period(H, mode, fixed, today) {
+        var start = mode === 'week' ? fixed - H.weekdayOf(fixed) : fixed;
+        var end = mode === 'week' ? start + 6 : start;
+        return { start: start, end: end, allowed: start >= today + LEAD_DAYS };
+    }
+
+    return { LEAD_DAYS: LEAD_DAYS, civilOfFixed: civilOfFixed, monthGrid: monthGrid, period: period, TYPES: TYPES, NAME_MAX: NAME_MAX, cleanName: cleanName, isDate: isDate, dateKey: dateKey, clean: clean, group: group };
 }));
