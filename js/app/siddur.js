@@ -4069,12 +4069,23 @@ function sdAboutCard(about) {
     return card;
 }
 
+// Une consigne placée dans une ligne de prière est traduite par `phrases`, sans passer par frOf : on retrouve là son français.
+let sdPhraseSources = null;
+function sdPhraseSource(text) {
+    const bare = x => x.replace(/^[\s(]+|[\s.:)]+$/g, '');      // la ponctuation du bout dépend de la mise en page
+    if (!sdPhraseSources) { const P = (uiPack() || {}).phrases || {}; sdPhraseSources = new Map(Object.keys(P).filter(k => k.length > 100).map(k => [bare(P[k]), k])); }
+    return sdPhraseSources.get(bare(text));
+}
+function sdRubSource(text) { return sdFrenchOf.get(text) || sdPhraseSource(text); }
+// La longueur qui décide du repli est celle du français : les mêmes notes se replient dans toutes les langues.
+function sdRubLength(text) { return UI_LANG === LanguageCore.BASE ? text.length : (sdRubSource(text) || text).length; }
 // Les longues consignes du livre, en français : des notes de halakha repliées (js/siddurRubricFold.js) ; celles qui se suivent n'en font qu'une.
 // Une consigne qui vaut aujourd'hui reste ouverte. Le guide de la 'halla et celui du Gomel sont des textes à lire : ils restent tels quels.
 // Le titre d'une note repliée. Dans une autre langue : le titre écrit à la main se reconnaît sur le texte français, puis se traduit ; les autres se tirent de la traduction.
 function sdFoldTitle(text) {
-    const source = sdFrenchOf.get(text);
-    if (!source) return SiddurRubricFold.title(text);
+    if (UI_LANG === LanguageCore.BASE) return SiddurRubricFold.title(text);
+    const source = sdRubSource(text);
+    if (!source) return SiddurRubricFold.title(text, tx('Halakha\u00a0: '));
     const own = SiddurRubricFold.ownTitle(source);
     return own ? sdT(own) : SiddurRubricFold.title(text, tx('Halakha\u00a0: '));
 }
@@ -4083,7 +4094,7 @@ function sdFoldRubrics(box, sectionId) {
     // une longue consigne au début d'une ligne de prière : on l'en sort, pour la replier comme les autres
     box.querySelectorAll('.sd-seg > .sd-rub-long:first-child').forEach(r => {
         const seg = r.parentNode, before = r.previousSibling;
-        if (r.textContent.length < SiddurRubricFold.LONG || (before && before.textContent.trim())) return;
+        if (sdRubLength(r.textContent) < SiddurRubricFold.LONG || (before && before.textContent.trim())) return;
         const p = sdEl('p', 'sd-rub', r.textContent);
         p.lang = UI_LANG;
         seg.parentNode.insertBefore(p, seg);
@@ -4095,7 +4106,7 @@ function sdFoldRubrics(box, sectionId) {
     parents.forEach(parent => {
         const kids = Array.from(parent.children);
         const textOf = k => k.lastChild ? k.lastChild.nodeValue || '' : '';
-        const lengths = kids.map(k => k.classList.contains('sd-rub') && k.lang === UI_LANG && !k.classList.contains('sd-rub-head') ? textOf(k).length : 0);
+        const lengths = kids.map(k => k.classList.contains('sd-rub') && k.lang === UI_LANG && !k.classList.contains('sd-rub-head') ? sdRubLength(textOf(k)) : 0);
         SiddurRubricFold.runs(lengths).forEach(([from, to]) => {
             const group = kids.slice(from, to + 1);
             const fold = sdEl('details', 'sd-about sd-halakha sd-rub-fold');

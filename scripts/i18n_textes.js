@@ -1,6 +1,7 @@
 // Ce qu'il reste à traduire dans une langue : node scripts/i18n_textes.js en            (compte)
 //                                             node scripts/i18n_textes.js en --liste    (JSON des textes manquants, à traduire puis à fusionner dans ui/en.js)
-// Deux sources : les clés de ui/fr.json et les tx(…) du code. Les textes de index.html sans clé (data-i18n) se traduisent aussi par `phrases`, mais ne sont pas comptés.
+// Trois sources : les clés de ui/fr.json, les tx(…) du code, et les écrans de pratique (bénédictions, téfilines, mezouza, tsédaka), dont les textes et
+// les données passent par tx au moment de l'affichage. Les textes de index.html sans clé (data-i18n) se traduisent aussi par `phrases`, mais ne sont pas comptés.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 
@@ -17,6 +18,37 @@ function phrases() {
     });
     return set;
 }
+// Les textes des écrans de pratique : ceux de leurs données (js/*Data.js, js/*Core.js) et ceux écrits dans l'écran (js/app/). Pas les aliments, traduits par numéro.
+const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', mezouza: 'mezouzaCore.js', tsedaka: 'tsedakaCore.js' };
+function practice() {
+    const set = new Set(), skip = /^(id|b|art|url|ids|panel|book|bless|rule|tanakh|talmud|he|symbol|zmanim|passages|calculator)$/;
+    const collect = (v, key) => {
+        if (typeof v === 'string') { if (/[a-zà-ÿœ]{2}/i.test(v)) set.add(v); }
+        else if (Array.isArray(v)) v.forEach(x => collect(x, key));
+        else if (v && typeof v === 'object') Object.keys(v).forEach(k => { if (!skip.test(k)) collect(v[k], k); });
+    };
+    // Halakha pratique : les titres (les notes elles-mêmes sont celles du Siddour).
+    const H = require(path.join(ROOT, 'js', 'halakhaCore.js'));
+    [].concat(H.THEMES, H.NOTES, H.SITUATIONS, ...H.SITUATIONS.map(g => g.items)).forEach(x => [x.title, x.sub].forEach(v => v && set.add(v)));
+    Object.keys(PRACTICE).forEach(name => {
+        const M = require(path.join(ROOT, 'js', PRACTICE[name]));
+        Object.keys(M).filter(k => typeof M[k] !== 'function' && !/^(FOODS|ORDER|SEVEN_SPECIES|LIQUIDS|RITE_ORDER|RITE_OVERRIDES|FINAL_NOTES|DEFAULT_RITE|FINAL_ORDER|FINAL_OVERRIDES|CURRENCIES|SIDDUR_SECTIONS?|KADECH|VEHAYA)$/.test(k) && !(name === 'tefilin' && k === 'RITES')).forEach(k => collect(M[k], k));
+        ['steps', 'halakhot'].forEach(fn => { if (M[fn]) ['sefarade', 'ashkenaze', 'habad'].forEach(r => collect(M[fn](r), fn)); });
+        if (name === 'benedictions') {      // clés = noms d'aliments : seules les valeurs s'affichent
+            M.FOODS.forEach(f => (f.steps || []).forEach(s => set.add(s.t)));
+            [M.RITE_OVERRIDES, M.FINAL_NOTES].forEach(o => Object.values(o).forEach(v => collect(v, '')));
+        }
+        if (name === 'tsedaka') { M.CURRENCIES.forEach(c => { set.add(c[2]); if (/ /.test(c[1])) set.add(c[1]); }); set.add('centimes'); }
+        const code = fs.readFileSync(path.join(ROOT, 'js', 'app', name + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+        for (const m of code.matchAll(/(\}, )?('(?:[^'\\\n]|\\.)*')(\])?/g)) {
+            const text = vm.runInNewContext(m[2]);
+            // Une phrase, un mot en capitale, un mot accentué ou le texte d'un schéma ; pas une classe, une clé, un tracé ni un nom d'évènement.
+            const word = /[a-zà-ÿ]{2}/.test(text) && !/^M\d/.test(text), sentence = /^[^a-z]*[A-ZÀ-Ý][a-zà-ÿ]|[à-ÿ]|[a-z] [a-z]+ [a-z]/.test(text) && !/^\S*[-_]\S*$|^[A-Z]\w+(Error|Up|Left)$|^ ?[a-z]+(-[a-z]+)+( [a-z]+(-[a-z]+)*)*$|^M\d|sans-serif/.test(text);
+            if ((m[1] && m[3] && word) || sentence || text === 'verticale') set.add(text);
+        }
+    });
+    return set;
+}
 function flatten(o, prefix, out) {
     Object.keys(o).forEach(k => { const v = o[k], key = prefix ? prefix + '.' + k : k; if (v && typeof v === 'object') flatten(v, key, out); else if (typeof v === 'string') out[key] = v; });
     return out;
@@ -30,9 +62,9 @@ function loadPack(lang) {
 function missing(lang) {
     const pack = loadPack(lang), have = flatten(pack.strings || {}, '', {}), base = baseStrings(), strings = {};
     Object.keys(base).forEach(k => { if (!have[k]) strings[k] = base[k]; });
-    return { strings, phrases: [...phrases()].filter(p => !(pack.phrases || {})[p]) };
+    return { strings, phrases: [...new Set([...phrases(), ...practice()])].filter(p => !(pack.phrases || {})[p]) };
 }
-module.exports = { phrases, baseStrings, loadPack, missing, flatten };
+module.exports = { phrases, practice, baseStrings, loadPack, missing, flatten };
 
 if (require.main === module) {
     const lang = process.argv[2];

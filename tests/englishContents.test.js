@@ -159,3 +159,31 @@ test('phrases anglaises : ni guillemets français ni espace insécable, mêmes v
     const P = I.loadPack('en').phrases, vars = s => [...new Set(s.match(/\{\w+/g) || [])].sort().join();
     Object.keys(P).forEach(k => { assert.ok(!/[«»\u00a0\u202f]/.test(P[k]), k); assert.strictEqual(vars(P[k]), vars(k), k); });
 });
+
+test('écrans de pratique (bénédictions, téfilines, mezouza, tsédaka) : tous les textes et tous les aliments traduits', () => {
+    const pack = I.loadPack('en'), texts = [...I.practice()], D = require('../js/benedictionsData.js');
+    assert.ok(texts.length > 850, String(texts.length));
+    assert.deepStrictEqual(texts.filter(x => !pack.phrases[x]), []);
+    Object.keys(read('../ui/fr.json').tools).filter(k => /^ben_/.test(k)).forEach(k => assert.ok(pack.strings.tools[k], k));
+    assert.deepStrictEqual(Object.keys(pack.foods).sort(), D.FOODS.map(f => String(f.id)).sort());
+    D.FOODS.forEach(f => {
+        const [name, hint, alt, more] = pack.foods[f.id].split('|');
+        assert.ok(name && more === undefined, f.n);
+        assert.strictEqual(!!hint, !!f.hint, 'précision : ' + f.n);
+        if (alt) assert.ok(!alt.split(', ').includes(name) && !/^,|,$|,\S/.test(alt), 'autres noms : ' + f.n);
+        assert.ok(!/[«»\u00a0\u202f]/.test(pack.foods[f.id]), f.n);
+    });
+    // L'ordre des bénédictions se lit « Mot : aliments » : le premier mot, en gras, reste le nom de la bénédiction.
+    D.HALAKHA.sections.filter(x => x.list).forEach(x => x.list.forEach(i => assert.ok(pack.phrases[i.t].startsWith(pack.phrases[D.BLESSINGS[i.b].fr]), i.t)));
+});
+
+test('Guide des bénédictions : la recherche se fait dans la langue de l\'interface', () => {
+    const pack = I.loadPack('en'), D = require('../js/benedictionsData.js'), C = require('../js/benedictionsCore.js');
+    const food = f => { const [n, hint, alt] = pack.foods[f.id].split('|'); return { n, hint, alt: alt ? alt.split(', ') : [] }; };
+    const find = (query, rite) => C.filterFoods({ query, rite, food, text: x => pack.phrases[x] || x }).map(f => food(f).n);
+    [['banana', 'Banana'], ['avocados', 'Avocado'], ['matzo', 'Matzah'], ['chickpeas', 'Chickpea'], ['courgette', 'Zucchini'], ['popcorn', 'Popcorn']].forEach(([q, n]) => assert.strictEqual(find(q)[0], n, q));
+    assert.ok(find('hamotzi').length > 5);
+    assert.deepStrictEqual(find('banane'), []);
+    assert.strictEqual(C.filterFoods({ query: 'banane' })[0].n, 'Banane');
+    D.HALAKHA.sections.forEach(x => (x.examples || []).forEach(e => { if (e.q) assert.strictEqual(!!find(pack.phrases[e.q]).length, !!C.filterFoods({ query: e.q }).length, e.q); }));
+});

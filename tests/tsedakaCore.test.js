@@ -158,3 +158,11 @@ test('choisir dans une liste ne lui redonne pas le focus (sur iPhone, elle se ro
         assert.doesNotMatch(src.slice(at, src.indexOf('}));', at)), /\.focus\(/, id);
     });
 });
+
+test('montants et mois : la langue de l\'interface quand elle est donnée, le français sinon', () => {
+    assert.strictEqual(T.format(123456, 'EUR', 'en-US'), '€1,234.56');
+    assert.strictEqual(T.monthLabel('2026-12', 'en-US'), 'December 2026');
+    assert.strictEqual(T.monthLabel('2026-12'), 'Décembre 2026');
+    assert.strictEqual(T.inputValue(1250), '12,50');
+    assert.strictEqual(T.inputValue(1250, true), '12.50');
+});

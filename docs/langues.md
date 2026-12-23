@@ -46,14 +46,21 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, surtout les piyoutim des jeûnes ashkénazes, les Hochaanot, les seli'hot de Yom Kippour Katan et les zemirot, dont le français est parfois un résumé.
 - Encore en français : le dictionnaire au toucher (`js/siddurLexiconData.js`, comme celui de la Bible) et la phonétique.
 
+## Les écrans de pratique
+
+- Bénédictions, téfilines, mezouza, tsédaka, Halakha pratique : leurs textes (`js/benedictionsData.js`, `js/tefilinCore.js`, `js/mezouzaCore.js`, `js/tsedakaCore.js`, `js/halakhaCore.js`) restent en français et passent par `tx` à l'affichage ; l'anglais est dans `phrases`. `node scripts/i18n_textes.js en` les compte aussi.
+- Les 605 aliments : `foods` dans `ui/en.js`, par numéro : `nom|précision|autres noms, séparés par des virgules`. Le nom français sert de clé (écarts des rites, bénédictions finales) : ne pas le remplacer dans les données. La recherche se fait dans la langue de l'interface.
+- Un nouvel aliment ou un texte modifié sans anglais fait échouer `tests/englishContents.test.js`.
+- Halakha pratique retrouve une note du Siddour par son titre français ; `hlSame` (`js/app/halakha.js`) la reconnaît sous son titre traduit.
+
 ## Pas encore préparé
 
-- Les autres écrans de prière et de pratique : `benedictions.js`, `tefilin.js`, `mezouza.js`, `tsedaka.js` (consignes, règles, phonétique).
+- Les liens automatiques vers les sources (`js/app/ref-links.js`) ne reconnaissent que les noms français, sauf le Talmud : en anglais, « Deuteronomy 15:7-8 » ou « Shulchan Arukh, Yoreh De'ah 249:1 » restent du texte.
 - Les contenus propres à TorahAxe (`js/*Data.js`, le catalogue des jeux, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
 
 ## Où en est l'anglais
 
-- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, rouleau de la Torah, et les contenus ci-dessus.
+- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, et les contenus ci-dessus.
 - Encore en français : les repères du Talmud hors Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah, Taanit, Megillah, Moed Katan, Chagigah, Yevamot, Ketubot, Nedarim, Nazir, Sotah, Gittin, Kiddushin et Bava Kamma (`data/talmud/sugyot.json`, 310 000 mots), la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le dictionnaire au toucher, les jeux, les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).

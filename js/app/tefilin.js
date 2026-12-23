@@ -22,13 +22,13 @@ let tfVisibilityBound = false;
 function tfEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = tx(text);
     return el;
 }
 function tfSvg(tag, attrs, text) {
     const el = document.createElementNS(TF_SVG, tag);
     Object.keys(attrs || {}).forEach(k => el.setAttribute(k, attrs[k]));
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = tx(text);
     return el;
 }
 function tfRite() { return TefilinCore.normRite(typeof riteFull === 'function' ? riteFull() : 'sefarade'); }
@@ -71,16 +71,16 @@ function tfRender() {
     toolClear(body);
     const tabs = tfEl('div');
     tabs.id = 'tf-tabs';
-    tabs.setAttribute('aria-label', 'Rubriques des téfilines');
+    tabs.setAttribute('aria-label', tx('Rubriques des téfilines'));
     toolTabs(tabs, [
-        { id: 'pose', label: 'Pose', btnId: 'tf-tab-pose' },
-        { id: 'halakhot', label: 'Halakhot', btnId: 'tf-tab-halakhot' },
-        { id: 'mirror', label: 'Miroir', btnId: 'tf-tab-mirror' }
+        { id: 'pose', label: tx('Pose'), btnId: 'tf-tab-pose' },
+        { id: 'halakhot', label: tx('Halakhot'), btnId: 'tf-tab-halakhot' },
+        { id: 'mirror', label: tx('Miroir'), btnId: 'tf-tab-mirror' }
     ], tfTab, id => { tfTab = id; tfRender(); });
     body.appendChild(tabs);
 
     const rite = tfEl('p', 'tf-rite');
-    rite.appendChild(document.createTextNode('Selon le rite ' + TF_RITE_NAMES[tfRite()] + '. '));
+    rite.appendChild(document.createTextNode(tx('Selon le rite {rite}.', { rite: tx(TF_RITE_NAMES[tfRite()]) }) + ' '));
     const change = tfEl('button', 'tf-link', 'Changer de rite');
     change.type = 'button';
     change.onclick = () => { if (typeof openSettings === 'function') openSettings('profil'); };
@@ -144,7 +144,7 @@ function tfSiddurButton() {
     b.onclick = () => {
         if (typeof toolReturns !== 'undefined' && toolReturns.tefilin === 'screen-tool-siddur') { tefilinBack(); return; }
         const rite = tfRite();
-        if (typeof openSiddurSections === 'function') openSiddurSections([TefilinCore.siddurSection(rite)], rite === 'ashkenaze' ? 'Talit et téfilines' : 'Mise des téfilines', null, null, 'screen-tool-tefilin');
+        if (typeof openSiddurSections === 'function') openSiddurSections([TefilinCore.siddurSection(rite)], tx(rite === 'ashkenaze' ? 'Talit et téfilines' : 'Mise des téfilines'), null, null, 'screen-tool-tefilin');
     };
     return b;
 }
@@ -403,7 +403,7 @@ function tfArt(id) {
     if (id === 'siddur') return tfBook();
     const art = TF_ART[id];
     if (!art) return null;
-    const svg = tfSvg('svg', { viewBox: art.viewBox || '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': art.label });
+    const svg = tfSvg('svg', { viewBox: art.viewBox || '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': tx(art.label) });
     tfShapes(svg, art.shapes);
     return svg;
 }
@@ -460,12 +460,12 @@ function tfRenderMirror(body) {
     if (tfFacing === 'user') {
         const nudge = tfEl('div', 'tf-nudge');
         nudge.setAttribute('role', 'group');
-        nudge.setAttribute('aria-label', 'Ajuster les repères');
+        nudge.setAttribute('aria-label', tx('Ajuster les repères'));
         [['hair', -0.01, 'Racine plus haut', '▲'], ['hair', 0.01, 'Racine plus bas', '▼'], ['axis', -0.01, 'Axe vers la gauche', '◀'], ['axis', 0.01, 'Axe vers la droite', '▶']].forEach(([key, step, label, sign]) => {
             const b = tfEl('button', 'tf-nudge-btn', sign);
             b.type = 'button';
-            b.setAttribute('aria-label', label);
-            b.title = label;
+            b.setAttribute('aria-label', tx(label));
+            b.title = tx(label);
             b.onclick = () => { tfMirror = TefilinCore.normMirror(Object.assign({}, tfMirror, { [key]: tfMirror[key] + step })); tfSaveMirror(); tfDrawOverlay(); };
             nudge.appendChild(b);
         });
@@ -495,7 +495,7 @@ function tfRenderMirror(body) {
 
 function tfStatus(text) {
     const s = toolEl('tf-status');
-    if (s) { s.textContent = text; s.classList.toggle('hidden', !text); }
+    if (s) { s.textContent = tx(text); s.classList.toggle('hidden', !text); }
 }
 function tfPlay(video) {
     try { const p = video.play(); if (p && typeof p.catch === 'function') p.catch(() => {}); } catch (e) { /* lecture refusée : l'image reste figée */ }
@@ -535,7 +535,7 @@ function tfToggleFreeze() {
     tfFrozen = !tfFrozen;
     if (tfFrozen) video.pause(); else tfPlay(video);
     const b = toolEl('tf-freeze');
-    if (b) b.textContent = tfFrozen ? 'Reprendre' : 'Figer l\'image';
+    if (b) b.textContent = tx(tfFrozen ? 'Reprendre' : 'Figer l\'image');
 }
 
 // Le calque, à la taille réelle de la scène : l'ovale du visage, l'axe, la ligne des cheveux, la place du boîtier.

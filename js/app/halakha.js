@@ -10,10 +10,10 @@ const HL_RITES = { sefarade: tx('Rite séfarade'), ashkenaze: tx('Rite ashkénaz
 const HL_WHY = {
     friday: () => tx('Vendredi\u00a0: avant le coucher du soleil'), shabbat: () => tx('À la sortie de Chabbat'), seder: () => tx('Le Séder approche'), hanukkah: () => tx('\'Hanouka'),
     elul: () => tx('Avant Roch Hachana'), roshHashana: () => tx('Roch Hachana'), kippur: () => tx('Avant Kippour'), sukkot: () => tx('Souccot'),
-    omer: (c) => tx('{v} jour de l\'Omer', { v: c.omer + (c.omer === 1 ? 'er' : 'e') }), moon: (c) => tx('{day} {v}\u00A0: la période est en cours', { day: c.hebrew.day, v: hcalMonthName(c.hebrew.year, c.hebrew.month) })
+    omer: (c) => tx('{v} jour de l\'Omer', { v: UI_LANG === LanguageCore.BASE ? c.omer + (c.omer === 1 ? 'er' : 'e') : c.omer }), moon: (c) => tx('{day} {v}\u00A0: la période est en cours', { day: c.hebrew.day, v: hcalMonthName(c.hebrew.year, c.hebrew.month) })
 };
 const HL_THEME_OF = {};
-HalakhaCore.THEMES.forEach(x => { HL_THEME_OF[x.id] = x.title; });
+HalakhaCore.THEMES.forEach(x => { HL_THEME_OF[x.id] = tx(x.title); });
 let hlView = 'theme';       // 'theme' ou 'situation'
 let hlQuery = null;         // null : la recherche est fermée
 let hlNote = null;          // la note ouverte ({ id… }), ou null
@@ -49,7 +49,7 @@ function hlHead(title, sub, search) {
     toolEl('hl-sub').textContent = sub;
     toolEl('hl-search').classList.toggle('hidden', !search);
 }
-function hlRow(note, title, sub, target) { return uiLinkRow({ title: title || note.title, sub: sub === undefined ? note.sub : sub, onClick: () => hlOpen(note.id, target || '') }); }
+function hlRow(note, title, sub, target) { return uiLinkRow({ title: tx(title || note.title), sub: tx(sub === undefined ? note.sub : sub), onClick: () => hlOpen(note.id, target || '') }); }
 
 // --- La liste -------------------------------------------------------------------------------------------------------------------------------------
 function hlRenderList() {
@@ -66,7 +66,7 @@ function hlRenderList() {
 }
 
 function hlGroup(body, title, rows) {
-    body.appendChild(uiListHead(title));
+    body.appendChild(uiListHead(tx(title)));
     const list = uiList();
     rows.forEach(r => list.appendChild(r));
     body.appendChild(list);
@@ -96,7 +96,7 @@ function hlNow(rite) {
     b.type = 'button';
     const text = uiNode('span', 'hl-now-text');
     text.appendChild(uiNode('span', 'hl-now-head', tx('En ce moment')));
-    text.appendChild(uiNode('span', 'hl-now-title', n.title));
+    text.appendChild(uiNode('span', 'hl-now-title', tx(n.title)));
     text.appendChild(uiNode('span', 'hl-now-sub', HL_WHY[pick.why](c)));
     b.appendChild(text);
     b.onclick = () => hlOpen(n.id, pick.target);
@@ -128,10 +128,11 @@ function hlSearchBar(body) {
     hlResults(out);
 }
 function hlFullText(n, rite) {
-    if (n.made === 'femmes') return JSON.stringify(sdHalakhaWomen().blocks);
-    if (n.made === 'kaparot') return JSON.stringify(SiddurHalakhaMore.note('kaparot', rite).blocks);
+    const text = blocks => JSON.stringify(blocks, (key, v) => typeof v === 'string' ? tx(v) : v);
+    if (n.made === 'femmes') return text(sdHalakhaWomen().blocks);
+    if (n.made === 'kaparot') return text(SiddurHalakhaMore.note('kaparot', rite).blocks);
     const d = n.section && SiddurHalakhaMore.all(n.section, rite).find(x => HalakhaCore.key(x.summary) === HalakhaCore.key(n.heading));
-    return d ? JSON.stringify(d.blocks) : '';
+    return d ? text(d.blocks) : '';
 }
 // [{ note, title, sub, target }] : les notes et les situations qui répondent à `query` ; d'abord les titres, puis le texte.
 function hlFind(query) {
@@ -142,10 +143,10 @@ function hlFind(query) {
     const near = [], deep = [];
     HalakhaCore.notes(rite).forEach(n => {
         const r = { note: n, title: n.title, sub: HL_THEME_OF[n.theme], target: '' };
-        if (hit(n.title + ' ' + n.sub + ' ' + n.kw)) near.push(r); else if (hit(hlFullText(n, rite))) deep.push(r);
+        if (hit(tx(n.title) + ' ' + tx(n.sub) + ' ' + n.kw)) near.push(r); else if (hit(hlFullText(n, rite))) deep.push(r);
     });
     HalakhaCore.situations(rite).forEach(g => g.items.forEach(i => {
-        if (hit(g.title + ' ' + i.title)) near.push({ note: HalakhaCore.note(i.note, rite), title: g.id === 'oubli' || g.id === 'doute' ? g.title.replace('…', '') + '\u00a0: ' + i.title : i.title, sub: tx('Situation'), target: i.target });
+        if (hit(tx(g.title) + ' ' + tx(i.title))) near.push({ note: HalakhaCore.note(i.note, rite), title: g.id === 'oubli' || g.id === 'doute' ? tx('{group}\u00a0: {title}', { group: tx(g.title).replace('…', ''), title: tx(i.title) }) : i.title, sub: tx('Situation'), target: i.target });
     }));
     return near.concat(deep);
 }
@@ -170,12 +171,13 @@ function hlOpen(id, target) {
     const token = ++hlToken;
     const body = toolEl('tool-halakha-body');
     toolClear(body);
-    hlHead(n.title, HL_THEME_OF[n.theme] + ' · ' + (HL_RITES[rite] || '').toLowerCase().replace('habad', 'Habad'), false);
+    const name = HL_RITES[rite] || '';
+    hlHead(tx(n.title), HL_THEME_OF[n.theme] + ' · ' + (UI_LANG === LanguageCore.BASE ? name.toLowerCase().replace('habad', 'Habad') : name), false);
     hlScroll(0);
     const load = n.made ? Promise.resolve([sdHalakhaMade(n.made)]) : sdHalakhaNotesOf(n.section);
     load.then(list => {
         if (token !== hlToken) return;
-        const fold = n.made ? list[0] : list.find(d => HalakhaCore.key(d.querySelector('summary').lastChild.textContent) === HalakhaCore.key(n.heading));   // lastChild : sans la pastille « Aujourd'hui »
+        const fold = n.made ? list[0] : list.find(d => hlSame(d.querySelector('summary').lastChild, n.heading));   // lastChild : sans la pastille « Aujourd'hui »
         if (!fold) throw new Error(tx('note absente : {id}', { id: n.id }));
         const card = uiNode('div', 'hl-note sd-halakha');
         Array.from(fold.childNodes).forEach(c => { if (c.nodeName !== 'SUMMARY') card.appendChild(c); });
@@ -192,10 +194,21 @@ function hlOpen(id, target) {
     });
 }
 
+// Un titre affiché est-il celui de ce texte français (js/halakhaCore.js) ? Dans une autre langue, le Siddour affiche sa traduction : on compare à celle-ci.
+let hlTitles = null;    // clé du titre français → clés de ses traductions
+function hlSame(el, french) {
+    const shown = HalakhaCore.key(el.textContent).replace(/\.$/, ''), k = HalakhaCore.key(french).replace(/\.$/, '');
+    if (shown === k || !uiPack()) return shown === k;
+    if (!hlTitles) {
+        hlTitles = {};
+        Object.keys(uiPack().phrases).forEach(p => { if (p.length < 120) (hlTitles[HalakhaCore.key(p).replace(/\.$/, '')] = hlTitles[HalakhaCore.key(p).replace(/\.$/, '')] || []).push(HalakhaCore.key(uiPack().phrases[p]).replace(/\.$/, '')); });
+    }
+    return (hlTitles[k] || []).indexOf(shown) >= 0;
+}
+
 // Le paragraphe demandé : un titre de la note, ou le libellé en gras d'une ligne ; il est mis en haut de l'écran et teinté un instant.
 function hlTarget(card, target) {
-    const k = HalakhaCore.key(target);
-    const el = Array.from(card.querySelectorAll('.sd-halakha-h, .sd-about-row > strong')).find(e => HalakhaCore.key(e.textContent).replace(/\.$/, '') === k);
+    const el = Array.from(card.querySelectorAll('.sd-halakha-h, .sd-about-row > strong')).find(e => hlSame(e, target));
     return el ? (el.nodeName === 'STRONG' ? el.parentElement : el) : null;
 }
 function hlGoTo(card, target) {

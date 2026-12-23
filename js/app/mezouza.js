@@ -13,13 +13,13 @@ let mzTab = 'pose';
 function mzEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = tx(text);
     return el;
 }
 function mzSvg(tag, attrs, text) {
     const el = document.createElementNS(MZ_SVG, tag);
     Object.keys(attrs || {}).forEach(k => el.setAttribute(k, attrs[k]));
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = tx(text);
     return el;
 }
 function mzRite() { return typeof riteFull === 'function' ? riteFull() : 'sefarade'; }
@@ -36,18 +36,17 @@ function mzRender() {
     toolClear(body);
     const tabs = mzEl('div');
     tabs.id = 'mz-tabs';
-    tabs.setAttribute('aria-label', 'Rubriques de la mezouza');
+    tabs.setAttribute('aria-label', tx('Rubriques de la mezouza'));
     toolTabs(tabs, [
-        { id: 'pose', label: 'Pose', btnId: 'mz-tab-pose' },
-        { id: 'halakhot', label: 'Halakhot', btnId: 'mz-tab-halakhot' }
+        { id: 'pose', label: tx('Pose'), btnId: 'mz-tab-pose' },
+        { id: 'halakhot', label: tx('Halakhot'), btnId: 'mz-tab-halakhot' }
     ], mzTab, id => { mzTab = id; mzRender(); });
     body.appendChild(tabs);
 
     const rite = mzEl('p', 'tf-rite');
     const r = mzRite();
-    rite.appendChild(document.createTextNode(r === 'habad'
-        ? 'Rite \'Habad : on suit ici l\'usage ashkénaze. '
-        : 'Selon l\'usage ' + (mzTradition() === 'ashkenaze' ? 'ashkénaze' : 'séfarade') + '. '));
+    rite.appendChild(document.createTextNode(tx(r === 'habad' ? 'Rite \'Habad : on suit ici l\'usage ashkénaze.'
+        : mzTradition() === 'ashkenaze' ? 'Selon l\'usage ashkénaze.' : 'Selon l\'usage séfarade.') + ' '));
     const change = mzEl('button', 'tf-link', 'Changer de rite');
     change.type = 'button';
     change.onclick = () => { if (typeof openSettings === 'function') openSettings('profil'); };
@@ -125,7 +124,7 @@ function mzCalculator() {
     const box = mzEl('div', 'mz-calc');
     const label = mzEl('label', 'mz-calc-label');
     label.htmlFor = 'mz-opening';
-    label.textContent = 'Hauteur de votre ouverture (du sol au bas du linteau)';
+    label.textContent = tx('Hauteur de votre ouverture (du sol au bas du linteau)');
     box.appendChild(label);
     const row = mzEl('div', 'mz-calc-row');
     const input = mzEl('input', 'tool-input mz-calc-input');
@@ -144,11 +143,11 @@ function mzCalculator() {
     box.appendChild(out);
     const update = () => {
         const r = MezouzaCore.height(input.value);
-        if (!r) { out.textContent = 'Mesurez la hauteur de l\'ouverture pour connaître la hauteur de pose.'; return; }
+        if (!r) { out.textContent = tx('Mesurez la hauteur de l\'ouverture pour connaître la hauteur de pose.'); return; }
         try { localStorage.setItem(MZ_HEIGHT_KEY, String(r.opening)); } catch (e) { /* valable pour cette séance */ }
         out.textContent = r.small
-            ? 'Moins de 80\u00a0cm : une ouverture si basse n\'oblige pas à la mezouza (il faut au moins 10 téfa\'him de haut).'
-            : 'Fixez le bas de la mezouza juste au-dessus de ' + r.from + '\u00a0cm du sol, et gardez son haut sous ' + r.top + '\u00a0cm (un téfa\'h sous le linteau).';
+            ? tx('Moins de 80\u00a0cm : une ouverture si basse n\'oblige pas à la mezouza (il faut au moins 10 téfa\'him de haut).')
+            : tx('Fixez le bas de la mezouza juste au-dessus de {from}\u00a0cm du sol, et gardez son haut sous {top}\u00a0cm (un téfa\'h sous le linteau).', { from: r.from, top: r.top });
     };
     input.addEventListener('input', update);
     update();
@@ -275,7 +274,7 @@ function mzShapes(parent, shapes) {
 function mzArt(id) {
     const art = id ? mzArtShapes(id) : null;
     if (!art) return null;
-    const svg = mzSvg('svg', { viewBox: '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': art.label });
+    const svg = mzSvg('svg', { viewBox: '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': tx(art.label) });
     mzShapes(svg, art.shapes);
     return svg;
 }

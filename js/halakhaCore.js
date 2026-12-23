@@ -175,8 +175,8 @@
         ] }
     ];
 
-    // Une clé pour comparer deux titres : sans « Halakha : », sans l'étoile, sans espaces insécables ni majuscules.
-    function key(text) { return String(text || '').replace(/[\s\u00a0\u202f]+/g, ' ').replace(/^\*?\s*/, '').replace(/^Halakha\s?:\s*/i, '').trim().toLowerCase(); }
+    // Une clé pour comparer deux titres : sans « Halakha : », sans l'étoile (ni « Halakhah: », en anglais), sans espaces insécables ni majuscules.
+    function key(text) { return String(text || '').replace(/[\s\u00a0\u202f]+/g, ' ').replace(/^\*?\s*/, '').replace(/^Halakhah?\s?:\s*/i, '').trim().toLowerCase(); }
     // Une note dans un rite : { id, theme, title, sub, kw, section, heading, made, page } ; null si ce rite ne l'a pas. page : la prière à ouvrir ('' s'il n'y en a pas).
     function resolve(n, rite) {
         const at = n.at[rite];

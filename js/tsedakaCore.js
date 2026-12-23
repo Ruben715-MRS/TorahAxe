@@ -79,13 +79,14 @@
         return isFinite(cents) && cents > 0 ? Math.min(cents, MAX_CENTS) : 0;
     }
     function currency(code) { return CURRENCIES.some(function (c) { return c[0] === code; }) ? code : 'EUR'; }
-    function format(cents, code) {
+    // `locale` : celle de l'interface (js/i18n.js) ; en français sans elle.
+    function format(cents, code, locale) {
         var whole = cents % 100 === 0;
-        var text = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: currency(code), currencyDisplay: 'narrowSymbol', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(cents / 100);
+        var text = new Intl.NumberFormat(locale || 'fr-FR', { style: 'currency', currency: currency(code), currencyDisplay: 'narrowSymbol', minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }).format(cents / 100);
         return text.replace('MAD', 'DH');   // comme on l'écrit au Maroc
     }
     // La valeur d'un champ de saisie : « 1234,5 », sans symbole ; vide pour zéro.
-    function inputValue(cents) { return cents ? (cents % 100 ? (cents / 100).toFixed(2).replace('.', ',') : String(cents / 100)) : ''; }
+    function inputValue(cents, point) { return cents ? (cents % 100 ? (cents / 100).toFixed(2).replace('.', point ? '.' : ',') : String(cents / 100)) : ''; }
 
     function sum(list, values) { return list.reduce(function (t, x) { return t + ((values && values[x.id]) || 0); }, 0); }
     // Un mois : { in: {poste: centimes}, out: {…}, tight, rate, gifts: [{ id, day, amount, to, off }] } → les totaux, en centimes.
@@ -104,9 +105,9 @@
     // --- Le carnet : les mois gardés sur l'appareil -------------------------------------------------------------------------------------------------
     function monthKey(date) { return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0'); }
     function shiftMonth(key, n) { var p = key.split('-'); return monthKey(new Date(Number(p[0]), Number(p[1]) - 1 + n, 1)); }
-    function monthLabel(key) {
+    function monthLabel(key, locale) {
         var p = key.split('-');
-        var s = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(new Date(Number(p[0]), Number(p[1]) - 1, 1));
+        var s = new Intl.DateTimeFormat(locale || 'fr-FR', { month: 'long', year: 'numeric' }).format(new Date(Number(p[0]), Number(p[1]) - 1, 1));
         return s.charAt(0).toUpperCase() + s.slice(1);
     }
     function cleanValues(list, values) {

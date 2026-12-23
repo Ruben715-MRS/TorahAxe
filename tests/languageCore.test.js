@@ -57,7 +57,7 @@ function siddurTexts() {
 }
 
 test('ui/<langue>.js : chaque clé et chaque phrase existe en français, avec les mêmes paramètres', () => {
-    const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = I.phrases(), siddur = siddurTexts();
+    const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = new Set([...I.phrases(), ...I.practice()]), siddur = siddurTexts();
     const holes = s => [...s.matchAll(/\{(\w+)(?::ord)?\}/g)].map(m => m[1]).sort();
     L.LANGUAGES.filter(l => l.id !== L.BASE).forEach(l => {
         const pack = I.loadPack(l.id), strings = I.flatten(pack.strings, '', {});
