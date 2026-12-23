@@ -453,6 +453,7 @@ function rmRender(body) {
     zm.textContent = tx('Lieu, opinions et rappels ›');
     zm.onclick = rdOpenZmanim;
     rdGroup(body, tx('Zmanim'), zm, tx('Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).'));
+    if (typeof widgetPrayerActivitiesRender === 'function') widgetPrayerActivitiesRender(body);   // Activités en direct des prières (js/app/widgets.js) : seulement dans l'app iPhone
     if (typeof wakeAlarmRender === 'function') wakeAlarmRender(body);   // Réveil de Chabbat et de Yom Tov (js/app/wake-alarm.js) : seulement dans l'app
     if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
 }
