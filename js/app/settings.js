@@ -858,7 +858,7 @@ function dtRender(body) {
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
-const AB_VERSION = '4.3';
+const AB_VERSION = '4.4';
 const AB_CREDITS = [
     tx('Tanakh : Sefaria (domaine public).'),
     tx('Siddour, Michna et Targoum Onkelos : Sefaria, surtout l’édition Torat Emet (CC-BY-NC : usage non commercial) ; détail sous chaque texte.'),

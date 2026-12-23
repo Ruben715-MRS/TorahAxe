@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : réveil de Chabbat, « Ma boîte » de tsédaka, Halakha pratique, Téhilim par intention, Rachi en français sur les Psaumes. Siddour, Zmanim et étude réunis.
+Nouveau : les quatre mondes à Cha'harit, la lecture de la Torah de Chabbat en un bouton, la page du Talmud en plein écran et des activités en direct réglables.
 
 ## Description (4 000)
 
@@ -66,6 +66,49 @@ Hazkarot, anniversaires hébraïques, bar et bat-mitsva : l'application calcule 
 
 VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : vos réglages et vos dates restent sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 4.4 (build 11)
+
+- Version : 4.4
+- Build : 11
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+
+## Quoi de neuf dans la version 4.4 (4 000)
+
+Nouveautés de la version 4.4
+
+Siddour
+• Les quatre mondes de Cha'harit, avec des explications dépliables : en semaine (rite séfarade), à Chabbat et aux fêtes.
+• Chabbat : un bouton « Lecture de la Torah » à Cha'harit et à Min'ha.
+• La ménora en grand écran, à agrandir en pinçant avec deux doigts.
+
+Talmud
+• Page comme dans l'imprimé : bouton « Plein écran », zoom au pincement, et la page s'ouvre centrée sur la Guémara.
+• Touchez un mot : des milliers de nouvelles fiches, y compris pour les abréviations, les nombres et les traités cités.
+• Les mots sans voyelles de Rachi et Tossafot sont mieux lus, et de nombreux sens ont été corrigés.
+• Des titres de repères corrigés et complétés.
+
+Activités en direct et widgets
+• Activités en direct des prières : durée au choix (15, 30, 45 minutes ou 1 heure).
+• Widget « Fin de la téfila » : l'heure et le compte à rebours en grand, plus lisibles.
+
+Lecture et réglages
+• Téhilim : vous pouvez masquer les téamim.
+• Aperçu de la police hébraïque au moment de la choisir.
+• Des réglages plus courts : les explications s'ouvrent avec le bouton « ? », et l'alerte d'une prière a son aperçu.
+• Les barres du bas (Tanakh, Michna, Talmud, Halakha pratique) restent bien en place.
+
+Explorer
+• Tombeaux : la liste se groupe par mois, par lettre ou par siècle, avec un menu pour y aller directement.
+• Mézouza : de nouveaux dessins pour le parchemin, le montant et la hauteur.
+
+Corrections
+• La lecture de semaine entre Haazinou et Sim'hat Torah (Vézot haBérakha).
+• La phonétique du Nom lorsqu'il se lit Élohim.
+• Des citations, les crédits des textes et plusieurs détails d'affichage.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
