@@ -130,6 +130,11 @@ function talmudLoadSugyot() {
     if (talmudSugyot) return;
     fetch('data/talmud/sugyot.json')
         .then(res => { if (!res.ok) throw new Error('sugyot HTTP ' + res.status); return res.json(); })
+        // Dans une autre langue, chaque titre traduit prend la place du français ; un titre ou un traité absent reste en français.
+        .then(data => translationFetch('talmud/sugyot.json').then(tr => {
+            if (tr) Object.keys(tr.tractates).forEach(id => (data.tractates[id] || []).forEach(x => { x.title = tr.tractates[id][x.from] || x.title; }));
+            return data;
+        }))
         .then(data => { talmudSugyot = data; talmudRender(); })
         .catch(() => { /* pas de titres */ });
 }
