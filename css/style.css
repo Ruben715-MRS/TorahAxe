@@ -20669,6 +20669,9 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tf-eye { fill: var(--tf-hair); }
 .tf-art .tf-line { fill: none; stroke: var(--tf-skin-line); stroke-width: 2; stroke-linecap: round; }
 .tf-art .tf-bag { fill: color-mix(in srgb, var(--primary-blue) 14%, var(--surface)); stroke: var(--primary-blue); stroke-width: 2; }
+.tf-art .tf-velvet { fill: #1f2f6b; stroke: #14204d; stroke-width: 2; }
+.tf-art .tf-embroidery { fill: none; stroke: #d8ad3c; stroke-width: 1.3; stroke-linecap: round; }
+.tf-art .tf-embroidery-text { font: 700 17px 'HX Frank', 'Times New Roman', serif; fill: #e8c25a; }
 .tf-art .tf-body-edge { fill: none; stroke: var(--border-soft); stroke-width: 3; }
 .tf-art .tf-heart { fill: var(--tf-no); }
 .tf-art .tf-arrow { fill: none; stroke: var(--tf-gold); stroke-width: 2; stroke-linecap: round; }

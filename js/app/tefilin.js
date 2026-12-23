@@ -171,26 +171,33 @@ function tfRenderHalakhot(body) {
 
 // --- Les schémas (dessins originaux, en traits simples) -----------------------------------------------------------------------------------------
 // Chaque schéma : une liste de formes [balise, attributs, texte?]. Les classes (tf-skin, tf-box…) donnent les couleurs, en clair comme en sombre.
+// Les deux boîtiers, dessinés une fois pour les schémas parts et bag.
+const TF_ARM_BOX = [
+    ['rect', { x: 86, y: 95, width: 26, height: 8, rx: 1, class: 'tf-box-side' }],
+    ['rect', { x: 16, y: 90, width: 74, height: 14, rx: 2, class: 'tf-box' }],
+    ['path', { d: 'M28 50l12-10h42l-12 10z', class: 'tf-box-side' }],
+    ['path', { d: 'M70 50l12-10v42l-12 10z', class: 'tf-box-side' }],
+    ['rect', { x: 28, y: 50, width: 42, height: 42, class: 'tf-box' }],
+];
+const TF_HEAD_BOX = [
+    ['rect', { x: 140, y: 90, width: 74, height: 14, rx: 2, class: 'tf-box' }],
+    ['path', { d: 'M150 50l12-10h40l-12 10z', class: 'tf-box-side' }],
+    ['path', { d: 'M153 47.5h40M156 45h40M159 42.5h40', class: 'tf-groove' }],
+    ['path', { d: 'M190 50l12-10v42l-12 10z', class: 'tf-box-side' }],
+    ['path', { d: 'M193 47.5v42M196 45v42M199 42.5v42', class: 'tf-groove' }],
+    ['rect', { x: 150, y: 50, width: 40, height: 42, class: 'tf-box' }],
+    // Le chin à quatre branches (côté gauche de celui qui les porte) : sa pointe touche la base.
+    ['path', { d: 'M170 90L156 60M170 90l-5-32M170 90l5-32M170 90l14-30', class: 'tf-shin-line' }],
+    ['path', { d: 'M154 60h4M163 58h4M173 58h4M182 60h4', class: 'tf-shin-line tf-shin-head' }],
+];
 const TF_ART = {
     parts: { label: 'Les deux téfilines : le boîtier, sa base, le passage de la lanière, la lettre chin', viewBox: '0 0 240 150', shapes: [
         // Le bras (à gauche) : un boîtier lisse. La tête (à droite) : la lettre ש sur le côté, quatre compartiments.
         ['path', { d: 'M110 99c10 0 16 10 16 22v26', class: 'tf-strap' }],
-        ['rect', { x: 86, y: 95, width: 26, height: 8, rx: 1, class: 'tf-box-side' }],
-        ['rect', { x: 16, y: 90, width: 74, height: 14, rx: 2, class: 'tf-box' }],
-        ['path', { d: 'M28 50l12-10h42l-12 10z', class: 'tf-box-side' }],
-        ['path', { d: 'M70 50l12-10v42l-12 10z', class: 'tf-box-side' }],
-        ['rect', { x: 28, y: 50, width: 42, height: 42, class: 'tf-box' }],
+        ...TF_ARM_BOX,
         ['circle', { cx: 100, cy: 110, r: 4, class: 'tf-knot' }],
         ['path', { d: 'M152 100c-8 8-10 22-8 46M160 100c-2 10 0 30 4 46', class: 'tf-strap' }],
-        ['rect', { x: 140, y: 90, width: 74, height: 14, rx: 2, class: 'tf-box' }],
-        ['path', { d: 'M150 50l12-10h40l-12 10z', class: 'tf-box-side' }],
-        ['path', { d: 'M153 47.5h40M156 45h40M159 42.5h40', class: 'tf-groove' }],
-        ['path', { d: 'M190 50l12-10v42l-12 10z', class: 'tf-box-side' }],
-        ['path', { d: 'M193 47.5v42M196 45v42M199 42.5v42', class: 'tf-groove' }],
-        ['rect', { x: 150, y: 50, width: 40, height: 42, class: 'tf-box' }],
-        // Le chin à quatre branches (côté gauche de celui qui les porte) : sa pointe touche la base.
-        ['path', { d: 'M170 90L156 60M170 90l-5-32M170 90l5-32M170 90l14-30', class: 'tf-shin-line' }],
-        ['path', { d: 'M154 60h4M163 58h4M173 58h4M182 60h4', class: 'tf-shin-line tf-shin-head' }],
+        ...TF_HEAD_BOX,
         ['text', { x: 4, y: 14, class: 'tf-label' }, 'le boîtier (bayit)'],
         ['path', { d: 'M30 18l14 26', class: 'tf-arrow' }],
         ['text', { x: 236, y: 14, class: 'tf-label', 'text-anchor': 'end' }, 'chin à 4 branches'],
@@ -226,14 +233,19 @@ const TF_ART = {
         ['text', { x: 4, y: 118, class: 'tf-label tf-label-ok' }, 'le boîtier'],
         ['text', { x: 4, y: 129, class: 'tf-label tf-label-ok' }, 'ne bouge pas']
     ] },
-    bag: { label: 'Les deux téfilines dans leur étui', shapes: [
-        ['rect', { x: 40, y: 24, width: 120, height: 92, rx: 16, class: 'tf-bag' }],
-        ['rect', { x: 62, y: 52, width: 30, height: 30, rx: 3, class: 'tf-box' }],
-        ['rect', { x: 56, y: 80, width: 42, height: 8, rx: 2, class: 'tf-box' }],
-        ['rect', { x: 110, y: 54, width: 28, height: 28, rx: 3, class: 'tf-box' }],
-        ['path', { d: 'M110 70h-8M138 70c14 0 14 26 0 26h-30', class: 'tf-strap' }],
-        ['text', { x: 77, y: 104, class: 'tf-label', 'text-anchor': 'middle' }, 'tête'],
-        ['text', { x: 124, y: 46, class: 'tf-label', 'text-anchor': 'middle' }, 'bras']
+    bag: { label: 'L\'étui de velours et les deux téfilines : la téfila du bras sort la première, puis celle de la tête', viewBox: '0 0 200 148', shapes: [
+        // L'étui brodé, derrière.
+        ['rect', { x: 34, y: 4, width: 132, height: 76, rx: 10, class: 'tf-velvet' }],
+        ['rect', { x: 41, y: 11, width: 118, height: 62, rx: 6, class: 'tf-embroidery' }],
+        ['path', { d: 'M46 18h12M46 18v10M154 18h-12M154 18v10', class: 'tf-embroidery' }],
+        ['text', { x: 100, y: 39, class: 'tf-embroidery-text', 'text-anchor': 'middle', direction: 'rtl' }, 'תפילין'],
+        // La tête à gauche, le bras à droite (sens de lecture de l'hébreu : on commence à droite).
+        ['path', { d: 'M20 124C4 120 4 98 20 92M74 124c12-2 16-18 6-30', class: 'tf-strap' }],
+        ['g', { transform: 'translate(-91 46) scale(.78)' }, TF_HEAD_BOX],
+        ['path', { d: 'M186 123c14-4 14-26 0-34', class: 'tf-strap' }],
+        ['g', { transform: 'translate(100 46) scale(.78)' }, TF_ARM_BOX],
+        ['text', { x: 141, y: 144, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '1. le bras'],
+        ['text', { x: 47, y: 144, class: 'tf-label', 'text-anchor': 'middle' }, '2. la tête']
     ] },
     arm: { label: 'Le bras : le boîtier sur la moitié basse du biceps, incliné vers le cœur', shapes: [
         ['path', { d: 'M162 6v128', class: 'tf-body-edge' }],
