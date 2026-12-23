@@ -81,16 +81,16 @@ function pourimOpenMeguila() {
     toolReturns.tanakh = 'screen-pourim';
     tanakhOpenAt('esther', 0, 'both');
 }
-function pourimOpenSiddur() { openSiddurSections(['pourim-meguila', 'pourim-chochanat-yaakov', 'pourim-jour'], 'Pourim'); }
+function pourimOpenSiddur() { openSiddurSections(['pourim-meguila', 'pourim-chochanat-yaakov', 'pourim-jour'], tx('Pourim')); }
 
-function pourimName(s) { return s && s.jerusalem ? t('pourim.name_chouchan') : 'Pourim'; }
+function pourimName(s) { return s && s.jerusalem ? t('pourim.name_chouchan') : tx('Pourim'); }
 
 function pourimRender() {
     const body = document.getElementById('pourim-body');
     body.textContent = '';
     const s = pourimToday();
     if (!s) {
-        document.getElementById('pourim-title').textContent = 'Pourim';
+        document.getElementById('pourim-title').textContent = tx('Pourim');
         body.appendChild(pourimEl('p', 'han-note', t('pourim.none')));
         return;
     }

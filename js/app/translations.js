@@ -43,8 +43,16 @@ function translationNames(value, names) {
     Object.keys(value).forEach(k => { const v = value[k]; out[k] = k === 'fr' && typeof v === 'string' ? names[v] || v : translationNames(v, names); });
     return out;
 }
+// Les contenus rédigés pour TorahAxe (résumés de chapitre, hilloulot, lectures spéciales) : le même fichier, traduit en entier dans data/<langue>/. S'il manque
+// (hors connexion, pas encore traduit), c'est le fichier français qui est lu. tests/englishContents.test.js vérifie que les deux ont la même forme.
+const TRANSLATED_FILES = /^data\/((?:tanakh\/resume-[a-z]+|(?:michna|talmud)\/resume|hilloulot\/hilloulot|torah\/special-readings)\.json)$/;
 if (UI_LANG !== LanguageCore.BASE) {
-    const nativeFetch = window.fetch.bind(window);
+    const plainFetch = window.fetch.bind(window);
+    const nativeFetch = (url, options) => {
+        const m = typeof url === 'string' && TRANSLATED_FILES.exec(url);
+        if (!m) return plainFetch(url, options);
+        return plainFetch(LanguageCore.textPath(UI_LANG, m[1]), options).then(res => (res.ok ? res : plainFetch(url, options)), () => plainFetch(url, options));
+    };
     window.fetch = (url, options) => nativeFetch(url, options).then(res => {
         const pack = uiPack();
         if (!res.ok || typeof url !== 'string' || !TRANSLATED_INDEXES.test(url) || !pack || !pack.names) return res;
@@ -57,3 +65,14 @@ function translationRef(text) {
     const names = (uiPack() || {}).names;
     return names && text ? text.replace(/(^|– |; )([^\d;–]+?)(?= \d)/g, (all, before, name) => before + (names[name] || name)) : text;
 }
+
+// Les listes courtes écrites dans le code (énoncés des 613 commandements, intentions des Téhilim) : remplacées sur place, une fois, dès que leurs fichiers sont lus.
+// Une liste qui n'a pas la bonne longueur est ignorée : un énoncé ne doit jamais se trouver en face d'un autre numéro.
+if (UI_LANG !== LanguageCore.BASE) document.addEventListener('DOMContentLoaded', () => {
+    const lists = (uiPack() || {}).lists || {};
+    const put = (target, list, set) => { if (list && list.length === target.length) list.forEach((text, i) => set(target, i, text)); };
+    const setName = (target, i, text) => { target[i][0] = text; };
+    put(Commandments613Data.POSITIVE, lists.mitsvotPositives, setName);
+    put(Commandments613Data.NEGATIVE, lists.mitsvotNegatives, setName);
+    put(TehilimIntentions.LINES, lists.tehilimIntentions, (target, i, text) => { target[i] = text; });
+});
