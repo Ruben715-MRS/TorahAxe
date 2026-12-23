@@ -18795,13 +18795,20 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
 .sd-content:not([data-bold="real"]) :is(.sd-seg strong, .sd-title, .sd-title strong, .sd-big strong) { font-weight: 400; text-shadow: 0.35px 0 0 currentColor, -0.35px 0 0 currentColor, 0 0.2px 0 currentColor; }
 /* Le psaume en forme de ménora : tracé transparent, adapté au thème de lecture. */
 .sd-figure { margin: 14px auto; max-width: 520px; position: relative; }
-.sd-menora-close { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: rgba(255,255,255,0.92); color: #333; font: 20px/1 var(--font-main, sans-serif); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.sd-menora-close:focus-visible, .sd-menora-btn:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }
+.sd-menora-close, .sd-menora-expand { position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: rgba(255,255,255,0.92); color: #333; font: 20px/1 var(--font-main, sans-serif); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.sd-menora-expand { right: auto; left: 6px; }
+.sd-menora-close:focus-visible, .sd-menora-expand:focus-visible, .sd-menora-full-close:focus-visible, .sd-menora-btn:focus-visible { outline: 3px solid var(--favorite-yellow, #d4a017); outline-offset: 2px; }
 .sd-menora-btn { display: none; margin: 4px 0 8px; padding: 4px 10px; border: 1px solid var(--border-soft); border-radius: 999px; background: transparent; box-shadow: none; font-size: 20px; line-height: 1.2; cursor: pointer; }
 .sd-content.menora-off .sd-menora { display: none; }
 .sd-content.menora-off .sd-menora-btn { display: inline-block; }
 .sd-figure img { display: block; width: 100%; height: auto; background: #fff; border-radius: 12px; border: 1px solid var(--border-soft); }
-.sd-menora img { background: transparent; }
+.sd-menora img { background: transparent; cursor: zoom-in; }
+.sd-menora-full { position: fixed; inset: 0; z-index: 10000; background: #fff; }
+.sd-menora-full-stage { position: absolute; top: env(safe-area-inset-top, 0px); right: env(safe-area-inset-right, 0px); bottom: env(safe-area-inset-bottom, 0px); left: env(safe-area-inset-left, 0px); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sd-menora-full-stage img { display: block; position: absolute; top: 0; left: 0; max-width: none; pointer-events: none; }
+.sd-menora-full-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: rgba(255,255,255,0.92); color: #333; font: 28px/1 var(--font-main, sans-serif); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+:root[data-theme="dark"] .sd-menora-full { background: #111; }
+:root[data-theme="dark"] .sd-menora-full img { filter: invert(1); }
 /* Thème sombre : le tracé est noir, on l'inverse en blanc (filter, fiable partout — l'astuce du fragment SVG « #clair » échoue sur iOS Safari). */
 :root[data-theme="dark"] .sd-menora img { filter: invert(1); }
 /* Les sons particuliers (gros kamats, chéva na, daguèch dur) : la lettre entière en gras, comme le gras du livre ci-dessus. */

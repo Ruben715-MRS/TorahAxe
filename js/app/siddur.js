@@ -4543,6 +4543,100 @@ function sdSetMenora(on) {
     const content = sdContentEl();
     if (content) sdSetFont(content);
 }
+// La ménora en grand écran : deux doigts pour agrandir (jusqu'à 6 fois), un doigt pour déplacer, deux petits coups pour agrandir ou revenir ;
+// à la souris, la molette et le glisser. L'image change de taille (et non d'échelle CSS) : le dessin reste net à tous les grossissements.
+const SD_MENORA_MAX_ZOOM = 6;
+function sdOpenMenoraFull(opener) {
+    const box = sdEl('div', 'sd-menora-full');
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Le psaume en forme de ménora, en grand écran');
+    const stage = sdEl('div', 'sd-menora-full-stage');
+    const img = document.createElement('img');
+    img.src = 'assets/images/menora-psaume.svg';
+    img.alt = 'Le psaume « Lamnatséa\'h binguinot » écrit en forme de ménora';
+    img.draggable = false;
+    stage.appendChild(img);
+    const close = sdEl('button', 'sd-menora-full-close', '×');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Fermer le grand écran');
+    box.appendChild(stage);
+    box.appendChild(close);
+
+    let zoom = 1, x = 0, y = 0;          // grossissement, coin haut gauche de l'image dans la zone
+    const draw = () => {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        const side = Math.min(w, h) * zoom;   // l'image est carrée
+        // Plus petite que la zone : centrée. Plus grande : on ne la fait pas sortir par un bord.
+        x = side <= w ? (w - side) / 2 : Math.min(0, Math.max(w - side, x));
+        y = side <= h ? (h - side) / 2 : Math.min(0, Math.max(h - side, y));
+        img.style.width = img.style.height = side + 'px';
+        img.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    };
+    // Change le grossissement en gardant sous le doigt le point visé (cx, cy).
+    const zoomAt = (next, cx, cy) => {
+        next = Math.max(1, Math.min(SD_MENORA_MAX_ZOOM, next));
+        const r = stage.getBoundingClientRect();
+        const px = cx - r.left, py = cy - r.top;
+        x = px - (px - x) * next / zoom;
+        y = py - (py - y) * next / zoom;
+        zoom = next;
+        draw();
+    };
+
+    const pts = new Map();               // doigts posés : pointerId -> position
+    let moved = false, lastTap = 0;
+    const middle = () => {
+        const [a, b] = [...pts.values()];
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+    };
+    stage.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (!pts.size) moved = false;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+        try { stage.setPointerCapture(e.pointerId); } catch (err) { /* capture impossible : les gestes marchent quand même */ }
+    });
+    stage.addEventListener('pointermove', e => {
+        const p = pts.get(e.pointerId);
+        if (!p) return;
+        const before = pts.size >= 2 ? middle() : null;
+        const dx = e.clientX - p.x, dy = e.clientY - p.y;
+        p.x = e.clientX; p.y = e.clientY;
+        if (Math.hypot(p.x - p.x0, p.y - p.y0) > 8) moved = true;
+        if (before) {
+            moved = true;
+            const now = middle();
+            x += now.x - before.x; y += now.y - before.y;
+            zoomAt(zoom * now.d / before.d, now.x, now.y);
+        } else {
+            x += dx; y += dy;
+            draw();
+        }
+    });
+    const end = e => {
+        if (!pts.delete(e.pointerId) || pts.size || moved || e.type !== 'pointerup') return;
+        if (e.timeStamp - lastTap < 320) { zoomAt(zoom > 1 ? 1 : 2.5, e.clientX, e.clientY); lastTap = 0; }
+        else lastTap = e.timeStamp;
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+    stage.addEventListener('wheel', e => { e.preventDefault(); zoomAt(zoom * Math.exp(-e.deltaY / 300), e.clientX, e.clientY); }, { passive: false });
+
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); done(); } };
+    const onResize = () => draw();
+    const done = () => {
+        document.removeEventListener('keydown', onKey);
+        window.removeEventListener('resize', onResize);
+        box.remove();
+        if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    };
+    close.onclick = done;
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    document.body.appendChild(box);
+    draw();
+    close.focus({ preventScroll: true });
+}
 function sdMenoraFigure() {
     const wrap = document.createDocumentFragment();
     const fig = sdEl('figure', 'sd-figure sd-menora');
@@ -4558,6 +4652,13 @@ function sdMenoraFigure() {
     close.title = 'Masquer l\'image';
     close.onclick = () => sdSetMenora(false);
     fig.appendChild(close);
+    const expand = sdEl('button', 'sd-menora-expand', '⤢');
+    expand.type = 'button';
+    expand.setAttribute('aria-label', 'Afficher la ménora en grand écran');
+    expand.title = 'Grand écran';
+    expand.onclick = () => sdOpenMenoraFull(expand);
+    img.onclick = () => sdOpenMenoraFull(expand);
+    fig.appendChild(expand);
     wrap.appendChild(fig);
     const show = sdEl('button', 'sd-menora-btn', '🕎');
     show.type = 'button';
