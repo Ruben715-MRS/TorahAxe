@@ -391,6 +391,21 @@ function rdGroup(body, labelText, control, noteText) {
     body.appendChild(group);
 }
 
+// L'aperçu sous les polices : le début de Béréchit dans la police choisie, avec voyelles et taamim puis sans, sans quitter les réglages.
+function rdFontPreview(font) {
+    const box = document.createElement('div');
+    box.className = 'font-preview';
+    box.lang = 'he';
+    box.dir = 'rtl';
+    box.style.fontFamily = font.stack;
+    ['בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם', 'בראשית ברא אלהים את השמים'].forEach(function (line) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        box.appendChild(p);
+    });
+    return box;
+}
+
 function rdRender(body) {
     const fonts = rdFonts();
     if (fonts.length) {
@@ -400,7 +415,9 @@ function rdRender(body) {
         grid.setAttribute('role', 'group');
         grid.setAttribute('aria-label', tx('Police hébraïque'));
         fonts.forEach(function (f) { grid.appendChild(rdChip(f.label, f.id === cur, function () { rdSetFont(f.id); })); });
-        rdGroup(body, tx('Police hébraïque'), grid, tx('Pour le Tikkoun (Torah) et le Siddour. Chaque outil garde son propre sélecteur.'));
+        const box = document.createElement('div');
+        box.append(grid, rdFontPreview(fonts.find(function (f) { return f.id === cur; }) || fonts[0]));
+        rdGroup(body, tx('Police hébraïque'), box, tx('Pour le Tikkoun (Torah) et le Siddour. Chaque outil garde son propre sélecteur.'));
     }
 
     const nq = rdNiqqud();

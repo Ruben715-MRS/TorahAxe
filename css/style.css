@@ -6006,6 +6006,22 @@ textarea.form-input {
     box-shadow: var(--seg-on-shadow);
 }
 
+.font-preview {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    color: var(--text-dark);
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.font-preview p {
+    margin: 0;
+    font-family: inherit;
+}
+
 /* Premier lancement : le choix du profil d'accueil (js/app/first-profile.js), avant le tutoriel. */
 .first-profile-overlay {
     position: fixed;
