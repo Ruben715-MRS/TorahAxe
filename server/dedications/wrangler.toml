@@ -6,4 +6,4 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "torahaxe-dedicaces"
 # L'identifiant que donne `npx wrangler d1 create torahaxe-dedicaces`.
-database_id = "A_REMPLACER"
+database_id = "21298ecb-52c6-4ef3-970d-8a7e373e6995"
