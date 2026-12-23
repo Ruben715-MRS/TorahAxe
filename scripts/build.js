@@ -56,6 +56,13 @@ const itemsToCopy = [
     'assets'
 ];
 
+// Site web (Vercel publie www/, jamais la racine du dépôt) : repartir d'un dossier vide, pour que rien d'autre ne soit mis en ligne, et ajouter les pages du site.
+if (!NATIVE) {
+    fs.rmSync(wwwDir, { recursive: true, force: true });
+    fs.mkdirSync(wwwDir, { recursive: true });
+    itemsToCopy.push('privacy.html', 'support.html');
+}
+
 itemsToCopy.forEach(item => {
     const srcPath = path.join(projectDir, item);
     const destPath = path.join(wwwDir, item);
