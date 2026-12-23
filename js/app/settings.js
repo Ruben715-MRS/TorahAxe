@@ -834,7 +834,8 @@ function dtRender(body) {
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
 const AB_VERSION = '4.3';
 const AB_CREDITS = [
-    'Siddour, Tanakh, Targoum Onkelos : Sefaria (domaine public).',
+    'Tanakh : Sefaria (domaine public).',
+    'Siddour, Michna et Targoum Onkelos : Sefaria, surtout l’édition Torat Emet (CC-BY-NC : usage non commercial) ; détail sous chaque texte.',
     'Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.',
     'Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.',
     'Textes français, résumés, titres et outils : TorahAxe.'

@@ -1,4 +1,4 @@
-// Construit le siddour 'Habad : le Tehilat Hachem (Sefaria : « Weekday Siddur Chabad », alias « Siddur Tehilat Hashem », texte Wikisource, domaine public).
+// Construit le siddour 'Habad : le Tehilat Hachem (Sefaria : « Weekday Siddur Chabad », alias « Siddur Tehilat Hashem », texte Wikisource, licence non précisée par Sefaria).
 // Écrit data/siddur/habad/index.json et une section par fichier. Le texte hébreu n'est pas retouché (seuls les espaces en trop sont retirés).
 // L'application l'utilise à la place du siddour d'Edot HaMizrach quand le rite choisi est 'Habad (js/app/siddur.js, sdBase).
 // Usage : NODE_USE_ENV_PROXY=1 node scripts/build_siddur_habad.js   (derrière un proxy ; sinon sans la variable). Idempotent.
@@ -85,7 +85,7 @@ function clean(s) { return String(s).replace(/<\/?em>/g, '').replace(/ {2,}/g, '
 
 (async () => {
     fs.mkdirSync(DIR, { recursive: true });
-    const index = { v: 1, source: 'Sefaria : Siddur Tehilat Hashem (Weekday Siddur Chabad), Wikisource (domaine public)', edition: 'Tehilat Hachem', license: 'Public Domain', groups: [] };
+    const index = { v: 1, source: 'Sefaria : Siddur Tehilat Hashem (Weekday Siddur Chabad), Wikisource (licence non précisée par Sefaria)', edition: 'Tehilat Hachem', license: 'unknown', groups: [] };
     for (const [gid, gfr, secs] of G) {
         const group = { id: gid, fr: gfr, sections: [] };
         for (const [id, ref, he, fr] of secs) {

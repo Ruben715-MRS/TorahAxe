@@ -1,4 +1,4 @@
-// Ajoute au siddour (data/siddur/) des sections prises sur Sefaria : Siddur Edot HaMizrach, version « Torat Emet 357 » (domaine public).
+// Ajoute au siddour (data/siddur/) des sections prises sur Sefaria : Siddur Edot HaMizrach, version « Torat Emet 357 » (CC-BY-NC).
 // Usage : NODE_USE_ENV_PROXY=1 node scripts/build_siddur_extra.js   (derrière un proxy ; sinon sans la variable)
 // Le texte n'est jamais retouché : on retire seulement les espaces en trop (début, fin, doubles), comme pour les sections d'origine.
 // Idempotent : relancer réécrit les mêmes fichiers et ne duplique rien dans index.json.
@@ -94,7 +94,7 @@ const GROUPS = [
         ['pirkei-avot', 'Pirké Avot', ['Mishna Study for Shabbat', 'Pirkei Avot']]
     ] },
     // --- Recueil des zemirot de Chabbat : un chant = une section. Source : le siddour d'Edot HaMizrach quand il a le chant, sinon le Siddur Sefard
-    // (même éditeur, Torat Emet 357, domaine public). Les bornes (from, to) sont les indices des segments dans la source ; le titre hébreu est le début du chant.
+    // (même éditeur, Torat Emet 357, CC-BY-NC). Les bornes (from, to) sont les indices des segments dans la source ; le titre hébreu est le début du chant.
     { id: 'zemirot-chabbat', fr: 'Recueil des zemirot de Chabbat', sections: [
         // vendredi soir
         { id: 'zem-kol-mekadech', fr: 'Kol Mékadech', slice: 'EV', from: 1, to: 2, he: 'כל מקדש שביעי' },
@@ -150,7 +150,7 @@ const GROUPS = [
     // `extend` : on ajoute à un groupe existant (avant `before` si précisé) au lieu de le remplacer.
     { id: 'temps', extend: true, sections: [
         { id: 'pourim-zakhor', fr: 'Chabbat Zakhor', names: ['Purim', 'Shabbat Zachor'], before: 'pourim-meguila' },
-        // --- Chants de Hanouka et de Pourim (Siddur Sefard, Torat Emet 357, domaine public) ---
+        // --- Chants de Hanouka et de Pourim (Siddur Sefard, Torat Emet 357, CC-BY-NC) ---
         { id: 'hanouka-maoz-tsour', fr: 'Maoz Tsour (chant de Hanouka)', slice: 'HANOUKA', from: 12, to: 19, he: 'מעוז צור ישועתי', after: 'hanouka-allumage' },
         { id: 'hanouka-zemer-chabbat', fr: 'Zémer de Chabbat Hanouka', slice: 'HANOUKA_ZEMER', from: 0, to: 10, noTitle: true, after: 'hanouka-chacharit' },
         { id: 'pourim-chochanat-yaakov', fr: 'Chochanat Ya\'akov (après la Méguila)', slice: 'POURIM_MEGUILA', from: 19, to: 49, he: 'שושנת יעקב', after: 'pourim-meguila' },

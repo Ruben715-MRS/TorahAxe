@@ -1,7 +1,7 @@
 // =========================================================================
 // === SIDDOUR SÉFARADE : accueil par moments et rayons, puis lecteur ===
 // =========================================================================
-// Le siddour des jours de semaine, nusach Edot haMizrah, en hébreu vocalisé (data/siddur/, domaine public, généré par scripts/build_siddur.js).
+// Le siddour des jours de semaine, nusach Edot haMizrah, en hébreu vocalisé (data/siddur/, CC-BY-NC, généré par scripts/build_siddur.js).
 // Le texte n'est jamais retouché : js/siddurCore.js lit les consignes du livre (« בקיץ », « בעשרת ימי תשובה », « בראש חדש »…) et dit quelle variante
 // s'applique AUJOURD'HUI (jour hébraïque, lieu de l'écran Zmanim) ; l'écran met cette variante en valeur et estompe les autres. Un ajout entier
 // qui ne s'applique pas (Yaalé véyavo un jour ordinaire, Avinou Malkénou…) est replié sous une ligne qui l'annonce : un toucher le rouvre, et le

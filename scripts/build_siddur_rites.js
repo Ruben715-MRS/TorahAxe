@@ -1,6 +1,6 @@
 // Ajoute au siddour les bénédictions finales dans les nusha'ot ashkénaze et 'Habad (sections du groupe « repas », à la suite de l'édition séfarade) :
 //  - birkat-hamazon-ashkenaze : Birkat haMazon, Siddur Ashkenaz, Metsudah 1981 (CC-BY, via Sefaria) ;
-//  - birkat-hamazon-habad     : Birkat haMazon, Siddur Sefard, Torat Emet 357 (domaine public) : c'est le nusach Sefard (Ari) sur lequel se fonde l'usage 'Habad ;
+//  - birkat-hamazon-habad     : Birkat haMazon, Siddur Sefard, Torat Emet 357 (CC-BY-NC) : c'est le nusach Sefard (Ari) sur lequel se fonde l'usage 'Habad ;
 //                               le texte exact des siddourim 'Habad peut différer sur quelques mots ;
 //  - al-hamihya-ashkenaze     : Méeïn Chalosh, Siddur Ashkenaz, Daat (domaine public), utilisé aussi pour 'Habad.
 // Boré Nefachot est le même dans les trois rites (section birkhot-hanehenin). Le texte n'est pas retouché ; seuls les espaces en trop et les balises <em> sont retirés.

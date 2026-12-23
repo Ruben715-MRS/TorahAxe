@@ -1,5 +1,5 @@
 // Produit data/michna/ : la Michna (63 traités) en hébreu vocalisé et ses commentateurs, depuis Sefaria.
-// Michna : version « Torat Emet 357 » (domaine public ; Bikkurim 1 à 3 : édition Romm, Vilna 1913, domaine public).
+// Michna : version « Torat Emet 357 » (CC-BY-NC ; Bikkurim 1 à 3 : édition Romm, Vilna 1913, domaine public).
 // Commentateurs (COMMENTATORS ci-dessous, dans l'ordre chronologique) : Rambam, Rash de Sens, Bartenura (CC-BY-NC), Melekhet Shelomoh,
 // Tosafot Yom Tov, Gra (Eliyahu Rabba sur Taharot, commentaire sur Avot) et Tiferet Yisraël (Yachin).
 // Usage : NODE_USE_ENV_PROXY=1 node scripts/build_michna.js   (derrière un proxy ; sinon sans la variable)
@@ -208,7 +208,7 @@ async function main() {
 
     const index = {
         v: 1,
-        source: 'Sefaria : Mishnah, version « Torat Emet 357 » (domaine public) ; commentateurs : voir js/app/michna.js (MICHNA_COMMENTATORS)',
+        source: 'Sefaria : Mishnah, version « Torat Emet 357 » (CC-BY-NC) ; commentateurs : voir js/app/michna.js (MICHNA_COMMENTATORS)',
         sedarim: SEDARIM.map(s => ({
             id: s.id, he: s.he, fr: s.fr,
             tractates: s.tractates.map(t => ({ id: t[0], he: t[2], fr: t[3], chapters: meta[t[0]].chapters, mishnayot: meta[t[0]].mishnayot, comm: meta[t[0]].comm }))

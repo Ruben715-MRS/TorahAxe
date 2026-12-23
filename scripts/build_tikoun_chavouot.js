@@ -5,7 +5,7 @@
 //  - Michna : la première et la dernière michna de chaque traité.
 // C'est le principe du « Kriat Moèd » (le Chla) ; les éditions imprimées ajoutent d'autres passages (Sefer Yetsira, Zohar, les 613 commandements).
 // À RELIRE : les passages lus en entier varient selon les éditions ; à comparer avec un Tikoun imprimé (note pour le développeur).
-// Sources : data/tanakh/*.json (Tanach with Ta'amei Hamikra) et data/michna/*.json (Torat Emet 357), via Sefaria, domaine public.
+// Sources : data/tanakh/*.json (Tanach with Ta'amei Hamikra) et data/michna/*.json (Torat Emet 357), via Sefaria (Tanakh : domaine public ; Michna : CC-BY-NC).
 // Écrit data/siddur/tikoun-*.json et le groupe `tikoun-chavouot` de data/siddur/index.json ; relancer ensuite scripts/merge_siddur_fallback.js.
 // Usage : node scripts/build_tikoun_chavouot.js
 const fs = require('fs');
@@ -47,7 +47,7 @@ const ends = (n) => [0, 1, 2, n - 3, n - 2, n - 1];
 
 const sections = [];
 function section(id, he, fr, segments) {
-    const doc = { v: 1, id: id, he: he, fr: fr, ref: "Tikoun leil Chavouot, composé d'après le Tanakh et la Michna de Sefaria (domaine public)", segments: segments };
+    const doc = { v: 1, id: id, he: he, fr: fr, ref: "Tikoun leil Chavouot, composé d'après le Tanakh (domaine public) et la Michna de Sefaria (Torat Emet, CC-BY-NC)", segments: segments };
     fs.writeFileSync(path.join(SIDDUR, id + '.json'), JSON.stringify(doc));
     sections.push({ id: id, he: he, fr: fr, segments: segments.length });
 }

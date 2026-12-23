@@ -1,6 +1,6 @@
 // Produit data/talmud/ : le Talmud de Babylone (Guémara) en araméen vocalisé, depuis Sefaria.
 // Texte : « William Davidson Edition - Vocalized Aramaic » (Koren Noé ; nikoud : Dicta), licence CC-BY-NC (usage non commercial).
-// Commentaires : Rashi, Tosafot, Rashbam (Bava Batra, Pessahim), Ran (Nedarim) et Rabbénou Guerchom (Makkot), édition de Vilna (domaine public), alignés sur les segments de la Guémara (voir plus bas).
+// Commentaires : Rashi, Tosafot, Rashbam (Bava Batra, Pessahim), Ran (Nedarim) et Rabbénou Guerchom (Makkot), édition de Vilna (domaine public ; Sanhédrin : CC-BY-SA), alignés sur les segments de la Guémara (voir plus bas).
 // Usage : NODE_USE_ENV_PROXY=1 node scripts/build_talmud.js berakhot [shabbat …]   (ou « all » pour les 37 traités ; derrière un proxy, sinon sans la variable)
 //   option --check : ne rien écrire, seulement dire si Rashi et Tosafot s'alignent bien sur la Guémara.
 // Fichiers :

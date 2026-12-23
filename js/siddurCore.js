@@ -1,7 +1,7 @@
 // =========================================================================
 // === LE SIDDOUR SÉFARADE DES JOURS DE SEMAINE : QUELLE VARIANTE DIT-ON AUJOURD'HUI ? (calculs purs, sans DOM) ===
 // =========================================================================
-// Le texte (data/siddur/, en hébreu vocalisé, domaine public, voir scripts/build_siddur.js) est celui d'un siddour imprimé : il porte ses
+// Le texte (data/siddur/, en hébreu vocalisé, CC-BY-NC, voir scripts/build_siddur.js) est celui d'un siddour imprimé : il porte ses
 // consignes en petits caractères (<small>) : « בקיץ: » (en été), « בחורף: » (en hiver), « בעשרת ימי תשובה: », « בראש חדש: », « בחנוכה: »…
 // Ce fichier lit ces consignes et dit, pour un jour hébraïque donné, quelle variante s'applique : « on » (oui), « off » (non) ou « unknown »
 // (on ne sait pas : par exemple « בתענית יחיד », un jeûne que seul le fidèle connaît).
