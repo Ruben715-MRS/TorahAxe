@@ -599,7 +599,9 @@
 .hl-hit { animation: hl-hit 2.4s ease-out; border-radius: 8px; }
 @keyframes hl-hit { 0%, 45% { background: var(--selected-tint); box-shadow: 0 0 0 6px var(--selected-tint); } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 @media (prefers-reduced-motion: reduce) { .hl-hit { animation: none; } }
-.hl-actions { position: sticky; bottom: -20px; z-index: 5; display: flex; gap: 10px; margin-top: 12px; padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--bg-color); }
+/* Collée au ras de l'écran : `bottom` se compte depuis le bas du contenu, et l'écran garde sous lui sa marge (zone de sécurité + 20px, body > .list-screen).
+   Sans retirer les deux, la barre flotte au-dessus de l'indicateur d'accueil et le texte défile dessous. */
+.hl-actions { position: sticky; bottom: calc(-20px - var(--sab, 0px)); z-index: 5; display: flex; gap: 10px; margin-top: 12px; padding: 10px 0 max(16px, var(--sab, 0px)); background: var(--bg-color); }
 .hl-btn { flex: 1 1 0; min-height: 46px; margin: 0; padding: 10px 12px; border: 1.5px solid var(--primary-blue); border-radius: 9999px; background: var(--surface); color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .hl-btn.is-main { background: var(--primary-blue); color: #fff; }
 :root[data-theme="dark"] .hl-btn { border-color: var(--accent-soft); color: var(--accent-light); }
