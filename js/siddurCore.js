@@ -687,6 +687,8 @@
         'rh-chir-chel-yom@0-13': { fr: 'Chir chel yom', he: 'שיר של יום' },
         'chacharit-chir-chel-yom@18-20': { fr: 'Psaume de Hanouka', he: 'מזמור שיר חנוכת הבית' },
         'rh-chir-chel-yom@13-': { fr: 'Hochi\'énou et remise de la Torah', he: 'הושיענו' },
+        'chabbat-mi-ouva-letsion@0-5': { fr: 'Ouva lé-Tsion', he: 'ובא לציון' },
+        'chabbat-mi-ouva-letsion@5-': { fr: 'Lecture de la Torah', he: 'קריאת התורה' },
         'chabbat-ch-psaumes@8-': { fr: 'Psaumes du Chabbat (suite)', he: 'שחרית של שבת (המשך)' },
         'chabbat-arvit-chema@13-': { fr: 'Chéma et ses bénédictions (fin)', he: 'ק"ש וברכותיה (סיום)' },
         'regalim-mizmor-chemini@3-4': { fr: 'Éllé moadé (après Hachkivénou)', he: 'אלה מועדי' },
@@ -729,6 +731,13 @@
         if (!fest) return null;
         if (fest === 'chemini' && ctx.hebrew && ctx.hebrew.day === 23) return YT_NAMES.simhat;
         return YT_NAMES[fest];
+    }
+
+    // Minha du Chabbat séfarade : la lecture de la Torah est dans « Ouva lé-Tsion » ; on coupe la section à « Avant l'ouverture de l'arche » pour lui donner son onglet.
+    function splitMinhaTorah(ids) {
+        var out = [];
+        ids.forEach(function (id) { if (id === 'chabbat-mi-ouva-letsion') out.push(id + '@0-5', id + '@5-'); else out.push(id); });
+        return out;
     }
 
     // L'office d'un jour de Yom Tov : { ids, trim } pour `base` ('chacharit', 'moussaf', 'minha', 'arvit'), ou null si le jour n'a pas d'office de fête ici.
@@ -975,6 +984,7 @@
     }
 
     return {
+        splitMinhaTorah: splitMinhaTorah,
         WORLDS: WORLDS, SHABBAT_WORLDS: SHABBAT_WORLDS, worldFor: worldFor,
         DREAM: DREAM, dreamAnchor: dreamAnchor,
         searchKey: searchKey, searchSections: searchSections,

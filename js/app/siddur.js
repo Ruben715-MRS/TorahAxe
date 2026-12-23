@@ -878,6 +878,11 @@ function sdOccasionLines(base, occ, shabbat) {
 // Un office tel qu'on le lit aujourd'hui : { ids, title, trim }. Un jour d'occasion, le titre le dit (« Chaharit de Roch 'Hodech ») et l'office est composé dans l'ordre du livre
 // (SiddurCore.officeFor), pour que « Commencer » suffise.
 function sdOffice(groupId) {
+    const office = sdOfficeWhole(groupId);
+    if (office && sdRite() === 'sefarade') office.ids = SiddurCore.splitMinhaTorah(office.ids);
+    return office;
+}
+function sdOfficeWhole(groupId) {
     // Yom Tov : « yt-chacharit », « yt-moussaf », « yt-minha », « yt-arvit » (SiddurCore.yomTovOffice).
     const yt = /^yt-(chacharit|moussaf|minha|arvit)$/.exec(groupId);
     if (yt) {
@@ -1570,12 +1575,13 @@ function sdLoadBook(n) {
     if (!sdBookCache[id]) sdBookCache[id] = fetch('data/tanakh/' + id + '.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(e => { delete sdBookCache[id]; throw e; });
     return sdBookCache[id];
 }
-function sdReadingButton() {
+// `mode` : 'shabbat' (Cha'harit du Chabbat) ou 'minha' (Minha du Chabbat) ; sans lui, la lecture du jour ou la prochaine de semaine.
+function sdReadingButton(mode) {
     const b = sdEl('button', 'sd-reading-btn', 'Lecture de la Torah');
     b.type = 'button';
     b.id = 'sd-reading-btn';
     b.setAttribute('aria-haspopup', 'dialog');
-    b.onclick = sdOpenReading;
+    b.onclick = () => sdOpenReading(0, mode);
     return b;
 }
 // Roch 'Hodech, chez de nombreux séfarades : on s'arrête après « Kol hamé'hakim la-Adonaï » (on ne dit pas « Beit Yaakov » ni « Chir hama'alot »), on remet le
@@ -1633,16 +1639,31 @@ function sdAliyahName(r, list, k) {
     if (r.kind === 'yomTov' && a.book === 1 && list[0].book === 5) return 'חתן בראשית';
     return SD_ALIYA_NAMES[k];
 }
+let sdShabbatLoad = null;    // data/torah/shabbat.json : les sept montées et le maftir de chaque paracha
+let sdHaftarotLoad = null;   // data/torah/haftarot.json : le motif des Chabbats particuliers (leur maftir)
+// La lecture du Chabbat dont il s'agit (celui d'aujourd'hui, sinon le prochain), matin ou Minha : { fixed, reading } ou null.
+function sdShabbatNext(mode, israel) {
+    const fixed = sdShabbatContext(sdCtx).fixed;
+    const reading = mode === 'minha' ? TorahReadingCore.minhaReading(fixed, israel) : TorahReadingCore.shabbatReading(fixed, israel, sdCtxOpts());
+    if (reading.kind === 'none') return null;
+    if (reading.kind === 'shabbat') {
+        const g = new Date((fixed - 719163) * 86400000);
+        const info = HaftarotCore.sabbathInfo(reading.parashot, sdHaftarotLoad, new Date(g.getUTCFullYear(), g.getUTCMonth(), g.getUTCDate()));
+        const sb = info && sdHaftarotLoad.sabbaths[info.key];
+        reading.special = BarMitsvaCore.specialKind(sb ? sb.why : '', HebrewCalendarCore.hebrewFromFixed(fixed).day, 0);
+    }
+    return { fixed: fixed, reading: reading };
+}
 // `dayOverride` : à Hanouka, le jour (1 à 8) choisi dans la bande de jours de la feuille, à la place du jour courant.
-function sdOpenReading(dayOverride) {
+function sdOpenReading(dayOverride, mode) {
     if (typeof TorahReadingCore === 'undefined') return;
     if (typeof dayOverride !== 'number') dayOverride = 0;
     sdSheet('Lecture de la Torah', (body) => {
         body.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-        const load = sdWeekday && sdSpecial && sdChm && sdShabbatHan && sdYomTov ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json'), sdFetchJson('data/torah/shabbat-hanouka.json'), sdFetchJson('data/torah/yom-tov.json')]).then(([w, p, s, c, h, y]) => { sdParashot = p; sdSpecial = s; sdChm = c; sdShabbatHan = h; sdYomTov = y; return (sdWeekday = w); });
+        const load = sdWeekday && sdSpecial && sdChm && sdShabbatHan && sdYomTov ? Promise.resolve(sdWeekday) : Promise.all([sdFetchJson('data/torah/weekday.json'), sdFetchJson('data/torah/parashot.json'), sdFetchJson('data/torah/special-readings.json'), sdFetchJson('data/torah/chol-hamoed.json'), sdFetchJson('data/torah/shabbat-hanouka.json'), sdFetchJson('data/torah/yom-tov.json'), sdFetchJson('data/torah/shabbat.json'), sdFetchJson('data/torah/haftarot.json')]).then(([w, p, s, c, h, y, sh, hf]) => { sdParashot = p; sdSpecial = s; sdChm = c; sdShabbatHan = h; sdYomTov = y; sdShabbatLoad = sh; sdHaftarotLoad = hf; return (sdWeekday = w); });
         load.then(data => {
             const israel = !!(sdCtx && sdCtx.israel);
-            const next = TorahReadingCore.nextReading(sdCtx.fixed, israel, sdCtxOpts());
+            const next = mode ? sdShabbatNext(mode, israel) : TorahReadingCore.nextReading(sdCtx.fixed, israel, sdCtxOpts());
             toolClear(body);
             if (!next) { body.appendChild(sdEl('p', 'sd-info', 'Pas de lecture de la Torah dans les jours qui viennent.')); return; }
             let r = next.reading;
@@ -1653,13 +1674,15 @@ function sdOpenReading(dayOverride) {
                 const dayFixed = next.fixed - r.day + dayOverride;
                 r = { kind: 'hanukkah', day: dayOverride, rc: !!SiddurCore.contextFor(dayFixed, israel, sdCtxOpts()).flags.rc };
             }
-            const parasha = (r.kind === 'parasha' || r.shabbat) && sdParashot && r.parasha !== undefined && r.parasha !== null ? sdParashot.parashot[r.parasha] : null;
+            const names = (r.parashot || (r.parasha !== undefined && r.parasha !== null ? [r.parasha] : [])).map(k => sdParashot.parashot[k]);
+            const parasha = (r.kind === 'parasha' || r.kind === 'shabbatMinha' || r.shabbat) && names.length ? { fr: names.map(p => p.fr).join(' – '), he: names.map(p => p.he).join(' – ') } : null;
             const head = sdEl('div', 'sd-reading-head');
-            const title = r.kind === 'parasha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? (r.shabbat ? 'Chabbat Hanouka, ' : 'Hanouka, ') + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : r.kind === 'cholHamoed' ? sdChmTitle(r) : r.kind === 'yomTov' ? sdYomTovTitle(r) : SD_READING_NAMES[r.kind];
+            const title = r.kind === 'parasha' || r.kind === 'shabbat' || r.kind === 'shabbatMinha' ? 'Paracha ' + (parasha ? parasha.fr : '') : r.kind === 'hanukkah' ? (r.shabbat ? 'Chabbat Hanouka, ' : 'Hanouka, ') + (r.day === 1 ? '1er' : r.day + 'e') + ' jour' + (r.day === 6 || r.rc ? ' (Roch \'Hodech)' : '') : r.kind === 'cholHamoed' ? sdChmTitle(r) : r.kind === 'yomTov' ? sdYomTovTitle(r) : SD_READING_NAMES[r.kind];
             head.appendChild(sdEl('p', 'sd-reading-title', title));
             if (parasha) { const he = sdEl('p', 'sd-reading-he', 'פרשת ' + parasha.he); he.lang = 'he'; he.dir = 'rtl'; head.appendChild(he); }
-            if (parasha && r.shabbat) head.appendChild(sdEl('p', 'sd-reading-when', 'Paracha ' + parasha.fr + '.'));
-            if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
+            if (parasha && r.shabbat && r.kind !== 'shabbat') head.appendChild(sdEl('p', 'sd-reading-when', 'Paracha ' + parasha.fr + '.'));
+            if (mode) head.appendChild(sdEl('p', 'sd-reading-when', (mode === 'minha' ? 'Minha du ' : 'Chabbat matin, ') + (next.fixed === sdCtx.fixed && mode === 'minha' ? 'Chabbat' : sdCivilLabel(next.fixed)) + '.'));
+            else if (next.fixed !== sdCtx.fixed) head.appendChild(sdEl('p', 'sd-reading-when', 'Pas de lecture aujourd\'hui. Prochaine lecture : ' + sdCivilLabel(next.fixed) + '.'));
             else if (hanDay && r.day !== todayDay) head.appendChild(sdEl('p', 'sd-reading-when', 'Ce n\'est pas la lecture d\'aujourd\'hui (' + (todayDay === 1 ? '1er' : todayDay + 'e') + ' jour).'));
             body.appendChild(head);
             if (hanDay) {
@@ -1679,7 +1702,7 @@ function sdOpenReading(dayOverride) {
                 body.appendChild(days);
                 body.appendChild(sdEl('p', 'sd-info', 'On appelle trois hommes (Cohen, Lévi, Israël) : chaque jour de Hanouka, on lit dans la section Nasso l\'offrande du chef de tribu de ce jour. Après la lecture, on dit le demi-Kaddich.'));
             }
-            const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm, shabbatHanukkah: sdShabbatHan, yomTov: sdYomTov });
+            const list = TorahReadingCore.aliyot(r, data, { special: sdSpecial, cholHamoed: sdChm, shabbatHanukkah: sdShabbatHan, yomTov: sdYomTov, shabbat: sdShabbatLoad, parashot: sdParashot });
             if (!list) { body.appendChild(sdEl('p', 'sd-info', 'La lecture de ' + SD_READING_NAMES[r.kind] + ' n\'est pas encore dans l\'application.')); return; }
             return Promise.all([...new Set(list.map(a => a.book))].map(n => sdLoadBook(n).then(bk => [n, bk]))).then(entries => {
                 const books = new Map(entries);
@@ -1709,6 +1732,14 @@ function sdOpenReading(dayOverride) {
                     // Le Chabbat : avec Roch 'Hodech, la note des trois Sifré Torah remplace celle des deux Sifré Torah ; sans Roch 'Hodech, seule celle des deux s'affiche.
                     ((item && item.notes) || []).filter(n => (r.shabbat && r.rc) ? !/^On sort deux/.test(n) : (r.shabbat ? !/^Si Roch/.test(n) : true)).forEach(n => body.appendChild(sdEl('p', 'sd-info', n)));
                     if (r.shabbat) body.appendChild(sdEl('p', 'sd-info', 'La haftara est dans « Explorer › Lectures ».'));
+                } else if (r.kind === 'shabbat') {
+                    const item = r.special ? sdSpecial.items.filter(it => it.id === (r.special === 'rh' ? 'chabbat-rh' : r.special))[0] : null;
+                    body.appendChild(sdEl('p', 'sd-info', item
+                        ? item.fr + ' : sept montées dans le premier Séfer Torah, le maftir dans le second. La haftara est dans « Explorer › Lectures ».'
+                        : 'Sept montées, puis le maftir. La haftara est dans « Explorer › Lectures ».'));
+                    if (item && r.rc && (r.special === 'chekalim' || r.special === 'hahodech')) (item.notes || []).forEach(n => body.appendChild(sdEl('p', 'sd-info', n.replace(/\s*\(note \d+ du livre\)/, ''))));
+                } else if (r.kind === 'shabbatMinha') {
+                    body.appendChild(sdEl('p', 'sd-info', 'Minha de Chabbat : trois montées (Cohen, Lévi, Israël) du début de la paracha suivante.'));
                 } else if (r.kind === 'yomTov') {
                     const simhat = list[0].book === 5;
                     body.appendChild(sdEl('p', 'sd-info', simhat
@@ -4771,7 +4802,7 @@ function sdRenderSection(section) {
     let alenouBows = 0;
     let persoStarAt = -1;      // séfarade : le segment où l'astérisque de la prière personnelle est posé (le premier)
     if (amida && sdRite() === 'sefarade') trees.forEach((tr, k) => { if (persoStarAt < 0 && sdAddPersoStar(tr, bares[k])) persoStarAt = k; });
-    const markTargum = sdPrefs.alone && sdRite() === 'sefarade' && /(^|-)ouva-letsion$/.test(section.id);      // seul : les mots araméens du Targoum, estompés
+    const markTargum = sdPrefs.alone && sdRite() === 'sefarade' && /(^|-)ouva-letsion$/.test(sdCurSection);      // seul : les mots araméens du Targoum, estompés
     trees.forEach((tr, k) => { if (markTargum) SiddurMinyanCore.markAramaic(tr); if (amida) bows += sdAddBows(tr, bares[k]); alenouBows += sdAddAlenouBow(tr, bares[k]); sdMarkNames(tr); });
     if (bhSection) trees.forEach(tr => { sdApplyMinyan(tr, sdPrefs.zim === 10); sdSplitHarahaman(tr); });
     if (section.id === 'birkat-hamazon' && !(sdCtx && sdCtx.israel)) trees.forEach(sdApplyDiaspora);
@@ -4977,7 +5008,7 @@ function sdRenderSection(section) {
             if (amp) out.appendChild(sdMourningBlock(amp));
         }
         if (sdPrefs.alone) {
-            const an = SiddurMinyanCore.aloneNote(section.id, bares[i], { rite: sdRite(), kmn: sdPrefs.kmn !== false });
+            const an = SiddurMinyanCore.aloneNote(sdCurSection === 'chabbat-mi-ouva-letsion' ? sdCurSection : section.id, bares[i], { rite: sdRite(), kmn: sdPrefs.kmn !== false });
             if (an) out.appendChild(sdAloneNote(an));
         }
         if (amida && out === box && /^קדושה/.test(bares[i])) { out = sdMinyanBox('Qédoucha'); box.appendChild(out); }
@@ -5133,7 +5164,9 @@ function sdRenderSection(section) {
             if (sh) { const hp = sdEl('p', 'sd-hat', '[… ' + sh + '.]'); hp.lang = 'fr'; out.appendChild(hp); }
             if (/^birkat-hamazon/.test(section.id) && /מים אחרונים/.test(bares[i]) && i < 8) out.appendChild(sdMayimHalakha());
             if (section.id === 'birkat-hamazon' && /^הרחמן הוא יטע תורתו/.test(bares[i])) { out.appendChild(sdGuestBlock()); out.appendChild(sdOccasionBlocks()); }
-            if ((section.id === 'chacharit-tora' || (section.id === 'chabbat-ch-tora' && sdDayCtx && SiddurCore.yomTovFestival(sdDayCtx))) && /אשר בחר בנו מכל העמים/.test(bares[i])) out.appendChild(sdReadingButton());
+            if ((section.id === 'chacharit-tora' || section.id === 'chabbat-ch-tora') && /אשר בחר בנו מכל העמים/.test(bares[i])) out.appendChild(sdReadingButton(section.id === 'chabbat-ch-tora' && !(sdDayCtx && SiddurCore.yomTovFestival(sdDayCtx)) ? 'shabbat' : null));
+            // Minha du Chabbat : le bouton sous la consigne « on lit au moins dix versets de la paracha suivante ».
+            if (sdCurSection === 'chabbat-mi-ouva-letsion' && /^וקוראים לפחות עשרה פסוקים/.test(bares[i])) out.appendChild(sdReadingButton('minha'));
             i++; continue;
         }
         headFor(g.from, g.to);

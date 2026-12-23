@@ -63,6 +63,26 @@
         return { kind: 'none' };
     }
 
+    // La lecture du Chabbat matin du jour `fixed` (un samedi) : une fête, 'Hol HaMoèd ou Hanouka gardent la leur (readingFor) ; sinon la paracha en sept montées
+    // et le maftir : { kind: 'shabbat', parashot: [indices], rc, fixed }. `special` (le maftir d'un Chabbat particulier) est ajouté par l'appelant.
+    function shabbatReading(fixed, israel, opts) {
+        var r = readingFor(fixed, israel, opts);
+        if (r.kind !== 'none') return r;
+        var list = Sedra.parashaOfShabbat(fixed, israel);
+        if (!list || !list.length) return { kind: 'none' };
+        return { kind: 'shabbat', shabbat: true, parashot: list, parasha: list[0], rc: !!S.contextFor(fixed, israel, opts).flags.rc };
+    }
+
+    // Minha du Chabbat `fixed` : trois montées du début de la paracha suivante. Entre Haazinou et Sim'hat Torah, c'est Vézot haBérakha (53), que le calendrier
+    // des Chabbats ne donne pas.
+    function minhaReading(fixed, israel) {
+        var h = S.contextFor(fixed, israel).hebrew;
+        var last = h.month === 'Tishri' && h.day < (israel ? 22 : 23);
+        var p = nextParasha(fixed + 1, israel);
+        if (last && p === 0) p = 53;
+        return p === null ? { kind: 'none' } : { kind: 'shabbatMinha', parasha: p };
+    }
+
     // La prochaine lecture à partir du jour `fixed` (inclus) : { fixed, reading }, dans les sept jours.
     function nextReading(fixed, israel, opts) {
         for (var d = 0; d < 8; d++) { var r = readingFor(fixed + d, israel, opts); if (r.kind !== 'none') return { fixed: fixed + d, reading: r }; }
@@ -99,10 +119,35 @@
             });
             return out.length ? out : null;
         }
-        var src = reading.kind === 'parasha' ? data.parashot[reading.parasha] : data.special[reading.kind];
+        if (reading.kind === 'shabbat') return shabbatAliyot(reading, extra);
+        var src = reading.kind === 'parasha' || reading.kind === 'shabbatMinha' ? data.parashot[reading.parasha] : data.special[reading.kind];
         if (!src) return null;
         return src.a.map(function (r) { return { book: src.book, c1: r[0], v1: r[1], c2: r[2], v2: r[3] }; });
     }
 
-    return { readingFor: readingFor, nextReading: nextReading, nextParasha: nextParasha, aliyot: aliyot, hanukkahItemId: hanukkahItemId };
+    // Les sept montées et le maftir du Chabbat. extra : { shabbat: data/torah/shabbat.json, parashot: data/torah/parashot.json, special: special-readings.json }.
+    // `reading.special` ('chekalim', 'zakhor', 'para', 'hahodech', 'rh' ou null) change le maftir (second Séfer Torah). Chékalim ou Ha'hodech un Chabbat
+    // Roch 'Hodech : six montées dans la paracha, la septième au passage de Roch 'Hodech (Nombres 28:9-15).
+    function shabbatAliyot(reading, extra) {
+        var data = extra && extra.shabbat, list = reading.parashot;
+        var ranges = data && (list.length > 1 ? data.doubles[list[0]] : data.parashot[list[0]]);
+        var p = ranges && extra.parashot && extra.parashot.parashot[list[0]];
+        if (!p) return null;
+        var out = ranges.map(function (r) { return { book: p.book, c1: r[0], v1: r[1], c2: r[2], v2: r[3] }; });
+        out[7].maftir = true;
+        var id = reading.special && (reading.special === 'rh' ? 'chabbat-rh' : reading.special);
+        if (!id) return out;
+        var find = function (x) { return ((extra.special && extra.special.items) || []).filter(function (it) { return it.id === x; })[0]; };
+        var item = find(id);
+        if (!item || !item.maftir) return null;
+        var m = item.maftir[0].r;
+        out[7] = { book: m[0], c1: m[1], v1: m[2], c2: m[3], v2: m[4], maftir: true };
+        if (reading.rc && (id === 'chekalim' || id === 'hahodech')) {
+            var rc = find('chabbat-rh').maftir[0].r, six = out[5], seven = out[6];
+            out.splice(5, 2, { book: six.book, c1: six.c1, v1: six.v1, c2: seven.c2, v2: seven.v2 }, { book: rc[0], c1: rc[1], v1: rc[2], c2: rc[3], v2: rc[4] });
+        }
+        return out;
+    }
+
+    return { shabbatReading: shabbatReading, minhaReading: minhaReading, readingFor: readingFor, nextReading: nextReading, nextParasha: nextParasha, aliyot: aliyot, hanukkahItemId: hanukkahItemId };
 }));
