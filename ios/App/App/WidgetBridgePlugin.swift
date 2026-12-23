@@ -62,16 +62,18 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func prayerActivitiesStatus(_ call: CAPPluginCall) {
         Task { @MainActor in
             let status = PrayerActivityCoordinator.shared.status
-            call.resolve(status.mapValues { $0 as Any })
+            call.resolve(status)
         }
     }
 
     @objc func setPrayerActivities(_ call: CAPPluginCall) {
-        guard let enabled = call.getBool("enabled") else { call.reject("Réglage absent"); return }
+        let enabled = call.getBool("enabled")
+        let minutes = call.getInt("minutes")
+        guard enabled != nil || minutes != nil else { call.reject("Réglage absent"); return }
         Task { @MainActor in
-            await PrayerActivityCoordinator.shared.setEnabled(enabled)
+            await PrayerActivityCoordinator.shared.configure(enabled: enabled, minutes: minutes)
             let status = PrayerActivityCoordinator.shared.status
-            call.resolve(status.mapValues { $0 as Any })
+            call.resolve(status)
         }
     }
 

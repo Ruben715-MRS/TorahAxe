@@ -121,6 +121,35 @@ function widgetPrayerActivitiesRender(body) {
     seg.setAttribute('aria-label', label.textContent);
     const note = document.createElement('p');
     note.className = 'modal-desc';
+    // La durée ne se choisit que quand les activités sont activées.
+    const durationBox = document.createElement('div');
+    durationBox.hidden = true;
+    const durationLabel = document.createElement('div');
+    durationLabel.className = 'settings-label';
+    durationLabel.style.marginTop = '14px';
+    durationLabel.textContent = t('widgets.prayer_activity_duration');
+    const durationSeg = document.createElement('div');
+    durationSeg.className = 'segmented';
+    durationSeg.setAttribute('role', 'group');
+    durationSeg.setAttribute('aria-label', durationLabel.textContent);
+    const durations = [15, 30, 45, 60];
+    const durationButtons = durations.map(minutes => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = t(minutes === 60 ? 'widgets.prayer_activity_hour' : 'widgets.prayer_activity_minutes', { minutes });
+        button.onclick = async () => {
+            durationButtons.forEach(b => { b.disabled = true; });
+            try {
+                update(await plugin.setPrayerActivities({ minutes }));
+            } catch (e) {
+                note.textContent = t('widgets.prayer_activity_error');
+            }
+            durationButtons.forEach(b => { b.disabled = false; });
+        };
+        durationSeg.appendChild(button);
+        return button;
+    });
+    durationBox.append(durationLabel, durationSeg);
     const buttons = [false, true].map(enabled => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -151,9 +180,17 @@ function widgetPrayerActivitiesRender(body) {
             b.setAttribute('aria-pressed', String(active));
             b.disabled = !!i && !status.authorized;
         });
-        note.textContent = t(status.authorized ? 'widgets.prayer_activity_note' : 'widgets.prayer_activity_permission');
+        const minutes = status.minutes || 60;
+        durationBox.hidden = !status.enabled || !status.authorized;
+        durationButtons.forEach((b, i) => {
+            const active = durations[i] === minutes;
+            b.className = active ? 'active' : '';
+            b.setAttribute('aria-pressed', String(active));
+        });
+        const period = t(minutes === 60 ? 'widgets.prayer_activity_period_hour' : 'widgets.prayer_activity_period_minutes', { minutes });
+        note.textContent = status.authorized ? t('widgets.prayer_activity_note', { period }) : t('widgets.prayer_activity_permission');
     }
-    group.append(label, seg, note);
+    group.append(label, seg, durationBox, note);
     body.appendChild(group);
     plugin.prayerActivitiesStatus().then(update).catch(() => { note.textContent = t('widgets.prayer_activity_error'); });
 }
