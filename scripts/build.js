@@ -17,12 +17,9 @@ const shell = writeVersionFile(projectDir);
 console.log(`✓ sw-version.js : version ${shell.version}, ${shell.files.length} fichiers de coquille`);
 
 console.log('Building web bundle into www/...');
-if (!fs.existsSync(wwwDir)) {
-    fs.mkdirSync(wwwDir, { recursive: true });
-}
-
-// Une compilation incrémentale peut encore contenir l'ancienne illustration du psaume.
-fs.rmSync(path.join(wwwDir, 'assets/images/menora-psaume.jpg'), { force: true });
+// Toujours repartir d'un dossier vide : sinon un fichier retiré du dépôt reste dans www/ et part dans l'app (ou sur le site).
+fs.rmSync(wwwDir, { recursive: true, force: true });
+fs.mkdirSync(wwwDir, { recursive: true });
 
 // `keep(relatif)` : faux pour un fichier à ne pas copier (chemin relatif au dossier de départ, avec « / »).
 function copyRecursiveSync(src, dest, keep, rel) {
@@ -56,10 +53,8 @@ const itemsToCopy = [
     'assets'
 ];
 
-// Site web (Vercel publie www/, jamais la racine du dépôt) : repartir d'un dossier vide, pour que rien d'autre ne soit mis en ligne, et ajouter les pages du site.
+// Site web (Vercel publie www/, jamais la racine du dépôt) : ajouter les pages du site.
 if (!NATIVE) {
-    fs.rmSync(wwwDir, { recursive: true, force: true });
-    fs.mkdirSync(wwwDir, { recursive: true });
     itemsToCopy.push('privacy.html', 'support.html');
 }
 
@@ -67,8 +62,6 @@ itemsToCopy.forEach(item => {
     const srcPath = path.join(projectDir, item);
     const destPath = path.join(wwwDir, item);
     if (fs.existsSync(srcPath)) {
-        // Une compilation incrémentale ne doit pas garder d'anciens textes (ni, d'un build complet à un build --slim, les packs de l'autre).
-        if (item === 'data') fs.rmSync(destPath, { recursive: true, force: true });
         copyRecursiveSync(srcPath, destPath, item === 'data' && SLIM ? rel => !DataPacks.packOf(rel) : null);
         console.log(`✓ Copied ${item} to www/`);
     }
