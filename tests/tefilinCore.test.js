@@ -29,7 +29,7 @@ test('chaque étape et chaque halakha : un titre, du texte, une source, et sa re
 
 test('les étapes ont un schéma connu de l\'écran', () => {
     const screen = fs.readFileSync(path.join(root, 'js/app/tefilin.js'), 'utf8');
-    T.RITES.forEach(rite => T.steps(rite).filter(s => s.art).forEach(s => assert.match(screen, new RegExp('\\n    ' + s.art + ': \\{ label'), s.art)));
+    T.RITES.forEach(rite => T.steps(rite).filter(s => s.art).forEach(s => assert.match(screen, s.art === 'siddur' ? /function tfBook\(\)/ : new RegExp('\\n    ' + s.art + ': \\{ label'), s.art)));
 });
 
 test('le Siddour de chaque rite contient la section de la mise des téfilines', () => {
@@ -172,4 +172,11 @@ test('les boîtiers : les trois traits et les deux chin, dans les Halakhot de ch
     assert.match(shin, /trois branches/);
     assert.match(shin, /quatre branches/);
     assert.match(shin, /Chaddaï/);
+});
+
+test('le livre « Kadech li » reprend mot pour mot Exode 13:1-2, sans les te\'amim', () => {
+    const exode = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/tanakh/exode.json'), 'utf8'));
+    const attendu = exode.chapters[12].slice(0, 2).map(v => v.replace(/[\u0591-\u05af\u05bd]/g, '').replace(/\s*\([ספ]\)\s*$/, ''));
+    assert.deepEqual(T.KADECH, attendu);
+    assert.equal(T.VEHAYA, exode.chapters[12][10].replace(/[\u0591-\u05af\u05bd]/g, '').replace(/\s*\([ספ]\)\s*$/, ''));
 });

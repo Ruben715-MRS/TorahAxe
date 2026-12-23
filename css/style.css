@@ -20657,7 +20657,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-src { margin: 10px 0 0; font-size: 12px; color: var(--muted-text); }
 .tf-note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted-text); }
 .tf-intro { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-dark); }
-.tf-art { display: block; width: 100%; max-width: 300px; height: auto; margin: 12px auto 0; }
+.tf-art { display: block; width: 100%; max-width: 340px; height: auto; margin: 12px auto 0; }
 .tf-art .tf-skin { fill: var(--tf-skin); stroke: var(--tf-skin-line); stroke-width: 1.5; }
 .tf-art .tf-skin-line { fill: none; stroke: var(--tf-skin-line); stroke-width: 10; stroke-linecap: round; }
 .tf-art .tf-hair { fill: var(--tf-hair); }
@@ -20669,12 +20669,37 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tf-eye { fill: var(--tf-hair); }
 .tf-art .tf-line { fill: none; stroke: var(--tf-skin-line); stroke-width: 2; stroke-linecap: round; }
 .tf-art .tf-bag { fill: color-mix(in srgb, var(--primary-blue) 14%, var(--surface)); stroke: var(--primary-blue); stroke-width: 2; }
+.tf-art .tf-shade { fill: var(--tf-skin-line); opacity: .28; }
+.tf-art .tf-crease { fill: none; stroke: var(--tf-skin-line); stroke-width: 1.3; stroke-linecap: round; }
+.tf-art .tf-shirt { fill: #dfe6f1; stroke: #9aa8c0; stroke-width: 1.4; stroke-linejoin: round; }
+.tf-art .tf-shirt-line { fill: none; stroke: #9aa8c0; stroke-width: 1; }
+:root[data-theme="dark"] .tf-art .tf-shirt { fill: #38425a; stroke: #6b7896; }
+:root[data-theme="dark"] .tf-art .tf-shirt-line { stroke: #6b7896; }
+.tf-art .tf-nail { fill: #f6ded2; stroke: var(--tf-skin-line); stroke-width: .8; }
+.tf-art .tf-brow { fill: none; stroke: var(--tf-hair); stroke-width: 3; stroke-linecap: round; }
+.tf-art .tf-eyewhite { fill: #fff; stroke: var(--tf-skin-line); stroke-width: .8; }
+.tf-art .tf-lead { fill: none; stroke: var(--muted-text); stroke-width: 1; }
+.tf-art .tf-kippa { fill: #1f2f6b; stroke: #14204d; stroke-width: 1.2; stroke-linejoin: round; }
+.tf-art .tf-kippa-trim { fill: none; stroke: #d8ad3c; stroke-width: 1.3; stroke-linecap: round; }
+.tf-art .tf-knot-line { fill: none; stroke: #bdbdbd; stroke-width: 2.4; stroke-linejoin: round; }
+.tf-book { margin: 14px 0 0; }
+.tf-book-pages { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; border-radius: 12px; background: #5a3a24; }
+.tf-book-page { padding: 12px 9px 14px; background: #f7f0dc; color: #24180d; }
+.tf-book-page:first-child { border-radius: 2px 8px 8px 2px; box-shadow: inset 14px 0 14px -12px rgba(0,0,0,.35); }
+.tf-book-page:last-child { border-radius: 8px 2px 2px 8px; box-shadow: inset -14px 0 14px -12px rgba(0,0,0,.35); }
+.tf-book-title { margin: 0 0 6px; font: 700 20px 'HX Frank', 'Times New Roman', serif; text-align: center; }
+.tf-book-text { margin: 0; font: 15px/1.6 'HX Frank', 'Times New Roman', serif; text-align: justify; }
+.tf-book-ref { margin-top: 6px; font-size: 13px; color: var(--muted-text); text-align: center; }
+.tf-art .tf-velvet { fill: #1f2f6b; stroke: #14204d; stroke-width: 2; }
+.tf-art .tf-embroidery { fill: none; stroke: #d8ad3c; stroke-width: 1.3; stroke-linecap: round; }
+.tf-art .tf-embroidery-text { font: 700 17px 'HX Frank', 'Times New Roman', serif; fill: #e8c25a; }
 .tf-art .tf-body-edge { fill: none; stroke: var(--border-soft); stroke-width: 3; }
 .tf-art .tf-heart { fill: var(--tf-no); }
 .tf-art .tf-arrow { fill: none; stroke: var(--tf-gold); stroke-width: 2; stroke-linecap: round; }
 .tf-art .tf-label { font: 600 9.5px system-ui, sans-serif; fill: var(--text-dark); }
 .tf-art .tf-label-ok { fill: var(--tf-ok); }
 .tf-art .tf-label-no { fill: var(--tf-no); }
+.tf-art .tf-strap-thin { stroke-width: 3.6; }
 .tf-art .tf-strap-free { stroke-dasharray: 5 5; opacity: .55; }
 .tf-art .tf-label-free { fill: var(--muted-text); font-style: italic; }
 .tf-art .tf-box-side { fill: color-mix(in srgb, var(--tf-ink) 72%, #8a8a8a); }
@@ -20727,7 +20752,12 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .mz-case { fill: #c9a24a; stroke: #7b5d17; stroke-width: 1.4; }
 .tf-art .mz-shin { font: 700 8px 'HX Frank', 'Times New Roman', serif; fill: #4a3608; }
 .tf-art .mz-parchment { fill: var(--mz-parch); stroke: var(--mz-wood-line); stroke-width: 1.2; }
-.tf-art .mz-ink { fill: none; stroke: #3a2a1a; stroke-width: 2.2; stroke-dasharray: 3 2; }
+.tf-art .mz-script { font: 700 10px 'HX Frank', 'Times New Roman', serif; fill: #2d1f12; }
+.tf-art .mz-roll { fill: color-mix(in srgb, var(--mz-parch) 82%, var(--mz-wood-line)); stroke: var(--mz-wood-line); stroke-width: 1.2; }
+.tf-art .mz-curl { fill: none; stroke: var(--mz-wood-line); stroke-width: 1; }
+.tf-art .mz-band { fill: none; stroke: #7b5d17; stroke-width: 1.4; }
+.tf-art .mz-hole { fill: #4a3608; }
+.tf-art .mz-shin-big { font-size: 22px; }
 .mz-passages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .mz-passages .tf-btn { flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; }
 .mz-passage-ref { font-size: 13px; font-weight: 500; opacity: .8; }
