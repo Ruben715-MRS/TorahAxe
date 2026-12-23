@@ -134,7 +134,8 @@ struct TefilaPriorityRectangular: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(spacing: 3) {
-                Text(waiting ? "\(prayer.name) dès" : "Fin \(prayer.ofName)")
+                // Le délai est ici, et non à côté de l'heure : sur un grand iPhone, l'heure prend à elle seule les deux tiers de la largeur.
+                (waiting ? Text("\(prayer.name) dans ") + Text(prayer.startDate, style: .relative) : Text("Fin \(prayer.ofName)"))
                     .font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 if counting { Text(prayer.endTime).font(.caption.weight(.semibold).monospacedDigit()) }
@@ -149,14 +150,9 @@ struct TefilaPriorityRectangular: View {
                         .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
                         .multilineTextAlignment(.leading)
                 } else {
-                    // L'heure garde sa largeur : sans cela, « dans 47 min 52 s » la réduisait à « 0… ».
+                    // Seule dans sa ligne, et réduite plutôt que coupée (« 1… ») si la place manque.
                     Text(waiting ? prayer.startTime : prayer.endTime)
-                        .font(.title2.weight(.bold).monospacedDigit())
-                        .lineLimit(1).fixedSize().layoutPriority(1)
-                    if waiting {
-                        (Text("dans ") + Text(prayer.startDate, style: .relative))
-                            .font(.caption2).lineLimit(2).minimumScaleFactor(0.7)
-                    }
+                        .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
                 }
             }
             .widgetAccentable()
