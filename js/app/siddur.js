@@ -4062,7 +4062,7 @@ function sdHalakhaCard(data) {
     return fold;
 }
 
-// Les quatre mondes de Cha'harit (SiddurCore.WORLDS) : un dépliant comme les notes de halakha, au titre en majuscules et centré, comme dans le siddour imprimé.
+// Les quatre mondes de Cha'harit (SiddurCore.worldFor) : un dépliant comme les notes de halakha, au titre en majuscules et centré, comme dans le siddour imprimé.
 // Sa classe n’est pas celle des notes de halakha : l’écran Halakha pratique ne doit pas le reprendre.
 function sdWorldCard(world) {
     const fold = sdEl('details', 'sd-about sd-world');
@@ -4082,7 +4082,7 @@ function sdWorldCard(world) {
     world.rows.forEach(r => {
         const row = sdEl('p', 'sd-about-row');
         row.lang = 'fr';
-        row.appendChild(sdEl('strong', '', r[0] + '. '));
+        row.appendChild(sdEl('strong', '', r[0] + (/\?$/.test(r[0]) ? ' ' : '. ')));
         row.appendChild(document.createTextNode(r[1]));
         fold.appendChild(row);
     });
@@ -4932,7 +4932,7 @@ function sdRenderSection(section) {
     const outline = SiddurOutline.of(section.id, section.segments), outlineAt = {};
     outline.forEach(p => { outlineAt[p.at] = p; });
     if (outline.length) sdOutlineOpen = { id: section.id, parts: [] };       // rempli à mesure que les titres sont posés
-    const world = sefarade ? SiddurCore.WORLDS[section.id] : null;      // les quatre mondes (Cha'harit séfarade)
+    const world = sefarade ? SiddurCore.worldFor(section.id, sdView.ids) : null;      // les quatre mondes (Cha'harit séfarade)
     while (i < trees.length) {
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun

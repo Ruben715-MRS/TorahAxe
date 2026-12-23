@@ -938,8 +938,44 @@
         ])
     };
 
+    // Chaharit de Chabbat et de Yom Tov : la même montée en quatre mondes (les offices de fête reprennent les sections du Chabbat), sans titres au retour, où vient le
+    // Moussaf. L'Assiya se place aux bénédictions du matin, la Atsilout devant l'Amida du Chabbat ou des fêtes. Même mise en garde : **à relire par un rav**.
+    var SHABBAT_WORLDS = {
+        'birkhot-hachahar': worldNote(WORLD_ASSIYA, 1, ['D\u2019ici jusqu\u2019à ', 'Baroukh chéamar'], [
+            ['Chabbat et fêtes', 'La structure des quatre mondes est la même qu\u2019en semaine. La différence est dans l\u2019altitude : en semaine, on part de plus bas et on monte avec effort ; le Chabbat et à Yom Tov, toute la réalité est déjà élevée, et chaque monde reçoit un ajout qui en amplifie l\u2019éclat.'],
+            ['Assiya (l\u2019Action)', 'Les bénédictions du matin et les Korbanot. La base est la même, avec en plus les sacrifices de Moussaf du Chabbat ou de la fête. Dès le réveil, la conscience est moins alourdie par les soucis de la semaine.'],
+            ['Niveau de l\u2019âme', 'Le Néfech, l\u2019âme vitale.']
+        ]),
+        'chabbat-ch-pessoukei': worldNote(WORLD_YETSIRA, 1, ['D\u2019ici jusqu\u2019au ', 'Yotser'], [
+            ['Yetsira (la Formation)', 'C\u2019est l\u2019étape la plus visiblement enrichie : des psaumes en plus, le Cantique de la mer chanté avec plus de solennité, et au sommet Nichmat kol \u2019haï, juste avant Yichtaba\u2019h.'],
+            ['L\u2019enjeu', 'Ces ajouts élèvent le monde des émotions à un degré supérieur de gratitude et d\u2019émerveillement.'],
+            ['Niveau de l\u2019âme', 'Le Roua\u2019h, l\u2019esprit, l\u2019âme des émotions.']
+        ]),
+        'chabbat-ch-chema': worldNote(WORLD_BERIA, 1, ['D\u2019ici jusqu\u2019à ', 'Gaal Yisraël'], [
+            ['Beria (la Création)', 'Les bénédictions autour du Chéma s\u2019allongent le Chabbat, notamment avec Hakol yodoukha et El Adon, qui décrit les sphères célestes et les anges.'],
+            ['L\u2019enjeu', 'L\u2019intelligence et la contemplation se tournent vers l\u2019harmonie du monde au septième jour, ou vers le sens historique et spirituel de la fête.'],
+            ['Niveau de l\u2019âme', 'La Néchama, l\u2019âme de l\u2019intelligence et de l\u2019esprit.']
+        ])
+    };
+    var SHABBAT_AMIDA = worldNote(WORLD_ATSILOUT, 1, null, [
+        ['Atsilout (l\u2019Émanation)', 'Les treize demandes de la semaine, liées à ce qui nous manque, laissent la place à une seule bénédiction centrale sur la sainteté du jour (Yisma\u2019h Moché le Chabbat, Ata be\u2019hartanou à Yom Tov).'],
+        ['L\u2019enjeu', 'Le face-à-face avec D.ieu est plus pur : on ne demande plus, on demeure dans la plénitude de Sa présence.'],
+        ['Niveau de l\u2019âme', 'La \u2019Haya, l\u2019étincelle divine.'],
+        ['Et le Moussaf ?', 'C\u2019est une seconde montée, encore plus haute. La Kabbale l\u2019associe à un degré supérieur de l\u2019Atsilout, souvent lié à la Yé\u2019hida, l\u2019étincelle la plus élevée de l\u2019âme, accessible seulement le Chabbat, à Roch \u2019Hodech et à Yom Tov.']
+    ]);
+    SHABBAT_WORLDS['chabbat-ch-amida'] = SHABBAT_WORLDS['regalim-amida'] = SHABBAT_AMIDA;
+
+    // Le titre de monde d'une section, ou null. `viewIds` : les sections de l'office affiché ; les bénédictions du matin et l'Amida des fêtes servent à d'autres
+    // offices, elles ne prennent le titre du Chabbat que dans un Chaharit de Chabbat ou de fête.
+    function worldFor(id, viewIds) {
+        if (WORLDS[id]) return WORLDS[id];
+        if (!SHABBAT_WORLDS[id]) return null;
+        if ((id === 'birkhot-hachahar' || id === 'regalim-amida') && !(viewIds || []).some(function (x) { return x === 'chabbat-ch-psaumes' || x === 'chabbat-ch-chema'; })) return null;
+        return SHABBAT_WORLDS[id];
+    }
+
     return {
-        WORLDS: WORLDS,
+        WORLDS: WORLDS, SHABBAT_WORLDS: SHABBAT_WORLDS, worldFor: worldFor,
         DREAM: DREAM, dreamAnchor: dreamAnchor,
         searchKey: searchKey, searchSections: searchSections,
         rayonSiblings: rayonSiblings, partsFor: partsFor,
