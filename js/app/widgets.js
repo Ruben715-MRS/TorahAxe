@@ -103,10 +103,9 @@ function widgetThemeRender(body) {
     note.textContent = t('widgets.theme_note');
     group.append(label, seg, note);
     body.appendChild(group);
-    widgetPrayerActivitiesRender(body);
 }
 
-// Réglage natif : l'arrêt annule immédiatement les activités programmées, même sans recalcul des Zmanim.
+// Réglages › Lieu et rappels. Réglage natif : l'arrêt annule immédiatement les activités programmées, même sans recalcul des Zmanim.
 function widgetPrayerActivitiesRender(body) {
     const plugin = widgetPlugin();
     if (!plugin || typeof plugin.prayerActivitiesStatus !== 'function') return;
