@@ -247,12 +247,22 @@ function mzArtShapes(id) {
         ['text', { x: 8, y: 20, class: 'tf-label' }, 'extérieur'],
         ['text', { x: 100, y: 20, class: 'tf-label' }, 'pièce']
     ] };
-    if (id === 'scroll') return { label: 'Le parchemin roulé, et son boîtier', shapes: [
-        ['rect', { x: 30, y: 30, width: 90, height: 80, rx: 4, class: 'mz-parchment' }],
-        ['path', { d: 'M42 46h66M42 58h66M42 70h66M42 82h66M42 94h50', class: 'mz-ink' }],
-        ['ellipse', { cx: 140, cy: 70, rx: 12, ry: 40, class: 'mz-parchment' }],
-        ['rect', { x: 166, y: 34, width: 14, height: 72, rx: 6, class: 'mz-case' }],
-        ['text', { x: 173, y: 54, 'text-anchor': 'middle', class: 'mz-shin' }, 'ש']
+    // Le klaf à demi déroulé (roulé de gauche à droite : le rouleau est à gauche, le début du Chéma reste visible à droite), puis son boîtier.
+    if (id === 'scroll') return { label: 'Le parchemin écrit à la main, à demi déroulé, et son boîtier marqué de la lettre chin', shapes: [
+        ['path', { d: 'M36 24C66 21 104 27 138 23C136 45 140 71 137 95L139 113C105 116 68 110 36 114Z', class: 'mz-parchment' }],
+        ...['שמע ישראל', 'ואהבת את', 'והיו הדברים', 'ושננתם לבניך', 'וקשרתם לאות', 'וכתבתם על'].map((line, i) =>
+            ['text', { x: 129, y: 40 + i * 13, direction: 'rtl', textLength: 72, lengthAdjust: 'spacingAndGlyphs', class: 'mz-script' }, line]),
+        ['path', { d: 'M22 22v92c0 6 22 6 22 0V22', class: 'mz-roll' }],
+        ['ellipse', { cx: 33, cy: 22, rx: 11, ry: 5, class: 'mz-parchment' }],
+        ['path', { d: 'M33 22c3 0 4-2 0-2.500c-6 0-7 4 0 4.500c6 0 9-1.500 8-3', class: 'mz-curl' }],
+        ['path', { d: 'M145 69h11M152 64l5 5-5 5', class: 'tf-arrow' }],
+        ['rect', { x: 165, y: 22, width: 22, height: 94, rx: 9, class: 'mz-case' }],
+        ['path', { d: 'M165 36h22M165 102h22', class: 'mz-band' }],
+        ['circle', { cx: 176, cy: 29, r: 2.2, class: 'mz-hole' }],
+        ['circle', { cx: 176, cy: 109, r: 2.2, class: 'mz-hole' }],
+        ['text', { x: 176, y: 63, 'text-anchor': 'middle', class: 'mz-shin mz-shin-big' }, 'ש'],
+        ['text', { x: 80, y: 131, 'text-anchor': 'middle', class: 'tf-label' }, 'le parchemin (klaf)'],
+        ['text', { x: 176, y: 131, 'text-anchor': 'middle', class: 'tf-label' }, 'le boîtier']
     ] };
     return null;
 }

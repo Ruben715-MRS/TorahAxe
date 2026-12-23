@@ -20727,7 +20727,12 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .mz-case { fill: #c9a24a; stroke: #7b5d17; stroke-width: 1.4; }
 .tf-art .mz-shin { font: 700 8px 'HX Frank', 'Times New Roman', serif; fill: #4a3608; }
 .tf-art .mz-parchment { fill: var(--mz-parch); stroke: var(--mz-wood-line); stroke-width: 1.2; }
-.tf-art .mz-ink { fill: none; stroke: #3a2a1a; stroke-width: 2.2; stroke-dasharray: 3 2; }
+.tf-art .mz-script { font: 700 10px 'HX Frank', 'Times New Roman', serif; fill: #2d1f12; }
+.tf-art .mz-roll { fill: color-mix(in srgb, var(--mz-parch) 82%, var(--mz-wood-line)); stroke: var(--mz-wood-line); stroke-width: 1.2; }
+.tf-art .mz-curl { fill: none; stroke: var(--mz-wood-line); stroke-width: 1; }
+.tf-art .mz-band { fill: none; stroke: #7b5d17; stroke-width: 1.4; }
+.tf-art .mz-hole { fill: #4a3608; }
+.tf-art .mz-shin-big { font-size: 22px; }
 .mz-passages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .mz-passages .tf-btn { flex: 1 1 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: start; }
 .mz-passage-ref { font-size: 13px; font-weight: 500; opacity: .8; }
