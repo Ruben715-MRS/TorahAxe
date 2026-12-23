@@ -789,6 +789,7 @@ function talmudDafExactNode(tr, book, page, layout) {
         fit();
     };
     const anchorRight = () => { frame.scrollLeft = frame.scrollWidth; };   // une page hébraïque se lit depuis la droite : le zoom des boutons reste calé sur le bord droit
+    const anchorCenter = () => { frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2; };   // à l'ouverture, la page se présente en son milieu (la Guémara), en haut
     out.onclick = () => { talmudDafZoom = TALMUD_DAF_ZOOMS.filter(z => z < talmudDafZoom - 0.001).pop() || TALMUD_DAF_ZOOMS[0]; apply(); anchorRight(); };
     zin.onclick = () => { talmudDafZoom = TALMUD_DAF_ZOOMS.find(z => z > talmudDafZoom + 0.001) || TALMUD_DAF_ZOOMS[TALMUD_DAF_ZOOMS.length - 1]; apply(); anchorRight(); };
     const showFull = () => {
@@ -804,7 +805,7 @@ function talmudDafExactNode(tr, book, page, layout) {
         showFull();
         apply();
         frame.scrollTop = 0;
-        anchorRight();
+        anchorCenter();
     };
     wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && talmudDafFull) { e.preventDefault(); full.click(); } });
     showFull();
@@ -820,7 +821,7 @@ function talmudDafExactNode(tr, book, page, layout) {
     requestAnimationFrame(() => {
         if (!wrap.isConnected) return;
         apply();
-        anchorRight();
+        anchorCenter();
         // Les polices de la page (Guémara, écriture Rachi, gras) se chargent à la demande : on resserre les lignes une fois qu'elles sont là, pas avant.
         if (document.fonts && document.fonts.load) {
             Promise.all(['15px "HX Frank"', 'bold 15px "HX Frank"', '15px "HX Rashi"'].map(f => document.fonts.load(f, 'אבגדהוזחטיכלמנסעפצקרשת'))).then(() => { if (wrap.isConnected) fit(); }).catch(() => {});
