@@ -132,7 +132,7 @@ struct TefilaPriorityRectangular: View {
     private var urgent: Bool { counting && remaining <= 600 }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 3) {
                 // Le délai est ici, et non à côté de l'heure : sur un grand iPhone, l'heure prend à elle seule les deux tiers de la largeur.
                 (waiting ? Text("\(prayer.name) dans ") + Text(prayer.startDate, style: .relative) : Text("Fin \(prayer.ofName)"))
@@ -140,6 +140,7 @@ struct TefilaPriorityRectangular: View {
                 Spacer(minLength: 0)
                 if counting { Text(prayer.endTime).font(.caption.weight(.semibold).monospacedDigit()) }
             }
+            .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 4) {
                 if counting {
                     if urgent { Image(systemName: "exclamationmark.circle").font(.caption.weight(.bold)) }
@@ -148,11 +149,14 @@ struct TefilaPriorityRectangular: View {
                     // sur un iPhone pendant la dernière heure d'Arvit, alors que la phase d'attente (.relative) s'affichait.
                     Text(prayer.endDate, style: .timer)
                         .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
+                        .fixedSize(horizontal: false, vertical: true)
                         .multilineTextAlignment(.leading)
                 } else {
                     // Seule dans sa ligne, et réduite plutôt que coupée (« 1… ») si la place manque.
+                    // .fixedSize vertical : sans lui, iOS réduit les lignes d'un tiers pour gagner de la hauteur (vérifié du 16e au 16 Pro Max).
                     Text(waiting ? prayer.startTime : prayer.endTime)
                         .font(.title2.weight(.bold).monospacedDigit()).lineLimit(1).minimumScaleFactor(0.6)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .widgetAccentable()
@@ -168,6 +172,8 @@ struct TefilaPriorityRectangular: View {
                 }
             }
             .font(.caption2.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.75)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, -7)   // reprend le blanc sous les grands chiffres : les trois lignes tiennent sans que iOS les réduise
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
