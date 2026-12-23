@@ -20679,6 +20679,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tf-brow { fill: none; stroke: var(--tf-hair); stroke-width: 3; stroke-linecap: round; }
 .tf-art .tf-eyewhite { fill: #fff; stroke: var(--tf-skin-line); stroke-width: .8; }
 .tf-art .tf-lead { fill: none; stroke: var(--muted-text); stroke-width: 1; }
+.tf-art .tf-kippa { fill: #1f2f6b; stroke: #14204d; stroke-width: 1.2; stroke-linejoin: round; }
+.tf-art .tf-kippa-trim { fill: none; stroke: #d8ad3c; stroke-width: 1.3; stroke-linecap: round; }
 .tf-art .tf-knot-line { fill: none; stroke: #bdbdbd; stroke-width: 2.4; stroke-linejoin: round; }
 .tf-book { margin: 14px 0 0; }
 .tf-book-pages { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; border-radius: 12px; background: #5a3a24; }
