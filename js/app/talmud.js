@@ -1154,14 +1154,23 @@ function talmudLookupCards(word) {
     if (!found) return null;
     const main = found.rest || word;   // אַקְּרָא : la fiche et le dictionnaire portent sur קְרָא, précédé de la fiche du préfixe
     const body = document.createDocumentFragment();
-    let hebrew = null;
+    let hebrew = null, none = false;
     if (found.prefix) body.appendChild(readerLookupCard(found.prefix, null));
     found.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
     // Pas de fiche propre dans la Guémara (זֶה, יוֹם, הֵם, עָלָיו…) : le sens simple d'abord, celui du dictionnaire hébreu, avant toute expression ou hypothèse.
     const plain = (!found.direct.length || found.doubt) && !found.abbr.length && typeof LexiconCore !== 'undefined'
         ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze : null, main)
         : null;
-    if (plain && (plain.forms.length || plain.entries.length)) {
+    // Aucune fiche dans aucun dictionnaire : le secours (abréviations à préfixe, liste des mots qui manquaient, nombres, formes de la Bible).
+    const fallback = typeof TalmudFallback !== 'undefined' && !found.prefix && !found.direct.length && !found.abbr.length && !found.guess
+        && !(plain && (plain.forms.length || plain.entries.length)) ? TalmudFallback.lookup(main) : null;
+    if (fallback) {
+        if (fallback.bible) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_bible')));
+        if (fallback.prefix) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_prefix', { p: fallback.prefix })));
+        fallback.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
+        fallback.entries.forEach(e => body.appendChild(readerLookupCard(e, null)));
+        hebrew = fallback.bible ? fallback.entries[0].he : '';
+    } else if (plain && (plain.forms.length || plain.entries.length)) {
         if (plain.forms.length) plain.forms.forEach(f => body.appendChild(readerLookupFormCard(f, null)));
         else plain.entries.forEach(e => body.appendChild(readerLookupCard(e, null)));
         hebrew = plain.forms.length ? (plain.forms[0].entry ? plain.forms[0].entry.he : '') : plain.entries[0].he;
@@ -1180,9 +1189,10 @@ function talmudLookupCards(word) {
             body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_near')));
             found.near.forEach(e => body.appendChild(talmudLookupCard(e)));
         }
-        if (!found.direct.length && !found.abbr.length && !found.near.length) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_none')));
+        none = !found.direct.length && !found.abbr.length && !found.near.length;
+        if (none) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_none')));
     }
-    return { nodes: Array.from(body.childNodes), main, abbr: found.abbr.length > 0 && found.direct.length === 0, hebrew };
+    return { nodes: Array.from(body.childNodes), main, abbr: (found.abbr.length > 0 && found.direct.length === 0) || !!(fallback && fallback.abbr.length), hebrew, none };
 }
 
 // Ouvre la fiche du mot touché en bas de l'écran. Tout ce qui s'affiche passe par textContent.
@@ -1192,6 +1202,7 @@ function talmudLookupOpen(word, range) {
     const readings = typeof TalmudLecturesData !== 'undefined' ? TalmudCore.readingsOf(TalmudLecturesData.TEXT, word) : [];
     const results = (readings.length ? readings : [word]).map(talmudLookupCards).filter(Boolean);
     if (!results.length) return;
+    results.sort((a, b) => a.none - b.none);   // une lecture inconnue ne passe pas avant une lecture qui a une fiche
     const first = results[0];
     talmudLookupWord = first.main;
     talmudLookupAbbr = first.abbr;

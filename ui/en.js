@@ -776,6 +776,8 @@ window.TORAHAXE_UI = {
    "talmud_lookup_guess": "This word is not in the dictionary as it stands. A guess from the root ({roots}):",
    "talmud_lookup_help": "Tap a word of the text to see its entry in the Gemara dictionary",
    "talmud_lookup_more": "{n} other words from the same root in the dictionary.",
+   "talmud_lookup_bible": "Meaning in Biblical Hebrew (it may differ in the Talmud):",
+   "talmud_lookup_prefix": "Word read without its prefix: {p}.",
    "talmud_lookup_near": "Similar words (read with caution):",
    "talmud_lookup_none": "This word is not in the dictionary, which for now covers the most frequent words of the Gemara.",
    "talmud_lookup_open": "Open in the dictionary",
