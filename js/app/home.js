@@ -1757,6 +1757,7 @@ function homeRenderToday(content) {
     // Téhilim en premier si cette étude est activée ; sinon, la première carte disponible.
     const featured = tehilim ? firstRow.pop() : null;
     study.appendChild(studyTitle);
+    if (typeof dedicationsBanner === 'function') dedicationsBanner(study, day.civil);
     if (featured) {
         featured.classList.add('home-study-featured');
         if (tehilim) {

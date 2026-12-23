@@ -1,0 +1,9 @@
+name = "torahaxe-dedicaces"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "torahaxe-dedicaces"
+# L'identifiant que donne `npx wrangler d1 create torahaxe-dedicaces`.
+database_id = "A_REMPLACER"

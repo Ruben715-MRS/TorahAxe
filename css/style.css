@@ -21055,3 +21055,11 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .mot-he { flex: 0 1 auto; max-width: 45%; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .mot-he-word { font-size: 21px; line-height: 1.25; }
 .mot-chevron { flex: none; width: 10px; font-size: 20px; color: var(--muted-text); text-align: center; }
+
+/* Bandeau des dédicaces (js/app/dedications.js) */
+.home-dedications { border-left: 3px solid #d4a017; border-radius: 0; background: var(--surface); padding: 8px 12px; margin: 0 0 10px; }
+.home-dedications[hidden] { display: none; }
+.home-dedication-label { margin: 0; font-size: 12px; opacity: .7; }
+.home-dedication-names { margin: 0; font-size: 14px; line-height: 1.5; }
+.home-dedication-names + .home-dedication-label { margin-top: 6px; }
+.home-dedication-names span { display: inline-block; margin-right: .15em; }

@@ -31,7 +31,7 @@
     ];
     var SAVED_PATTERNS = [/^cmd_.+_know_\d+$/];   // les mitsvot cochées « je sais »
     // Restent sur l'appareil : les livres téléchargés, la simulation, les bulles d'aide déjà vues, l'état de ces sauvegardes.
-    var EXCLUDED = ['torahaxe_pack_hashes_v1', 'torahaxe_pack_dismissed_v1', 'torahaxe_sim_v1', 'torahaxe.update.dismissed', 'torahaxe_saved_hint',
+    var EXCLUDED = ['torahaxe_dedications_v1', 'torahaxe_pack_hashes_v1', 'torahaxe_pack_dismissed_v1', 'torahaxe_sim_v1', 'torahaxe.update.dismissed', 'torahaxe_saved_hint',
         'torahaxe_shortcuts_hint_v1', 'transmissionHintSeen', 'zmanimNotifAsked', 'siddurOffline', STATE_KEY, 'torahaxe_android_backup_v1'];
 
     function isSaved(k) { return SAVED.indexOf(k) >= 0 || SAVED_PATTERNS.some(function (p) { return p.test(k); }); }
