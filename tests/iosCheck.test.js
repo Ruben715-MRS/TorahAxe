@@ -31,8 +31,8 @@ test('fichier de pack dans l\'app, refusé', () => {
     const DataPacks = require('../scripts/dataPacks');
     const d = make({ 'data/packs.json': manifest });
     // un fichier du pack michna : on le cherche dans les données réelles
-    const real = require('child_process').execSync('git ls-files data/michna | head -1', { cwd: path.join(__dirname, '..') }).toString().trim();
-    if (!real || !DataPacks.packOf(real.replace(/^data\//, ''))) return;
+    const real = 'data/michna/' + fs.readdirSync(path.join(__dirname, '..', 'data', 'michna')).filter(f => DataPacks.packOf('michna/' + f)).sort()[0];
+    assert.ok(DataPacks.packOf(real.replace(/^data\//, '')), real);
     fs.mkdirSync(path.dirname(path.join(d, real)), { recursive: true });
     fs.writeFileSync(path.join(d, real), '{}');
     const r = checkSlim(d);

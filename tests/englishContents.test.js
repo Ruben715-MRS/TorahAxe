@@ -42,6 +42,28 @@ test('hilloulot et lectures spéciales : seuls les textes changent', () => {
     }));
 });
 
+// Les repères du Talmud : traduits traité par traité, donc seuls les traités présents sont exigés. Clé : le `from` français.
+// Nombres écrits autrement qu'en français et qui sont justes (nombre en lettres, siècle, erreur corrigée) : « traité from » → nombres attendus en anglais.
+const SUGYA_DIGITS = {};
+
+test('repères du Talmud : un titre anglais par titre français, mêmes nombres', () => {
+    const fr = read('talmud/sugyot.json').tractates, en = read('en/talmud/sugyot.json').tractates;
+    assert.ok(Object.keys(en).length > 0);
+    Object.keys(en).forEach(id => {
+        assert.deepStrictEqual(Object.keys(en[id]), fr[id].map(x => x.from), id);
+        fr[id].forEach(x => {
+            const s = en[id][x.from], where = id + ' ' + x.from;
+            assert.ok(typeof s === 'string' && s.trim() === s && s && s !== x.title, where);
+            assert.ok(s.length <= 260, where);
+            assert.ok(/[.?!…][”’)]*$/.test(s), where + ' : ponctuation finale');
+            assert.strictEqual((s.match(/“/g) || []).length, (s.match(/”/g) || []).length, where);
+            assert.strictEqual((s.match(/‘/g) || []).length, (s.match(/(?<![A-Za-z])’|’(?![A-Za-z])/g) || []).length, where);
+            assert.ok(!/["«»\u00a0\u202fàâçéèêëîïôöùûüœ]/i.test(s), where + ' : ' + s);
+            assert.strictEqual(digits(s), SUGYA_DIGITS[where] === undefined ? digits(x.title) : SUGYA_DIGITS[where], where);
+        });
+    });
+});
+
 test('tombeaux : un nom et une présentation par personne', () => {
     const names = read('en/kevarim/names.json');
     assert.deepStrictEqual(Object.keys(names), read('kevarim/kevarim.json').entries.map(e => e.id));

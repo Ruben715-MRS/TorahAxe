@@ -163,7 +163,7 @@ test('le tri alphabétique suit l\'alphabet hébreu (lettres finales ramenées �
     const sorted = K.sortBy(DATA.entries, 'alpha');
     assert.equal(sorted.length, DATA.entries.length);
     for (let i = 1; i < sorted.length; i++) {
-        const a = K.hebKey(sorted[i - 1].he), b = K.hebKey(sorted[i].he);
+        const a = K.alphaKey(sorted[i - 1]), b = K.alphaKey(sorted[i]);
         assert.ok(a <= b, sorted[i - 1].fr + ' avant ' + sorted[i].fr);
     }
     assert.equal(K.hebKey('מלך'), K.hebKey('מלכ'), 'finale ם/ך ramenée à מ/כ');
@@ -187,7 +187,8 @@ test('le tri annuel part de Tichri : Tichri en premier, Elloul en dernier, sans 
 test('le tri chronologique : année du décès croissante, sans année à la fin', () => {
     const sorted = K.sortBy(DATA.entries, 'chrono');
     let last = -Infinity, seenNull = false;
-    sorted.forEach(e => {
+    assert.ok(sorted.slice(0, sorted.findIndex(e => e.era !== 'biblique')).length === DATA.entries.filter(e => e.era === 'biblique').length, 'la Bible en tête');
+    sorted.filter(e => e.era !== 'biblique').forEach(e => {
         const y = K.deathYear(e);
         if (y == null) { seenNull = true; return; }
         assert.ok(!seenNull, e.fr + ' daté après une entrée sans année');
@@ -357,4 +358,23 @@ test('les zones denses en 1:10 m : mer, terre et côte, sans arête qui fait le 
     assert.ok(pts.length > 1000);
     // New York est couvert.
     assert.ok(z.features.some(f => f.properties.zone === 'new-york' && f.properties.kind === 'land'));
+});
+
+test('le tri alphabétique ignore le titre, mais « Rav » seul reste un nom', () => {
+    assert.equal(K.alphaKey({ he: 'רַבִּי עֲקִיבָא' }), 'עקיבא');
+    assert.equal(K.alphaKey({ he: 'רַב אַשִׁי' }), 'אשי');
+    assert.equal(K.alphaKey({ he: 'רַב' }), 'רב');
+});
+
+test('les groupes de la liste : tous les maîtres, dans l’ordre, chaque groupe une seule fois', () => {
+    for (const mode of ['alpha', 'annual', 'chrono']) {
+        const groups = K.sections(DATA.entries, mode);
+        assert.deepEqual(groups.flatMap(g => g.entries), K.sortBy(DATA.entries, mode), mode);
+        assert.equal(new Set(groups.map(g => g.key)).size, groups.length, mode + ' : groupe répété');
+    }
+    const months = K.sections(DATA.entries, 'annual').filter(g => g.kind === 'month');
+    assert.ok(months.every(g => K.MONTH_HE[g.month] && g.entries.every(e => e.hilloula.month === g.month)));
+    const first = K.sections(DATA.entries, 'chrono')[0];
+    assert.equal(first.kind, 'bible');
+    assert.equal(first.entries.length, DATA.entries.filter(e => e.era === 'biblique').length);
 });

@@ -1,0 +1,99 @@
+// Toute valeur insérée dans du HTML passe par escapeHtml (js/escape.js), ou a été relue et inscrite dans RELUES.
+// Le code est lu avec l'analyseur de TypeScript : affectations à innerHTML / outerHTML, insertAdjacentHTML, et tout
+// gabarit ou concaténation qui contient une balise.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const ts = require('typescript');
+
+const ROOT = path.join(__dirname, '..');
+
+// Fichier → expressions relues, insérées telles quelles. N'ajouter une ligne que si la valeur est une constante du code,
+// un nombre, un texte de l'application ou un fragment construit (et donc vérifié) par ce même balayage.
+// Attention à t(…) : ses paramètres ne sont pas échappés ; jamais un texte saisi par l'utilisateur.
+const RELUES = {
+    'js/app/axes-rounds.js': ["t('axes.essential_title')", "t('axes.essential_desc', { count: theme.essentiel.length })", "essentialCount", "t('categories.events_count', { count })", "essentialBadge"],
+    'js/app/date-input.js': ["esc"],   // échappé sur place pour le SVG
+    'js/app/frise.js': ["pips", "color.name", "t('game.axes_legend_label')", "badges", "toggleLabel", "pinned", "AXES_EYE_OPEN_SVG", "AXES_EYE_CLOSED_SVG", "yearClass", "dateText", "axeHtml", "t('game.missed_tag')"],
+    'js/app/hanouka.js': ["html"],   // textes de data/, vérifiés par le dernier test
+    'js/app/home.js': ["HOME_ICONS[name]", "HOME_ICONS[tab.id]", "markup.paths", "HOME_ART[name] || ''", "HOME_PICTOS[entry.ico] || ''"],
+    'js/app/omer.js': ["html"],   // textes de data/, vérifiés par le dernier test
+    'js/app/scroll-top.js': ["icon"],
+    'js/app/settings.js': ["dtTransfer.svg"],
+    'js/app/shortcuts.js': ["paths"],
+    'js/app/siddur.js': ["x.host", "people", "x.hail", "x.nekh", "x.lif", "x.sas", "x.bosh", "SD_BOW_SVG"],
+    'js/app/transmission.js': ["(shown ? AXES_EYE_OPEN_SVG : AXES_EYE_CLOSED_SVG).replace(/width=\"16\" height=\"16\"/, 'width=\"20\" height=\"20\"')"],
+    'js/commandmentsCore.js': ["SA_NAME_RE", "SA_PART_RE"],   // expressions régulières, pas du HTML
+    'js/i18n.js': ["UI_LANG"],
+    'js/qrCore.js': ["dim", "label || 'QR code'", "d"],   // nombres, tracé calculé et libellé de l'application
+};
+
+const TAG = /<\/?[a-zA-Z]/;
+
+function unescaped(source, file) {
+    const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    const found = new Set();
+    const isPlus = n => ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken;
+
+    // Vérifie une expression qui finit dans du HTML.
+    function check(n) {
+        if (ts.isStringLiteralLike(n)) return;
+        if (ts.isParenthesizedExpression(n)) return check(n.expression);
+        if (ts.isTemplateExpression(n)) return n.templateSpans.forEach(s => check(s.expression));
+        if (isPlus(n)) { check(n.left); return check(n.right); }
+        if (ts.isConditionalExpression(n)) { check(n.whenTrue); return check(n.whenFalse); }
+        if (ts.isCallExpression(n) && n.expression.getText() === 'escapeHtml') return;
+        found.add(n.getText().replace(/\s+/g, ' '));
+    }
+    const literalText = n => {
+        if (ts.isStringLiteralLike(n)) return n.text;
+        if (ts.isTemplateExpression(n)) return n.head.text + n.templateSpans.map(s => s.literal.text).join(' ');
+        if (isPlus(n)) return literalText(n.left) + literalText(n.right);
+        return '';
+    };
+
+    (function visit(n) {
+        if (ts.isBinaryExpression(n) && ts.isPropertyAccessExpression(n.left) && /^(inner|outer)HTML$/.test(n.left.name.text)
+            && (n.operatorToken.kind === ts.SyntaxKind.EqualsToken || n.operatorToken.kind === ts.SyntaxKind.PlusEqualsToken)) check(n.right);
+        if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'insertAdjacentHTML') check(n.arguments[1]);
+        if ((ts.isTemplateExpression(n) || (isPlus(n) && !isPlus(n.parent))) && TAG.test(literalText(n))) check(n);
+        ts.forEachChild(n, visit);
+    })(sf);
+    return [...found];
+}
+
+function files(dir, ext) {
+    return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap(e => {
+        const rel = dir + '/' + e.name;
+        return e.isDirectory() ? files(rel, ext) : rel.endsWith(ext) ? [rel] : [];
+    });
+}
+
+test('le balayage repère une valeur non échappée', () => {
+    assert.deepStrictEqual(unescaped('el.innerHTML = `<b>${escapeHtml(a)}</b>${b}`;', 'x.js'), ['b']);
+    assert.deepStrictEqual(unescaped('el.innerHTML = nom;', 'x.js'), ['nom']);
+    assert.deepStrictEqual(unescaped('el.insertAdjacentHTML("beforeend", "<i>" + nom + "</i>");', 'x.js'), ['nom']);
+    assert.deepStrictEqual(unescaped('const h = `<li>${nom}</li>`;', 'x.js'), ['nom']);
+    assert.deepStrictEqual(unescaped('el.innerHTML = ok ? "<b></b>" : escapeHtml(nom);', 'x.js'), []);
+});
+
+test('aucune valeur non relue n\'est insérée dans du HTML', () => {
+    const problems = [];
+    const seen = new Set();
+    files('js', '.js').forEach(file => {
+        unescaped(fs.readFileSync(path.join(ROOT, file), 'utf8'), file).forEach(expr => {
+            if ((RELUES[file] || []).includes(expr)) seen.add(file + ' : ' + expr);
+            else problems.push(file + ' : ' + expr);
+        });
+    });
+    assert.deepStrictEqual(problems, [], 'Passer la valeur par escapeHtml, ou la relire et l\'inscrire dans RELUES.');
+    const stale = Object.keys(RELUES).flatMap(f => RELUES[f].map(e => f + ' : ' + e)).filter(k => !seen.has(k));
+    assert.deepStrictEqual(stale, [], 'Entrées de RELUES qui ne servent plus.');
+});
+
+test('les textes de data/ et de ui/ ne contiennent ni script, ni image, ni gestionnaire d\'événement', () => {
+    const bad = /<(script|iframe|img|svg|object|embed|link|style)[\s/>]|<[a-z][^<>]*\son[a-z]+\s*=|javascript:/i;
+    const hits = files('data', '.json').concat(files('ui', '.json')).filter(f => bad.test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+    assert.deepStrictEqual(hits, []);
+});

@@ -19807,8 +19807,14 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-lang-btn[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); }
 .kev-list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
 .kev-list-title { margin: 0; font-size: 17px; color: var(--text-dark); }
-.kev-sort { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }
+.kev-sort { display: flex; flex: 1 1 0%; min-width: 0; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted-text); }
 .kev-sort-select { min-height: 40px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; }
+.kev-sort .kev-sort-select { flex: 1; min-width: 0; }
+.kev-jump-select { flex: 0 0 7.2em; min-width: 0; }
+.kev-list-title { flex-basis: 100%; }
+.kev-group { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 10px 0 0; padding: 0 4px 4px; border-bottom: 2px solid var(--border-soft); color: var(--text-dark); font-size: 14px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 68px); }
+.kev-group-label { font-weight: 700; color: var(--muted-text); }
+.kev-group-he { margin-left: auto; font-family: 'Frank Ruhl Libre', 'David Libre', serif; font-size: 22px; font-weight: 700; }
 .kev-chip-status { --kev-c: var(--border-soft); border-color: var(--kev-c); }
 .kev-chip-status[aria-pressed="true"] { background: var(--kev-c); color: #fff; }
 .kev-list { display: grid; gap: 6px; margin-top: 12px; }

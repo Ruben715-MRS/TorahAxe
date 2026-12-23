@@ -1,6 +1,6 @@
 {
-  "buildCommand": "node scripts/build.js",
-  "outputDirectory": ".",
+  "buildCommand": "node --test && node scripts/build.js",
+  "outputDirectory": "www",
   "headers": [
     {
       "source": "/data/(.*)",

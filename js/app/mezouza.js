@@ -190,24 +190,44 @@ function mzRenderHalakhot(body) {
 // 'tilt' dépend de la tradition : la mezouza droite (séfarade) ou en biais, le haut vers la pièce (ashkénaze).
 function mzArtShapes(id) {
     const ash = mzTradition() === 'ashkenaze';
-    const caseShapes = (x, y, angle) => [
+    const caseShapes = (x, y, angle, h = 44) => [
         ['g', { transform: 'rotate(' + angle + ' ' + x + ' ' + y + ')' }, [
-            ['rect', { x: x - 5, y: y - 22, width: 10, height: 44, rx: 4, class: 'mz-case' }],
-            ['text', { x: x, y: y - 9, 'text-anchor': 'middle', class: 'mz-shin' }, 'ש']
+            ['rect', { x: x - 5, y: y - h / 2, width: 10, height: h, rx: 4, class: 'mz-case' }],
+            ['text', { x: x, y: y - h / 2 + 13, 'text-anchor': 'middle', class: 'mz-shin' }, 'ש']
         ]]
     ];
-    if (id === 'door') return { label: 'La porte : la mezouza sur le montant droit, au début du tiers supérieur', shapes: [
+    // La porte vue de face, depuis le côté d'où l'on entre. Le boîtier (30 de haut) tient entre le repère du tiers (y = 50) et un téfa'h sous le linteau.
+    const door = [
+        ['rect', { x: 70, y: 8, width: 70, height: 116, class: 'mz-frame' }],
+        ['path', { d: 'M74 12v112h18V18z', class: 'mz-leaf' }]
+    ];
+    if (id === 'side') return { label: 'La porte vue en entrant : la mezouza sur le montant de droite', shapes: [
+        ...door,
+        ['rect', { x: 131, y: 8, width: 9, height: 116, class: 'mz-post' }],
+        ...caseShapes(135.5, 36, ash ? 18 : 0, 30),
+        ['path', { d: 'M4 124h192', class: 'tf-line' }],
+        ['path', { d: 'M112 122V88M105 96l7-9 7 9', class: 'tf-arrow' }],
+        ['text', { x: 112, y: 137, class: 'tf-label', 'text-anchor': 'middle' }, 'vous entrez'],
+        ['text', { x: 148, y: 62, class: 'tf-label tf-label-ok' }, 'montant'],
+        ['text', { x: 148, y: 73, class: 'tf-label tf-label-ok' }, 'de droite']
+    ] };
+    // Ouverture de 210 cm dessinée sur 126 unités : le repère des 140 cm tombe à y = 50.
+    if (id === 'height') return { label: 'Pour une porte de 210 cm : la mezouza juste au-dessus de 140 cm, à un téfa\'h au moins sous le linteau', shapes: [
         ['rect', { x: 70, y: 8, width: 70, height: 126, class: 'mz-frame' }],
         ['path', { d: 'M74 12v122h18V18z', class: 'mz-leaf' }],
+        ['rect', { x: 131, y: 8, width: 9, height: 126, class: 'mz-post' }],
         ['path', { d: 'M60 50h96', class: 'tf-guide' }],
-        ['rect', { x: 132, y: 8, width: 8, height: 126, class: 'mz-post' }],
-        ...caseShapes(136, 38, ash ? 18 : 0),
-        ['text', { x: 6, y: 47, class: 'tf-label' }, 'début du'],
-        ['text', { x: 6, y: 58, class: 'tf-label' }, 'tiers du haut'],
-        ['text', { x: 146, y: 92, class: 'tf-label' }, 'montant'],
-        ['text', { x: 146, y: 103, class: 'tf-label' }, 'droit'],
-        ['text', { x: 6, y: 128, class: 'tf-label' }, 'sol'],
-        ['path', { d: 'M4 134h192', class: 'tf-line' }]
+        ...caseShapes(135.5, 33, ash ? 18 : 0, 30),
+        ['path', { d: 'M4 134h192', class: 'tf-line' }],
+        ['path', { d: 'M145 8h8M149 8v10M145 18h8', class: 'tf-arrow' }],
+        ['text', { x: 157, y: 14, class: 'tf-label' }, '1 téfa\'h'],
+        ['text', { x: 157, y: 25, class: 'tf-label' }, 'au moins'],
+        ['text', { x: 160, y: 53, class: 'tf-label' }, '140 cm'],
+        ['path', { d: 'M56 8h8M60 8v126M56 134h8', class: 'tf-arrow' }],
+        ['text', { x: 54, y: 95, class: 'tf-label', 'text-anchor': 'end' }, '210 cm'],
+        ['text', { x: 54, y: 47, class: 'tf-label', 'text-anchor': 'end' }, 'tiers'],
+        ['text', { x: 54, y: 58, class: 'tf-label', 'text-anchor': 'end' }, 'du haut'],
+        ['text', { x: 6, y: 128, class: 'tf-label' }, 'sol']
     ] };
     if (id === 'depth') return { label: 'Vue de dessus : la mezouza dans le premier téfa\'h du montant, côté extérieur', shapes: [
         ['rect', { x: 50, y: 40, width: 100, height: 60, class: 'mz-wall' }],

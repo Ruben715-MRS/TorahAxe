@@ -332,6 +332,7 @@
                 <label class="kev-sort"><span data-i18n="tools.kevarim_sort_short">Trier</span>
                     <select id="tool-kev-sort" class="kev-sort-select" onchange="kevSetSort(this.value)" aria-label="Trier la liste" data-i18n-attr="aria-label:tools.kevarim_sort_label"></select>
                 </label>
+                <select id="tool-kev-jump" class="kev-sort-select kev-jump-select" onchange="kevJump(this.value)" aria-label="Aller à un groupe de la liste" data-i18n-attr="aria-label:tools.kevarim_jump_label"></select>
             </div>
             <p class="tool-small" id="tool-kev-sort-note" hidden></p>
             <div id="tool-kev-list" class="kev-list"></div>
@@ -1470,6 +1471,8 @@
     <script src="js/commonWordsData.js"></script>
     <script src="js/commonWordsCore.js"></script>
     <script src="js/talmudLecturesData.js"></script>
+    <script src="js/talmudFallbackData.js"></script>
+    <script src="js/talmudFallbackCore.js"></script>
     <script src="js/michnaLexiconData.js"></script>
     <script src="js/michnaLexiconCore.js"></script>
     <script src="js/app/gemara.js"></script>

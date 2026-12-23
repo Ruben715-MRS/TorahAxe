@@ -317,6 +317,49 @@ function kevSetSort(id) {
     kevRender();
 }
 
+// --- Les groupes de la liste (mois, lettre ou siècle) et le saut vers l'un d'eux ------------------------------------
+function kevRoman(n) {
+    let out = '';
+    [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']].forEach(([v, r]) => { while (n >= v) { out += r; n -= v; } });
+    return out;
+}
+
+// { he, label } : le titre hébreu (mois, lettre) et le titre dans la langue de l'application ; l'un des deux peut manquer.
+function kevGroupTitle(g) {
+    if (g.kind === 'month') return { he: KevarimCore.MONTH_HE[g.month], label: KevarimCore.MONTH_FR[g.month] };
+    if (g.kind === 'letter') return { he: g.letter, label: '' };
+    if (g.kind === 'century') return { he: '', label: t(g.century === 1 ? 'tools.kevarim_century_first' : 'tools.kevarim_century', { r: kevRoman(g.century) }) };
+    if (g.kind === 'bible') return { he: '', label: t('tools.kevarim_group_bible') };
+    if (g.kind === 'bce') return { he: '', label: t('tools.kevarim_group_bce') };
+    return { he: '', label: t('tools.kevarim_group_none_' + kevSort) };
+}
+
+// La seconde liste déroulante : les groupes présents ; choisir l'un d'eux fait défiler jusqu'à son titre.
+function kevRenderJump(groups) {
+    const sel = toolEl('tool-kev-jump');
+    if (!sel) return;
+    toolClear(sel);
+    const first = document.createElement('option');
+    first.value = '';
+    first.textContent = t('tools.kevarim_jump_' + kevSort);
+    sel.appendChild(first);
+    groups.forEach(g => {
+        const title = kevGroupTitle(g);
+        const o = document.createElement('option');
+        o.value = g.key;
+        o.textContent = [title.label, title.he].filter(Boolean).join(' · ') + ' (' + g.entries.length + ')';
+        sel.appendChild(o);
+    });
+    sel.disabled = !groups.length;
+}
+
+function kevJump(key) {
+    const sel = toolEl('tool-kev-jump');
+    const head = Array.from(toolEl('tool-kev-list').querySelectorAll('.kev-group')).find(el => el.dataset.group === key);
+    if (sel) sel.value = '';    // le bouton revient à son intitulé : on peut rechoisir le même groupe
+    if (head) head.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
 function kevRender() {
     if (!kevEntries) return;
     const list = kevFiltered();
@@ -326,7 +369,9 @@ function kevRender() {
     kevRenderViews();
     kevRenderLegend(list);
     kevRenderSort(list);
-    kevRenderList(KevarimCore.sortBy(list, kevSort));
+    const groups = KevarimCore.sections(list, kevSort);
+    kevRenderJump(groups);
+    kevRenderList(groups);
     kevRenderFiche(list);
     kevUpdateMap(list);
 }
@@ -401,29 +446,44 @@ function kevStatusPill(status) {
     return pill;
 }
 
-function kevRenderList(list) {
+function kevRenderList(groups) {
     const host = toolEl('tool-kev-list');
     toolClear(host);
-    if (!list.length) { host.appendChild(kevNode('p', 'tool-small', t('tools.kevarim_none'))); return; }
-    list.forEach(e => {
-        const item = kevNode('button', 'kev-item' + (e.id === kevSelectedId ? ' is-selected' : ''));
-        item.type = 'button';
-        item.setAttribute('aria-pressed', e.id === kevSelectedId ? 'true' : 'false');
-        const names = kevNode('span', 'kev-names');
-        names.appendChild(kevNode('strong', 'kev-fr', e.fr));
-        const he = kevNode('span', 'kev-he', e.he);
-        he.setAttribute('lang', 'he');
-        he.setAttribute('dir', 'rtl');
-        names.appendChild(he);
-        item.appendChild(names);
-        const meta = kevNode('span', 'kev-meta');
-        meta.appendChild(kevStatusPill(e.status));
-        const hl = KevarimCore.hilloulaLabel(e);
-        meta.appendChild(kevNode('span', 'tool-small', (hl ? '🕯️ ' + hl + ' · ' : '') + (e.place ? e.place.name : t('tools.kevarim_unplaced_short'))));
-        item.appendChild(meta);
-        item.onclick = () => kevSelect(e, true);
-        host.appendChild(item);
+    if (!groups.length) { host.appendChild(kevNode('p', 'tool-small', t('tools.kevarim_none'))); return; }
+    groups.forEach(g => {
+        const title = kevGroupTitle(g);
+        const head = kevNode('h4', 'kev-group');
+        head.dataset.group = g.key;
+        if (title.label) head.appendChild(kevNode('span', 'kev-group-label', title.label));
+        if (title.he) {
+            const he = kevNode('span', 'kev-group-he', title.he);
+            he.setAttribute('lang', 'he');
+            he.setAttribute('dir', 'rtl');
+            head.appendChild(he);
+        }
+        host.appendChild(head);
+        g.entries.forEach(e => host.appendChild(kevListItem(e)));
     });
+}
+
+function kevListItem(e) {
+    const item = kevNode('button', 'kev-item' + (e.id === kevSelectedId ? ' is-selected' : ''));
+    item.type = 'button';
+    item.setAttribute('aria-pressed', e.id === kevSelectedId ? 'true' : 'false');
+    const names = kevNode('span', 'kev-names');
+    names.appendChild(kevNode('strong', 'kev-fr', e.fr));
+    const he = kevNode('span', 'kev-he', e.he);
+    he.setAttribute('lang', 'he');
+    he.setAttribute('dir', 'rtl');
+    names.appendChild(he);
+    item.appendChild(names);
+    const meta = kevNode('span', 'kev-meta');
+    meta.appendChild(kevStatusPill(e.status));
+    const hl = KevarimCore.hilloulaLabel(e);
+    meta.appendChild(kevNode('span', 'tool-small', (hl ? '🕯️ ' + hl + ' · ' : '') + (e.place ? e.place.name : t('tools.kevarim_unplaced_short'))));
+    item.appendChild(meta);
+    item.onclick = () => kevSelect(e, true);
+    return item;
 }
 
 function kevSelect(e, fly) {

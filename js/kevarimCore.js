@@ -184,8 +184,12 @@
         return a < b ? -1 : a > b ? 1 : 0;
     }
 
+    // Le classement alphabétique ignore le titre (« Rabbi », « Rav »…) : sans cela, plus de huit maîtres sur dix seraient à la lettre ר.
+    // « רב » seul (l'Amora) est un nom : le titre n'est retiré que s'il est suivi d'un autre mot.
+    function alphaKey(entry) { return hebKey(entry.he).replace(/^(?:רבי|רבנו|רבנ|רב|הרב) +/, ''); }
+
     function byAlpha(a, b) {
-        var k = hebKey(a.he), l = hebKey(b.he);
+        var k = alphaKey(a), l = alphaKey(b);
         return k < l ? -1 : k > l ? 1 : (a.fr < b.fr ? -1 : a.fr > b.fr ? 1 : 0);
     }
 
@@ -193,12 +197,51 @@
         return cmpNullLast(annualKey(a), annualKey(b)) || byAlpha(a, b);
     }
 
+    // Les figures de la Bible ouvrent l'ordre chronologique, qu'une année soit connue ou non (Moïse, David… n'en ont pas dans le tableur).
+    function isBiblical(e) { return e.era === 'biblique' ? 1 : 0; }
+
     // Trie une copie de la liste : mode 'alpha' (alphabet hébreu), 'annual' (année civile juive), 'chrono' (année puis jour de décès).
     function sortBy(entries, mode) {
         var cmp = mode === 'annual' ? byAnnual
-            : mode === 'chrono' ? function (a, b) { return cmpNullLast(deathYear(a), deathYear(b)) || byAnnual(a, b); }
+            : mode === 'chrono' ? function (a, b) { return isBiblical(b) - isBiblical(a) || cmpNullLast(deathYear(a), deathYear(b)) || byAnnual(a, b); }
             : byAlpha;
         return entries.slice().sort(cmp);
+    }
+
+    var MONTH_HE = {
+        Tishri: 'תשרי', Heshvan: 'חשוון', Kislev: 'כסלו', Tevet: 'טבת', Shevat: 'שבט', Adar: 'אדר', AdarI: 'אדר א׳', AdarII: 'אדר ב׳',
+        Nisan: 'ניסן', Iyar: 'אייר', Sivan: 'סיוון', Tamuz: 'תמוז', Av: 'אב', Elul: 'אלול'
+    };
+
+    // Le groupe d'une entrée pour un tri : { key, kind, … }. Mois de la hilloula, première lettre du nom (sans le titre),
+    // ou siècle du décès (les figures de la Bible forment un groupe, en tête) ; 'none' quand la donnée manque.
+    function groupOf(entry, mode) {
+        if (mode === 'annual') {
+            if (annualKey(entry) == null) return { key: 'none', kind: 'none' };
+            var m = entry.hilloula.month === 'AdarI' ? 'Adar' : entry.hilloula.month;
+            return { key: m, kind: 'month', month: m };
+        }
+        if (mode === 'chrono') {
+            if (isBiblical(entry)) return { key: 'bible', kind: 'bible' };
+            var y = deathYear(entry);
+            if (y == null) return { key: 'none', kind: 'none' };
+            if (y < 0) return { key: 'bce', kind: 'bce' };
+            var c = Math.ceil(y / 100);
+            return { key: 'c' + c, kind: 'century', century: c };
+        }
+        var letter = alphaKey(entry).charAt(0);
+        return letter ? { key: letter, kind: 'letter', letter: letter } : { key: 'none', kind: 'none' };
+    }
+
+    // La liste triée et découpée : [{ key, kind, month | letter | century, entries }], dans l'ordre du tri.
+    function sections(entries, mode) {
+        var out = [];
+        sortBy(entries, mode).forEach(function (e) {
+            var g = groupOf(e, mode), last = out[out.length - 1];
+            if (!last || last.key !== g.key) { g.entries = []; out.push(g); last = g; }
+            last.entries.push(e);
+        });
+        return out;
     }
 
     function count(entries, key) {
@@ -424,7 +467,7 @@
     return {
         STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
-        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, deathLabel: deathLabel, count: count, groups: groups, mergeSamePoints: mergeSamePoints, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
+        filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, alphaKey: alphaKey, sections: sections, MONTH_HE: MONTH_HE, deathLabel: deathLabel, count: count, groups: groups, mergeSamePoints: mergeSamePoints, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
         placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels,
         bboxOf: bboxOf, outsideBox: outsideBox
     };
