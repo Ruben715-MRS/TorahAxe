@@ -40,3 +40,20 @@ test('Minha du Chabbat : la lecture de la Torah a sa propre partie', () => {
     const seg = require('../data/siddur/chabbat-mi-ouva-letsion.json').segments[5];
     assert.match(S.stripNiqqud(S.plain(S.parse(seg))), /קודם פתיחת ההיכל/);
 });
+
+test('lundi et jeudi : Vézot haBérakha entre Haazinou et Sim\'hat Torah, Béréchit ensuite ; jamais autrement', () => {
+    [false, true].forEach(israel => {
+        for (let y = 5787; y <= 5810; y++) {
+            for (let f = at(y, 'Tishri', 1); f < at(y + 1, 'Tishri', 1); f++) {
+                const r = T.readingFor(f, israel);
+                if (r.kind !== 'parasha') continue;
+                const h = S.contextFor(f, israel).hebrew;
+                if (h.month === 'Tishri' && h.day > 10 && h.day < 15) assert.ok(r.parasha === 53 || r.parasha === 52, y + ' ' + h.day + ' Tishri');     // 52 : Haazinou tombe entre Kippour et Souccot, et reste à lire
+                if (h.month === 'Tishri' && h.day > 23) assert.ok(r.parasha <= 1, y + ' ' + h.day + ' Tishri');
+                if (h.month !== 'Tishri') assert.notStrictEqual(r.parasha, 53);
+            }
+        }
+    });
+    const thirteen = at(5788, 'Tishri', 13);
+    assert.deepStrictEqual(ref(T.aliyot(T.readingFor(thirteen, false), weekday, extra)[0]).slice(0, 3), [5, 33, 1]);
+});

@@ -13,11 +13,14 @@
     'use strict';
 
     // La paracha du prochain Chabbat ordinaire à partir du jour `fixed` (les Chabbats de fête n'en ont pas) : son indice, ou null.
+    // Après Haazinou et jusqu'à Sim'hat Torah, c'est Vézot haBérakha (53), lue à la fête et que le calendrier des Chabbats ne donne pas.
     function nextParasha(fixed, israel) {
         var shabbat = fixed + ((6 - S.contextFor(fixed, israel).weekday + 7) % 7);
         for (var k = 0; k < 5; k++) {
             var p = Sedra.parashaOfShabbat(shabbat + 7 * k, israel);
-            if (p && p.length) return p[0];
+            if (!p || !p.length) continue;
+            var h = S.contextFor(fixed, israel).hebrew;
+            return p[0] === 0 && h.month === 'Tishri' && h.day < (israel ? 22 : 23) ? 53 : p[0];
         }
         return null;
     }
@@ -73,13 +76,9 @@
         return { kind: 'shabbat', shabbat: true, parashot: list, parasha: list[0], rc: !!S.contextFor(fixed, israel, opts).flags.rc };
     }
 
-    // Minha du Chabbat `fixed` : trois montées du début de la paracha suivante. Entre Haazinou et Sim'hat Torah, c'est Vézot haBérakha (53), que le calendrier
-    // des Chabbats ne donne pas.
+    // Minha du Chabbat `fixed` : trois montées du début de la paracha suivante.
     function minhaReading(fixed, israel) {
-        var h = S.contextFor(fixed, israel).hebrew;
-        var last = h.month === 'Tishri' && h.day < (israel ? 22 : 23);
         var p = nextParasha(fixed + 1, israel);
-        if (last && p === 0) p = 53;
         return p === null ? { kind: 'none' } : { kind: 'shabbatMinha', parasha: p };
     }
 
