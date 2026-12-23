@@ -190,13 +190,33 @@ const TF_HEAD_BOX = [
     ['path', { d: 'M170 90L156 60M170 90l-5-32M170 90l5-32M170 90l14-30', class: 'tf-shin-line' }],
     ['path', { d: 'M154 60h4M163 58h4M173 58h4M182 60h4', class: 'tf-shin-line tf-shin-head' }],
 ];
+// La téfila vue de trois quarts : la base (titoura) posée en (x, y), le boîtier de côté s au-dessus.
+function tfBoxShapes(x, y, s, angle) {
+    const l = x - s / 2, top = y - 5 - s, d = Math.round(s / 4);
+    return ['g', { transform: 'rotate(' + angle + ' ' + x + ' ' + (y - s / 2) + ')' }, [
+        ['rect', { x: x - s * 0.74, y: y - 6, width: s * 1.48, height: 7, rx: 1.5, class: 'tf-box' }],
+        ['path', { d: 'M' + l + ' ' + top + 'l' + d + ' ' + -d + 'h' + s + 'l' + -d + ' ' + d + 'z', class: 'tf-box-side' }],
+        ['path', { d: 'M' + (l + s) + ' ' + top + 'l' + d + ' ' + -d + 'v' + s + 'l' + -d + ' ' + d + 'z', class: 'tf-box-side' }],
+        ['rect', { x: l, y: top, width: s, height: s, rx: 1, class: 'tf-box' }]
+    ]];
+}
+// Le bras gauche vu par celui qui met les téfilines (le corps à droite), manche relevée. Commun au placement et au serrage.
+const TF_ARM = [
+    ['path', { d: 'M150 0C176 4 204 12 214 34V184H172C170 130 164 76 154 40Z', class: 'tf-shirt' }],
+    ['path', { d: 'M106 30C100 54 96 70 99 92C101 110 108 120 108 132C106 146 103 154 106 166C108 174 110 178 112 184H142C144 168 150 156 148 142C147 134 143 130 145 124C152 112 159 100 158 82C157 62 154 50 154 30Z', class: 'tf-skin' }],
+    ['path', { d: 'M147 44C154 66 154 92 142 118C146 104 148 70 141 44Z', class: 'tf-shade' }],
+    ['path', { d: 'M110 130c9 5 22 5 32-1', class: 'tf-crease' }],
+    ['path', { d: 'M100 0H156L158 28C140 34 118 34 101 28Z', class: 'tf-shirt' }],
+    ['path', { d: 'M98 25C118 33 142 33 160 25L161 38C142 46 118 46 99 38Z', class: 'tf-shirt' }],
+    ['path', { d: 'M104 34c16 5 34 5 50 0', class: 'tf-shirt-line' }]
+];
 const TF_ART = {
     parts: { label: 'Les deux téfilines : le boîtier, sa base, le passage de la lanière, la lettre chin', viewBox: '0 0 240 150', shapes: [
         // Le bras (à gauche) : un boîtier lisse. La tête (à droite) : la lettre ש sur le côté, quatre compartiments.
         ['path', { d: 'M110 99c10 0 16 10 16 22v26', class: 'tf-strap' }],
         ...TF_ARM_BOX,
         ['circle', { cx: 100, cy: 110, r: 4, class: 'tf-knot' }],
-        ['path', { d: 'M152 100c-8 8-10 22-8 46M160 100c-2 10 0 30 4 46', class: 'tf-strap' }],
+        ['path', { d: 'M152 100c-6 6-9 14-8 30M162 100c-2 8 0 20 3 30', class: 'tf-strap' }],
         ...TF_HEAD_BOX,
         ['text', { x: 4, y: 14, class: 'tf-label' }, 'le boîtier (bayit)'],
         ['path', { d: 'M30 18l14 26', class: 'tf-arrow' }],
@@ -215,23 +235,21 @@ const TF_ART = {
         ['path', { d: 'M222 102l-20-36', class: 'tf-arrow' }],
         ['text', { x: 236, y: 147, class: 'tf-label tf-label-ok', 'text-anchor': 'end' }, 'tête : 4 parties']
     ] },
-    tighten: { label: 'La bénédiction, puis on serre la lanière de l\'autre main, sans bouger le boîtier', shapes: [
-        ['rect', { x: 92, y: 8, width: 52, height: 90, rx: 24, class: 'tf-skin' }],
-        ['rect', { x: 96, y: 92, width: 44, height: 44, rx: 18, class: 'tf-skin' }],
-        ['path', { d: 'M93 84c16 6 34 6 50 0', class: 'tf-strap' }],
-        ['g', { transform: 'rotate(14 120 72)' }, [
-            ['rect', { x: 109, y: 60, width: 22, height: 22, rx: 2, class: 'tf-box' }],
-            ['rect', { x: 105, y: 80, width: 30, height: 5, rx: 1, class: 'tf-box' }]
-        ]],
-        ['circle', { cx: 140, cy: 84, r: 3.6, class: 'tf-knot' }],
-        ['path', { d: 'M141 86c8 10 12 22 14 36', class: 'tf-strap' }],
-        ['rect', { x: 146, y: 112, width: 22, height: 20, rx: 7, class: 'tf-skin' }],
-        ['path', { d: 'M180 88v34M175 116l5 7 5-7', class: 'tf-arrow' }],
-        ['text', { x: 4, y: 58, class: 'tf-label' }, '1. la bénédiction'],
-        ['text', { x: 4, y: 72, class: 'tf-label' }, '2. on tire la'],
-        ['text', { x: 4, y: 83, class: 'tf-label' }, 'lanière vers le bas'],
-        ['text', { x: 4, y: 118, class: 'tf-label tf-label-ok' }, 'le boîtier'],
-        ['text', { x: 4, y: 129, class: 'tf-label tf-label-ok' }, 'ne bouge pas']
+    tighten: { label: 'La bénédiction, puis on serre la lanière de l\'autre main, sans bouger le boîtier', viewBox: '0 0 220 184', shapes: [
+        ...TF_ARM,
+        ['path', { d: 'M103 112C117 122 140 122 156 108', class: 'tf-strap' }],
+        tfBoxShapes(131, 116, 20, 14),
+        ['path', { d: 'M152 112C166 120 170 136 172 150', class: 'tf-strap' }],
+        // La main droite, qui pince la lanière et la tire : le poignet et sa manche viennent du bas à droite.
+        ['path', { d: 'M214 156L190 146C184 142 178 141 170 144C164 146 164 153 170 154L178 156C172 158 168 164 172 167C170 172 174 176 179 174C180 179 186 180 192 178L214 180Z', class: 'tf-skin' }],
+        ['path', { d: 'M178 156c5 0 9 1 12 3M172 167c6-1 11 0 15 2M179 174c4-1 8 0 11 1', class: 'tf-crease' }],
+        ['path', { d: 'M206 150L220 150V184H204Z', class: 'tf-shirt' }],
+        ['path', { d: 'M190 108v24M184 126l6 8 6-8', class: 'tf-arrow' }],
+        ['text', { x: 4, y: 54, class: 'tf-label' }, '1. la bénédiction'],
+        ['text', { x: 4, y: 76, class: 'tf-label' }, '2. on tire la'],
+        ['text', { x: 4, y: 88, class: 'tf-label' }, 'lanière'],
+        ['text', { x: 4, y: 140, class: 'tf-label tf-label-ok' }, 'le boîtier'],
+        ['text', { x: 4, y: 152, class: 'tf-label tf-label-ok' }, 'ne bouge pas']
     ] },
     bag: { label: 'L\'étui de velours et les deux téfilines : la téfila du bras sort la première, puis celle de la tête', viewBox: '0 0 200 148', shapes: [
         // L'étui brodé, derrière.
@@ -247,103 +265,114 @@ const TF_ART = {
         ['text', { x: 141, y: 144, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '1. le bras'],
         ['text', { x: 47, y: 144, class: 'tf-label', 'text-anchor': 'middle' }, '2. la tête']
     ] },
-    arm: { label: 'Le bras : le boîtier sur la moitié basse du biceps, incliné vers le cœur', shapes: [
-        ['path', { d: 'M162 6v128', class: 'tf-body-edge' }],
-        ['path', { d: 'M182 50c-6-7-16-1-10 7l10 9 10-9c6-8-4-14-10-7z', class: 'tf-heart' }],
-        ['rect', { x: 92, y: 8, width: 52, height: 90, rx: 24, class: 'tf-skin' }],
-        ['rect', { x: 96, y: 92, width: 44, height: 44, rx: 18, class: 'tf-skin' }],
-        ['rect', { x: 88, y: 53, width: 60, height: 41, rx: 6, class: 'tf-zone' }],
-        ['path', { d: 'M84 52h68', class: 'tf-guide' }],
-        ['path', { d: 'M93 84c16 6 34 6 50 0', class: 'tf-strap' }],
-        ['g', { transform: 'rotate(14 120 72)' }, [
-            ['rect', { x: 109, y: 60, width: 22, height: 22, rx: 2, class: 'tf-box' }],
-            ['rect', { x: 105, y: 80, width: 30, height: 5, rx: 1, class: 'tf-box' }]
-        ]],
-        ['circle', { cx: 140, cy: 84, r: 3.6, class: 'tf-knot' }],
-        ['path', { d: 'M146 70l20-6', class: 'tf-arrow' }],
-        ['text', { x: 4, y: 28, class: 'tf-label' }, 'moitié haute'],
-        ['text', { x: 4, y: 39, class: 'tf-label tf-label-no' }, 'pas ici'],
-        ['text', { x: 4, y: 70, class: 'tf-label' }, 'moitié basse'],
-        ['text', { x: 4, y: 81, class: 'tf-label tf-label-ok' }, 'ici'],
-        ['text', { x: 4, y: 118, class: 'tf-label' }, 'coude'],
-        ['text', { x: 170, y: 82, class: 'tf-label' }, 'cœur']
+    arm: { label: 'Le bras : le boîtier sur la moitié basse du biceps, incliné vers le cœur', viewBox: '0 0 220 184', shapes: [
+        ...TF_ARM,
+        ['path', { d: 'M94 82h68', class: 'tf-guide' }],
+        ['rect', { x: 100, y: 85, width: 58, height: 36, rx: 6, class: 'tf-zone' }],
+        ['path', { d: 'M103 112C117 122 140 122 156 108', class: 'tf-strap' }],
+        tfBoxShapes(131, 116, 20, 14),
+        ['path', { d: 'M148 118l8-4 2 7', class: 'tf-strap tf-strap-thin' }],
+        ['path', { d: 'M149 96L178 74', class: 'tf-arrow' }],
+        ['path', { d: 'M190 74c-16-10-13-22-5-22 3 0 5 2 5 4 0-2 2-4 5-4 8 0 11 12-5 22z', class: 'tf-heart' }],
+        ['text', { x: 190, y: 88, class: 'tf-label', 'text-anchor': 'middle' }, 'cœur'],
+        ['text', { x: 4, y: 56, class: 'tf-label' }, 'moitié haute'],
+        ['text', { x: 4, y: 68, class: 'tf-label tf-label-no' }, 'pas ici'],
+        ['text', { x: 4, y: 100, class: 'tf-label' }, 'moitié basse'],
+        ['text', { x: 4, y: 112, class: 'tf-label tf-label-ok' }, 'ici'],
+        ['text', { x: 4, y: 136, class: 'tf-label' }, 'pli du coude'],
+        ['path', { d: 'M70 133h34', class: 'tf-lead' }]
     ] },
-    wrap: { label: 'Les sept tours de la lanière autour de l\'avant-bras', shapes: [
-        ['path', { d: 'M14 46c40-6 120-4 172 6v30c-52 8-132 10-172 4z', class: 'tf-skin' }],
+    wrap: { label: 'Les sept tours de la lanière autour de l\'avant-bras, entre le coude et le poignet', viewBox: '0 0 260 150', shapes: [
+        // Le bas du haut du bras, l'avant-bras, puis la main.
+        ['path', { d: 'M6 14C16 8 30 8 38 14C40 30 44 40 56 42C50 60 46 90 52 106C40 112 24 110 16 100C10 70 8 40 6 14Z', class: 'tf-skin' }],
+        ['path', { d: 'M30 46C70 30 130 52 188 62C200 58 210 54 222 58L250 64C256 66 255 72 249 72L228 71L252 76C258 78 256 84 250 83L228 80L247 86C252 89 249 94 243 92L222 88L232 94C235 98 230 101 225 98C214 92 200 92 188 88C130 92 80 116 30 104C16 90 16 62 30 46Z', class: 'tf-skin' }],
+        ['path', { d: 'M196 64C206 66 214 74 232 62C238 58 242 64 236 68C226 76 216 80 204 76', class: 'tf-skin' }],
+        ['path', { d: 'M34 98C80 108 130 86 186 84C130 96 82 114 34 104Z', class: 'tf-shade' }],
         // La lanière qui descend du haut du bras et passe le coude : elle ne fait pas partie des sept tours.
-        ['path', { d: 'M8 36c14 4 22 14 26 26s0 22-10 26', class: 'tf-strap tf-strap-free' }],
-        ['path', { d: 'M48 42l-6 46M66 42l-6 46M84 42l-6 46M102 42l-6 46M120 43l-6 46M138 45l-6 45M156 47l-6 43', class: 'tf-strap' }],
-        ['text', { x: 4, y: 104, class: 'tf-label tf-label-free' }, 'ne compte pas'],
-        ['text', { x: 100, y: 126, class: 'tf-label', 'text-anchor': 'middle' }, '7 tours, entre le coude et le poignet'],
-        ['text', { x: 14, y: 30, class: 'tf-label' }, 'coude'],
-        ['text', { x: 186, y: 30, class: 'tf-label', 'text-anchor': 'end' }, 'poignet']
+        ['path', { d: 'M10 36C30 40 46 56 46 72S38 96 30 102', class: 'tf-strap tf-strap-free' }],
+        ['path', { d: 'M65 40.3C69 63.8 64 90.5 57 107.3M83 41.5C87 64.3 82 90.3 75 106.6M101 44.0C105 65.1 100 89.2 93 104.3M119 47.5C123 66.2 118 87.6 111 101.0M137 51.4C141 67.5 136 85.8 129 97.3M155 55.4C159 68.8 154 84.1 147 93.7M173 59.2C177 70.2 172 82.8 165 90.6', class: 'tf-strap' }],
+        ['text', { x: 65, y: 33.3, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '1'],
+        ['text', { x: 83, y: 34.5, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '2'],
+        ['text', { x: 101, y: 37.0, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '3'],
+        ['text', { x: 119, y: 40.5, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '4'],
+        ['text', { x: 137, y: 44.4, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '5'],
+        ['text', { x: 155, y: 48.4, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '6'],
+        ['text', { x: 173, y: 52.2, class: 'tf-label tf-label-ok', 'text-anchor': 'middle' }, '7'],
+        ['text', { x: 4, y: 130, class: 'tf-label tf-label-free' }, 'ne compte pas'],
+        ['path', { d: 'M30 120l6-18', class: 'tf-lead' }],
+        ['text', { x: 92, y: 130, class: 'tf-label' }, 'coude → poignet : 7 tours']
     ] },
-    head: { label: 'La tête : le boîtier au-dessus de la racine des cheveux, centré entre les yeux', shapes: [
-        ['g', { transform: 'translate(24 0)' }, [
-            ['ellipse', { cx: 100, cy: 82, rx: 44, ry: 54, class: 'tf-skin' }],
-            ['path', { d: 'M56 76c-4-40 16-60 44-60s48 20 44 60c-8-18-22-28-44-28s-36 10-44 28z', class: 'tf-hair' }],
-            ['rect', { x: 84, y: 16, width: 32, height: 32, class: 'tf-zone' }],
-            ['path', { d: 'M58 72c10-16 24-24 42-24s32 8 42 24', class: 'tf-guide' }],
-            ['path', { d: 'M100 6v132', class: 'tf-guide' }],
-            ['path', { d: 'M57 44c20-6 66-6 86 0', class: 'tf-strap' }],
-            ['rect', { x: 89, y: 22, width: 22, height: 20, rx: 2, class: 'tf-box' }],
-            ['rect', { x: 86, y: 40, width: 28, height: 5, rx: 1, class: 'tf-box' }],
-            ['ellipse', { cx: 84, cy: 88, rx: 6, ry: 3, class: 'tf-eye' }],
-            ['ellipse', { cx: 116, cy: 88, rx: 6, ry: 3, class: 'tf-eye' }],
-            ['path', { d: 'M100 92v16h-5', class: 'tf-line' }]
-        ]],
-        ['path', { d: 'M54 66l30-2', class: 'tf-arrow' }],
-        ['text', { x: 4, y: 62, class: 'tf-label' }, 'racine des'],
-        ['text', { x: 4, y: 73, class: 'tf-label' }, 'cheveux'],
-        ['text', { x: 4, y: 22, class: 'tf-label tf-label-ok' }, 'boîtier ici'],
-        ['text', { x: 4, y: 132, class: 'tf-label' }, 'axe du nez'],
-        ['path', { d: 'M58 128l60-6', class: 'tf-arrow' }]
+    head: { label: 'La tête : le boîtier au-dessus de la racine des cheveux, centré entre les yeux', viewBox: '0 0 240 190', shapes: [
+        ['path', { d: 'M62 190C66 164 92 158 118 156L118 140H162V156C188 158 214 164 218 190Z', class: 'tf-shirt' }],
+        ['path', { d: 'M121 130V158C130 170 150 170 159 158V130Z', class: 'tf-skin' }],
+        ['ellipse', { cx: 93, cy: 96, rx: 8, ry: 13, class: 'tf-skin' }],
+        ['ellipse', { cx: 187, cy: 96, rx: 8, ry: 13, class: 'tf-skin' }],
+        ['path', { d: 'M96 78C96 36 114 22 140 22S184 36 184 78C184 104 180 122 166 138C158 147 150 151 140 151S122 147 114 138C100 122 96 104 96 78Z', class: 'tf-skin' }],
+        ['path', { d: 'M94 90C86 40 106 16 140 16S194 40 186 90C182 78 182 66 178 58C170 46 158 42 140 42S110 46 102 58C98 66 98 78 94 90Z', class: 'tf-hair' }],
+        ['rect', { x: 122, y: 14, width: 36, height: 30, rx: 4, class: 'tf-zone' }],
+        ['path', { d: 'M110 84q10-6 21-1M149 83q11-5 21 1', class: 'tf-brow' }],
+        ['path', { d: 'M112 94q9-7 18 0q-9 6-18 0zM150 94q9-7 18 0q-9 6-18 0z', class: 'tf-eyewhite' }],
+        ['circle', { cx: 121, cy: 94, r: 3, class: 'tf-eye' }],
+        ['circle', { cx: 159, cy: 94, r: 3, class: 'tf-eye' }],
+        ['path', { d: 'M140 92C139 104 134 112 134 115Q140 120 147 115', class: 'tf-crease' }],
+        ['path', { d: 'M127 130Q140 138 153 130', class: 'tf-crease' }],
+        ['path', { d: 'M100 56C112 40 126 36 140 36S168 40 180 56', class: 'tf-strap' }],
+        ['path', { d: 'M101 60C92 100 98 140 104 188M179 60C188 100 182 140 176 188', class: 'tf-strap' }],
+        tfBoxShapes(138, 39, 22, 0),
+        ['path', { d: 'M140 46v34', class: 'tf-guide' }],
+        ['text', { x: 4, y: 20, class: 'tf-label tf-label-ok' }, 'boîtier ici'],
+        ['path', { d: 'M56 18h62', class: 'tf-lead' }],
+        ['text', { x: 4, y: 48, class: 'tf-label' }, 'racine des'],
+        ['text', { x: 4, y: 60, class: 'tf-label' }, 'cheveux'],
+        ['path', { d: 'M50 50L113 46', class: 'tf-lead' }],
+        ['text', { x: 4, y: 92, class: 'tf-label' }, 'centré'],
+        ['text', { x: 4, y: 104, class: 'tf-label' }, 'entre les yeux'],
+        ['path', { d: 'M72 92C90 74 120 76 136 76', class: 'tf-lead' }]
     ] },
-    back: { label: 'Derrière la tête : le nœud au centre, sur la base du crâne', shapes: [
-        ['rect', { x: 100, y: 96, width: 40, height: 42, rx: 8, class: 'tf-skin' }],
-        ['circle', { cx: 120, cy: 60, r: 46, class: 'tf-hair' }],
-        ['path', { d: 'M75 52c20 8 70 8 90 0', class: 'tf-strap' }],
-        ['path', { d: 'M76 54c10 18 28 34 40 42M164 54c-10 18-28 34-40 42', class: 'tf-strap' }],
-        ['path', { d: 'M110 94h20v10h-6v-4h-14z', class: 'tf-box' }],
-        ['path', { d: 'M116 104c-8 12-20 22-34 30M124 104c8 12 20 22 34 30', class: 'tf-strap' }],
-        ['path', { d: 'M120 8v130', class: 'tf-guide' }],
-        ['text', { x: 4, y: 90, class: 'tf-label' }, 'nœud : base'],
-        ['text', { x: 4, y: 101, class: 'tf-label' }, 'du crâne'],
-        ['path', { d: 'M58 96l48 2', class: 'tf-arrow' }],
-        ['text', { x: 4, y: 128, class: 'tf-label tf-label-no' }, 'pas sur le cou']
+    back: { label: 'Derrière la tête : le nœud au centre, sur la base du crâne', viewBox: '0 0 240 190', shapes: [
+        ['path', { d: 'M62 190C66 158 92 150 118 148H162C188 150 214 158 218 190Z', class: 'tf-shirt' }],
+        ['path', { d: 'M116 100C118 126 116 140 112 154C126 164 154 164 168 154C164 140 162 126 164 100Z', class: 'tf-skin' }],
+        ['ellipse', { cx: 93, cy: 80, rx: 8, ry: 13, class: 'tf-skin' }],
+        ['ellipse', { cx: 187, cy: 80, rx: 8, ry: 13, class: 'tf-skin' }],
+        ['path', { d: 'M94 72C94 30 114 14 140 14S186 30 186 72C186 100 176 118 160 126Q150 122 140 130Q130 122 120 126C104 118 94 100 94 72Z', class: 'tf-hair' }],
+        ['path', { d: 'M97 60C118 74 162 74 183 60', class: 'tf-strap' }],
+        ['path', { d: 'M97 62C108 86 122 102 134 112M183 62C172 86 158 102 146 112', class: 'tf-strap' }],
+        ['path', { d: 'M135 122C126 140 110 160 104 188M145 122C154 140 170 160 176 188', class: 'tf-strap' }],
+        ['rect', { x: 130, y: 105, width: 20, height: 19, rx: 4, class: 'tf-knot' }],
+        ['path', { d: 'M134 111h12v9', class: 'tf-knot-line' }],
+        ['path', { d: 'M140 130v22', class: 'tf-crease' }],
+        ['text', { x: 4, y: 106, class: 'tf-label tf-label-ok' }, 'nœud : base'],
+        ['text', { x: 4, y: 118, class: 'tf-label tf-label-ok' }, 'du crâne'],
+        ['path', { d: 'M66 112h62', class: 'tf-lead' }],
+        ['text', { x: 4, y: 140, class: 'tf-label' }, 'creux de'],
+        ['text', { x: 4, y: 152, class: 'tf-label' }, 'la nuque'],
+        ['path', { d: 'M54 142L136 140', class: 'tf-lead' }],
+        ['text', { x: 4, y: 170, class: 'tf-label tf-label-no' }, 'pas sur le cou']
     ] },
-    hand: { label: 'La main : deux tours sur la phalange près de la main, un sur celle du milieu, puis le tour de la paume', viewBox: '0 0 240 150', shapes: [
+    hand: { label: 'La main : deux tours sur la phalange près de la main, un sur celle du milieu, puis le tour de la paume', viewBox: '0 0 260 190', shapes: [
         // À gauche, le majeur de près ; à droite, la main gauche vue du dos (le pouce à droite), la lanière venue du poignet.
-        ['rect', { x: 20, y: 8, width: 30, height: 116, rx: 14, class: 'tf-skin' }],
-        ['path', { d: 'M24 44h22M24 80h22', class: 'tf-line' }],
-        ['path', { d: 'M17 62h36', class: 'tf-strap' }],
-        ['path', { d: 'M17 96h36M17 108h36', class: 'tf-strap' }],
-        ['text', { x: 58, y: 58, class: 'tf-label' }, 'phalange'],
-        ['text', { x: 58, y: 69, class: 'tf-label' }, 'du milieu :'],
-        ['text', { x: 58, y: 80, class: 'tf-label tf-label-ok' }, '1 tour'],
-        ['text', { x: 58, y: 98, class: 'tf-label' }, 'près de la'],
-        ['text', { x: 58, y: 109, class: 'tf-label' }, 'main :'],
-        ['text', { x: 58, y: 120, class: 'tf-label tf-label-ok' }, '2 tours'],
-        ['text', { x: 35, y: 142, class: 'tf-label', 'text-anchor': 'middle' }, 'le majeur'],
-        ['path', { d: 'M122 4v140', class: 'tf-body-edge' }],
-        ['rect', { x: 148, y: 112, width: 38, height: 36, rx: 6, class: 'tf-skin' }],
-        ['rect', { x: 200, y: 76, width: 11, height: 40, rx: 5.5, transform: 'rotate(18 205 114)', class: 'tf-skin' }],
-        ['rect', { x: 139, y: 66, width: 60, height: 56, rx: 16, class: 'tf-skin' }],
-        ['rect', { x: 141, y: 40, width: 10, height: 34, rx: 5, class: 'tf-skin' }],
-        ['rect', { x: 153, y: 24, width: 12, height: 48, rx: 6, class: 'tf-skin' }],
-        ['rect', { x: 167, y: 18, width: 13, height: 54, rx: 6.5, class: 'tf-skin' }],
-        ['rect', { x: 182, y: 32, width: 12, height: 42, rx: 6, class: 'tf-skin' }],
-        ['path', { d: 'M158 148c2-30 8-54 15-76', class: 'tf-strap' }],
-        ['path', { d: 'M164 46h19M164 60h19M164 66h19', class: 'tf-strap' }],
-        ['path', { d: 'M137 94h64M137 102h64', class: 'tf-strap' }],
-        ['text', { x: 238, y: 14, class: 'tf-label', 'text-anchor': 'end' }, 'tour de'],
-        ['text', { x: 238, y: 25, class: 'tf-label', 'text-anchor': 'end' }, 'la paume'],
-        ['path', { d: 'M226 30l-24 60', class: 'tf-arrow' }]
-    ] },
-    siddur: { label: 'Le Siddour', shapes: [
-        ['path', { d: 'M100 30c-20-10-44-10-64-4v88c20-6 44-6 64 4 20-10 44-10 64-4V26c-20-6-44-6-64 4z', class: 'tf-bag' }],
-        ['path', { d: 'M100 30v88', class: 'tf-line' }],
-        ['path', { d: 'M50 46h38M50 58h38M50 70h30M112 46h38M112 58h38M120 70h30', class: 'tf-line' }]
+        ['path', { d: 'M16 164C18 140 18 120 17 104C14 94 16 88 18 82C17 70 17 60 19 52C16 44 18 38 20 32C20 14 25 6 33 6S46 14 46 32C48 38 50 44 47 52C49 60 49 70 48 82C50 88 52 94 49 104C48 120 48 140 50 164Z', class: 'tf-skin' }],
+        ['path', { d: 'M27 12q6-4 12 0v13q-6 3-12 0z', class: 'tf-nail' }],
+        ['path', { d: 'M21 45q12 4 24 0M24 49q9 3 18 0M19 95q14 5 28 0M22 100q11 3 22 0', class: 'tf-crease' }],
+        ['path', { d: 'M17 70Q33 75 48 70', class: 'tf-strap' }],
+        ['path', { d: 'M17 120Q33 125 49 120M17 134Q33 139 49 134', class: 'tf-strap' }],
+        ['text', { x: 56, y: 66, class: 'tf-label' }, 'phalange'],
+        ['text', { x: 56, y: 78, class: 'tf-label' }, 'du milieu :'],
+        ['text', { x: 56, y: 90, class: 'tf-label tf-label-ok' }, '1 tour'],
+        ['text', { x: 56, y: 118, class: 'tf-label' }, 'près de la'],
+        ['text', { x: 56, y: 130, class: 'tf-label' }, 'main :'],
+        ['text', { x: 56, y: 142, class: 'tf-label tf-label-ok' }, '2 tours'],
+        ['text', { x: 33, y: 182, class: 'tf-label', 'text-anchor': 'middle' }, 'le majeur'],
+        ['path', { d: 'M118 8v174', class: 'tf-body-edge' }],
+        ['path', { d: 'M156 190L157 160C148 148 142 132 141 116L134 70C132 62 143 59 146 67L155 100L152 46C151 37 164 36 165 45L170 96L171 30C171 20 185 20 185 30L186 96L192 44C193 35 206 37 205 46L201 112C207 118 214 112 222 98C228 90 238 96 233 105C224 122 214 140 200 152C196 156 194 160 194 166L196 190Z', class: 'tf-skin' }],
+        ['path', { d: 'M174 23h8v9h-8zM155 40h7v8h-7zM195 39h7v8h-7zM137 66l7-2 2 7-7 2z', class: 'tf-nail' }],
+        ['path', { d: 'M172 100q6-3 12 0M156 103q5-2 11 0M188 102q5-2 11 0', class: 'tf-crease' }],
+        ['path', { d: 'M172 190C170 160 176 130 178 100', class: 'tf-strap' }],
+        ['path', { d: 'M171 52q7 3 14 0M171 76q7 3 15 0M171 86q7 3 15 0', class: 'tf-strap tf-strap-thin' }],
+        ['path', { d: 'M143 122Q172 134 204 122M147 136Q173 146 198 136', class: 'tf-strap' }],
+        ['text', { x: 258, y: 62, class: 'tf-label', 'text-anchor': 'end' }, 'tour de'],
+        ['text', { x: 258, y: 74, class: 'tf-label', 'text-anchor': 'end' }, 'la paume'],
+        ['path', { d: 'M236 80L204 122', class: 'tf-lead' }]
     ] }
 };
 function tfShapes(parent, shapes) {
@@ -352,7 +381,23 @@ function tfShapes(parent, shapes) {
         else parent.appendChild(tfSvg(tag, attrs, inner));
     });
 }
+// Le livre ouvert sur Kadech li (Exode 13:1-10) : la page de droite d'abord, comme en hébreu.
+function tfBook() {
+    const book = tfEl('figure', 'tf-book');
+    const pages = tfEl('div', 'tf-book-pages');
+    pages.dir = 'rtl'; pages.lang = 'he';
+    [TefilinCore.KADECH.slice(0, 5), TefilinCore.KADECH.slice(5)].forEach((verses, i) => {
+        const page = tfEl('div', 'tf-book-page');
+        if (!i) page.appendChild(tfEl('p', 'tf-book-title', 'קַדֶּשׁ לִי'));
+        page.appendChild(tfEl('p', 'tf-book-text', verses.join(' ')));
+        pages.appendChild(page);
+    });
+    book.appendChild(pages);
+    book.appendChild(tfEl('figcaption', 'tf-book-ref', 'Kadech li · Exode 13:1-10'));
+    return book;
+}
 function tfArt(id) {
+    if (id === 'siddur') return tfBook();
     const art = TF_ART[id];
     if (!art) return null;
     const svg = tfSvg('svg', { viewBox: art.viewBox || '0 0 200 140', class: 'tf-art', role: 'img', 'aria-label': art.label });

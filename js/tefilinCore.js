@@ -176,6 +176,20 @@
         return list;
     }
 
+    // Kadech li (Exode 13:1-10), lu après la pose : le texte de data/tanakh/exode.json sans les te'amim (vérifié par tests/tefilin.test.js).
+    var KADECH = [
+        'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה לֵּאמֹר׃',
+        'קַדֶּשׁ־לִי כָל־בְּכוֹר פֶּטֶר כָּל־רֶחֶם בִּבְנֵי יִשְׂרָאֵל בָּאָדָם וּבַבְּהֵמָה לִי הוּא׃',
+        'וַיֹּאמֶר מֹשֶׁה אֶל־הָעָם זָכוֹר אֶת־הַיּוֹם הַזֶּה אֲשֶׁר יְצָאתֶם מִמִּצְרַיִם מִבֵּית עֲבָדִים כִּי בְּחֹזֶק יָד הוֹצִיא יְהֹוָה אֶתְכֶם מִזֶּה וְלֹא יֵאָכֵל חָמֵץ׃',
+        'הַיּוֹם אַתֶּם יֹצְאִים בְּחֹדֶשׁ הָאָבִיב׃',
+        'וְהָיָה כִי־יְבִיאֲךָ יְהוָה אֶל־אֶרֶץ הַכְּנַעֲנִי וְהַחִתִּי וְהָאֱמֹרִי וְהַחִוִּי וְהַיְבוּסִי אֲשֶׁר נִשְׁבַּע לַאֲבֹתֶיךָ לָתֶת לָךְ אֶרֶץ זָבַת חָלָב וּדְבָשׁ וְעָבַדְתָּ אֶת־הָעֲבֹדָה הַזֹּאת בַּחֹדֶשׁ הַזֶּה׃',
+        'שִׁבְעַת יָמִים תֹּאכַל מַצֹּת וּבַיּוֹם הַשְּׁבִיעִי חַג לַיהוָה׃',
+        'מַצּוֹת יֵאָכֵל אֵת שִׁבְעַת הַיָּמִים וְלֹא־יֵרָאֶה לְךָ חָמֵץ וְלֹא־יֵרָאֶה לְךָ שְׂאֹר בְּכָל־גְּבֻלֶךָ׃',
+        'וְהִגַּדְתָּ לְבִנְךָ בַּיּוֹם הַהוּא לֵאמֹר בַּעֲבוּר זֶה עָשָׂה יְהוָה לִי בְּצֵאתִי מִמִּצְרָיִם׃',
+        'וְהָיָה לְךָ לְאוֹת עַל־יָדְךָ וּלְזִכָּרוֹן בֵּין עֵינֶיךָ לְמַעַן תִּהְיֶה תּוֹרַת יְהוָה בְּפִיךָ כִּי בְּיָד חֲזָקָה הוֹצִאֲךָ יְהֹוָה מִמִּצְרָיִם׃',
+        'וְשָׁמַרְתָּ אֶת־הַחֻקָּה הַזֹּאת לְמוֹעֲדָהּ מִיָּמִים יָמִימָה׃'
+    ];
+
     // Les halakhot : des questions courtes, une réponse par ligne. Séfarade : le texte fourni par Ruben (décembre 2026), d'après Maran (Choulhan Aroukh,
     // Ora'h 'Haïm 25 à 45), Rav Ovadia Yossef (Yabia Omer, Yé'havé Da'at, Halikhot Olam), le Ben Ich 'Haï, le Kaf Ha'Haïm et l'Or Létsion.
     // Les boîtiers (texte fourni par Ruben, d'après le Choulhan Aroukh, Ora'h 'Haïm 32:40-42 et le Beit Yossef) : communs à tous les rites.
@@ -352,7 +366,7 @@
     }
 
     return {
-        RITES: RITES, SIDDUR_SECTION: SIDDUR_SECTION, SIDDUR_SECTIONS: SIDDUR_SECTIONS, BLESSINGS: BLESSINGS, MIRROR_DEFAULT: MIRROR_DEFAULT,
+        RITES: RITES, SIDDUR_SECTION: SIDDUR_SECTION, SIDDUR_SECTIONS: SIDDUR_SECTIONS, KADECH: KADECH, BLESSINGS: BLESSINGS, MIRROR_DEFAULT: MIRROR_DEFAULT,
         normRite: normRite, steps: steps, halakhot: halakhot, normMirror: normMirror, mirrorGuide: mirrorGuide,
         siddurSection: function (rite) { return SIDDUR_SECTION[normRite(rite)]; }
     };
