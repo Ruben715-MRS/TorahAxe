@@ -43,14 +43,14 @@
                 'Le parchemin est roulé de gauche à droite (de la fin de « Véhaya im chamoa » vers le début du « Chéma »), de sorte que le nom Chaddaï écrit au dos soit tourné vers l\'extérieur.',
                 'Il porte les deux passages du Chéma où la mitsva est écrite : « Tu les écriras sur les montants de ta maison et sur tes portes ».'
             ], passages: true, src: 'Choulhan Aroukh, Yoré Dé\'a 288:15', review: true },
-            { id: 'side', art: 'door', title: 'Quel montant ?', items: [
+            { id: 'side', art: 'side', title: 'Quel montant ?', items: [
                 'Toujours sur le montant droit, quand on entre dans la pièce.',
                 t === 'sefarade'
                     ? 'Porte entre deux pièces : selon Maran et Rav Ovadia Yossef, on suit le sens où s\'ouvre le battant (la pièce vers laquelle il s\'enfonce), sauf si l\'une des pièces est manifestement la principale et l\'autre un simple passage.'
                     : 'Porte entre deux pièces : on regarde d\'abord quelle pièce est la principale (du couloir vers la chambre, d\'une pièce de passage vers une pièce de vie) ; si les deux se valent, on suit le sens où s\'ouvre le battant.',
                 'La porte-fenêtre du salon vers le balcon reçoit une mezouza, posée du côté du salon.'
             ], src: 'Choulhan Aroukh, Yoré Dé\'a 289:2', review: true },
-            { id: 'height', art: 'door', title: 'À quelle hauteur ?', calculator: true, items: [
+            { id: 'height', art: 'height', title: 'À quelle hauteur ?', calculator: true, items: [
                 'Au début du tiers supérieur de l\'ouverture, en mesurant du sol jusqu\'au bas du linteau.',
                 'Pour une porte de 210 cm, le tiers supérieur commence à 140 cm : on la fixe juste au-dessus de ce repère.',
                 'Elle reste à plus d\'un téfa\'h (8 à 10 cm) sous le linteau.'
