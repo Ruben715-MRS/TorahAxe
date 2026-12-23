@@ -44,8 +44,12 @@
         return a + '-' + r[3] + ':' + r[4];
     }
 
+    // Une autre langue que le français (js/app/special-readings.js) : les noms des livres, le séparateur de deux références et le nom d'une montée. Sans appel : le français.
+    var names = {}, SEP = ' ; ', separator = SEP, aliyahOf = null;
+    function translate(map, sep, aliyah) { names = map || {}; separator = sep || SEP; aliyahOf = aliyah || null; }
+
     // « Nombres 29:12-16 ».
-    function refLabel(r) { return BOOK_NAMES[r[0] - 1] + ' ' + span(r); }
+    function refLabel(r) { return (names[BOOK_NAMES[r[0] - 1]] || BOOK_NAMES[r[0] - 1]) + ' ' + span(r); }
 
     // Les mêmes en hébreu : « במדבר כט:יב-טז ».
     function spanHe(r) {
@@ -69,14 +73,19 @@
     }
     function haftaraRefs(list) { return list.map(function (t) { return parseHaftara(t).ref; }); }
     function haftaraLabel(list, hebrew) {
-        return hebrew ? list.map(function (t) { return parseHaftara(t).he; }).join(' ; ') : list.join(' ; ');
+        return hebrew ? list.map(function (t) { return parseHaftara(t).he; }).join(' ; ') : list.map(haftaraName).join(separator);
+    }
+    // « Samuel I 1:1-2:10 » : la table des noms écrit « I Samuel ». Un livre qui n'y est pas garde son nom.
+    function haftaraName(text) {
+        var m = /^(.+?)(?: (I{1,2}))? (\d.*)$/.exec(text), name = m && names[m[2] ? m[2] + ' ' + m[1] : m[1]];
+        return name ? name + ' ' + m[3] : text;
     }
 
     // Plusieurs plages d'une même lecture : « Exode 32:11-14 ; 34:1-10 » (le livre n'est répété que s'il change).
     function rangesLabel(ranges) {
         return ranges.map(function (r, i) {
             return i && ranges[i - 1][0] === r[0] ? span(r) : refLabel(r);
-        }).join(' ; ');
+        }).join(separator);
     }
 
     // Les plages au format des références de Hebcal ([livre, 'c:v', 'c:v']), que le Tanakh sait afficher (HaftarotCore).
@@ -85,7 +94,7 @@
     }
 
     // Le nom d'une montée : 1 Cohen, 2 Lévi, 3 Israël, puis « 4e »… « 7e ». `n` : son numéro (depuis 1).
-    function aliyahName(n) { return n <= 3 ? NAMES[n - 1] : n + 'e'; }
+    function aliyahName(n) { return aliyahOf ? aliyahOf(n) : n <= 3 ? NAMES[n - 1] : n + 'e'; }
 
     // Les montées d'un bloc, prêtes à afficher : [{ n, name, range, repeat? }]. `base` : le nombre de montées déjà lues avant ce bloc (la seconde lecture de
     // Hanouca ou de 'Hol HaMoèd de Pessah est la quatrième montée) ; `shabbat` : le découpage en sept montées d'une fête qui tombe un Chabbat.
@@ -137,6 +146,6 @@
         return out;
     }
 
-    return { BOOK_NAMES: BOOK_NAMES, numeral: numeral, spanHe: spanHe, refLabelHe: refLabelHe, rangesLabelHe: rangesLabelHe, parseHaftara: parseHaftara, haftaraRefs: haftaraRefs, haftaraLabel: haftaraLabel, span: span, refLabel: refLabel, rangesLabel: rangesLabel, tanakhRefs: tanakhRefs, aliyahName: aliyahName,
+    return { BOOK_NAMES: BOOK_NAMES, translate: translate, numeral: numeral, spanHe: spanHe, refLabelHe: refLabelHe, rangesLabelHe: rangesLabelHe, parseHaftara: parseHaftara, haftaraRefs: haftaraRefs, haftaraLabel: haftaraLabel, span: span, refLabel: refLabel, rangesLabel: rangesLabel, tanakhRefs: tanakhRefs, aliyahName: aliyahName,
         aliyot: aliyot, baseOf: baseOf, hasShabbat: hasShabbat, segments: segments, itemsOf: itemsOf, allRanges: allRanges };
 }));

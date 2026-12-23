@@ -184,5 +184,5 @@
     function of(n) { return LINES[n - 1] ? LINES[n - 1].split('|') : []; }
     function list(id) { return LISTS.filter(function (l) { return l.id === id; })[0] || null; }
 
-    return { COUNT: LINES.length, LISTS: LISTS, of: of, list: list };
+    return { COUNT: LINES.length, LINES: LINES, LISTS: LISTS, of: of, list: list };
 }));

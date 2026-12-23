@@ -13,15 +13,15 @@
 
     // Le nom court du bandeau : le surnom entre parenthèses quand c'est lui qu'on connaît (Rachi, Rambam, « le Baba Salé »),
     // sinon le nom sans la parenthèse.
-    var ALIASES = ['Rachi', 'Rambam'];
-    var VAGUE = ["le Rav", "le Petit", "le Mé'haber"];
+    var ALIASES = ['Rachi', 'Rambam', 'Rashi'];
+    var VAGUE = ["le Rav", "le Petit", "le Mé'haber", 'the Rav', 'the Younger', 'the Mechaber'];
     function shortName(fr) {
         var full = String(fr || '').trim();
         var m = /^(.*?)\s*\((.+)\)$/.exec(full);
         if (!m) return full;
         var inside = m[2].split(',')[0].trim();
         if (ALIASES.indexOf(inside) >= 0) return inside;
-        var art = /^(?:le |l'|la )(.+)$/.exec(inside);
+        var art = /^(?:le |l'|la |the )(.+)$/.exec(inside);
         if (art && VAGUE.indexOf(inside) < 0) return art[1];
         return m[1];
     }
