@@ -384,19 +384,19 @@ function tfShapes(parent, shapes) {
         else parent.appendChild(tfSvg(tag, attrs, inner));
     });
 }
-// Le livre ouvert sur Kadech li (Exode 13:1-10) : la page de droite d'abord, comme en hébreu.
+// Le livre ouvert, en illustration : les premières lignes de Kadech Li (la page de droite d'abord, comme en hébreu).
 function tfBook() {
     const book = tfEl('figure', 'tf-book');
     const pages = tfEl('div', 'tf-book-pages');
     pages.dir = 'rtl'; pages.lang = 'he';
-    [TefilinCore.KADECH.slice(0, 5), TefilinCore.KADECH.slice(5)].forEach((verses, i) => {
+    TefilinCore.KADECH.forEach((verse, i) => {
         const page = tfEl('div', 'tf-book-page');
         if (!i) page.appendChild(tfEl('p', 'tf-book-title', 'קַדֶּשׁ לִי'));
-        page.appendChild(tfEl('p', 'tf-book-text', verses.join(' ')));
+        page.appendChild(tfEl('p', 'tf-book-text', i ? verse + '\u00a0…' : verse));
         pages.appendChild(page);
     });
     book.appendChild(pages);
-    book.appendChild(tfEl('figcaption', 'tf-book-ref', 'Kadech li · Exode 13:1-10'));
+    book.appendChild(tfEl('figcaption', 'tf-book-ref', 'Kadech Li · Exode 13:1-2'));
     return book;
 }
 function tfArt(id) {

@@ -160,7 +160,7 @@
         list.push({
             id: 'after', art: 'siddur', title: 'Ensuite, et pour les retirer',
             items: [
-                'Une fois les téfilines en place, on lit les passages « Kadech » et « Véhaya ki yéviakha » (dans le Siddour).',
+                'Une fois les téfilines en place, on lit les passages « Kadech Li » et « Véhaya ki yéviakha » (dans le Siddour).',
                 'Pendant le Chéma, on touche la téfila du bras à « oukchartam léot al yadékha », puis celle de la tête à « véhayou létotafot ben énékha », et on embrasse ses doigts.',
                 sef
                     ? 'À la fin de la prière, on les retire debout : d\'abord les tours de la main, puis la téfila de la tête (de la main gauche), enfin celle du bras. Le jour de Roch \'Hodech, avant Moussaf. On les range dans leur pochette avant de plier le talit.'
@@ -176,18 +176,10 @@
         return list;
     }
 
-    // Kadech li (Exode 13:1-10), lu après la pose : le texte de data/tanakh/exode.json sans les te'amim (vérifié par tests/tefilin.test.js).
+    // Les premiers versets de Kadech Li (Exode 13:1-2), en illustration du livre : le texte de data/tanakh/exode.json sans les te'amim (vérifié par tests/tefilin.test.js).
     var KADECH = [
         'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה לֵּאמֹר׃',
-        'קַדֶּשׁ־לִי כָל־בְּכוֹר פֶּטֶר כָּל־רֶחֶם בִּבְנֵי יִשְׂרָאֵל בָּאָדָם וּבַבְּהֵמָה לִי הוּא׃',
-        'וַיֹּאמֶר מֹשֶׁה אֶל־הָעָם זָכוֹר אֶת־הַיּוֹם הַזֶּה אֲשֶׁר יְצָאתֶם מִמִּצְרַיִם מִבֵּית עֲבָדִים כִּי בְּחֹזֶק יָד הוֹצִיא יְהֹוָה אֶתְכֶם מִזֶּה וְלֹא יֵאָכֵל חָמֵץ׃',
-        'הַיּוֹם אַתֶּם יֹצְאִים בְּחֹדֶשׁ הָאָבִיב׃',
-        'וְהָיָה כִי־יְבִיאֲךָ יְהוָה אֶל־אֶרֶץ הַכְּנַעֲנִי וְהַחִתִּי וְהָאֱמֹרִי וְהַחִוִּי וְהַיְבוּסִי אֲשֶׁר נִשְׁבַּע לַאֲבֹתֶיךָ לָתֶת לָךְ אֶרֶץ זָבַת חָלָב וּדְבָשׁ וְעָבַדְתָּ אֶת־הָעֲבֹדָה הַזֹּאת בַּחֹדֶשׁ הַזֶּה׃',
-        'שִׁבְעַת יָמִים תֹּאכַל מַצֹּת וּבַיּוֹם הַשְּׁבִיעִי חַג לַיהוָה׃',
-        'מַצּוֹת יֵאָכֵל אֵת שִׁבְעַת הַיָּמִים וְלֹא־יֵרָאֶה לְךָ חָמֵץ וְלֹא־יֵרָאֶה לְךָ שְׂאֹר בְּכָל־גְּבֻלֶךָ׃',
-        'וְהִגַּדְתָּ לְבִנְךָ בַּיּוֹם הַהוּא לֵאמֹר בַּעֲבוּר זֶה עָשָׂה יְהוָה לִי בְּצֵאתִי מִמִּצְרָיִם׃',
-        'וְהָיָה לְךָ לְאוֹת עַל־יָדְךָ וּלְזִכָּרוֹן בֵּין עֵינֶיךָ לְמַעַן תִּהְיֶה תּוֹרַת יְהוָה בְּפִיךָ כִּי בְּיָד חֲזָקָה הוֹצִאֲךָ יְהֹוָה מִמִּצְרָיִם׃',
-        'וְשָׁמַרְתָּ אֶת־הַחֻקָּה הַזֹּאת לְמוֹעֲדָהּ מִיָּמִים יָמִימָה׃'
+        'קַדֶּשׁ־לִי כָל־בְּכוֹר פֶּטֶר כָּל־רֶחֶם בִּבְנֵי יִשְׂרָאֵל בָּאָדָם וּבַבְּהֵמָה לִי הוּא׃'
     ];
 
     // Les halakhot : des questions courtes, une réponse par ligne. Séfarade : le texte fourni par Ruben (décembre 2026), d'après Maran (Choulhan Aroukh,
@@ -277,7 +269,7 @@
             'Si tout le biceps est couvert, on pose la téfila du bras par-dessus le pansement, sans bénédiction, et on dit « al mitsvat téfilin » avant de poser celle de la tête.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:4 ; Yabia Omer II, 2', review: true },
         { id: 'rabbenou-tam', title: 'Les téfilines de Rabbénou Tam', items: [
-            'Maran écrit que tout homme qui craint le Ciel devrait les porter après la prière, en lisant avec elles le Chéma et les passages « Kadech » et « Véhaya ki yéviakha ».',
+            'Maran écrit que tout homme qui craint le Ciel devrait les porter après la prière, en lisant avec elles le Chéma et les passages « Kadech Li » et « Véhaya ki yéviakha ».',
             'Rav Ovadia Yossef encourage vivement cette pratique pour celui qui prie chaque jour avec régularité : on les met sans bénédiction, en veillant à bien distinguer les deux paires.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 34:2', review: true },
         { id: 'check', title: 'Les faire vérifier', items: [
