@@ -173,8 +173,9 @@ function wakeAlarmRender(body) {
         else if (first.length) notes.push(t('wake.next', { hours: WakeAlarmCore.hours(first, place, 'fr') }));
         if (wakeStatus && wakeStatus.volume === 0) notes.push(t('wake.muted'));
         if (notes.length) group.appendChild(uiListFoot(notes.join(' ')));
-        group.appendChild(uiListFoot(t(android ? 'wake.note_android' : 'wake.note_ios') + ' ' + t('wake.note_rav')));
+        group.appendChild(uiListFoot(t('wake.note_rav')));
     }
+    uiHelp(group.firstChild, t(android ? 'wake.note_android' : 'wake.note_ios'));
     body.appendChild(group);
     if (s.on && !wakeStatus) wakeRefresh();
 }

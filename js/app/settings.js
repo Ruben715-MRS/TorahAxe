@@ -86,6 +86,7 @@ function settingsShow(id) {
     const from = settingsCat;
     settingsCat = SETTINGS_CATS.some(c => c.id === id) ? id : '';
     // Quitter Mes données ferme la caméra, les codes affichés et la demande de confirmation.
+    if (from !== settingsCat) uiHelpOpen.clear();   // en changeant de page, les explications se referment
     if (from === 'donnees' && settingsCat !== 'donnees') { dtStopScan(); dtTransfer = null; dtReceive = null; dtConfirm = false; dtMsg = ''; plConfirmId = ''; }
     apRender();
     const body = document.getElementById('settings-body');
@@ -177,12 +178,7 @@ function apGroupsRender(body) {
             seg.appendChild(b);
         });
         group.append(label, seg);
-        if (g.note) {
-            const note = document.createElement('p');
-            note.className = 'modal-desc';
-            note.textContent = g.note;
-            group.appendChild(note);
-        }
+        if (g.note) uiHelp(label, g.note);
         body.appendChild(group);
     });
 }
@@ -299,10 +295,8 @@ function ritRender(body) {
         b.onclick = function () { riteSet(id); };
         seg.appendChild(b);
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('dates.rite_note');
-    group.append(label, seg, note);
+    group.append(label, seg);
+    uiHelp(label, t('dates.rite_note'));
     body.appendChild(group);
 }
 
@@ -382,12 +376,7 @@ function rdGroup(body, labelText, control, noteText) {
         group.appendChild(label);
     }
     group.appendChild(control);
-    if (noteText) {
-        const note = document.createElement('p');
-        note.className = 'modal-desc';
-        note.textContent = noteText;
-        group.appendChild(note);
-    }
+    if (noteText && labelText) uiHelp(group.firstChild, noteText);
     body.appendChild(group);
 }
 
@@ -865,7 +854,7 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, '', wrap, tx('Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.'));
+    rdGroup(body, tx('Sauvegarde'), wrap, tx('Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.'));
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------

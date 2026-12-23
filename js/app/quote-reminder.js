@@ -81,6 +81,6 @@ function quoteReminderRender(body) {
         }
     }
     group.appendChild(list);
-    group.appendChild(uiListFoot(t('quote.rem_note')));
+    uiHelp(group.firstChild, t('quote.rem_note'));
     body.appendChild(group);
 }

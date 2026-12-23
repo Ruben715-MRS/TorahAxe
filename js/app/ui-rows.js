@@ -24,6 +24,30 @@ function uiList(extraClass) { return uiNode('div', 'ui-list' + (extraClass ? ' '
 function uiListHead(text) { return uiNode('p', 'ui-list-head', text); }
 function uiListFoot(text) { return uiNode('p', 'ui-list-foot', text); }
 
+// Un bouton ? à côté d’un titre de réglage : l'explication ne prend de la place que si on la demande. `head` est le titre déjà en place ;
+// `content` est un texte, un élément (un aperçu) ou une liste des deux. Les bulles ouvertes le restent quand l'écran est redessiné.
+const uiHelpOpen = new Set();
+function uiHelp(head, content) {
+    const key = head.textContent;
+    const box = uiNode('div', 'ui-help');
+    const row = uiNode('div', 'ui-help-head');
+    const button = uiNode('button', 'ui-help-btn', '?');
+    button.type = 'button';
+    button.setAttribute('aria-label', tx('Explication : {title}', { title: key }));
+    const panel = uiNode('div', 'ui-help-panel');
+    [].concat(content).forEach(c => panel.appendChild(typeof c === 'string' ? uiNode('p', '', c) : c));
+    const show = open => { panel.hidden = !open; button.setAttribute('aria-expanded', String(open)); };
+    button.onclick = () => {
+        const open = panel.hidden;
+        if (open) uiHelpOpen.add(key); else uiHelpOpen.delete(key);
+        show(open);
+    };
+    show(uiHelpOpen.has(key));
+    head.replaceWith(box);
+    row.append(head, button);
+    box.append(row, panel);
+}
+
 // Le titre et son sous-titre (facultatif), dans la colonne de gauche d'une ligne.
 function uiRowText(title, sub) {
     const box = uiNode('span', 'ui-row-text');
