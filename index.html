@@ -1146,6 +1146,7 @@
                 <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-talmud-summary-on" checked onchange="talmudToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_sugyot_help" title="Un titre devant chaque développement (sugya) là où il est écrit, et la michna citée avec un lien vers l'écran de la Michna"><input type="checkbox" id="tool-talmud-sugyot-on" checked onchange="talmudToggleSugyot(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_sugyot_toggle">Repères : sugya et michna</span><small data-i18n="tools.reader_sugyot_sub">Titres des sugyot et michnayot citées</small></span></label>
+                <label class="dict-toggle reader-switch" id="tool-talmud-tr-label" hidden><input type="checkbox" id="tool-talmud-tr-on" checked onchange="talmudToggleTr(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_tr_toggle">Traduction</span><small data-i18n="tools.talmud_tr_sub">Sous chaque passage</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.talmud_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire de la Guémara"><input type="checkbox" id="tool-talmud-lookup-on" checked onchange="talmudToggleLookup(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-talmud-display', '.reader-switch', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-talmud-display', '.reader-switch', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                 <details class="tanakh-comm-panel" id="tool-talmud-comm" hidden>
@@ -1434,6 +1435,7 @@
     <script src="js/haftarotCore.js"></script>
     <script src="js/app/rashi-script.js"></script>
     <script src="js/app/reader-sheet.js"></script>
+    <script src="js/app/translations.js"></script>
     <script src="js/app/tanakh.js"></script>
     <script src="js/michnaCore.js"></script>
     <script src="js/mishnaYomiTable.js"></script>

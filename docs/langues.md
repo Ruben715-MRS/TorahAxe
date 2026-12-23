@@ -20,7 +20,11 @@ Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le 
 
 - Ils vont dans `data/en/`, même arborescence que `data/` ; l'hébreu n'est pas dupliqué. Adresse : `LanguageCore.textPath(UI_LANG, 'talmud/shabbat.json')`.
 - Au build allégé, ils forment leurs propres packs (`en-talmud`, `en-tanakh`…) : jamais dans le binaire, proposés seulement en anglais. Un build complet, lui, les embarque.
-- Les écrans de lecture ne les demandent pas encore : c'est l'étape d'import des textes.
+- Produits par `node scripts/build_english.js` (couverture et licences vérifiées à chaque lancement ; mêmes découpages que l'hébreu, `tests/englishTexts.test.js`) :
+  - Tanakh : JPS 1917 (domaine public) ; Rachi sur la Torah : Rosenbaum et Silbermann (domaine public ; 20 commentaires absents, surtout des passages que les traducteurs ont omis : l'écran montre l'hébreu) ;
+  - Michna : J. Kulp (CC-BY) ; Talmud : William Davidson (**CC-BY-NC : usage non commercial seulement**).
+- Lus par les écrans Tanakh, Téhilim, Michna, Talmud et « Textes sauvegardés » (`js/app/translations.js`). Hors connexion, sans le fichier anglais, l'écran s'affiche sans traduction (Tanakh : en français).
+- Pas encore branchés : les jeux et le Siddour, qui lisent le Tanakh de leur côté, et les résumés de chapitre, écrits en français pour TorahAxe.
 
 ## Pas encore préparé
 

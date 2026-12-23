@@ -347,14 +347,14 @@ function savedTanakhBook(id) {
     if (tanakhLoaded[id]) return Promise.resolve(tanakhLoaded[id]);
     return fetch('data/tanakh/' + id + '.json')
         .then(res => { if (!res.ok) throw new Error('livre HTTP ' + res.status); return res.json(); })
+        .then(translationBook)
         .then(book => { tanakhLoaded[id] = book; return book; });
 }
 
 // La traduction de la Michna (absente : null).
 function savedMichnaFr(id) {
     if (id in michnaFr) return Promise.resolve(michnaFr[id] || null);
-    return fetch('data/michna/fr-' + id + '.json')
-        .then(res => res.ok ? res.json() : null)
+    return (UI_LANG === LanguageCore.BASE ? fetch('data/michna/fr-' + id + '.json').then(res => res.ok ? res.json() : null) : translationFetch('michna/' + id + '.json'))
         .then(data => { michnaFr[id] = data || false; return data; })
         .catch(() => null);
 }

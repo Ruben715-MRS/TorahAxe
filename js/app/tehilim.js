@@ -272,6 +272,7 @@ function tehilimLoadBook() {
     if (tehilimBook) return Promise.resolve(tehilimBook);
     return fetch('data/tanakh/psaumes.json')
         .then(res => { if (!res.ok) throw new Error('psaumes HTTP ' + res.status); return res.json(); })
+        .then(translationBook)
         .then(book => { tehilimBook = book; return book; });
 }
 
@@ -404,7 +405,7 @@ function tehilimVerseBlock(parent, he, fr) {
     }
     if (he && typeof TranslitCore !== 'undefined') {
         const tr = tehilimEl('p', 'teh-tr', TranslitCore.transliterate(he));
-        tr.lang = 'fr';
+        tr.lang = (tehilimBook && tehilimBook.trLang) || 'fr';
         box.appendChild(tr);
     }
     if (fr) box.appendChild(tehilimEl('p', 'teh-fr', fr));
@@ -470,7 +471,7 @@ function tehilimRenderReading() {
         box.appendChild(hp);
         if (typeof TranslitCore !== 'undefined') {
             const tp = tehilimEl('p', 'teh-tr teh-flow', verses.map(txt => TranslitCore.transliterate(txt)).join(' '));
-            tp.lang = 'fr';
+            tp.lang = tehilimBook.trLang || 'fr';
             box.appendChild(tp);
         }
         const fp = tehilimEl('p', 'teh-fr teh-flow', frs.join(' '));

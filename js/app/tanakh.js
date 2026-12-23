@@ -213,6 +213,7 @@ function tanakhOpen(id, extra) {
     msg.textContent = t('tools.torah_loading');
     fetch('data/tanakh/' + id + '.json')
         .then(res => { if (!res.ok) throw new Error('livre HTTP ' + res.status); return res.json(); })
+        .then(translationBook)
         .then(show)
         .catch(() => { msg.textContent = t('tools.torah_error'); });
 }
@@ -227,6 +228,9 @@ function tanakhResumeExtra(id) {
     const mark = typeof savedResume === 'function' ? savedResume('tanakh', id) : null;
     return mark ? { chapter: mark.a - 1 } : undefined;
 }
+
+// La langue de la traduction affichée sous l'hébreu.
+function tanakhTrLang() { const b = tanakhCurrent(); return (b && b.trLang) || 'fr'; }
 
 function tanakhCurrent() {
     return tanakhLoaded[tanakhState.book];
@@ -304,8 +308,9 @@ function tanakhLoadComm(list, id) {
         if (loaded[id] || tanakhCommPending[key]) return;
         msg.textContent = t('tools.torah_loading');
         const get = (file) => fetch('data/tanakh/' + file + '.json').then(res => { if (!res.ok) throw new Error(comm.id + ' HTTP ' + res.status); return res.json(); });
-        const withFr = comm.frKey && entry && entry[comm.frKey];
-        tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : Promise.resolve(null)])
+        const withFr = comm.frKey && entry && entry[comm.frKey] && UI_LANG === LanguageCore.BASE;
+        const other = comm.frKey && entry && entry.group === 'torah' ? translationFetch('tanakh/' + comm.file + id + '.json') : Promise.resolve(null);   // une autre langue : Rachi sur la Torah
+        tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : other])
             .then(([he, fr]) => {
                 loaded[id] = { he, fr };
                 msg.textContent = '';
@@ -971,7 +976,7 @@ function tanakhRenderFlowText(box, c, from, to, verses, frChapter, marks, showHe
         block.className = 'tanakh-block';
         group.marks.forEach(n => block.appendChild(tanakhAliyahTitle(n)));
         if (showHe) block.appendChild(paragraph('he', 'tanakh-verse', group, i => tanakhHebrewVerse(verses[i]), i => TorahCore.hebrewNumeral(i + 1)));
-        if (showFr) block.appendChild(paragraph('fr', 'tanakh-fr', group, i => frChapter[i], i => String(i + 1)));
+        if (showFr) block.appendChild(paragraph(tanakhTrLang(), 'tanakh-fr', group, i => frChapter[i], i => String(i + 1)));
         box.appendChild(block);
     });
 }
@@ -1073,7 +1078,7 @@ function tanakhRenderText(book) {
             if (showFr) {
                 const f = document.createElement('p');
                 f.className = 'tanakh-fr';
-                f.lang = 'fr';
+                f.lang = tanakhTrLang();
                 f.dir = 'ltr';
                 const num = document.createElement('span');
                 num.className = 'tanakh-num';
@@ -1126,7 +1131,7 @@ function tanakhCommComment(comm, raw, lang) {
     const p = document.createElement('p');
     p.className = 'tanakh-comm tanakh-comm-' + comm.id + (lang === 'fr' ? ' tanakh-comm-fr' : '');
     p.style.setProperty('--comm-color', comm.color);
-    p.lang = lang;
+    p.lang = lang === 'fr' ? UI_LANG : lang;
     p.dir = lang === 'fr' ? 'ltr' : 'rtl';
     // Écriture Rachi (réglage partagé) : la police des éditions imprimées ; sans voyelles, les consonnes seules, comme dans les éditions courantes.
     const script = lang === 'he' && RashiScript.mark(p, comm.id);

@@ -35,7 +35,8 @@ const BAD = [
 ];
 
 test('ponctuation française : insécable avant : ; ? !, jamais collée ni précédée d\'une espace ordinaire', () => {
-    const files = [path.join(ROOT, 'ui', 'fr.json')].concat(jsonFiles(path.join(ROOT, 'data'), []));
+    const english = path.join(ROOT, 'data', 'en') + path.sep;   // textes anglais : autre typographie
+    const files = [path.join(ROOT, 'ui', 'fr.json')].concat(jsonFiles(path.join(ROOT, 'data'), []).filter(f => !f.startsWith(english)));
     const bad = [];
     files.forEach(f => {
         let d;

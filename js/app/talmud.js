@@ -29,7 +29,7 @@ const talmudLoaded = {};        // traité -> data/talmud/<traité>.json
 const talmudCommLoaded = {};    // commentateur -> traité -> { pages } : commentaire chargé
 const talmudCommPending = {};   // « commentateur/traité » -> promesse en cours, pour ne charger qu'une fois
 const talmudCounts = {};        // traité -> counts-<traité>.json : { order, pages[amoud][segment] = masque }
-let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', view: 'segments', comm: { rashi: true }, seen: {}, lookup: true, summary: true, sugyot: true };
+let talmudState = { id: 'berakhot', page: 0, vowels: 'full', layout: 'paragraph', view: 'segments', comm: { rashi: true }, seen: {}, lookup: true, summary: true, sugyot: true, tr: true };
 
 let talmudPrefsLoaded = false;
 function talmudLoadPrefs() {
@@ -47,12 +47,13 @@ function talmudLoadPrefs() {
             if (p.lookup === false) talmudState.lookup = false;
             if (typeof p.summary === 'boolean') talmudState.summary = p.summary;
             if (p.sugyot === false) talmudState.sugyot = false;
+            if (p.tr === false) talmudState.tr = false;
         }
     } catch (e) {}
 }
 
 function talmudSavePrefs() {
-    try { localStorage.setItem(TALMUD_KEY, JSON.stringify({ id: talmudState.id, page: talmudState.page, vowels: talmudState.vowels, layout: talmudState.layout, view: talmudState.view, comm: talmudState.comm, lookup: talmudState.lookup, summary: talmudState.summary, sugyot: talmudState.sugyot })); } catch (e) {}
+    try { localStorage.setItem(TALMUD_KEY, JSON.stringify({ id: talmudState.id, page: talmudState.page, vowels: talmudState.vowels, layout: talmudState.layout, view: talmudState.view, comm: talmudState.comm, lookup: talmudState.lookup, summary: talmudState.summary, sugyot: talmudState.sugyot, tr: talmudState.tr })); } catch (e) {}
 }
 
 function talmudNode(tag, cls, text) {
@@ -155,6 +156,24 @@ function talmudMichnaRefNode(tr, ref) {
     return row;
 }
 
+// La traduction sous chaque passage : seulement dans une autre langue que le français, qui n'en a pas (js/app/translations.js). { traité : fichier, ou null }.
+const talmudTr = {};
+function talmudLoadTr(id) {
+    if (UI_LANG === LanguageCore.BASE || !talmudState.tr || id in talmudTr) return;
+    talmudTr[id] = null;
+    translationFetch('talmud/' + id + '.json').then(tr => {
+        if (!tr) { delete talmudTr[id]; return; }   // un prochain passage réessaie
+        talmudTr[id] = tr;
+        if (talmudState.id === id) talmudRender();
+    });
+}
+function talmudToggleTr(checked) {
+    talmudState.tr = checked;
+    talmudSavePrefs();
+    talmudRender();
+    talmudLoadTr(talmudState.id);
+}
+
 function talmudToggleSugyot(checked) {
     talmudState.sugyot = checked;
     talmudSavePrefs();
@@ -244,6 +263,7 @@ function talmudOpen(id, page) {
     talmudRender();
     talmudLoadCounts(id);
     talmudLoadComments(id);
+    talmudLoadTr(id);
 }
 
 function talmudVow(text) {
@@ -536,6 +556,8 @@ function talmudRender() {
         key => { talmudState.layout = key; talmudSavePrefs(); talmudRender(); });
     toolEl('tool-talmud-lookup-on').checked = !!talmudState.lookup;
     toolEl('tool-talmud-sugyot-on').checked = !!talmudState.sugyot;
+    toolEl('tool-talmud-tr-label').hidden = UI_LANG === LanguageCore.BASE || talmudState.view === 'daf';
+    toolEl('tool-talmud-tr-on').checked = !!talmudState.tr;
     talmudRenderCommPanel();
     if (talmudState.view === 'daf') toolEl('tool-talmud-comm').hidden = true;   // la page de Vilna montre toujours Rachi et Tossafot
     talmudRenderSummary(tr);
@@ -549,7 +571,7 @@ function talmudRender() {
 }
 
 function talmudRenderSource() {
-    toolEl('tool-talmud-source').textContent = [t('tools.talmud_source')].concat(talmudCommSources().map(c => t(c.source))).join(' ');
+    toolEl('tool-talmud-source').textContent = [t('tools.talmud_source')].concat(talmudState.tr && talmudTr[talmudState.id] ? [t('tools.talmud_src_tr')] : [], talmudCommSources().map(c => t(c.source))).join(' ');
 }
 
 // Un segment : les morceaux en gras (<b>) deviennent des <b>, le reste du texte simple. Le texte ne passe jamais par du HTML brut.
@@ -633,6 +655,8 @@ function talmudRenderText(tr) {
             const inSegment = talmudSegmentComms(wanted.page, i);
             if (inSegment.length) (p.lastLine || p).appendChild(talmudBadge(wanted.page, i, inSegment));
             block.appendChild(p);
+            const translated = talmudState.tr && talmudTr[tr.id] ? (talmudTr[tr.id].pages[wanted.page] || [])[i] : '';
+            if (translated) block.appendChild(translationParagraph(translated, 'tanakh-fr michna-fr'));
             talmudCommParagraphs(wanted.page, i).forEach(x => block.appendChild(x));
             box.appendChild(block);
         });

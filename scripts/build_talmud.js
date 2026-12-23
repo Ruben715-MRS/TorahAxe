@@ -212,4 +212,5 @@ async function main() {
     if (!CHECK) writeIndex();
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+module.exports = { SEDARIM };

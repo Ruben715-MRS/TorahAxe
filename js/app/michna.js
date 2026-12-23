@@ -152,7 +152,8 @@ function michnaBook(id) {
 // Un fichier absent (404) veut dire que Schwab ne traduit pas ce traité : on le retient pour le dire à l'écran. Toute autre erreur laisse l'écran sans traduction, sans bloquer.
 function michnaLoadFr(id) {
     if (!michnaState.fr || id in michnaFr || michnaFrPending[id]) return;
-    michnaFrPending[id] = fetch('data/michna/fr-' + id + '.json')
+    // Une autre langue que le français : data/<langue>/michna/ ; l'écran garde les noms « fr » pour « la traduction ».
+    michnaFrPending[id] = fetch(UI_LANG === LanguageCore.BASE ? 'data/michna/fr-' + id + '.json' : LanguageCore.textPath(UI_LANG, 'michna/' + id + '.json'))
         .then(res => {
             if (res.status === 404) return false;
             if (!res.ok) throw new Error('fr HTTP ' + res.status);
@@ -166,7 +167,7 @@ function michnaLoadFr(id) {
 // La ligne « pas de traduction » : du français, donc de gauche à droite dans l'écran hébreu.
 function michnaFrNote(key) {
     const p = michnaNode('p', 'tool-small michna-fr-none', t(key));
-    p.lang = 'fr';
+    p.lang = UI_LANG;
     p.dir = 'ltr';
     return p;
 }
@@ -531,7 +532,7 @@ function michnaRenderText(tr) {
             const french = fr ? MichnaCore.frenchOf(fr, c, i) : '';
             if (french) {
                 const f = michnaNode('p', 'tanakh-fr michna-fr', french);
-                f.lang = 'fr';
+                f.lang = UI_LANG;
                 f.dir = 'ltr';
                 block.appendChild(f);
             }
