@@ -117,3 +117,45 @@ test('nom court d\'une hilloula, en anglais aussi', () => {
     assert.strictEqual(short('Rabbi Yisrael Abuchatzeira (the Baba Sali)'), 'Baba Sali');
     assert.strictEqual(short('Rabbi Yosef Karo (the Mechaber)'), 'Rabbi Yosef Karo');
 });
+
+// Le Siddour : data/en/siddur/ a les mêmes fichiers que les dossiers fr/, et chaque segment la même empreinte (celle de l'hébreu) que le français.
+test('Siddour : chaque segment traduit en français l\'est en anglais', () => {
+    let n = 0;
+    ['', 'ashkenaz/', 'habad/'].forEach(dir => {
+        const list = d => fs.readdirSync(path.join(ROOT, 'data', d)).filter(f => f.endsWith('.json') && !['index.json', 'versets-prenoms.json'].includes(f)).sort();
+        const files = list('siddur/' + dir + 'fr');
+        assert.deepStrictEqual(list('en/siddur/' + dir), files, dir);
+        files.forEach(f => {
+            const fr = read('siddur/' + dir + 'fr/' + f), en = read('en/siddur/' + dir + f);
+            assert.strictEqual(en.id, fr.id, f);
+            assert.deepStrictEqual(Object.keys(en.t), Object.keys(fr.t), dir + f);
+            Object.keys(fr.t).forEach(k => {
+                const s = en.t[k][1], where = dir + f + ' ' + k;
+                assert.strictEqual(en.t[k][0], fr.t[k][0], where);
+                assert.ok(typeof s === 'string' && s.trim() && !/[«»\u00a0\u202f<>]/.test(s), where);
+                n++;
+            });
+        });
+    });
+    assert.ok(n > 8000, String(n));
+});
+
+test('Siddour : versets des prénoms, notes de halakha et titres traduits', () => {
+    const pack = I.loadPack('en'), verses = read('siddur/versets-prenoms.json').verses, en = read('en/siddur/versets-prenoms.json').verses;
+    assert.deepStrictEqual(Object.keys(en), verses.map(v => v.id));
+    verses.forEach(v => { assert.ok(en[v.id][0] && en[v.id][0] !== v.fr, v.id); assert.strictEqual(en[v.id][1].length, v.ex.length, v.id); });
+    const missing = [];
+    const walk = (v, key) => {
+        if (typeof v === 'string') { if (!['he', 'id', 'ids', 'rite', 'rites', 'at', 'ref'].includes(key) && / /.test(v) && /[a-zà-ÿ]{3}/.test(v) && !pack.phrases[v]) missing.push(v); }
+        else if (v && typeof v === 'object' && !(v instanceof RegExp)) Object.keys(v).forEach(k => walk(v[k], Array.isArray(v) ? key : k));
+    };
+    const Core = require('../js/siddurCore.js');
+    [require('../js/siddurHalakhaData.js'), require('../js/siddurHalakhaMore.js'), Core.WORLDS, Core.SHABBAT_WORLDS, Core.DREAM].forEach(x => walk(x, ''));
+    assert.deepStrictEqual(missing, []);
+    Object.keys(read('../ui/fr.json').tools).filter(k => /^sd_/.test(k)).forEach(k => assert.ok(pack.strings.tools[k], k));
+});
+
+test('phrases anglaises : ni guillemets français ni espace insécable, mêmes variables', () => {
+    const P = I.loadPack('en').phrases, vars = s => [...new Set(s.match(/\{\w+/g) || [])].sort().join();
+    Object.keys(P).forEach(k => { assert.ok(!/[«»\u00a0\u202f]/.test(P[k]), k); assert.strictEqual(vars(P[k]), vars(k), k); });
+});
