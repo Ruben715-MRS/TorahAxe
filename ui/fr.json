@@ -4406,6 +4406,8 @@
     "talmud_scan_zoom": "Zoom",
     "talmud_scan_zoom_in": "Agrandir la page",
     "talmud_scan_zoom_out": "Réduire la page",
+    "talmud_scan_full": "Plein écran",
+    "talmud_scan_full_close": "Fermer",
     "talmud_daf_none": "Rachi et Tossafot ne sont pas disponibles pour ce traité : seule la Guémara s'affiche.",
     "talmud_daf_label": "Daf",
     "talmud_prev": "Amoud précédent",

@@ -20852,12 +20852,16 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 }
 
 /* La page de Vilna à l'identique (js/app/talmud.js) : chaque ligne imprimée est une boîte placée comme sur l'imprimé (en % de la page, 968 px de large) ; les mots se répartissent
-   sur la largeur (lignes pleines) ou s'alignent au bord droit (fins de paragraphe). --daf-s : rapport entre la largeur affichée et la largeur imprimée. Zoom : boutons − et +. */
+   sur la largeur (lignes pleines) ou s'alignent au bord droit (fins de paragraphe). --daf-s : rapport entre la largeur affichée et la largeur imprimée. Zoom : boutons − et +, ou deux doigts. */
 .talmud-scan-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 8px; direction: ltr; }
 .talmud-scan-level { min-width: 80px; text-align: center; }
 #tool-talmud-text.talmud-daf-mode { width: 100%; align-self: stretch; box-sizing: border-box; }
 .talmud-xwrap { width: 100%; }
-.talmud-xframe { width: 100%; box-sizing: border-box; overflow: auto; touch-action: pan-x pan-y pinch-zoom; border-radius: 8px; border: 1px solid var(--border-soft, #c9ced8); background: var(--surface); direction: ltr; }
+/* Plein écran : la page couvre l'écran (au-dessus de la barre du bas, sous la fiche du mot touché), la barre du zoom reste en haut. */
+.talmud-xwrap.is-full { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; box-sizing: border-box; padding: calc(var(--sat-fixed, 0px) + 6px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: var(--surface); }
+.talmud-xwrap.is-full .talmud-scan-bar { flex: none; margin: 0 8px 6px; }
+.talmud-xwrap.is-full .talmud-xframe { flex: 1; min-height: 0; overscroll-behavior: contain; border-width: 1px 0 0; border-radius: 0; }
+.talmud-xframe { width: 100%; box-sizing: border-box; overflow: auto; touch-action: pan-x pan-y; border-radius: 8px; border: 1px solid var(--border-soft, #c9ced8); background: var(--surface); direction: ltr; }
 .talmud-xpage { position: relative; direction: rtl; --daf-s: 0.4; color: var(--text-dark); }
 .talmud-xl { position: absolute; display: flex; align-items: center; justify-content: flex-start; column-gap: 0.2em; white-space: nowrap; line-height: 1; }
 .talmud-xl.is-full { justify-content: space-between; }

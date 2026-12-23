@@ -93,6 +93,7 @@ function talmudLoadIndex() {
 }
 
 function toolTalmudInit() {
+    talmudDafFull = false;
     if (typeof packOffer === 'function') packOffer('tool-talmud-msg', 'talmud');
     autoScrollClose('talmud');
     readerSheetCloseAll('screen-tool-talmud');
@@ -647,10 +648,53 @@ function talmudRenderText(tr) {
 // --- La page de Vilna à l'identique : le plan d'une page (data/talmud/daf/<traité>/<amoud>.json) ---------------------------------------------------------
 // Quand le plan d'un amoud existe, la page est recomposée ligne par ligne comme sur l'imprimé : mêmes colonnes, même longueur de ligne, mêmes fins de ligne (le plan dit quel mot
 // ouvre chaque ligne ; règles dans js/talmudCore.js, plan produit par scripts/talmud-daf/analyze_page.py à partir d'un scan qui, lui, n'est jamais livré). Rien ne se règle
-// sauf le zoom (boutons − et +, ou pincement) : la page garde ses proportions. Sans plan pour l'amoud, la reconstruction ci-dessous prend le relais.
+// sauf le zoom (boutons − et +, ou pincement) et le plein écran : la page garde ses proportions. Sans plan pour l'amoud, la reconstruction ci-dessous prend le relais.
 const talmudDafLayouts = {};   // « traité/amoud » -> plan (objet), null (pas de plan pour cet amoud) ou 'pending' (en cours de chargement)
-const TALMUD_DAF_ZOOMS = [1, 1.5, 2, 3, 4];
-let talmudDafZoom = -1;        // indice dans TALMUD_DAF_ZOOMS ; au départ, la page entière sur grand écran, deux fois la largeur sur téléphone (sinon le texte est illisible)
+const TALMUD_DAF_ZOOMS = [1, 1.5, 2, 3, 4];   // les crans des boutons ; le pincement s'arrête où l'on veut entre le premier et le dernier
+let talmudDafZoom = 0;         // largeur de la page / largeur du cadre ; 0 tant que rien n'est affiché : la page entière sur grand écran, deux fois la largeur sur téléphone
+let talmudDafFull = false;     // la page occupe tout l'écran
+let talmudDafZoomBefore = 0;   // le zoom à retrouver en quittant le plein écran
+
+function talmudDafClampZoom(z) {
+    return Math.min(TALMUD_DAF_ZOOMS[TALMUD_DAF_ZOOMS.length - 1], Math.max(TALMUD_DAF_ZOOMS[0], z));
+}
+
+// Deux doigts sur la page : elle grandit ou rétrécit sous les doigts. Pendant le geste, une simple mise à l'échelle (fluide même avec des centaines de lignes) ;
+// au lâcher, `commit(échelle)` redessine la page à la bonne taille, puis on fait défiler pour que le point pincé reste sous les doigts.
+function talmudDafPinch(frame, sheet, commit) {
+    let pinch = null;
+    const span = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY) || 1;
+    const middle = ts => ({ x: (ts[0].clientX + ts[1].clientX) / 2, y: (ts[0].clientY + ts[1].clientY) / 2 });
+    frame.addEventListener('touchstart', e => {
+        if (e.touches.length !== 2 || pinch) return;
+        const m = middle(e.touches), r = sheet.getBoundingClientRect();
+        pinch = { span: span(e.touches), from: m, to: m, k: 1, fx: (m.x - r.left) / r.width, fy: (m.y - r.top) / r.height };
+        sheet.style.transformOrigin = (pinch.fx * 100) + '% ' + (pinch.fy * 100) + '%';
+    }, { passive: true });
+    frame.addEventListener('touchmove', e => {
+        if (!pinch || e.touches.length < 2) return;
+        if (e.cancelable) e.preventDefault();
+        pinch.to = middle(e.touches);
+        pinch.k = talmudDafClampZoom(talmudDafZoom * span(e.touches) / pinch.span) / talmudDafZoom;
+        sheet.style.transform = 'translate(' + (pinch.to.x - pinch.from.x) + 'px,' + (pinch.to.y - pinch.from.y) + 'px) scale(' + pinch.k + ')';
+    }, { passive: false });
+    const end = e => {
+        if (!pinch || e.touches.length >= 2) return;
+        const p = pinch;
+        pinch = null;
+        sheet.style.transform = '';
+        sheet.style.transformOrigin = '';
+        commit(talmudDafZoom * p.k);
+        const r = sheet.getBoundingClientRect();
+        const dx = r.left + p.fx * r.width - p.to.x, dy = r.top + p.fy * r.height - p.to.y;
+        frame.scrollLeft += dx;
+        // En plein écran le cadre défile dans les deux sens ; sinon sa hauteur suit la page et c'est l'écran qui défile.
+        const box = frame.scrollHeight > frame.clientHeight + 1 ? frame : frame.closest('.list-screen');
+        if (box) box.scrollTop += dy;
+    };
+    frame.addEventListener('touchend', end);
+    frame.addEventListener('touchcancel', end);
+}
 
 function talmudDafLayout(tr, label) {
     const key = tr.id + '/' + label;
@@ -688,7 +732,7 @@ function talmudDafExactNode(tr, book, page, layout) {
         return talmudNode('p', 'tool-small', t('tools.torah_loading'));
     }
     if (!lines) return null;   // le plan ne correspond plus aux textes : on revient à la reconstruction
-    if (talmudDafZoom < 0) talmudDafZoom = window.innerWidth < 600 ? 2 : 0;
+    if (!talmudDafZoom) talmudDafZoom = window.innerWidth < 600 ? 2 : 1;
     const wrap = talmudNode('div', 'talmud-xwrap');
     const bar = talmudNode('div', 'talmud-scan-bar');
     const out = talmudNode('button', 'tool-history-chip', '−');
@@ -697,7 +741,9 @@ function talmudDafExactNode(tr, book, page, layout) {
     [out, zin].forEach(b => { b.type = 'button'; });
     out.setAttribute('aria-label', t('tools.talmud_scan_zoom_out'));
     zin.setAttribute('aria-label', t('tools.talmud_scan_zoom_in'));
-    bar.appendChild(out); bar.appendChild(level); bar.appendChild(zin);
+    const full = talmudNode('button', 'tool-history-chip talmud-scan-full');
+    full.type = 'button';
+    bar.appendChild(out); bar.appendChild(level); bar.appendChild(zin); bar.appendChild(full);
     const frame = talmudNode('div', 'talmud-xframe');
     const sheet = talmudNode('div', 'talmud-xpage');
     const pageH = TalmudCore.dafHeight(layout);   // même blanc en bas qu'en haut
@@ -736,21 +782,45 @@ function talmudDafExactNode(tr, book, page, layout) {
         });
     };
     const apply = () => {
-        sheet.style.width = (TALMUD_DAF_ZOOMS[talmudDafZoom] * 100) + '%';
-        level.textContent = t('tools.talmud_scan_zoom') + ' ' + Math.round(TALMUD_DAF_ZOOMS[talmudDafZoom] * 100) + ' %';
-        out.disabled = talmudDafZoom === 0;
-        zin.disabled = talmudDafZoom === TALMUD_DAF_ZOOMS.length - 1;
+        sheet.style.width = (talmudDafZoom * 100) + '%';
+        level.textContent = t('tools.talmud_scan_zoom') + ' ' + Math.round(talmudDafZoom * 100) + ' %';
+        out.disabled = talmudDafZoom <= TALMUD_DAF_ZOOMS[0] + 0.001;
+        zin.disabled = talmudDafZoom >= TALMUD_DAF_ZOOMS[TALMUD_DAF_ZOOMS.length - 1] - 0.001;
         fit();
-        frame.scrollLeft = frame.scrollWidth;   // une page hébraïque se lit depuis la droite : le zoom reste calé sur le bord droit
     };
-    out.onclick = () => { talmudDafZoom = Math.max(0, talmudDafZoom - 1); apply(); };
-    zin.onclick = () => { talmudDafZoom = Math.min(TALMUD_DAF_ZOOMS.length - 1, talmudDafZoom + 1); apply(); };
+    const anchorRight = () => { frame.scrollLeft = frame.scrollWidth; };   // une page hébraïque se lit depuis la droite : le zoom des boutons reste calé sur le bord droit
+    out.onclick = () => { talmudDafZoom = TALMUD_DAF_ZOOMS.filter(z => z < talmudDafZoom - 0.001).pop() || TALMUD_DAF_ZOOMS[0]; apply(); anchorRight(); };
+    zin.onclick = () => { talmudDafZoom = TALMUD_DAF_ZOOMS.find(z => z > talmudDafZoom + 0.001) || TALMUD_DAF_ZOOMS[TALMUD_DAF_ZOOMS.length - 1]; apply(); anchorRight(); };
+    const showFull = () => {
+        wrap.classList.toggle('is-full', talmudDafFull);
+        full.textContent = t(talmudDafFull ? 'tools.talmud_scan_full_close' : 'tools.talmud_scan_full');
+        full.setAttribute('aria-pressed', String(talmudDafFull));
+    };
+    // En plein écran la page s'ouvre entière ; en sortant, on retrouve le zoom d'avant.
+    full.onclick = () => {
+        talmudDafFull = !talmudDafFull;
+        if (talmudDafFull) { talmudDafZoomBefore = talmudDafZoom; talmudDafZoom = 1; }
+        else talmudDafZoom = talmudDafZoomBefore || talmudDafZoom;
+        showFull();
+        apply();
+        frame.scrollTop = 0;
+        anchorRight();
+    };
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && talmudDafFull) { e.preventDefault(); full.click(); } });
+    showFull();
+    talmudDafPinch(frame, sheet, z => { talmudDafZoom = talmudDafClampZoom(z); apply(); });
+    // Le téléphone tourné : les lettres suivent la nouvelle largeur.
+    if (typeof ResizeObserver === 'function') {
+        let width = 0;
+        new ResizeObserver(() => { if (sheet.clientWidth !== width) { width = sheet.clientWidth; fit(); } }).observe(sheet);
+    }
     frame.appendChild(sheet);
     wrap.appendChild(bar);
     wrap.appendChild(frame);
     requestAnimationFrame(() => {
         if (!wrap.isConnected) return;
         apply();
+        anchorRight();
         // Les polices de la page (Guémara, écriture Rachi, gras) se chargent à la demande : on resserre les lignes une fois qu'elles sont là, pas avant.
         if (document.fonts && document.fonts.load) {
             Promise.all(['15px "HX Frank"', 'bold 15px "HX Frank"', '15px "HX Rashi"'].map(f => document.fonts.load(f, 'אבגדהוזחטיכלמנסעפצקרשת'))).then(() => { if (wrap.isConnected) fit(); }).catch(() => {});
