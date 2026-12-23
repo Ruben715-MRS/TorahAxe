@@ -3,7 +3,7 @@
 // =========================================================================
 // Transforme un texte hébreu avec voyelles en lettres latines lisibles par un francophone (prononciation séfarade) :
 // « בָּרוּךְ אַתָּה יְהוָה » → « Baroukh ata Adonaï ». Pour aider celles et ceux qui ne savent pas encore lire l'hébreu ; le texte hébreu reste la référence.
-// Règles : ou = ז/וּ, kh = כ, 'h = ח, ch = שׁ, ts = צ ; le Nom divin se lit « Adonaï » ; chéva : sonore (é) en début de mot ou après une voyelle longue, muet sinon ;
+// Règles : ou = ז/וּ, kh = כ, 'h = ח, ch = שׁ, ts = צ ; le Nom divin se lit « Adonaï », ou « Élohim » s'il a un 'hiriq sous le seul vav (« אֲדֹנָי יְהוִה ») ; chéva : sonore (é) en début de mot ou après une voyelle longue, muet sinon ;
 // le daguech fort double la lettre (nissim) ; le youd après 'hiriq, tséré ou ségol ne se prononce pas. Testé dans tests/translitCore.test.js.
 
 (function (root, factory) {
@@ -43,6 +43,12 @@
         return ls.length - from === 4 && ls.slice(from).map(function (l) { return l.c; }).join('') === 'יהוה';
     }
 
+    // Le Nom vocalisé comme « Élohim » : 'hiriq sous le vav. Quand il y en a un sous chaque lettre (« יִהִוִהִ », une intention de prière
+    // imprimée dans certaines bénédictions), il se lit toujours « Adonaï ».
+    function readsElohim(ls, from) {
+        return isTetragram(ls, from) && ls[from + 2].v === HIRIQ && ls[from + 1].v !== HIRIQ;
+    }
+
     // Un mot (sans maqaf ni espace).
     function word(w) {
         var ls = letters(w);
@@ -52,7 +58,11 @@
         if (ls[0].c === 'ק' && ls[0].v === QAMATS && ls[1] && ls[1].c === 'ד' && ls[1].shva) ls[0].v = 'ֹ';
         var tail = '', prefix = false;
         var tg = ls.length - 4;
-        if (tg >= 0 && (isTetragram(ls, tg) || ls.slice(tg).map(function (x) { return x.c; }).join('') === 'אדני')) { prefix = tg > 0; ls = ls.slice(0, tg); tail = 'Adonaï'; }
+        if (tg >= 0 && (isTetragram(ls, tg) || ls.slice(tg).map(function (x) { return x.c; }).join('') === 'אדני')) {
+            prefix = tg > 0;
+            tail = readsElohim(ls, tg) ? 'Élohim' : 'Adonaï';
+            ls = ls.slice(0, tg);
+        }
         var out = '';
         var open = false;          // la dernière syllabe se termine par une voyelle
         var prevLong = false;      // la voyelle d'avant est longue : un chéva qui suit est sonore

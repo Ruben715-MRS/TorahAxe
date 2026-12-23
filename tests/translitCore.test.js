@@ -20,3 +20,12 @@ test('phonétique : le Nom divin se lit Adonaï, le « s » entre voyelles se do
     assert.strictEqual(T.transliterate(''), '');
     assert.ok(plain(a.segments[9]).length > 100);
 });
+
+test('phonétique : le Nom vocalisé avec un \'hiriq se lit Élohim, à côté d\'Adonaï', () => {
+    assert.strictEqual(T.transliterate('אֲדֹנָ֥י יְהוִ֗ה'), 'Adonaï Élohim');
+    assert.strictEqual(T.transliterate('יְהֹוִה אֲדֹנָי'), 'Élohim Adonaï');
+    assert.strictEqual(T.transliterate('אֲדֹנָי יֱהֹוִה'), 'Adonaï Élohim');
+    assert.strictEqual(T.transliterate('וְלֵיהוִה'), 'Vélé-Élohim');
+    assert.strictEqual(T.transliterate('יְהֹוָה'), 'Adonaï');
+    assert.strictEqual(T.transliterate('יִהִוִהִ'), 'Adonaï');
+});
