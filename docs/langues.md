@@ -32,7 +32,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 
 - fichiers entiers, lus à la place du français (`TRANSLATED_FILES` dans `js/app/translations.js` ; sans réseau ni copie, le français) : résumés de chapitre (`data/en/tanakh/resume-*.json`, `data/en/michna/resume.json`, `data/en/talmud/resume.json`), `data/en/hilloulot/hilloulot.json`, `data/en/torah/special-readings.json` (les références des haftarot restent en français dans le fichier : l'écran les traduit) ;
 - `data/en/kevarim/names.json` : le nom et la présentation de chaque tombeau, par identifiant ;
-- `data/en/talmud/sugyot.json` : les repères du Talmud (titres de sugya), par traité et par `from` français ; chaque titre remplace le français, un traité pas encore traduit reste en français. **Fait : Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah et Taanit** ;
+- `data/en/talmud/sugyot.json` : les repères du Talmud (titres de sugya), par traité et par `from` français ; chaque titre remplace le français, un traité pas encore traduit reste en français. **Fait : Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah, Taanit et Megillah** ;
 - `data/en/citations.json` : les textes de chaque citation, par identifiant (`quoteTranslate` dans `js/app/quote.js`) ; l'hébreu et les liens restent dans `data/citations.json` ;
 - `lists` dans `ui/en.js` : énoncés des 613 commandements et intentions des Téhilim, ligne pour ligne ;
 - `strings` dans `ui/en.js` : fiches des jeûnes et des jours de fête.
@@ -45,6 +45,6 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 ## Où en est l'anglais
 
 - Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, rouleau de la Torah, et les contenus ci-dessus.
-- Encore en français : les repères du Talmud hors Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah et Taanit (`data/talmud/sugyot.json`, 310 000 mots), la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le Siddour, les jeux, les autres outils.
+- Encore en français : les repères du Talmud hors Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah, Taanit et Megillah (`data/talmud/sugyot.json`, 310 000 mots), la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le Siddour, les jeux, les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).
