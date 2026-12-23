@@ -3,7 +3,7 @@
 // La dernière réponse est gardée sur l'appareil : le bandeau reste affiché sans réseau, le jour même.
 
 // L'adresse du serveur, une fois mis en ligne (server/dedications/README.md). Vide : pas de bandeau, aucune requête.
-const DEDICATIONS_URL = '';
+const DEDICATIONS_URL = 'https://torahaxe-dedicaces.torahaxe.workers.dev';
 const DEDICATIONS_KEY = 'torahaxe_dedications_v1';
 const DEDICATIONS_FRESH_MS = 10 * 60 * 1000;
 
