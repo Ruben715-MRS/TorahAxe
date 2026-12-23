@@ -98,7 +98,12 @@ test('le build natif par défaut embarque tout data/ ; seul --slim retire les pa
     const www = path.join(root, 'www');
     const run = args => execFileSync(process.execPath, ['scripts/build.js'].concat(args), { cwd: root, stdio: 'ignore' });
     try {
+        // Un fichier retiré du dépôt ne doit pas survivre dans www/ d'une compilation à la suivante.
+        const stale = path.join(www, 'assets', 'retire', 'ancien.bin');
+        fs.mkdirSync(path.dirname(stale), { recursive: true });
+        fs.writeFileSync(stale, 'x');
         run(['--native']);
+        assert.ok(!fs.existsSync(stale));
         assert.ok(fs.existsSync(path.join(www, 'data', 'talmud', 'shabbat.json')));
         assert.ok(!fs.existsSync(path.join(www, 'data', 'packs.json')));
         run(['--native', '--slim']);
