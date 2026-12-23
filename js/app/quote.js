@@ -1,5 +1,9 @@
 // La parole entre guillemets français ; si elle en contient déjà, ceux de l'intérieur passent en guillemets anglais pour ne pas se doubler.
-function quoteQuoted(fr) { return '«\u00A0' + String(fr).replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D') + '\u00A0»'; }
+// En anglais : guillemets anglais, et simples à l'intérieur.
+function quoteQuoted(fr) {
+    if (UI_LANG !== LanguageCore.BASE) return '\u201C' + String(fr).replace(/\u201C/g, '\u2018').replace(/\u201D/g, '\u2019') + '\u201D';
+    return '«\u00A0' + String(fr).replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D') + '\u00A0»';
+}
 
 // =========================================================================
 // === LA CITATION DU JOUR (carte en bas de l'onglet Aujourd'hui, et sa fiche) ===
@@ -39,12 +43,25 @@ function quoteFavSet(next) {
     }
 }
 
+// Les textes d'une autre langue (data/<langue>/citations.json : { id: { fr, auteur, epoque, themes, refs, contexte, explication } }) remplacent le français ; l'hébreu,
+// les liens et les saisons restent ceux de data/citations.json. `law` garde la référence française du Choul'han Aroukh, d'où se tire le lien vers le siman.
+function quoteTranslate(citations, texts) {
+    if (!texts) return;
+    citations.forEach(c => {
+        const x = texts[c.id];
+        if (!x || x.refs.length !== c.sources.length) return;
+        ['fr', 'auteur', 'epoque', 'themes', 'contexte', 'explication'].forEach(k => { c[k] = x[k]; });
+        c.sources.forEach((s, i) => { s.law = s.ref; s.ref = x.refs[i]; });
+        if (c.originale && c.originale.langue === UI_LANG) delete c.originale;   // la citation est déjà dans sa langue d'origine
+    });
+}
+
 function quoteLoad() {
     if (!quotePromise) {
         quotePromise = fetch(QUOTE_URL).then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
-            quoteData = json && QuoteOfDayCore.problems(json).length === 0 ? json.citations : null;
-            if (!quoteData) quotePromise = null;   // échec : on pourra réessayer
-            return quoteData;
+            const list = json && QuoteOfDayCore.problems(json).length === 0 ? json.citations : null;
+            if (!list) quotePromise = null;   // échec : on pourra réessayer
+            return list && translationFetch('citations.json').then(texts => { quoteTranslate(list, texts); quoteData = list; return list; });
         });
     }
     return quotePromise;
@@ -82,7 +99,7 @@ function quoteSection(title, text) {
 
 function quoteOpenSource(s) {
     const o = s.open;
-    const law = !o && CommandmentsCore.parseChoulhan(s.ref).find(x => x.type === 'choulhan');
+    const law = !o && CommandmentsCore.parseChoulhan(s.law || s.ref).find(x => x.type === 'choulhan');
     quoteCloseSheet(true);
     if (law) { choulhanOpenAt(law.part, law.siman, 'screen-main', law.seif ? law.seif - 1 : undefined, { direct: true }); return; }
     if (!o) return;
@@ -266,7 +283,7 @@ function quoteBuildSheet(c) {
     const list = hEl('ul', 'quote-sources');
     c.sources.forEach(s => {
         const li = hEl('li');
-        const law = !s.open && CommandmentsCore.parseChoulhan(s.ref).find(x => x.type === 'choulhan');   // le Choul'han Aroukh ou le Rema : le siman, dans l'application
+        const law = !s.open && CommandmentsCore.parseChoulhan(s.law || s.ref).find(x => x.type === 'choulhan');   // le Choul'han Aroukh ou le Rema : le siman, dans l'application
         if (s.open || law) {
             const b = hButton('quote-source-link', () => quoteOpenSource(s));
             b.textContent = s.ref;

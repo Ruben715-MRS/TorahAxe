@@ -48,6 +48,23 @@ test('tombeaux : un nom et une présentation par personne', () => {
     Object.keys(names).forEach(id => assert.ok(names[id].length === 2 && names[id].every(s => s && !/[«»\u00a0]/.test(s)), id));
 });
 
+test('citations : toutes traduites, une référence par source', () => {
+    const en = read('en/citations.json'), fr = read('citations.json').citations;
+    assert.deepStrictEqual(Object.keys(en), fr.map(c => c.id));
+    const verse = s => (s.match(/\d+[ab]?/g) || []).join();
+    fr.forEach(c => {
+        const x = en[c.id];
+        assert.strictEqual(x.refs.length, c.sources.length, c.id);
+        x.refs.forEach((r, i) => assert.strictEqual(verse(r), verse(c.sources[i].ref), c.id));
+        assert.ok(x.themes.length && x.themes.length <= c.themes.length, c.id);
+        [x.fr, x.auteur, x.epoque, x.contexte, x.explication, ...x.themes, ...x.refs].forEach(s => {
+            assert.ok(typeof s === 'string' && s.trim() && !/[«»\u00a0éèêàçùœ]/.test(s), c.id + ' : ' + s);
+            assert.strictEqual((s.match(/“/g) || []).length, (s.match(/”/g) || []).length, c.id);
+        });
+        assert.ok(x.fr !== c.fr && x.contexte !== c.contexte && x.explication !== c.explication, c.id);
+    });
+});
+
 test('613 commandements et intentions des Téhilim : autant de lignes qu\'en français', () => {
     const lists = I.loadPack('en').lists, C = require('../js/commandments613Data.js'), T = require('../js/tehilimIntentionsData.js');
     assert.strictEqual(lists.mitsvotPositives.length, C.POSITIVE.length);
