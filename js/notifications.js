@@ -35,7 +35,7 @@
             try { s = core.normalize(JSON.parse(root.localStorage.getItem('torahaxe_quote_reminder_v1') || 'null')); } catch (e) { return Promise.resolve([]); }
             if (!s.on) return Promise.resolve([]);
             return root.quoteLoad().then(function (list) {
-                return list ? core.plan(s, list, now).map(function (x) { var d = core.describe(x, function (k, p) { return t(k, p); }); return { at: x.at, id: x.id, title: d.title, body: d.body }; }) : [];
+                return list ? core.plan(s, list, now).map(function (x) { var d = core.describe(x, function (k, p) { return t(k, p); }, root.quoteQuoted); return { at: x.at, id: x.id, title: d.title, body: d.body }; }) : [];
             }, function () { return []; });
         },
         // Le réveil de Chabbat et de Yom Tov (js/wakeAlarmCore.js). `wakePlugin` : la vraie alarme d'Android ; null sur iPhone, où ce sont des notifications.

@@ -58,8 +58,9 @@
         return out.slice(0, MAX_PENDING);
     }
 
-    // Le texte de la notification : `tr` traduit (injecté, pour rester testable).
-    function describe(item, tr) {
+    // Le texte de la notification : `tr` traduit et `quoted` met entre guillemets dans une autre langue (injectés, pour rester testable).
+    function describe(item, tr, quoted) {
+        if (quoted) return { title: tr('quote.rem_title'), body: quoted(item.fr) + ' — ' + item.auteur };
         return { title: tr('quote.rem_title'), body: '«\u00A0' + item.fr.replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D') + '\u00A0» — ' + item.auteur };
     }
 
