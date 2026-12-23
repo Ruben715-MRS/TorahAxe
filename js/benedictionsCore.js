@@ -68,10 +68,11 @@
         return def ? def.fr : String(b);
     }
 
-    function searchText(food, rite) {
-        var parts = [food.n, food.hint || ''].concat(food.alt || []);
-        (view(food, rite).steps || []).forEach(function (s) { parts.push(s.t); });
-        blessingsOf(food, rite).forEach(function (b) { parts.push(label(b)); });
+    function searchText(food, rite, shown, text) {
+        var names = shown || food, tr = text || String;
+        var parts = [names.n, names.hint || ''].concat(names.alt || []);
+        (view(food, rite).steps || []).forEach(function (s) { parts.push(tr(s.t)); });
+        blessingsOf(food, rite).forEach(function (b) { parts.push(tr(label(b))); });
         return stemmed(parts.join(' '));
     }
 
@@ -80,10 +81,11 @@
     function filterFoods(f) {
         f = f || {};
         var words = active(f.query) ? stemmed(f.query).split(' ').filter(Boolean) : [];
+        function shown(food) { return f.food ? f.food(food) : food; }
         var found = Data.FOODS.filter(function (food) {
             if (active(f.b) && blessingsOf(food, f.rite).indexOf(f.b) === -1) return false;
             if (!words.length) return true;
-            var hay = searchText(food, f.rite);
+            var hay = searchText(food, f.rite, shown(food), f.text);
             return words.every(function (w) { return hay.indexOf(w) !== -1; });
         });
         if (!words.length) return found;
@@ -92,14 +94,14 @@
         // À rang égal : les noms les plus courts (le nom exact, « Pâtes », est le plus court), puis l'ordre du guide.
         var q = stemmed(f.query);
         function rank(food) {
-            var n = stemmed(food.n);
+            var names = shown(food), n = stemmed(names.n);
             if (n === q) return 0;
-            if ((food.alt || []).some(function (a) { return stemmed(a) === q; })) return 1;
+            if ((names.alt || []).some(function (a) { return stemmed(a) === q; })) return 1;
             if (n.indexOf(q) === 0) return 2;
             if ((' ' + n + ' ').indexOf(' ' + q + ' ') !== -1) return 3;
             return 4;
         }
-        return found.map(function (food, i) { return { food: food, rank: rank(food), len: food.n.length, i: i }; })
+        return found.map(function (food, i) { return { food: food, rank: rank(food), len: shown(food).n.length, i: i }; })
             .sort(function (a, b) { return a.rank - b.rank || a.len - b.len || a.i - b.i; })
             .map(function (x) { return x.food; });
     }

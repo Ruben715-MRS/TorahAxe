@@ -94,6 +94,7 @@ function setup() {
         TefilinCore: T, Object, Math, JSON, String, Promise,
         localStorage: { getItem: () => null, setItem: () => {} },
         riteFull: () => 'ashkenaze',
+        tx: require('../js/languageCore.js').format,      // en français : le texte tel quel
         document: { createElement: t => new Element(t), createElementNS: (_, t) => new Element(t), createTextNode: t => { const n = new Element('#text'); n.textContent = t; return n; }, addEventListener() {}, hidden: false },
         window: { addEventListener() {} },
         navigator: { mediaDevices: { getUserMedia: () => new Promise(r => pending.push(r)) } },

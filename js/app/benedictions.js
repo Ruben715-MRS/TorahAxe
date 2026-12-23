@@ -23,12 +23,23 @@ function benSaveRite(rite) {
     try { localStorage.setItem(BEN_RITE_KEY, rite); } catch (e) { /* stockage indisponible */ }
 }
 
+// Un texte français du guide est traduit ici, comme dans le Siddour (sdT) : les données restent en français, `phrases` de ui/<langue>.js donne le reste.
 function benNode(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = tx(text);
     return el;
 }
+
+// Un aliment dans la langue de l'interface : { n, hint, alt }. Les noms français servent de clés (écarts des rites, bénédictions finales) : ils ne sont remplacés qu'ici,
+// à l'affichage et dans la recherche. La liste `foods` de ui/<langue>.js : numéro de l'aliment → nom|précision|autres noms, séparés par des virgules.
+function benFood(food) {
+    const line = ((uiPack() || {}).foods || {})[food.id];
+    if (!line) return food;
+    const [n, hint, alt] = line.split('|');
+    return { n, hint: hint || '', alt: alt ? alt.split(', ') : [] };
+}
+function benLabel(b) { return tx(BenedictionsCore.label(b)); }
 
 function benHebrew(tag, text, className) {
     const el = benNode(tag, className, text);
@@ -149,7 +160,7 @@ function benIkarPanel() {
         line.appendChild(benBlessingTag(r.b));
         result.appendChild(line);
         result.appendChild(benNode('p', 'tool-small', IKAR_MSG[r.rule]));
-        if (r.ignored) result.appendChild(benNode('p', 'tool-small', r.ignored + ' ingrédient(s) ignoré(s) comme liant.'));
+        if (r.ignored) result.appendChild(benNode('p', 'tool-small', tx('{n} ingrédient(s) ignoré(s) comme liant.', { n: r.ignored })));
     }
 
     function draw() {
@@ -157,7 +168,7 @@ function benIkarPanel() {
         ikarRows.forEach((row, i) => {
             const line = benNode('div', 'ben-ikar-row');
             const sel = benNode('select', 'tool-input ben-ikar-sel');
-            sel.setAttribute('aria-label', 'Bénédiction de l\'ingrédient ' + (i + 1));
+            sel.setAttribute('aria-label', tx('Bénédiction de l\'ingrédient {n}', { n: i + 1 }));
             D.ORDER.filter(b => b !== 'aucune').forEach(b => {
                 const o = benNode('option', '', BenedictionsCore.label(b));
                 o.value = b;
@@ -168,7 +179,7 @@ function benIkarPanel() {
             const pct = benNode('input', 'tool-input ben-ikar-pct');
             pct.type = 'number'; pct.min = '0'; pct.step = '1';
             pct.value = String(row.pct);
-            pct.setAttribute('aria-label', 'Part de l\'ingrédient ' + (i + 1));
+            pct.setAttribute('aria-label', tx('Part de l\'ingrédient {n}', { n: i + 1 }));
             pct.oninput = () => { row.pct = Math.max(0, Number(pct.value) || 0); refresh(); };
             line.appendChild(sel);
             line.appendChild(pct);
@@ -179,12 +190,12 @@ function benIkarPanel() {
                 cb.checked = !!row[key];
                 cb.onchange = () => { row[key] = cb.checked; refresh(); };
                 lab.appendChild(cb);
-                lab.appendChild(document.createTextNode(' ' + text));
+                lab.appendChild(document.createTextNode(' ' + tx(text)));
                 line.appendChild(lab);
             });
             const del = benNode('button', 'tool-history-chip', 'Retirer');
             del.type = 'button';
-            del.setAttribute('aria-label', 'Retirer l\'ingrédient ' + (i + 1));
+            del.setAttribute('aria-label', tx('Retirer l\'ingrédient {n}', { n: i + 1 }));
             del.onclick = () => { ikarRows.splice(i, 1); draw(); refresh(); };
             line.appendChild(del);
             list.appendChild(line);
@@ -235,9 +246,10 @@ function benHalakhaPanel() {
             sec.list.forEach((item, i) => {
                 const li = benNode('li', 'ben-halakha-step ben-halakha-step-' + item.b);
                 li.appendChild(benNode('span', 'ben-halakha-num', String(i + 1)));
-                const m = /^(\S+)\s*([\s\S]*)$/.exec(item.t);
+                const line = tx(item.t);
+                const m = /^(\S+)\s*([\s\S]*)$/.exec(line);
                 const text = benNode('span', 'ben-halakha-step-text');
-                text.appendChild(benNode('strong', '', m ? m[1] : item.t));
+                text.appendChild(benNode('strong', '', m ? m[1] : line));
                 if (m && m[2]) text.appendChild(document.createTextNode(' ' + m[2]));
                 li.appendChild(text);
                 ol.appendChild(li);
@@ -264,10 +276,11 @@ function benHalakhaPanel() {
             const ul = benNode('ul', 'ben-halakha-ex');
             sec.examples.forEach(ex => {
                 const li = benNode('li', '', ex.t);
-                if (ex.q && BenedictionsCore.filterFoods({ query: ex.q }).length) {
-                    const link = benNode('button', 'ben-halakha-link', 'Voir « ' + ex.q + ' » dans la liste');
+                const q = ex.q && tx(ex.q);
+                if (q && benFind({ query: q }).length) {
+                    const link = benNode('button', 'ben-halakha-link', tx('Voir « {q} » dans la liste', { q }));
                     link.type = 'button';
-                    link.onclick = () => benSearchFor(ex.q);
+                    link.onclick = () => benSearchFor(q);
                     li.appendChild(link);
                 }
                 ul.appendChild(li);
@@ -306,7 +319,7 @@ function benHalakhaPanel() {
 
 function benRenderRiteInfo() {
     const D = BenedictionsData;
-    toolEl('ben-rite-info').textContent = D.RITES[benState.rite].desc + ' ' + t(benState.rite === 'habad' ? 'tools.ben_rite_habad_hint' : 'tools.ben_rite_other_hint');
+    toolEl('ben-rite-info').textContent = tx(D.RITES[benState.rite].desc) + ' ' + t(benState.rite === 'habad' ? 'tools.ben_rite_habad_hint' : 'tools.ben_rite_other_hint');
 }
 
 // Les puces du filtre : leurs nombres dépendent du rite.
@@ -315,7 +328,7 @@ function benRenderChips() {
     const chips = toolEl('ben-chips');
     toolClear(chips);
     const counts = BenedictionsCore.countByBlessing(benState.rite);
-    [{ id: 'all', label: t('tools.ben_all') }].concat(D.ORDER.map(b => ({ id: b, label: BenedictionsCore.label(b) + ' · ' + counts[b] }))).forEach(c => {
+    [{ id: 'all', label: t('tools.ben_all') }].concat(D.ORDER.map(b => ({ id: b, label: benLabel(b) + ' · ' + counts[b] }))).forEach(c => {
         const btn = benNode('button', 'tool-history-chip', c.label);
         btn.type = 'button';
         btn.dataset.b = c.id;
@@ -335,25 +348,28 @@ function benTag(b) {
     const tag = benNode('span', 'kor-tag ben-tag ben-tag-' + b);
     if (D.BLESSINGS[b]) {
         tag.appendChild(benHebrew('span', D.BLESSINGS[b].he, 'ben-tag-he'));
-        tag.appendChild(document.createTextNode(' ' + D.BLESSINGS[b].fr));
+        tag.appendChild(document.createTextNode(' ' + tx(D.BLESSINGS[b].fr)));
     } else {
-        tag.textContent = D.NONE.fr;
+        tag.textContent = tx(D.NONE.fr);
     }
     return tag;
 }
 
+// La recherche dans la langue de l'interface.
+function benFind(filter) { return BenedictionsCore.filterFoods(uiPack() ? Object.assign({ food: benFood, text: tx }, filter) : filter); }
+
 function benRenderRows() {
     const D = BenedictionsData;
-    const rows = BenedictionsCore.filterFoods(benState);
+    const rows = benFind(benState);
     const list = toolEl('ben-rows');
     toolClear(list);
     rows.forEach(food => {
         const card = benNode('article', 'tool-result kor-card ben-card');
         card.dataset.row = String(food.id);
-        const view = BenedictionsCore.view(food, benState.rite);
-        card.appendChild(benNode('strong', 'kor-situation', food.n));
-        if (food.hint) card.appendChild(benNode('span', 'tool-small ben-hint', food.hint));       // la précision de contexte, sous le nom
-        if (food.alt && food.alt.length) card.appendChild(benNode('span', 'tool-small', 'Aussi : ' + food.alt.join(', ')));
+        const view = BenedictionsCore.view(food, benState.rite), shown = benFood(food);
+        card.appendChild(benNode('strong', 'kor-situation', shown.n));
+        if (shown.hint) card.appendChild(benNode('span', 'tool-small ben-hint', shown.hint));       // la précision de contexte, sous le nom
+        if (shown.alt && shown.alt.length) card.appendChild(benNode('span', 'tool-small', tx('Aussi : {names}', { names: shown.alt.join(', ') })));
         if (view.steps) {
             const steps = benNode('ol', 'ben-steps');
             view.steps.forEach(s => {
@@ -366,11 +382,11 @@ function benRenderRows() {
         } else {
             const tags = benNode('div', 'kor-tags');
             tags.appendChild(benBlessingTag(view.b));
-            if (view.diff) tags.appendChild(benNode('span', 'kor-tag ben-diff', t('tools.ben_diff', { rite: D.RITES.habad.short })));
+            if (view.diff) tags.appendChild(benNode('span', 'kor-tag ben-diff', t('tools.ben_diff', { rite: tx(D.RITES.habad.short) })));
             card.appendChild(tags);
             if (view.diff) {
                 const was = benNode('p', 'tool-small ben-was');
-                was.appendChild(document.createTextNode(t('tools.ben_habad_says', { rite: D.RITES.habad.short }) + ' '));
+                was.appendChild(document.createTextNode(t('tools.ben_habad_says', { rite: tx(D.RITES.habad.short) }) + ' '));
                 was.appendChild(benBlessingTag(view.habad));
                 card.appendChild(was);
             }
@@ -379,7 +395,7 @@ function benRenderRows() {
         // La précision du rite choisi (ses écarts ne viennent pas du Beth Loubavitch).
         if (view.note) {
             const box = benNode('div', 'ben-rite-note');
-            box.appendChild(benNode('strong', 'tool-small', t('tools.ben_rite_note', { rite: D.RITES[benState.rite].fr })));
+            box.appendChild(benNode('strong', 'tool-small', t('tools.ben_rite_note', { rite: tx(D.RITES[benState.rite].fr) })));
             box.appendChild(benNode('p', 'tool-small', view.note));
             card.appendChild(box);
         }
@@ -391,7 +407,7 @@ function benRenderRows() {
             const details = benNode('details', 'kor-details ben-notes');
             const key = fromGuide ? 'tools.ben_notes_' + (notes.length > 1 ? 'n' : '1') + (habad ? '' : '_habad') : 'tools.ben_app_notes_' + (notes.length > 1 ? 'n' : '1');
             details.appendChild(benNode('summary', '', t(key, { n: notes.join(', ') })));
-            notes.forEach(n => details.appendChild(benNode('p', 'tool-small', (notes.length > 1 ? '(' + n + ') ' : '') + D.NOTES[n])));
+            notes.forEach(n => details.appendChild(benNode('p', 'tool-small', (notes.length > 1 ? '(' + n + ') ' : '') + tx(D.NOTES[n]))));
             card.appendChild(details);
         });
         list.appendChild(card);
@@ -434,9 +450,9 @@ function benBlessingTag(b) {
     const tag = benNode('button', 'kor-tag ben-tag ben-tag-' + b + ' ben-tag-btn');
     tag.type = 'button';
     tag.dataset.blessing = b;
-    tag.setAttribute('aria-label', t('tools.ben_text_open', { name: D.BLESSINGS[b].fr }));
+    tag.setAttribute('aria-label', t('tools.ben_text_open', { name: tx(D.BLESSINGS[b].fr) }));
     tag.appendChild(benHebrew('span', D.BLESSINGS[b].he, 'ben-tag-he'));
-    tag.appendChild(document.createTextNode(' ' + D.BLESSINGS[b].fr));
+    tag.appendChild(document.createTextNode(' ' + tx(D.BLESSINGS[b].fr)));
     tag.onclick = () => benShowText(b);
     return tag;
 }
@@ -454,7 +470,7 @@ function benShowText(b) {
 
 // Ouvre le Siddour sur des sections ; le retour ramène ici.
 function benOpenSiddur(ids, title) {
-    openSiddurSections(ids, title);
+    openSiddurSections(ids, tx(title));
     toolReturns.siddur = 'screen-tool-benedictions';
     sdDirectBack = true;    // après l'ouverture : toolSiddurInit remet ce drapeau à zéro
 }
@@ -476,9 +492,9 @@ function benFinalRow(food) {
         const btn = benNode('button', 'kor-tag ben-final-btn ben-final-' + k);
         btn.type = 'button';
         btn.dataset.final = k;
-        btn.setAttribute('aria-label', t('tools.ben_final_open', { name: def.fr }));
+        btn.setAttribute('aria-label', t('tools.ben_final_open', { name: tx(def.fr) }));
         btn.appendChild(benHebrew('span', def.he, 'ben-tag-he'));
-        btn.appendChild(document.createTextNode(' ' + def.fr));
+        btn.appendChild(document.createTextNode(' ' + tx(def.fr)));
         btn.onclick = () => { const o = BenedictionsCore.finalOpen(k, rite); benOpenSiddur(o.ids, o.title); };
         line.appendChild(btn);
     });
@@ -486,10 +502,10 @@ function benFinalRow(food) {
     // La quantité : une seule ligne par mesure différente (un cas à plusieurs étapes peut en avoir deux).
     const seen = [];
     keys.forEach(k => {
-        const text = BenedictionsCore.shiur(k, food, rite);
+        const text = tx(BenedictionsCore.shiur(k, food, rite));
         if (seen.indexOf(text) === -1) seen.push(text);
     });
-    row.appendChild(benNode('p', 'tool-small ben-shiur', t('tools.ben_if', { shiur: seen.join(' ; ') })));
+    row.appendChild(benNode('p', 'tool-small ben-shiur', t('tools.ben_if', { shiur: seen.join(tx(' ; ')) })));
     const note = BenedictionsCore.finalNote(food, rite);
     if (note) row.appendChild(benNode('p', 'tool-small ben-shiur', note));
     return row;
@@ -512,7 +528,7 @@ function benFinalsPanel() {
         card.appendChild(benNode('p', 'tool-small', def.use));
         // L'ouverture dans le Siddour : une ligne fine à fleur du bas de la carte, avec un chevron (js/app/ui-rows.js).
         const open = uiList('is-flush');
-        open.appendChild(uiLinkRow({ title: t('tools.ben_final_open', { name: def.fr }), onClick: () => { const o = BenedictionsCore.finalOpen(k, benState.rite); benOpenSiddur(o.ids, o.title); } }));
+        open.appendChild(uiLinkRow({ title: t('tools.ben_final_open', { name: tx(def.fr) }), onClick: () => { const o = BenedictionsCore.finalOpen(k, benState.rite); benOpenSiddur(o.ids, o.title); } }));
         card.appendChild(open);
         panel.appendChild(card);
     });
@@ -529,7 +545,7 @@ function benRenderFinalsRule() {
     const rule = toolEl('ben-finals-rule');
     if (!rule) return;
     const S = D.SHIUR[benState.rite];
-    rule.textContent = t('tools.ben_finals_rule', { rite: D.RITES[benState.rite].fr, food: S.food, drink: S.drink }) + ' ' + D.SHIUR_HINT[benState.rite];
+    rule.textContent = t('tools.ben_finals_rule', { rite: tx(D.RITES[benState.rite].fr), food: tx(S.food), drink: tx(S.drink) }) + ' ' + tx(D.SHIUR_HINT[benState.rite]);
 }
 
 // Les autres bénédictions du groupe « Bénédictions » du Siddour : à la vue de…, odorat, tonnerre, Chéhé'héyanou…
@@ -569,7 +585,7 @@ function benSourceCard() {
     const S = BenedictionsData.SOURCE;
     const card = benNode('article', 'tool-result kor-type ben-source');
     card.appendChild(benNode('strong', '', t('tools.ben_source_title')));
-    card.appendChild(benNode('p', 'tool-small', t('tools.ben_source_text', { guide: S.guide, by: S.compiledBy, basis: S.basis })));
+    card.appendChild(benNode('p', 'tool-small', t('tools.ben_source_text', { guide: tx(S.guide), by: tx(S.compiledBy), basis: tx(S.basis) })));
     const link = benNode('a', 'final-link', S.name + ' · loubavitch.fr');
     link.href = S.url;
     link.target = '_blank';

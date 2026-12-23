@@ -19,7 +19,7 @@ function tsLoad() {
 }
 function tsSave() {
     try { localStorage.setItem(TS_KEY, JSON.stringify(tsBook)); }
-    catch (e) { if (typeof showToast === 'function') showToast('Impossible d\'enregistrer sur cet appareil.'); }
+    catch (e) { if (typeof showToast === 'function') showToast(tx('Impossible d\'enregistrer sur cet appareil.')); }
 }
 function tsNow() { return TsedakaCore.monthKey(new Date()); }
 function tsCurrent() { return TsedakaCore.monthOf(tsBook, tsMonth); }
@@ -29,8 +29,13 @@ function tsPut(month) {
     else tsBook.months[tsMonth] = month;
     tsSave();
 }
-function tsMoney(cents) { return TsedakaCore.format(cents, tsBook.currency); }
-function tsSymbol() { return TsedakaCore.CURRENCIES.find(c => c[0] === tsBook.currency)[1]; }
+// Un élément dont le texte français passe par `tx` ; pour ce que l'utilisateur a écrit lui-même (à qui il donne), uiNode.
+function tsNode(tag, className, text) { return uiNode(tag, className, text === undefined ? undefined : tx(text)); }
+function tsMoney(cents, code) { return TsedakaCore.format(cents, code || tsBook.currency, uiLocale()); }
+function tsMonthName(key) { return TsedakaCore.monthLabel(key, uiLocale()); }
+function tsInput(cents) { return TsedakaCore.inputValue(cents, UI_LANG !== LanguageCore.BASE); }
+function tsSymbol() { return tx(TsedakaCore.CURRENCIES.find(c => c[0] === tsBook.currency)[1]); }
+function tsCoinName(coin) { return coin.value >= 100 ? tsMoney(coin.value) : coin.value + '\u00a0' + tx(coin.minorName); }
 
 function toolTsedakaInit() {
     tsLoad();
@@ -44,15 +49,15 @@ function tsRender() {
     const body = toolEl('tool-tsedaka-body');
     if (!body) return;
     toolClear(body);
-    const tabs = uiNode('div');
+    const tabs = tsNode('div');
     tabs.id = 'ts-tabs';
-    tabs.setAttribute('aria-label', 'Rubriques de la tsédaka');
+    tabs.setAttribute('aria-label', tx('Rubriques de la tsédaka'));
     toolTabs(tabs, [
-        { id: 'boite', label: 'Ma boîte', btnId: 'ts-tab-boite' },
-        { id: 'calcul', label: 'Calcul', btnId: 'ts-tab-calcul' },
-        { id: 'dons', label: 'Dons', btnId: 'ts-tab-dons' },
-        { id: 'questions', label: 'Questions', btnId: 'ts-tab-questions' },
-        { id: 'tsedaka', label: 'Repères', btnId: 'ts-tab-tsedaka' }
+        { id: 'boite', label: tx('Ma boîte'), btnId: 'ts-tab-boite' },
+        { id: 'calcul', label: tx('Calcul'), btnId: 'ts-tab-calcul' },
+        { id: 'dons', label: tx('Dons'), btnId: 'ts-tab-dons' },
+        { id: 'questions', label: tx('Questions'), btnId: 'ts-tab-questions' },
+        { id: 'tsedaka', label: tx('Repères'), btnId: 'ts-tab-tsedaka' }
     ], tsTab, id => tsGo(id));
     body.appendChild(tabs);
     ({ boite: tsGiving ? tsRenderGive : tsRenderBox, calcul: tsRenderCalc, dons: tsRenderGifts, questions: tsRenderQuestions, tsedaka: tsRenderTsedaka })[tsTab](body);
@@ -84,10 +89,10 @@ function tsCoinFace(el, coin, width) {
 }
 // Le réglage de la monnaie, dans « Ma boîte » et dans « Calcul ».
 function tsCurrencyList() {
-    const list = uiList(), others = Object.keys(tsBook.boxes).map(c => TsedakaCore.format(tsBook.boxes[c].total, c) + (/^(USD|CAD)$/.test(c) ? ' (' + c + ')' : ''));
+    const list = uiList(), others = Object.keys(tsBook.boxes).map(c => tsMoney(tsBook.boxes[c].total, c) + (/^(USD|CAD)$/.test(c) ? ' (' + c + ')' : ''));
     list.appendChild(uiSelectRow({
-        id: 'ts-currency', title: 'Monnaie', sub: others.length ? 'Gardé dans vos autres boîtes\u00a0: ' + others.join(', ') : '',
-        options: TsedakaCore.CURRENCIES.map(c => [c[0], c[2]]), value: tsBook.currency,
+        id: 'ts-currency', title: tx('Monnaie'), sub: others.length ? tx('Gardé dans vos autres boîtes\u00a0: {sums}', { sums: others.join(', ') }) : '',
+        options: TsedakaCore.CURRENCIES.map(c => [c[0], tx(c[2])]), value: tsBook.currency,
         // Ne pas redonner le focus à la liste après le nouveau dessin : sur iPhone, cela la rouvre aussitôt.
         onChange: v => { TsedakaCore.setCurrency(tsBook, v); tsSave(); tsRender(); }
     }));
@@ -95,11 +100,11 @@ function tsCurrencyList() {
 }
 // Les pièces à toucher ; `onAdd(pièce)` après chaque ajout. La vibration partout, le son seulement dans la boîte (pas pendant la prière).
 function tsCoinGrid(coins, onAdd) {
-    const grid = uiNode('div', 'ts-coins');
+    const grid = tsNode('div', 'ts-coins');
     coins.forEach(coin => {
-        const b = tsCoinFace(uiNode('button', 'ts-coin'), coin, coin.width);
+        const b = tsCoinFace(tsNode('button', 'ts-coin'), coin, coin.width);
         b.type = 'button';
-        b.setAttribute('aria-label', 'Mettre ' + coin.name + ' dans la boîte');
+        b.setAttribute('aria-label', tx('Mettre {coin} dans la boîte', { coin: tsCoinName(coin) }));
         b.onclick = () => {
             tsBook.box = TsedakaCore.addCoin(tsBook.box, coin.value, tsToday());
             tsSave();
@@ -112,13 +117,15 @@ function tsCoinGrid(coins, onAdd) {
 }
 function tsUndoCoin() { tsBook.box = TsedakaCore.takeCoin(tsBook.box); tsSave(); }
 function tsBoxSince(box) {
-    if (!box.total) return 'La boîte est vide : touchez une pièce.';
-    return box.count + (box.count > 1 ? ' pièces' : ' pièce') + (box.since ? ' depuis le ' + tsDay(box.since) : '');
+    if (!box.total) return tx('La boîte est vide : touchez une pièce.');
+    const p = { n: box.count, day: tsDay(box.since) };
+    if (box.count > 1) return box.since ? tx('{n} pièces depuis le {day}', p) : tx('{n} pièces', p);
+    return box.since ? tx('{n} pièce depuis le {day}', p) : tx('{n} pièce', p);
 }
 // La tuile du raccourci « Tsédaka » (js/app/shortcuts.js) : la somme en attente, ou rien.
 function tsBoxCaption() {
     tsLoad();
-    return tsBook.box.total ? tsMoney(tsBook.box.total) + ' à donner' : '';
+    return tsBook.box.total ? tx('{sum} à donner', { sum: tsMoney(tsBook.box.total) }) : '';
 }
 // Chaque pièce garde sa place d'après son rang : au-delà de BOX_SHOWN, les nouvelles recouvrent les plus anciennes.
 function tsDrawPile(pile, dropLast) {
@@ -127,32 +134,32 @@ function tsDrawPile(pile, dropLast) {
     box.coins.forEach((value, i) => {
         const coin = known.find(c => c.value === value) || { metal: 'silver', label: '', width: 54 };   // une pièce retirée de la liste depuis
         const slot = (box.count - box.coins.length + i) % TsedakaCore.BOX_SHOWN, row = Math.floor(slot / 7);
-        const el = tsCoinFace(uiNode('span', 'ts-pile-coin' + (dropLast && i === box.coins.length - 1 ? ' is-new' : '')), coin, coin.width * (coin.note ? 0.55 : 0.62));
+        const el = tsCoinFace(tsNode('span', 'ts-pile-coin' + (dropLast && i === box.coins.length - 1 ? ' is-new' : '')), coin, coin.width * (coin.note ? 0.55 : 0.62));
         el.style.left = (4 + (slot % 7) * 31 + (row % 2) * 5) + 'px';
         el.style.bottom = (5 + row * 20 + (slot * 5) % 4) + 'px';
         pile.appendChild(el);
     });
 }
 function tsRenderBox(body) {
-    const sum = uiNode('div', 'ts-box-sum');
+    const sum = tsNode('div', 'ts-box-sum');
     sum.setAttribute('aria-live', 'polite');
-    const total = uiNode('strong', 'ts-box-total');
+    const total = tsNode('strong', 'ts-box-total');
     total.id = 'ts-box-total';
-    const since = uiNode('span', 'ts-box-since');
+    const since = tsNode('span', 'ts-box-since');
     sum.append(total, since);
-    const box = uiNode('div', 'ts-box');
+    const box = tsNode('div', 'ts-box');
     box.setAttribute('aria-hidden', 'true');
-    const he = uiNode('span', 'ts-box-he', 'צדקה');
+    const he = tsNode('span', 'ts-box-he', 'צדקה');
     he.lang = 'he';
     he.dir = 'rtl';
-    const glass = uiNode('div', 'ts-box-glass');
-    const pile = uiNode('div', 'ts-pile');
+    const glass = tsNode('div', 'ts-box-glass');
+    const pile = tsNode('div', 'ts-pile');
     glass.append(he, pile);
-    box.append(uiNode('div', 'ts-box-lid'), glass, uiNode('div', 'ts-box-foot'));
-    const undo = uiNode('button', 'ts-box-undo', 'Reprendre la dernière pièce');
+    box.append(tsNode('div', 'ts-box-lid'), glass, tsNode('div', 'ts-box-foot'));
+    const undo = tsNode('button', 'ts-box-undo', 'Reprendre la dernière pièce');
     undo.type = 'button';
     undo.id = 'ts-box-undo';
-    const give = uiNode('button', 'action-btn-wide', 'J\'ai donné\u00a0: vider la boîte');
+    const give = tsNode('button', 'action-btn-wide', 'J\'ai donné\u00a0: vider la boîte');
     give.type = 'button';
     give.id = 'ts-box-give';
     const update = dropLast => {
@@ -167,11 +174,11 @@ function tsRenderBox(body) {
     body.append(sum, box, tsCoinGrid(TsedakaCore.coins(tsBook.currency), () => { update(true); if (typeof playCoinSound === 'function') playCoinSound(); }), undo, give);
     body.appendChild(tsCurrencyList());
     // L'accès rapide : le raccourci « Tsédaka » de l'étoile ouvre cet écran.
-    const pin = uiNode('div', 'ts-box-pin');
+    const pin = tsNode('div', 'ts-box-pin');
     pin.id = 'ts-box-pin';
     body.appendChild(pin);
     if (typeof scPinSlot === 'function') scPinSlot(pin, 'tsedaka');
-    body.appendChild(uiListFoot(TsedakaCore.BOX_NOTE));
+    body.appendChild(uiListFoot(tx(TsedakaCore.BOX_NOTE)));
     update(false);
 }
 
@@ -179,14 +186,14 @@ function tsRenderBox(body) {
 function tsRenderGive(body) {
     const box = tsBook.box;
     tsMonth = tsNow();
-    const head = uiNode('section', 'ts-result');
-    head.appendChild(uiNode('span', 'ts-result-label', 'Dans ma boîte'));
-    head.appendChild(uiNode('strong', 'ts-result-due ts-give-total', tsMoney(box.total)));
-    head.appendChild(uiNode('p', 'ts-result-note', tsBoxSince(box)));
+    const head = tsNode('section', 'ts-result');
+    head.appendChild(tsNode('span', 'ts-result-label', 'Dans ma boîte'));
+    head.appendChild(tsNode('strong', 'ts-result-due ts-give-total', tsMoney(box.total)));
+    head.appendChild(tsNode('p', 'ts-result-note', tsBoxSince(box)));
     body.appendChild(head);
-    const form = uiNode('form', 'ts-give');
+    const form = tsNode('form', 'ts-give');
     const field = (id, label, input) => {
-        const l = uiNode('label', 'ts-give-label', label);
+        const l = tsNode('label', 'ts-give-label', label);
         l.htmlFor = input.id = id;
         input.className = 'tool-input';
         input.type = 'text';
@@ -194,33 +201,33 @@ function tsRenderGive(body) {
         form.append(l, input);
         return input;
     };
-    const amount = field('ts-give-amount', 'Montant réellement donné (' + tsSymbol() + ')', uiNode('input'));
+    const amount = field('ts-give-amount', tx('Montant réellement donné ({symbol})', { symbol: tsSymbol() }), tsNode('input'));
     amount.inputMode = 'decimal';
-    amount.value = TsedakaCore.inputValue(box.total);
-    const to = field('ts-give-to', 'À qui (facultatif)', uiNode('input'));
+    amount.value = tsInput(box.total);
+    const to = field('ts-give-to', 'À qui (facultatif)', tsNode('input'));
     to.maxLength = 80;
-    to.placeholder = 'Une association, une personne…';
+    to.placeholder = tx('Une association, une personne…');
     let counts = true;
     const list = uiList();
-    list.appendChild(uiSwitchRow({ id: 'ts-give-maasser', title: 'Compter dans mon maasser', sub: ' ', checked: true, onChange: on => { counts = on; update(); } }));
+    list.appendChild(uiSwitchRow({ id: 'ts-give-maasser', title: tx('Compter dans mon maasser'), sub: ' ', checked: true, onChange: on => { counts = on; update(); } }));
     const sub = list.querySelector('.ui-row-sub');
-    const rest = uiNode('p', 'ui-list-foot');
+    const rest = tsNode('p', 'ui-list-foot');
     rest.setAttribute('aria-live', 'polite');
     const update = () => {
         const cents = TsedakaCore.parseAmount(amount.value), r = TsedakaCore.compute(tsCurrent());
-        sub.textContent = !counts ? 'Le don est noté à part, sans toucher au maasser.'
-            : r.left > 0 ? TsedakaCore.monthLabel(tsMonth) + '\u00a0: reste ' + tsMoney(r.left) + ' à donner, puis ' + tsMoney(Math.max(0, r.left - cents)) + '.'
-                : 'Le don entre dans votre carnet du mois.';
-        rest.textContent = cents && cents < box.total ? 'Vous donnez moins que la boîte\u00a0: ' + tsMoney(box.total - cents) + ' y resteront.' : 'La boîte repartira de zéro. Le don reste noté dans l\'onglet «\u00a0Dons\u00a0».';
+        sub.textContent = !counts ? tx('Le don est noté à part, sans toucher au maasser.')
+            : r.left > 0 ? tx('{month}\u00a0: reste {left} à donner, puis {after}.', { month: tsMonthName(tsMonth), left: tsMoney(r.left), after: tsMoney(Math.max(0, r.left - cents)) })
+                : tx('Le don entre dans votre carnet du mois.');
+        rest.textContent = cents && cents < box.total ? tx('Vous donnez moins que la boîte\u00a0: {sum} y resteront.', { sum: tsMoney(box.total - cents) }) : tx('La boîte repartira de zéro. Le don reste noté dans l\'onglet «\u00a0Dons\u00a0».');
     };
     amount.oninput = update;
-    const ok = uiNode('button', 'action-btn-wide', 'Noter ce don');
+    const ok = tsNode('button', 'action-btn-wide', 'Noter ce don');
     ok.type = 'submit';
     ok.id = 'ts-give-ok';
     const back = () => { tsGiving = false; tsRender(); };
-    const link = (text, id, run) => { const b = uiNode('button', 'ts-box-undo', text); b.type = 'button'; b.id = id; b.onclick = run; return b; };
+    const link = (text, id, run) => { const b = tsNode('button', 'ts-box-undo', text); b.type = 'button'; b.id = id; b.onclick = run; return b; };
     form.append(list, rest, ok, link('Pas encore', 'ts-give-cancel', back), link('Vider sans noter de don', 'ts-give-empty', () => {
-        if (!window.confirm('Vider la boîte sans noter de don ?')) return;
+        if (!window.confirm(tx('Vider la boîte sans noter de don ?'))) return;
         tsBook.box = TsedakaCore.normalizeBox(null);
         tsSave();
         back();
@@ -228,13 +235,13 @@ function tsRenderGive(body) {
     form.onsubmit = e => {
         e.preventDefault();
         const cents = TsedakaCore.parseAmount(amount.value);
-        if (!cents) { amount.focus(); if (typeof showToast === 'function') showToast('Indiquez le montant du don.'); return; }
+        if (!cents) { amount.focus(); if (typeof showToast === 'function') showToast(tx('Indiquez le montant du don.')); return; }
         const gift = { id: String(Date.now()), day: tsToday(), amount: cents, to: to.value.trim() };
         if (!counts) gift.off = true;
         TsedakaCore.giveBox(tsBook, gift);
         tsSave();
         if (typeof triggerHaptic === 'function') triggerHaptic('success');
-        if (typeof showToast === 'function') showToast('Don de ' + tsMoney(cents) + ' noté dans vos dons.');
+        if (typeof showToast === 'function') showToast(tx('Don de {sum} noté dans vos dons.', { sum: tsMoney(cents) }));
         back();
     };
     body.appendChild(form);
@@ -246,23 +253,23 @@ function tsOpenBoxSheet(done) {
     tsLoad();
     sdSheet('Ma boîte de tsédaka', body => {
         let added = [];
-        const total = uiNode('strong', 'ts-sheet-total');
-        const line = uiNode('div', 'ts-sheet-line');
-        const note = uiNode('span');
+        const total = tsNode('strong', 'ts-sheet-total');
+        const line = tsNode('div', 'ts-sheet-line');
+        const note = tsNode('span');
         note.setAttribute('aria-live', 'polite');
-        const undo = uiNode('button', 'ts-box-undo', 'Annuler');
+        const undo = tsNode('button', 'ts-box-undo', 'Annuler');
         undo.type = 'button';
         const update = () => {
             total.textContent = tsMoney(tsBook.box.total);
-            note.textContent = added.length ? added.length + (added.length > 1 ? ' pièces ajoutées' : ' pièce ajoutée') + '\u00a0: ' + tsMoney(added.reduce((t, v) => t + v, 0)) : 'Touchez une pièce.';
+            note.textContent = !added.length ? tx('Touchez une pièce.') : (p => added.length > 1 ? tx('{n} pièces ajoutées\u00a0: {sum}', p) : tx('{n} pièce ajoutée\u00a0: {sum}', p))({ n: added.length, sum: tsMoney(added.reduce((t, v) => t + v, 0)) });
             undo.hidden = !added.length;
         };
         undo.onclick = () => { tsUndoCoin(); added.pop(); update(); };
         line.append(note, undo);
-        const ok = uiNode('button', 'action-btn-wide', done);
+        const ok = tsNode('button', 'action-btn-wide', done);
         ok.type = 'button';
         ok.onclick = () => sdCloseSheet(true);
-        const see = uiNode('button', 'ts-box-undo', 'Voir ma boîte');
+        const see = tsNode('button', 'ts-box-undo', 'Voir ma boîte');
         see.type = 'button';
         see.onclick = () => { sdCloseSheet(); openTool('tsedaka', 'screen-tool-siddur'); };
         const grid = tsCoinGrid(TsedakaCore.quickCoins(tsBook.currency), coin => { added.push(coin.value); update(); });
@@ -275,18 +282,18 @@ function tsOpenBoxSheet(done) {
 
 // --- Le mois affiché ------------------------------------------------------------------------------------------------------------------------------
 function tsMonthBar() {
-    const bar = uiNode('div', 'ts-month');
+    const bar = tsNode('div', 'ts-month');
     const step = (n, label, sign) => {
-        const b = uiNode('button', 'ts-month-btn', sign);
+        const b = tsNode('button', 'ts-month-btn', sign);
         b.type = 'button';
         b.id = n < 0 ? 'ts-month-prev' : 'ts-month-next';
-        b.setAttribute('aria-label', label);
+        b.setAttribute('aria-label', tx(label));
         b.disabled = n > 0 && tsMonth >= tsNow();
         b.onclick = () => { tsMonth = TsedakaCore.shiftMonth(tsMonth, n); tsRender(); };
         return b;
     };
     bar.appendChild(step(-1, 'Mois précédent', '‹'));
-    const name = uiNode('strong', 'ts-month-name', TsedakaCore.monthLabel(tsMonth));
+    const name = tsNode('strong', 'ts-month-name', tsMonthName(tsMonth));
     name.setAttribute('aria-live', 'polite');
     bar.appendChild(name);
     bar.appendChild(step(1, 'Mois suivant', '›'));
@@ -296,34 +303,34 @@ function tsMonthBar() {
 // --- Calcul ----------------------------------------------------------------------------------------------------------------------------------------
 // Une ligne de montant : le libellé à gauche, la saisie à droite ; « i » déplie la précision, s'il y en a une.
 function tsAmountRow(item, side) {
-    const row = uiNode('div', 'ui-row ts-row');
-    const input = uiNode('input', 'ts-amount');
+    const row = tsNode('div', 'ui-row ts-row');
+    const input = tsNode('input', 'ts-amount');
     input.id = 'ts-' + side + '-' + item.id;
     input.type = 'text';
     input.inputMode = 'decimal';
     input.autocomplete = 'off';
     input.placeholder = '0';
-    input.value = TsedakaCore.inputValue(tsCurrent()[side][item.id] || 0);
-    const label = uiNode('label', 'ui-row-text');
+    input.value = tsInput(tsCurrent()[side][item.id] || 0);
+    const label = tsNode('label', 'ui-row-text');
     label.htmlFor = input.id;
-    label.appendChild(uiNode('span', 'ui-row-title', item.title));
-    label.appendChild(uiNode('span', 'ui-row-sub', item.sub));
+    label.appendChild(tsNode('span', 'ui-row-title', item.title));
+    label.appendChild(tsNode('span', 'ui-row-sub', item.sub));
     row.appendChild(label);
     let note = null;
     if (item.note) {
-        note = uiNode('p', 'ts-row-note', item.note);
+        note = tsNode('p', 'ts-row-note', item.note);
         note.id = input.id + '-note';
         note.hidden = true;
-        const info = uiNode('button', 'ts-info', 'i');
+        const info = tsNode('button', 'ts-info', 'i');
         info.type = 'button';
-        info.setAttribute('aria-label', 'Précision : ' + item.title);
+        info.setAttribute('aria-label', tx('Précision : {title}', { title: tx(item.title) }));
         info.setAttribute('aria-expanded', 'false');
         info.setAttribute('aria-controls', note.id);
         info.onclick = () => { note.hidden = !note.hidden; info.setAttribute('aria-expanded', String(!note.hidden)); };
         row.appendChild(info);
     }
     row.appendChild(input);
-    const unit = uiNode('span', 'ts-unit', tsSymbol());
+    const unit = tsNode('span', 'ts-unit', tsSymbol());
     unit.setAttribute('aria-hidden', 'true');
     row.appendChild(unit);
     if (note) row.appendChild(note);
@@ -334,13 +341,13 @@ function tsAmountRow(item, side) {
         tsPut(m);
         tsUpdateResult();
     });
-    input.addEventListener('blur', () => { input.value = TsedakaCore.inputValue(tsCurrent()[side][item.id] || 0); });
+    input.addEventListener('blur', () => { input.value = tsInput(tsCurrent()[side][item.id] || 0); });
     return row;
 }
 function tsAmountList(body, title, items, side, totalId) {
-    const head = uiNode('div', 'ts-head');
-    head.appendChild(uiListHead(title));
-    if (totalId) { const total = uiNode('span', 'ts-total'); total.id = totalId; head.appendChild(total); }
+    const head = tsNode('div', 'ts-head');
+    head.appendChild(uiListHead(tx(title)));
+    if (totalId) { const total = tsNode('span', 'ts-total'); total.id = totalId; head.appendChild(total); }
     body.appendChild(head);
     const list = uiList();
     items.forEach(item => list.appendChild(tsAmountRow(item, side)));
@@ -354,32 +361,32 @@ function tsRenderCalc(body) {
     const from = Object.keys(m.in).length ? null : TsedakaCore.previousFilled(tsBook, tsMonth);
     if (from) {
         const copy = uiList();
-        copy.appendChild(uiLinkRow({ id: 'ts-copy', title: 'Reprendre les montants', sub: TsedakaCore.monthLabel(from), onClick: () => { tsPut(TsedakaCore.copyFrom(tsBook, from, tsMonth)); tsRender(); } }));
+        copy.appendChild(uiLinkRow({ id: 'ts-copy', title: tx('Reprendre les montants'), sub: tsMonthName(from), onClick: () => { tsPut(TsedakaCore.copyFrom(tsBook, from, tsMonth)); tsRender(); } }));
         body.appendChild(copy);
     }
     tsAmountList(body, 'Revenus du mois', TsedakaCore.INCOME, 'in', 'ts-total-in');
     const costs = tsAmountList(body, 'À déduire', TsedakaCore.COSTS, 'out', 'ts-total-out');
     costs.appendChild(uiSwitchRow({
-        id: 'ts-tight', title: 'Mon budget est serré', sub: 'Déduire aussi les dépenses du foyer', checked: m.tight,
+        id: 'ts-tight', title: tx('Mon budget est serré'), sub: tx('Déduire aussi les dépenses du foyer'), checked: m.tight,
         onChange: on => { const cur = tsCurrent(); cur.tight = on; if (!TsedakaCore.isEmpty(cur)) tsPut(cur); else tsBook.months[tsMonth] = cur; home.hidden = !on; tsUpdateResult(); }
     }));
-    const home = uiNode('div', 'ts-home');
+    const home = tsNode('div', 'ts-home');
     home.hidden = !m.tight;
     tsAmountList(home, 'Dépenses du foyer', TsedakaCore.HOME, 'out');
     body.appendChild(home);
 
-    const result = uiNode('section', 'ts-result');
+    const result = tsNode('section', 'ts-result');
     result.id = 'ts-result';
     body.appendChild(result);
     tsUpdateResult();
 
     const more = tsCurrencyList();
-    const clear = uiNode('button', 'ui-row is-action');
+    const clear = tsNode('button', 'ui-row is-action');
     clear.type = 'button';
     clear.id = 'ts-clear';
-    clear.textContent = 'Effacer les montants de ce mois';
+    clear.textContent = tx('Effacer les montants de ce mois');
     clear.onclick = () => {
-        if (!window.confirm('Effacer les revenus et les frais de ce mois ? Les dons notés sont gardés.')) return;
+        if (!window.confirm(tx('Effacer les revenus et les frais de ce mois ? Les dons notés sont gardés.'))) return;
         const cur = tsCurrent();
         cur.in = {}; cur.out = {}; cur.tight = false;
         tsPut(cur);
@@ -387,18 +394,18 @@ function tsRenderCalc(body) {
     };
     more.appendChild(clear);
     body.appendChild(more);
-    body.appendChild(uiListFoot('Vos montants ne nous sont jamais envoyés : ils restent sur cet appareil et dans vos propres sauvegardes (iCloud si vous l\'activez, ou Google sur Android). Changer de monnaie ne convertit pas les sommes. Postes du calcul d\'après maasser.com (Torah-Box). Pour un cas particulier, demandez à votre rabbin.'));
+    body.appendChild(uiListFoot(tx('Vos montants ne nous sont jamais envoyés : ils restent sur cet appareil et dans vos propres sauvegardes (iCloud si vous l\'activez, ou Google sur Android). Changer de monnaie ne convertit pas les sommes. Postes du calcul d\'après maasser.com (Torah-Box). Pour un cas particulier, demandez à votre rabbin.')));
 }
 
 function tsResultLine(label, value, strong) {
-    const line = uiNode('div', 'ts-line' + (strong ? ' is-strong' : ''));
-    line.appendChild(uiNode('span', '', label));
-    line.appendChild(uiNode('span', 'ts-line-value', value));
+    const line = tsNode('div', 'ts-line' + (strong ? ' is-strong' : ''));
+    line.appendChild(tsNode('span', '', label));
+    line.appendChild(tsNode('span', 'ts-line-value', value));
     return line;
 }
 function tsLeftLine(r) {
-    if (r.left > 0) return tsResultLine('Reste à donner', tsMoney(r.left), true);
-    return r.left < 0 ? tsResultLine('Donné d\'avance', tsMoney(-r.left), true) : tsResultLine('Reste à donner', 'Tout est donné', true);
+    if (r.left > 0) return tsResultLine(tx('Reste à donner'), tsMoney(r.left), true);
+    return r.left < 0 ? tsResultLine(tx('Donné d\'avance'), tsMoney(-r.left), true) : tsResultLine(tx('Reste à donner'), tx('Tout est donné'), true);
 }
 // Refait seulement les totaux et le résultat : la saisie en cours garde le clavier.
 function tsUpdateResult() {
@@ -408,19 +415,19 @@ function tsUpdateResult() {
     toolEl('ts-total-in').textContent = r.income ? tsMoney(r.income) : '';
     toolEl('ts-total-out').textContent = r.costs ? tsMoney(r.costs) : '';
     toolClear(box);
-    const top = uiNode('div', 'ts-result-top');
-    const main = uiNode('div', 'ts-result-main');
-    main.appendChild(uiNode('span', 'ts-result-label', 'Maasser du mois'));
-    const due = uiNode('strong', 'ts-result-due', tsMoney(r.due));
+    const top = tsNode('div', 'ts-result-top');
+    const main = tsNode('div', 'ts-result-main');
+    main.appendChild(tsNode('span', 'ts-result-label', 'Maasser du mois'));
+    const due = tsNode('strong', 'ts-result-due', tsMoney(r.due));
     due.id = 'ts-due';
     due.setAttribute('aria-live', 'polite');
     main.appendChild(due);
     top.appendChild(main);
-    const rates = uiNode('div', 'ts-rates');
+    const rates = tsNode('div', 'ts-rates');
     rates.setAttribute('role', 'group');
-    rates.setAttribute('aria-label', 'Part à donner');
+    rates.setAttribute('aria-label', tx('Part à donner'));
     TsedakaCore.RATES.forEach(rate => {
-        const b = uiNode('button', 'ts-rate', rate + '\u00a0%');
+        const b = tsNode('button', 'ts-rate', rate + tx('\u00a0%'));
         b.type = 'button';
         b.id = 'ts-rate-' + rate;
         b.setAttribute('aria-pressed', String(r.rate === rate));
@@ -436,13 +443,13 @@ function tsUpdateResult() {
     });
     top.appendChild(rates);
     box.appendChild(top);
-    if (r.income && !r.base) box.appendChild(uiNode('p', 'ts-result-note', 'Vos frais dépassent vos revenus : rien à prélever ce mois-ci.'));
-    else box.appendChild(tsResultLine('Revenu soumis au maasser', tsMoney(r.base)));
+    if (r.income && !r.base) box.appendChild(tsNode('p', 'ts-result-note', 'Vos frais dépassent vos revenus : rien à prélever ce mois-ci.'));
+    else box.appendChild(tsResultLine(tx('Revenu soumis au maasser'), tsMoney(r.base)));
     if (r.given) {
-        box.appendChild(tsResultLine('Déjà donné', tsMoney(r.given)));
+        box.appendChild(tsResultLine(tx('Déjà donné'), tsMoney(r.given)));
         box.appendChild(tsLeftLine(r));
     }
-    const go = uiNode('button', 'ts-result-btn', 'Noter un don');
+    const go = tsNode('button', 'ts-result-btn', 'Noter un don');
     go.type = 'button';
     go.id = 'ts-go-gifts';
     go.onclick = () => tsGo('dons');
@@ -453,36 +460,36 @@ function tsUpdateResult() {
 function tsDay(day) {
     if (!day) return '';
     const p = day.split('-').map(Number);
-    return new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p[0], p[1] - 1, p[2]));
+    return new Intl.DateTimeFormat(uiLocale(), { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(p[0], p[1] - 1, p[2]));
 }
 function tsToday() { const d = new Date(); return TsedakaCore.monthKey(d) + '-' + String(d.getDate()).padStart(2, '0'); }
 
 function tsRenderGifts(body) {
     const m = tsCurrent(), r = TsedakaCore.compute(m);
     body.appendChild(tsMonthBar());
-    const box = uiNode('section', 'ts-result');
-    box.appendChild(tsResultLine('Maasser du mois', tsMoney(r.due)));
-    box.appendChild(tsResultLine('Déjà donné', tsMoney(r.given)));
-    box.appendChild(r.due || r.given ? tsLeftLine(r) : uiNode('p', 'ts-result-note', 'Remplissez le calcul du mois pour savoir combien donner.'));
+    const box = tsNode('section', 'ts-result');
+    box.appendChild(tsResultLine(tx('Maasser du mois'), tsMoney(r.due)));
+    box.appendChild(tsResultLine(tx('Déjà donné'), tsMoney(r.given)));
+    box.appendChild(r.due || r.given ? tsLeftLine(r) : tsNode('p', 'ts-result-note', 'Remplissez le calcul du mois pour savoir combien donner.'));
     body.appendChild(box);
 
-    const form = uiNode('form', 'ts-form');
-    const amount = uiNode('input', 'tool-input ts-form-amount');
+    const form = tsNode('form', 'ts-form');
+    const amount = tsNode('input', 'tool-input ts-form-amount');
     amount.id = 'ts-gift-amount'; amount.type = 'text'; amount.inputMode = 'decimal'; amount.autocomplete = 'off';
-    amount.placeholder = 'Montant (' + tsSymbol() + ')';
-    amount.setAttribute('aria-label', 'Montant du don');
-    const to = uiNode('input', 'tool-input ts-form-to');
+    amount.placeholder = tx('Montant ({symbol})', { symbol: tsSymbol() });
+    amount.setAttribute('aria-label', tx('Montant du don'));
+    const to = tsNode('input', 'tool-input ts-form-to');
     to.id = 'ts-gift-to'; to.type = 'text'; to.maxLength = 80; to.autocomplete = 'off';
-    to.placeholder = 'À qui (facultatif)';
-    to.setAttribute('aria-label', 'Bénéficiaire du don, facultatif');
-    const add = uiNode('button', 'action-btn-wide', 'Ajouter ce don');
+    to.placeholder = tx('À qui (facultatif)');
+    to.setAttribute('aria-label', tx('Bénéficiaire du don, facultatif'));
+    const add = tsNode('button', 'action-btn-wide', 'Ajouter ce don');
     add.type = 'submit';
     add.id = 'ts-gift-add';
     form.append(amount, to, add);
     form.onsubmit = e => {
         e.preventDefault();
         const cents = TsedakaCore.parseAmount(amount.value);
-        if (!cents) { amount.focus(); if (typeof showToast === 'function') showToast('Indiquez le montant du don.'); return; }
+        if (!cents) { amount.focus(); if (typeof showToast === 'function') showToast(tx('Indiquez le montant du don.')); return; }
         const cur = tsCurrent();
         cur.gifts.unshift({ id: String(Date.now()), day: tsToday(), amount: cents, to: to.value.trim() });
         tsPut(cur);
@@ -491,20 +498,20 @@ function tsRenderGifts(body) {
     body.appendChild(form);
 
     if (m.gifts.length) {
-        body.appendChild(uiListHead('Dons du mois'));
+        body.appendChild(uiListHead(tx('Dons du mois')));
         const list = uiList();
         m.gifts.forEach(g => {
-            const row = uiNode('div', 'ui-row');
-            const text = uiNode('span', 'ui-row-text');
-            text.appendChild(uiNode('span', 'ui-row-title', g.to || 'Don'));
-            if (g.day) text.appendChild(uiNode('span', 'ui-row-sub', 'Noté le ' + tsDay(g.day) + (g.off ? ' · hors maasser' : '')));
+            const row = tsNode('div', 'ui-row');
+            const text = tsNode('span', 'ui-row-text');
+            text.appendChild(uiNode('span', 'ui-row-title', g.to || tx('Don')));
+            if (g.day) text.appendChild(tsNode('span', 'ui-row-sub', tx(g.off ? 'Noté le {day} · hors maasser' : 'Noté le {day}', { day: tsDay(g.day) })));
             row.appendChild(text);
-            row.appendChild(uiNode('span', 'ui-row-value', tsMoney(g.amount)));
-            const del = uiNode('button', 'ui-row-remove', 'Retirer');
+            row.appendChild(tsNode('span', 'ui-row-value', tsMoney(g.amount)));
+            const del = tsNode('button', 'ui-row-remove', 'Retirer');
             del.type = 'button';
-            del.setAttribute('aria-label', 'Retirer le don de ' + tsMoney(g.amount) + (g.to ? ' à ' + g.to : ''));
+            del.setAttribute('aria-label', tx(g.to ? 'Retirer le don de {sum} à {who}' : 'Retirer le don de {sum}', { sum: tsMoney(g.amount), who: g.to }));
             del.onclick = () => {
-                if (!window.confirm('Retirer ce don du carnet ?')) return;
+                if (!window.confirm(tx('Retirer ce don du carnet ?'))) return;
                 const cur = tsCurrent();
                 cur.gifts = cur.gifts.filter(x => x.id !== g.id);
                 tsPut(cur);
@@ -518,15 +525,15 @@ function tsRenderGifts(body) {
 
     const all = TsedakaCore.summary(tsBook);
     if (!all.months.length) return;
-    body.appendChild(uiListHead('Tous les mois'));
+    body.appendChild(uiListHead(tx('Tous les mois')));
     const months = uiList();
     months.id = 'ts-months';
-    const state = left => left > 0 ? 'Reste ' + tsMoney(left) : left < 0 ? 'Avance ' + tsMoney(-left) : 'À jour';
-    all.months.forEach(x => months.appendChild(uiValueRow(TsedakaCore.monthLabel(x.key), state(x.left), () => { tsMonth = x.key; tsGo('dons'); })));
-    const total = uiNode('div', 'ui-row ts-balance');
+    const state = left => left > 0 ? tx('Reste {sum}', { sum: tsMoney(left) }) : left < 0 ? tx('Avance {sum}', { sum: tsMoney(-left) }) : tx('À jour');
+    all.months.forEach(x => months.appendChild(uiValueRow(tsMonthName(x.key), state(x.left), () => { tsMonth = x.key; tsGo('dons'); })));
+    const total = tsNode('div', 'ui-row ts-balance');
     total.id = 'ts-balance';
-    total.appendChild(uiNode('span', 'ui-row-text', 'Solde'));
-    total.appendChild(uiNode('span', 'ui-row-value', state(all.left)));
+    total.appendChild(tsNode('span', 'ui-row-text', 'Solde'));
+    total.appendChild(tsNode('span', 'ui-row-value', state(all.left)));
     months.appendChild(total);
     body.appendChild(months);
 }
@@ -534,31 +541,31 @@ function tsRenderGifts(body) {
 // --- Questions -----------------------------------------------------------------------------------------------------------------------------------------
 function tsRenderQuestions(body) {
     TsedakaCore.QUESTIONS.forEach(group => {
-        body.appendChild(uiListHead(group.title));
+        body.appendChild(uiListHead(tx(group.title)));
         const list = uiList('ts-questions');
         group.items.forEach(item => {
-            const d = uiNode('details', 'ts-q');
-            d.appendChild(uiNode('summary', 'ui-row', item.q));
-            item.a.forEach(text => d.appendChild(uiNode('p', 'ts-a', text)));
-            if (item.src) d.appendChild(uiNode('p', 'tf-src ts-src', item.src));
+            const d = tsNode('details', 'ts-q');
+            d.appendChild(tsNode('summary', 'ui-row', item.q));
+            item.a.forEach(text => d.appendChild(tsNode('p', 'ts-a', text)));
+            if (item.src) d.appendChild(tsNode('p', 'tf-src ts-src', item.src));
             list.appendChild(d);
         });
         body.appendChild(list);
     });
-    body.appendChild(uiListFoot('Un résumé pour apprendre : pour un cas particulier, demandez à votre rabbin.'));
+    body.appendChild(uiListFoot(tx('Un résumé pour apprendre : pour un cas particulier, demandez à votre rabbin.')));
 }
 
 // --- Repères -------------------------------------------------------------------------------------------------------------------------------------------
 function tsCard(c) {
-    const card = uiNode('section', 'tf-card');
-    card.appendChild(uiNode('h3', 'tf-card-title', c.title));
-    if (c.items.length === 1) card.appendChild(uiNode('p', 'tf-intro ts-story', c.items[0]));
+    const card = tsNode('section', 'tf-card');
+    card.appendChild(tsNode('h3', 'tf-card-title', c.title));
+    if (c.items.length === 1) card.appendChild(tsNode('p', 'tf-intro ts-story', c.items[0]));
     else {
-        const ul = uiNode('ul', 'tf-items');
-        c.items.forEach(text => ul.appendChild(uiNode('li', '', text)));
+        const ul = tsNode('ul', 'tf-items');
+        c.items.forEach(text => ul.appendChild(tsNode('li', '', text)));
         card.appendChild(ul);
     }
-    card.appendChild(uiNode('p', 'tf-src', c.src));
+    card.appendChild(tsNode('p', 'tf-src', c.src));
     return card;
 }
 function tsOpenText(x) {
@@ -573,25 +580,25 @@ function tsOpenText(x) {
 }
 function tsRenderTsedaka(body) {
     body.appendChild(tsCard(TsedakaCore.INTRO));
-    const degrees = uiNode('div');
-    degrees.appendChild(uiListHead('Les huit degrés, du plus haut au plus bas'));
-    const list = uiNode('ol', 'ui-list ts-degrees');
+    const degrees = tsNode('div');
+    degrees.appendChild(uiListHead(tx('Les huit degrés, du plus haut au plus bas')));
+    const list = tsNode('ol', 'ui-list ts-degrees');
     TsedakaCore.DEGREES.forEach(([title, sub], i) => {
-        const row = uiNode('li', 'ui-row');
-        const n = uiNode('span', 'tf-step-n', String(i + 1));
+        const row = tsNode('li', 'ui-row');
+        const n = tsNode('span', 'tf-step-n', String(i + 1));
         n.setAttribute('aria-hidden', 'true');
         row.appendChild(n);
-        row.appendChild(uiRowText(title, sub));
+        row.appendChild(uiRowText(tx(title), tx(sub)));
         list.appendChild(row);
     });
     degrees.appendChild(list);
-    degrees.appendChild(uiListFoot('Rambam, dons aux pauvres 10:7-14 ; Choulhan Aroukh, Yoré Dé\'a 249:6-13'.replace(' ;', '\u202f;')));
+    degrees.appendChild(uiListFoot(tx('Rambam, dons aux pauvres 10:7-14\u202f; Choulhan Aroukh, Yoré Dé\'a 249:6-13')));
     body.appendChild(degrees);
     TsedakaCore.CARDS.forEach(c => body.appendChild(tsCard(c)));
-    const texts = uiNode('div');
-    texts.appendChild(uiListHead('Lire les textes'));
+    const texts = tsNode('div');
+    texts.appendChild(uiListHead(tx('Lire les textes')));
     const links = uiList();
-    TsedakaCore.TEXTS.forEach(x => links.appendChild(uiValueRow(x.label, x.ref, () => tsOpenText(x))));
+    TsedakaCore.TEXTS.forEach(x => links.appendChild(uiValueRow(tx(x.label), tx(x.ref), () => tsOpenText(x))));
     texts.appendChild(links);
     body.appendChild(texts);
 }
