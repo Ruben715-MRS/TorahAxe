@@ -181,6 +181,8 @@
         'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה לֵּאמֹר׃',
         'קַדֶּשׁ־לִי כָל־בְּכוֹר פֶּטֶר כָּל־רֶחֶם בִּבְנֵי יִשְׂרָאֵל בָּאָדָם וּבַבְּהֵמָה לִי הוּא׃'
     ];
+    // Le début de Véhaya ki yéviakha (Exode 13:11), sur l'autre page du livre.
+    var VEHAYA = 'וְהָיָה כִּי־יְבִאֲךָ יְהוָה אֶל־אֶרֶץ הַכְּנַעֲנִי כַּאֲשֶׁר נִשְׁבַּע לְךָ וְלַאֲבֹתֶיךָ וּנְתָנָהּ לָךְ׃';
 
     // Les halakhot : des questions courtes, une réponse par ligne. Séfarade : le texte fourni par Ruben (décembre 2026), d'après Maran (Choulhan Aroukh,
     // Ora'h 'Haïm 25 à 45), Rav Ovadia Yossef (Yabia Omer, Yé'havé Da'at, Halikhot Olam), le Ben Ich 'Haï, le Kaf Ha'Haïm et l'Or Létsion.
@@ -358,7 +360,7 @@
     }
 
     return {
-        RITES: RITES, SIDDUR_SECTION: SIDDUR_SECTION, SIDDUR_SECTIONS: SIDDUR_SECTIONS, KADECH: KADECH, BLESSINGS: BLESSINGS, MIRROR_DEFAULT: MIRROR_DEFAULT,
+        RITES: RITES, SIDDUR_SECTION: SIDDUR_SECTION, SIDDUR_SECTIONS: SIDDUR_SECTIONS, KADECH: KADECH, VEHAYA: VEHAYA, BLESSINGS: BLESSINGS, MIRROR_DEFAULT: MIRROR_DEFAULT,
         normRite: normRite, steps: steps, halakhot: halakhot, normMirror: normMirror, mirrorGuide: mirrorGuide,
         siddurSection: function (rite) { return SIDDUR_SECTION[normRite(rite)]; }
     };

@@ -384,19 +384,19 @@ function tfShapes(parent, shapes) {
         else parent.appendChild(tfSvg(tag, attrs, inner));
     });
 }
-// Le livre ouvert, en illustration : les premières lignes de Kadech Li (la page de droite d'abord, comme en hébreu).
+// Le livre ouvert, en illustration : le début de Kadech Li sur la page de droite, celui de Véhaya ki yéviakha sur la page de gauche.
 function tfBook() {
     const book = tfEl('figure', 'tf-book');
     const pages = tfEl('div', 'tf-book-pages');
     pages.dir = 'rtl'; pages.lang = 'he';
-    TefilinCore.KADECH.forEach((verse, i) => {
+    [['קַדֶּשׁ לִי', TefilinCore.KADECH.join(' ')], ['וְהָיָה כִּי יְבִאֲךָ', TefilinCore.VEHAYA]].forEach(([title, text]) => {
         const page = tfEl('div', 'tf-book-page');
-        if (!i) page.appendChild(tfEl('p', 'tf-book-title', 'קַדֶּשׁ לִי'));
-        page.appendChild(tfEl('p', 'tf-book-text', i ? verse + '\u00a0…' : verse));
+        page.appendChild(tfEl('p', 'tf-book-title', title));
+        page.appendChild(tfEl('p', 'tf-book-text', text + '\u00a0…'));
         pages.appendChild(page);
     });
     book.appendChild(pages);
-    book.appendChild(tfEl('figcaption', 'tf-book-ref', 'Kadech Li · Exode 13:1-2'));
+    book.appendChild(tfEl('figcaption', 'tf-book-ref', 'Kadech Li · Exode 13:1-2 ; Véhaya ki yéviakha · Exode 13:11'));
     return book;
 }
 function tfArt(id) {
