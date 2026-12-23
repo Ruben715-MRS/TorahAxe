@@ -8,7 +8,7 @@
 //   data/chemirat/fr/<règle>.json : la traduction française de TorahAxe, quand elle existe (sinon l'hébreu seul).
 // Le tout est régénéré par scripts/chemirat/build.js. Tout passe par textContent, jamais par du HTML. Outil d'étude, pas une décision de halakha.
 
-const CHEM_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const CHEM_MONTHS = ['janvier', tx('février'), 'mars', 'avril', 'mai', 'juin', 'juillet', tx('août'), 'septembre', 'octobre', 'novembre', tx('décembre')];
 const CHEM_KEY = 'torahaxe_chemirat_v1';
 let chemPlan = null;
 let chemPlanPromise = null;

@@ -352,7 +352,7 @@ function mknCampSvg() {
         const g = mknMakeItem(mknSvg('g', {}, svg), l.id, l.fr);
         mknSvg('rect', { x: r[0], y: r[1], width: r[2], height: r[3], class: 'mkn-levite' }, g);
         const cx = r[0] + r[2] / 2, cy = r[1] + r[3] / 2;
-        const text = mknSvg('text', { x: cx, y: cy + 1.6, 'font-size': l.id === 'moise' ? 3.4 : 4.4, 'text-anchor': 'middle', class: 'mkn-levite-name' }, g, l.id === 'moise' ? 'Moïse · Aaron' : l.fr);
+        const text = mknSvg('text', { x: cx, y: cy + 1.6, 'font-size': l.id === 'moise' ? 3.4 : 4.4, 'text-anchor': 'middle', class: 'mkn-levite-name' }, g, l.id === 'moise' ? tx('Moïse · Aaron') : l.fr);
         if (l.side === 'west') text.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
         if (l.side === 'east') text.setAttribute('transform', 'rotate(90 ' + cx + ' ' + cy + ')');
     });
@@ -365,7 +365,7 @@ function mknCampSvg() {
     return svg;
 }
 
-function mknFmtInt(n) { return n.toLocaleString('fr-FR').replace(/ | /g, ' '); }
+function mknFmtInt(n) { return n.toLocaleString(uiLocale()).replace(/ | /g, ' '); }
 
 // La différence entre les deux recensements, avec son signe (le vrai moins, pas le tiret).
 function mknSigned(n) { return n === 0 ? '0' : (n > 0 ? '+' : '−') + mknFmtInt(Math.abs(n)); }
@@ -928,7 +928,7 @@ function mknKetoretTab(body) {
     prep.appendChild(mknEl('h3', 'tool-h', t('tools.mkn_ket_prep_title')));
     mknPara(prep, t('tools.mkn_ket_prep_intro'));
     const adds = mknEl('div', 'hcal-feasts');
-    K.ADDITIVES.forEach(a => adds.appendChild(mknCard({ fr: a.fr, he: a.he, dims: a.amount + (a.opinion ? ' (' + a.opinion + ')' : ''), text: a.text, ref: 'Kéritot 6a' }, null, false)));
+    K.ADDITIVES.forEach(a => adds.appendChild(mknCard({ fr: a.fr, he: a.he, dims: a.amount + (a.opinion ? ' (' + a.opinion + ')' : ''), text: a.text, ref: tx('Kéritot 6a') }, null, false)));
     prep.appendChild(adds);
     const rules = mknEl('ul', 'hcal-list');
     K.RULES.forEach(r => rules.appendChild(mknEl('li', '', r.text)));
@@ -979,7 +979,7 @@ function mknKetoretSpices(K) {
         if (sp.torah) facts.push(t('tools.mkn_ket_spice_torah', { word: sp.torah }));
         else facts.push(t('tools.mkn_ket_spice_sages'));
         if (sp.debated) facts.push(t('tools.mkn_ket_spice_debated'));
-        mknFillSheet(sheet, { fr: sp.fr, he: sp.he, ref: 'Kéritot 6a', text: sp.identification, facts: facts });
+        mknFillSheet(sheet, { fr: sp.fr, he: sp.he, ref: tx('Kéritot 6a'), text: sp.identification, facts: facts });
     };
     K.byWeight().forEach(sp => {
         const btn = mknLegendBtn(null, sp.fr + ' (' + sp.he + ') · ' + sp.maneh);

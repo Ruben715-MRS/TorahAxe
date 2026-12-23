@@ -50,7 +50,7 @@ function korHebrew(tag, text, className) {
 }
 
 // « 1 taureau », « 7 agneaux » : le singulier pour 0 et 1.
-function korN(n, one, many) { return n.toLocaleString('fr-FR') + ' ' + (n > 1 ? many : one); }
+function korN(n, one, many) { return n.toLocaleString(uiLocale()) + ' ' + (n > 1 ? many : one); }
 
 // Une liste d'animaux accordée : [[1, 'taureau', 'taureaux'], [2, 'bélier', 'béliers']] → « 1 taureau, 2 béliers ».
 function korAnimalList(items) {
@@ -208,7 +208,7 @@ function korRenderRows() {
 function korDayCounts(day) {
     const parts = [];
     if (day.bulls) parts.push(korN(day.bulls, 'taureau', 'taureaux'));
-    if (day.rams) parts.push(korN(day.rams, 'bélier', 'béliers'));
+    if (day.rams) parts.push(korN(day.rams, tx('bélier'), tx('béliers')));
     if (day.lambs) parts.push(korN(day.lambs, 'agneau', 'agneaux'));
     if (day.goats) parts.push(korN(day.goats, 'bouc', 'boucs'));
     return parts.join(' · ');
@@ -287,9 +287,9 @@ function korRenderMoussafTotals() {
     box.appendChild(korNode('strong', 'kor-total-big', korN(t0.animals, 'animal', 'animaux') + ' · ' + korN(t0.days, 'jour', 'jours')));
     const lines = [];
     if (t0.bulls) lines.push(korN(t0.bulls, 'taureau', 'taureaux'));
-    if (t0.rams) lines.push(korN(t0.rams, 'bélier', 'béliers'));
+    if (t0.rams) lines.push(korN(t0.rams, tx('bélier'), tx('béliers')));
     if (t0.lambs) lines.push(korN(t0.lambs, 'agneau', 'agneaux'));
-    if (t0.goats) lines.push(korN(t0.goats, 'bouc de \'hatat', 'boucs de \'hatat'));
+    if (t0.goats) lines.push(korN(t0.goats, tx('bouc de \'hatat'), tx('boucs de \'hatat')));
     box.appendChild(korNode('p', 'kor-total-line', lines.join(' · ')));
     box.appendChild(korNode('p', 'tool-small', t('tools.korbanot_totals_sides', {
         flour: KorbanotCore.ephaText(t0.flour), oil: KorbanotCore.hinText(t0.oil), wine: KorbanotCore.hinText(t0.wine)
@@ -356,7 +356,7 @@ function korRenderMenahot(body) {
     filters.appendChild(korSelect('kor-m-flour', 'tools.korbanot_m_flour', korOptions({ 'blé': D.MENAHOT_LABELS.flour['blé'], orge: D.MENAHOT_LABELS.flour.orge }, 'tools.korbanot_all'), f.flour, set('flour')));
     filters.appendChild(korSelect('kor-m-incense', 'tools.korbanot_m_incense', [{ id: 'all', label: t('tools.korbanot_all') }, { id: 'oui', label: t('tools.korbanot_m_incense_yes') }, { id: 'non', label: t('tools.korbanot_m_incense_no') }], f.incense, set('incense')));
     filters.appendChild(korSelect('kor-m-burned', 'tools.korbanot_m_burned', korOptions(D.MENAHOT_LABELS.burned, 'tools.korbanot_all'), f.burned, set('burned')));
-    filters.appendChild(korSelect('kor-m-scope', 'tools.korbanot_m_scope', korOptions({ individuel: 'Individuel', collectif: 'Collectif' }, 'tools.korbanot_all'), f.scope, set('scope')));
+    filters.appendChild(korSelect('kor-m-scope', 'tools.korbanot_m_scope', korOptions({ individuel: tx('Individuel'), collectif: tx('Collectif') }, 'tools.korbanot_all'), f.scope, set('scope')));
     sec.appendChild(filters);
     const msg = korNode('p', 'tool-msg', '');
     msg.id = 'kor-m-msg';
@@ -382,9 +382,9 @@ function korRenderAccTotals() {
     if (!s.animals) { box.appendChild(korNode('p', 'tool-small', t('tools.korbanot_acc_empty'))); return; }
     box.appendChild(korNode('strong', 'kor-total-big', korN(s.animals, 'animal', 'animaux')));
     const ul = korNode('ul', 'kor-lines');
-    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_flour', { n: s.flour.toLocaleString('fr-FR'), epha: KorbanotCore.ephaText(s.flour) })));
-    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_oil', { n: s.oil.toLocaleString('fr-FR'), hin: KorbanotCore.hinText(s.oil) })));
-    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_wine', { n: s.wine.toLocaleString('fr-FR'), hin: KorbanotCore.hinText(s.wine) })));
+    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_flour', { n: s.flour.toLocaleString(uiLocale()), epha: KorbanotCore.ephaText(s.flour) })));
+    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_oil', { n: s.oil.toLocaleString(uiLocale()), hin: KorbanotCore.hinText(s.oil) })));
+    ul.appendChild(korNode('li', '', t('tools.korbanot_acc_wine', { n: s.wine.toLocaleString(uiLocale()), hin: KorbanotCore.hinText(s.wine) })));
     box.appendChild(ul);
 }
 
@@ -458,9 +458,9 @@ function korRenderPrinces(body) {
     [
         t('tools.korbanot_prince_silver', { bowl: o.silverBowl, basin: o.silverBasin }),
         t('tools.korbanot_prince_gold', { n: o.goldLadle }),
-        t('tools.korbanot_prince_ola', { list: korAnimalList([[o.olaBulls, 'taureau', 'taureaux'], [o.olaRams, 'bélier', 'béliers'], [o.olaLambs, 'agneau', 'agneaux']]) }),
+        t('tools.korbanot_prince_ola', { list: korAnimalList([[o.olaBulls, 'taureau', 'taureaux'], [o.olaRams, tx('bélier'), tx('béliers')], [o.olaLambs, 'agneau', 'agneaux']]) }),
         t('tools.korbanot_prince_hatat', { list: korAnimalList([[o.hatatGoats, 'bouc', 'boucs']]) }),
-        t('tools.korbanot_prince_chelamim', { list: korAnimalList([[o.chelamimOxen, 'bœuf', 'bœufs'], [o.chelamimRams, 'bélier', 'béliers'], [o.chelamimGoats, 'bouc', 'boucs'], [o.chelamimLambs, 'agneau', 'agneaux']]) })
+        t('tools.korbanot_prince_chelamim', { list: korAnimalList([[o.chelamimOxen, tx('bœuf'), tx('bœufs')], [o.chelamimRams, tx('bélier'), tx('béliers')], [o.chelamimGoats, 'bouc', 'boucs'], [o.chelamimLambs, 'agneau', 'agneaux']]) })
     ].forEach(line => ul.appendChild(korNode('li', '', line)));
     card.appendChild(ul);
     body.appendChild(card);
@@ -519,10 +519,10 @@ function korRenderPrincesTotals() {
     box.appendChild(korNode('strong', 'kor-total-big', korN(s.n, 'prince', 'princes') + ' · ' + korN(s.animals, 'animal', 'animaux')));
     const ul = korNode('ul', 'kor-lines');
     [
-        t('tools.korbanot_prince_total_metals', { silver: s.silver.toLocaleString('fr-FR'), gold: s.gold.toLocaleString('fr-FR') }),
-        t('tools.korbanot_prince_total_ola', { n: korN(s.ola, 'animal', 'animaux'), list: korAnimalList([[s.olaBulls, 'taureau', 'taureaux'], [s.olaRams, 'bélier', 'béliers'], [s.olaLambs, 'agneau', 'agneaux']]) }),
+        t('tools.korbanot_prince_total_metals', { silver: s.silver.toLocaleString(uiLocale()), gold: s.gold.toLocaleString(uiLocale()) }),
+        t('tools.korbanot_prince_total_ola', { n: korN(s.ola, 'animal', 'animaux'), list: korAnimalList([[s.olaBulls, 'taureau', 'taureaux'], [s.olaRams, tx('bélier'), tx('béliers')], [s.olaLambs, 'agneau', 'agneaux']]) }),
         t('tools.korbanot_prince_total_hatat', { list: korAnimalList([[s.hatatGoats, 'bouc', 'boucs']]) }),
-        t('tools.korbanot_prince_total_chelamim', { n: korN(s.chelamim, 'animal', 'animaux'), list: korAnimalList([[s.chelamimOxen, 'bœuf', 'bœufs'], [s.chelamimRams, 'bélier', 'béliers'], [s.chelamimGoats, 'bouc', 'boucs'], [s.chelamimLambs, 'agneau', 'agneaux']]) })
+        t('tools.korbanot_prince_total_chelamim', { n: korN(s.chelamim, 'animal', 'animaux'), list: korAnimalList([[s.chelamimOxen, tx('bœuf'), tx('bœufs')], [s.chelamimRams, tx('bélier'), tx('béliers')], [s.chelamimGoats, 'bouc', 'boucs'], [s.chelamimLambs, 'agneau', 'agneaux']]) })
     ].forEach(line => ul.appendChild(korNode('li', '', line)));
     box.appendChild(ul);
 }
@@ -582,7 +582,7 @@ function korRenderGifts(body) {
 
     // Le rachat des premiers-nés.
     const lev = KorbanotCore.levitesRedemption();
-    const fmt = n => n.toLocaleString('fr-FR');
+    const fmt = n => n.toLocaleString(uiLocale());
     const redeem = korNode('section', 'kor-section');
     redeem.appendChild(korNode('h3', 'tool-h', t('tools.korbanot_levites_title')));
     redeem.appendChild(korNode('p', 'tool-small', t('tools.korbanot_levites_lead')));
@@ -603,7 +603,7 @@ function korRenderTithe() {
     const out = toolEl('kor-tithe-out');
     toolClear(out);
     const s = KorbanotCore.titheBreakdown(korState.tithe.total, korState.tithe.den, korState.tithe.kind);
-    const fmt = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+    const fmt = n => n.toLocaleString(uiLocale(), { maximumFractionDigits: 2 });
     if (!s.total) { out.appendChild(korNode('p', 'tool-small', t('tools.korbanot_tithe_empty'))); return; }
     const ul = korNode('ul', 'kor-lines');
     [

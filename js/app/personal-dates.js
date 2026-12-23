@@ -35,7 +35,7 @@ function dEl(tag, className, text) {
 function datesMonthName(year, id) { return t('tools.hcal_month_' + HebrewCalendarCore.monthLabelId(year, id)); }
 function datesHebrewText(h) { return h.day + ' ' + datesMonthName(h.year, h.month) + ' ' + h.year; }
 function datesCivilText(c, withWeekday) {
-    return new Date(c.year, c.month - 1, c.day).toLocaleDateString('fr-FR', { weekday: withWeekday === false ? undefined : 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    return new Date(c.year, c.month - 1, c.day).toLocaleDateString(uiLocale(), { weekday: withWeekday === false ? undefined : 'long', day: 'numeric', month: 'long', year: 'numeric' });
 }
 function datesFixedCivil(fixed) { return CalendarYearCore.fixedToGregorian(fixed); }
 function datesTypeLabel(type) { return t('dates.type_' + type, { term: datesTerm() }); }
@@ -106,7 +106,7 @@ function datesRender() {
     // Mes dates : chacune avec sa prochaine occurrence.
     if (store.items.length) {
         body.appendChild(dEl('h2', 'home-section-title', t('dates.mine_title')));
-        store.items.slice().sort((a, b) => a.name.localeCompare(b.name, 'fr')).forEach(item => {
+        store.items.slice().sort((a, b) => a.name.localeCompare(b.name, uiLocale())).forEach(item => {
             const n = PersonalDatesCore.next(item, today, rite);
             body.appendChild(datesRow(item, n ? Object.assign({ item: item, inDays: n.fixed - today }, n) : null, true));
         });
@@ -553,11 +553,11 @@ function datesIsrael() { return typeof profileIsrael === 'function' ? !!profileI
 
 function datesShortCivil(fixed) {
     const c = datesFixedCivil(fixed);
-    return new Date(c.year, c.month - 1, c.day).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    return new Date(c.year, c.month - 1, c.day).toLocaleDateString(uiLocale(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
 function datesDayMonth(fixed) {
     const c = datesFixedCivil(fixed);
-    return new Date(c.year, c.month - 1, c.day).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+    return new Date(c.year, c.month - 1, c.day).toLocaleDateString(uiLocale(), { day: 'numeric', month: 'short' });
 }
 function datesShortHebrew(fixed) { const h = HebrewCalendarCore.hebrewFromFixed(fixed); return h.day + ' ' + datesMonthName(h.year, h.month); }
 

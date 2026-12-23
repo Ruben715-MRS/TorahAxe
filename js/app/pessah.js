@@ -13,7 +13,7 @@
 const PESSAH_KEY = 'torahaxe_pessah_v1';
 let pessahReturn = 'screen-main';
 
-function pessahTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
+function pessahTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, uiLocale()); }
 
 // La phase de Pessah au lieu réglé, avec les heures utiles du jour ; null hors de Pessah.
 // `focus` : 'seder' quand le Séder approche (la veille, passé l'heure du biour ; le 1er jour en diaspora), sinon 'hamets' ou 'day'.

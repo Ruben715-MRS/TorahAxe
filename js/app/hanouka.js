@@ -127,7 +127,7 @@ function hanoukaTimeInfo(friday) {
         const isFriday = !!friday && weekday === 5;
         const ms = ZmanimCore.rounded(z, isFriday ? 'candles' : 'tzeit');
         if (ms === null || ms === undefined) return null;
-        return { kind: isFriday ? 'friday' : weekday === 6 ? 'motsei' : 'night', time: ZmanimCore.formatTime(ms, place.tz, 'fr') };
+        return { kind: isFriday ? 'friday' : weekday === 6 ? 'motsei' : 'night', time: ZmanimCore.formatTime(ms, place.tz, uiLocale()) };
     } catch (e) { return null; }
 }
 

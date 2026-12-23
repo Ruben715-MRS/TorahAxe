@@ -81,7 +81,7 @@ test('les textes à ouvrir existent dans l\'application', () => {
 });
 
 test('le branchement : la carte remplace le Kotel, qui reste accessible ailleurs', () => {
-    const html = read('index.html'), tools = read('js/app/tools.js'), home = read('js/app/home.js');
+    const html = read('index.html'), tools = read('js/app/tools.js'), home = require('./sansTx')(read('js/app/home.js'));
     assert.match(html, /id="screen-tool-tsedaka"/);
     assert.ok(html.indexOf('js/tsedakaCore.js') > 0 && html.indexOf('js/app/tsedaka.js') > html.indexOf('js/tsedakaCore.js'));
     assert.match(tools, /tsedaka: 'screen-tool-tsedaka'/);

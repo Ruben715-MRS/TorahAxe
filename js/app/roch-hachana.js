@@ -31,7 +31,7 @@ function rhToday() {
     } catch (e) { return null; }
 }
 
-function rhTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
+function rhTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, uiLocale()); }
 
 // La jauge : Elloul accompli la veille ; puis les dix jours de pénitence.
 function rhRing(s, forCard) {

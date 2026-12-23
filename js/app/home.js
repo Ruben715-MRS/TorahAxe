@@ -18,76 +18,76 @@ const homePromoUrl = () => {
     catch (e) { return HOME_PROMO_WEB_URL; }
 };
 const HOME_PROMOS = {
-    tools: 'Vous aimez ces outils ? Retrouvez le même esprit pour toute l\'Histoire (convertisseurs, calendriers, cartes…) en téléchargeant HistoriAxe !',
-    jouer: 'Vous aimez ces jeux, ces frises et ces récits ? Découvrez-en bien d\'autres, dans tous les domaines et de toutes les époques, en téléchargeant HistoriAxe !'
+    tools: tx('Vous aimez ces outils ? Retrouvez le même esprit pour toute l\'Histoire (convertisseurs, calendriers, cartes…) en téléchargeant HistoriAxe !'),
+    jouer: tx('Vous aimez ces jeux, ces frises et ces récits ? Découvrez-en bien d\'autres, dans tous les domaines et de toutes les époques, en téléchargeant HistoriAxe !')
 };
 
 const homeTool = (id) => () => openTool(id, 'screen-main');
 
 // he : le mot de la tuile ; fr : son nom ; desc : la ligne d'explication ; kw : mots de plus pour la recherche ; run : ce qui s'ouvre.
 const HOME_ENTRIES = {
-    siddur: { he: 'סידור', fr: 'Siddour', desc: 'Séfarade, ashkénaze ou \'Habad : Chaharit, Minha, Arvit, Birkat haMazon, Omer…', kw: 'prière priere tefila séfarade sefarade ashkénaze ashkenaze habad loubavitch rite', run: homeTool('siddur') },
-    zmanim: { he: 'זמנים', fr: 'Horaires', desc: 'Les horaires du jour pour n\'importe quel lieu : aube, Chéma, Minha, coucher, Chabbat', kw: 'horaires bougies coucher soleil daf yomi', run: homeTool('zmanim') },
-    kotel: { he: 'כותל', fr: 'Kotel', desc: 'La boussole : la direction de Jérusalem depuis chez vous', kw: 'boussole jérusalem direction mizrah', ico: 'kotel', short: 'La direction de Jérusalem', run: homeTool('kotel') },
-    tanakh: { he: 'תנ״ך', fr: 'Tanakh', desc: 'Les 24 livres, verset par verset, avec les commentaires', kw: 'bible torah prophètes écrits haftara psaumes', sec: 'tanakh', art: 'spines', stat: '24 livres, verset par verset, avec les commentaires', run: homeTool('tanakh') },
+    siddur: { he: 'סידור', fr: tx('Siddour'), desc: tx('Séfarade, ashkénaze ou \'Habad : Chaharit, Minha, Arvit, Birkat haMazon, Omer…'), kw: tx('prière priere tefila séfarade sefarade ashkénaze ashkenaze habad loubavitch rite'), run: homeTool('siddur') },
+    zmanim: { he: 'זמנים', fr: tx('Horaires'), desc: tx('Les horaires du jour pour n\'importe quel lieu : aube, Chéma, Minha, coucher, Chabbat'), kw: 'horaires bougies coucher soleil daf yomi', run: homeTool('zmanim') },
+    kotel: { he: 'כותל', fr: tx('Kotel'), desc: tx('La boussole : la direction de Jérusalem depuis chez vous'), kw: tx('boussole jérusalem direction mizrah'), ico: 'kotel', short: tx('La direction de Jérusalem'), run: homeTool('kotel') },
+    tanakh: { he: 'תנ״ך', fr: tx('Tanakh'), desc: tx('Les 24 livres, verset par verset, avec les commentaires'), kw: tx('bible torah prophètes écrits haftara psaumes'), sec: 'tanakh', art: 'spines', stat: tx('24 livres, verset par verset, avec les commentaires'), run: homeTool('tanakh') },
     // « Tanakh » reste l'entrée de la recherche, des raccourcis et du bandeau « Pour commencer » ; les deux cartes d'Étude (Torah écrite) l'ouvrent chacune sur leur groupe de livres.
-    torah: { he: 'תורה', fr: 'Torah', desc: 'Les cinq livres du Houmach, verset par verset, avec les commentaires', kw: 'houmach houmash humash pentateuque chumash genèse exode lévitique nombres deutéronome paracha parasha bible', sec: 'tanakh', art: 'scroll', stat: 'Houmach · 5 livres, avec les commentaires', run: () => tanakhOpenGroup('torah', 'screen-main') },
-    nakh: { he: 'נ״ך', fr: 'Nakh', desc: 'Les Prophètes et les Écrits : 19 livres, verset par verset, avec les commentaires', kw: 'nevi\'im neviim prophètes ketouvim ketuvim hagiographes écrits psaumes tehilim proverbes job esther daniel isaïe jérémie samuel rois josué juges haftara bible', sec: 'tanakh', art: 'spines', stat: 'Prophètes et Écrits · 19 livres', run: () => tanakhOpenGroup('nevi', 'screen-main') },
-    michna: { he: 'משנה', fr: 'Michna', desc: 'Les 63 traités en hébreu, avec Rambam, Bartenura, Tosafot Yom Tov…', kw: 'mishna mishnah bartenura rambam tosafot yom tov melekhet shelomoh tiferet israel gra rash traités ordres zeraim moed nashim nezikin kodashim tohorot avot', sec: 'sages', art: 'orders', stat: '63 traités, 6 ordres, avec les commentaires', run: homeTool('michna') },
-    talmud: { he: 'תלמוד', fr: 'Talmud', desc: 'Les 37 traités de la Guémara en araméen vocalisé, avec Rachi et Tossafot', kw: 'guemara gemara talmud bavli babylone berakhot daf amoud araméen', sec: 'sages', art: 'daf', stat: '37 traités, Rachi et Tossafot', run: homeTool('talmud') },
+    torah: { he: 'תורה', fr: tx('Torah'), desc: tx('Les cinq livres du Houmach, verset par verset, avec les commentaires'), kw: tx('houmach houmash humash pentateuque chumash genèse exode lévitique nombres deutéronome paracha parasha bible'), sec: 'tanakh', art: 'scroll', stat: tx('Houmach · 5 livres, avec les commentaires'), run: () => tanakhOpenGroup('torah', 'screen-main') },
+    nakh: { he: 'נ״ך', fr: tx('Nakh'), desc: tx('Les Prophètes et les Écrits : 19 livres, verset par verset, avec les commentaires'), kw: tx('nevi\'im neviim prophètes ketouvim ketuvim hagiographes écrits psaumes tehilim proverbes job esther daniel isaïe jérémie samuel rois josué juges haftara bible'), sec: 'tanakh', art: 'spines', stat: tx('Prophètes et Écrits · 19 livres'), run: () => tanakhOpenGroup('nevi', 'screen-main') },
+    michna: { he: 'משנה', fr: tx('Michna'), desc: tx('Les 63 traités en hébreu, avec Rambam, Bartenura, Tosafot Yom Tov…'), kw: tx('mishna mishnah bartenura rambam tosafot yom tov melekhet shelomoh tiferet israel gra rash traités ordres zeraim moed nashim nezikin kodashim tohorot avot'), sec: 'sages', art: 'orders', stat: tx('63 traités, 6 ordres, avec les commentaires'), run: homeTool('michna') },
+    talmud: { he: 'תלמוד', fr: tx('Talmud'), desc: tx('Les 37 traités de la Guémara en araméen vocalisé, avec Rachi et Tossafot'), kw: tx('guemara gemara talmud bavli babylone berakhot daf amoud araméen'), sec: 'sages', art: 'daf', stat: tx('37 traités, Rachi et Tossafot'), run: homeTool('talmud') },
     // Le Tikkoun n'est pas un texte de plus (son texte est celui du Houmach, dans le Tanakh) : une façon de s'entraîner à la lecture, rangée dans « Lire les textes ».
-    torahReader: { he: 'תיקון', fr: 'Tikkoun', desc: 'Lire la paracha comme dans le rouleau, sans voyelles ni cantillation, pour s\'entraîner à la lecture', kw: 'torah rouleau paracha tikkun tikoun korim sefer torah lecture baal kore koré bar mitsva entraînement cantillation teamim', ex: { kind: 'art', art: 'scroll', q: 'Comme dans le Séfer Torah' }, run: homeTool('torahReader') },
-    commandments: { he: 'מצוות', fr: 'Commandements et principes', desc: 'Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources', kw: 'commandements 613 décalogue noah avot plaies égypte', ex: { kind: 'big', value: '613', chips: ['248 positifs', '365 négatifs'] }, run: homeTool('commandments') },
-    messiah: { he: 'משיח', fr: 'Machiah', desc: 'Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts', kw: 'messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula', ex: { kind: 'dots', n: 5, q: 'Les étapes de sa venue' }, run: homeTool('messiah') },
-    chemirat: { he: 'שמירת הלשון', fr: '\'Hafets \'Haïm', desc: 'Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français', kw: 'hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien', ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: 'Un extrait par jour' }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
-    choulhan: { he: 'שולחן ערוך', fr: 'Choul\'han Aroukh', desc: 'Les quatre parties du code de la loi, avec le Rema à part et la Michna Broura sous chaque se\'if', kw: 'choulhan aroukh choul\'han shulchan aruch rema hagah michna broura mishna berura hafets haim loi halakha code caro yossef karo simanim seif orah haim yore deah even haezer hochen michpat', ex: { kind: 'word', he: 'שֻׁלְחָן עָרוּךְ', q: 'Avec le Rema et la Michna Broura' }, run: () => openTool('choulhan', 'screen-main') },
-    saved: { he: 'שָׁמוּר', fr: 'Textes sauvegardés', desc: 'Les versets, michnayot et passages du Talmud que vous avez gardés, avec vos notes', kw: 'sauvegardés sauvegarde favoris marque-page marque page signet passages versets enregistrés gardés notes mes textes', ex: { kind: 'word', he: 'שָׁמוּר', q: 'Vos passages préférés, avec vos notes' }, run: homeTool('saved') },
+    torahReader: { he: 'תיקון', fr: tx('Tikkoun'), desc: tx('Lire la paracha comme dans le rouleau, sans voyelles ni cantillation, pour s\'entraîner à la lecture'), kw: tx('torah rouleau paracha tikkun tikoun korim sefer torah lecture baal kore koré bar mitsva entraînement cantillation teamim'), ex: { kind: 'art', art: 'scroll', q: tx('Comme dans le Séfer Torah') }, run: homeTool('torahReader') },
+    commandments: { he: 'מצוות', fr: tx('Commandements et principes'), desc: tx('Lois de Noé, dix plaies, Décalogue, 613 mitsvot, principes de foi, avec leurs sources'), kw: tx('commandements 613 décalogue noah avot plaies égypte'), ex: { kind: 'big', value: '613', chips: ['248 positifs', tx('365 négatifs')] }, run: homeTool('commandments') },
+    messiah: { he: 'משיח', fr: tx('Machiah'), desc: tx('Qui est-il, comment le reconnaître, les étapes de sa venue, la résurrection des morts'), kw: tx('messie machiah mashiach moshiach messianique rambam melakhim gog magog elie eliyahou résurrection techiyat hametim monde à venir olam haba treize principes foi david temple rédemption guéoula'), ex: { kind: 'dots', n: 5, q: tx('Les étapes de sa venue') }, run: homeTool('messiah') },
+    chemirat: { he: 'שמירת הלשון', fr: tx('\'Hafets \'Haïm'), desc: tx('Un extrait par jour : les lois de la médisance (lachon hara) et du colportage (rekhilouth), en hébreu et en français'), kw: tx('hafets haim chafetz haïm sefer séfer lachon hara lashon harah médisance rekhilouth rechilout colportage calomnie parole langue loi du jour extrait quotidien'), ex: { kind: 'word', he: 'נְצֹר לְשׁוֹנְךָ מֵרָע', q: tx('Un extrait par jour') }, exLive: () => (typeof chemTodayLabel === 'function' ? chemTodayLabel() : ''), run: homeTool('chemirat') },
+    choulhan: { he: 'שולחן ערוך', fr: tx('Choul\'han Aroukh'), desc: tx('Les quatre parties du code de la loi, avec le Rema à part et la Michna Broura sous chaque se\'if'), kw: 'choulhan aroukh choul\'han shulchan aruch rema hagah michna broura mishna berura hafets haim loi halakha code caro yossef karo simanim seif orah haim yore deah even haezer hochen michpat', ex: { kind: 'word', he: 'שֻׁלְחָן עָרוּךְ', q: tx('Avec le Rema et la Michna Broura') }, run: () => openTool('choulhan', 'screen-main') },
+    saved: { he: 'שָׁמוּר', fr: tx('Textes sauvegardés'), desc: tx('Les versets, michnayot et passages du Talmud que vous avez gardés, avec vos notes'), kw: tx('sauvegardés sauvegarde favoris marque-page marque page signet passages versets enregistrés gardés notes mes textes'), ex: { kind: 'word', he: 'שָׁמוּר', q: tx('Vos passages préférés, avec vos notes') }, run: homeTool('saved') },
     // La Bibliothèque (js/app/sefarim.js) : quatre rayons (Halakha, Moussar, Pensée et Hassidout, Midrach) en grandes cartes ; « Tous les livres » est le bouton « Tout » de l'écran ; `shelf` : le rayon (js/sefarimCore.js), dont les dos de livres font le dessin.
-    sefarim: { he: 'ספרייה', fr: 'Bibliothèque', card: 'Tous les livres', desc: 'Tous les textes de TorahAxe, rangés par rayon : Tanakh, Michna, Talmud, Michné Torah, Tanya, Messilat Yecharim, Zohar…', stat: 'Tous les textes, du Tanakh au Zohar, avec une recherche', kw: 'bibliothèque livres étude textes intégraux tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora chemona perakim iggeret ramban likoute likouté likoutei moharan breslev breslov rabbi nahman zohar kabbale', sec: 'hebreu', shelf: 'all', run: () => sefOpenShelf('all', 'screen-main') },
-    shelfHalakha: { he: 'הלכה', fr: 'Halakha', desc: 'Les livres de loi : le Michné Torah, le Kitsour Choul\'han Aroukh, le Séfer Ha\'Hinoukh', stat: 'Michné Torah, Kitsour Choul\'han Aroukh, \'Hinoukh', kw: 'halakha halakhah loi lois code michné torah mishneh torah rambam maïmonide kitsour choulhan aroukh shulchan aruch hinoukh chinuch mitsvot', sec: 'halakha', shelf: 'halakha', run: () => sefOpenShelf('halakha', 'screen-main') },
-    shelfMoussar: { he: 'מוסר', fr: 'Moussar', desc: 'Messilat Yecharim, \'Hovot Halevavot, Or\'hot Tsadikim, Chaaré Techouva, Tomer Dévora, Iguéret HaRamban, Pirké Avot', stat: 'Messilat Yecharim, \'Hovot Halevavot, Pirké Avot…', kw: 'moussar musar mussar éthique morale caractère middot messilat yecharim mesillat yesharim hovot halevavot orhot tsadikim chaaré techouva tomer dévora iguéret ramban pirké avot', sec: 'ordre', shelf: 'moussar', run: () => sefOpenShelf('moussar', 'screen-main') },
-    shelfPensee: { he: 'מחשבה וחסידות', fr: 'Pensée et Hassidout', desc: 'Le Tanya, le Likouté Moharan, le Zohar, le Néfech Ha\'Haïm, le Kouzari, les Chemona Perakim du Rambam', stat: 'Tanya, Likouté Moharan, Zohar, Néfech Ha\'Haïm…', kw: 'pensée juive philosophie hassidout hassidisme kabbale cabale mystique zohar habad tanya likoute likouté likoutei moharan breslev breslov rabbi nahman nefesh hahaim kouzari kuzari chemona perakim emouna foi', sec: 'histoire', shelf: 'pensee', run: () => sefOpenShelf('pensee', 'screen-main') },
-    shelfMidrash: { he: 'מדרש', fr: 'Midrach', desc: 'Le Midrach Rabba (la Torah et les cinq Méguilot) et le Midrach Tan\'houma (éditions courante et Buber), paracha après paracha', stat: 'Midrach Rabba, Tan\'houma, récits et sermons des Sages', kw: 'midrach midrash aggada agada récits sermons rabba rabbah tanhouma tanchuma tanhuma buber béréchit chémot vayikra bamidbar devarim eikha chir routh esther kohélet méguilot', sec: 'sages', shelf: 'midrash', run: () => sefOpenShelf('midrash', 'screen-main') },
-    plans: { he: 'סדר לימוד', fr: 'Mes plans d\'étude', desc: 'Un livre en un an, un traité en un mois : choisissez un texte, votre rythme et vos jours d\'étude', kw: 'plan plans étude quotidien chaque jour siyoum rythme programme calendrier d étude', ex: { kind: 'bars', q: 'À votre rythme' }, exLive: () => homePlansCaption(), run: () => sefOpenShelf('plans', 'screen-main') },
-    tanyaToday: { he: 'תניא יומי', fr: 'Tanya du jour', desc: 'La leçon quotidienne du Tanya, selon le cycle annuel \'Habad', kw: 'tanya yomi leçon du jour habad chabad loubavitch hitvaadout quotidien', ex: { kind: 'word', he: 'תַּנְיָא', q: 'La leçon d\'aujourd\'hui' }, run: () => sefOpenTanya('screen-main') },
-    library: { he: 'מחברים', fr: 'Auteurs et œuvres', desc: 'Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale', kw: 'livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive', ex: { kind: 'art', art: 'spines', q: 'Auteurs et livres' }, run: homeTool('library') },
-    metiers: { he: 'אומנות', fr: 'Torah et métier', desc: 'Bergers, médecins, scribes, marchands, hommes et femmes : de quoi vivaient nos maîtres, de la Bible à nos jours', kw: 'métier métiers travail profession gagne-pain parnassa berger médecin scribe marchand artisan banquier couturière rachi hillel rambam moïse jacob rachel ruth rabbi akiva femmes derekh eretz', ex: { kind: 'chain', items: ['Hillel', 'Journalier', 'Yoma 35b'] }, run: homeTool('metiers') },
-    kevarim: { he: 'קברים', fr: 'Tombeaux', desc: 'Les kevarim et hilloulot de plus de 250 grands maîtres, sur un planisphère', kw: 'tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière', ex: { kind: 'art', art: 'world', q: '263 maîtres' }, run: homeTool('kevarim') },
-    letters: { he: 'אלף־בית', fr: 'Lire l\'hébreu', desc: 'Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi', kw: 'rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture', ex: { kind: 'word', he: 'א ב ג', q: 'Alef, bet, guimel…' }, run: homeTool('letters') },
-    lexicon: { he: 'עברית', fr: 'Hébreu', desc: '8 000 mots de la Bible, dans les deux sens, avec leur racine', kw: 'dictionnaire français hébreu vocabulaire racine', ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
-    glossary: { he: 'מילון', fr: 'Glossaire', desc: 'Plus de 400 mots de la vie juive, et le mot juste en français : Décalogue, lévirat, mosaïque…', kw: 'mot juste français traduction dictionnaire inversé deutéronome décalogue lévirat pontife glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel', ex: { kind: 'choice', q: 'Louange : Psaumes 113 à 118', chips: ['Hallel'], ok: 0 }, run: homeTool('glossary') },
-    gemara: { he: 'ארמית', fr: 'Araméen', desc: 'Le vocabulaire de la Guémara, ses abréviations et ses sages', kw: 'dictionnaire guemara talmud vocabulaire', ex: { kind: 'word', he: 'תָּא חֲזֵי', q: '« viens, vois »' }, run: homeTool('gemara') },
-    gematria: { he: 'גימטריה', fr: 'Guématria', desc: 'La valeur des lettres d\'un mot, en quatre modes de calcul', kw: 'valeur lettres nombres', ex: { kind: 'equation', he: 'שלום', value: '376', q: 'Valeur standard' }, run: homeTool('gematria') },
-    genealogy: { he: 'תולדות', fr: 'Généalogie', desc: 'D\'Adam aux rois et aux prophètes, dans un seul arbre', kw: 'arbre adam abraham rois juges prophètes nations', ex: { kind: 'chain', items: ['Avraham', 'Yits\'hak', 'Yaakov'] }, run: homeTool('genealogy') },
-    transmission: { he: 'חכמים', fr: 'Sages', desc: 'De Moïse à nos jours : qui a reçu la Torah de qui', kw: 'maîtres chaîne transmission michna gueonim richonim', ex: { kind: 'chain', items: ['Moché', 'Yehochoua', 'Les Anciens'] }, run: homeTool('transmission') },
-    kabbale: { he: 'קבלה', fr: 'Kabbale', desc: 'Les séfirot, le Zohar, l\'Arizal : la tradition mystique du judaïsme, de ses sources à nos jours', kw: 'kabbale cabale qabbala mystique mystère séfirot sefirot sefira arbre zohar zohar hakadosh arizal ari louria safed tsfat ein sof éin sof infini tsimtsoum tikoun mondes atsilout beria yetsira assia partsoufim pardès rimonim étz haïm ramak rechimon bar yohai idra lag baomer méron méron ouchpizin tikoun leil chavouot', ex: { kind: 'art', art: 'sefirot', q: 'Les dix séfirot' }, run: homeTool('kabbale') },
-    hassidout: { he: 'חסידות', fr: 'Hassidout', desc: 'Du Baal Chem Tov à nos jours : les maîtres et les dynasties', kw: 'hassidisme baal chem tov rabbi', ex: { kind: 'art', art: 'dynasty', q: 'Maîtres et dynasties' }, run: homeTool('hassidout') },
-    biblical: { he: 'מפות', fr: 'Cartes', desc: 'Sept cartes du Levant biblique : Abraham, le désert, les tribus, les royaumes', kw: 'cartes géographie levant désert tribus', ex: { kind: 'map', q: '7 cartes' }, run: homeTool('biblical') },
-    chronologie: { he: 'סדר עולם', fr: 'Chronologie', desc: 'Époques, prophètes, juges et rois, Michkan et Temple, sur une seule frise', kw: 'frise temps dates histoire seder olam juges rois prophètes années hébraïques civiles michkan temple', ex: { kind: 'art', art: 'timeline', q: 'Juges · Rois · Temple' }, run: homeTool('chronologie') },
-    mishkan: { he: 'משכן', fr: 'Temple', desc: 'Le Tabernacle, ses ustensiles, les vêtements des prêtres et les Temples', kw: 'michkan mikdash tabernacle temple jérusalem', ex: { kind: 'art', art: 'temple', q: 'Michkan et Temples' }, run: homeTool('mishkan') },
-    hebrewCalendar: { he: 'לוח', fr: 'Calendrier', desc: 'Convertir une date, les fêtes de l\'année, les mois et la règle du calendrier', kw: 'fêtes dates conversion mois année hébraïque', ex: { kind: 'wheel', q: 'Les mois et les fêtes' }, run: homeTool('hebrewCalendar') },
-    korbanot: { he: 'קרבנות', fr: 'Sacrifices', desc: 'Les korbanot : qui offre quoi, quand et combien', kw: 'offrandes korbanot temple', ico: 'korbanot', short: 'Qui offre quoi, quand', run: homeTool('korbanot') },
-    tsaraat: { he: 'צרעת', fr: 'Plaies', desc: 'La Tsaraat pas à pas : peau, vêtements, maisons, purification', kw: 'lèpre tsaraat cohen pureté', ico: 'tsaraat', short: 'La Tsaraat pas à pas', run: homeTool('tsaraat') },
-    statuts: { he: 'עריות', fr: 'Unions', desc: 'Statuts et unions permises : cohen, lévi, mamzer, guer…', kw: 'statuts mariage mamzer cohen halal guer', ico: 'statuts', short: 'Statuts et unions permises', run: homeTool('statuts') },
-    foodlaws: { he: 'כשרות', fr: 'Cacherout', desc: 'Les animaux purs et impurs, les mélanges interdits', kw: 'casher kasher aliments sauterelles oiseaux poissons', ico: 'foodlaws', short: 'Animaux purs, mélanges', run: homeTool('foodlaws') },
-    benedictions: { he: 'ברכות', fr: 'Bénédictions', desc: 'Quelle bénédiction dire sur quel aliment : 605 aliments, avec les notes (Beth Loubavitch)', kw: 'bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin', ico: 'benedictions', short: '605 aliments', run: homeTool('benedictions') },
-    tefilin: { he: 'תפילין', fr: 'Téfilines', desc: 'Les mettre pas à pas selon votre rite, les halakhot, et un miroir (la caméra du téléphone) pour placer celle de la tête', kw: 'tefilin tefillin tfilin téfilin tephilines phylactères phylacteres chel yad chel roch rosh bras tête poser mettre mise pose caméra miroir selfie bar mitsva hanahat', ico: 'tefilin', short: 'Les mettre pas à pas', run: homeTool('tefilin') },
-    tsedaka: { he: 'צדקה', fr: 'Tsédaka', desc: 'Une boîte à remplir pièce après pièce, le calcul du maasser (10 ou 20 %), le carnet des dons, les questions pratiques et les huit degrés du Rambam', kw: 'tsedaka tsédaka tzedaka tzedakah maasser maaser maasser kessafim dîme dime don dons donner charité pauvre pauvres argent salaire revenu calcul calculateur calculatrice pourcentage boîte poutchka pouchke tirelire pièce pièces virtuelle vider', ico: 'tsedaka', short: 'Boîte et maasser', exLive: () => tsBoxCaption(), run: homeTool('tsedaka') },
-    halakha: { he: 'הלכה למעשה', fr: 'Halakha pratique', desc: 'Les règles à connaître, par thème ou par situation, selon votre rite', kw: 'halakha halacha halakhot loi lois règles note notes pratique oubli oublié amida omer havdala deuil chiva bougies gomel birkat hamazon', ex: { kind: 'word', he: 'שָׁכַחְתִּי', q: '« J\'ai oublié… »' }, run: homeTool('halakha') },
-    mezouza: { he: 'מזוזה', fr: 'Mezouza', desc: 'Où et comment la fixer selon votre rite (montant, hauteur, inclinaison), la bénédiction, les pièces concernées et les halakhot', kw: 'mezouza mezuza mezuzah mézouza mezouzot porte portes maison montant linteau chambre klaf parchemin sofer bénédiction likboa location déménagement inclinée verticale', ico: 'mezouza', short: 'Où et comment la fixer', run: homeTool('mezouza') },
-    specialReadings: { he: 'קריאות', fr: 'Lectures', desc: 'Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées', kw: 'lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun', ico: 'lectures', short: 'Torah et haftara des fêtes', run: homeTool('specialReadings') },
-    periods: { he: 'זמנים', fr: 'Périodes', desc: 'Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite', kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
-    measures: { he: 'מידות', fr: 'Mesures', desc: 'Poids, volumes, distances et monnaies de la Bible', kw: 'coudée poids volumes monnaies chékel', ico: 'measures', short: 'Poids, volumes, monnaies', run: homeTool('measures') },
-    personalDates: { he: 'תאריכים', fr: 'Dates personnelles', desc: 'Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels', kw: 'hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification', ico: 'dates', short: 'Hazkara, anniversaires', run: () => openDates('screen-main') },
-    progress: { he: 'התקדמות', fr: 'Ma progression', desc: 'Siyoumim, médailles, série, niveaux et badges', kw: 'progression série jours niveaux badges statistiques succès siyoum siyoumim diplôme médailles récompenses maîtrise hadran', ex: { kind: 'bars', q: 'Siyoumim · médailles' }, run: () => openProgress('screen-main') },
-    frCivile: { he: 'דורות', fr: 'Peuple juif, années civiles', desc: 'Placez les événements sur la frise, en années civiles', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['70', '1492', '1948'] }, run: () => playFriseTheme('thm_histoire_juive_civile') },
-    frHebraique: { he: 'דורות', fr: 'Peuple juif, années hébraïques', desc: 'Les mêmes événements, datés selon le calendrier hébraïque', kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['3830', '5252', '5708'] }, run: () => playFriseTheme('thm_histoire_juive_hebraique') },
-    frHassidisme: { he: 'חסידים', fr: 'Histoire du hassidisme', desc: 'Du Baal Chem Tov à nos jours : maîtres, dynasties, grandes dates', kw: 'frise hassidisme chronologie', ex: { kind: 'timeline', years: ['1760', '1772', '1812'] }, run: () => playFriseTheme('thm_histoire_hassidisme') },
-    frIsrael: { he: 'ישראל', fr: 'État d\'Israël', desc: 'Des origines antiques à aujourd\'hui : fondation, guerres, construction nationale', kw: 'frise israël chronologie', ex: { kind: 'timeline', years: ['1897', '1948', '1967'] }, run: () => playFriseTheme('thm_isr') },
-    reDreyfus: { he: 'דרייפוס', fr: 'L\'affaire Dreyfus', desc: 'Douze ans pour la vérité (1894-1906)', kw: 'récit histoire france', ex: { kind: 'book', range: '1894–1906' }, run: () => openRecit('affaire-dreyfus', 'screen-main') },
-    re1948: { he: 'תש״ח', fr: 'Création de l\'État d\'Israël', desc: 'Deux peuples, une terre, une guerre (1881-1949)', kw: 'récit histoire 1948', ex: { kind: 'book', range: '1881–1949' }, run: () => openRecit('israel-1948', 'screen-main') },
-    reBarKokhba: { he: 'בר כוכבא', fr: 'Révolte de Bar Kokhba', desc: 'La dernière guerre des Juifs contre Rome (132-135)', kw: 'récit histoire rome', ex: { kind: 'book', range: '132–135' }, run: () => openRecit('bar-kokhba', 'screen-main') },
-    reEspagne: { he: 'גירוש ספרד', fr: 'Expulsion d\'Espagne', desc: 'La fin de Sefarad (1391-1492)', kw: 'récit histoire espagne sefarad séfarade inquisition marranes conversos 1492', ex: { kind: 'book', range: '1391–1492' }, run: () => openRecit('espagne-1492', 'screen-main') }
+    sefarim: { he: 'ספרייה', fr: tx('Bibliothèque'), card: tx('Tous les livres'), desc: tx('Tous les textes de TorahAxe, rangés par rayon : Tanakh, Michna, Talmud, Michné Torah, Tanya, Messilat Yecharim, Zohar…'), stat: tx('Tous les textes, du Tanakh au Zohar, avec une recherche'), kw: tx('bibliothèque livres étude textes intégraux tanya rambam michné torah mishneh hovot halevavot devoirs des coeurs messilat yecharim mesillat yesharim kitsour choulhan aroukh hinoukh kouzari orhot tsadikim chaaré techouva nefesh hahaim tomer devora chemona perakim iggeret ramban likoute likouté likoutei moharan breslev breslov rabbi nahman zohar kabbale'), sec: 'hebreu', shelf: 'all', run: () => sefOpenShelf('all', 'screen-main') },
+    shelfHalakha: { he: 'הלכה', fr: tx('Halakha'), desc: tx('Les livres de loi : le Michné Torah, le Kitsour Choul\'han Aroukh, le Séfer Ha\'Hinoukh'), stat: tx('Michné Torah, Kitsour Choul\'han Aroukh, \'Hinoukh'), kw: tx('halakha halakhah loi lois code michné torah mishneh torah rambam maïmonide kitsour choulhan aroukh shulchan aruch hinoukh chinuch mitsvot'), sec: 'halakha', shelf: 'halakha', run: () => sefOpenShelf('halakha', 'screen-main') },
+    shelfMoussar: { he: 'מוסר', fr: tx('Moussar'), desc: tx('Messilat Yecharim, \'Hovot Halevavot, Or\'hot Tsadikim, Chaaré Techouva, Tomer Dévora, Iguéret HaRamban, Pirké Avot'), stat: tx('Messilat Yecharim, \'Hovot Halevavot, Pirké Avot…'), kw: tx('moussar musar mussar éthique morale caractère middot messilat yecharim mesillat yesharim hovot halevavot orhot tsadikim chaaré techouva tomer dévora iguéret ramban pirké avot'), sec: 'ordre', shelf: 'moussar', run: () => sefOpenShelf('moussar', 'screen-main') },
+    shelfPensee: { he: 'מחשבה וחסידות', fr: tx('Pensée et Hassidout'), desc: tx('Le Tanya, le Likouté Moharan, le Zohar, le Néfech Ha\'Haïm, le Kouzari, les Chemona Perakim du Rambam'), stat: tx('Tanya, Likouté Moharan, Zohar, Néfech Ha\'Haïm…'), kw: tx('pensée juive philosophie hassidout hassidisme kabbale cabale mystique zohar habad tanya likoute likouté likoutei moharan breslev breslov rabbi nahman nefesh hahaim kouzari kuzari chemona perakim emouna foi'), sec: 'histoire', shelf: 'pensee', run: () => sefOpenShelf('pensee', 'screen-main') },
+    shelfMidrash: { he: 'מדרש', fr: tx('Midrach'), desc: tx('Le Midrach Rabba (la Torah et les cinq Méguilot) et le Midrach Tan\'houma (éditions courante et Buber), paracha après paracha'), stat: tx('Midrach Rabba, Tan\'houma, récits et sermons des Sages'), kw: tx('midrach midrash aggada agada récits sermons rabba rabbah tanhouma tanchuma tanhuma buber béréchit chémot vayikra bamidbar devarim eikha chir routh esther kohélet méguilot'), sec: 'sages', shelf: 'midrash', run: () => sefOpenShelf('midrash', 'screen-main') },
+    plans: { he: 'סדר לימוד', fr: tx('Mes plans d\'étude'), desc: tx('Un livre en un an, un traité en un mois : choisissez un texte, votre rythme et vos jours d\'étude'), kw: tx('plan plans étude quotidien chaque jour siyoum rythme programme calendrier d étude'), ex: { kind: 'bars', q: tx('À votre rythme') }, exLive: () => homePlansCaption(), run: () => sefOpenShelf('plans', 'screen-main') },
+    tanyaToday: { he: 'תניא יומי', fr: tx('Tanya du jour'), desc: tx('La leçon quotidienne du Tanya, selon le cycle annuel \'Habad'), kw: tx('tanya yomi leçon du jour habad chabad loubavitch hitvaadout quotidien'), ex: { kind: 'word', he: 'תַּנְיָא', q: tx('La leçon d\'aujourd\'hui') }, run: () => sefOpenTanya('screen-main') },
+    library: { he: 'מחברים', fr: tx('Auteurs et œuvres'), desc: tx('Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale'), kw: tx('livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive'), ex: { kind: 'art', art: 'spines', q: tx('Auteurs et livres') }, run: homeTool('library') },
+    metiers: { he: 'אומנות', fr: tx('Torah et métier'), desc: tx('Bergers, médecins, scribes, marchands, hommes et femmes : de quoi vivaient nos maîtres, de la Bible à nos jours'), kw: tx('métier métiers travail profession gagne-pain parnassa berger médecin scribe marchand artisan banquier couturière rachi hillel rambam moïse jacob rachel ruth rabbi akiva femmes derekh eretz'), ex: { kind: 'chain', items: [tx('Hillel'), tx('Journalier'), tx('Yoma 35b')] }, run: homeTool('metiers') },
+    kevarim: { he: 'קברים', fr: tx('Tombeaux'), desc: tx('Les kevarim et hilloulot de plus de 250 grands maîtres, sur un planisphère'), kw: tx('tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière'), ex: { kind: 'art', art: 'world', q: tx('263 maîtres') }, run: homeTool('kevarim') },
+    letters: { he: 'אלף־בית', fr: tx('Lire l\'hébreu'), desc: tx('Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi'), kw: tx('rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture'), ex: { kind: 'word', he: 'א ב ג', q: tx('Alef, bet, guimel…') }, run: homeTool('letters') },
+    lexicon: { he: 'עברית', fr: tx('Hébreu'), desc: tx('8 000 mots de la Bible, dans les deux sens, avec leur racine'), kw: tx('dictionnaire français hébreu vocabulaire racine'), ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
+    glossary: { he: 'מילון', fr: tx('Glossaire'), desc: tx('Plus de 400 mots de la vie juive, et le mot juste en français : Décalogue, lévirat, mosaïque…'), kw: tx('mot juste français traduction dictionnaire inversé deutéronome décalogue lévirat pontife glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel'), ex: { kind: 'choice', q: tx('Louange : Psaumes 113 à 118'), chips: [tx('Hallel')], ok: 0 }, run: homeTool('glossary') },
+    gemara: { he: 'ארמית', fr: tx('Araméen'), desc: tx('Le vocabulaire de la Guémara, ses abréviations et ses sages'), kw: 'dictionnaire guemara talmud vocabulaire', ex: { kind: 'word', he: 'תָּא חֲזֵי', q: tx('« viens, vois »') }, run: homeTool('gemara') },
+    gematria: { he: 'גימטריה', fr: tx('Guématria'), desc: tx('La valeur des lettres d\'un mot, en quatre modes de calcul'), kw: 'valeur lettres nombres', ex: { kind: 'equation', he: 'שלום', value: '376', q: tx('Valeur standard') }, run: homeTool('gematria') },
+    genealogy: { he: 'תולדות', fr: tx('Généalogie'), desc: tx('D\'Adam aux rois et aux prophètes, dans un seul arbre'), kw: tx('arbre adam abraham rois juges prophètes nations'), ex: { kind: 'chain', items: [tx('Avraham'), tx('Yits\'hak'), tx('Yaakov')] }, run: homeTool('genealogy') },
+    transmission: { he: 'חכמים', fr: tx('Sages'), desc: tx('De Moïse à nos jours : qui a reçu la Torah de qui'), kw: tx('maîtres chaîne transmission michna gueonim richonim'), ex: { kind: 'chain', items: [tx('Moché'), tx('Yehochoua'), tx('Les Anciens')] }, run: homeTool('transmission') },
+    kabbale: { he: 'קבלה', fr: tx('Kabbale'), desc: tx('Les séfirot, le Zohar, l\'Arizal : la tradition mystique du judaïsme, de ses sources à nos jours'), kw: tx('kabbale cabale qabbala mystique mystère séfirot sefirot sefira arbre zohar zohar hakadosh arizal ari louria safed tsfat ein sof éin sof infini tsimtsoum tikoun mondes atsilout beria yetsira assia partsoufim pardès rimonim étz haïm ramak rechimon bar yohai idra lag baomer méron méron ouchpizin tikoun leil chavouot'), ex: { kind: 'art', art: 'sefirot', q: tx('Les dix séfirot') }, run: homeTool('kabbale') },
+    hassidout: { he: 'חסידות', fr: tx('Hassidout'), desc: tx('Du Baal Chem Tov à nos jours : les maîtres et les dynasties'), kw: 'hassidisme baal chem tov rabbi', ex: { kind: 'art', art: 'dynasty', q: tx('Maîtres et dynasties') }, run: homeTool('hassidout') },
+    biblical: { he: 'מפות', fr: tx('Cartes'), desc: tx('Sept cartes du Levant biblique : Abraham, le désert, les tribus, les royaumes'), kw: tx('cartes géographie levant désert tribus'), ex: { kind: 'map', q: '7 cartes' }, run: homeTool('biblical') },
+    chronologie: { he: 'סדר עולם', fr: tx('Chronologie'), desc: tx('Époques, prophètes, juges et rois, Michkan et Temple, sur une seule frise'), kw: tx('frise temps dates histoire seder olam juges rois prophètes années hébraïques civiles michkan temple'), ex: { kind: 'art', art: 'timeline', q: tx('Juges · Rois · Temple') }, run: homeTool('chronologie') },
+    mishkan: { he: 'משכן', fr: tx('Temple'), desc: tx('Le Tabernacle, ses ustensiles, les vêtements des prêtres et les Temples'), kw: tx('michkan mikdash tabernacle temple jérusalem'), ex: { kind: 'art', art: 'temple', q: tx('Michkan et Temples') }, run: homeTool('mishkan') },
+    hebrewCalendar: { he: 'לוח', fr: tx('Calendrier'), desc: tx('Convertir une date, les fêtes de l\'année, les mois et la règle du calendrier'), kw: tx('fêtes dates conversion mois année hébraïque'), ex: { kind: 'wheel', q: tx('Les mois et les fêtes') }, run: homeTool('hebrewCalendar') },
+    korbanot: { he: 'קרבנות', fr: tx('Sacrifices'), desc: tx('Les korbanot : qui offre quoi, quand et combien'), kw: 'offrandes korbanot temple', ico: 'korbanot', short: tx('Qui offre quoi, quand'), run: homeTool('korbanot') },
+    tsaraat: { he: 'צרעת', fr: tx('Plaies'), desc: tx('La Tsaraat pas à pas : peau, vêtements, maisons, purification'), kw: tx('lèpre tsaraat cohen pureté'), ico: 'tsaraat', short: tx('La Tsaraat pas à pas'), run: homeTool('tsaraat') },
+    statuts: { he: 'עריות', fr: tx('Unions'), desc: tx('Statuts et unions permises : cohen, lévi, mamzer, guer…'), kw: 'statuts mariage mamzer cohen halal guer', ico: 'statuts', short: tx('Statuts et unions permises'), run: homeTool('statuts') },
+    foodlaws: { he: 'כשרות', fr: tx('Cacherout'), desc: tx('Les animaux purs et impurs, les mélanges interdits'), kw: 'casher kasher aliments sauterelles oiseaux poissons', ico: 'foodlaws', short: tx('Animaux purs, mélanges'), run: homeTool('foodlaws') },
+    benedictions: { he: 'ברכות', fr: tx('Bénédictions'), desc: tx('Quelle bénédiction dire sur quel aliment : 605 aliments, avec les notes (Beth Loubavitch)'), kw: tx('bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin'), ico: 'benedictions', short: '605 aliments', run: homeTool('benedictions') },
+    tefilin: { he: 'תפילין', fr: tx('Téfilines'), desc: tx('Les mettre pas à pas selon votre rite, les halakhot, et un miroir (la caméra du téléphone) pour placer celle de la tête'), kw: tx('tefilin tefillin tfilin téfilin tephilines phylactères phylacteres chel yad chel roch rosh bras tête poser mettre mise pose caméra miroir selfie bar mitsva hanahat'), ico: 'tefilin', short: tx('Les mettre pas à pas'), run: homeTool('tefilin') },
+    tsedaka: { he: 'צדקה', fr: tx('Tsédaka'), desc: tx('Une boîte à remplir pièce après pièce, le calcul du maasser (10 ou 20 %), le carnet des dons, les questions pratiques et les huit degrés du Rambam'), kw: tx('tsedaka tsédaka tzedaka tzedakah maasser maaser maasser kessafim dîme dime don dons donner charité pauvre pauvres argent salaire revenu calcul calculateur calculatrice pourcentage boîte poutchka pouchke tirelire pièce pièces virtuelle vider'), ico: 'tsedaka', short: tx('Boîte et maasser'), exLive: () => tsBoxCaption(), run: homeTool('tsedaka') },
+    halakha: { he: 'הלכה למעשה', fr: tx('Halakha pratique'), desc: tx('Les règles à connaître, par thème ou par situation, selon votre rite'), kw: tx('halakha halacha halakhot loi lois règles note notes pratique oubli oublié amida omer havdala deuil chiva bougies gomel birkat hamazon'), ex: { kind: 'word', he: 'שָׁכַחְתִּי', q: tx('« J\'ai oublié… »') }, run: homeTool('halakha') },
+    mezouza: { he: 'מזוזה', fr: tx('Mezouza'), desc: tx('Où et comment la fixer selon votre rite (montant, hauteur, inclinaison), la bénédiction, les pièces concernées et les halakhot'), kw: tx('mezouza mezuza mezuzah mézouza mezouzot porte portes maison montant linteau chambre klaf parchemin sofer bénédiction likboa location déménagement inclinée verticale'), ico: 'mezouza', short: tx('Où et comment la fixer'), run: homeTool('mezouza') },
+    specialReadings: { he: 'קריאות', fr: tx('Lectures'), desc: tx('Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées'), kw: tx('lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun'), ico: 'lectures', short: tx('Torah et haftara des fêtes'), run: homeTool('specialReadings') },
+    periods: { he: 'זמנים', fr: tx('Périodes'), desc: tx('Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite'), kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
+    measures: { he: 'מידות', fr: tx('Mesures'), desc: tx('Poids, volumes, distances et monnaies de la Bible'), kw: tx('coudée poids volumes monnaies chékel'), ico: 'measures', short: tx('Poids, volumes, monnaies'), run: homeTool('measures') },
+    personalDates: { he: 'תאריכים', fr: tx('Dates personnelles'), desc: tx('Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels'), kw: tx('hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification'), ico: 'dates', short: tx('Hazkara, anniversaires'), run: () => openDates('screen-main') },
+    progress: { he: 'התקדמות', fr: tx('Ma progression'), desc: tx('Siyoumim, médailles, série, niveaux et badges'), kw: tx('progression série jours niveaux badges statistiques succès siyoum siyoumim diplôme médailles récompenses maîtrise hadran'), ex: { kind: 'bars', q: tx('Siyoumim · médailles') }, run: () => openProgress('screen-main') },
+    frCivile: { he: 'דורות', fr: tx('Peuple juif, années civiles'), desc: tx('Placez les événements sur la frise, en années civiles'), kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['70', '1492', '1948'] }, run: () => playFriseTheme('thm_histoire_juive_civile') },
+    frHebraique: { he: 'דורות', fr: tx('Peuple juif, années hébraïques'), desc: tx('Les mêmes événements, datés selon le calendrier hébraïque'), kw: 'frise histoire chronologie', ex: { kind: 'timeline', years: ['3830', '5252', '5708'] }, run: () => playFriseTheme('thm_histoire_juive_hebraique') },
+    frHassidisme: { he: 'חסידים', fr: tx('Histoire du hassidisme'), desc: tx('Du Baal Chem Tov à nos jours : maîtres, dynasties, grandes dates'), kw: 'frise hassidisme chronologie', ex: { kind: 'timeline', years: ['1760', '1772', '1812'] }, run: () => playFriseTheme('thm_histoire_hassidisme') },
+    frIsrael: { he: 'ישראל', fr: tx('État d\'Israël'), desc: tx('Des origines antiques à aujourd\'hui : fondation, guerres, construction nationale'), kw: tx('frise israël chronologie'), ex: { kind: 'timeline', years: ['1897', '1948', '1967'] }, run: () => playFriseTheme('thm_isr') },
+    reDreyfus: { he: 'דרייפוס', fr: 'L\'affaire Dreyfus', desc: tx('Douze ans pour la vérité (1894-1906)'), kw: tx('récit histoire france'), ex: { kind: 'book', range: '1894–1906' }, run: () => openRecit('affaire-dreyfus', 'screen-main') },
+    re1948: { he: 'תש״ח', fr: tx('Création de l\'État d\'Israël'), desc: tx('Deux peuples, une terre, une guerre (1881-1949)'), kw: tx('récit histoire 1948'), ex: { kind: 'book', range: '1881–1949' }, run: () => openRecit('israel-1948', 'screen-main') },
+    reBarKokhba: { he: 'בר כוכבא', fr: tx('Révolte de Bar Kokhba'), desc: tx('La dernière guerre des Juifs contre Rome (132-135)'), kw: tx('récit histoire rome'), ex: { kind: 'book', range: '132–135' }, run: () => openRecit('bar-kokhba', 'screen-main') },
+    reEspagne: { he: 'גירוש ספרד', fr: tx('Expulsion d\'Espagne'), desc: tx('La fin de Sefarad (1391-1492)'), kw: tx('récit histoire espagne sefarad séfarade inquisition marranes conversos 1492'), ex: { kind: 'book', range: '1391–1492' }, run: () => openRecit('espagne-1492', 'screen-main') }
 };
 
 // Les jeux viennent du catalogue (js/gamesCatalog.js) : une ligne là-bas = une entrée ici (accueil, recherche, raccourcis). La fonction d'ouverture est cherchée au moment du clic.
@@ -105,22 +105,22 @@ const HOME_LAYOUT = {
     // `id` donne la couleur de la section (la même que le rayon de jeux du même thème, css/home.css) ; « texts » : les quatre grandes cartes
     // illustrées ; « mini » : les cartes compactes à pictogramme.
     etude: [
-        { banner: 'resume', title: 'Reprendre' },
+        { banner: 'resume', title: tx('Reprendre') },
         // La Torah écrite, puis la Torah orale (deux rangées de deux cartes : Torah et Nakh, puis Michna et Talmud).
-        { id: 'textes', title: 'Les textes', as: 'texts', ids: ['torah', 'nakh', 'michna', 'talmud'] },
+        { id: 'textes', title: tx('Les textes'), as: 'texts', ids: ['torah', 'nakh', 'michna', 'talmud'] },
         // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
-        { id: 'textes', title: 'Bibliothèque', as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'shelfMidrash'] },
-        { id: 'daily', title: 'Mon étude', as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'choulhan', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
+        { id: 'textes', title: tx('Bibliothèque'), as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'shelfMidrash'] },
+        { id: 'daily', title: tx('Mon étude'), as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'choulhan', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
         // Lire les textes : le Tikkoun (s'entraîner à lire dans le rouleau) en tête, puis l'alphabet, le vocabulaire et la guématria.
-        { id: 'hebreu', title: 'Lire les textes', as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'] },
-        { id: 'halakha', title: 'Repères', as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
+        { id: 'hebreu', title: tx('Lire les textes'), as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'] },
+        { id: 'halakha', title: tx('Repères'), as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
     explorer: [
         { banner: 'season' },
-        { id: 'sages', title: 'Maîtres et lignées', as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'metiers'] },
-        { id: 'geographie', title: 'Lieux et temps', as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
-        { id: 'halakha', title: 'Lois et pratique', as: 'games', ids: ['halakha'] },
-        { id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tefilin', 'mezouza', 'periods', 'specialReadings', 'measures', 'tsedaka', 'personalDates'], untitled: true },
+        { id: 'sages', title: tx('Maîtres et lignées'), as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'metiers'] },
+        { id: 'geographie', title: tx('Lieux et temps'), as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
+        { id: 'halakha', title: tx('Lois et pratique'), as: 'games', ids: ['halakha'] },
+        { id: 'halakha', title: tx('Lois et pratique'), as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tefilin', 'mezouza', 'periods', 'specialReadings', 'measures', 'tsedaka', 'personalDates'], untitled: true },
         { promo: 'tools' }
     ],
     // Les jeux sont rangés par thème (Hébreu, Tanakh, Sages, Halakha, Histoire) : un jeu de plus = un id dans la bonne section. Une section sans jeu n'est
@@ -133,8 +133,8 @@ const HOME_LAYOUT = {
             if (sec.id !== 'daily') return { id: sec.id, title: sec.title, as: 'games', ids: ids };
             return { id: sec.id, title: sec.title, as: 'games', ids: ids.concat('progress'), subs: () => ({ dailygame: homeDailyDesc(), review: homeReviewDesc(), progress: homeProgressDesc() }) };
         }),
-        { id: 'histoire', title: 'Histoire : frises', as: 'games', ids: ['frCivile', 'frHebraique', 'frHassidisme', 'frIsrael'] },
-        { id: 'histoire', title: 'Histoire : récits', as: 'games', ids: ['reBarKokhba', 'reEspagne', 'reDreyfus', 're1948'] },
+        { id: 'histoire', title: tx('Histoire : frises'), as: 'games', ids: ['frCivile', 'frHebraique', 'frHassidisme', 'frIsrael'] },
+        { id: 'histoire', title: tx('Histoire : récits'), as: 'games', ids: ['reBarKokhba', 'reEspagne', 'reDreyfus', 're1948'] },
         { promo: 'jouer' }   // le seul encart de l'onglet, tout en bas
     ]
 };
@@ -186,10 +186,10 @@ const HOME_PICTOS = {
 };
 
 const HOME_TABS = [
-    { id: 'today', label: 'Aujourd\'hui' },
-    { id: 'etude', label: 'Étude' },
-    { id: 'explorer', label: 'Explorer' },
-    { id: 'jouer', label: 'Jouer' }
+    { id: 'today', label: tx('Aujourd\'hui') },
+    { id: 'etude', label: tx('Étude') },
+    { id: 'explorer', label: tx('Explorer') },
+    { id: 'jouer', label: tx('Jouer') }
 ];
 
 let homeTab = 'today';
@@ -399,12 +399,12 @@ function homeHeader(content, title, kicker, night) {
     const loupe = hButton('home-search-btn', () => openGlobalSearch());
     loupe.id = 'home-search-btn';
     loupe.appendChild(homeIcon('search'));
-    loupe.setAttribute('aria-label', 'Rechercher');
+    loupe.setAttribute('aria-label', tx('Rechercher'));
     loupe.setAttribute('aria-haspopup', 'dialog');
     actions.appendChild(loupe);
     const gear = hButton('settings-btn', () => openSettings());
     gear.appendChild(homeIcon('settings'));
-    gear.setAttribute('aria-label', 'Réglages');
+    gear.setAttribute('aria-label', tx('Réglages'));
     actions.appendChild(gear);
     head.appendChild(actions);
     // La pastille du soir (« ☾ 7 Tévet dès 17:43 ») prend toute la largeur, sous la date ET les boutons ronds :
@@ -622,7 +622,7 @@ function homeGameExample(ex) {
         case 'book': {
             const book = hEl('span', 'home-ex-book');
             book.appendChild(hEl('b', '', ex.range));
-            book.appendChild(hEl('small', '', 'Récit'));
+            book.appendChild(hEl('small', '', tx('Récit')));
             box.appendChild(book);
             break;
         }
@@ -682,11 +682,11 @@ function homeSpines(shelf) {
 function homePlansDesc() {
     const list = typeof plansAll === 'function' ? plansAll() : [];
     if (!list.length) return HOME_ENTRIES.plans.desc;
-    return (list.length > 1 ? list.length + ' plans en cours : ' : 'En cours : ') + list.map(p => p.title).filter(Boolean).join(', ');
+    return (list.length > 1 ? tx('{length} plans en cours\u00A0: ', { length: list.length }) : tx('En cours : ')) + list.map(p => p.title).filter(Boolean).join(', ');
 }
 function homePlansCaption() {
     const n = typeof plansAll === 'function' ? plansAll().length : 0;
-    return n ? (n > 1 ? n + ' plans en cours' : '1 plan en cours') : '';
+    return n ? (n > 1 ? tx('{n} plans en cours', { n }) : '1 plan en cours') : '';
 }
 
 // --- Onglet « Explorer » : les lois et la pratique, en cartes compactes (un pictogramme, le nom, une ligne). ---
@@ -735,7 +735,7 @@ function homePathBanner(entry, subs) {
     fill.style.width = Math.max(2, Math.min(100, Math.round(ratio * 100))) + '%';
     bar.appendChild(fill);
     text.appendChild(bar);
-    b.appendChild(hEl('span', 'home-path-go', 'Continuer'));
+    b.appendChild(hEl('span', 'home-path-go', tx('Continuer')));
     return b;
 }
 
@@ -786,7 +786,7 @@ function homePromo(kind) {
 // --- Étude, Explorer, Jouer ----------------------------------------------------------------------------------------------------------------
 // Étude, Explorer, Jouer : l'en-tête (ses trois boutons ronds), puis les sections. La recherche est celle de la loupe, la même partout.
 function homeRenderBrowse(content) {
-    const titles = { etude: 'Étude', explorer: 'Explorer', jouer: 'Jouer' };
+    const titles = { etude: tx('Étude'), explorer: tx('Explorer'), jouer: tx('Jouer') };
     homeHeader(content, titles[homeTab]);
     HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section));
 }
@@ -819,7 +819,7 @@ function homeBlueBanner(heText, fr, desc, go, onclick, ratio) {
 // « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna, du Talmud et des livres de la Bibliothèque notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
 // le bandeau y ramène. Rien de noté : il propose d'ouvrir le Tanakh.
 const HOME_STUDY_KEY = 'torahaxe_last_study';
-const HOME_STUDY_TOOLS = { torahReader: 'Tikkoun', tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud', sefarim: 'Bibliothèque', choulhan: 'Choul\'han Aroukh' };
+const HOME_STUDY_TOOLS = { torahReader: tx('Tikkoun'), tanakh: tx('Tanakh'), michna: tx('Michna'), talmud: tx('Talmud'), sefarim: tx('Bibliothèque'), choulhan: tx('Choul\'han Aroukh') };
 function homeStudyMark(rec) {
     if (!rec || !HOME_STUDY_TOOLS[rec.tool] || !rec.title) return;
     const ratio = typeof rec.ratio === 'number' && isFinite(rec.ratio) ? Math.max(0, Math.min(1, rec.ratio)) : null;
@@ -872,13 +872,13 @@ function homeStudyResume(r) {
 
 function homeResumeBanner(content, title) {
     const r = homeStudyLast();
-    content.appendChild(hEl('h2', 'home-section-title', r ? title : 'Pour commencer'));
+    content.appendChild(hEl('h2', 'home-section-title', r ? title : tx('Pour commencer')));
     if (r) {
-        content.appendChild(homeBlueBanner(r.he || HOME_ENTRIES[r.tool].he, r.title, HOME_STUDY_TOOLS[r.tool] + ' · là où vous vous étiez arrêté', 'Continuer',
+        content.appendChild(homeBlueBanner(r.he || HOME_ENTRIES[r.tool].he, r.title, tx('{v} · là où vous vous étiez arrêté', { v: HOME_STUDY_TOOLS[r.tool] }), tx('Continuer'),
             () => homeStudyResume(r), typeof r.ratio === 'number' ? r.ratio : undefined));
         return;
     }
-    content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, 'Le Tanakh', 'Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit', 'Ouvrir', HOME_ENTRIES.tanakh.run));
+    content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, tx('Le Tanakh'), tx('Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit'), tx('Ouvrir'), HOME_ENTRIES.tanakh.run));
 }
 
 // Le bandeau « Prochains siyoumim » du haut de « Tous les livres » (js/app/sefarim.js) : le cycle commun (Rambam, Téhilim, Daf Yomi…) qui se termine le plus tôt, et le suivant.
@@ -925,7 +925,7 @@ function homeSeasonPick(model) {
     const item = season && model.byId[season.item];
     if (item && (feast.ongoing || feast.days <= HOME_SEASON_DAYS)) {
         const name = t('tools.hcal_f_' + feast.id + '_name');
-        const when = feast.ongoing ? 'en ce moment' : feast.days === 1 ? 'demain' : 'dans ' + feast.days + ' jours';
+        const when = feast.ongoing ? tx('en ce moment') : feast.days === 1 ? 'demain' : tx('dans {days} jours', { days: feast.days });
         return { title: name + ' · ' + when, he: season.he, item: item };
     }
     // Le nom hébreu : celui de la frise, sinon celui de la fiche du maître (js/transmissionCore.js).
@@ -935,7 +935,7 @@ function homeSeasonPick(model) {
     if (!sages.length) return null;
     const n = day ? day.ctx.fixed : Math.floor(Date.now() / 86400000);
     const sage = sages[((n % sages.length) + sages.length) % sages.length];
-    return { title: 'Un sage à découvrir', he: heOf(sage), item: sage };
+    return { title: tx('Un sage à découvrir'), he: heOf(sage), item: sage };
 }
 
 function homeSeasonFill(holder, model) {
@@ -945,7 +945,7 @@ function homeSeasonFill(holder, model) {
     const dates = ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil');
     const note = x.note ? String(x.note).replace(/\.\s*$/, '') : '';
     holder.appendChild(hEl('h2', 'home-section-title', pick.title));
-    holder.appendChild(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, 'Voir la frise', () => openChronologie('screen-main', { item: { id: x.id } })));
+    holder.appendChild(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })));
 }
 
 function homeSeasonBanner(content) {
@@ -977,12 +977,12 @@ function homeShiftCivil(civil, days) {
 function homeZmanOpts() { return zmStoredOpts(); }
 
 const HOME_ZMAN_NAMES = {
-    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaMa: 'Fin du Chéma (Maguen Avraham)', shemaGra: 'Fin du Chéma (Gra)', tefilaMa: 'Fin de la Téfila (Maguen Avraham)', tefilaGra: 'Fin de la Téfila (Gra)', chatzot: 'Midi solaire', minchaGedola: 'Minha Guédola',
-    minchaKetana: 'Minha Kétana', plag: 'Plag haMinha', shkia: 'Coucher', tzeit: 'Sortie des étoiles', chatzotLayla: 'Minuit'
+    alot: tx('Aube'), misheyakir: tx('Talit & Téfilines'), netz: tx('Lever'), shemaMa: tx('Fin du Chéma (Maguen Avraham)'), shemaGra: tx('Fin du Chéma (Gra)'), tefilaMa: tx('Fin de la Téfila (Maguen Avraham)'), tefilaGra: tx('Fin de la Téfila (Gra)'), chatzot: tx('Midi solaire'), minchaGedola: tx('Minha Guédola'),
+    minchaKetana: tx('Minha Kétana'), plag: tx('Plag haMinha'), shkia: tx('Coucher'), tzeit: tx('Sortie des étoiles'), chatzotLayla: tx('Minuit')
 };
 const HOME_ZMAN_SHORT = {
-    alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever', shemaMa: 'Chéma M"A', shemaGra: 'Chéma Gra', tefilaMa: 'Téfila M"A', tefilaGra: 'Téfila Gra', chatzot: 'Midi', minchaGedola: 'Début Minha',
-    minchaKetana: 'Minha kétana', plag: 'Plag', shkia: 'Coucher', tzeit: 'Étoiles', chatzotLayla: 'Minuit'
+    alot: tx('Aube'), misheyakir: tx('Talit & Téfilines'), netz: tx('Lever'), shemaMa: tx('Chéma M"A'), shemaGra: tx('Chéma Gra'), tefilaMa: tx('Téfila M"A'), tefilaGra: tx('Téfila Gra'), chatzot: tx('Midi'), minchaGedola: tx('Début Minha'),
+    minchaKetana: tx('Minha kétana'), plag: tx('Plag'), shkia: tx('Coucher'), tzeit: tx('Étoiles'), chatzotLayla: tx('Minuit')
 };
 
 function homeZmanimOf(day, offset) {
@@ -990,7 +990,7 @@ function homeZmanimOf(day, offset) {
     return ZmanimCore.zmanim(day.place, c.year, c.month, c.day, homeZmanOpts());
 }
 
-function homeTime(day, ms) { return ms === null || ms === undefined ? '—' : ZmanimCore.formatTime(ms, day.place.tz, 'fr'); }
+function homeTime(day, ms) { return ms === null || ms === undefined ? '—' : ZmanimCore.formatTime(ms, day.place.tz, uiLocale()); }
 
 const HOME_PRAYER_BASE = { shacharit: 'chacharit', mincha: 'minha', arvit: 'arvit' };
 
@@ -1037,14 +1037,14 @@ function homeCountdown(hero, day, state) {
     const upcoming = state.phase === 'upcoming', late = state.phase === 'late';
     const row = hEl('div', 'home-countdown-row');
     const main = hEl('div', 'home-countdown-main');
-    main.appendChild(hEl('span', 'home-countdown-label', upcoming ? 'Commence dans' : late ? 'Après-coup' : 'Temps restant'));
+    main.appendChild(hEl('span', 'home-countdown-label', upcoming ? tx('Commence dans') : late ? tx('Après-coup') : tx('Temps restant')));
     main.appendChild(hEl('strong', 'home-countdown-value', PrayerCountdownCore.duration(state.target - day.now)));
     const limit = hEl('div', 'home-countdown-limit');
-    const label = upcoming ? 'Début' : late ? state.prayer.late.label : state.prayer.endLabel;
+    const label = upcoming ? tx('Début') : late ? state.prayer.late.label : state.prayer.endLabel;
     limit.append(hEl('span', 'home-countdown-limit-label', label), hEl('strong', 'home-countdown-limit-time', homeTime(day, state.target)));
     row.append(main, limit);
     box.appendChild(row);
-    if (late) box.appendChild(hEl('small', 'home-countdown-note', 'Horaire conseillé dépassé à ' + homeTime(day, state.prayer.end)));
+    if (late) box.appendChild(hEl('small', 'home-countdown-note', tx('Horaire conseillé dépassé à {v}', { v: homeTime(day, state.prayer.end) })));
     hero.appendChild(box);
 }
 
@@ -1057,34 +1057,34 @@ function homeNightNote(day) {
     const z = homeZmanimOf(day, 0);
     const shkia = ZmanimCore.rounded(z, 'shkia'), tzeit = ZmanimCore.rounded(z, 'tzeit');
     const name = (fixed) => { const h = C.hebrewFromFixed(fixed); return h.day + ' ' + hcalMonthName(h.year, h.month); };
-    if (day.ctx.fixed > day.fixed) return '☾ Nuit du ' + name(day.ctx.fixed) + (tzeit !== null ? ' · depuis ' + homeTime(day, tzeit) : '');
-    if (shkia !== null && day.now >= shkia && (tzeit === null || day.now < tzeit)) return tzeit !== null ? '☾ ' + name(day.ctx.fixed + 1) + ' dès ' + homeTime(day, tzeit) : '☾ Coucher passé · ' + name(day.ctx.fixed + 1);
+    if (day.ctx.fixed > day.fixed) return tx('☾ Nuit du {v}{v2}', { v: name(day.ctx.fixed), v2: tzeit !== null ? tx(' · depuis {v}', { v: homeTime(day, tzeit) }) : '' });
+    if (shkia !== null && day.now >= shkia && (tzeit === null || day.now < tzeit)) return tzeit !== null ? '☾ ' + name(day.ctx.fixed + 1) + ' dès ' + homeTime(day, tzeit) : tx('☾ Coucher passé · {v}', { v: name(day.ctx.fixed + 1) });
     return '';
 }
 
 function homeHero(content, day, countdown) {
     const hero = hEl('section', 'home-hero');
-    hero.setAttribute('aria-label', 'À cette heure');
+    hero.setAttribute('aria-label', tx('À cette heure'));
     const ctx = day.ctx;
     const service = day.place ? sdCurrentService(countdown ? HOME_PRAYER_BASE[countdown.prayer.key] : undefined) : null;
     // Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessah, Chavouot, Souccot (SiddurCore.yomTovOffice) et Roch Hachana (groupes rch-*) ont le leur.
     const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx) && !(service && service.rh);
     const top = hEl('div', 'home-hero-top');
-    top.appendChild(hEl('small', 'home-hero-label', !service ? 'La prière du moment' : countdown && countdown.phase === 'upcoming' ? 'La prochaine prière' : 'À cette heure'));
+    top.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
     const compass = hButton('home-hero-compass', homeTool('kotel'));
-    compass.setAttribute('aria-label', 'Boussole vers le Kotel');
-    compass.title = 'Boussole vers le Kotel';
+    compass.setAttribute('aria-label', tx('Boussole vers le Kotel'));
+    compass.title = tx('Boussole vers le Kotel');
     compass.appendChild(homeIcon('explorer'));
     top.appendChild(compass);
     hero.appendChild(top);
     if (!service) {
-        hero.appendChild(hEl('div', 'home-hero-name', 'Vos horaires, ici'));
-        hero.appendChild(hEl('p', 'home-hero-text', 'Choisissez votre ville pour retrouver la prière et les horaires du jour.'));
+        hero.appendChild(hEl('div', 'home-hero-name', tx('Vos horaires, ici')));
+        hero.appendChild(hEl('p', 'home-hero-text', tx('Choisissez votre ville pour retrouver la prière et les horaires du jour.')));
         const btns = hEl('div', 'home-hero-btns');
         const b = hButton('home-hero-btn', zmChoosePlaceFromHome);
-        b.textContent = 'Choisir ma ville';
+        b.textContent = tx('Choisir ma ville');
         const all = hButton('home-hero-btn secondary', () => openTool('siddur', 'screen-main'));
-        all.textContent = 'Le Siddour';
+        all.textContent = tx('Le Siddour');
         btns.append(b, all);
         hero.appendChild(btns);
         content.appendChild(hero);
@@ -1112,7 +1112,7 @@ function homeHero(content, day, countdown) {
         hero.appendChild(hEl('p', 'home-hero-text', t('tools.sd_warn_yomtov')));
     } else {
         const chips = hEl('div', 'home-chips');
-        if (service.shabbat && !service.titleLines) chips.appendChild(hEl('span', 'home-chip', 'Chabbat'));     // le titre d'un Chabbat d'occasion le dit déjà
+        if (service.shabbat && !service.titleLines) chips.appendChild(hEl('span', 'home-chip', tx('Chabbat')));     // le titre d'un Chabbat d'occasion le dit déjà
         notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)
     }
@@ -1129,12 +1129,12 @@ function homeHero(content, day, countdown) {
     const btns = hEl('div', 'home-hero-btns');
     if (!special) {
         const b = hButton('home-hero-btn', () => openSiddurPrayer(service.group));
-        b.textContent = countdown && countdown.phase === 'upcoming' ? 'Pas encore l’heure' : 'Commencer';
+        b.textContent = countdown && countdown.phase === 'upcoming' ? tx('Pas encore l’heure') : tx('Commencer');
         b.disabled = !!(countdown && countdown.phase === 'upcoming');
         btns.appendChild(b);
     }
     const all = hButton('home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));
-    all.textContent = btns.childElementCount ? 'Tout le Siddour' : 'Ouvrir le Siddour';
+    all.textContent = btns.childElementCount ? tx('Tout le Siddour') : tx('Ouvrir le Siddour');
     btns.appendChild(all);
     hero.appendChild(btns);
     // Profil « Femme », le soir : le Chéma du coucher, à côté d'Arvit (qu'elle peut dire aussi).
@@ -1165,19 +1165,19 @@ function homeScheduleEdges(times) {
 function homeSchedule(content, day, service, countdown) {
     if (!service || !day.place) return;
     const card = hEl('section', 'home-schedule');
-    card.setAttribute('aria-label', 'Horaires : ' + (countdown ? countdown.prayer.name : service.title));
+    card.setAttribute('aria-label', tx('Horaires\u00A0: {v}', { v: countdown ? countdown.prayer.name : service.title }));
     const header = hEl('div', 'home-schedule-header');
     const title = hEl('div', 'home-schedule-title');
-    title.append(homeIcon('clock'), document.createTextNode('Horaires · ' + day.place.name));
+    title.append(homeIcon('clock'), document.createTextNode(tx('Horaires · {name}', { name: day.place.name })));
     const all = hButton('home-schedule-more', () => openTool('zmanim', 'screen-main'));
-    all.textContent = 'Tout voir ›';
-    all.setAttribute('aria-label', 'Voir tous les horaires');
+    all.textContent = tx('Tout voir ›');
+    all.setAttribute('aria-label', tx('Voir tous les horaires'));
     header.append(title, all);
     card.appendChild(header);
     const times = hEl('div', 'home-times');
     times.tabIndex = 0;
     times.setAttribute('role', 'group');
-    times.setAttribute('aria-label', 'Horaires du jour. Faites défiler horizontalement pour voir les autres horaires.');
+    times.setAttribute('aria-label', tx('Horaires du jour. Faites défiler horizontalement pour voir les autres horaires.'));
     // Les repères suivent la date de début de la fenêtre : après minuit,
     // Arvit utilise bien la veille et l'aube du bon lendemain.
     const startCivil = countdown ? ZmanimCore.civilDateOf(day.place.tz, countdown.prayer.start) : day.civil;
@@ -1191,9 +1191,9 @@ function homeSchedule(content, day, service, countdown) {
     const next = available.findIndex(entry => entry.at > day.now);
     available.forEach((entry, i) => {
         const passed = entry.at <= day.now;
-        const label = HOME_ZMAN_NAMES[entry.key] + (entry.tomorrow ? ' du lendemain' : '');
+        const label = HOME_ZMAN_NAMES[entry.key] + (entry.tomorrow ? tx(' du lendemain') : '');
         const cell = hEl('div', 'home-time' + (passed ? ' is-past' : '') + (i === next ? ' is-next' : ''));
-        const status = passed ? ', passé' : i === next ? ', prochain horaire' : ', à venir';
+        const status = passed ? tx(', passé') : i === next ? ', prochain horaire' : tx(', à venir');
         const value = hEl('b');
         // `entry.at` est arrondi ; l'instant exact est dans les horaires du même jour civil.
         const exact = (entry.tomorrow ? homeZmanimOf(day, offset + 1) : z)[entry.key];
@@ -1359,7 +1359,7 @@ function homePourimCard(pourim) {
 // La carte de Tou Bichvat : verte, une jauge des sept espèces goûtées.
 function homeTbvCard(tbv) {
     const done = tbvDone(tbv.year);
-    const card = homeActionCard(t(tbv.phase === 'eve' ? 'tbv.card_eve' : 'tbv.card_day'), 'Tou Bichvat', t('tbv.card_action'), tbvRing(done, true), () => openTouBichvat('screen-main'));
+    const card = homeActionCard(t(tbv.phase === 'eve' ? 'tbv.card_eve' : 'tbv.card_day'), tx('Tou Bichvat'), t('tbv.card_action'), tbvRing(done, true), () => openTouBichvat('screen-main'));
     card.classList.add('home-fast-card', 'home-tbv-card');
     const p = TouBichvatCore.progress(done);
     card.setAttribute('aria-description', t('tbv.aria', { n: p.n, total: p.total }));
@@ -1376,21 +1376,21 @@ function homeOmerCard(oc) {
 // La carte de Lag BaOmer : orange, la jauge du Omer.
 function homeLagCard() {
     const s = lagToday();
-    const card = homeActionCard(t(s.phase === 'eve' ? 'lagbaomer.card_eve' : 'lagbaomer.card_day'), 'Lag BaOmer', t('lagbaomer.card_action'), lagRing(true), () => openLagBaomer('screen-main'));
+    const card = homeActionCard(t(s.phase === 'eve' ? 'lagbaomer.card_eve' : 'lagbaomer.card_day'), tx('Lag BaOmer'), t('lagbaomer.card_action'), lagRing(true), () => openLagBaomer('screen-main'));
     card.classList.add('home-fast-card', 'home-lag-card');
     return card;
 }
 
 // La carte de Chavouot : vert tendre ; la veille, le Omer accompli (49/49), puis le jour de la fête.
 function homeChavouotCard(s) {
-    const card = homeActionCard(chavouotCardLabel(s), 'Chavouot', t('chavouot.card_action'), chavouotRing(s, true), () => openChavouot('screen-main'));
+    const card = homeActionCard(chavouotCardLabel(s), tx('Chavouot'), t('chavouot.card_action'), chavouotRing(s, true), () => openChavouot('screen-main'));
     card.classList.add('home-fast-card', 'home-chavouot-card');
     return card;
 }
 
 // La carte de Roch Hachana : miel ; la veille, Elloul accompli (29/29), puis les dix jours de pénitence (1/10, 2/10).
 function homeRhCard(s) {
-    const card = homeActionCard(rhCardLabel(s), 'Roch Hachana', t('rh.card_action'), rhRing(s, true), () => openRochHachana('screen-main'));
+    const card = homeActionCard(rhCardLabel(s), tx('Roch Hachana'), t('rh.card_action'), rhRing(s, true), () => openRochHachana('screen-main'));
     card.classList.add('home-fast-card', 'home-rh-card');
     return card;
 }
@@ -1417,7 +1417,7 @@ function homeBhmCard(s) {
 // La carte de Pessah : rouge vin ; la jauge du 'hamets avant la fête, du Séder les soirs du Séder, puis du jour de la fête.
 function homePessahCard(pessah) {
     const ring = pessahRing(pessah, true);
-    const card = homeActionCard(pessahCardLabel(pessah), "Pessah", pessahCardAction(pessah), ring, () => openPessah('screen-main'));
+    const card = homeActionCard(pessahCardLabel(pessah), tx("Pessah"), pessahCardAction(pessah), ring, () => openPessah('screen-main'));
     card.classList.add('home-fast-card', 'home-pessah-card');
     const center = ring.querySelector('.fast-ring-center');
     if (center) card.setAttribute('aria-description', center.textContent);
@@ -1559,7 +1559,7 @@ function homeRenderToday(content) {
     const day = homeDay();
     const C = HebrewCalendarCore;
     let kicker = '';
-    try { kicker = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(day.civil.year, day.civil.month - 1, day.civil.day))); } catch (e) { kicker = ''; }
+    try { kicker = new Intl.DateTimeFormat(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(day.civil.year, day.civil.month - 1, day.civil.day))); } catch (e) { kicker = ''; }
     homeHeader(content, hcalHebrewText(day.ctx.hebrew), kicker, homeNightNote(day));
     homeHilloulot(content, day, 'top');
     const travel = profileTravelNoteEl(day.place);   // domicile et lieu qui se contredisent : une mention discrète
@@ -1573,7 +1573,7 @@ function homeRenderToday(content) {
     const par = homeParashaName(day);
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
-    cards.appendChild(homeActionCard('Paracha', par ? par.name : '…', 'Lire la paracha', 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
+    cards.appendChild(homeActionCard(tx('Paracha'), par ? par.name : '…', tx('Lire la paracha'), 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
     const lighting = hanoukaTonight();
     const feast = homeNextFeast(day);
     // La veille et le jour d'un jeûne : la carte du jeûne (une jauge jusqu'à la fin) ; elle passe avant les bougies (le 10 Tévet n'est jamais pendant Hanouka).
@@ -1628,12 +1628,12 @@ function homeRenderToday(content) {
     } else if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
         const count = hEl('span', 'home-feast-countdown', feast.ongoing ? 'J0' : 'J−' + feast.days);
-        count.setAttribute('aria-label', feast.ongoing ? 'Fête en cours' : feast.days === 1 ? 'Demain' : 'Dans ' + feast.days + ' jours');
+        count.setAttribute('aria-label', feast.ongoing ? tx('Fête en cours') : feast.days === 1 ? tx('Demain') : tx('Dans {days} jours', { days: feast.days }));
         // Fond bleu aux bougies seulement pendant la fête ; avant, la carte grise habituelle.
         const isHanouka = feast.id === 'hanouka' && feast.ongoing;
         const iconId = feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id;
         const visual = isHanouka ? hanoukaMenorah(0, true) : (hcalIcon(iconId) || 'calendar');
-        const card = homeActionCard(feast.ongoing ? 'En ce moment' : 'Prochaine fête', name, 'Voir la fête', visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
+        const card = homeActionCard(feast.ongoing ? tx('En ce moment') : tx('Prochaine fête'), name, tx('Voir la fête'), visual, () => hcalOpenFeast(feast.id, feast.year, feast.israel), count);
         card.classList.add('home-feast-card');
         if (isHanouka) card.classList.add('home-hanouka-card');
         cards.appendChild(card);
@@ -1704,14 +1704,14 @@ function homeRenderToday(content) {
     if (daf) {
         // La carte ouvre le Talmud à l'amoud du jour (le premier du daf) ; sans Guémara ici (Chekalim, Kinnim, Midot), elle reste une simple information.
         const dafTarget = TalmudCore.dafYomiTarget(null, daf);
-        firstRow.push(homeInfoCard('Daf Yomi', daf.masechet + ' ' + daf.daf, daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
+        firstRow.push(homeInfoCard(tx('Daf Yomi'), daf.masechet + ' ' + daf.daf, daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
             dafTarget ? () => { openTool('talmud', 'screen-main'); talmudOpenAt(dafTarget.id, dafTarget.label); } : null));
         firstRow[firstRow.length - 1].dataset.studyKind = 'daf';
     }
     const h = day.ctx.hebrew;
     const tehilim = cardOn('tehilim') ? zmTehilimText(h, tehilimPlan()) : null;
     if (tehilim) {
-        firstRow.push(homeInfoCard('Téhilim du jour', tehilim, tehilimPlan() === 'week' ? t('tehilim.week_sub', { day: t('tehilim.wd_' + day.ctx.weekday) }) : t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
+        firstRow.push(homeInfoCard(tx('Téhilim du jour'), tehilim, tehilimPlan() === 'week' ? t('tehilim.week_sub', { day: t('tehilim.wd_' + day.ctx.weekday) }) : t('tools.zm_tehilim_day', { n: h.day }), () => openTehilim('screen-main')));
         firstRow[firstRow.length - 1].dataset.studyKind = 'tehilim';
     }
 
@@ -1751,7 +1751,7 @@ function homeRenderToday(content) {
         chemCard.dataset.studyKind = 'chemirat';
     }
     const study = hEl('section', 'home-study');
-    const studyTitle = hEl('h2', 'home-section-title', 'Mon étude du jour');
+    const studyTitle = hEl('h2', 'home-section-title', tx('Mon étude du jour'));
     studyTitle.id = 'home-study-title';
     study.setAttribute('aria-labelledby', studyTitle.id);
     // Téhilim en premier si cette étude est activée ; sinon, la première carte disponible.
@@ -1789,7 +1789,7 @@ function homeRenderToday(content) {
     }
     const otherStudies = [...secondRow, ...firstRow];
     if (otherStudies.length) {
-        const more = homeDisclosure('study', 'Les autres études du jour');
+        const more = homeDisclosure('study', tx('Les autres études du jour'));
         const list = hEl('div', 'home-study-list');
         otherStudies.forEach(card => list.appendChild(homeStudyItem(homeStudyColumn(card), day.fixed)));
         more.appendChild(list);
@@ -1808,7 +1808,7 @@ function homeRenderToday(content) {
     const due = typeof reviewSummary === 'function' ? reviewSummary() : null;
     if (due && due.total) {
         const review = hEl('div', 'home-cards');
-        const card = homeInfoCard('À réviser', t('review.progress_due', { total: due.total }), 'Une séance de ' + due.session + ' questions', () => openReview('screen-main'));
+        const card = homeInfoCard(tx('À réviser'), t('review.progress_due', { total: due.total }), tx('Une séance de {session} questions', { session: due.session }), () => openReview('screen-main'));
         card.classList.add('home-card-wide');
         review.appendChild(card);
         content.appendChild(review);

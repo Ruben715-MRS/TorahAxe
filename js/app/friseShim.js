@@ -59,8 +59,8 @@ function endGame(isWin) {
     if (typeof progressRecord === 'function') progressRecord('frise', isWin ? 3 : 1, 4);
     showScreen('screen-frise-end');
     document.getElementById('frise-end-title').textContent = isWin
-        ? 'Frise terminée !'
-        : 'Partie terminée';
+        ? tx('Frise terminée !')
+        : tx('Partie terminée');
     document.getElementById('frise-end-score').textContent = score;
 }
 
@@ -79,7 +79,7 @@ function friseEndHome() {
 function screenAfterGame() { return friseReturnScreen; }
 
 function quitGame() {
-    if (!confirm('Quitter la partie en cours ?')) return;
+    if (!confirm(tx('Quitter la partie en cours ?'))) return;
     stopTimer();
     showScreen(screenAfterGame());
 }

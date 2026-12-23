@@ -8,7 +8,7 @@
 
 const SC_KEY = 'torahaxe_shortcuts_v1';
 const SC_HINT_KEY = 'torahaxe_shortcuts_hint_v1';
-const SC_TABS = { etude: 'Étude', explorer: 'Explorer', jouer: 'Jouer' };
+const SC_TABS = { etude: tx('Étude'), explorer: 'Explorer', jouer: 'Jouer' };
 // Proposées quand la page est vide : le Tikkoun (la bar mitsva), l'étude quotidienne, un jeu, le calendrier.
 const SC_SUGGESTIONS = ['torahReader', 'tanyaToday', 'dailygame', 'hebrewCalendar', 'torah', 'chemirat'];
 const SC_PRESS_MS = 480;

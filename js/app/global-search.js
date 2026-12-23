@@ -5,7 +5,7 @@ let gsEl = null;
 let gsToken = 0;
 const GS_MAX = 6;          // résultats montrés par type
 const GS_LIST = 40;         // résultats demandés à chaque source (pour dire combien on en laisse de côté)
-const GS_TITLES = { prieres: 'Prières', outils: 'Outils', halakha: 'Halakha pratique', chrono: 'Chronologie', glossaire: 'Glossaire', motjuste: 'Mot juste', recent: 'Reprendre', pins: 'Prières épinglées' };
+const GS_TITLES = { prieres: tx('Prières'), outils: tx('Outils'), halakha: tx('Halakha pratique'), chrono: tx('Chronologie'), glossaire: tx('Glossaire'), motjuste: tx('Mot juste'), recent: tx('Reprendre'), pins: tx('Prières épinglées') };
 
 function gsNode(tag, cls, text) {
     const el = document.createElement(tag);
@@ -46,7 +46,7 @@ function gsPaint(parts, query, note) {
         const list = gsNode('div', 'home-rows');
         g.items.forEach(it => list.appendChild(gsRow(it, query)));
         body.appendChild(list);
-        if (g.more) body.appendChild(gsNode('p', 'gs-note', (g.more === 1 ? '1 autre résultat' : g.more + ' autres résultats') + ' : précisez la recherche.'));
+        if (g.more) body.appendChild(gsNode('p', 'gs-note', tx('{v} : précisez la recherche.', { v: g.more === 1 ? tx('1 autre résultat') : tx('{more} autres résultats', { more: g.more }) })));
     });
 }
 
@@ -83,7 +83,7 @@ function gsPrayers(query) {
     }).then(hits => hits.map(h => {
         const row = sdRowOfSection(h.id);              // une prière de « Vie » ou de « Bénédictions » garde les onglets de son rayon
         return {
-            he: row ? row.he : sdShortHe(h.he), fr: h.fr, desc: 'Siddour · ' + sdCleanTitle(h.groupFr),
+            he: row ? row.he : sdShortHe(h.he), fr: h.fr, desc: tx('Siddour · {v}', { v: sdCleanTitle(h.groupFr) }),
             run: () => openSiddurSections([h.id], h.fr, null, row ? row.rayonCtx : null)
         };
     })).catch(() => []);
@@ -108,11 +108,11 @@ function gsIdle(token) {
         if (token !== gsToken) return;
         const parts = [];
         const last = typeof sdLastRead === 'function' ? sdLastRead() : null;
-        if (last) parts.push({ id: 'recent', title: GS_TITLES.recent, items: [{ he: '', fr: last.title, desc: 'Dernière lecture du Siddour', run: () => openSiddurSections(last.ids, last.title, last.trim, last.rayon) }] });
+        if (last) parts.push({ id: 'recent', title: GS_TITLES.recent, items: [{ he: '', fr: last.title, desc: tx('Dernière lecture du Siddour'), run: () => openSiddurSections(last.ids, last.title, last.trim, last.rayon) }] });
         const pins = sdLoadPins().map(sdRowByKey).filter(info => info && info.ids.length && !info.recueil && !info.tanakh).map(info => ({ he: info.he, fr: info.title, desc: '', run: () => openSiddurSections(info.ids, info.title, null, info.rayonCtx) }));
         if (pins.length) parts.push({ id: 'pins', title: GS_TITLES.pins, items: pins });
-        gsPaint(parts, '', 'Cherchez une prière, un outil, un mot du glossaire ou un événement de la chronologie.');
-    }).catch(() => gsPaint([], '', 'Cherchez une prière, un outil, un mot du glossaire ou un événement de la chronologie.'));
+        gsPaint(parts, '', tx('Cherchez une prière, un outil, un mot du glossaire ou un événement de la chronologie.'));
+    }).catch(() => gsPaint([], '', tx('Cherchez une prière, un outil, un mot du glossaire ou un événement de la chronologie.')));
 }
 
 function gsSearch(raw) {
@@ -136,7 +136,7 @@ function gsSearch(raw) {
             { id: 'chrono', title: GS_TITLES.chrono, items: chrono },
             sync[2],
             sync[3]
-        ], query, 'Aucun résultat pour « ' + query + ' ».');
+        ], query, tx('Aucun résultat pour «\u00A0{query}\u00A0».', { query }));
     });
 }
 
@@ -146,7 +146,7 @@ function openGlobalSearch() {
     const sheet = gsNode('div', 'gs');
     sheet.setAttribute('role', 'dialog');
     sheet.setAttribute('aria-modal', 'true');
-    sheet.setAttribute('aria-label', 'Rechercher dans TorahAxe');
+    sheet.setAttribute('aria-label', tx('Rechercher dans TorahAxe'));
     const top = gsNode('div', 'gs-top');
     const wrap = gsNode('div', 'search-bar-wrap');
     const bar = gsNode('div', 'search-bar');
@@ -155,13 +155,13 @@ function openGlobalSearch() {
     input.type = 'search';
     input.id = 'gs-input';
     input.autocomplete = 'off';
-    input.placeholder = 'Prière, outil, mot…';
-    input.setAttribute('aria-label', 'Rechercher dans TorahAxe');
+    input.placeholder = tx('Prière, outil, mot…');
+    input.setAttribute('aria-label', tx('Rechercher dans TorahAxe'));
     input.oninput = () => gsSearch(input.value);
     bar.appendChild(input);
     wrap.appendChild(bar);
     top.appendChild(wrap);
-    const cancel = gsNode('button', 'gs-cancel', 'Annuler');
+    const cancel = gsNode('button', 'gs-cancel', tx('Annuler'));
     cancel.type = 'button';
     cancel.onclick = closeGlobalSearch;
     top.appendChild(cancel);

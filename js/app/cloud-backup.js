@@ -25,7 +25,7 @@ function cbSave(force) {
         const todo = CloudBackupCore.decide(cbRemote, cbState());
         if (!cbAvailable || (todo !== 'write' && !force)) return;
         const code = await trMakeCode(CloudBackupCore.filter(dtEntries()));
-        if (code.length > CloudBackupCore.MAX_CHARS) { cbNote = 'La sauvegarde dépasse la place disponible dans iCloud : utilisez « Sauvegarder ».'; return; }
+        if (code.length > CloudBackupCore.MAX_CHARS) { cbNote = tx('La sauvegarde dépasse la place disponible dans iCloud : utilisez « Sauvegarder ».'); return; }
         const value = { date: new Date().toISOString(), code: code };
         await cbPlugin().write({ value: JSON.stringify(value) });
         cbRemote = value;
@@ -40,7 +40,7 @@ async function cbRestore() {
     cbSetState({ on: true, seen: cbRemote.date });
     dtApply(r.data);
 }
-function cbDate(iso) { return new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function cbDate(iso) { return new Date(iso).toLocaleString(uiLocale(), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
 // Le bloc de « Mes données » ; null hors de l'application iPhone.
 function cbSection() {
     if (!cbPlugin()) return null;
@@ -49,14 +49,14 @@ function cbSection() {
     const line = text => { const p = document.createElement('p'); p.className = 'modal-desc'; p.textContent = text; box.appendChild(p); };
     if (cbRemote === undefined) { cbRead().then(apRender, () => { cbRemote = null; cbAvailable = false; apRender(); }); return box; }
     const st = cbState();
-    if (!cbAvailable) { line('Sauvegarde iCloud : connectez-vous à iCloud dans les réglages de l\'iPhone.'); return box; }
+    if (!cbAvailable) { line(tx('Sauvegarde iCloud : connectez-vous à iCloud dans les réglages de l\'iPhone.')); return box; }
     const other = !!cbRemote && cbRemote.date !== st.seen;
-    const buttons = [dtButton(st.on ? 'Désactiver iCloud' : 'Sauvegarder dans iCloud', () => {
+    const buttons = [dtButton(st.on ? tx('Désactiver iCloud') : tx('Sauvegarder dans iCloud'), () => {
         cbSetState({ on: !st.on, seen: st.seen });
         cbAsk = ''; cbNote = '';
         if (st.on) apRender(); else cbSave(false).then(apRender);
     })];
-    if (cbRemote) buttons.push(dtButton(cbAsk === 'delete' ? 'Confirmer la suppression' : 'Supprimer d\'iCloud', () => {
+    if (cbRemote) buttons.push(dtButton(cbAsk === 'delete' ? tx('Confirmer la suppression') : tx('Supprimer d\'iCloud'), () => {
         if (cbAsk !== 'delete') { cbAsk = 'delete'; apRender(); return; }
         cbAsk = '';
         cbSetState({ on: false, seen: '' });
@@ -64,15 +64,15 @@ function cbSection() {
     }));
     box.appendChild(dtActionRow(buttons));
     if (cbRemote) {
-        const more = [dtButton(cbAsk === 'restore' ? 'Confirmer la restauration' : 'Restaurer depuis iCloud', () => {
+        const more = [dtButton(cbAsk === 'restore' ? tx('Confirmer la restauration') : tx('Restaurer depuis iCloud'), () => {
             if (cbAsk !== 'restore') { cbAsk = 'restore'; apRender(); return; }
             cbAsk = '';
             cbRestore();
         })];
-        if (st.on && other) more.push(dtButton('Remplacer par cet appareil', () => cbSave(true).then(apRender)));
+        if (st.on && other) more.push(dtButton(tx('Remplacer par cet appareil'), () => cbSave(true).then(apRender)));
         box.appendChild(dtActionRow(more));
-        line('Dernière sauvegarde iCloud : ' + cbDate(cbRemote.date) + (other ? ' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).' : '.'));
-    } else line(st.on ? 'iCloud est activé.' : 'Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe.');
+        line(tx('Dernière sauvegarde iCloud\u00A0: {v}{v2}', { v: cbDate(cbRemote.date), v2: other ? tx(' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).') : '.' }));
+    } else line(st.on ? tx('iCloud est activé.') : tx('Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe.'));
     if (cbNote) line(cbNote);
     return box;
 }

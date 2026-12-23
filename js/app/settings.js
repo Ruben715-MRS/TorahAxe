@@ -21,16 +21,16 @@ function apApply() {
 }
 
 const AP_GROUPS = [
-    { key: 'theme', label: 'Thème', options: [['auto', 'Auto'], ['light', 'Clair'], ['dark', 'Sombre']],
-      note: '« Auto » suit le mode clair ou sombre du téléphone. L\'icône de l\'app se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier › Personnaliser (iOS 18 ou plus).' },
+    { key: 'theme', label: tx('Thème'), options: [['auto', tx('Auto')], ['light', tx('Clair')], ['dark', tx('Sombre')]],
+      note: tx('« Auto » suit le mode clair ou sombre du téléphone. L\'icône de l\'app se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier › Personnaliser (iOS 18 ou plus).') },
     // Une pastille par teinte (la 3e valeur : sa couleur, la même que --accent dans css/style.css).
-    { key: 'accent', label: 'Couleur', swatches: true,
-      options: [['blue', 'Bleu nuit', '#001a4b'], ['green', 'Vert sapin', '#0f3d2e'], ['burgundy', 'Bordeaux', '#5c1424'],
-                ['terracotta', 'Terracotta', '#8a3214'], ['raspberry', 'Framboise', '#7a1a4a'], ['walnut', 'Noyer', '#3e2a1e']],
-      note: 'Pour les fonds, les cartes, les titres et les liens ; les tuiles gardent leurs couleurs.' },
-    { key: 'wallpaper', label: 'Fond d\'écran', options: [['none', 'Aucun'], ['sand', 'Sable'], ['sky', 'Ciel'], ['sage', 'Sauge'], ['slate', 'Ardoise']] },
-    { key: 'motif', label: 'Motif', options: [['none', 'Aucun'], ['dots', 'Points'], ['grid', 'Quadrillage'], ['meander', 'Frise']] },
-    { key: 'intensity', label: 'Intensité du motif', options: [['low', 'Faible'], ['medium', 'Moyenne'], ['high', 'Forte']],
+    { key: 'accent', label: tx('Couleur'), swatches: true,
+      options: [['blue', tx('Bleu nuit'), '#001a4b'], ['green', tx('Vert sapin'), '#0f3d2e'], ['burgundy', tx('Bordeaux'), '#5c1424'],
+                ['terracotta', tx('Terracotta'), '#8a3214'], ['raspberry', tx('Framboise'), '#7a1a4a'], ['walnut', tx('Noyer'), '#3e2a1e']],
+      note: tx('Pour les fonds, les cartes, les titres et les liens ; les tuiles gardent leurs couleurs.') },
+    { key: 'wallpaper', label: tx('Fond d\'écran'), options: [['none', tx('Aucun')], ['sand', tx('Sable')], ['sky', tx('Ciel')], ['sage', tx('Sauge')], ['slate', tx('Ardoise')]] },
+    { key: 'motif', label: tx('Motif'), options: [['none', tx('Aucun')], ['dots', tx('Points')], ['grid', tx('Quadrillage')], ['meander', tx('Frise')]] },
+    { key: 'intensity', label: tx('Intensité du motif'), options: [['low', tx('Faible')], ['medium', tx('Moyenne')], ['high', tx('Forte')]],
       onlyWithMotif: true }
 ];
 
@@ -38,16 +38,16 @@ const AP_GROUPS = [
 // Les Réglages s'ouvrent sur un sommaire d'un écran : une ligne par catégorie, la valeur actuelle à droite. Chaque ligne ouvre sa page dans la même
 // fenêtre ; ‹ ramène au sommaire, puis ferme. Un nouveau réglage se range dans le `render` d'une catégorie. `icon` : tracé SVG dans un carré de 24.
 const SETTINGS_CATS = [
-    { id: 'apparence', name: 'Apparence', icon: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',
+    { id: 'apparence', name: tx('Apparence'), icon: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',
       value: () => apOptionName('theme') + ' · ' + apOptionName('accent'),
-      render: body => { apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
-    { id: 'profil', name: 'Profil et rite', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+      render: body => { langRender(body); apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
+    { id: 'profil', name: tx('Profil et rite'), icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
       value: () => t(RITE_NAMES[riteFull()]),
       render: body => { ritRender(body); profileRender(body); } },
-    { id: 'accueil', name: 'Accueil et étude', icon: 'M3 11l9-8 9 8M5 10v10h14V10',
+    { id: 'accueil', name: tx('Accueil et étude'), icon: 'M3 11l9-8 9 8M5 10v10h14V10',
       value: () => {
           const n = StudyCore.KINDS.filter(kind => studyCardOn(kind)).length;
-          return n ? n + (n > 1 ? ' cartes' : ' carte') : 'Aucune carte';
+          return n > 1 ? tx('{n} cartes', { n }) : n ? tx('1 carte') : tx('Aucune carte');
       },
       render: body => {
           homeCountdownSettingsRender(body);
@@ -56,21 +56,21 @@ const SETTINGS_CATS = [
           if (typeof stRender === 'function') stRender(body);
           if (typeof cyclesSettingsRender === 'function') cyclesSettingsRender(body);
       } },
-    { id: 'lecture', name: 'Lecture', icon: 'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',
+    { id: 'lecture', name: tx('Lecture'), icon: 'M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14',
       value: () => { const f = rdFonts().find(x => x.id === rdFontId()); return f ? f.label : ''; },
       render: body => rdRender(body) },
-    { id: 'rappels', name: 'Lieu et rappels', icon: 'M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0',
+    { id: 'rappels', name: tx('Lieu et rappels'), icon: 'M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0',
       value: () => { const p = typeof sdReadPlace === 'function' ? sdReadPlace() : null; return p && p.name ? p.name : ''; },
       render: body => rmRender(body) },
-    { id: 'sons', name: 'Sons et vibrations', icon: 'M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',
+    { id: 'sons', name: tx('Sons et vibrations'), icon: 'M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',
       value: () => {
           const n = ['sound', 'haptics'].filter(k => appSettings[k] !== false).length;
-          return ['Coupés', 'En partie', 'Activés'][n];
+          return [tx('Coupés'), tx('En partie'), tx('Activés')][n];
       },
       render: body => fbRender(body) },
-    { id: 'donnees', name: 'Mes données', icon: 'M12 3v12M7 8l5-5 5 5M4 15v5h16v-5',
+    { id: 'donnees', name: tx('Mes données'), icon: 'M12 3v12M7 8l5-5 5 5M4 15v5h16v-5',
       render: body => { dtRender(body); plRender(body); } },
-    { id: 'apropos', name: 'À propos', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.8v.1',
+    { id: 'apropos', name: tx('À propos'), icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 7.8v.1',
       value: () => AB_VERSION,
       render: body => abRender(body) }
 ];
@@ -136,9 +136,9 @@ function apRender() {
     if (!body) return;
     const cat = SETTINGS_CATS.find(c => c.id === settingsCat);
     const title = document.getElementById('settings-title');
-    if (title) title.textContent = cat ? cat.name : 'Réglages';
+    if (title) title.textContent = cat ? cat.name : tx('Réglages');
     const back = document.getElementById('settings-back');
-    if (back) back.setAttribute('aria-label', cat ? 'Retour aux réglages' : 'Fermer');
+    if (back) back.setAttribute('aria-label', cat ? tx('Retour aux réglages') : tx('Fermer'));
     body.textContent = '';
     if (cat) cat.render(body); else settingsHomeRender(body);
 }
@@ -196,8 +196,8 @@ function homeHilSettingsRender(body) {
     const seg = document.createElement('div');
     seg.className = 'segmented';
     seg.setAttribute('role', 'group');
-    seg.setAttribute('aria-label', 'Bandeau des hilloulot');
-    [['top', 'En haut'], ['bottom', 'En bas'], ['hidden', 'Masqué']].forEach(([id, label]) => {
+    seg.setAttribute('aria-label', tx('Bandeau des hilloulot'));
+    [['top', tx('En haut')], ['bottom', tx('En bas')], ['hidden', tx('Masqué')]].forEach(([id, label]) => {
         seg.appendChild(rdChip(label, homeHilPlace === id, () => {
             homeHilPlace = id;
             try { localStorage.setItem(HOME_HIL_KEY, id); } catch (e) { /* réglage non gardé */ }
@@ -205,7 +205,7 @@ function homeHilSettingsRender(body) {
             if (homeVisible() && homeTab === 'today') homeRender(true);
         }));
     });
-    rdGroup(body, 'Bandeau des hilloulot', seg, 'Les maîtres dont c\'est l\'anniversaire du décès\u00A0; absent les jours où il n\'y en a pas.');
+    rdGroup(body, tx('Bandeau des hilloulot'), seg, tx('Les maîtres dont c\'est l\'anniversaire du décès\u00A0; absent les jours où il n\'y en a pas.'));
 }
 
 const HOME_COUNTDOWN_KEY = 'torahaxe_home_countdown_v1';
@@ -216,10 +216,10 @@ let homeCountdownEnabled = (() => {
 function homeCountdownSettingsRender(body) {
     const group = document.createElement('div');
     group.className = 'settings-group';
-    group.appendChild(uiListHead('Accueil'));
+    group.appendChild(uiListHead(tx('Accueil')));
     const list = uiList();
     list.appendChild(uiSwitchRow({
-        title: 'Compte à rebours de la prière',
+        title: tx('Compte à rebours de la prière'),
         checked: homeCountdownEnabled,
         onChange: on => {
             homeCountdownEnabled = on;
@@ -259,6 +259,25 @@ function riteSet(rite) {
     apRender();
 }
 
+// La langue de l'application. Rien ne s'affiche tant qu'une seule langue est ouverte au public (`ready`, js/languageCore.js).
+function langRender(body) {
+    const langs = LanguageCore.ready();
+    if (langs.length < 2) return;
+    const row = document.createElement('div');
+    row.className = 'ben-rites';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', tx('Langue'));
+    langs.forEach(function (l) {
+        const b = rdChip(l.name, l.id === UI_LANG, function () {
+            if (l.id === UI_LANG) return;
+            try { localStorage.setItem(LanguageCore.STORE_KEY, l.id); } catch (e) { return; }
+            location.reload();   // les écrans construisent leurs tableaux au chargement
+        });
+        b.lang = l.id;
+        row.appendChild(b);
+    });
+    rdGroup(body, tx('Langue'), row);
+}
 function ritRender(body) {
     const group = document.createElement('div');
     group.className = 'settings-group';
@@ -379,34 +398,34 @@ function rdRender(body) {
         const grid = document.createElement('div');
         grid.className = 'profile-choices';
         grid.setAttribute('role', 'group');
-        grid.setAttribute('aria-label', 'Police hébraïque');
+        grid.setAttribute('aria-label', tx('Police hébraïque'));
         fonts.forEach(function (f) { grid.appendChild(rdChip(f.label, f.id === cur, function () { rdSetFont(f.id); })); });
-        rdGroup(body, 'Police hébraïque', grid, 'Pour le Tikkoun (Torah) et le Siddour. Chaque outil garde son propre sélecteur.');
+        rdGroup(body, tx('Police hébraïque'), grid, tx('Pour le Tikkoun (Torah) et le Siddour. Chaque outil garde son propre sélecteur.'));
     }
 
     const nq = rdNiqqud();
     const vow = document.createElement('div');
     vow.className = 'segmented';
     vow.setAttribute('role', 'group');
-    vow.setAttribute('aria-label', 'Voyelles dans le Siddour');
-    vow.append(rdChip('Avec voyelles', nq, function () { rdSetNiqqud(true); }), rdChip('Sans voyelles', !nq, function () { rdSetNiqqud(false); }));
-    rdGroup(body, 'Voyelles (nikoud) dans le Siddour', vow, 'Se change aussi depuis l\'affichage du Siddour.');
+    vow.setAttribute('aria-label', tx('Voyelles dans le Siddour'));
+    vow.append(rdChip(tx('Avec voyelles'), nq, function () { rdSetNiqqud(true); }), rdChip(tx('Sans voyelles'), !nq, function () { rdSetNiqqud(false); }));
+    rdGroup(body, tx('Voyelles (nikoud) dans le Siddour'), vow, tx('Se change aussi depuis l\'affichage du Siddour.'));
 
     const sn = rdSounds();
     const snd = document.createElement('div');
     snd.className = 'segmented';
     snd.setAttribute('role', 'group');
-    snd.setAttribute('aria-label', 'Sons particuliers en gras dans le Siddour');
-    snd.append(rdChip('En gras', sn, function () { rdSetSounds(true); }), rdChip('Normal', !sn, function () { rdSetSounds(false); }));
-    rdGroup(body, 'Sons particuliers en gras (Siddour)', snd, 'Gros kamats [o], chéva na [é] et daguèch dur : la lettre entière est en gras. Seuls les cas sûrs sont marqués.');
+    snd.setAttribute('aria-label', tx('Sons particuliers en gras dans le Siddour'));
+    snd.append(rdChip(tx('En gras'), sn, function () { rdSetSounds(true); }), rdChip(tx('Normal'), !sn, function () { rdSetSounds(false); }));
+    rdGroup(body, 'Sons particuliers en gras (Siddour)', snd, tx('Gros kamats [o], chéva na [é] et daguèch dur : la lettre entière est en gras. Seuls les cas sûrs sont marqués.'));
 
     const sp = rdSpeed();
     const spd = document.createElement('div');
     spd.className = 'segmented';
     spd.setAttribute('role', 'group');
-    spd.setAttribute('aria-label', 'Vitesse du défilement automatique');
+    spd.setAttribute('aria-label', tx('Vitesse du défilement automatique'));
     for (let i = 0; i < RD_SPEED_COUNT; i++) (function (k) { spd.appendChild(rdChip(String(k + 1), k === sp, function () { rdSetSpeed(k); })); })(i);
-    rdGroup(body, 'Défilement automatique', spd, 'Vitesse de départ, de 1 (lente) à 7 (rapide). Elle suit la dernière vitesse que vous avez réglée dans un texte.');
+    rdGroup(body, tx('Défilement automatique'), spd, tx('Vitesse de départ, de 1 (lente) à 7 (rapide). Elle suit la dernière vitesse que vous avez réglée dans un texte.'));
 }
 
 // Lieu et rappels : le lien vers les réglages des Zmanim, puis le rappel de citation.
@@ -414,9 +433,9 @@ function rmRender(body) {
     const zm = document.createElement('button');
     zm.type = 'button';
     zm.className = 'settings-link-btn';
-    zm.textContent = 'Lieu, opinions et rappels ›';
+    zm.textContent = tx('Lieu, opinions et rappels ›');
     zm.onclick = rdOpenZmanim;
-    rdGroup(body, 'Zmanim', zm, 'Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).');
+    rdGroup(body, tx('Zmanim'), zm, tx('Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).'));
     if (typeof wakeAlarmRender === 'function') wakeAlarmRender(body);   // Réveil de Chabbat et de Yom Tov (js/app/wake-alarm.js) : seulement dans l'app
     if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
 }
@@ -473,13 +492,13 @@ function fbSet(key, on) {
 }
 function fbRender(body) {
     if (typeof appSettings === 'undefined') return;
-    [['sound', 'Sons', 'Les petits sons des jeux (frise, roue…) et de la boîte de tsédaka.'], ['haptics', 'Vibrations', 'Le retour tactile des jeux, du Kotel et de la boîte de tsédaka.']].forEach(function (d) {
+    [['sound', tx('Sons'), tx('Les petits sons des jeux (frise, roue…) et de la boîte de tsédaka.')], ['haptics', tx('Vibrations'), tx('Le retour tactile des jeux, du Kotel et de la boîte de tsédaka.')]].forEach(function (d) {
         const on = appSettings[d[0]] !== false;
         const seg = document.createElement('div');
         seg.className = 'segmented';
         seg.setAttribute('role', 'group');
         seg.setAttribute('aria-label', d[1]);
-        seg.append(rdChip('Activés', on, function () { fbSet(d[0], true); }), rdChip('Coupés', !on, function () { fbSet(d[0], false); }));
+        seg.append(rdChip(tx('Activés'), on, function () { fbSet(d[0], true); }), rdChip(tx('Coupés'), !on, function () { fbSet(d[0], false); }));
         rdGroup(body, d[1], seg, d[2]);
     });
 }
@@ -492,30 +511,31 @@ let plMsg = '';
 function plMessage(text) { plMsg = text; apRender(); }
 function plDownload(id) {
     if (plBusy[id]) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) { plMessage('Pas de connexion : le téléchargement est impossible pour le moment.'); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) { plMessage(tx('Pas de connexion : le téléchargement est impossible pour le moment.')); return; }
     plMsg = '';
     plBusy[id] = { done: 0, total: 0 };
     apRender();
     TorahPacks.downloadPack(id, function (p) { plBusy[id] = p; apRender(); }).then(function (r) {
         delete plBusy[id];
-        plMessage(r && r.failed ? r.failed + ' fichier(s) n\'ont pas pu être téléchargés. Vérifiez la connexion, puis réessayez : ce qui est déjà arrivé est conservé.' : 'Téléchargement terminé : ce texte est disponible sans connexion.');
-    }, function () { delete plBusy[id]; plMessage('Le téléchargement a échoué. Vérifiez la connexion, puis réessayez.'); });
+        plMessage(r && r.failed ? tx('{failed} fichier(s) n\'ont pas pu être téléchargés. Vérifiez la connexion, puis réessayez\u00A0: ce qui est déjà arrivé est conservé.', { failed: r.failed }) : tx('Téléchargement terminé : ce texte est disponible sans connexion.'));
+    }, function () { delete plBusy[id]; plMessage(tx('Le téléchargement a échoué. Vérifiez la connexion, puis réessayez.')); });
 }
 function plRemove(id) {
     if (plConfirmId !== id) { plConfirmId = id; plMsg = ''; apRender(); return; }
     plConfirmId = '';
-    TorahPacks.removePack(id).then(function () { plMessage('Texte retiré de l\'appareil. Il sera retéléchargé si vous l\'ouvrez avec une connexion.'); }, function () { plMessage('Suppression impossible.'); });
+    TorahPacks.removePack(id).then(function () { plMessage(tx('Texte retiré de l\'appareil. Il sera retéléchargé si vous l\'ouvrez avec une connexion.')); }, function () { plMessage(tx('Suppression impossible.')); });
 }
 function plRender(body) {
     if (typeof TorahPacks === 'undefined' || typeof DataPacksCore === 'undefined' || !TorahPacks.active()) return;
     const wrap = document.createElement('div');
     wrap.className = 'pl-list';
-    rdGroup(body, 'Textes hors-ligne', wrap, 'Ces textes ne sont pas dans l\'application : ils se téléchargent une fois, puis restent lisibles sans connexion. Les tailles sont celles occupées sur l\'appareil. Sans téléchargement préalable, un texte se télécharge à la première ouverture (connexion nécessaire).');
+    rdGroup(body, tx('Textes hors-ligne'), wrap, tx('Ces textes ne sont pas dans l\'application : ils se téléchargent une fois, puis restent lisibles sans connexion. Les tailles sont celles occupées sur l\'appareil. Sans téléchargement préalable, un texte se télécharge à la première ouverture (connexion nécessaire).'));
     TorahPacks.manifest().then(function (m) {
         if (!m || !wrap.isConnected) return;
-        return Promise.all(Object.keys(m.packs).map(function (id) { return TorahPacks.status(id); })).then(function (list) {
+        const ids = Object.keys(m.packs).filter(function (id) { return LanguageCore.packFor(m.packs[id], UI_LANG); });
+        return Promise.all(ids.map(function (id) { return TorahPacks.status(id); })).then(function (list) {
             if (!wrap.isConnected) return;
-            Object.keys(m.packs).forEach(function (id, i) {
+            ids.forEach(function (id, i) {
                 const prog = list[i];
                 if (!prog) return;
                 const pack = m.packs[id];
@@ -525,15 +545,15 @@ function plRender(body) {
                 row.className = 'settings-actions';
                 const info = document.createElement('div');
                 info.className = 'modal-desc';
-                let status = st === 'full' ? 'Sur l\'appareil' : (st === 'outdated' ? 'Mise à jour disponible (' + prog.stale + ' fichier(s) corrigé(s))' : (st === 'partial' ? 'Partiel : ' + prog.have + ' sur ' + prog.total + ' fichiers' : 'Non téléchargé'));
-                if (busy) status = 'Téléchargement… ' + busy.done + ' sur ' + (busy.total || prog.total);
-                info.textContent = pack.label + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ' + status;
+                let status = st === 'full' ? tx('Sur l\'appareil') : (st === 'outdated' ? tx('Mise à jour disponible ({stale} fichier(s) corrigé(s))', { stale: prog.stale }) : (st === 'partial' ? tx('Partiel\u00A0: {have} sur {total} fichiers', { have: prog.have, total: prog.total }) : tx('Non téléchargé')));
+                if (busy) status = tx('Téléchargement… {done} sur {v}', { done: busy.done, v: busy.total || prog.total });
+                info.textContent = tx(pack.label) + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ' + status;
                 row.appendChild(info);
                 if (!busy && st !== 'full') {
                     const dl = document.createElement('button');
                     dl.type = 'button';
                     dl.className = 'settings-link-btn';
-                    dl.textContent = st === 'outdated' ? 'Mettre à jour (' + DataPacksCore.formatBytes(prog.missingBytes) + ')' : (st === 'partial' ? 'Compléter (' + DataPacksCore.formatBytes(prog.missingBytes) + ')' : 'Télécharger');
+                    dl.textContent = st === 'outdated' ? tx('Mettre à jour ({v})', { v: DataPacksCore.formatBytes(prog.missingBytes) }) : (st === 'partial' ? tx('Compléter ({v})', { v: DataPacksCore.formatBytes(prog.missingBytes) }) : tx('Télécharger'));
                     dl.onclick = function () { plDownload(id); };
                     row.appendChild(dl);
                 }
@@ -541,7 +561,7 @@ function plRender(body) {
                     const rm = document.createElement('button');
                     rm.type = 'button';
                     rm.className = 'settings-link-btn settings-danger';
-                    rm.textContent = plConfirmId === id ? 'Confirmer : supprimer' : 'Supprimer';
+                    rm.textContent = plConfirmId === id ? tx('Confirmer : supprimer') : tx('Supprimer');
                     rm.onclick = function () { plRemove(id); };
                     row.appendChild(rm);
                 }
@@ -578,7 +598,7 @@ function dtExport() {
     let file = null;
     try { file = new File([json], name, { type: 'application/json' }); } catch (e) { file = null; }
     if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        navigator.share({ files: [file], title: 'Sauvegarde TorahAxe' }).then(function () { dtMessage('Sauvegarde prête.'); }, function () { /* annulé */ });
+        navigator.share({ files: [file], title: tx('Sauvegarde TorahAxe') }).then(function () { dtMessage(tx('Sauvegarde prête.')); }, function () { /* annulé */ });
         return;
     }
     try {
@@ -588,15 +608,15 @@ function dtExport() {
         document.body.appendChild(a);
         a.click();
         a.remove();
-        dtMessage('Sauvegarde téléchargée (' + name + ').');
-    } catch (e) { dtMessage('Impossible de créer la sauvegarde sur cet appareil.'); }
+        dtMessage(tx('Sauvegarde téléchargée ({name}).', { name }));
+    } catch (e) { dtMessage(tx('Impossible de créer la sauvegarde sur cet appareil.')); }
 }
 
 // Écrit les données reçues (fichier ou code) dans le stockage, puis recharge l'application pour qu'elle les relise.
 function dtApply(data) {
     try {
         Object.keys(data).forEach(function (k) { localStorage.setItem(k, data[k]); });
-    } catch (e) { dtMessage('Restauration impossible : le stockage est plein ou indisponible.'); return; }
+    } catch (e) { dtMessage(tx('Restauration impossible : le stockage est plein ou indisponible.')); return; }
     location.reload();
 }
 
@@ -608,7 +628,7 @@ function dtImportFile(file) {
         if (!r.ok) { dtMessage(r.error); return; }
         dtApply(r.data);
     };
-    reader.onerror = function () { dtMessage('Lecture du fichier impossible.'); };
+    reader.onerror = function () { dtMessage(tx('Lecture du fichier impossible.')); };
     reader.readAsText(file);
 }
 
@@ -618,7 +638,7 @@ function dtShowTransfer() {
         dtMsg = ''; dtConfirm = false; dtReceive = null;
         dtTransfer = { code: code, svg: trQrSvg(code) };
         apRender();
-    }, function () { dtMessage('Impossible de créer le code sur cet appareil.'); });
+    }, function () { dtMessage(tx('Impossible de créer le code sur cet appareil.')); });
 }
 function dtShowReceive() { dtMsg = ''; dtConfirm = false; dtTransfer = null; dtReceive = { text: '', result: null }; apRender(); }
 function dtStopScan() { if (dtScan && dtScan.stop) dtScan.stop(); dtScan = null; }
@@ -642,13 +662,13 @@ function dtStartScan() {
 }
 
 function dtCopy(text, field) {
-    const done = function () { dtMsg = 'Code copié.'; apRender(); };
+    const done = function () { dtMsg = tx('Code copié.'); apRender(); };
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { field.select(); }); return; }
     try { field.select(); if (document.execCommand('copy')) { done(); return; } } catch (e) { /* le code reste sélectionné pour un copier manuel */ }
 }
 function dtShare(code) {
     if (!navigator.share) return;
-    navigator.share({ title: 'Sauvegarde TorahAxe', text: trShareText(code) }).catch(function () { /* annulé */ });
+    navigator.share({ title: tx('Sauvegarde TorahAxe'), text: trShareText(code) }).catch(function () { /* annulé */ });
 }
 function dtPaste(field) {
     if (!navigator.clipboard || !navigator.clipboard.readText) { field.focus(); return; }
@@ -690,7 +710,7 @@ function dtTransferPanel() {
     const box = document.createElement('div');
     box.className = 'tr-panel';
     const field = dtCodeField(dtTransfer.code, true);
-    field.setAttribute('aria-label', 'Code de transfert');
+    field.setAttribute('aria-label', tx('Code de transfert'));
     field.onfocus = function () { field.select(); };
     box.appendChild(field);
     if (dtTransfer.svg) {
@@ -699,16 +719,15 @@ function dtTransferPanel() {
         qr.innerHTML = dtTransfer.svg;   // dessin produit par QrCore à partir du seul code : aucune donnée extérieure
         box.appendChild(qr);
     }
-    const buttons = [dtButton('Copier', function () { dtCopy(dtTransfer.code, field); })];
-    if (navigator.share) buttons.push(dtButton('Partager', function () { dtShare(dtTransfer.code); }));
-    buttons.push(dtButton('Fermer', dtClosePanels));
+    const buttons = [dtButton(tx('Copier'), function () { dtCopy(dtTransfer.code, field); })];
+    if (navigator.share) buttons.push(dtButton(tx('Partager'), function () { dtShare(dtTransfer.code); }));
+    buttons.push(dtButton(tx('Fermer'), dtClosePanels));
     box.appendChild(dtActionRow(buttons));
     const note = document.createElement('p');
     note.className = 'modal-desc';
-    note.textContent = (dtTransfer.svg
-        ? 'Sur l\'autre appareil : Réglages › Mes données › Recevoir un code. Le QR code se lit avec l\'appareil photo : copiez le texte qu\'il affiche, puis collez-le. '
-        : 'Sur l\'autre appareil : Réglages › Mes données › Recevoir un code, puis collez le code. Trop volumineux pour un QR code. ')
-        + 'Ce code contient toutes vos données et n\'est pas chiffré : ne le publiez pas.';
+    note.textContent = tx('{v}Ce code contient toutes vos données et n\'est pas chiffré : ne le publiez pas.', { v: dtTransfer.svg
+        ? tx('Sur l\'autre appareil : Réglages › Mes données › Recevoir un code. Le QR code se lit avec l\'appareil photo : copiez le texte qu\'il affiche, puis collez-le. ')
+        : tx('Sur l\'autre appareil : Réglages › Mes données › Recevoir un code, puis collez le code. Trop volumineux pour un QR code. ') });
     box.appendChild(note);
     return box;
 }
@@ -722,33 +741,33 @@ function dtReceivePanel() {
         const video = document.createElement('video');
         video.className = 'tr-video';
         video.setAttribute('playsinline', '');
-        video.setAttribute('aria-label', 'Image de la caméra');
+        video.setAttribute('aria-label', tx('Image de la caméra'));
         video.muted = true;
         stage.appendChild(video);
         box.appendChild(stage);
         const hint = document.createElement('p');
         hint.className = 'modal-desc';
         hint.setAttribute('role', 'status');
-        hint.textContent = 'Placez le QR code de l\'autre appareil dans le cadre. L\'image reste sur cet appareil.';
+        hint.textContent = tx('Placez le QR code de l\'autre appareil dans le cadre. L\'image reste sur cet appareil.');
         box.appendChild(hint);
-        box.appendChild(dtActionRow([dtButton('Annuler le scan', function () { dtStopScan(); apRender(); })]));
+        box.appendChild(dtActionRow([dtButton(tx('Annuler le scan'), function () { dtStopScan(); apRender(); })]));
         return box;
     }
     const field = dtCodeField(dtReceive.text, false);
-    field.placeholder = 'Collez ici le code de transfert';
-    field.setAttribute('aria-label', 'Code de transfert à lire');
+    field.placeholder = tx('Collez ici le code de transfert');
+    field.setAttribute('aria-label', tx('Code de transfert à lire'));
     field.oninput = function () { dtReceive.text = field.value; dtReceive.result = null; };
     box.appendChild(field);
     const r = dtReceive.result;
     if (r && r.ok) {
         const n = Object.keys(r.data).length;
-        const when = r.date && !isNaN(new Date(r.date)) ? ' du ' + new Date(r.date).toLocaleDateString('fr-FR') : '';
+        const when = r.date && !isNaN(new Date(r.date)) ? tx(' du {v}', { v: new Date(r.date).toLocaleDateString(uiLocale()) }) : '';
         const info = document.createElement('p');
         info.className = 'modal-desc';
         info.setAttribute('role', 'status');
-        info.textContent = 'Sauvegarde' + when + ' : ' + n + ' élément' + (n > 1 ? 's' : '') + '. Elle remplacera les données correspondantes de cet appareil.';
+        info.textContent = tx('Sauvegarde{when} : {n} élément{v}. Elle remplacera les données correspondantes de cet appareil.', { when, n, v: n > 1 ? 's' : '' });
         box.appendChild(info);
-        box.appendChild(dtActionRow([dtButton('Restaurer', function () { dtApply(r.data); }), dtButton('Annuler', dtClosePanels)]));
+        box.appendChild(dtActionRow([dtButton(tx('Restaurer'), function () { dtApply(r.data); }), dtButton(tx('Annuler'), dtClosePanels)]));
     } else {
         if (r) {
             const err = document.createElement('p');
@@ -758,10 +777,10 @@ function dtReceivePanel() {
             box.appendChild(err);
         }
         const buttons = [];
-        if (trCameraAvailable()) buttons.push(dtButton('Scanner', dtStartScan));
-        if (navigator.clipboard && navigator.clipboard.readText) buttons.push(dtButton('Coller', function () { dtPaste(field); }));
-        buttons.push(dtButton('Lire le code', function () { if (dtReceive.text.trim()) dtReadReceive(); else field.focus(); }));
-        buttons.push(dtButton('Annuler', dtClosePanels));
+        if (trCameraAvailable()) buttons.push(dtButton(tx('Scanner'), dtStartScan));
+        if (navigator.clipboard && navigator.clipboard.readText) buttons.push(dtButton(tx('Coller'), function () { dtPaste(field); }));
+        buttons.push(dtButton(tx('Lire le code'), function () { if (dtReceive.text.trim()) dtReadReceive(); else field.focus(); }));
+        buttons.push(dtButton(tx('Annuler'), dtClosePanels));
         box.appendChild(dtActionRow(buttons));
     }
     return box;
@@ -787,12 +806,12 @@ function dtRender(body) {
     const exp = document.createElement('button');
     exp.type = 'button';
     exp.className = 'settings-link-btn';
-    exp.textContent = 'Sauvegarder';
+    exp.textContent = tx('Sauvegarder');
     exp.onclick = dtExport;
     const imp = document.createElement('button');
     imp.type = 'button';
     imp.className = 'settings-link-btn';
-    imp.textContent = 'Restaurer';
+    imp.textContent = tx('Restaurer');
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'application/json,.json';
@@ -802,16 +821,16 @@ function dtRender(body) {
     const rst = document.createElement('button');
     rst.type = 'button';
     rst.className = 'settings-link-btn settings-danger';
-    rst.textContent = dtConfirm ? 'Confirmer : tout effacer' : 'Effacer mes données';
+    rst.textContent = dtConfirm ? tx('Confirmer : tout effacer') : tx('Effacer mes données');
     rst.onclick = dtReset;
-    const send = dtButton('Envoyer un code', dtShowTransfer);
-    const recv = dtButton('Recevoir un code', dtShowReceive);
+    const send = dtButton(tx('Envoyer un code'), dtShowTransfer);
+    const recv = dtButton(tx('Recevoir un code'), dtShowReceive);
     row.append(dtActionRow([exp, imp]), dtActionRow([send, recv]), input, rst);
     if (dtConfirm) {
         const cancel = document.createElement('button');
         cancel.type = 'button';
         cancel.className = 'settings-link-btn';
-        cancel.textContent = 'Annuler';
+        cancel.textContent = tx('Annuler');
         cancel.onclick = function () { dtConfirm = false; apRender(); };
         row.appendChild(cancel);
     }
@@ -828,23 +847,23 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, '', wrap, 'Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.');
+    rdGroup(body, '', wrap, tx('Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.'));
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------
 const AB_VERSION = '4.3';
 const AB_CREDITS = [
-    'Tanakh : Sefaria (domaine public).',
-    'Siddour, Michna et Targoum Onkelos : Sefaria, surtout l’édition Torat Emet (CC-BY-NC : usage non commercial) ; détail sous chaque texte.',
-    'Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.',
-    'Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.',
-    'Textes français, résumés, titres et outils : TorahAxe.'
+    tx('Tanakh : Sefaria (domaine public).'),
+    tx('Siddour, Michna et Targoum Onkelos : Sefaria, surtout l’édition Torat Emet (CC-BY-NC : usage non commercial) ; détail sous chaque texte.'),
+    tx('Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.'),
+    tx('Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.'),
+    tx('Textes français, résumés, titres et outils : TorahAxe.')
 ];
 function abRender(body) {
     const box = document.createElement('div');
     const v = document.createElement('p');
     v.className = 'modal-desc';
-    v.textContent = 'TorahAxe, version ' + AB_VERSION;
+    v.textContent = tx('TorahAxe, version {AB_VERSION}', { AB_VERSION });
     box.appendChild(v);
     const ul = document.createElement('ul');
     ul.className = 'settings-credits';
@@ -856,7 +875,7 @@ function abRender(body) {
     pv.href = 'https://torahaxe.vercel.app/privacy.html';
     pv.target = '_blank';
     pv.rel = 'noopener';
-    pv.textContent = 'Règles de confidentialité ›';
+    pv.textContent = tx('Règles de confidentialité ›');
     box.appendChild(pv);
     rdGroup(body, '', box);
     contactRender(body);
@@ -866,7 +885,7 @@ function contactRender(body) {
     const box = document.createElement('div');
     box.className = 'settings-contact';
     const p = document.createElement('p');
-    p.append("Vous avez envie de m'adresser un message ? Compliment, remarque, question ou autre : vous pouvez m'écrire à ");
+    p.append(tx("Vous avez envie de m'adresser un message ? Compliment, remarque, question ou autre : vous pouvez m'écrire à "));
     const a = document.createElement('a');
     a.href = 'mailto:historiaxe.app@gmail.com';
     a.textContent = 'historiaxe.app@gmail.com';

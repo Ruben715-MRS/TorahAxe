@@ -21,13 +21,13 @@ const MICHNA_KEY = 'michnaPrefs';
 // Le registre des commentateurs, dans l'ordre chronologique d'affichage. `name` : nom français ; `he` : nom hébreu (étiquette) ; `file` : préfixe des
 // fichiers ; `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const MICHNA_COMMENTATORS = [
-    { id: 'rambam', name: 'Rambam', he: 'רמב״ם', file: 'rambam-', source: 'tools.michna_src_rambam', color: '#2a7d9c' },
-    { id: 'rash', name: 'Rash de Sens', he: 'ר״ש משאנץ', file: 'rash-', source: 'tools.michna_src_rash', color: '#8e5aa8' },
-    { id: 'bartenura', name: 'Bartenura', he: 'ברטנורא', file: 'bartenura-', source: 'tools.michna_src_bartenura', color: '#8a6d3b' },
-    { id: 'melekhet', name: 'Melekhet Shelomoh', he: 'מלאכת שלמה', file: 'melekhet-', source: 'tools.michna_src_melekhet', color: '#c0504d' },
-    { id: 'tosafot-yom-tov', name: 'Tosafot Yom Tov', he: 'תוספות יום טוב', file: 'tyt-', source: 'tools.michna_src_tyt', color: '#2f8f83' },
-    { id: 'gra', name: 'Gaon de Vilna (Gra)', he: 'הגר״א', file: 'gra-', source: 'tools.michna_src_gra', color: '#5b8c2a' },
-    { id: 'tiferet-yisrael', name: 'Tiferet Israël (Yachin)', he: 'תפארת ישראל', file: 'tiferet-', source: 'tools.michna_src_tiferet', color: '#3d6fb4' }
+    { id: 'rambam', name: tx('Rambam'), he: 'רמב״ם', file: 'rambam-', source: 'tools.michna_src_rambam', color: '#2a7d9c' },
+    { id: 'rash', name: tx('Rash de Sens'), he: 'ר״ש משאנץ', file: 'rash-', source: 'tools.michna_src_rash', color: '#8e5aa8' },
+    { id: 'bartenura', name: tx('Bartenura'), he: 'ברטנורא', file: 'bartenura-', source: 'tools.michna_src_bartenura', color: '#8a6d3b' },
+    { id: 'melekhet', name: tx('Melekhet Shelomoh'), he: 'מלאכת שלמה', file: 'melekhet-', source: 'tools.michna_src_melekhet', color: '#c0504d' },
+    { id: 'tosafot-yom-tov', name: tx('Tosafot Yom Tov'), he: 'תוספות יום טוב', file: 'tyt-', source: 'tools.michna_src_tyt', color: '#2f8f83' },
+    { id: 'gra', name: tx('Gaon de Vilna (Gra)'), he: 'הגר״א', file: 'gra-', source: 'tools.michna_src_gra', color: '#5b8c2a' },
+    { id: 'tiferet-yisrael', name: tx('Tiferet Israël (Yachin)'), he: 'תפארת ישראל', file: 'tiferet-', source: 'tools.michna_src_tiferet', color: '#3d6fb4' }
 ];
 
 let michnaIndex = null;

@@ -146,7 +146,7 @@ function toolGlossarySuggestRender() {
         none: t('tools.glossary_none'),
         clipSub: true,
         items: mots.concat(items).slice(0, GLOSSARY_SUGGEST),
-        allLabel: !results.length ? '' : results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') }),
+        allLabel: !results.length ? '' : results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString(uiLocale()) }),
         onAll: () => { glossaryPicked = null; blur(); }
     });
 }
@@ -402,9 +402,9 @@ function toolGlossaryRender() {
     toolClear(list);
     // Une entrée choisie dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats.
     if (glossaryPicked && found.length > 1) {
-        msg.textContent = t('tools.lexicon_picked', { n: found.length.toLocaleString('fr-FR') });
+        msg.textContent = t('tools.lexicon_picked', { n: found.length.toLocaleString(uiLocale()) });
         list.appendChild(glossaryCard(glossaryPicked));
-        const all = glossaryEl('button', 'tool-history-chip lex-picked-all', t('tools.lexicon_picked_all', { n: found.length.toLocaleString('fr-FR') }));
+        const all = glossaryEl('button', 'tool-history-chip lex-picked-all', t('tools.lexicon_picked_all', { n: found.length.toLocaleString(uiLocale()) }));
         all.type = 'button';
         all.onclick = () => { glossaryPicked = null; toolGlossaryRender(); };
         list.appendChild(all);

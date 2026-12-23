@@ -37,22 +37,22 @@ async function trReadCode(text) {
     if (!f.ok) return f;
     let bytes = f.body;
     if (f.flag === TransferCore.DEFLATE) {
-        if (typeof DecompressionStream !== 'function') return { ok: false, error: 'Cet appareil ne sait pas lire ce code : mettez son navigateur ou son système à jour.' };
-        try { bytes = await trPipe(bytes, new DecompressionStream('deflate-raw')); } catch (e) { return { ok: false, error: 'Code incomplet ou abîmé : copiez-le de nouveau en entier.' }; }
+        if (typeof DecompressionStream !== 'function') return { ok: false, error: tx('Cet appareil ne sait pas lire ce code : mettez son navigateur ou son système à jour.') };
+        try { bytes = await trPipe(bytes, new DecompressionStream('deflate-raw')); } catch (e) { return { ok: false, error: tx('Code incomplet ou abîmé : copiez-le de nouveau en entier.') }; }
     }
     return DataCore.parseImport(new TextDecoder().decode(bytes));
 }
 
 // Le message partagé : le code est entouré d'une explication, que TransferCore.unframe sait ignorer au collage.
 function trShareText(code) {
-    return 'Sauvegarde TorahAxe. Sur l\'autre appareil : Réglages › Mes données › Recevoir un code, puis collez ce code.\n\n' + code;
+    return tx('Sauvegarde TorahAxe. Sur l\'autre appareil : Réglages › Mes données › Recevoir un code, puis collez ce code.\n\n{code}', { code });
 }
 
 // QR code du code, en SVG ; null s'il serait trop dense pour être lu à l'écran.
 function trQrSvg(code) {
     if (code.length > TR_QR_MAX_CHARS) return null;
     const qr = QrCore.encode(code);
-    return qr ? QrCore.toSvg(qr, 'QR code de la sauvegarde') : null;
+    return qr ? QrCore.toSvg(qr, tx('QR code de la sauvegarde')) : null;
 }
 
 // --- Lecture d'un QR code par la caméra -------------------------------------------------------------------------------------------------------
@@ -78,9 +78,9 @@ function trCameraAvailable() {
 
 function trCameraError(err) {
     const name = err && err.name;
-    if (name === 'NotAllowedError' || name === 'SecurityError') return 'L\'accès à la caméra est refusé : autorisez-le dans les réglages de votre téléphone (Confidentialité › Caméra › TorahAxe), ou collez le code.';
-    if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Aucune caméra disponible sur cet appareil : collez le code.';
-    return 'La caméra n\'a pas pu s\'ouvrir : collez le code.';
+    if (name === 'NotAllowedError' || name === 'SecurityError') return tx('L\'accès à la caméra est refusé : autorisez-le dans les réglages de votre téléphone (Confidentialité › Caméra › TorahAxe), ou collez le code.');
+    if (name === 'NotFoundError' || name === 'OverconstrainedError') return tx('Aucune caméra disponible sur cet appareil : collez le code.');
+    return tx('La caméra n\'a pas pu s\'ouvrir : collez le code.');
 }
 
 // Ouvre la caméra arrière dans `video` et lit les images jusqu'à trouver un code de transfert valide.
@@ -118,7 +118,7 @@ function trScanStart(video, onCode, onError) {
         return video.play().catch(function () { /* la lecture démarre dès que possible */ }).then(function () { return loading; });
     }).then(function (ready) {
         if (stopped || ready === null) return;
-        if (!ready) { stop(); onError('Le lecteur de QR code n\'a pas pu se charger : collez le code.'); return; }
+        if (!ready) { stop(); onError(tx('Le lecteur de QR code n\'a pas pu se charger : collez le code.')); return; }
         tick();
     }, function (err) {
         if (stopped) return;

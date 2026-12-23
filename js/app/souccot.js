@@ -11,8 +11,8 @@
 
 let souccotReturn = 'screen-main';
 
-const SOUCCOT_OUSHPIZIN = ['Avraham', 'Its’hak', 'Ya’akov', 'Moché', 'Aharon', 'Yossef', 'David'];
-const SOUCCOT_OUSHPIZIN_HABAD = ['le Baal Chem Tov', 'le Maguid de Mezritch', 'l’Admour haZaken', 'le Mitteler Rebbe', 'le Tséma’h Tsédek', 'le Rabbi Maharach', 'le Rabbi Rachab'];
+const SOUCCOT_OUSHPIZIN = ['Avraham', 'Its’hak', 'Ya’akov', tx('Moché'), 'Aharon', 'Yossef', 'David'];
+const SOUCCOT_OUSHPIZIN_HABAD = [tx('le Baal Chem Tov'), tx('le Maguid de Mezritch'), 'l’Admour haZaken', tx('le Mitteler Rebbe'), tx('le Tséma’h Tsédek'), tx('le Rabbi Maharach'), tx('le Rabbi Rachab')];
 
 // La phase au lieu réglé, avec les heures utiles du jour ; null hors de la fête.
 function souccotToday() {
@@ -34,7 +34,7 @@ function souccotToday() {
     } catch (e) { return null; }
 }
 
-function souccotTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
+function souccotTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, uiLocale()); }
 
 // La jauge : les jours de la fête, de Souccot à Sim'hat Torah ; la veille, vide (la fête commence ce soir).
 function souccotRing(s, forCard) {

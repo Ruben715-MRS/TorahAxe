@@ -20,14 +20,14 @@ const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', mess
     hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a', 'tanhouma-buber': '#5a4a7a', yerouchalmi: '#8a6a2a',
     '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
 // Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
-const SEF_BY = { tanya: 'Admour Hazaken', rambam: 'Rambam', hovot: 'Rabbénou Ba’hya', messilat: 'Ram’hal', 'chaare-techouva': 'Rabbénou Yona',
-    orhot: 'Anonyme, XVe siècle', hinoukh: 'Attribué à R. Aharon HaLévi', kitsour: 'R. Chlomo Ganzfried', kouzari: 'R. Yehouda HaLévi',
-    nefesh: 'R. ’Haïm de Volozhin', tomer: 'Ramak', 'chemona-perakim': 'Rambam', 'iggeret-haramban': 'Ramban', moharan: 'Rabbi Na’hman de Breslev', zohar: 'Rabbi Chimon bar Yo’haï', rabba: 'Anonymes, Terre d’Israël', tanhouma: 'École de Rabbi Tan’houma', 'tanhouma-buber': 'Éd. Salomon Buber, 1885', yerouchalmi: '39 traités, avec le français' };
+const SEF_BY = { tanya: tx('Admour Hazaken'), rambam: tx('Rambam'), hovot: tx('Rabbénou Ba’hya'), messilat: tx('Ram’hal'), 'chaare-techouva': tx('Rabbénou Yona'),
+    orhot: tx('Anonyme, XVe siècle'), hinoukh: tx('Attribué à R. Aharon HaLévi'), kitsour: 'R. Chlomo Ganzfried', kouzari: tx('R. Yehouda HaLévi'),
+    nefesh: tx('R. ’Haïm de Volozhin'), tomer: tx('Ramak'), 'chemona-perakim': tx('Rambam'), 'iggeret-haramban': tx('Ramban'), moharan: tx('Rabbi Na’hman de Breslev'), zohar: tx('Rabbi Chimon bar Yo’haï'), rabba: tx('Anonymes, Terre d’Israël'), tanhouma: tx('École de Rabbi Tan’houma'), 'tanhouma-buber': tx('Éd. Salomon Buber, 1885'), yerouchalmi: tx('39 traités, avec le français') };
 // La traduction française d'un livre qui en a une (book.translation : data/sefarim/<livre>/fr-<partie>.json) : affichée sous chaque passage, si on le veut.
 const SEF_FR_KEY = 'sefarimFr';
 function sefWantsFr() { try { return localStorage.getItem(SEF_FR_KEY) !== '0'; } catch (e) { return true; } }
 // Un titre plus court sous la couverture.
-const SEF_SHORT = { rambam: 'Michné Torah' };
+const SEF_SHORT = { rambam: tx('Michné Torah') };
 
 function sefEl(tag, cls, text) {
     const el = document.createElement(tag);
@@ -197,7 +197,7 @@ function sefLink(id) {
         case '@tanakh': return tool('tanakh', 'tanakh');
         case '@michna': return tool('michna', 'michna');
         case '@talmud': return tool('talmud', 'talmud');
-        case '@avot': return { he: 'אבות', fr: t('sefarim.avot'), by: t('sefarim.link_avot_by'), kw: 'avot pirke pirké maximes peres pères ethique ethique des peres', open: () => michnaOpenAt('avot', 1, 0, back) };
+        case '@avot': return { he: 'אבות', fr: t('sefarim.avot'), by: t('sefarim.link_avot_by'), kw: tx('avot pirke pirké maximes peres pères ethique ethique des peres'), open: () => michnaOpenAt('avot', 1, 0, back) };
         default: return null;
     }
 }

@@ -262,8 +262,8 @@ function lexiconCard(entry) {
         };
         ref.appendChild(link);
     } else ref.appendChild(document.createTextNode(entry.ref));
-    ref.appendChild(document.createTextNode(' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString('fr-FR') })
-        + ' (' + (entry.torah > 0 ? t('tools.lexicon_in_torah', { n: entry.torah.toLocaleString('fr-FR') }) : t('tools.lexicon_not_in_torah')) + ')'));
+    ref.appendChild(document.createTextNode(' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString(uiLocale()) })
+        + ' (' + (entry.torah > 0 ? t('tools.lexicon_in_torah', { n: entry.torah.toLocaleString(uiLocale()) }) : t('tools.lexicon_not_in_torah')) + ')'));
     foot.appendChild(ref);
 
     if (entry.root) {
@@ -358,7 +358,7 @@ function toolLexiconSuggestRender() {
         items: results.slice(0, LEXICON_SUGGEST).map(entry => ({
             main: entry.fr.join(', '), sub: entry.tr + ' · ' + entry.pos, he: entry.he, onPick: () => { lexiconPicked = entry; blur(); }
         })),
-        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') }),
+        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString(uiLocale()) }),
         onAll: () => { lexiconPicked = null; blur(); }
     });
 }
@@ -399,12 +399,12 @@ function toolLexiconRender() {
     }
     // Un mot choisi dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats.
     if (lexiconPicked && found.results.length > 1) {
-        msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString('fr-FR') });
+        msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString(uiLocale()) });
         list.appendChild(lexiconCard(lexiconPicked));
         const all = document.createElement('button');
         all.type = 'button';
         all.className = 'tool-history-chip lex-picked-all';
-        all.textContent = t('tools.lexicon_picked_all', { n: found.results.length.toLocaleString('fr-FR') });
+        all.textContent = t('tools.lexicon_picked_all', { n: found.results.length.toLocaleString(uiLocale()) });
         all.onclick = () => { lexiconPicked = null; toolLexiconRender(); };
         list.appendChild(all);
         more.classList.add('hidden');

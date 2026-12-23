@@ -67,7 +67,7 @@ test('les prières épinglées du Siddour portent le même nom des deux côtés'
     assert.match(siddur, /sdSheet\('Prières épinglées', draw\)/);
     assert.match(siddur, /'home-section-title', 'Prières épinglées'/);
     assert.strictEqual(fr.shortcuts.prayers, 'Prières épinglées');
-    assert.match(read('js', 'app', 'global-search.js'), /pins: 'Prières épinglées'/);
+    assert.match(read('js', 'app', 'global-search.js'), /pins: tx\('Prières épinglées'\)/);
 });
 
 test('les endroits précis : chaque lecteur propose « ★ Ajouter … » dans sa fenêtre de choix, la Bibliothèque par appui long', () => {

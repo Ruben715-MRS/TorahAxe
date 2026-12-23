@@ -6,11 +6,11 @@
 // Les relectures en attente sont notées avec les textes (js/siddurHalakhaData.js), jamais affichées. Tout passe par textContent.
 
 const HL_KEPT_KEY = 'torahaxe_halakha_kept_v1';   // les notes gardées (étoile) : leurs identifiants
-const HL_RITES = { sefarade: 'Rite séfarade', ashkenaze: 'Rite ashkénaze', habad: 'Rite \'Habad' };
+const HL_RITES = { sefarade: tx('Rite séfarade'), ashkenaze: tx('Rite ashkénaze'), habad: tx('Rite \'Habad') };
 const HL_WHY = {
-    friday: () => 'Vendredi\u00a0: avant le coucher du soleil', shabbat: () => 'À la sortie de Chabbat', seder: () => 'Le Séder approche', hanukkah: () => '\'Hanouka',
-    elul: () => 'Avant Roch Hachana', roshHashana: () => 'Roch Hachana', kippur: () => 'Avant Kippour', sukkot: () => 'Souccot',
-    omer: (c) => c.omer + (c.omer === 1 ? 'er' : 'e') + ' jour de l\'Omer', moon: (c) => c.hebrew.day + ' ' + hcalMonthName(c.hebrew.year, c.hebrew.month) + '\u00a0: la période est en cours'
+    friday: () => tx('Vendredi\u00a0: avant le coucher du soleil'), shabbat: () => tx('À la sortie de Chabbat'), seder: () => tx('Le Séder approche'), hanukkah: () => tx('\'Hanouka'),
+    elul: () => tx('Avant Roch Hachana'), roshHashana: () => tx('Roch Hachana'), kippur: () => tx('Avant Kippour'), sukkot: () => tx('Souccot'),
+    omer: (c) => tx('{v} jour de l\'Omer', { v: c.omer + (c.omer === 1 ? 'er' : 'e') }), moon: (c) => tx('{day} {v}\u00A0: la période est en cours', { day: c.hebrew.day, v: hcalMonthName(c.hebrew.year, c.hebrew.month) })
 };
 const HL_THEME_OF = {};
 HalakhaCore.THEMES.forEach(x => { HL_THEME_OF[x.id] = x.title; });
@@ -56,10 +56,10 @@ function hlRenderList() {
     const rite = hlRite();
     const body = toolEl('tool-halakha-body');
     toolClear(body);
-    hlHead('Halakha pratique', HL_RITES[rite] || '', true);
+    hlHead(tx('Halakha pratique'), HL_RITES[rite] || '', true);
     toolEl('hl-search').setAttribute('aria-expanded', hlQuery !== null ? 'true' : 'false');
     if (hlQuery !== null) { hlSearchBar(body); return; }
-    const seg = uiLevelFilter({ items: [{ id: 'theme', label: 'Par thème' }, { id: 'situation', label: 'Par situation' }], current: hlView, prefix: 'hl-view-', aria: 'Classer les notes', onPick: (v) => { hlView = v; hlRenderList(); } });
+    const seg = uiLevelFilter({ items: [{ id: 'theme', label: tx('Par thème') }, { id: 'situation', label: tx('Par situation') }], current: hlView, prefix: 'hl-view-', aria: tx('Classer les notes'), onPick: (v) => { hlView = v; hlRenderList(); } });
     seg.classList.add('hl-seg');
     body.appendChild(seg);
     if (hlView === 'theme') hlThemes(body, rite); else hlSituations(body, rite);
@@ -76,7 +76,7 @@ function hlThemes(body, rite) {
     const now = hlNow(rite);
     if (now) body.appendChild(now);
     const kept = hlKept().map(id => HalakhaCore.note(id, rite)).filter(Boolean);
-    if (kept.length) hlGroup(body, 'Gardées', kept.map(n => hlRow(n)));
+    if (kept.length) hlGroup(body, tx('Gardées'), kept.map(n => hlRow(n)));
     HalakhaCore.byTheme(rite).forEach(g => hlGroup(body, g.title, g.notes.map(n => hlRow(n))));
 }
 
@@ -95,7 +95,7 @@ function hlNow(rite) {
     const b = uiNode('button', 'hl-now');
     b.type = 'button';
     const text = uiNode('span', 'hl-now-text');
-    text.appendChild(uiNode('span', 'hl-now-head', 'En ce moment'));
+    text.appendChild(uiNode('span', 'hl-now-head', tx('En ce moment')));
     text.appendChild(uiNode('span', 'hl-now-title', n.title));
     text.appendChild(uiNode('span', 'hl-now-sub', HL_WHY[pick.why](c)));
     b.appendChild(text);
@@ -116,8 +116,8 @@ function hlSearchBar(body) {
     input.type = 'search';
     input.id = 'hl-input';
     input.autocomplete = 'off';
-    input.placeholder = 'Omer, minyan, Havdala…';
-    input.setAttribute('aria-label', 'Rechercher une note de halakha');
+    input.placeholder = tx('Omer, minyan, Havdala…');
+    input.setAttribute('aria-label', tx('Rechercher une note de halakha'));
     input.value = hlQuery;
     const out = uiNode('div', 'hl-results');
     out.setAttribute('aria-live', 'polite');
@@ -145,7 +145,7 @@ function hlFind(query) {
         if (hit(n.title + ' ' + n.sub + ' ' + n.kw)) near.push(r); else if (hit(hlFullText(n, rite))) deep.push(r);
     });
     HalakhaCore.situations(rite).forEach(g => g.items.forEach(i => {
-        if (hit(g.title + ' ' + i.title)) near.push({ note: HalakhaCore.note(i.note, rite), title: g.id === 'oubli' || g.id === 'doute' ? g.title.replace('…', '') + '\u00a0: ' + i.title : i.title, sub: 'Situation', target: i.target });
+        if (hit(g.title + ' ' + i.title)) near.push({ note: HalakhaCore.note(i.note, rite), title: g.id === 'oubli' || g.id === 'doute' ? g.title.replace('…', '') + '\u00a0: ' + i.title : i.title, sub: tx('Situation'), target: i.target });
     }));
     return near.concat(deep);
 }
@@ -153,7 +153,7 @@ function hlResults(out) {
     toolClear(out);
     if (!SearchCore.words(hlQuery).length) return;
     const found = hlFind(hlQuery);
-    if (!found.length) { out.appendChild(uiListFoot('Aucune note pour «\u00a0' + hlQuery.trim() + '\u00a0».')); return; }
+    if (!found.length) { out.appendChild(uiListFoot(tx('Aucune note pour «\u00A0{v}\u00A0».', { v: hlQuery.trim() }))); return; }
     const list = uiList();
     found.forEach(r => list.appendChild(hlRow(r.note, r.title, r.sub, r.target)));
     out.appendChild(list);
@@ -176,7 +176,7 @@ function hlOpen(id, target) {
     load.then(list => {
         if (token !== hlToken) return;
         const fold = n.made ? list[0] : list.find(d => HalakhaCore.key(d.querySelector('summary').lastChild.textContent) === HalakhaCore.key(n.heading));   // lastChild : sans la pastille « Aujourd'hui »
-        if (!fold) throw new Error('note absente : ' + n.id);
+        if (!fold) throw new Error(tx('note absente : {id}', { id: n.id }));
         const card = uiNode('div', 'hl-note sd-halakha');
         Array.from(fold.childNodes).forEach(c => { if (c.nodeName !== 'SUMMARY') card.appendChild(c); });
         body.appendChild(card);
@@ -184,8 +184,8 @@ function hlOpen(id, target) {
         if (target) hlGoTo(card, target);
     }).catch(() => {
         if (token !== hlToken) return;
-        body.appendChild(uiNode('p', 'tool-msg', 'Cette note n\'a pas pu être chargée. Vérifiez la connexion, puis réessayez.'));
-        const again = uiNode('button', 'action-btn-wide', 'Réessayer');
+        body.appendChild(uiNode('p', 'tool-msg', tx('Cette note n\'a pas pu être chargée. Vérifiez la connexion, puis réessayez.')));
+        const again = uiNode('button', 'action-btn-wide', tx('Réessayer'));
         again.type = 'button';
         again.onclick = () => hlOpen(id, target);
         body.appendChild(again);
@@ -210,14 +210,14 @@ function hlGoTo(card, target) {
 function hlActions(n) {
     const bar = uiNode('div', 'hl-actions');
     if (n.page) {
-        const open = uiNode('button', 'hl-btn is-main', 'Ouvrir la prière');
+        const open = uiNode('button', 'hl-btn is-main', tx('Ouvrir la prière'));
         open.type = 'button';
         open.onclick = () => hlOpenPrayer(n);
         bar.appendChild(open);
     }
     const keep = uiNode('button', 'hl-btn');
     keep.type = 'button';
-    const paint = () => { const on = hlKept().indexOf(n.id) >= 0; keep.textContent = on ? '★ Gardée' : '☆ Garder'; keep.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    const paint = () => { const on = hlKept().indexOf(n.id) >= 0; keep.textContent = on ? tx('★ Gardée') : tx('☆ Garder'); keep.setAttribute('aria-pressed', on ? 'true' : 'false'); };
     keep.onclick = () => {
         try { localStorage.setItem(HL_KEPT_KEY, JSON.stringify(HalakhaCore.toggleKept(hlKept(), n.id))); } catch (e) { /* stockage indisponible : rien n'est gardé, le bouton le montre */ }
         paint();

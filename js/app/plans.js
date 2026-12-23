@@ -7,7 +7,7 @@
 // s'affichent en tête de la Bibliothèque et dans « Mon étude du jour » (onglet Aujourd'hui). Tout passe par textContent, jamais par du HTML.
 
 const PLANS_KEY = 'torahaxe_plans_v1';
-const PLAN_MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const PLAN_MONTHS = ['janvier', tx('février'), 'mars', 'avril', 'mai', 'juin', 'juillet', tx('août'), 'septembre', 'octobre', 'novembre', tx('décembre')];
 const PLAN_DURATIONS = [1, 3, 6, 12, 24, 60];   // en mois
 const PLAN_DAY_LETTERS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const PLAN_DAY_NAMES = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];

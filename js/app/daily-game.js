@@ -47,7 +47,7 @@ function dailygameSetup() {
     QuizUI.phase('dailygame', 'setup');
     const d = dailygameDay();
     const hebrew = d.hebrew.day + ' ' + DAILYGAME_NAMES.month(d.hebrew.year, d.hebrew.month) + ' ' + d.hebrew.year;
-    const civil = new Date(d.civil.year, d.civil.month - 1, d.civil.day).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const civil = new Date(d.civil.year, d.civil.month - 1, d.civil.day).toLocaleDateString(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long' });
     document.getElementById('dailygame-date').textContent = t('dailygame.date', { hebrew: hebrew, civil: civil });
     const start = document.getElementById('dailygame-start');
     const today = document.getElementById('dailygame-today');

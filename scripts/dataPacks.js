@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const LanguageCore = require('../js/languageCore');
 
 const PACK_FORMAT = 1;
 // Où l'application native va chercher un pack. Le dossier data/ y est publié tel quel (npm run packs:stage ; docs/packs-r2.md).
@@ -35,8 +36,21 @@ const PACKS = [
     }
 ];
 
+// Les textes traduits d'une langue sont dans data/<langue>/, avec la même arborescence que data/ (js/languageCore.js, docs/langues.md). Chaque langue a ses propres
+// packs, « en-talmud », « en-tanakh »… : l'application ne propose et ne télécharge que ceux de la langue choisie. Aucun n'est embarqué dans le binaire allégé.
+const LANG_PACKS = [];
+LanguageCore.LANGUAGES.filter(l => l.id !== LanguageCore.BASE).forEach(l => {
+    [['tanakh', 'Tanakh'], ['michna', 'Michna'], ['talmud', 'Talmud'], ['siddur', 'Siddour'], ['autres', 'Autres textes']].forEach(([dir, name]) => LANG_PACKS.push({
+        id: l.id + '-' + dir, lang: l.id, label: name + ' (' + l.name + ')',
+        test: rel => rel.startsWith(l.id + '/') && rel.endsWith('.json') && (dir === 'autres' || rel.startsWith(l.id + '/' + dir + '/'))
+    }));
+});
+const ALL_PACKS = PACKS.concat(LANG_PACKS);
+
 // Identifiant du pack d'un fichier de data/ (chemin relatif à data/, avec « / »), ou null s'il reste dans le noyau.
 function packOf(rel) {
+    const lang = LANG_PACKS.find(p => p.test(rel));
+    if (lang) return lang.id;
     if (CORE_NAME.test(rel.slice(rel.lastIndexOf('/') + 1))) return null;
     for (let i = 0; i < PACKS.length; i++) if (PACKS[i].test(rel)) return PACKS[i].id;
     return null;
@@ -56,7 +70,7 @@ function buildManifest(dataDir) {
     const files = [];
     walk(dataDir, '', files);
     const packs = {};
-    PACKS.forEach(p => { packs[p.id] = { label: p.label, bytes: 0, files: {}, hashes: {} }; });
+    ALL_PACKS.forEach(p => { packs[p.id] = Object.assign({ label: p.label, bytes: 0, files: {}, hashes: {} }, p.lang ? { lang: p.lang } : {}); });
     files.sort((a, b) => (a.rel < b.rel ? -1 : 1)).forEach(f => {
         const id = packOf(f.rel);
         if (!id) return;
@@ -65,6 +79,7 @@ function buildManifest(dataDir) {
         packs[id].hashes[f.rel] = crypto.createHash('sha1').update(fs.readFileSync(f.abs)).digest('hex').slice(0, 10);   // change dès que le texte change : l'app sait alors qu'elle doit le retélécharger
         packs[id].bytes += size;
     });
+    LANG_PACKS.forEach(p => { if (!Object.keys(packs[p.id].files).length) delete packs[p.id]; });   // langue sans textes pour l'instant : pas de pack vide
     return { format: PACK_FORMAT, base: PACK_BASE_URL, packs };
 }
 
@@ -80,4 +95,4 @@ function stagePacks(dataDir, outDir) {
     return manifest;
 }
 
-module.exports = { PACK_FORMAT, PACKS_STAGE_DIR: 'packs-dist', stagePacks, PACK_BASE_URL, PACKS, packOf, buildManifest };
+module.exports = { PACK_FORMAT, PACKS_STAGE_DIR: 'packs-dist', stagePacks, PACK_BASE_URL, PACKS, LANG_PACKS, packOf, buildManifest };

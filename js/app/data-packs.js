@@ -6,7 +6,7 @@
 function packErrorText(e, fallback) {
     const id = e && e.packId;
     const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
-    return m && m.packs[id] ? t('tools.pack_missing', { label: m.packs[id].label }) : fallback;
+    return m && m.packs[id] ? t('tools.pack_missing', { label: tx(m.packs[id].label) }) : fallback;
 }
 
 // Carte « télécharger un pack » : texte, gros bouton bleu avec la taille entre parenthèses, barre de progression, détail technique en petit.
@@ -21,7 +21,7 @@ function packCard(id, pack, textStr, noteStr, onDone, label) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'pk-btn';
-    const idleLabel = (label || 'Télécharger') + ' (' + size + ')';
+    const idleLabel = (label || tx('Télécharger')) + ' (' + size + ')';
     btn.textContent = idleLabel;
     const bar = document.createElement('div');
     bar.className = 'pk-bar';
@@ -38,7 +38,7 @@ function packCard(id, pack, textStr, noteStr, onDone, label) {
     card.append(text, btn, bar, note);
     btn.onclick = () => {
         if (btn.disabled) return;
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) { note.textContent = 'Pas de connexion : le téléchargement est impossible pour le moment.'; return; }
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) { note.textContent = tx('Pas de connexion : le téléchargement est impossible pour le moment.'); return; }
         btn.disabled = true;
         bar.hidden = false;
         note.textContent = '';
@@ -46,21 +46,21 @@ function packCard(id, pack, textStr, noteStr, onDone, label) {
             const pct = DataPacksCore.percent(done, total);
             fill.style.width = pct + '%';
             bar.setAttribute('aria-valuenow', String(pct));
-            btn.textContent = 'Téléchargement… ' + pct + ' %';
+            btn.textContent = tx('Téléchargement… {pct} %', { pct });
         };
         show(0, 1);
         TorahPacks.downloadPack(id, p => show(p.done, p.total)).then(r => {
             if (r && r.failed) {
                 btn.disabled = false;
-                btn.textContent = 'Réessayer (' + size + ')';
-                note.textContent = r.failed + ' fichier(s) n\'ont pas pu être téléchargés (connexion ?). Ce qui est déjà arrivé est conservé.';
+                btn.textContent = tx('Réessayer ({size})', { size });
+                note.textContent = tx('{failed} fichier(s) n\'ont pas pu être téléchargés (connexion ?). Ce qui est déjà arrivé est conservé.', { failed: r.failed });
                 return;
             }
             if (onDone) onDone();
         }, err => {
             btn.disabled = false;
             btn.textContent = idleLabel;
-            note.textContent = 'Le téléchargement a échoué' + (err && err.message ? ' (' + err.message + ')' : '') + '.';
+            note.textContent = tx('Le téléchargement a échoué{v}.', { v: err && err.message ? ' (' + err.message + ')' : '' });
         });
     };
     return card;
@@ -73,8 +73,8 @@ function packShowError(msg, e, fallback, retry) {
     const m = id && typeof TorahPacks !== 'undefined' && TorahPacks.native() ? TorahPacks.manifestSync() : null;
     msg.textContent = '';
     if (!m || !m.packs[id]) { msg.textContent = fallback + (typeof TorahPacks !== 'undefined' && TorahPacks.native() && e && e.message ? ' (' + String(e.message) + ')' : ''); return; }
-    const reason = e && e.message ? 'Détail : ' + String(e.message) : '';
-    msg.appendChild(packCard(id, m.packs[id], 'Ce texte fait partie de « ' + m.packs[id].label + ' », qui n\'est pas encore sur l\'appareil.', reason, () => { msg.textContent = ''; if (retry) retry(); }));
+    const reason = e && e.message ? tx('Détail\u00A0: {v}', { v: String(e.message) }) : '';
+    msg.appendChild(packCard(id, m.packs[id], tx('Ce texte fait partie de «\u00A0{label}\u00A0», qui n\'est pas encore sur l\'appareil.', { label: tx(m.packs[id].label) }), reason, () => { msg.textContent = ''; if (retry) retry(); }));
 }
 
 // Proposition permanente en haut d'un écran (Michna, Talmud) : tant que le pack `id` n'est pas complet sur l'appareil, une carte propose de le télécharger.
@@ -88,8 +88,8 @@ function packCloseButton(onClick) {
     const x = document.createElement('button');
     x.type = 'button';
     x.className = 'pk-close';
-    x.setAttribute('aria-label', 'Masquer cet encadré');
-    x.title = 'Masquer (toujours disponible dans Aa › Textes hors-ligne et dans Réglages)';
+    x.setAttribute('aria-label', tx('Masquer cet encadré'));
+    x.title = tx('Masquer (toujours disponible dans Aa › Textes hors-ligne et dans Réglages)');
     x.textContent = '×';
     x.onclick = onClick;
     return x;
@@ -106,9 +106,9 @@ function packInline(container, id, dismissKey, onDone) {
             if (container._pkToken !== token || !prog || prog.complete) return;
             const st = DataPacksCore.state(prog);
             if (packDismissed(dismissKey) && st !== 'outdated') return;
-            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
-                : 'Pour lire ces commentaires sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
-            const label = st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger');
+            const text = st === 'outdated' ? tx('Des textes de «\u00A0{label}\u00A0» ont été corrigés. Mettez-les à jour pour avoir la dernière version.', { label: tx(m.packs[id].label) })
+                : tx('Pour lire ces commentaires sans connexion, téléchargez «\u00A0{label}\u00A0». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).', { label: tx(m.packs[id].label) });
+            const label = st === 'outdated' ? tx('Mettre à jour') : (st === 'partial' ? tx('Compléter') : tx('Télécharger'));
             const card = packCard(id, { bytes: prog.missingBytes }, text, '', onDone, label);
             card.appendChild(packCloseButton(() => { packDismiss(dismissKey); card.remove(); }));
             container.insertBefore(card, container.firstChild);
@@ -135,9 +135,9 @@ function packOffer(anchorId, id, pageCard) {
             if (sheetBox) sheetBox.hidden = true;
             if (!prog || prog.complete) return;
             const st = DataPacksCore.state(prog);
-            const text = st === 'outdated' ? 'Des textes de « ' + m.packs[id].label + ' » ont été corrigés. Mettez-les à jour pour avoir la dernière version.'
-                : 'Pour lire sans connexion, téléchargez « ' + m.packs[id].label + ' ». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).';
-            const label = st === 'outdated' ? 'Mettre à jour' : (st === 'partial' ? 'Compléter' : 'Télécharger');
+            const text = st === 'outdated' ? tx('Des textes de «\u00A0{label}\u00A0» ont été corrigés. Mettez-les à jour pour avoir la dernière version.', { label: tx(m.packs[id].label) })
+                : tx('Pour lire sans connexion, téléchargez «\u00A0{label}\u00A0». Sans cela, chaque texte se télécharge à sa première ouverture (connexion nécessaire).', { label: tx(m.packs[id].label) });
+            const label = st === 'outdated' ? tx('Mettre à jour') : (st === 'partial' ? tx('Compléter') : tx('Télécharger'));
             if (sheetHost) { sheetHost.appendChild(packCard(id, { bytes: prog.missingBytes }, text, '', refresh, label)); sheetBox.hidden = false; }
             // Masqué par l'utilisateur : l'encadré ne revient en haut de l'écran que pour une mise à jour (textes corrigés).
             if (pageCard === false || (packDismissed(id) && st !== 'outdated')) return;
@@ -255,7 +255,7 @@ const TorahPacks = (() => {
 
     // Télécharge tout ce qui manque d'un pack, 4 fichiers à la fois. `onProgress({ done, total })`. Résout { failed }.
     function downloadPack(id, onProgress) {
-        if (!fs()) return Promise.reject(new Error('stockage de l\'appareil indisponible'));
+        if (!fs()) return Promise.reject(new Error(tx('stockage de l\'appareil indisponible')));
         return status(id).then(st => {
             if (!st) return { failed: 0 };
             const todo = st.missing.slice();

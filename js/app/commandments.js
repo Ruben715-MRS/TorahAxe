@@ -829,7 +829,7 @@ function niddaLoad() {
 function niddaSave(v) { try { localStorage.setItem(NIDDA_KEY, JSON.stringify(v)); } catch (e) { /* stockage indisponible : les dates ne sont pas gardées */ } }
 function niddaFr(iso) {
     const n = NiddaCore.dayNumber(iso);
-    return n === null ? '' : new Date(n * 86400000).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    return n === null ? '' : new Date(n * 86400000).toLocaleDateString(uiLocale(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 }
 function niddaCalculator() {
     const data = niddaLoad();
@@ -1005,7 +1005,7 @@ function niddaCalculator() {
         const next = document.createElement('button');
         next.type = 'button'; next.className = 'tool-history-chip'; next.textContent = '›'; next.setAttribute('aria-label', t('nidda.cal_next')); next.onclick = () => shift(1);
         const title = document.createElement('strong');
-        title.textContent = new Date(Date.UTC(calMonth.y, calMonth.m - 1, 1)).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+        title.textContent = new Date(Date.UTC(calMonth.y, calMonth.m - 1, 1)).toLocaleDateString(uiLocale(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
         head.append(prev, title, next);
         wrap.appendChild(head);
         const grid = document.createElement('div');
@@ -1070,7 +1070,7 @@ function niddaCalculator() {
         if (auto) ona.value = c0.ona;
         if (!time.value) timeInfo.textContent = '';
         else if (timeResult && timeResult.ok) {
-            timeInfo.textContent = t('nidda.time_' + timeResult.kind, { time: ZmanimCore.formatTime(timeResult.kind === 'predawn' || timeResult.kind === 'day' ? timeResult.netz : timeResult.shkia, niddaPlace().tz, 'fr-FR'), date: niddaFr(timeResult.date), shkia: ZmanimCore.formatTime(timeResult.shkia, niddaPlace().tz, 'fr-FR'), tzeit: ZmanimCore.formatTime(timeResult.tzeit, niddaPlace().tz, 'fr-FR'), netz: ZmanimCore.formatTime(timeResult.netz, niddaPlace().tz, 'fr-FR') });
+            timeInfo.textContent = t('nidda.time_' + timeResult.kind, { time: ZmanimCore.formatTime(timeResult.kind === 'predawn' || timeResult.kind === 'day' ? timeResult.netz : timeResult.shkia, niddaPlace().tz, uiLocale()), date: niddaFr(timeResult.date), shkia: ZmanimCore.formatTime(timeResult.shkia, niddaPlace().tz, uiLocale()), tzeit: ZmanimCore.formatTime(timeResult.tzeit, niddaPlace().tz, uiLocale()), netz: ZmanimCore.formatTime(timeResult.netz, niddaPlace().tz, uiLocale()) });
         } else timeInfo.textContent = t('nidda.time_err_' + (timeResult ? timeResult.reason : 'place'));
         out.textContent = '';
         let result = null, vestotResult = null, startIso = '';

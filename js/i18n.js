@@ -1,8 +1,9 @@
 // =========================================================================
-// === TORAHAXE — TEXTES DE L'INTERFACE (ui/fr.json) ===
+// === TORAHAXE — TEXTES DE L'INTERFACE (ui/fr.json, puis ui/<langue>.js) ===
 // =========================================================================
-// TorahAxe est en français uniquement : ce fichier charge ui/fr.json, répond à `t('clé.imbriquée', { param })` et traduit les éléments marqués
-// `data-i18n` (texte) et `data-i18n-attr` (attributs) du HTML. Pas de packs de langue ni de contenu de jeu à télécharger.
+// Ce fichier charge ui/fr.json, répond à `t('clé.imbriquée', { param })` et traduit les éléments marqués
+// `data-i18n` (texte) et `data-i18n-attr` (attributs) du HTML. Le français est la langue de base ; les autres se posent par-dessus (js/languageCore.js,
+// docs/langues.md). Un texte français écrit directement dans un écran passe par `tx('Le texte', { param })` : il est rendu tel quel en français.
 
 // Dictionnaire de secours intégré : le strict minimum pour que les boutons de retour restent lisibles si ui/fr.json n'a pas pu être chargé.
 const DEFAULT_FR_FALLBACK_UI = {
@@ -13,9 +14,25 @@ const DEFAULT_FR_FALLBACK_UI = {
     }
 };
 
+// La langue est connue dès la lecture de ce fichier, avant celle des écrans : leurs tableaux (menus, réglages…) sont construits une fois, au chargement.
+// Changer de langue recharge donc la page.
+const UI_LANG = (() => {
+    let stored = null;
+    try { stored = localStorage.getItem(LanguageCore.STORE_KEY); } catch (e) { /* stockage indisponible : français */ }
+    let dev = false;
+    try {
+        const c = window.Capacitor;
+        dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !(c && c.isNativePlatform && c.isNativePlatform());
+    } catch (e) { /* pas d'adresse */ }
+    return LanguageCore.choose(stored, typeof location !== 'undefined' ? location.search : '', dev);
+})();
+// document.write, volontairement : le fichier de langue est lu avant les scripts suivants, y compris dans les applications iOS et Android. Jamais en français.
+if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG + '.js"><\/script>');
+function uiPack() { return UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null; }
+
 class I18nManager {
     constructor() {
-        this.currentLang = 'fr';
+        this.currentLang = UI_LANG;
         this.uiStrings = DEFAULT_FR_FALLBACK_UI;
         this.isLoading = false;
     }
@@ -28,7 +45,9 @@ class I18nManager {
         } catch (e) {
             console.warn('Could not load ui/fr.json, using built-in strings:', e);
         }
-        document.documentElement.lang = 'fr';
+        document.documentElement.lang = this.currentLang;
+        const lang = LanguageCore.get(this.currentLang);
+        if (lang && lang.dir === 'rtl') document.documentElement.dir = 'rtl';
         this.applyTranslations();
         try {
             const appTitle = this.t('app.title');
@@ -45,7 +64,9 @@ class I18nManager {
     t(key, params) {
         if (!key) return '';
         const keys = key.split('.');
-        let val = this.resolveKey(this.uiStrings, keys);
+        const pack = uiPack();
+        let val = pack ? this.resolveKey(pack.strings, keys) : undefined;
+        if (val === undefined || val === null || val === '') val = this.resolveKey(this.uiStrings, keys);
         if (val === undefined || val === null) {
             val = this.resolveKey(DEFAULT_FR_FALLBACK_UI, keys);
         }
@@ -70,7 +91,26 @@ class I18nManager {
         return curr;
     }
 
+    // Les textes français du HTML sans clé : cherchés parmi les `phrases` de la langue. Rien à faire en français.
+    applyPhrases() {
+        const pack = uiPack();
+        if (!pack || !pack.phrases) return;
+        const swap = text => { const s = text.trim(); const tr = s && LanguageCore.phrase(pack, s); return tr && tr !== s ? text.replace(s, () => tr) : text; };
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const n = walker.currentNode;
+            if (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+            const v = swap(n.nodeValue);
+            if (v !== n.nodeValue) n.nodeValue = v;
+        }
+        document.querySelectorAll('[aria-label], [title], [placeholder], [alt]').forEach(el => ['aria-label', 'title', 'placeholder', 'alt'].forEach(a => {
+            const old = el.getAttribute(a);
+            if (old) { const v = swap(old); if (v !== old) el.setAttribute(a, v); }
+        }));
+    }
+
     applyTranslations() {
+        this.applyPhrases();
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             let params;
@@ -101,3 +141,7 @@ class I18nManager {
 
 const i18n = new I18nManager();
 const t = (key, params) => i18n.t(key, params);
+// Un texte français écrit dans un écran : tx('Télécharger ({size})', { size }). Rendu tel quel en français, traduit par `phrases` sinon.
+const tx = (text, params) => LanguageCore.format(LanguageCore.phrase(uiPack(), text), params);
+// La locale des dates et des nombres (« fr-FR »).
+const uiLocale = () => LanguageCore.get(UI_LANG).locale;

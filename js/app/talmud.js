@@ -17,7 +17,7 @@ const TALMUD_COMMENTATORS = [
     { id: 'rashi', name: 'Rachi', he: 'רש״י', file: 'rashi-', source: 'tools.talmud_src_rashi', color: '#7c8aa5' },
     { id: 'rashbam', name: 'Rachbam', he: 'רשב״ם', file: 'rashbam-', source: 'tools.talmud_src_rashbam', color: '#b5792a' },
     { id: 'ran', name: 'Ran', he: 'ר״ן', file: 'ran-', source: 'tools.talmud_src_ran', color: '#3d8b5a' },
-    { id: 'rabbeinu-gershom', name: 'Rabbénou Guerchom', he: 'רבינו גרשום', file: 'rabbeinu-gershom-', source: 'tools.talmud_src_gershom', color: '#a04a6b' },
+    { id: 'rabbeinu-gershom', name: tx('Rabbénou Guerchom'), he: 'רבינו גרשום', file: 'rabbeinu-gershom-', source: 'tools.talmud_src_gershom', color: '#a04a6b' },
     { id: 'tosafot', name: 'Tossafot', he: 'תוספות', file: 'tosafot-', source: 'tools.talmud_src_tosafot', color: '#8e5aa8' }
 ];
 

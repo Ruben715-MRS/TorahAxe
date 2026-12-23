@@ -36,7 +36,7 @@
         p.after(btn);
         let open = false;
         const render = () => {
-            btn.textContent = open ? label('nav.read_less', 'Réduire ▴') : label('nav.read_more', 'Lire la suite ▾');
+            btn.textContent = open ? label('nav.read_less', tx('Réduire ▴')) : label('nav.read_more', tx('Lire la suite ▾'));
             btn.setAttribute('aria-expanded', String(open));
             p.classList.toggle('is-clamped', !open);
         };

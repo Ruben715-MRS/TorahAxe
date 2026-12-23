@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'settings.js'), 'utf8');
+const src = require('./sansTx')(fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'settings.js'), 'utf8'));
 const cats = src.slice(src.indexOf('const SETTINGS_CATS = ['), src.indexOf("let settingsCat = ''"));
 
 test('sommaire des réglages : huit catégories, chacune avec un nom, une icône et un contenu', () => {

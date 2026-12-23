@@ -34,7 +34,7 @@
     function classify(url, scope, shell) {
         var rel = relativePath(url, scope);
         if (rel === null) return 'skip';
-        if (rel.indexOf('data/') === 0) return 'data';
+        if (rel.indexOf('data/') === 0 || /^ui\/[a-z]{2}\.js$/.test(rel)) return 'data';   // un fichier de langue se range à la première lecture
         if (shell && shell.has(rel)) return 'shell';
         return 'skip';
     }

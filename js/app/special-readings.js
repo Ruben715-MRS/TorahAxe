@@ -103,8 +103,8 @@ function sprRenderTabs() {
 }
 
 const SPR_MERGED = {
-    'souccot-hm': { fr: "Souccot, 'Hol HaMoèd", he: 'חול המועד סוכות' },
-    'pessah-hm': { fr: "Pessah, 'Hol HaMoèd", he: 'חול המועד פסח' },
+    'souccot-hm': { fr: tx("Souccot, 'Hol HaMoèd"), he: 'חול המועד סוכות' },
+    'pessah-hm': { fr: tx("Pessah, 'Hol HaMoèd"), he: 'חול המועד פסח' },
     'hanouca': { fr: 'Hanouca', he: 'חנוכה' }
 };
 function sprMergeKey(item) {

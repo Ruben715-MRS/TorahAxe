@@ -8,7 +8,7 @@ const vm = require('node:vm');
 const C = require('../js/gamesCatalog.js');
 
 const root = path.join(__dirname, '..');
-const home = fs.readFileSync(path.join(root, 'js', 'app', 'home.js'), 'utf8');
+const home = require('./sansTx')(fs.readFileSync(path.join(root, 'js', 'app', 'home.js'), 'utf8'));
 const constant = (name) => vm.runInNewContext(home.match(new RegExp('const ' + name + ' = \\{[\\s\\S]*?\\n\\};'))[0] + '; ' + name);
 const ART = constant('HOME_ART');
 const PICTOS = constant('HOME_PICTOS');

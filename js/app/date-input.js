@@ -14,7 +14,7 @@ function dateInputPlaceholderImage(text) {
 
 function dateInputSetup(input) {
     const sync = () => { input.dataset.empty = input.value ? 'false' : 'true'; };
-    input.dataset.placeholder = typeof t === 'function' ? t('dateinput.pick') : 'Choisir dans le calendrier';
+    input.dataset.placeholder = typeof t === 'function' ? t('dateinput.pick') : tx('Choisir dans le calendrier');
     input.style.setProperty('--date-placeholder', dateInputPlaceholderImage(input.dataset.placeholder));
     input.addEventListener('input', sync);
     input.addEventListener('change', sync);

@@ -37,7 +37,7 @@ function fastToday() {
     } catch (e) { return null; }
 }
 
-function fastTime(s, ms) { return ms === null || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
+function fastTime(s, ms) { return ms === null || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, uiLocale()); }
 
 // « 2 h 14 », « 45 min ».
 function fastDuration(ms) {

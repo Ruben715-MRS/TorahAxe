@@ -32,7 +32,7 @@ function chavouotToday() {
     } catch (e) { return null; }
 }
 
-function chavouotTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, 'fr'); }
+function chavouotTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, uiLocale()); }
 
 // La jauge : la veille, le Omer accompli ; pendant la fête, le jour.
 function chavouotRing(s, forCard) {

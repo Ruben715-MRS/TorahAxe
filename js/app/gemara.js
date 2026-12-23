@@ -525,7 +525,7 @@ function toolGemaraSuggestRender() {
     toolSuggestFill(box, {
         none: sigle ? t('tools.gemara_abbr_hint', { q: '\u2068' + typed + '\u2069' }) : t(sages ? 'tools.gemara_sage_none' : abbr ? 'tools.gemara_abbr_none' : 'tools.gemara_none'),
         items: results.slice(0, GEMARA_SUGGEST).map(item => Object.assign(gemaraSuggestItem(item), { onPick: () => { gemaraPicked = item; blur(); } })),
-        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString('fr-FR') }),
+        allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString(uiLocale()) }),
         onAll: () => { gemaraPicked = null; blur(); }
     });
 }
@@ -533,12 +533,12 @@ function toolGemaraSuggestRender() {
 // Une carte choisie dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats. Vrai si c'est ce qui a été affiché.
 function gemaraShowPicked(found, msg, list, cardOf) {
     if (!gemaraPicked || found.results.length < 2) return false;
-    msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString('fr-FR') });
+    msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString(uiLocale()) });
     list.appendChild(cardOf(gemaraPicked));
     const all = document.createElement('button');
     all.type = 'button';
     all.className = 'tool-history-chip lex-picked-all';
-    all.textContent = t('tools.lexicon_picked_all', { n: found.results.length.toLocaleString('fr-FR') });
+    all.textContent = t('tools.lexicon_picked_all', { n: found.results.length.toLocaleString(uiLocale()) });
     all.onclick = () => { gemaraPicked = null; toolGemaraRender(); };
     list.appendChild(all);
     return true;

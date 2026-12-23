@@ -22,7 +22,7 @@ const SAVED_READERS = {
     michna: { box: 'tool-michna-text', index: 'data/michna/index.json' },
     talmud: { box: 'tool-talmud-text', index: 'data/talmud/index.json' }
 };
-const SAVED_SOURCE_NAMES = { tanakh: 'Tanakh', michna: 'Michna', talmud: 'Talmud' };
+const SAVED_SOURCE_NAMES = { tanakh: tx('Tanakh'), michna: tx('Michna'), talmud: tx('Talmud') };
 
 let savedStore = null;
 let savedMarks = null;
@@ -362,7 +362,7 @@ function savedMichnaFr(id) {
 // Un passage { source, ref } devient { label, he, fr, sub } ; une promesse qui échoue quand le livre ou le passage n'existe pas.
 function savedResolve(item) {
     const p = SavedTextsCore.parseRef(item.ref);
-    if (!p) return Promise.reject(new Error('référence'));
+    if (!p) return Promise.reject(new Error(tx('référence')));
     if (item.source === 'tanakh') {
         return Promise.all([savedIndex('tanakh'), savedTanakhBook(p.book)]).then(([index, book]) => {
             const verse = (book.chapters[p.a - 1] || [])[p.b - 1];

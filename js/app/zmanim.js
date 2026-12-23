@@ -139,10 +139,10 @@ function zmLevanaInfo(place, civil, h, opts) {
         const fixedOf = (d) => CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
         const fmt = (d) => hcalGregorianText(fixedOf(d), { weekday: undefined, year: undefined, month: 'long', day: 'numeric' });
         const daysToFirst = fixedOf(evenings.first) - todayFixed;
-        if (daysToFirst <= 0) return 'Jusqu\'au soir du ' + fmt(evenings.last);
+        if (daysToFirst <= 0) return tx('Jusqu\'au soir du {v}', { v: fmt(evenings.last) });
         if (daysToFirst > 14) return null;
         const window = t('tools.zm_levana_window', { from: fmt(evenings.first), to: fmt(evenings.last) });
-        return (daysToFirst === 1 ? 'Demain soir' : 'Dans ' + daysToFirst + ' jours') + ' : ' + window.charAt(0).toLowerCase() + window.slice(1);
+        return (daysToFirst === 1 ? tx('Demain soir') : tx('Dans {daysToFirst} jours', { daysToFirst })) + ' : ' + window.charAt(0).toLowerCase() + window.slice(1);
     }
     return null;
 }
@@ -262,7 +262,7 @@ function zmRender(keepScroll) {
     body.classList.toggle('zm-week-view', !zmPlaceReturn && zmView === 'week' && !!zmPlace && !!zmDate && zmSupported(zmDate));
     body.parentElement.classList.toggle('zm-panel-day', body.classList.contains('zm-day-view') || body.classList.contains('zm-shabbat-view') || body.classList.contains('zm-week-view'));
     const title = toolEl('zm-title');
-    if (title) title.textContent = zmPlaceReturn ? t('tools.zm_choose_title') : zmView === 'settings' ? 'Réglages' : 'Zmanim';
+    if (title) title.textContent = zmPlaceReturn ? t('tools.zm_choose_title') : zmView === 'settings' ? tx('Réglages') : tx('Zmanim');
     const gear = toolEl('zm-gear');
     if (gear) gear.classList.toggle('hidden', !!zmPlaceReturn || zmView === 'settings');
     if (zmPlaceReturn) {
@@ -292,9 +292,9 @@ function zmRender(keepScroll) {
         const summary = zmEl('summary', '');
         summary.appendChild(zmLineIcon('info'));
         const label = zmEl('span', 'zm-info-note-label');
-        label.appendChild(zmEl('span', '', zmHe ? 'אודות הזמנים' : 'À propos de ces horaires'));
-        label.appendChild(zmEl('span', 'zm-info-caption', zmHe ? 'הזמנים משוערים ותלויים בשיטת החישוב.' : 'Horaires indicatifs, selon le lieu et les opinions choisis.'));
-        if (zmView === 'week') label.appendChild(zmEl('span', 'zm-info-caption', zmHe ? 'סוף זמן קריאת שמע לפי הגר״א.' : 'Fin du Chéma selon le Gra.'));
+        label.appendChild(zmEl('span', '', zmHe ? 'אודות הזמנים' : tx('À propos de ces horaires')));
+        label.appendChild(zmEl('span', 'zm-info-caption', zmHe ? 'הזמנים משוערים ותלויים בשיטת החישוב.' : tx('Horaires indicatifs, selon le lieu et les opinions choisis.')));
+        if (zmView === 'week') label.appendChild(zmEl('span', 'zm-info-caption', zmHe ? 'סוף זמן קריאת שמע לפי הגר״א.' : tx('Fin du Chéma selon le Gra.')));
         summary.appendChild(label);
         note.appendChild(summary);
         note.appendChild(zmEl('p', 'zm-info-full', t('tools.zm_disclaimer')));
@@ -348,8 +348,8 @@ function zmBack() {
 function zmViewTabs(body) {
     const seg = zmEl('div', 'zm-seg');
     seg.setAttribute('role', 'tablist');
-    seg.setAttribute('aria-label', 'Vue des horaires');
-    const views = [['day', 'Jour', 'יום'], ['shabbat', 'Chabbat', 'שבת'], ['week', 'Semaine', 'שבוע']];
+    seg.setAttribute('aria-label', tx('Vue des horaires'));
+    const views = [['day', tx('Jour'), 'יום'], ['shabbat', tx('Chabbat'), 'שבת'], ['week', tx('Semaine'), 'שבוע']];
     views.forEach(([id, fr, he]) => {
         const b = zmEl('button', 'zm-seg-btn' + (zmView === id ? ' is-on' : ''), zmHe ? he : fr);
         b.type = 'button';
@@ -1151,7 +1151,7 @@ function zmZmanName(key, short) {
 
 // Libellés courts de la maquette : les explications conservent les noms traditionnels.
 function zmDayName(key) {
-    const names = { alot: 'Aube', misheyakir: 'Talit & Téfilines', netz: 'Lever du soleil', shema: 'Fin du Chéma', tefila: 'Fin de la téfila', chatzot: 'Hatsot', guedola: 'Minha guédola', ketana: 'Minha kétana', plag: 'Plag hamin’ha', shkia: 'Coucher du soleil', tzeit: 'Sortie des étoiles', tam: 'Rabbénou Tam' };
+    const names = { alot: tx('Aube'), misheyakir: tx('Talit & Téfilines'), netz: tx('Lever du soleil'), shema: tx('Fin du Chéma'), tefila: tx('Fin de la téfila'), chatzot: tx('Hatsot'), guedola: tx('Minha guédola'), ketana: tx('Minha kétana'), plag: tx('Plag hamin’ha'), shkia: tx('Coucher du soleil'), tzeit: tx('Sortie des étoiles'), tam: tx('Rabbénou Tam') };
     return !zmHe && zmLocale().startsWith('fr') && names[ZM_LABEL[key]] ? names[ZM_LABEL[key]] : zmZmanName(key);
 }
 
@@ -1221,13 +1221,13 @@ function zmDay(body) {
     if (zmHe) { status.dir = 'rtl'; status.lang = 'he'; }
     body.appendChild(status);
     const extra = zmEl('section', 'zm-day-extra');
-    const heading = zmEl('h3', 'zm-extra-title', zmHe ? 'מידע נוסף' : 'Repères du jour');
+    const heading = zmEl('h3', 'zm-extra-title', zmHe ? 'מידע נוסף' : tx('Repères du jour'));
     extra.appendChild(heading);
     const hours = zmEl('section', 'zm-info-card zm-hours-card');
-    const title = zmEl('h4', 'zm-info-title', zmHe ? ZM_HE.hours : 'Heure zmanit');
+    const title = zmEl('h4', 'zm-info-title', zmHe ? ZM_HE.hours : tx('Heure zmanit'));
     title.prepend(zmLineIcon('clock'));
     hours.appendChild(title);
-    hours.appendChild(zmEl('p', 'zm-info-caption', zmHe ? 'אורך שעה זמנית היום' : 'La durée d’une heure selon chaque méthode.'));
+    hours.appendChild(zmEl('p', 'zm-info-caption', zmHe ? 'אורך שעה זמנית היום' : tx('La durée d’une heure selon chaque méthode.')));
     const values = zmEl('dl', 'zm-hours-values');
     [['gra', z.shaaGra], ['ma', z.shaaMa]].forEach(([opinion, minutes]) => {
         const value = zmEl('div', '');
@@ -1266,7 +1266,7 @@ function zmTimesList(body, z, state) {
     if (zmHe) card.dir = 'rtl';
     let markerPlaced = !state.isToday;
     ZM_GROUPS.forEach(group => {
-        const heading = zmEl('h3', 'zm-list-title', !zmHe && zmLocale().startsWith('fr') && group.id === 'night' ? 'Soirée' : zmL(group.id, 'zm_g_' + group.id));
+        const heading = zmEl('h3', 'zm-list-title', !zmHe && zmLocale().startsWith('fr') && group.id === 'night' ? tx('Soirée') : zmL(group.id, 'zm_g_' + group.id));
         heading.prepend(zmLineIcon(group.id));
         card.appendChild(heading);
         group.rows.filter(row => zmRowShown(row[0], state.show)).forEach(row => {
@@ -1287,7 +1287,7 @@ function zmTimesList(body, z, state) {
             row.forEach(key => {
                 const cell = zmEl('span', 'zm-r-time');
                 if (row.length === 2) {
-                    const opinion = zmEl('small', '', zmHe ? zmZmanName(key, true) : (key.endsWith('Ma') ? 'MA' : 'Gra'));
+                    const opinion = zmEl('small', '', zmHe ? zmZmanName(key, true) : (key.endsWith('Ma') ? 'MA' : tx('Gra')));
                     opinion.title = zmZmanName(key, true);
                     opinion.setAttribute('aria-label', zmZmanName(key, true));
                     cell.appendChild(opinion);
@@ -1376,8 +1376,8 @@ function zmShabbatView(body) {
         const he = zmEl('span', 'zm-reading-icon');
         he.appendChild(zmLineIcon('book'));
         const text = zmEl('span');
-        text.appendChild(zmEl('span', 'fr', zmHe ? 'קריאת הפרשה' : 'Lire la paracha'));
-        text.appendChild(zmEl('span', 'desc', par.name + (zmHe ? ' · תיקון קוראים' : ' · dans le Tikkoun')));
+        text.appendChild(zmEl('span', 'fr', zmHe ? 'קריאת הפרשה' : tx('Lire la paracha')));
+        text.appendChild(zmEl('span', 'desc', par.name + (zmHe ? ' · תיקון קוראים' : tx(' · dans le Tikkoun'))));
         b.appendChild(he); b.appendChild(text); b.appendChild(zmEl('span', 'chev', '›'));
         b.onclick = () => openTikkounAtParasha(par.index, 'screen-tool-zmanim');
         rows.appendChild(b);
@@ -1393,8 +1393,8 @@ function zmShabbatView(body) {
             const he = zmEl('span', 'zm-reading-icon');
             he.appendChild(zmLineIcon('scroll'));
             const text = zmEl('span');
-            text.appendChild(zmEl('span', 'fr', zmHe ? 'קריאת ההפטרה' : 'Lire la haftara'));
-            text.appendChild(zmEl('span', 'desc', HaftarotCore.refsLabel(refs) + ' · ' + (sab.haftara.s ? (zmHe ? 'נוסח ספרדי' : 'Rite séfarade') : (zmHe ? 'כל הנוסחים' : 'Tous les rites')) + (sab.why ? ' · ' + sab.why : '')));
+            text.appendChild(zmEl('span', 'fr', zmHe ? 'קריאת ההפטרה' : tx('Lire la haftara')));
+            text.appendChild(zmEl('span', 'desc', HaftarotCore.refsLabel(refs) + ' · ' + (sab.haftara.s ? (zmHe ? 'נוסח ספרדי' : tx('Rite séfarade')) : (zmHe ? 'כל הנוסחים' : tx('Tous les rites'))) + (sab.why ? ' · ' + sab.why : '')));
             row.appendChild(he); row.appendChild(text); row.appendChild(zmEl('span', 'chev', '›'));
             // ouvre la haftara dans le Tanakh (livre des Prophètes), au rite affiché
             const rite = sab.haftara.s ? 's' : '';
@@ -1403,7 +1403,7 @@ function zmShabbatView(body) {
         }
     }
     if (rows.childElementCount) {
-        const title = zmEl('h3', 'zm-extra-title zm-shabbat-section', zmHe ? 'קריאות שבת' : 'Lectures de Chabbat');
+        const title = zmEl('h3', 'zm-extra-title zm-shabbat-section', zmHe ? 'קריאות שבת' : tx('Lectures de Chabbat'));
         title.prepend(zmLineIcon('book'));
         body.appendChild(title);
         if (zmHe) { rows.dir = 'rtl'; rows.lang = 'he'; }
@@ -1422,7 +1422,7 @@ function zmShabbatDuo(body, s, par) {
     hero.id = 'zm-shabbat';
     const top = zmEl('div', 'zm-hero-top');
     const isCurrent = zmSameDay(zmDate, zmToday());
-    top.appendChild(zmEl('p', 'zm-hero-greg', zmHe ? ZM_HE.shabbat : (isCurrent ? 'Chabbat à venir' : 'Chabbat de la période')));
+    top.appendChild(zmEl('p', 'zm-hero-greg', zmHe ? ZM_HE.shabbat : (isCurrent ? tx('Chabbat à venir') : tx('Chabbat de la période'))));
     const place = body.querySelector('#zm-placebar');
     if (place) top.appendChild(place);
     hero.appendChild(top);
@@ -1442,15 +1442,15 @@ function zmShabbatDuo(body, s, par) {
     if (zmHe) { hero.dir = 'rtl'; hero.lang = 'he'; }
     body.prepend(hero);
 
-    const title = zmEl('h3', 'zm-extra-title zm-shabbat-section', zmHe ? 'זמני שבת' : 'Les horaires');
+    const title = zmEl('h3', 'zm-extra-title zm-shabbat-section', zmHe ? 'זמני שבת' : tx('Les horaires'));
     title.prepend(zmLineIcon('clock'));
     body.appendChild(title);
     const cards = zmEl('div', 'zm-shabbat-duo');
     if (zmHe) { cards.dir = 'rtl'; cards.lang = 'he'; }
     const candleMinutes = Z.candleMinutes(zmPlace, zmOpts.candles || 'auto');
     [
-        { icon: 'flame', date: s.friday, title: zmHe ? ZM_HE.candles : 'Allumage', ms: s.candles, note: zmHe ? t('tools.zm_candles', { n: candleMinutes }) : candleMinutes + ' min avant le coucher' },
-        { icon: 'night', date: s.saturday, title: zmHe ? ZM_HE.havdalah : 'Havdala', ms: s.havdalah, note: zmHe ? 'צאת השבת' : 'Sortie de Chabbat' }
+        { icon: 'flame', date: s.friday, title: zmHe ? ZM_HE.candles : tx('Allumage'), ms: s.candles, note: zmHe ? t('tools.zm_candles', { n: candleMinutes }) : tx('{candleMinutes} min avant le coucher', { candleMinutes }) },
+        { icon: 'night', date: s.saturday, title: zmHe ? ZM_HE.havdalah : tx('Havdala'), ms: s.havdalah, note: zmHe ? 'צאת השבת' : tx('Sortie de Chabbat') }
     ].forEach(item => {
         const card = zmEl('section', 'zm-shabbat-tile');
         card.appendChild(zmLineIcon(item.icon));
@@ -1465,7 +1465,7 @@ function zmShabbatDuo(body, s, par) {
     body.appendChild(cards);
     const saturday = Z.zmanim(zmPlace, s.saturday.year, s.saturday.month, s.saturday.day, zmOpts);
     const rt = zmEl('div', 'zm-shabbat-tam');
-    rt.appendChild(zmEl('span', '', zmHe ? ZM_HE.tam : 'Rabbénou Tam'));
+    rt.appendChild(zmEl('span', '', zmHe ? ZM_HE.tam : tx('Rabbénou Tam')));
     const time = zmEl('strong', '', zmTime(Z.rounded(saturday, 'rabbenuTam')));
     time.dir = 'ltr';
     rt.appendChild(time);
@@ -1498,13 +1498,13 @@ function zmWeekView(body) {
     const fixed = zmFixed(zmDate);
     const start = fixed - C.weekdayOf(fixed);
     const todayFixed = zmFixed(zmToday());
-    const cols = [['netz', 'Lever', 'הנץ', 'morning'], ['shemaGra', 'Chéma · Gra', 'ק״ש · גר״א', 'clock'], ['shkia', 'Coucher', 'שקיעה', 'sunset'], ['tzeit', 'Étoiles', 'צאת', 'night']];
+    const cols = [['netz', tx('Lever'), 'הנץ', 'morning'], ['shemaGra', tx('Chéma · Gra'), 'ק״ש · גר״א', 'clock'], ['shkia', tx('Coucher'), 'שקיעה', 'sunset'], ['tzeit', tx('Étoiles'), 'צאת', 'night']];
     const firstDate = CalendarYearCore.fixedToGregorian(start);
     const lastDate = CalendarYearCore.fixedToGregorian(start + 6);
     const hero = zmEl('section', 'zm-hero zm-week-hero');
     hero.id = 'zm-week-hero';
     const top = zmEl('div', 'zm-hero-top');
-    top.appendChild(zmEl('p', 'zm-hero-greg', zmHe ? 'השבוע שלכם' : 'Votre semaine'));
+    top.appendChild(zmEl('p', 'zm-hero-greg', zmHe ? 'השבוע שלכם' : tx('Votre semaine')));
     const place = body.querySelector('#zm-placebar');
     if (place) top.appendChild(place);
     hero.appendChild(top);
@@ -1528,7 +1528,7 @@ function zmWeekView(body) {
     body.prepend(hero);
 
     const nav = zmEl('div', 'zm-week-nav');
-    [['‹ Précédente', 'Semaine précédente', -7], ['Cette semaine', 'Revenir à cette semaine', 0], ['Suivante ›', 'Semaine suivante', 7]].forEach(([label, aria, delta]) => {
+    [[tx('‹ Précédente'), tx('Semaine précédente'), -7], [tx('Cette semaine'), tx('Revenir à cette semaine'), 0], [tx('Suivante ›'), tx('Semaine suivante'), 7]].forEach(([label, aria, delta]) => {
         const target = delta ? zmShift(zmDate, delta) : zmToday();
         const b = zmEl('button', 'zm-week-navbtn' + (!delta ? ' zm-week-current' : ''), zmHe ? (delta < 0 ? '‹ הקודם' : delta > 0 ? 'הבא ›' : 'השבוע') : label);
         b.type = 'button';
@@ -1539,17 +1539,17 @@ function zmWeekView(body) {
     });
     const tabs = body.querySelector('.zm-seg');
     body.insertBefore(nav, tabs);
-    const title = zmEl('h3', 'zm-extra-title zm-shabbat-section', zmHe ? 'שבעת הימים' : 'Les sept jours');
+    const title = zmEl('h3', 'zm-extra-title zm-shabbat-section', zmHe ? 'שבעת הימים' : tx('Les sept jours'));
     title.prepend(zmLineIcon('calendar'));
     body.appendChild(title);
     const wrap = zmEl('div', 'zm-week-wrap');
     const table = zmEl('table', 'zm-week');
     table.id = 'zm-week';
-    table.setAttribute('aria-label', zmHe ? 'זמני השבוע' : 'Horaires de la semaine');
+    table.setAttribute('aria-label', zmHe ? 'זמני השבוע' : tx('Horaires de la semaine'));
     if (zmHe) { table.dir = 'rtl'; table.lang = 'he'; }
     const head = zmEl('tr');
     const dayHead = zmEl('th', '');
-    dayHead.appendChild(zmEl('span', '', zmHe ? 'יום' : 'Jour'));
+    dayHead.appendChild(zmEl('span', '', zmHe ? 'יום' : tx('Jour')));
     dayHead.scope = 'col';
     head.appendChild(dayHead);
     cols.forEach(c => {
@@ -1575,7 +1575,7 @@ function zmWeekView(body) {
         dayBtn.disabled = !zmSupported(d);
         dayBtn.setAttribute('aria-pressed', f === fixed ? 'true' : 'false');
         dayBtn.setAttribute('aria-controls', 'zm-week-detail');
-        dayBtn.setAttribute('aria-label', (zmHe ? 'בחירת ' : 'Voir ') + hcalGregorianText(f, { year: undefined }));
+        dayBtn.setAttribute('aria-label', zmHe ? 'בחירת ' + hcalGregorianText(f, { year: undefined }) : tx('Voir {date}', { date: hcalGregorianText(f, { year: undefined }) }));
         dayBtn.appendChild(zmEl('strong', '', hcalGregorianText(f, { weekday: 'short', day: 'numeric', month: undefined, year: undefined })));
         if (zmSupported(d)) {
             const hd = C.hebrewFromFixed(f);
@@ -1616,7 +1616,7 @@ function zmWeekView(body) {
     const h = C.hebrewFromFixed(fixed);
     detailTop.appendChild(zmEl('span', '', zmHe ? C.hebrewNumeral(h.day) + ' ' + C.monthHebrew(h.year, h.month) : h.day + ' ' + hcalMonthName(h.year, h.month)));
     detail.appendChild(detailTop);
-    detail.appendChild(zmEl('p', 'zm-week-detail-sub', selected && selected.notes.length ? selected.notes.join(' · ') : zmHe ? 'ארבעת זמני היום' : 'Les quatre repères de la journée'));
+    detail.appendChild(zmEl('p', 'zm-week-detail-sub', selected && selected.notes.length ? selected.notes.join(' · ') : zmHe ? 'ארבעת זמני היום' : tx('Les quatre repères de la journée')));
     const values = zmEl('dl', 'zm-week-values');
     cols.forEach(c => {
         const item = zmEl('div', '');
@@ -1627,7 +1627,7 @@ function zmWeekView(body) {
         values.appendChild(item);
     });
     detail.appendChild(values);
-    const all = zmEl('button', 'zm-week-all', zmHe ? 'כל זמני היום ›' : 'Tous les horaires du jour ›');
+    const all = zmEl('button', 'zm-week-all', zmHe ? 'כל זמני היום ›' : tx('Tous les horaires du jour ›'));
     all.type = 'button';
     all.onclick = () => { zmView = 'day'; zmRender(); };
     detail.appendChild(all);
@@ -1643,9 +1643,9 @@ function zmWeekView(body) {
             const par = zmParashaOf(s.saturday);
             text.appendChild(zmEl('strong', '', zmL('shabbat') + (par ? ' · ' + par.name : '')));
             const caption = zmEl('small', '');
-            caption.appendChild(document.createTextNode((zmHe ? ZM_HE.candles : 'Allumage ven.') + ' '));
+            caption.appendChild(document.createTextNode((zmHe ? ZM_HE.candles : tx('Allumage ven.')) + ' '));
             const candles = zmEl('b', '', zmTime(s.candles)); candles.dir = 'ltr'; caption.appendChild(candles);
-            caption.appendChild(document.createTextNode(' · ' + (zmHe ? ZM_HE.havdalah : 'Sortie sam.') + ' '));
+            caption.appendChild(document.createTextNode(' · ' + (zmHe ? ZM_HE.havdalah : tx('Sortie sam.')) + ' '));
             const havdalah = zmEl('b', '', zmTime(s.havdalah)); havdalah.dir = 'ltr'; caption.appendChild(havdalah);
             text.appendChild(caption);
             banner.appendChild(text);
@@ -1658,10 +1658,10 @@ function zmWeekView(body) {
 
 // --- Les réglages ----------------------------------------------------------------------------------------------------------------------------
 function zmSettings(body) {
-    body.appendChild(zmEl('h3', 'home-section-title', 'Affichage'));
+    body.appendChild(zmEl('h3', 'home-section-title', tx('Affichage')));
     const display = zmEl('div', 'zm-set-card zm-set-rows');
-    display.appendChild(sdSwitch('Noms des horaires en hébreu', zmHe, on => zmSetLang(on)));
-    display.appendChild(sdSwitch('Toujours afficher les explications', zmExplain, on => zmSetExplain(on)));
+    display.appendChild(sdSwitch(tx('Noms des horaires en hébreu'), zmHe, on => zmSetLang(on)));
+    display.appendChild(sdSwitch(tx('Toujours afficher les explications'), zmExplain, on => zmSetExplain(on)));
     body.appendChild(display);
     zmOptions(body);
     zmReminders(body);
@@ -1767,7 +1767,7 @@ function zmSunTrack(z, now) {
     const labels = zmEl('div', 'zm-suntrack-labels');
     ['netz', 'shkia'].forEach(key => {
         const label = zmEl('span', '');
-        label.appendChild(zmEl('span', '', !zmHe && zmLocale().startsWith('fr') ? (key === 'netz' ? 'Lever' : 'Coucher') : zmZmanName(key)));
+        label.appendChild(zmEl('span', '', !zmHe && zmLocale().startsWith('fr') ? (key === 'netz' ? tx('Lever') : tx('Coucher')) : zmZmanName(key)));
         const time = zmEl('b', '', zmTime(ZmanimCore.rounded(z, key)));
         time.dir = 'ltr';
         label.appendChild(time);
@@ -1875,7 +1875,7 @@ function zmLevanaCard(body, h) {
             title.prepend(zmLineIcon('night'));
             card.appendChild(title);
             const range = zmEl('div', 'zm-levana-range');
-            [[zmHe ? 'החל מ־' : 'À partir du soir du', evenings.first], [zmHe ? 'עד ערב' : 'Jusqu’au soir du', evenings.last]].forEach(([label, date]) => {
+            [[zmHe ? 'החל מ־' : tx('À partir du soir du'), evenings.first], [zmHe ? 'עד ערב' : tx('Jusqu’au soir du'), evenings.last]].forEach(([label, date]) => {
                 const item = zmEl('div', '');
                 item.appendChild(zmEl('small', '', label));
                 item.appendChild(zmEl('strong', '', fmt(date)));
@@ -1883,7 +1883,7 @@ function zmLevanaCard(body, h) {
             });
             card.appendChild(range);
             const help = zmEl('details', 'zm-info-help');
-            help.appendChild(zmEl('summary', '', zmHe ? 'פרטים על התקופה' : 'Comprendre cette période'));
+            help.appendChild(zmEl('summary', '', zmHe ? 'פרטים על התקופה' : tx('Comprendre cette période')));
             help.appendChild(zmEl('p', '', t('tools.zm_levana_note')));
             card.appendChild(help);
         } else {
