@@ -84,6 +84,7 @@ Siddour
 • Les quatre mondes de Cha'harit, avec des explications dépliables : en semaine (rite séfarade), à Chabbat et aux fêtes.
 • Chabbat : un bouton « Lecture de la Torah » à Cha'harit et à Min'ha.
 • La ménora en grand écran, à agrandir en pinçant avec deux doigts.
+• Le français du Siddour relu : fautes, références, translittérations et plusieurs contresens corrigés.
 
 Talmud
 • Page comme dans l'imprimé : bouton « Plein écran », zoom au pincement, et la page s'ouvre centrée sur la Guémara.
@@ -96,7 +97,7 @@ Activités en direct et widgets
 • Widget « Fin de la téfila » : l'heure et le compte à rebours en grand, plus lisibles.
 
 Lecture et réglages
-• Téhilim : vous pouvez masquer les téamim.
+• Téhilim : vous pouvez masquer les téamim, et les numéros des versets s'affichent aussi en mode « Verset par verset ».
 • Aperçu de la police hébraïque au moment de la choisir.
 • Des réglages plus courts : les explications s'ouvrent avec le bouton « ? », et l'alerte d'une prière a son aperçu.
 • Les barres du bas (Tanakh, Michna, Talmud, Halakha pratique) restent bien en place.
