@@ -24,7 +24,7 @@ Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le 
   - Tanakh : JPS 1917 (domaine public) ; Rachi sur la Torah : Rosenbaum et Silbermann (domaine public ; 20 commentaires absents, surtout des passages que les traducteurs ont omis : l'écran montre l'hébreu) ;
   - Michna : J. Kulp (CC-BY) ; Talmud : William Davidson (**CC-BY-NC : usage non commercial seulement**).
 - Lus par les écrans Tanakh, Téhilim, Michna, Talmud et « Textes sauvegardés » (`js/app/translations.js`). Hors connexion, sans le fichier anglais, l'écran s'affiche sans traduction (Tanakh : en français).
-- Pas encore branchés : les jeux et le Siddour, qui lisent le Tanakh de leur côté.
+- Pas encore branchés : les jeux, qui lisent le Tanakh de leur côté.
 
 ## Contenus de TorahAxe traduits
 
@@ -37,14 +37,23 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - `lists` dans `ui/en.js` : énoncés des 613 commandements et intentions des Téhilim, ligne pour ligne ;
 - `strings` dans `ui/en.js` : fiches des jeûnes et des jours de fête.
 
+## Le Siddour
+
+- Les prières : `data/en/siddur/`, un fichier par section, comme les dossiers `fr/` de `data/siddur/` (séfarade à la racine, `ashkenaz/`, `habad/`) : `{ indice : [empreinte, texte] }`. L'empreinte est celle de l'hébreu : si elle ne correspond plus à celle du français, l'anglais du segment ne s'affiche pas.
+- D'où vient l'anglais : traduit de l'hébreu pour l'application, en s'appuyant sur le siddour linéaire Metsudah d'A. Davis, 1981 (CC-BY), la Bible JPS 1917 (domaine public) et la Michna de J. Kulp (CC-BY), via Sefaria ; le crédit est affiché dans le Siddour.
+- Titres, consignes, règles et notes de halakha : `phrases` de `ui/en.js`, cherchés par leur texte français avec `sdT` (`sdEl` le fait seul). Un texte français modifié, même d'une virgule, perd sa traduction jusqu'à ce que sa clé soit mise à jour.
+- Versets des prénoms : `data/en/siddur/versets-prenoms.json`.
+- **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, surtout les piyoutim des jeûnes ashkénazes, les Hochaanot, les seli'hot de Yom Kippour Katan et les zemirot, dont le français est parfois un résumé.
+- Encore en français : le dictionnaire au toucher (`js/siddurLexiconData.js`, comme celui de la Bible) et la phonétique.
+
 ## Pas encore préparé
 
-- Le Siddour et les écrans de prière et de pratique : `siddur.js`, `benedictions.js`, `tefilin.js`, `mezouza.js`, `tsedaka.js` (consignes, règles, phonétique).
+- Les autres écrans de prière et de pratique : `benedictions.js`, `tefilin.js`, `mezouza.js`, `tsedaka.js` (consignes, règles, phonétique).
 - Les contenus propres à TorahAxe (`js/*Data.js`, le catalogue des jeux, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
 
 ## Où en est l'anglais
 
-- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, rouleau de la Torah, et les contenus ci-dessus.
-- Encore en français : les repères du Talmud hors Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah, Taanit, Megillah et Moed Katan (`data/talmud/sugyot.json`, 310 000 mots), la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le Siddour, les jeux, les autres outils.
+- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, rouleau de la Torah, et les contenus ci-dessus.
+- Encore en français : les repères du Talmud hors Berakhot, Shabbat, Eruvin, Pesachim, Rosh Hashanah, Yoma, Sukkah, Beitzah, Taanit, Megillah et Moed Katan (`data/talmud/sugyot.json`, 310 000 mots), la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le dictionnaire au toucher, les jeux, les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).
