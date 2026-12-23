@@ -1115,21 +1115,16 @@ function talmudLookupAbbrCard(abbr) {
     return card;
 }
 
-// Ouvre la fiche du mot touché en bas de l'écran. Tout ce qui s'affiche passe par textContent.
-function talmudLookupOpen(word, range) {
-    if (typeof GemaraCore === 'undefined' || typeof LexiconCore === 'undefined') return;
+// Les fiches d'un mot vocalisé (ou tel qu'il est écrit) : { nodes, main, abbr, hebrew } ou null. `hebrew` : l'entrée du dictionnaire hébreu que le bouton ouvrira
+// (null : la Guémara ; '' : aucune).
+function talmudLookupCards(word) {
     const common = typeof CommonWords !== 'undefined' ? CommonWords : null;
     const hebrewEntry = w => (common ? LexiconCore.ENTRIES.find(e => e.key === LexiconCore.normalizeHebrew(w) && common.compare(w, e.he) === 'same') : null);
     const found = TalmudCore.lookup(GemaraCore, LexiconCore.normalizeHebrew, word, common, w => { const e = hebrewEntry(w); return !!e && e.occ >= 40; });
-    if (!found) return;
+    if (!found) return null;
     const main = found.rest || word;   // אַקְּרָא : la fiche et le dictionnaire portent sur קְרָא, précédé de la fiche du préfixe
-    talmudLookupWord = main;
-    talmudLookupAbbr = found.abbr.length > 0 && found.direct.length === 0;
-    talmudLookupHebrew = null;
-    const sheet = toolEl('tool-talmud-lookup');
-    const body = toolEl('tool-talmud-lookup-body');
-    toolClear(body);
-    toolEl('tool-talmud-lookup-word').textContent = word;
+    const body = document.createDocumentFragment();
+    let hebrew = null;
     if (found.prefix) body.appendChild(readerLookupCard(found.prefix, null));
     found.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
     // Pas de fiche propre dans la Guémara (זֶה, יוֹם, הֵם, עָלָיו…) : le sens simple d'abord, celui du dictionnaire hébreu, avant toute expression ou hypothèse.
@@ -1139,12 +1134,12 @@ function talmudLookupOpen(word, range) {
     if (plain && (plain.forms.length || plain.entries.length)) {
         if (plain.forms.length) plain.forms.forEach(f => body.appendChild(readerLookupFormCard(f, null)));
         else plain.entries.forEach(e => body.appendChild(readerLookupCard(e, null)));
-        talmudLookupHebrew = plain.forms.length ? (plain.forms[0].entry ? plain.forms[0].entry.he : '') : plain.entries[0].he;
+        hebrew = plain.forms.length ? (plain.forms[0].entry ? plain.forms[0].entry.he : '') : plain.entries[0].he;
     } else if (found.direct.length && found.direct[0].common) {
         found.direct.forEach(e => body.appendChild(e.common ? readerLookupCard(e, null) : talmudLookupCard(e)));
         // Le bouton mène au dictionnaire qui a ce mot, avec ces voyelles : l'hébreu, sinon la Guémara, sinon aucun.
         const he = found.direct[0].he, entry = hebrewEntry(he);
-        talmudLookupHebrew = entry ? entry.he : (GemaraCore.ENTRIES.some(e => common.compare(he, e.he) === 'same') ? null : '');
+        hebrew = entry ? entry.he : (GemaraCore.ENTRIES.some(e => common.compare(he, e.he) === 'same') ? null : '');
     } else if (found.guess) {
         body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_guess', { roots: found.guess.roots.join(', ') })));
         found.guess.results.forEach(e => body.appendChild(talmudLookupCard(e)));
@@ -1157,6 +1152,34 @@ function talmudLookupOpen(word, range) {
         }
         if (!found.direct.length && !found.abbr.length && !found.near.length) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_none')));
     }
+    return { nodes: Array.from(body.childNodes), main, abbr: found.abbr.length > 0 && found.direct.length === 0, hebrew };
+}
+
+// Ouvre la fiche du mot touché en bas de l'écran. Tout ce qui s'affiche passe par textContent.
+function talmudLookupOpen(word, range) {
+    if (typeof GemaraCore === 'undefined' || typeof LexiconCore === 'undefined') return;
+    // Un mot sans voyelles : ses lectures les plus fréquentes, chacune avec sa fiche (שמש : le soleil d'abord).
+    const readings = typeof TalmudLecturesData !== 'undefined' ? TalmudCore.readingsOf(TalmudLecturesData.TEXT, word) : [];
+    const results = (readings.length ? readings : [word]).map(talmudLookupCards).filter(Boolean);
+    if (!results.length) return;
+    const first = results[0];
+    talmudLookupWord = first.main;
+    talmudLookupAbbr = first.abbr;
+    talmudLookupHebrew = first.hebrew;
+    const sheet = toolEl('tool-talmud-lookup');
+    const body = toolEl('tool-talmud-lookup-body');
+    toolClear(body);
+    toolEl('tool-talmud-lookup-word').textContent = word;
+    if (results.length > 1) body.appendChild(talmudNode('p', 'tool-small', t('tools.talmud_lookup_readings')));
+    const shown = new Set();
+    results.forEach((result, i) => {
+        // La lecture la plus fréquente montre tout ce qu'on sait d'elle ; les suivantes, leur première fiche.
+        (i ? result.nodes.filter(n => n.tagName === 'ARTICLE').slice(0, 1) : result.nodes).forEach(node => {
+            if (shown.has(node.textContent)) return;
+            shown.add(node.textContent);
+            body.appendChild(node);
+        });
+    });
     // Sans mot du dictionnaire hébreu à ouvrir (une forme à suffixe dont la base est inconnue), le bouton n'a pas de destination.
     const openBtn = sheet.querySelector('.action-btn-wide');
     if (openBtn) openBtn.hidden = talmudLookupHebrew === '';

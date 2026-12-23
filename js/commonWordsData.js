@@ -398,7 +398,7 @@
 נָתַן|natan|verbe|il a donné
 נָתָן|Natan|nom propre|Natan|Rabbi Natan, Sage de la Michna.
 עָשָׂה|assa|verbe|il a fait
-עֲשֵׂה|assè|verbe|fais ! / commandement positif
+עֲשֵׂה|assè|nom ou verbe|commandement positif / fais !
 חַיָּב חַיָּיב|hayav|adjectif|tenu, obligé / coupable, passible
 שָׁלשׁ|chaloch|nombre|trois (féminin)
 שְׁלשָׁה|chelocha|nombre|trois
@@ -3004,7 +3004,14 @@
 עֶבְרָה|èvra|nom|colère
 מִקְשָׁה|mikcha|nom|d’une seule pièce (la Ménora) / champ de courges
 מִקֶּרֶב|mikèrev|expression|du milieu de
-שַׁמֵּשׁ|chamèch|verbe|servir
+שֶׁמֶשׁ הַשֶּׁמֶשׁ וְהַשֶּׁמֶשׁ בַּשֶּׁמֶשׁ שֶׁהַשֶּׁמֶשׁ|chémèch|nom|soleil
+שַׁמָּשׁ הַשַּׁמָּשׁ וְהַשַּׁמָּשׁ שֶׁהַשַּׁמָּשׁ|chamach|nom|serviteur, bedeau
+שַׁמֵּשׁ לְשַׁמֵּשׁ וּלְשַׁמֵּשׁ הַמְשַׁמֵּשׁ שֶׁמְּשַׁמֵּשׁ|chamèch|verbe|servir
+מְמַשְׁמֵשׁ|memachmèch|verbe|il palpe, il tâte / il approche|מְמַשְׁמֵשׁ וּבָא : il est sur le point d’arriver.
+מְשַׁמְּשֵׁי|mechamechè|nom|les accessoires de, ce qui sert à
+לִדְרוֹשׁ וְלִדְרוֹשׁ|lidroch|verbe|expliquer, enseigner
+לִמְחוֹל|limhol|verbe|pardonner, renoncer
+לְטַהֵר וּלְטַהֵר|letahèr|verbe|purifier, déclarer pur
 כְּלָלוֹת|kelalot|nom|règles générales
 כִּלְאֵי|kilè|nom|mélanges interdits de
 דַּעְתָּהּ|data|nom|son avis, sa pensée (à elle)

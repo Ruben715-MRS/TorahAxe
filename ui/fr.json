@@ -4433,6 +4433,7 @@
     "talmud_lookup_close": "Fermer",
     "talmud_lookup_open": "Ouvrir dans le dictionnaire",
     "talmud_lookup_abbr": "Abréviation",
+    "talmud_lookup_readings": "Mot sans voyelles : plusieurs lectures possibles, la plus fréquente d’abord.",
     "talmud_lookup_more": "{n} autres mots de la même racine dans le dictionnaire.",
     "talmud_lookup_near": "Mots proches (à lire avec prudence) :",
     "talmud_lookup_guess": "Ce mot n'est pas dans le dictionnaire tel quel. Hypothèse d'après la racine ({roots}) :",

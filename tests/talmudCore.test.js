@@ -523,3 +523,15 @@ test('lookup : les verbes conjugués les plus fréquents (21/12/2026) ont une fi
     ['בֶּן', 'בַּת', 'יָד', 'שֵׁם'].forEach(w => assert.strictEqual(root(w), null, w));
     assert.ok(!G.ENTRIES.some(e => e.forms.includes('צהרימ')), 'forme avec mem non final');
 });
+
+test('un mot sans voyelles : ses lectures, de la plus fréquente à la moins fréquente (השמש : le soleil d’abord)', () => {
+    const data = require('../js/talmudLecturesData.js').TEXT;
+    const C = require('../js/commonWordsCore.js');
+    const first = w => C.whole(T.readingsOf(data, w)[0])[0].fr[0];
+    assert.strictEqual(first('השמש'), 'soleil');
+    assert.strictEqual(first('שמש'), 'soleil');
+    assert.strictEqual(T.readingsOf(data, 'מן')[0], 'מִן');
+    assert.strictEqual(T.readingsOf(data, 'שבת')[0], 'שַׁבָּת');
+    assert.deepStrictEqual(T.readingsOf(data, 'שַׁמֵּשׁ'), [], 'un mot vocalisé se lit tel qu’il est écrit');
+    assert.strictEqual(C.peeled('השמש')[0].fr[0], 'soleil');
+});

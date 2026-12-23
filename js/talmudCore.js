@@ -219,6 +219,22 @@
         return n;
     }
 
+    // Un mot sans voyelles (Rachi, Tossafot) se lit de plusieurs façons : שמש, « le soleil » (שֶׁמֶשׁ) avant « servir » (שַׁמֵּשׁ). `text` : la table de js/talmudLecturesData.js
+    // (une ligne « mot|lecture1 lecture2 », de la plus fréquente à la moins fréquente, scripts/build_talmud_lectures.js). Rend les lectures vocalisées, [] s'il n'y en a pas.
+    var readingsMap = null, readingsText = null;
+    function readingsOf(text, word) {
+        if (!text || NIKUD1.test(word)) return [];
+        if (readingsText !== text) {
+            readingsText = text;
+            readingsMap = Object.create(null);
+            text.split('\n').forEach(function (line) {
+                var at = line.indexOf('|');
+                if (at > 0) readingsMap[line.slice(0, at)] = line.slice(at + 1).split(' ');
+            });
+        }
+        return (readingsMap[word] || []).slice();
+    }
+
     // Ce que le dictionnaire sait d'un mot touché : { word, key, abbr, direct, moreDirect, near, guess }.
     //  - abbr : les abréviations qui s'écrivent ainsi (מ״ט), si le mot porte un guillemet ou un geresh ;
     //  - direct : les mots du dictionnaire dont c'est l'écriture ou une forme, avec ou sans préfixe collé (דהכא → הכא) ; au plus 4, `moreDirect` en compte le reste ;
@@ -522,7 +538,7 @@
         vocalWord: vocalWord, countWords: countWords,
         dafTokens: dafTokens, dafLines: dafLines, dafHeight: dafHeight, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
-        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
+        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, readingsOf: readingsOf, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts
     };
 }));
