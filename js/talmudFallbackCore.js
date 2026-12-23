@@ -92,5 +92,41 @@
         return bible.length ? { prefix: '', entries: bible, abbr: [], bible: true } : null;
     }
 
-    return { lookup: lookup, keyOf: keyOf, numberOf: numberOf, ENTRIES: ENTRIES };
+    // --- Un traité cité par son nom ------------------------------------------------------------------------------------------------------------
+    // « בברכות ירושלמי » parle du traité Berakhot, pas d'une bénédiction : le nom seul ne suffit pas, ce sont les mots voisins qui le disent.
+    var TRACTATES = ('ברכות Berakhot|פאה Péa|דמאי Demaï|כלאים Kilayim|שביעית Cheviit|תרומות Teroumot|מעשרות Maasserot|חלה ’Halla|ערלה Orla|ביכורים Bikourim|' +
+        'שבת Chabbat|עירובין Érouvin|ערובין Érouvin|פסחים Pessa’him|שקלים Chekalim|יומא Yoma|סוכה Soukka|ביצה Beitsa|תענית Taanit|מגילה Meguila|חגיגה ’Haguiga|' +
+        'יבמות Yevamot|כתובות Ketoubot|נדרים Nedarim|נזיר Nazir|סוטה Sota|גיטין Guittin|קידושין Kiddouchin|קדושין Kiddouchin|סנהדרין Sanhédrin|מכות Makkot|' +
+        'שבועות Chevouot|עדיות Édouyot|אבות Avot|הוריות Horayot|זבחים Zeva’him|מנחות Mena’hot|חולין ’Houlin|בכורות Bekhorot|ערכין Arakhin|תמורה Temoura|' +
+        'כריתות Keritot|מעילה Meïla|תמיד Tamid|מדות Middot|קנים Kinnim|כלים Kélim|אהלות Ohalot|נגעים Negaïm|פרה Para|טהרות Taharot|מקואות Mikvaot|נדה Nidda|' +
+        'מכשירין Makhchirin|זבים Zavim|ידים Yadayim|עוקצין Ouktsin').split('|').reduce(function (all, t) { var i = t.indexOf(' '); all[t.slice(0, i)] = t.slice(i + 1); return all; }, {});
+    var P = '^[ודשבלכמ]{0,3}';
+    var YERUSHALMI = new RegExp(P + "ירושל(מי|')$");
+    var MASSEKHET = new RegExp(P + "(מסכת|מס')$");
+    var CHAPTER = new RegExp(P + '(פ"ק|פ"[ב-ט]|פי"[א-ט]|פרק|פרקא|קמא|בתרא|ריש|סוף|שילהי)$');
+    var QUOTING = new RegExp(P + '(כדאמר|כדאמרינן|דאמרינן|ואמרינן|כדאיתא|דאיתא|איתא|כדתניא|כדתנן|כדמפרש|כדמוכח|לקמן|לעיל)$');
+    function plain(w) { return String(w == null ? '' : w).replace(/[\u0591-\u05C7]/g, '').replace(/["“”״]/g, '"').replace(/[’‘׳]/g, "'").replace(/[^א-ת"']/g, '').replace(/^"+|"+$/g, ''); }
+
+    // `prev` : les mots d'avant (le plus proche en dernier) ; `next` : les mots d'après. Rend { he, fr, yerushalmi } ou null.
+    function tractateOf(word, prev, next) {
+        var w = plain(word), name = null, prefix = '';
+        for (var n = 0; n <= 3 && !name; n++) {
+            if (n && 'ודשבלכמ'.indexOf(w.charAt(n - 1)) < 0) break;
+            if (TRACTATES[w.slice(n)]) { name = w.slice(n); prefix = w.slice(0, n); }
+        }
+        if (!name) return null;
+        var before = plain((prev || [])[(prev || []).length - 1]), after = plain((next || [])[0]);
+        var yerushalmi = YERUSHALMI.test(after) || (/[דב]/.test(prefix) && YERUSHALMI.test(before));
+        var cited = yerushalmi || after === 'דף' || MASSEKHET.test(before) || (prefix.indexOf('ד') >= 0 && CHAPTER.test(before))
+            || (prefix.indexOf('ב') >= 0 && name !== 'שבת' && name !== 'סוכה' && QUOTING.test(before));
+        return cited ? { he: name, fr: TRACTATES[name], yerushalmi: yerushalmi } : null;
+    }
+
+    // La fiche d'un traité, au même format que celles de la liste de secours.
+    function tractateCard(t) {
+        return { id: 't' + t.he, common: true, michna: true, he: t.he, forms: [t.he], tr: t.fr, pos: 'nom d’un traité',
+            fr: ['traité ' + t.fr + (t.yerushalmi ? ' du Talmud de Jérusalem' : '')], note: 'Ici, le mot désigne le traité, cité par son nom.', root: null, level: 0 };
+    }
+
+    return { tractateOf: tractateOf, tractateCard: tractateCard, lookup: lookup, keyOf: keyOf, numberOf: numberOf, ENTRIES: ENTRIES };
 });

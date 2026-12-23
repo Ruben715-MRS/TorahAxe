@@ -1061,7 +1061,27 @@ function talmudWordAtPoint(x, y) {
     const range = document.createRange();
     range.setStart(caret.node, hit.start);
     range.setEnd(caret.node, hit.end);
-    return { word: talmudVocalWord(hit.word, parent, range), range };
+    return Object.assign({ word: talmudVocalWord(hit.word, parent, range), range }, talmudWordContext(parent, range));
+}
+
+// Les deux mots d'avant et les deux d'après le mot touché ({ prev, next }) : ils disent si « ברכות » est un traité (TalmudFallback.tractateOf).
+// Sur la page de Vilna, chaque mot a son élément et la suite continue à la ligne suivante du même texte.
+function talmudWordContext(parent, range) {
+    const own = parent.closest('.talmud-xw');
+    if (own) {
+        const stream = Array.from(own.closest('.talmud-xl').classList).find(c => /^talmud-xl-/.test(c));
+        const all = Array.from(own.closest('.talmud-xl').parentElement.querySelectorAll('.' + stream + ' .talmud-xw'));
+        const i = all.indexOf(own);
+        return { prev: all.slice(Math.max(0, i - 2), i).map(e => e.textContent), next: all.slice(i + 1, i + 3).map(e => e.textContent) };
+    }
+    const host = parent.closest('.talmud-seg, .talmud-comm, .talmud-xl');
+    const before = document.createRange(), after = document.createRange();
+    before.setStart(host, 0);
+    before.setEnd(range.startContainer, range.startOffset);
+    after.setStart(range.endContainer, range.endOffset);
+    after.setEnd(host, host.childNodes.length);
+    const words = r => r.toString().split(/[\s\u05BE]+/).filter(w => /[א-ת]/.test(w));
+    return { prev: words(before).slice(-2), next: words(after).slice(0, 2) };
 }
 
 // Le mot touché avec ses voyelles, même quand la page ne les montre pas : sans elles, אֶת et אַתְּ se confondent.
@@ -1108,7 +1128,7 @@ function talmudTextClick(ev) {
     if (selection && String(selection).length) return;   // une sélection de texte en cours : on ne l'interrompt pas
     lookupUnmarkWord();   // d'abord retirer la marque du mot précédent : le texte retrouve ses nœuds d'origine avant qu'on cherche le mot touché
     const hit = talmudWordAtPoint(ev.clientX, ev.clientY);
-    if (hit) talmudLookupOpen(hit.word, hit.range);
+    if (hit) talmudLookupOpen(hit.word, hit.range, hit);
 }
 
 function talmudLookupCard(entry) {
@@ -1196,11 +1216,15 @@ function talmudLookupCards(word) {
 }
 
 // Ouvre la fiche du mot touché en bas de l'écran. Tout ce qui s'affiche passe par textContent.
-function talmudLookupOpen(word, range) {
+function talmudLookupOpen(word, range, context) {
     if (typeof GemaraCore === 'undefined' || typeof LexiconCore === 'undefined') return;
     // Un mot sans voyelles : ses lectures les plus fréquentes, chacune avec sa fiche (שמש : le soleil d'abord).
     const readings = typeof TalmudLecturesData !== 'undefined' ? TalmudCore.readingsOf(TalmudLecturesData.TEXT, word) : [];
-    const results = (readings.length ? readings : [word]).map(talmudLookupCards).filter(Boolean);
+    // Un traité cité par son nom (« בברכות ירושלמי ») : sa fiche seule, à la place du sens du mot.
+    const tractate = context && typeof TalmudFallback !== 'undefined' ? TalmudFallback.tractateOf(word, context.prev, context.next) : null;
+    const results = tractate
+        ? [{ nodes: [readerLookupCard(TalmudFallback.tractateCard(tractate), null)], main: word, abbr: false, hebrew: '', none: false }]
+        : (readings.length ? readings : [word]).map(talmudLookupCards).filter(Boolean);
     if (!results.length) return;
     results.sort((a, b) => a.none - b.none);   // une lecture inconnue ne passe pas avant une lecture qui a une fiche
     const first = results[0];

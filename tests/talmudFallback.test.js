@@ -34,6 +34,15 @@ test('des lettres en forme de nombre, et rien pour une suite inconnue', () => {
     assert.strictEqual(F.lookup('גגגגג'), null);
 });
 
+test('un traité cité par son nom est reconnu d’après les mots voisins, et seulement alors', () => {
+    assert.strictEqual(F.tractateOf('בברכות', ['בבריי\''], ['ירושלמי.']).yerushalmi, true);
+    assert.strictEqual(F.tractateOf('דשבת', ['בפ"ק'], []).fr, 'Chabbat');
+    assert.strictEqual(F.tractateOf('ברכות', [], ['דף', 'ה.']).yerushalmi, false);
+    assert.strictEqual(F.tractateOf('בברכות', ['כדאמרינן'], []).fr, 'Berakhot');
+    assert.strictEqual(F.tractateOf('ברכות', ['שתי'], ['לפניה']), null);
+    assert.strictEqual(F.tractateOf('בשבת', ['דאמרינן'], []), null);
+});
+
 test('une forme de la Bible est annoncée comme telle', () => {
     const r = F.lookup('לשונו');
     assert.ok(r.bible);
