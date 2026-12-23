@@ -39,7 +39,14 @@ function refLinkTextNode(node) {
     if (!allowed) return;
     const frag = document.createDocumentFragment();
     (allowed === 'law' ? appendLawLinks : appendLinkedText)(frag, text, refLinkScreenOf(node));
-    if (frag.querySelector('button')) node.parentNode.replaceChild(frag, node);
+    if (!frag.querySelector('button')) return;
+    // Dans un bloc en colonne ou en grille (un encadré de résultat), chaque morceau deviendrait une ligne à part (la parenthèse ouvrante, le lien, la parenthèse fermante) : on garde la phrase d'un seul tenant.
+    let out = frag;
+    if (/flex|grid/.test(getComputedStyle(node.parentNode).display)) {
+        out = document.createElement('span');
+        out.appendChild(frag);
+    }
+    node.parentNode.replaceChild(out, node);
 }
 
 function refLinkScan(root) {
