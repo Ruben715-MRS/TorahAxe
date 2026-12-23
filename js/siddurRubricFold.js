@@ -133,7 +133,7 @@
         const hit = TITLES.find(p => p[0].test(plain));
         return !hit ? null : hit[2] ? hit[1] : 'Halakha\u00a0: ' + hit[1];
     }
-    // `prefix` : « Halakha : » dans une autre langue (le texte est alors une traduction : pas de titre écrit à la main).
+    // `prefix` : « Halakha : » dans une autre langue (le texte est alors une traduction : pas de titre écrit à la main).
     function title(text, prefix) {
         const s = clean(text);
         const own = prefix ? null : ownTitle(text);

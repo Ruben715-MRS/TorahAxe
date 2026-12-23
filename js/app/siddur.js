@@ -512,7 +512,7 @@ function sdCurrentService(prayerBase) {
     return svc;
 }
 
-// « Chaharit de Roch 'Hodech » : l'office et le jour, dans l'ordre de la langue ; et le même nom sur plusieurs lignes (« Chaharit de » / « Roch 'Hodech »).
+// « Chaharit de Roch 'Hodech » : l'office et le jour, dans l'ordre de la langue ; et le même nom sur plusieurs lignes (« Chaharit de » / « Roch 'Hodech »).
 function sdNthDay(n) { return tx(n === 1 ? '1er jour' : '{n}e jour', { n: n }); }
 function sdOf(office, day) { return tx('{office} de\u00a0{day}', { office: office, day: sdT(day) }); }
 function sdOfLines(base, days) {
@@ -1809,7 +1809,7 @@ function sdGuestHe(st) {
         + x.hail + '. ' + x.nekh + ' מֻצְלָחִים וּקְרוֹבִים לָעִיר. וְאַל יִזְדַּקֵּק ' + x.lif + ' וְלֹא לְפָנֵינוּ שׁוּם דְּבַר חֵטְא וְהִרְהוּר עָוֹן. '
         + x.sas + ' כָּל הַיָּמִים בְּעֹשֶׁר וְכָבוֹד מֵעַתָּה וְעַד עוֹלָם. ' + x.bosh + '. אָמֵן כֵּן יְהִי רָצוֹן:';
 }
-// La même bénédiction en anglais, d'après l'hébreu : « May the Merciful One bless … ».
+// La même bénédiction en anglais, d'après l'hébreu : « May the Merciful One bless … ».
 function sdGuestEn(st) {
     const x = { m: ['the master of this house and of this meal', 'him', 'his children', 'his wife', 'his', 'he'], f: ['the mistress of this house and of this meal', 'her', 'her children', 'her husband', 'hers', 'she'],
         c: ['the master and the mistress of this house, the hosts of this meal', 'them', 'their children', '', 'theirs', 'they'] }[st.who];
@@ -3116,7 +3116,7 @@ function sdSplitRubricFr(he) {
 }
 // Une consigne vocalisée seule dans son segment (« וְטוֹעֲמִים הַכּוֹס וְאַחַר־כָּךְ אוֹמְרִים: ») : courte, elle finit par « il dit / ils disent ».
 const sdVocalizedRubric = s => { const b = SiddurCore.stripNiqqud(s).replace(/\s+/g, ' ').trim(); return b.length <= 90 && /(?:^|\s)(?:ו?אומר|ו?אומרים|יאמר)\s*:?$/.test(b); };
-// Quelques textes hébreux portent une consigne en français entre parenthèses (« (les femmes disent) ») : elle seule change de langue.
+// Quelques textes hébreux portent une consigne en français entre parenthèses (« (les femmes disent) ») : elle seule change de langue.
 const sdMixedText = v => UI_LANG === LanguageCore.BASE || !/[a-z]{3}/.test(v) ? v : v.replace(/[A-Za-zÀ-ÿ][^\u0590-\u05FF()]*[A-Za-zÀ-ÿ]/g, m => sdT(m));
 function sdTextNode(v) {
     const n = document.createTextNode(sdMixedText(sdText(v)));

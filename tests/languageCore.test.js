@@ -44,13 +44,25 @@ test('i18n.js : en anglais, les textes traduits remplacent le français, les aut
     assert.strictEqual(e.uiLocale(), 'en-US');
 });
 
+// Les textes du Siddour sont traduits par `sdT` à l'affichage : ils sont écrits dans js/app/siddur.js et js/siddur*.js, ou dans les fichiers de data/siddur (titres, notes).
+function siddurTexts() {
+    const code = ['js/app/siddur.js', ...fs.readdirSync(path.join(ROOT, 'js')).filter(f => /^siddur.*\.js$/.test(f)).map(f => 'js/' + f)].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')
+        .replace(/\\u([0-9a-fA-F]{4})/g, (all, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\n/g, '\n').replace(/\\(['"])/g, '$1'));
+    const data = [], walk = v => { if (typeof v === 'string') data.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
+    const files = dir => fs.readdirSync(dir, { withFileTypes: true }).forEach(e => { const f = path.join(dir, e.name); if (e.isDirectory()) files(f); else if (e.name.endsWith('.json')) walk(JSON.parse(fs.readFileSync(f, 'utf8'))); });
+    files(path.join(ROOT, 'data/siddur'));
+    ['siddurHalakhaData', 'siddurHalakhaMore'].forEach(m => walk(require('../js/' + m + '.js')));      // leurs titres et leurs sources sont assemblés à la lecture
+    data.push('Pendant les dix jours de pénitence, selon l\'usage');      // assemblé dans js/app/siddur.js
+    return code.concat(data).join('\n');
+}
+
 test('ui/<langue>.js : chaque clé et chaque phrase existe en français, avec les mêmes paramètres', () => {
-    const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = I.phrases();
+    const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = I.phrases(), siddur = siddurTexts();
     const holes = s => [...s.matchAll(/\{(\w+)(?::ord)?\}/g)].map(m => m[1]).sort();
     L.LANGUAGES.filter(l => l.id !== L.BASE).forEach(l => {
         const pack = I.loadPack(l.id), strings = I.flatten(pack.strings, '', {});
         Object.keys(strings).forEach(k => { assert.ok(k in base, l.id + ' : clé inconnue ' + k); assert.deepStrictEqual([...new Set(holes(strings[k]))], [...new Set(holes(base[k]))], k); });
-        Object.keys(pack.phrases).forEach(p => { assert.ok(known.has(p) || html.includes(p), l.id + ' : phrase disparue du code « ' + p + ' »'); assert.deepStrictEqual([...new Set(holes(pack.phrases[p]))], [...new Set(holes(p))], p); });
+        Object.keys(pack.phrases).forEach(p => { assert.ok(known.has(p) || html.includes(p) || siddur.includes(p.replace(/^Halakha\s:\s/, '')), l.id + ' : phrase disparue du code « ' + p + ' »'); assert.deepStrictEqual([...new Set(holes(pack.phrases[p]))], [...new Set(holes(p))], p); });
     });
 });
 
