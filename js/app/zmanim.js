@@ -1988,11 +1988,11 @@ function zmRemSelect(parent, id, labelText, options, current, onChange) {
 function zmReminders(body) {
     if (!zmRem) zmRemLoad();
     const R = ZmanimReminderCore;
-    body.appendChild(zmEl('h3', 'home-section-title', t('tools.zm_rem_title')));
+    const heading = body.appendChild(zmEl('h3', 'home-section-title', t('tools.zm_rem_title')));
     const details = zmEl('div', 'zm-set-card zm-rem');
     details.id = 'zm-rem';
     const native = typeof TorahAxeNotifications !== 'undefined' && TorahAxeNotifications.isSupported && TorahAxeNotifications.isSupported();
-    details.appendChild(zmEl('p', 'tool-small', t(native ? 'tools.zm_rem_note' : 'tools.zm_rem_note_web')));
+    uiHelp(heading, t(native ? 'tools.zm_rem_note' : 'tools.zm_rem_note_web'));
 
     // L'interrupteur général, et dans l'app iPhone le rappel d'essai, dans une même liste.
     const top = uiList();
@@ -2069,8 +2069,7 @@ function zmReminders(body) {
         zmRem.levana.on ? (zmRem.levana.every ? 'every' : 'ends') : 'off', v => { zmRem.levana.on = v !== 'off'; zmRem.levana.every = v !== 'ends'; });
 
     // Rappels personnalisés : les jours de la semaine, puis chaque horaire avec son décalage
-    details.appendChild(zmEl('h3', 'tool-h', t('tools.zm_rem_custom_title')));
-    details.appendChild(zmEl('p', 'tool-small', t('tools.zm_rem_custom_note')));
+    uiHelp(details.appendChild(zmEl('h3', 'tool-h', t('tools.zm_rem_custom_title'))), t('tools.zm_rem_custom_note'));
     const days = zmEl('div', 'ui-days zm-rem-days');
     days.setAttribute('role', 'group');
     days.setAttribute('aria-label', t('tools.zm_rem_days'));
@@ -2119,15 +2118,13 @@ function zmProfileField(parent) {
         }
     }));
     parent.appendChild(list);
-    parent.appendChild(uiListFoot(t('tools.zm_profile_note')));
 }
 
 // Les opinions de calcul : une ligne par opinion, la valeur choisie à droite (js/app/ui-rows.js).
 function zmOptions(body) {
-    body.appendChild(zmEl('h3', 'home-section-title', t('tools.zm_opts_title')));
+    uiHelp(body.appendChild(zmEl('h3', 'home-section-title', t('tools.zm_opts_title'))), [t('tools.zm_opts_note'), t('tools.zm_profile_note')]);
     const details = zmEl('div', 'zm-set-card');
     details.id = 'zm-options';
-    details.appendChild(zmEl('p', 'tool-small', t('tools.zm_opts_note')));
     zmProfileField(details);
     const list = uiList();
     ZM_SETTINGS.forEach(([key, values]) => {
