@@ -20,3 +20,15 @@ test('Téhilim : on commence par la lecture, sauf si l\'on a choisi l\'introduct
     assert.strictEqual(view('{"start":"intro"}').start, 'intro');
     assert.ok(/function openTehilim[\s\S]*?tehilimShow\(tehilimView\(\)\.start\)/.test(src));
 });
+
+test('Téhilim : téamim affichés par défaut ; masqués, les voyelles, le maqaf et le sof passouk restent', () => {
+    assert.strictEqual(view(null).taam, true);
+    assert.strictEqual(view('{"num":false}').taam, true);
+    assert.strictEqual(view('{"taam":false}').taam, false);
+    const from = src.indexOf('function tehilimShownHe');
+    const fn = src.slice(from, src.indexOf('\n}', from) + 2);
+    const shown = taam => new Function('tehilimView', fn + 'return tehilimShownHe;')(() => ({ taam: taam }));
+    const verse = 'טָבַ\u05A5עְתִּי \u05C0 בִּיוֵ\u05A3ן עַל\u05BEשׁוֹשַׁנִּ\u0596ים לְדָוִ\u05BDד\u05C3';
+    assert.strictEqual(shown(true)(verse), verse);
+    assert.strictEqual(shown(false)(verse), 'טָבַעְתִּי בִּיוֵן עַל\u05BEשׁוֹשַׁנִּים לְדָוִד\u05C3');
+});

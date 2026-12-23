@@ -93,7 +93,7 @@ function tehilimGoIntent(id) {
 function tehilimBack() { sdCloseSheet(); gamesBackTo(tehilimReturn); }
 
 // --- Réglages d'affichage (propres à cet écran) ------------------------------------------------------------------
-// Par défaut : hébreu seul (Phonétique et Traduction éteintes), texte continu, versets numérotés (`num`), ouverture sur la lecture (`start`).
+// Par défaut : hébreu seul (Phonétique et Traduction éteintes), avec les téamim (`taam`), texte continu, versets numérotés (`num`), ouverture sur la lecture (`start`).
 const TEHILIM_VIEW_KEY = 'tehilimView';
 // La taille de l'hébreu, en px (le reste du texte suit) ; 21 par défaut.
 const TEHILIM_SIZES = [18, 21, 24, 28, 32, 37];
@@ -102,10 +102,10 @@ function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
+            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, taam: v.taam !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { tr: false, fr: false, int: false, num: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
+    return { tr: false, fr: false, int: false, num: true, taam: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
@@ -203,6 +203,7 @@ function tehilimFillDisplay(box) {
     });
     size.appendChild(sizes);
     box.appendChild(size);
+    box.appendChild(sdSwitch(t('tehilim.view_taam'), v.taam, () => tehilimToggle('taam')));
     box.appendChild(sdSwitch(t('hanouka.view_tr'), v.tr, () => tehilimToggle('tr')));
     box.appendChild(sdSwitch(t('hanouka.view_fr'), v.fr, () => tehilimToggle('fr')));
     box.appendChild(sdSwitch(t('tehilim.view_int'), v.int, () => { tehilimToggle('int'); note.hidden = !tehilimView().int; }));
@@ -215,7 +216,7 @@ function tehilimFillDisplay(box) {
     if (v.layout === 'text') box.appendChild(sdSwitch(t('tehilim.view_num'), v.num, () => tehilimToggle('num')));
     // « Tout afficher » / « Tout masquer » : les interrupteurs ci-dessus (les numéros seulement quand leur ligne est proposée).
     const setAll = on => {
-        ['tr', 'fr', 'int'].concat(v.layout === 'text' ? ['num'] : []).forEach(key => { if (!!tehilimView()[key] !== on) tehilimToggle(key); });
+        ['taam', 'tr', 'fr', 'int'].concat(v.layout === 'text' ? ['num'] : []).forEach(key => { if (!!tehilimView()[key] !== on) tehilimToggle(key); });
         redraw();
     };
     box.appendChild(uiShowHideButtons(() => setAll(true), () => setAll(false)));
@@ -386,11 +387,17 @@ function tehilimRender() {
     });
 }
 
+// L'hébreu à l'écran, sans les téamim si on les a masqués : les voyelles, le maqaf et le sof passouk restent ; le méteg et la barre du paseq
+// partent avec les accents. La phonétique, elle, se calcule toujours sur le texte complet.
+function tehilimShownHe(he) {
+    return tehilimView().taam ? he : he.replace(/[\u0591-\u05AF\u05BD]|\s*\u05C0/g, '');
+}
+
 // Un bloc « hébreu, phonétique, français » (même ordre que Hanouka ; la présentation, elle, est celle de la maquette).
 function tehilimVerseBlock(parent, he, fr) {
     const box = tehilimEl('div', 'teh-verse');
     if (he) {
-        const h = tehilimEl('p', 'teh-he', he);
+        const h = tehilimEl('p', 'teh-he', tehilimShownHe(he));
         h.lang = 'he';
         h.dir = 'rtl';
         box.appendChild(h);
@@ -458,7 +465,7 @@ function tehilimRenderReading() {
         verses.forEach((txt, i) => {
             if (i > 0) hp.appendChild(document.createTextNode(' '));
             if (v.num) hp.append(tehilimEl('span', 'teh-vnum', String(from + i)), ' ');
-            hp.appendChild(document.createTextNode(txt));
+            hp.appendChild(document.createTextNode(tehilimShownHe(txt)));
         });
         box.appendChild(hp);
         if (typeof TranslitCore !== 'undefined') {
