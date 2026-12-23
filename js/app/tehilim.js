@@ -212,11 +212,10 @@ function tehilimFillDisplay(box) {
     note.hidden = !v.int;
     box.appendChild(note);
     segment('tehilim.layout_label', [['text', 'tehilim.layout_text'], ['verses', 'tehilim.layout_verses']], v.layout, tehilimSetLayout);
-    // Les numéros n'existent que dans le texte continu : « Verset par verset » n'en a pas besoin.
-    if (v.layout === 'text') box.appendChild(sdSwitch(t('tehilim.view_num'), v.num, () => tehilimToggle('num')));
-    // « Tout afficher » / « Tout masquer » : les interrupteurs ci-dessus (les numéros seulement quand leur ligne est proposée).
+    box.appendChild(sdSwitch(t('tehilim.view_num'), v.num, () => tehilimToggle('num')));
+    // « Tout afficher » / « Tout masquer » : les interrupteurs ci-dessus.
     const setAll = on => {
-        ['taam', 'tr', 'fr', 'int'].concat(v.layout === 'text' ? ['num'] : []).forEach(key => { if (!!tehilimView()[key] !== on) tehilimToggle(key); });
+        ['taam', 'tr', 'fr', 'int', 'num'].forEach(key => { if (!!tehilimView()[key] !== on) tehilimToggle(key); });
         redraw();
     };
     box.appendChild(uiShowHideButtons(() => setAll(true), () => setAll(false)));
@@ -395,10 +394,13 @@ function tehilimShownHe(he) {
 }
 
 // Un bloc « hébreu, phonétique, français » (même ordre que Hanouka ; la présentation, elle, est celle de la maquette).
-function tehilimVerseBlock(parent, he, fr) {
+// `num` (facultatif) : le numéro du verset, devant l'hébreu.
+function tehilimVerseBlock(parent, he, fr, num) {
     const box = tehilimEl('div', 'teh-verse');
     if (he) {
-        const h = tehilimEl('p', 'teh-he', tehilimShownHe(he));
+        const h = tehilimEl('p', 'teh-he');
+        if (num) h.append(tehilimEl('span', 'teh-vnum', String(num)), ' ');
+        h.append(tehilimShownHe(he));
         h.lang = 'he';
         h.dir = 'rtl';
         box.appendChild(h);
@@ -477,7 +479,7 @@ function tehilimRenderReading() {
         const fp = tehilimEl('p', 'teh-fr teh-flow', frs.join(' '));
         box.appendChild(fp);
     } else {
-        verses.forEach((txt, i) => tehilimVerseBlock(box, txt, frs[i] || ''));
+        verses.forEach((txt, i) => tehilimVerseBlock(box, txt, frs[i] || '', v.num ? from + i : 0));
     }
 }
 

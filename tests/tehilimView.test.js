@@ -13,6 +13,9 @@ test('Téhilim : numéros affichés par défaut, même avec des réglages enregi
     assert.strictEqual(view('{"tr":true,"layout":"text"}').num, true);
     assert.strictEqual(view('{"num":false}').num, false);
     assert.ok(/if \(v\.num\) hp\.append\(tehilimEl\('span', 'teh-vnum'/.test(src));
+    // Verset par verset aussi : le numéro suit le même réglage, et l'interrupteur est proposé dans les deux mises en page.
+    assert.ok(/tehilimVerseBlock\(box, txt, frs\[i\] \|\| '', v\.num \? from \+ i : 0\)/.test(src));
+    assert.ok(!/layout === 'text'\) box\.appendChild/.test(src));
 });
 
 test('Téhilim : on commence par la lecture, sauf si l\'on a choisi l\'introduction', () => {
