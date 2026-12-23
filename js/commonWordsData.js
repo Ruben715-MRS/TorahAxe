@@ -35,6 +35,73 @@
 לְשַׁמְּרָהּ|lechamerah|verbe|la garder, la conserver
 דֶּשֶׁא|dèchè|nom|herbe, verdure
 שׁוּם|choum|mot|quelque, aucun / au titre de / ail
+בָּאִין|baïn|verbe|ils viennent
+שׁוּב|chouv|adverbe|de nouveau, encore / (ne…) plus
+מִלְּתָא|milta|nom|chose, parole, propos (araméen)
+הַמִּשְׁנָה|hamichna|nom|la Michna
+הַמַּקְשֶׁה|hamakchè|nom|celui qui objecte
+צִוָּה|tsiva|verbe|il a ordonné
+מְפָרְשִׁים|mefarchim|nom ou verbe|les commentateurs / ils expliquent
+שְׁבוּעַיִם|chevouaïm|nom|deux semaines
+רְחוֹקִים|rehokim|adjectif|éloignés, lointains
+מִשְׁתְּרֵי|michterè|verbe|il devient permis (araméen)
+לִבְעוֹל|livol|verbe|avoir des relations (avec sa femme)
+הַכְרָעָה|hakhraa|nom|décision, ce qui fait pencher la balance
+בֶּעָרוּךְ|béaroukh|nom|dans le Aroukh (le dictionnaire talmudique de Rabbi Nathan)
+וּבֶעָרוּךְ|ouvéaroukh|nom|et dans le Aroukh (le dictionnaire talmudique de Rabbi Nathan)
+מַתְמֵהַּ|matmèah|verbe|il s’étonne
+סְפִירָה|sefira|nom|compte, décompte
+בְּסִפְרֵי בְּסִיפְרֵי|bessifrè|nom|dans le Sifré (midrach) / dans les livres de
+עַבְדוּת|avdout|nom|servitude, statut d’esclave
+שִׁיעְבּוּד|chiboud|nom|hypothèque sur les biens / asservissement
+הַלְוָאָתוֹ|halvaato|nom|son prêt, sa créance
+מְהַנֵּה|mehanè|verbe|il fait profiter
+קְשָׁרִים|kecharim|nom|des nœuds
+כַּפָּרָתוֹ|kaparato|nom|son expiation
+נְפָרֵשׁ|nefarèch|verbe|nous expliquerons
+מְפָרְשִׁינַן|mefarchinan|verbe|nous expliquons (araméen)
+פָּרֵישִׁית|parèchit|verbe|j’ai expliqué (araméen)
+כִּדְפָרֵישִׁית|kidfarèchit|expression|comme je l’ai expliqué (araméen)
+דְּפָרֵישִׁית|defarèchit|expression|ce que j’ai expliqué (araméen)
+שֶׁאֲפָרֵשׁ|chéafarèch|verbe|que je vais expliquer
+בְּשִׁלְהֵי|bechilhè|préposition|à la fin de
+לְהוֹלִיךְ|leholikh|verbe|emmener, porter
+מַלְבּוּשׁ|malbouch|nom|vêtement
+חֲשִׁיבוּת|hachivout|nom|importance
+אַחֲזָקָה|ahazaka|expression|sur la présomption (araméen)
+גְּדִילִים|guedilim|nom|franges torsadées (des tsitsit)
+מְרוּבָּע|merouba|adjectif|carré
+לְכוּ|lekhou|verbe|allez !
+לִמְדּוֹד|limdod|verbe|mesurer
+חֲשָׁשָׁא|hachacha|nom|crainte, soupçon (araméen)
+חָשְׁבִינַן|hachvinan|verbe|nous considérons, nous comptons (araméen)
+מְדַמֶּה|medamè|verbe|il compare / il s’imagine
+מְפוֹרֶשֶׁת|mefourèchet|adjectif|explicite, expliquée
+צְרִיכוּתָא|tsrikhouta|nom|la nécessité (des deux cas) (araméen)
+נִיכֶּרֶת|nikèret|verbe|elle est visible, elle se reconnaît
+דְּקָלִים|dekalim|nom|palmiers
+שְׁלֵימִים|chelèmim|adjectif|entiers, complets
+הַתַּעֲרוֹבוֹת|hataarovot|nom|les mélanges
+מְמַעֲטִינַן|memaatinan|verbe|nous excluons (araméen)
+הֲבָאַת|havaat|nom|le fait d’apporter
+לְהַלֵּךְ|lehalèkh|verbe|marcher
+לִפְרוֹעַ|lifroa|verbe|rembourser / découvrir (les cheveux)
+בְּהָאִשָּׁה|behaïcha|expression|au chapitre « Haïcha » (la femme)
+טוֹפֵחַ|tofèah|adjectif|mouillé au point de mouiller ce qu’on y pose
+שְׁמִיעָה|chemia|nom|audition, le fait d’entendre
+דּוֹחַק|dohak|nom|explication forcée / gêne, difficulté
+חִדּוּשׁ|hidouch|nom|nouveauté, enseignement inattendu
+צֵירוּף|tsèrouf|nom|association, fait de réunir
+צִוָּהוּ|tsivahou|verbe|il le lui a ordonné
+דְּגָרְסִי|degarsi|expression|qui lisent (ainsi le texte)
+גָּרְסִי|garsi|verbe|ils lisent (ainsi le texte)
+לְפָרוֹשֵׁי|lefaroché|verbe|expliquer, préciser (araméen)
+פֵּירוּשׁוֹ|pèroucho|nom|son explication, son sens
+מַסִּיק|massik|verbe|il conclut (araméen)
+כְּמִין|kemin|préposition|comme une sorte de, en forme de
+בְּמֵת|bemèt|expression|au contact d’un mort
+כּוֹפֵר|kofèr|verbe|il nie
+מִשְׁתְּמַע|michtema|verbe|on comprend, il s’entend (araméen)
 # --- Prépositions, particules, mots de liaison
 אֶת אֵת|èt|particule|(annonce le complément d’objet)|Ne se traduit pas en français : « קוֹרִין אֶת שְׁמַע », on récite le Chéma.
 אַתְּ|at|pronom|toi, tu|En araméen, pour un homme ou une femme ; en hébreu, pour une femme.
