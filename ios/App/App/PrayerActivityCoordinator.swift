@@ -21,7 +21,7 @@ final class PrayerActivityCoordinator {
         let place: Place?
         let tefilot: [Prayer]?
 
-        func upcoming(at now: Date) -> [PrayerActivityAttributes] {
+        func upcoming(at now: Date, minutes: Int) -> [PrayerActivityAttributes] {
             guard let place, let tz = TimeZone(identifier: place.tz) else { return [] }
             var calendar = Calendar(identifier: .gregorian)
             calendar.timeZone = tz
@@ -32,7 +32,7 @@ final class PrayerActivityCoordinator {
                 let day = calendar.dateComponents([.year, .month, .day], from: start)
                 let id = "\(prayer.key)-\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)"
                 return PrayerActivityAttributes(prayerID: id, name: prayer.name, start: start, deadline: end,
-                                                deadlineLabel: prayer.endTime)
+                                                deadlineLabel: prayer.endTime, minutes: minutes)
             }.sorted { $0.countdownStart < $1.countdownStart }
         }
     }
@@ -47,9 +47,9 @@ final class PrayerActivityCoordinator {
         return false
     }
 
-    var status: [String: Bool] {
+    var status: [String: Any] {
         ["supported": supported, "authorized": ActivityAuthorizationInfo().areActivitiesEnabled,
-         "enabled": PrayerActivityPreferences.enabled]
+         "enabled": PrayerActivityPreferences.enabled, "minutes": PrayerActivityPreferences.minutes]
     }
 
     static func registerBackgroundRefresh() {
@@ -62,8 +62,10 @@ final class PrayerActivityCoordinator {
         }
     }
 
-    func setEnabled(_ enabled: Bool) async {
-        PrayerActivityPreferences.enabled = enabled && supported
+    // Un réglage non fourni reste tel quel.
+    func configure(enabled: Bool?, minutes: Int?) async {
+        if let enabled { PrayerActivityPreferences.enabled = enabled && supported }
+        if let minutes { PrayerActivityPreferences.minutes = minutes }
         PrayerActivityPreferences.reset()
         await refresh()
     }
@@ -112,7 +114,7 @@ final class PrayerActivityCoordinator {
         }
 
         let hidden = PrayerActivityPreferences.hidden(at: now)
-        let upcoming = Array((readSchedule()?.upcoming(at: now) ?? []).prefix(6))
+        let upcoming = Array((readSchedule()?.upcoming(at: now, minutes: PrayerActivityPreferences.minutes) ?? []).prefix(6))
         let desired = Dictionary(upcoming.map { ($0.prayerID, $0) }, uniquingKeysWith: { first, _ in first })
         var retained = Set<String>()
 
@@ -121,7 +123,8 @@ final class PrayerActivityCoordinator {
             let id = old.prayerID
             if activity.activityState == .dismissed || activity.activityState == .ended { continue }
             guard let next = desired[id], hidden[id] == nil, !retained.contains(id),
-                  next.start == old.start, next.deadline == old.deadline, next.deadlineLabel == old.deadlineLabel else {
+                  next.start == old.start, next.deadline == old.deadline, next.deadlineLabel == old.deadlineLabel,
+                  next.countdownStart == old.countdownStart else {
                 await activity.end(nil, dismissalPolicy: .immediate)
                 if hidden[id] == nil && !retained.contains(id) { known.removeValue(forKey: id) }
                 continue

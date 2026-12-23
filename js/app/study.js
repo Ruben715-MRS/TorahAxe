@@ -69,10 +69,8 @@ function stRender(body) {
         b.onclick = () => studySetOn(value);
         seg.appendChild(b);
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('study.setting_note');
-    group.append(label, seg, note);
+    group.append(label, seg);
+    uiHelp(label, t('study.setting_note'));
     body.appendChild(group);
     stStreakRender(body);
 }
@@ -99,10 +97,8 @@ function stStreakRender(body) {
         b.onclick = () => progressSetStreakShown(value);
         seg.appendChild(b);
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('study.streak_note');
-    group.append(label, seg, note);
+    group.append(label, seg);
+    uiHelp(label, t('study.streak_note'));
     body.appendChild(group);
 }
 

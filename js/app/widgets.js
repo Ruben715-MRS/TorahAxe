@@ -98,15 +98,30 @@ function widgetThemeRender(body) {
         b.onclick = () => widgetThemeSet(value);
         seg.appendChild(b);
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('widgets.theme_note');
-    group.append(label, seg, note);
+    group.append(label, seg);
+    uiHelp(label, t('widgets.theme_note'));
     body.appendChild(group);
-    widgetPrayerActivitiesRender(body);
 }
 
-// Réglage natif : l'arrêt annule immédiatement les activités programmées, même sans recalcul des Zmanim.
+// L'aperçu de l'alerte, à l'image de la carte de l'écran verrouillé (ios/App/TorahAxeWidgets/PrayerActivityWidget.swift).
+function prayerActivityPreview() {
+    const box = uiNode('figure', 'pa-preview');
+    box.appendChild(uiNode('figcaption', '', t('widgets.prayer_activity_preview')));
+    const card = uiNode('div', 'pa-card');
+    card.setAttribute('aria-hidden', 'true');
+    const top = uiNode('div', 'pa-line');
+    top.append(uiNode('span', 'pa-app', 'TorahAxe'), uiNode('span', 'pa-done', '✓ ' + t('widgets.prayer_activity_done')));
+    const main = uiNode('div', 'pa-line');
+    const text = uiNode('span', 'pa-text');
+    text.append(uiNode('strong', '', t('widgets.prayer_activity_sample_name')), uiNode('span', '', t('widgets.prayer_activity_sample_end')));
+    const time = uiNode('span', 'pa-time');
+    main.append(text, time);
+    card.append(top, main, uiNode('div', 'pa-bar'));
+    box.appendChild(card);
+    return { box: box, time: time };
+}
+
+// Réglages › Lieu et rappels. Réglage natif : l'arrêt annule immédiatement les activités programmées, même sans recalcul des Zmanim.
 function widgetPrayerActivitiesRender(body) {
     const plugin = widgetPlugin();
     if (!plugin || typeof plugin.prayerActivitiesStatus !== 'function') return;
@@ -119,8 +134,48 @@ function widgetPrayerActivitiesRender(body) {
     seg.className = 'segmented';
     seg.setAttribute('role', 'group');
     seg.setAttribute('aria-label', label.textContent);
-    const note = document.createElement('p');
+    const note = document.createElement('p');   // seulement quand quelque chose empêche la fonction
     note.className = 'modal-desc';
+    note.setAttribute('role', 'status');
+    note.hidden = true;
+    const say = text => { note.textContent = text || ''; note.hidden = !text; };
+    const about = uiNode('p', '');
+    const preview = prayerActivityPreview();
+    const explain = minutes => {
+        const period = t(minutes === 60 ? 'widgets.prayer_activity_period_hour' : 'widgets.prayer_activity_period_minutes', { minutes });
+        about.textContent = t('widgets.prayer_activity_note', { period });
+        preview.time.textContent = minutes + ':00';
+    };
+    explain(60);
+    // La durée ne se choisit que quand les activités sont activées.
+    const durationBox = document.createElement('div');
+    durationBox.hidden = true;
+    const durationLabel = document.createElement('div');
+    durationLabel.className = 'settings-label';
+    durationLabel.style.marginTop = '14px';
+    durationLabel.textContent = t('widgets.prayer_activity_duration');
+    const durationSeg = document.createElement('div');
+    durationSeg.className = 'segmented';
+    durationSeg.setAttribute('role', 'group');
+    durationSeg.setAttribute('aria-label', durationLabel.textContent);
+    const durations = [15, 30, 45, 60];
+    const durationButtons = durations.map(minutes => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = t(minutes === 60 ? 'widgets.prayer_activity_hour' : 'widgets.prayer_activity_minutes', { minutes });
+        button.onclick = async () => {
+            durationButtons.forEach(b => { b.disabled = true; });
+            try {
+                update(await plugin.setPrayerActivities({ minutes }));
+            } catch (e) {
+                say(t('widgets.prayer_activity_error'));
+            }
+            durationButtons.forEach(b => { b.disabled = false; });
+        };
+        durationSeg.appendChild(button);
+        return button;
+    });
+    durationBox.append(durationLabel, durationSeg);
     const buttons = [false, true].map(enabled => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -132,7 +187,7 @@ function widgetPrayerActivitiesRender(body) {
                 update(await plugin.setPrayerActivities({ enabled }));
                 if (enabled) widgetsRefresh();
             } catch (e) {
-                note.textContent = t('widgets.prayer_activity_error');
+                say(t('widgets.prayer_activity_error'));
                 buttons.forEach(b => { b.disabled = false; });
             }
         };
@@ -141,7 +196,7 @@ function widgetPrayerActivitiesRender(body) {
     });
     function update(status) {
         if (!status || !status.supported) {
-            note.textContent = t('widgets.prayer_activity_unsupported');
+            say(t('widgets.prayer_activity_unsupported'));
             buttons.forEach(b => { b.disabled = true; });
             return;
         }
@@ -151,11 +206,20 @@ function widgetPrayerActivitiesRender(body) {
             b.setAttribute('aria-pressed', String(active));
             b.disabled = !!i && !status.authorized;
         });
-        note.textContent = t(status.authorized ? 'widgets.prayer_activity_note' : 'widgets.prayer_activity_permission');
+        const minutes = status.minutes || 60;
+        durationBox.hidden = !status.enabled || !status.authorized;
+        durationButtons.forEach((b, i) => {
+            const active = durations[i] === minutes;
+            b.className = active ? 'active' : '';
+            b.setAttribute('aria-pressed', String(active));
+        });
+        explain(minutes);
+        say(status.authorized ? '' : t('widgets.prayer_activity_permission'));
     }
-    group.append(label, seg, note);
+    group.append(label, seg, durationBox, note);
+    uiHelp(label, [about, t('widgets.prayer_activity_limits'), preview.box]);
     body.appendChild(group);
-    plugin.prayerActivitiesStatus().then(update).catch(() => { note.textContent = t('widgets.prayer_activity_error'); });
+    plugin.prayerActivitiesStatus().then(update).catch(() => { say(t('widgets.prayer_activity_error')); });
 }
 
 function widgetStudyOn(kind) {

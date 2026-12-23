@@ -4,7 +4,7 @@ const B = require('../scripts/build_english.js'), T = require('../js/talmudCore.
 const DATA = path.join(__dirname, '..', 'data');
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const shape = rows => rows.map(r => r.length);
-const names = dir => fs.readdirSync(path.join(DATA, 'en', dir)).filter(f => f.endsWith('.json'));
+const names = dir => fs.readdirSync(path.join(DATA, 'en', dir)).filter(f => f.endsWith('.json') && !/^resume/.test(f));   // les résumés : tests/englishContents.test.js
 
 test('Tanakh : les 24 livres, un verset anglais par verset hébreu', () => {
     Object.keys(B.TANAKH).forEach(id => {

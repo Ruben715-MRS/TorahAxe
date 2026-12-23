@@ -120,17 +120,17 @@ function profileRender(body) {
     const g = profileChoices(t('welcome.settings_label'), [
         { id: 'm', label: t('welcome.gender_m') }, { id: 'f', label: t('welcome.gender_f') }, { id: 'none', label: t('welcome.gender_none') }
     ], cur, id => profileGenderSet(id === 'none' ? null : id));
-    g.appendChild(profileNode('p', 'modal-desc', t('welcome.settings_note')));
+    uiHelp(g.firstChild, t('welcome.settings_note'));
     body.appendChild(g);
     const dom = profileChoices(t('welcome.domicile_label'), [
         { id: 'diaspora', label: t('welcome.domicile_diaspora') }, { id: 'israel', label: t('welcome.domicile_israel') }, { id: 'none', label: t('welcome.domicile_none') }
     ], profileDomicile() || 'none', id => profileDomicileSet(id === 'none' ? null : id));
-    dom.appendChild(profileNode('p', 'modal-desc', t('welcome.domicile_settings_note')));
+    uiHelp(dom.firstChild, t('welcome.domicile_settings_note'));
     body.appendChild(dom);
     const jer = profileChoices(t('welcome.jerusalem_label'), [
         { id: 'no', label: t('welcome.jerusalem_no') }, { id: 'yes', label: t('welcome.jerusalem_yes') }
     ], profileJerusalem() ? 'yes' : 'no', id => profileJerusalemSet(id === 'yes'));
-    jer.appendChild(profileNode('p', 'modal-desc', t('welcome.jerusalem_note')));
+    uiHelp(jer.firstChild, t('welcome.jerusalem_note'));
     body.appendChild(jer);
 }
 

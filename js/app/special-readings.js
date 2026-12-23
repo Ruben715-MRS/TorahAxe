@@ -8,6 +8,7 @@
 // Les calculs (étiquettes, numéros de montées) sont dans js/specialReadingsCore.js (testé). Tout passe par textContent, jamais par du HTML.
 
 const SPR_SCREEN = 'screen-tool-readings';
+if (UI_LANG !== LanguageCore.BASE) SpecialReadingsCore.translate((uiPack() || {}).names, '; ', n => (n <= 3 ? [tx('Cohen'), tx('Lévi'), tx('Israël')][n - 1] : tx('{n:ord}', { n })));
 let sprData = null;          // data/torah/special-readings.json, une fois chargé
 let sprGroup = 'all';        // la période choisie dans les boutons du haut
 let sprSheetEl = null;       // la feuille ouverte
@@ -105,7 +106,7 @@ function sprRenderTabs() {
 const SPR_MERGED = {
     'souccot-hm': { fr: tx("Souccot, 'Hol HaMoèd"), he: 'חול המועד סוכות' },
     'pessah-hm': { fr: tx("Pessah, 'Hol HaMoèd"), he: 'חול המועד פסח' },
-    'hanouca': { fr: 'Hanouca', he: 'חנוכה' }
+    'hanouca': { fr: tx('Hanouca'), he: 'חנוכה' }
 };
 function sprMergeKey(item) {
     if (/^souccot-hm-\d/.test(item.id)) return 'souccot-hm';
@@ -313,7 +314,7 @@ function sprAliyotList(item, target, shabbat) {
     if (target.kind === 'extra') return [{ title: target.label, range: target.ranges[0] }];
     const block = item.torah[target.block];
     return C.aliyot(block, shabbat, C.baseOf(item, target.block, shabbat)).map(a => ({
-        title: block.lab || (a.n === 1 ? '1re' : a.n + 'e') + ' ' + t('tools.lect_aliyah') + (a.n <= 3 ? ' · ' + a.name : '') + (a.repeat ? ' ' + t('tools.lect_repeat') : ''),
+        title: block.lab || (UI_LANG !== LanguageCore.BASE ? tx('{n:ord}', { n: a.n }) : a.n === 1 ? '1re' : a.n + 'e') + ' ' + t('tools.lect_aliyah') + (a.n <= 3 ? ' · ' + a.name : '') + (a.repeat ? ' ' + t('tools.lect_repeat') : ''),
         range: a.range
     }));
 }

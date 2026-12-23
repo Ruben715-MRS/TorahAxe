@@ -86,6 +86,7 @@ function settingsShow(id) {
     const from = settingsCat;
     settingsCat = SETTINGS_CATS.some(c => c.id === id) ? id : '';
     // Quitter Mes données ferme la caméra, les codes affichés et la demande de confirmation.
+    if (from !== settingsCat) uiHelpOpen.clear();   // en changeant de page, les explications se referment
     if (from === 'donnees' && settingsCat !== 'donnees') { dtStopScan(); dtTransfer = null; dtReceive = null; dtConfirm = false; dtMsg = ''; plConfirmId = ''; }
     apRender();
     const body = document.getElementById('settings-body');
@@ -177,12 +178,7 @@ function apGroupsRender(body) {
             seg.appendChild(b);
         });
         group.append(label, seg);
-        if (g.note) {
-            const note = document.createElement('p');
-            note.className = 'modal-desc';
-            note.textContent = g.note;
-            group.appendChild(note);
-        }
+        if (g.note) uiHelp(label, g.note);
         body.appendChild(group);
     });
 }
@@ -299,10 +295,8 @@ function ritRender(body) {
         b.onclick = function () { riteSet(id); };
         seg.appendChild(b);
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('dates.rite_note');
-    group.append(label, seg, note);
+    group.append(label, seg);
+    uiHelp(label, t('dates.rite_note'));
     body.appendChild(group);
 }
 
@@ -382,13 +376,23 @@ function rdGroup(body, labelText, control, noteText) {
         group.appendChild(label);
     }
     group.appendChild(control);
-    if (noteText) {
-        const note = document.createElement('p');
-        note.className = 'modal-desc';
-        note.textContent = noteText;
-        group.appendChild(note);
-    }
+    if (noteText && labelText) uiHelp(group.firstChild, noteText);
     body.appendChild(group);
+}
+
+// L'aperçu sous les polices : le début de Béréchit dans la police choisie, avec voyelles et taamim puis sans, sans quitter les réglages.
+function rdFontPreview(font) {
+    const box = document.createElement('div');
+    box.className = 'font-preview';
+    box.lang = 'he';
+    box.dir = 'rtl';
+    box.style.fontFamily = font.stack;
+    ['בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם', 'בראשית ברא אלהים את השמים'].forEach(function (line) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        box.appendChild(p);
+    });
+    return box;
 }
 
 function rdRender(body) {
@@ -400,7 +404,9 @@ function rdRender(body) {
         grid.setAttribute('role', 'group');
         grid.setAttribute('aria-label', tx('Police hébraïque'));
         fonts.forEach(function (f) { grid.appendChild(rdChip(f.label, f.id === cur, function () { rdSetFont(f.id); })); });
-        rdGroup(body, tx('Police hébraïque'), grid, tx('Pour le Tikkoun (Torah) et le Siddour. Chaque outil garde son propre sélecteur.'));
+        const box = document.createElement('div');
+        box.append(grid, rdFontPreview(fonts.find(function (f) { return f.id === cur; }) || fonts[0]));
+        rdGroup(body, tx('Police hébraïque'), box, tx('Pour le Tikkoun (Torah) et le Siddour. Chaque outil garde son propre sélecteur.'));
     }
 
     const nq = rdNiqqud();
@@ -436,6 +442,7 @@ function rmRender(body) {
     zm.textContent = tx('Lieu, opinions et rappels ›');
     zm.onclick = rdOpenZmanim;
     rdGroup(body, tx('Zmanim'), zm, tx('Votre lieu, les opinions de calcul et les notifications (bougies, Omer, Roch \'Hodesh…).'));
+    if (typeof widgetPrayerActivitiesRender === 'function') widgetPrayerActivitiesRender(body);   // Activités en direct des prières (js/app/widgets.js) : seulement dans l'app iPhone
     if (typeof wakeAlarmRender === 'function') wakeAlarmRender(body);   // Réveil de Chabbat et de Yom Tov (js/app/wake-alarm.js) : seulement dans l'app
     if (typeof quoteReminderRender === 'function') quoteReminderRender(body);   // « Rappel de citation » (js/app/quote-reminder.js) : seulement dans l'app iPhone
 }
@@ -847,7 +854,7 @@ function dtRender(body) {
         m.textContent = dtMsg;
         wrap.appendChild(m);
     }
-    rdGroup(body, '', wrap, tx('Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.'));
+    rdGroup(body, tx('Sauvegarde'), wrap, tx('Réglages, lieu, favoris, positions de lecture et progression des jeux, gardés sur cet appareil. « Sauvegarder » crée un fichier à conserver ; « Envoyer un code » fabrique un texte (et un QR code) à lire sur l\'autre appareil, sans serveur. « Effacer » remet l\'application à zéro et ne se défait pas.'));
 }
 
 // --- À propos ----------------------------------------------------------------------------------------------------------------------------------

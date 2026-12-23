@@ -417,7 +417,7 @@ function appendVerseLinks(parent, ref) {
     CommandmentsCore.parseVerseRef(ref).forEach((seg, i) => {
         if (i) parent.appendChild(document.createTextNode(' ; '));
         if (!seg.book || typeof tanakhOpenAt !== 'function') { appendSourceLinks(parent, seg.text, CMD_SCREEN); return; }   // un ouvrage de la bibliothèque (Tanya…) ou du texte
-        parent.appendChild(cmdLink(seg.text, () => {
+        parent.appendChild(cmdLink(translationRef(seg.text), () => {
             toolReturns.tanakh = CMD_SCREEN;
             tanakhOpenAt(seg.book, seg.chapter - 1, undefined, [seg.from - 1, seg.to - 1]);
         }));

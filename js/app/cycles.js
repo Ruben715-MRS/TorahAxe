@@ -96,10 +96,8 @@ function cyclesSettingsRender(body) {
         b.onclick = () => { cyclesSetOrder(id); if (typeof apRender === 'function') apRender(); };
         seg.appendChild(b);
     });
-    const note = document.createElement('p');
-    note.className = 'modal-desc';
-    note.textContent = t('cycles.setting_note');
-    group.append(label, seg, note);
+    group.append(label, seg);
+    uiHelp(label, t('cycles.setting_note'));
     body.appendChild(group);
 }
 

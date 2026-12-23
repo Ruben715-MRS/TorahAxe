@@ -12,7 +12,9 @@ struct PrayerActivityAttributes: ActivityAttributes {
     let start: Date
     let deadline: Date
     let deadlineLabel: String
-    var countdownStart: Date { max(start, deadline.addingTimeInterval(-3600)) }
+    // Durée choisie dans les réglages ; absente des activités créées avant ce choix, qui duraient une heure.
+    var minutes: Int? = nil
+    var countdownStart: Date { max(start, deadline.addingTimeInterval(-Double(minutes ?? 60) * 60)) }
 }
 
 // Le choix général et les prières masquées sont partagés avec le bouton de l'activité.
@@ -21,6 +23,17 @@ enum PrayerActivityPreferences {
     static var defaults: UserDefaults { UserDefaults(suiteName: "group.com.torahaxe.app") ?? .standard }
     private static let enabledKey = "prayerActivitiesEnabled"
     private static let hiddenKey = "hiddenPrayerActivities"
+
+    private static let minutesKey = "prayerActivityMinutes"
+    static let durations = [15, 30, 45, 60]
+
+    static var minutes: Int {
+        get {
+            let stored = defaults.integer(forKey: minutesKey)
+            return durations.contains(stored) ? stored : 60
+        }
+        set { if durations.contains(newValue) { defaults.set(newValue, forKey: minutesKey) } }
+    }
 
     static var enabled: Bool {
         get { defaults.bool(forKey: enabledKey) }

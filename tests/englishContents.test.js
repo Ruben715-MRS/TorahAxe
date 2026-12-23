@@ -1,0 +1,80 @@
+// Les contenus de TorahAxe traduits dans data/en/ (résumés de chapitre, hilloulot, lectures spéciales) et les listes courtes de ui/en.js : même forme que le français,
+// mêmes nombres dans les résumés, rien d'oublié. Un texte français modifié ou ajouté doit l'être aussi en anglais (docs/langues.md).
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const I = require('../scripts/i18n_textes.js');
+const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+// Les notes pour le développeur ne partent pas dans la traduction.
+const HIDDEN = ['_note', 'check', 'source'];
+const TEXTS = ['fr', 'short', 'bio', 'notes', 'lab', 'label', 'torahText', 'maftirText'];
+
+function pairs(fr, en, where, out, key) {
+    if (fr && typeof fr === 'object') {
+        assert.strictEqual(Array.isArray(en), Array.isArray(fr), where);
+        const keys = Object.keys(fr).filter(k => !HIDDEN.includes(k));
+        assert.deepStrictEqual(Object.keys(en), keys, where);
+        keys.forEach(k => pairs(fr[k], en[k], where + '/' + k, out, Array.isArray(fr) ? key : k));
+    } else out.push({ fr, en, where, key });
+    return out;
+}
+const digits = s => (s.replace(/(\d)[.,](\d)/g, '$1$2').match(/\d+/g) || []).sort().join();
+
+test('résumés de chapitre : tous traduits, avec les mêmes nombres', () => {
+    const files = fs.readdirSync(path.join(ROOT, 'data/tanakh')).filter(f => /^resume-/.test(f)).map(f => 'tanakh/' + f).concat('michna/resume.json', 'talmud/resume.json');
+    let n = 0;
+    files.forEach(f => pairs(read(f), read('en/' + f), f, []).forEach(p => {
+        if (typeof p.fr !== 'string' || p.key === 'id') { assert.deepStrictEqual(p.en, p.fr, p.where); return; }
+        n++;
+        assert.ok(p.en.trim() && p.en !== p.fr, p.where);
+        assert.ok(!/[«»\u00a0\u202f]/.test(p.en), p.where);
+        assert.strictEqual(digits(p.en), digits(p.fr), p.where);
+    }));
+    assert.ok(n > 1900, String(n));
+});
+
+test('hilloulot et lectures spéciales : seuls les textes changent', () => {
+    ['hilloulot/hilloulot.json', 'torah/special-readings.json'].forEach(f => pairs(read(f), read('en/' + f), f, []).forEach(p => {
+        if (!TEXTS.includes(p.key)) { assert.deepStrictEqual(p.en, p.fr, p.where); return; }
+        assert.ok(p.en && !/[«»\u00a0éèêàçùœ]/.test(p.en), p.where + ' : ' + p.en);
+    }));
+});
+
+test('tombeaux : un nom et une présentation par personne', () => {
+    const names = read('en/kevarim/names.json');
+    assert.deepStrictEqual(Object.keys(names), read('kevarim/kevarim.json').entries.map(e => e.id));
+    Object.keys(names).forEach(id => assert.ok(names[id].length === 2 && names[id].every(s => s && !/[«»\u00a0]/.test(s)), id));
+});
+
+test('613 commandements et intentions des Téhilim : autant de lignes qu\'en français', () => {
+    const lists = I.loadPack('en').lists, C = require('../js/commandments613Data.js'), T = require('../js/tehilimIntentionsData.js');
+    assert.strictEqual(lists.mitsvotPositives.length, C.POSITIVE.length);
+    assert.strictEqual(lists.mitsvotNegatives.length, C.NEGATIVE.length);
+    assert.ok(lists.mitsvotNegatives.every(s => /^(Not|Never|For|That) /.test(s)));
+    assert.ok(lists.mitsvotPositives.every(s => /^(To|For|That) /.test(s)));
+    assert.deepStrictEqual(lists.tehilimIntentions.map(s => s.split('|').length), T.LINES.map(s => s.split('|').length));
+});
+
+test('lectures spéciales : les références dans une autre langue, puis de nouveau en français', () => {
+    const S = require('../js/specialReadingsCore.js'), names = I.loadPack('en').names;
+    const lists = read('torah/special-readings.json').items.filter(i => i.haftara && i.haftara.length).map(i => i.haftara);
+    const before = lists.map(l => S.haftaraLabel(l));
+    S.translate(names, '; ', n => 'n' + n);
+    try {
+        assert.strictEqual(S.haftaraLabel(['Samuel I 1:1-2:10', 'Isaïe 66:1-24']), 'I Samuel 1:1-2:10; Isaiah 66:1-24');
+        assert.strictEqual(S.rangesLabel([[2, 32, 11, 32, 14], [2, 34, 1, 34, 10]]), 'Exodus 32:11-14; 34:1-10');
+        assert.strictEqual(S.aliyahName(4), 'n4');
+        lists.forEach(l => assert.ok(!/[éèïü]|Rois|Jonas|Habakkouk/.test(S.haftaraLabel(l)), S.haftaraLabel(l)));
+    } finally { S.translate(); }
+    assert.deepStrictEqual(lists.map(l => S.haftaraLabel(l)), before);
+    assert.strictEqual(S.aliyahName(4), '4e');
+});
+
+test('nom court d\'une hilloula, en anglais aussi', () => {
+    const short = require('../js/hilloulotCore.js').shortName;
+    assert.strictEqual(short('Rabbi Shlomo Yitzchaki (Rashi)'), 'Rashi');
+    assert.strictEqual(short('Rabbi Yisrael Abuchatzeira (the Baba Sali)'), 'Baba Sali');
+    assert.strictEqual(short('Rabbi Yosef Karo (the Mechaber)'), 'Rabbi Yosef Karo');
+});
