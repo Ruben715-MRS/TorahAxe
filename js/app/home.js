@@ -1627,7 +1627,7 @@ function homeRenderToday(content) {
         cards.appendChild(homeHanoukaCard(lighting));
     } else if (feast) {
         const name = t('tools.hcal_f_' + (feast.ongoing ? HebrewCalendarCore.feastNameId(feast.id, day.ctx.fixed, day.israel) : feast.id) + '_name');
-        const count = hEl('span', 'home-feast-countdown', feast.ongoing ? 'J0' : 'J−' + feast.days);
+        const count = hEl('span', 'home-feast-countdown', feast.ongoing ? tx('J0') : tx('J−{n}', { n: feast.days }));
         count.setAttribute('aria-label', feast.ongoing ? tx('Fête en cours') : feast.days === 1 ? tx('Demain') : tx('Dans {days} jours', { days: feast.days }));
         // Fond bleu aux bougies seulement pendant la fête ; avant, la carte grise habituelle.
         const isHanouka = feast.id === 'hanouka' && feast.ongoing;
@@ -1704,7 +1704,7 @@ function homeRenderToday(content) {
     if (daf) {
         // La carte ouvre le Talmud à l'amoud du jour (le premier du daf) ; sans Guémara ici (Chekalim, Kinnim, Midot), elle reste une simple information.
         const dafTarget = TalmudCore.dafYomiTarget(null, daf);
-        firstRow.push(homeInfoCard(tx('Daf Yomi'), daf.masechet + ' ' + daf.daf, daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
+        firstRow.push(homeInfoCard(tx('Daf Yomi'), translationRef(daf.masechet + ' ' + daf.daf), daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
             dafTarget ? () => { openTool('talmud', 'screen-main'); talmudOpenAt(dafTarget.id, dafTarget.label); } : null));
         firstRow[firstRow.length - 1].dataset.studyKind = 'daf';
     }
@@ -1719,7 +1719,7 @@ function homeRenderToday(content) {
     // La Michna Yomit : deux michnayot par jour ; la carte ouvre la première dans la Michna.
     const my = cardOn('mishna') && typeof MishnaYomiCore !== 'undefined' ? MishnaYomiCore.forFixed(day.fixed) : null;
     if (my) {
-        const card = homeInfoCard(t('mishnayomi.card_label'), MishnaYomiCore.label(my), t('mishnayomi.card_sub_short', { n: my.daysLeft }),
+        const card = homeInfoCard(t('mishnayomi.card_label'), translationRef(MishnaYomiCore.label(my)), t('mishnayomi.card_sub_short', { n: my.daysLeft }),
             () => michnaOpenAt(my.first.id, my.first.chapter, my.first.mishna, 'screen-main'));
         card.classList.add('home-card-compact');
         card.dataset.studyKind = 'mishna';
@@ -1735,7 +1735,7 @@ function homeRenderToday(content) {
         const c = mitsva.items[0];
         const others = mitsva.items.length - 1;
         const more = others > 0 ? ' · ' + (others === 1 ? t('study.mitsva_more_one') : t('study.mitsva_more_many', { n: others })) : '';
-        const card = homeInfoCard(t('study.mitsva_label'), c.text, t(c.kind === 'pos' ? 'study.mitsva_pos' : 'study.mitsva_neg', { n: c.n }) + ' · ' + c.ref + more,
+        const card = homeInfoCard(t('study.mitsva_label'), c.text, t(c.kind === 'pos' ? 'study.mitsva_pos' : 'study.mitsva_neg', { n: c.n }) + ' · ' + translationRef(c.ref) + more,
             () => homeOpenMitsva(c));
         card.classList.add('home-card-compact', 'home-mitsva-open');
         card.dataset.studyKind = 'mitsva';

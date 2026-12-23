@@ -30,3 +30,10 @@ Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le 
 
 - Le Siddour et les écrans de prière et de pratique : `siddur.js`, `benedictions.js`, `tefilin.js`, `mezouza.js`, `tsedaka.js` (consignes, règles, phonétique).
 - Les contenus propres à TorahAxe (`js/*Data.js`, le catalogue des jeux, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
+
+## Où en est l'anglais
+
+- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, rouleau de la Torah.
+- Encore en français : ce qui est rédigé (résumés de chapitre, repères du Talmud, citations, mitsva du jour, notices des hilloulot, lectures spéciales, fiches des jours de fête, intentions et phonétique des Téhilim), le Siddour, les jeux, les autres outils.
+- `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
+- Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).

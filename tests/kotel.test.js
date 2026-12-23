@@ -32,7 +32,7 @@ function setup(permission) {
         localStorage: { getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) },
         t: (key, params = {}) => { let value = key.split('.').reduce((v, k) => v && v[k], strings) || key; for (const [k,v] of Object.entries(params)) value = value.replaceAll('{'+k+'}', v); return value; },
         document: { createElement: tag => new Element(tag), createElementNS: (_, tag) => new Element(tag), createTextNode: text => { const n = new Element('#text'); n.textContent = text; return n; }, getElementById: id => body.find(id) },
-        toolEl: () => body, toolClear: n => { n.children = []; }, zmLocale: () => 'fr-FR',
+        toolEl: () => body, toolClear: n => { n.children = []; }, zmLocale: () => 'fr-FR', tx: text => text,
         setTimeout: fn => { timers.set(++serial, fn); return serial; }, clearTimeout: id => timers.delete(id),
         requestAnimationFrame: fn => { frames.set(++serial, fn); return serial; }, cancelAnimationFrame: id => frames.delete(id),
         window: { screen: { orientation: { angle: 0 } }, DeviceOrientationEvent: permission === undefined ? {} : { requestPermission: permission }, addEventListener: (type, fn) => listeners.set(type, fn), removeEventListener: type => listeners.delete(type) }

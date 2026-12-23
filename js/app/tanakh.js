@@ -25,6 +25,7 @@
 // « Hébreu » montre Rachi en hébreu, « Français » sa traduction, « Hébreu et français » les deux ; sans traduction, Rachi reste
 // en hébreu. Le panneau disparaît pour un livre qu'aucun exégète ne couvre (Lamentations et Qohélet n'ont que Rachi et Ibn Ezra ; Isaïe : Rachi et Ibn Ezra ; Chroniques : Malbim seul).
 
+if (UI_LANG !== LanguageCore.BASE) HaftarotCore.translate((uiPack() || {}).names, '; ');
 const TANAKH_TORAH_IDS = ['genesis', 'exode', 'levitique', 'nombres', 'deuteronome'];  // dans l'ordre des numéros de livre de parashot.json
 const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.tanakh_group_nevi'], ['ketouvim', 'tools.tanakh_group_ketouvim']];
 // Le registre des commentateurs, dans l'ordre chronologique d'affichage. `name` : nom français ; `he` : nom hébreu (étiquette) ;
@@ -32,7 +33,7 @@ const TANAKH_GROUPS = [['torah', 'tools.tanakh_group_torah'], ['nevi', 'tools.ta
 // `frKey` : celle qui dit que sa traduction est terminée (absente : pas de traduction) ; `file` / `frFile` : préfixes des fichiers ;
 // `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const TANAKH_COMMENTATORS = [
-    { id: 'rashi', name: 'Rachi', he: 'רש״י', hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', sourceNach: 'tools.tanakh_rashi_nach_source', color: '#7c8aa5' },
+    { id: 'rashi', name: tx('Rachi'), he: 'רש״י', hasKey: 'rashi', frKey: 'rashiFr', file: 'rashi-', frFile: 'rashi-fr-', source: 'tools.tanakh_rashi_source', sourceNach: 'tools.tanakh_rashi_nach_source', color: '#7c8aa5' },
     { id: 'rashbam', name: 'Rashbam', he: 'רשב״ם', hasKey: 'rashbam', file: 'rashbam-', source: 'tools.tanakh_rashbam_source', color: '#c0504d' },
     { id: 'ibnezra', name: 'Ibn Ezra', he: 'אבן עזרא', hasKey: 'ibnezra', file: 'ibnezra-', source: 'tools.tanakh_ibnezra_source', color: '#2f8f83' },
     { id: 'radak', name: 'Radak', he: 'רד״ק', hasKey: 'radak', file: 'radak-', source: 'tools.tanakh_radak_source', color: '#5b8c2a' },
@@ -701,7 +702,7 @@ function tanakhSummaryLines() {
     const c = tanakhState.chapter;
     const part = book.parts ? book.parts.indexOf(tanakhPartOf(book, c)) : -1;
     lines.push([t('tools.tanakh_summary_book'), part >= 0 && data.parts ? data.parts[part] : data.book]);
-    lines.push([tanakhChapterName(book, c) + ' :', tanakhChapterSummary(c)]);
+    lines.push([tx('{name} :', { name: tanakhChapterName(book, c) }), tanakhChapterSummary(c)]);
     return lines.filter(l => l[1]);
 }
 
@@ -1243,7 +1244,7 @@ function tanakhHaftaraSegments(book) {
     const out = [];
     tanakhState.haftara.refs.forEach(ref => {
         const p = HaftarotCore.parseRef(ref);
-        const part = p && p.part && book.parts ? book.parts.find(x => x.fr === p.part) : null;
+        const part = p && p.part && book.parts ? book.parts.find(x => (x.base || x.fr) === p.part) : null;
         HaftarotCore.segments(ref, part ? part.first : 0, lengths).forEach(seg => out.push(seg));
     });
     return out;

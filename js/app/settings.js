@@ -417,7 +417,7 @@ function rdRender(body) {
     snd.setAttribute('role', 'group');
     snd.setAttribute('aria-label', tx('Sons particuliers en gras dans le Siddour'));
     snd.append(rdChip(tx('En gras'), sn, function () { rdSetSounds(true); }), rdChip(tx('Normal'), !sn, function () { rdSetSounds(false); }));
-    rdGroup(body, 'Sons particuliers en gras (Siddour)', snd, tx('Gros kamats [o], chéva na [é] et daguèch dur : la lettre entière est en gras. Seuls les cas sûrs sont marqués.'));
+    rdGroup(body, tx('Sons particuliers en gras (Siddour)'), snd, tx('Gros kamats [o], chéva na [é] et daguèch dur : la lettre entière est en gras. Seuls les cas sûrs sont marqués.'));
 
     const sp = rdSpeed();
     const spd = document.createElement('div');

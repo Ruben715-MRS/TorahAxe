@@ -63,20 +63,24 @@
     // « 54:1 » → [54, 1].
     function cv(s) { return String(s).split(':').map(Number); }
 
+    // Les noms des livres dans une autre langue que le français, et ce qui sépare deux références ({ 'Isaïe': 'Isaiah' }, '; '). Les références elles-mêmes ne changent pas.
+    var names = {}, separator = ' ; ';
+    function translate(map, sep) { names = map || {}; separator = sep || ' ; '; }
+
     // Une référence [livre, 'c:v', 'c:v'] → { book, id, part, fr, c1, v1, c2, v2 }, ou null si le livre est inconnu.
     function parseRef(ref) {
         var b = BOOKS[ref[0]];
         if (!b) return null;
         var from = cv(ref[1]), to = cv(ref[2]);
-        return { book: ref[0], id: b.id, part: b.part, fr: b.fr, c1: from[0], v1: from[1], c2: to[0], v2: to[1] };
+        return { book: ref[0], id: b.id, part: b.part, fr: b.fr, name: names[b.fr] || b.fr, c1: from[0], v1: from[1], c2: to[0], v2: to[1] };
     }
 
     // « Isaïe 54:1–55:5 » ; dans un seul chapitre : « Isaïe 54:1–10 ».
     function refLabel(ref) {
         var p = parseRef(ref);
         if (!p) return '';
-        if (p.c1 === p.c2) return p.fr + ' ' + p.c1 + ':' + p.v1 + (p.v2 === p.v1 ? '' : '–' + p.v2);
-        return p.fr + ' ' + p.c1 + ':' + p.v1 + '–' + p.c2 + ':' + p.v2;
+        if (p.c1 === p.c2) return p.name + ' ' + p.c1 + ':' + p.v1 + (p.v2 === p.v1 ? '' : '–' + p.v2);
+        return p.name + ' ' + p.c1 + ':' + p.v1 + '–' + p.c2 + ':' + p.v2;
     }
     // Plusieurs références d'une même haftara : « Isaïe 6:1–7:6 ; 9:5–6 ».
     function refsLabel(refs) {
@@ -84,8 +88,8 @@
             var l = refLabel(r);
             var prev = i ? parseRef(refs[i - 1]) : null;
             var p = parseRef(r);
-            return prev && prev.id === p.id && prev.part === p.part ? l.slice(p.fr.length + 1) : l;
-        }).join(' ; ');
+            return prev && prev.id === p.id && prev.part === p.part ? l.slice(p.name.length + 1) : l;
+        }).join(separator);
     }
     // Les références d'une haftara rangées par livre de data/tanakh, dans l'ordre : [{ id, refs }]. Presque toujours un seul livre (Osée, Joël et Michée, des
     // douze petits prophètes, comptent pour un seul) ; le rite séfarade du 26 juillet 2025 mêle Jérémie et Isaïe.
@@ -172,5 +176,5 @@
         });
         return out;
     }
-    return { specialsFor: specialsFor, BOOKS: BOOKS, whyLabel: whyLabel, parseRef: parseRef, refLabel: refLabel, refsLabel: refsLabel, groupByBook: groupByBook, segments: segments, sabbathKey: sabbathKey, regular: regular, sabbathInfo: sabbathInfo };
+    return { specialsFor: specialsFor, BOOKS: BOOKS, whyLabel: whyLabel, parseRef: parseRef, refLabel: refLabel, refsLabel: refsLabel, translate: translate, groupByBook: groupByBook, segments: segments, sabbathKey: sabbathKey, regular: regular, sabbathInfo: sabbathInfo };
 }));

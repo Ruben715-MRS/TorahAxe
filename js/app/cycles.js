@@ -132,8 +132,8 @@ function cyclesToday(s, fixed) {
         const range = zmTehilimText(HebrewCalendarCore.hebrewFromFixed(fixed));
         return range ? t('cycles.today_tehilim', { range: range }) : null;
     }
-    if (s.id === 'mishna') { const m = MishnaYomiCore.forFixed(fixed); return m ? MishnaYomiCore.label(m) : null; }
-    if (s.id === 'daf') { const d = ZmanimCore.dafYomi(fixed); return d ? d.masechet + ' ' + d.daf : null; }
+    if (s.id === 'mishna') { const m = MishnaYomiCore.forFixed(fixed); return m ? translationRef(MishnaYomiCore.label(m)) : null; }
+    if (s.id === 'daf') { const d = ZmanimCore.dafYomi(fixed); return d ? translationRef(d.masechet + ' ' + d.daf) : null; }
     if (s.id === 'rambam1' || s.id === 'rambam3') return RambamYomiCore.label(RambamYomiCore.forFixed(fixed, s.id === 'rambam3' ? 3 : 1)) || null;
     if (s.id === 'houmach') {
         const p = s.extra && s.extra.parasha;
@@ -260,8 +260,8 @@ function cyclesYearLine(fixed) {
 
 // Où l'on en est dans le cycle : le daf, les michnayot, ce qui reste de parachiot ; sinon le jour du cycle.
 function cyclesPosition(s, fixed) {
-    if (s.id === 'daf') { const d = ZmanimCore.dafYomi(fixed); if (d) return d.masechet + ' ' + d.daf; }
-    if (s.id === 'mishna') { const m = MishnaYomiCore.forFixed(fixed); if (m) return MishnaYomiCore.label(m); }
+    if (s.id === 'daf') { const d = ZmanimCore.dafYomi(fixed); if (d) return translationRef(d.masechet + ' ' + d.daf); }
+    if (s.id === 'mishna') { const m = MishnaYomiCore.forFixed(fixed); if (m) return translationRef(MishnaYomiCore.label(m)); }
     if (s.id === 'houmach' && s.extra && s.extra.parasha) return t('cycles.position_parasha', { n: s.extra.parasha[s.extra.parasha.length - 1] + 1, total: CyclesCore.PARASHOT });
     return t('cycles.position_day', { day: s.day, length: s.length });
 }

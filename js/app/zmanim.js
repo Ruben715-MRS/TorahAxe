@@ -385,7 +385,7 @@ function zmFinishPlaceChoice() {
 
 function zmPlaceLabel(p) {
     const lat = Math.abs(p.lat).toFixed(2) + '°' + (p.lat >= 0 ? 'N' : 'S');
-    const lon = Math.abs(p.lon).toFixed(2) + '°' + (p.lon >= 0 ? 'E' : 'O');
+    const lon = Math.abs(p.lon).toFixed(2) + '°' + (p.lon >= 0 ? 'E' : tx('O'));
     return lat + ' · ' + lon + ' · ' + p.tz;
 }
 

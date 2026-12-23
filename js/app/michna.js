@@ -103,7 +103,7 @@ function michnaRenderSummary() {
     const lines = s ? [
         [t('tools.michna_summary_seder', { name: tr.sederFr }), s.seder],
         [t('tools.michna_summary_book', { name: tr.fr }), s.book],
-        [t('tools.michna_chapter_n', { n: michnaState.chapter }) + ' :', s.chapter]
+        [tx('{name} :', { name: t('tools.michna_chapter_n', { n: michnaState.chapter }) }), s.chapter]
     ].filter(l => l[1]) : [];
     box.hidden = !lines.length;
     if (!lines.length) return;

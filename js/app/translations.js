@@ -12,7 +12,7 @@ function translationFetch(path) {
 // pour tous les écrans ; `trLang` dit sa langue. Sans traduction, le livre garde son français.
 function translationBook(book) {
     if (UI_LANG === LanguageCore.BASE) return book;
-    return translationFetch('tanakh/' + book.id + '.json').then(tr => (tr ? Object.assign({}, book, { french: tr.chapters, trLang: UI_LANG }) : book));
+    return translationFetch('tanakh/' + book.id + '.json').then(tr => (tr ? Object.assign({}, book, { french: tr.chapters, trLang: UI_LANG }, book.parts ? { parts: book.parts.map(p => Object.assign({}, p, { fr: ((uiPack() || {}).names || {})[p.fr] || p.fr, base: p.fr })) } : {}) : book));
 }
 
 // Un paragraphe traduit, avec ses <b>, <i> et <small> : des éléments créés ici, le reste en nœuds texte, jamais du HTML brut.
@@ -31,4 +31,29 @@ function translationParagraph(raw, cls) {
         target = el;
     });
     return p;
+}
+
+// Les noms des livres, des traités et des parachiot (champ `fr` de ces quatre index) dans la langue de l'interface : la table `names` de ui/<langue>.js.
+// Ces index sont lus par une vingtaine d'écrans et de jeux : ils passent tous par fetch, remplacé ici, et seulement dans une autre langue que le français.
+const TRANSLATED_INDEXES = /(^|\/)data\/(tanakh\/index|michna\/index|talmud\/index|torah\/parashot)\.json$/;
+function translationNames(value, names) {
+    if (Array.isArray(value)) return value.map(v => translationNames(v, names));
+    if (!value || typeof value !== 'object') return value;
+    const out = {};
+    Object.keys(value).forEach(k => { const v = value[k]; out[k] = k === 'fr' && typeof v === 'string' ? names[v] || v : translationNames(v, names); });
+    return out;
+}
+if (UI_LANG !== LanguageCore.BASE) {
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = (url, options) => nativeFetch(url, options).then(res => {
+        const pack = uiPack();
+        if (!res.ok || typeof url !== 'string' || !TRANSLATED_INDEXES.test(url) || !pack || !pack.names) return res;
+        return res.json().then(json => new Response(JSON.stringify(translationNames(json, pack.names)), { headers: { 'Content-Type': 'application/json' } }));
+    });
+}
+
+// Une référence écrite avec un nom français (Daf Yomi, Michna Yomit, verset d'une mitsva) : seul le nom change, au début et après un tiret. Rien à faire en français.
+function translationRef(text) {
+    const names = (uiPack() || {}).names;
+    return names && text ? text.replace(/(^|– |; )([^\d;–]+?)(?= \d)/g, (all, before, name) => before + (names[name] || name)) : text;
 }

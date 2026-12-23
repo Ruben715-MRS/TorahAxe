@@ -238,7 +238,7 @@ function kotelDial(bearing) {
         const [x1, y1] = kotelPolar(d, major ? 126 : 133), [x2, y2] = kotelPolar(d, 139);
         rose.appendChild(kotelSvg('line', { x1: x1, y1: y1, x2: x2, y2: y2, class: 'kt-tick' + (major ? ' is-major' : '') + (d === 0 ? ' is-north' : '') }));
     }
-    [[0, 'N'], [90, 'E'], [180, 'S'], [270, 'O']].forEach(([d, letter]) => {
+    [[0, 'N'], [90, 'E'], [180, 'S'], [270, tx('O')]].forEach(([d, letter]) => {
         const [x, y] = kotelPolar(d, 115);
         const text = kotelSvg('text', { x: x, y: y, 'text-anchor': 'middle', 'dominant-baseline': 'central', class: 'kt-letter' + (d === 0 ? ' is-north' : '') });
         text.textContent = letter;
@@ -353,7 +353,7 @@ function kotelRender() {
     if (kotelPlace) {
         where.appendChild(kotelEl('strong', '', kotelPlace.name || t('tools.zm_place_unnamed')));
         const coord = value => Math.abs(value).toLocaleString(zmLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        where.appendChild(kotelEl('small', '', coord(kotelPlace.lat) + '° ' + (kotelPlace.lat >= 0 ? 'N' : 'S') + ' · ' + coord(kotelPlace.lon) + '° ' + (kotelPlace.lon >= 0 ? 'E' : 'O')));
+        where.appendChild(kotelEl('small', '', coord(kotelPlace.lat) + '° ' + (kotelPlace.lat >= 0 ? 'N' : 'S') + ' · ' + coord(kotelPlace.lon) + '° ' + (kotelPlace.lon >= 0 ? 'E' : tx('O'))));
     } else {
         where.appendChild(kotelEl('strong', '', t('tools.kotel_no_place')));
     }

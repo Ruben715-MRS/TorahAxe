@@ -36,21 +36,45 @@ test('i18n.js : en français, aucun fichier de langue n\'est lu et tx rend le te
 });
 test('i18n.js : en anglais, les textes traduits remplacent le français, les autres restent', () => {
     const e = load('?lang=en', 'localhost');
-    e.i18n.uiStrings = { nav: { back: 'Retour', validate: 'Activer' } };
+    e.i18n.uiStrings = { nav: { back: 'Retour', essai: 'Activer' } };
     assert.strictEqual(e.tx('Réessayer ({size})', { size: '3 MB' }), 'Try again (3 MB)');
     assert.strictEqual(e.tx('Texte sans traduction'), 'Texte sans traduction');
     assert.strictEqual(e.t('nav.back'), 'Back');
-    assert.strictEqual(e.t('nav.validate'), 'Activer');
+    assert.strictEqual(e.t('nav.essai'), 'Activer');
     assert.strictEqual(e.uiLocale(), 'en-US');
 });
 
 test('ui/<langue>.js : chaque clé et chaque phrase existe en français, avec les mêmes paramètres', () => {
     const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = I.phrases();
-    const holes = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
+    const holes = s => [...s.matchAll(/\{(\w+)(?::ord)?\}/g)].map(m => m[1]).sort();
     L.LANGUAGES.filter(l => l.id !== L.BASE).forEach(l => {
         const pack = I.loadPack(l.id), strings = I.flatten(pack.strings, '', {});
         Object.keys(strings).forEach(k => { assert.ok(k in base, l.id + ' : clé inconnue ' + k); assert.deepStrictEqual([...new Set(holes(strings[k]))], [...new Set(holes(base[k]))], k); });
         Object.keys(pack.phrases).forEach(p => { assert.ok(known.has(p) || html.includes(p), l.id + ' : phrase disparue du code « ' + p + ' »'); assert.deepStrictEqual([...new Set(holes(pack.phrases[p]))], [...new Set(holes(p))], p); });
+    });
+});
+
+test('nombres ordinaux : {n:ord}', () => {
+    assert.deepStrictEqual([1, 2, 3, 4, 11, 12, 13, 21, 33, 111].map(n => L.format('{n:ord}', { n })), ['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '33rd', '111th']);
+    assert.strictEqual(L.format('{n:ord}', { n: 'IV' }), 'IV');
+});
+
+test('names : tous les livres, traités et parachiot des index ont un nom dans chaque langue ; une haftara garde sa référence', () => {
+    const fr = new Set(), read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+    const walk = v => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.keys(v).forEach(k => { if (k === 'fr' && typeof v[k] === 'string') fr.add(v[k]); else walk(v[k]); }); };
+    ['tanakh/index.json', 'michna/index.json', 'talmud/index.json', 'torah/parashot.json'].forEach(f => walk(read(f)));
+    ['samuel', 'rois', 'douze', 'esdras', 'chroniques'].forEach(id => walk(read('tanakh/' + id + '.json').parts));
+    const H = require('../js/haftarotCore.js'), refs = Object.values(read('torah/haftarot.json')).flatMap(function find(v) { return Array.isArray(v) && typeof v[1] === 'string' && /^\d+:\d+$/.test(v[1]) ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(find) : []; });
+    assert.ok(refs.length > 50);
+    L.LANGUAGES.filter(l => l.id !== L.BASE).forEach(l => {
+        const names = I.loadPack(l.id).names;
+        assert.deepStrictEqual([...fr].filter(n => !names[n]), [], l.id);
+        const before = refs.map(r => H.parseRef(r));
+        H.translate(names, '; ');
+        try {
+            refs.forEach((r, i) => { const p = H.parseRef(r); assert.strictEqual(p.part, before[i].part); assert.strictEqual(p.fr, before[i].fr); assert.ok(names[p.fr], p.fr); assert.ok(H.refsLabel([r]).startsWith(names[p.fr] + ' ')); });
+        } finally { H.translate(); }
+        assert.ok(H.refsLabel([refs[0]]).startsWith(before[0].fr + ' '));
     });
 });
 

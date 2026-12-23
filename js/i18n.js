@@ -75,9 +75,7 @@ class I18nManager {
         }
 
         if (typeof val === 'string' && params && typeof params === 'object') {
-            for (const [k, v] of Object.entries(params)) {
-                val = val.replaceAll('{' + k + '}', v);
-            }
+            val = LanguageCore.format(val, params);
         }
         return val;
     }

@@ -14,11 +14,11 @@ const TALMUD_KEY = 'talmudPrefs';
 // Le registre des commentateurs, dans l'ordre d'affichage. `name` : nom français ; `he` : nom hébreu (étiquette) ; `file` : préfixe des fichiers ;
 // `source` : la clé i18n de sa mention de source ; `color` : la couleur de sa bordure.
 const TALMUD_COMMENTATORS = [
-    { id: 'rashi', name: 'Rachi', he: 'רש״י', file: 'rashi-', source: 'tools.talmud_src_rashi', color: '#7c8aa5' },
-    { id: 'rashbam', name: 'Rachbam', he: 'רשב״ם', file: 'rashbam-', source: 'tools.talmud_src_rashbam', color: '#b5792a' },
+    { id: 'rashi', name: tx('Rachi'), he: 'רש״י', file: 'rashi-', source: 'tools.talmud_src_rashi', color: '#7c8aa5' },
+    { id: 'rashbam', name: tx('Rachbam'), he: 'רשב״ם', file: 'rashbam-', source: 'tools.talmud_src_rashbam', color: '#b5792a' },
     { id: 'ran', name: 'Ran', he: 'ר״ן', file: 'ran-', source: 'tools.talmud_src_ran', color: '#3d8b5a' },
     { id: 'rabbeinu-gershom', name: tx('Rabbénou Guerchom'), he: 'רבינו גרשום', file: 'rabbeinu-gershom-', source: 'tools.talmud_src_gershom', color: '#a04a6b' },
-    { id: 'tosafot', name: 'Tossafot', he: 'תוספות', file: 'tosafot-', source: 'tools.talmud_src_tosafot', color: '#8e5aa8' }
+    { id: 'tosafot', name: tx('Tossafot'), he: 'תוספות', file: 'tosafot-', source: 'tools.talmud_src_tosafot', color: '#8e5aa8' }
 ];
 
 let talmudIndex = null;
@@ -217,7 +217,7 @@ function talmudRenderSummary(tr) {
     box.hidden = !show;
     if (!show) return;
     const head = talmudNode('summary');
-    head.appendChild(s.chapter ? row(t('tools.talmud_chapter_n', { n: chapter }) + ' :', s.chapter) : row(t('tools.michna_summary_book', { name: tr.fr }), s.book));
+    head.appendChild(s.chapter ? row(tx('{name} :', { name: t('tools.talmud_chapter_n', { n: chapter }) }), s.chapter) : row(t('tools.michna_summary_book', { name: tr.fr }), s.book));
     box.appendChild(head);
     if (s.chapter) box.appendChild(talmudNode('div', 'tanakh-cycle-row')).appendChild(row(t('tools.michna_summary_book', { name: tr.fr }), s.book));
     if (s.seder) box.appendChild(talmudNode('div', 'tanakh-cycle-row')).appendChild(row(t('tools.michna_summary_seder', { name: tr.sederFr }), s.seder));

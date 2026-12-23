@@ -33,9 +33,16 @@
     }
 
     // « Bonjour {nom} » : chaque {nom} connu est remplacé, en une seule passe (une valeur qui contient elle-même des accolades reste intacte).
+    // « {n:ord} » : le nombre ordinal, tel que l'anglais l'écrit (1st, 2nd, 3rd, 11th).
+    function ordinal(value) {
+        var n = Number(value);
+        if (!Number.isInteger(n) || n < 0) return String(value);
+        var tens = n % 100;
+        return n + (tens > 10 && tens < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+    }
     function format(text, params) {
         if (!params) return text;
-        return text.replace(/\{(\w+)\}/g, function (all, k) { return Object.prototype.hasOwnProperty.call(params, k) ? String(params[k]) : all; });
+        return text.replace(/\{(\w+)(:ord)?\}/g, function (all, k, ord) { return !Object.prototype.hasOwnProperty.call(params, k) ? all : ord ? ordinal(params[k]) : String(params[k]); });
     }
 
     // La traduction d'un texte français écrit dans le code, ou ce texte lui-même.
