@@ -13,6 +13,28 @@
 })(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
     return { TEXT: `
+# --- Mots hébreux de Rachi et Tossafot qu’un homographe araméen (ou un préfixe retiré à tort) cachait : avant lui, pour un mot sans voyelles
+אוֹרוֹ|oro|nom ou verbe|sa lumière / ils ont enseigné, ils ont tranché (araméen)|« Sa lumière » : celle du soleil, du jour ou d’une fenêtre. Le verbe se trouve dans la Guémara : « אוֹרוֹ לֵיהּ », ils lui ont enseigné.
+לְאוֹרוֹ|leoro|nom|à sa lumière
+הֶעֱרִיב|hèèriv|verbe|le soir est venu, (le soleil) s’est couché|« הֶעֱרִיב שִׁמְשׁוֹ » : le soleil s’est couché pour lui, il a fini de se purifier.
+סְבָרָה|sevara|nom|raisonnement, logique
+מֵעֵבֶר|mèèvèr|préposition|au-delà de, de l’autre côté de
+שִׁכְבָה|chikhva|nom|couche
+כָּבָה|kava|verbe|il s’est éteint
+כְּבוֹדִי|kevodi|nom|mon honneur
+כְּבֵדָה|keveda|adjectif|lourde
+כַּבְדָא|kavda|nom|foie (araméen)
+לִשְׁבּוֹר לִשְׁבֹּר|lichbor|verbe|briser, casser
+מִלְּבַר מִלְבַר|milevar|adverbe|de l’extérieur, en dehors (araméen)
+לְבַר|levar|adverbe|dehors, à l’extérieur (araméen) / au fils de
+בַּדֵּי|baddè|nom|les barres de, les branches de
+מְשֻׁעְבָּדִין מְשׁוּעְבָּדִין|mechoubadin|adjectif|hypothéqués, engagés
+מְשֻׁעְבָּדִים מְשׁוּעְבָּדִים|mechoubadim|adjectif|hypothéqués, engagés
+שֶׁאַבָּא|chéabba|nom|que (mon) père
+לְשׁוֹמְרָהּ|lechomrah|nom|à son gardien
+לְשַׁמְּרָהּ|lechamerah|verbe|la garder, la conserver
+דֶּשֶׁא|dèchè|nom|herbe, verdure
+שׁוּם|choum|mot|quelque, aucun / au titre de / ail
 # --- Prépositions, particules, mots de liaison
 אֶת אֵת|èt|particule|(annonce le complément d’objet)|Ne se traduit pas en français : « קוֹרִין אֶת שְׁמַע », on récite le Chéma.
 אַתְּ|at|pronom|toi, tu|En araméen, pour un homme ou une femme ; en hébreu, pour une femme.
@@ -4484,7 +4506,6 @@
 חֲבִיל חָבִיל|havil|verbe|il endommage (araméen)
 פִּילֵי|pilè|nom|fentes, fissures (araméen)
 צַוָּארוֹ|tsavaro|nom|son cou
-אוֹרוֹ|oro|verbe|ils ont enseigné, ils ont tranché (araméen)
 מְשַׁלְּמִי|mechalmi|verbe|ils paient (araméen)
 מְגָרֵר|megarèr|verbe|il traîne / il gratte
 יַתִּיר|yatir|adverbe ou adjectif|en plus, superflu, davantage

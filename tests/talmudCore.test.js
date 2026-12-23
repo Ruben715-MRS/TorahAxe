@@ -535,3 +535,15 @@ test('un mot sans voyelles : ses lectures, de la plus fréquente à la moins fr�
     assert.deepStrictEqual(T.readingsOf(data, 'שַׁמֵּשׁ'), [], 'un mot vocalisé se lit tel qu’il est écrit');
     assert.strictEqual(C.peeled('השמש')[0].fr[0], 'soleil');
 });
+
+test('mots hébreux des commentaires : le sens courant avant l’homographe araméen ou le préfixe retiré à tort (אורו : « sa lumière »)', () => {
+    const data = require('../js/talmudLecturesData.js').TEXT;
+    const C = require('../js/commonWordsCore.js');
+    const first = w => C.whole(T.readingsOf(data, w)[0] || w)[0].fr[0];
+    assert.strictEqual(first('אורו'), 'sa lumière');
+    assert.strictEqual(first('סברה'), 'raisonnement, logique');
+    assert.strictEqual(first('כבה'), 'il s’est éteint');
+    assert.strictEqual(first('כבודי'), 'mon honneur');
+    assert.strictEqual(first('העריב'), 'le soir est venu, (le soleil) s’est couché');
+    assert.ok(C.whole('אוֹרוֹ')[0].fr.some(f => f.startsWith('ils ont enseigné')), 'le sens araméen de la Guémara reste proposé');
+});

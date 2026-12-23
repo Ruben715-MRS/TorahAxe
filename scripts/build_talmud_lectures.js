@@ -21,6 +21,9 @@ const BY_HAND = {
     'והשמש': 'וְהַשֶּׁמֶשׁ וְהַשַּׁמָּשׁ',
     'שהשמש': 'שֶׁהַשֶּׁמֶשׁ שֶׁהַשַּׁמָּשׁ',
     'בשמש': 'בַּשֶּׁמֶשׁ בְּשַׁמָּשׁ',
+    'סברה': 'סְבָרָה סַבְרַהּ',     // chez Rachi et Tossafot, d'abord « le raisonnement »
+    'שכבה': 'שֶׁכָּבָה שִׁכְבָה',
+    'שום': 'שׁוּם',
     'בד': '',       // בַּד : « à part » ou le pressoir (בֵּית הַבַּד), que les dictionnaires ne distinguent pas
     'הבד': '',
     'בבמה': '',     // בְּבָמָה (sur une bama) et בְּבַמֶּה (avec quoi)
