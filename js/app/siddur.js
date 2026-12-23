@@ -101,10 +101,13 @@ function sdSavePrefs() {
     try { localStorage.setItem(SD_PREFS_KEY, JSON.stringify(sdPrefs)); } catch (e) { /* idem */ }
 }
 
+// Un texte du Siddour (titre de section, consigne, règle) dans la langue de l'interface : cherché tel quel parmi les `phrases` de ui/<langue>.js. En français, rendu tel quel.
+function sdT(text) { return UI_LANG === LanguageCore.BASE || typeof text !== 'string' ? text : LanguageCore.phrase(uiPack(), text); }
+const SD_COLON = UI_LANG === LanguageCore.BASE ? ' :' : ':';      // le deux-points, avec son espace en français
 function sdEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
-    if (text !== undefined) el.textContent = text;
+    if (text !== undefined) el.textContent = sdT(text);
     return el;
 }
 
@@ -206,13 +209,30 @@ function sdFrIndex(base) {
     if (!sdFrIndexes[base]) sdFrIndexes[base] = sdFetchJson(base + 'fr/index.json').then(idx => new Set(Object.keys((idx && idx.sections) || {}))).catch(() => null);
     return sdFrIndexes[base];
 }
+// Dans une autre langue, la traduction (data/<langue>/siddur/…, même forme) se pose sur le français, segment par segment : { indice : [empreinte, français, traduction] }.
+// Le français reste : c'est lui qui dit de quelle consigne il s'agit, et il s'affiche là où la traduction manque.
+function sdMergeTr(fr, other) {
+    if (fr && other) Object.keys(fr).forEach(k => { const o = other[k]; if (o && o[0] === fr[k][0]) fr[k] = [fr[k][0], fr[k][1], o[1]]; });
+    return fr;
+}
+// `source` : le français du fichier ; `shown` : le même, adapté au jour et au profil ; `other` : la traduction du fichier.
+function sdAdaptTr(source, shown, other, gender) {
+    const own = shown === source ? shown : sdT(shown);
+    if (own !== shown) return own;                       // la phrase adaptée a sa propre traduction
+    if (/Selon l'usage de Jérusalem, à Arvit du 9 Av/.test(source) && shown !== source) return other.replace(/According to the custom of Jerusalem, at Arvit of the 9th of Av[\s\S]*?One then continues: “[^”]*”\.?\s/, '');
+    const woman = / \(A woman says: ([^)]*)\)/.exec(other);
+    if (!woman || !gender) return other;
+    const rest = other.replace(woman[0], '');
+    return gender === 'f' && /Who did not make me /.test(rest) ? rest.replace(/(Who did not make me ).*$/, (all, head) => head + woman[1].replace(/\.?$/, '.')) : rest;
+}
+const sdFrenchOf = new Map();      // une traduction affichée → le français d'origine (les titres des notes repliées se tirent du français)
 function sdLoadFr(id) {
     const r = SiddurCore.parseRangeId(id);
     const base = sdBaseOf(id);
     if ((base + id) in sdFrCache) return Promise.resolve(sdFrCache[base + id]);
     // Une section sans traduction française (beaucoup dans les siddourim ashkénaze et 'Habad) s'affiche en hébreu seul. La liste du dossier le dit :
     // on ne demande pas un fichier qui n'existe pas (des centaines de requêtes en échec en parcourant le siddour).
-    return sdFrIndex(base).then(known => known && !known.has(r.base) ? null : sdFetchJson(base + 'fr/' + r.base + '.json').then(d => d.t || null)).catch(() => null).then(tr => {
+    return sdFrIndex(base).then(known => known && !known.has(r.base) ? null : Promise.all([sdFetchJson(base + 'fr/' + r.base + '.json'), translationFetch(base.replace(/^data\//, '') + r.base + '.json')]).then(([d, other]) => sdMergeTr(d.t || null, other && other.t))).catch(() => null).then(tr => {
         if (tr && r.range) {       // une tranche : les indices repartent de 0
             const part = {};
             Object.keys(tr).forEach(k => { const i = +k - r.from; if (i >= 0 && (r.to === null || +k < r.to)) part[i] = tr[k]; });
@@ -595,7 +615,7 @@ function sdSeasonItems(ctx) {
     };
     const daysTo = (month, day) => CalendarYearCore.hebrewToFixed(h.year, month, day) - ctx.fixed;
     const hz = sdHatsotNow();
-    if (hz) add('g:hatsot', t('tools.sd_hz_now', { what: sdHatsotName(hz), time: ZmanimCore.formatTime(hz.end, hz.place.tz, 'fr') }));
+    if (hz) add('g:hatsot', t('tools.sd_hz_now', { what: sdHatsotName(hz), time: ZmanimCore.formatTime(hz.end, hz.place.tz, uiLocale()) }));
     // Le vendredi avant l'allumage, puis le samedi soir : l'accueil et la sortie de Chabbat
     const civil = sdCivilFixed();
     const civilWeekday = HebrewCalendarCore.weekdayOf(civil);
@@ -604,7 +624,7 @@ function sdSeasonItems(ctx) {
         if (sdPlace) {
             const d = ZmanimCore.civilDateOf(sdPlace.tz, Clock.now());
             const s = ZmanimCore.shabbatOf(sdPlace, d.year, d.month, d.day, zmStoredOpts());
-            if (s && s.candles !== null) when = 'Bougies à ' + ZmanimCore.formatTime(s.candles, sdPlace.tz, 'fr') + ' : ';
+            if (s && s.candles !== null) when = 'Bougies à ' + ZmanimCore.formatTime(s.candles, sdPlace.tz, uiLocale()) + ' : ';
         }
         add('g:chabbat-accueil', when + 'bougies, Kabbalat Chabbat');
     }
@@ -1007,7 +1027,7 @@ function sdHatsotNow() {
 function sdHatsotGuide(hz) {
     const box = sdEl('div', 'sd-hatsot');
     box.id = 'sd-hatsot';
-    box.lang = 'fr';
+    box.lang = UI_LANG;
     const list = uiList();
     const line = (title, sub, value) => {
         const row = uiNode('div', 'ui-row is-value');
@@ -1018,7 +1038,7 @@ function sdHatsotGuide(hz) {
     if (hz.afternoon) line(t('tools.sd_hz_afternoon'), t('tools.sd_hz_afternoon_why'), t('tools.sd_hz_rahel'));
     line(t('tools.sd_hz_night'), t('tools.sd_hz_why_' + hz.why), sdHatsotName(hz));
     if (hz.rahel || hz.lea) {
-        const time = ms => ZmanimCore.formatTime(ms, hz.place.tz, 'fr');
+        const time = ms => ZmanimCore.formatTime(ms, hz.place.tz, uiLocale());
         if (hz.start !== null && hz.end !== null) line(t('tools.sd_hz_time'), t('tools.sd_hz_time_sub'), time(hz.start) + ' – ' + time(hz.end));
         else line(t('tools.sd_hz_time'), t(hz.place ? 'tools.sd_hz_time_sub' : 'tools.sd_hz_no_place'));
     }
@@ -1099,7 +1119,7 @@ function sdArvitTime() {
     if (!sdPlace) return '';
     const d = ZmanimCore.civilDateOf(sdPlace.tz, Clock.now());
     const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'tzeit');
-    return ms === null ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+    return ms === null ? '' : 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, uiLocale());
 }
 
 // Minha : « dès » Minha Guédola tant qu'elle n'a pas commencé ; le soir (Arvit, après la chkia), « Demain dès » celle du lendemain.
@@ -1110,11 +1130,11 @@ function sdMinhaTime() {
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
     const z = ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts());
     const ms = ZmanimCore.rounded(z, 'minchaGedola'), shkia = ZmanimCore.rounded(z, 'shkia');
-    if (ms !== null && now < ms) return 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+    if (ms !== null && now < ms) return 'dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, uiLocale());
     if (shkia === null || now < shkia) return '';
     const n = new Date(Date.UTC(d.year, d.month - 1, d.day + 1));
     const tm = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), zmStoredOpts()), 'minchaGedola');
-    return tm === null ? '' : 'Demain dès ' + ZmanimCore.formatTime(tm, sdPlace.tz, 'fr');
+    return tm === null ? '' : 'Demain dès ' + ZmanimCore.formatTime(tm, sdPlace.tz, uiLocale());
 }
 
 // Chaharit, quand l'heure est à Minha ou Arvit : « Demain dès » l'aube (le début de l'heure de Chaharit pour l'application, cf. sdCurrentPrayer).
@@ -1124,10 +1144,10 @@ function sdChacharitTime() {
     const now = Clock.now();
     const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
     const today = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, zmStoredOpts()), 'alot');
-    if (today !== null && now < today) return 'dès ' + ZmanimCore.formatTime(today, sdPlace.tz, 'fr');
+    if (today !== null && now < today) return 'dès ' + ZmanimCore.formatTime(today, sdPlace.tz, uiLocale());
     const n = new Date(Date.UTC(d.year, d.month - 1, d.day + 1));
     const ms = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), zmStoredOpts()), 'alot');
-    return ms === null ? '' : 'Demain dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, 'fr');
+    return ms === null ? '' : 'Demain dès ' + ZmanimCore.formatTime(ms, sdPlace.tz, uiLocale());
 }
 
 function sdRenderHome(body) {
@@ -1720,7 +1740,7 @@ function sdOpenReading(dayOverride, mode) {
                         for (let v = from; v <= to; v++) if (ch[v - 1]) { p.appendChild(sdTextNode(ch[v - 1])); p.appendChild(document.createTextNode(' ')); }
                     }
                     const ref = sdEl('span', 'sd-reading-ref', book.fr + ' ' + a.c1 + ', ' + a.v1 + (a.c2 !== a.c1 ? ' – ' + a.c2 + ', ' + a.v2 : '-' + a.v2));
-                    ref.lang = 'fr'; ref.dir = 'ltr';
+                    ref.lang = UI_LANG; ref.dir = 'ltr';
                     p.appendChild(ref);
                     text.appendChild(p);
                 });
@@ -1795,7 +1815,7 @@ function sdGuestPara(html, fr, host) {
     p.lang = 'he'; p.dir = 'rtl';
     sdRenderNodes(tree.c, p);
     host.appendChild(p);
-    if (sdPrefs.fr) { const f = sdEl('p', 'sd-fr-seg', fr); f.lang = 'fr'; host.appendChild(f); }
+    if (sdPrefs.fr) { const f = sdEl('p', 'sd-fr-seg', fr); f.lang = UI_LANG; host.appendChild(f); }
 }
 function sdGuestBlock() {
     const fold = sdEl('details', 'sd-fold sd-guest');
@@ -2034,7 +2054,7 @@ function sdAddPhonetics(root) {
         const ph = TranslitCore.transliterate(text.split(/\s+/).filter(w => !/[א-ת]/.test(w) || /[ְ-ׇ]/.test(w)).join(' '));
         if (!ph || /[א-ת]/.test(ph)) return;
         const el = sdEl('p', 'sd-ph', ph);
-        el.lang = 'fr';
+        el.lang = UI_LANG;
         p.parentNode.insertBefore(el, p.nextSibling);
     });
 }
@@ -2187,7 +2207,7 @@ function sdOpenDisplay() {
         houseRow.querySelector('button').id = 'sd-house';
         body.appendChild(houseRow);
         const houseNote = sdEl('p', 'sd-opt-note', SiddurMinyanCore.HOUSE_ALONE_NOTE);
-        houseNote.lang = 'fr';
+        houseNote.lang = UI_LANG;
         body.appendChild(houseNote);
         setHouseRow();
         if (SiddurMinyanCore.localOptionAvailable({ cal: !!(sdCtx && sdCtx.flags.noTachanunCal) })) {
@@ -2195,7 +2215,7 @@ function sdOpenDisplay() {
             loc.querySelector('button').id = 'sd-notah';
             body.appendChild(loc);
             const locNote = sdEl('p', 'sd-opt-note', SiddurMinyanCore.LOCAL_NOTE);
-            locNote.lang = 'fr';
+            locNote.lang = UI_LANG;
             body.appendChild(locNote);
         }
         // Les passages « pas aujourd'hui » (variantes d'un autre jour) : une seule bande de trois choix, au lieu de deux interrupteurs qui se contredisaient.
@@ -2392,7 +2412,7 @@ function sdWeekdayOffice() {
 function sdTsedakaButton(cls, label, done) {
     const b = sdEl('button', 'sd-tsedaka-btn' + (cls ? ' ' + cls : ''), label);
     b.type = 'button';
-    b.lang = 'fr';
+    b.lang = UI_LANG;
     b.dir = 'ltr';
     b.setAttribute('aria-haspopup', 'dialog');
     b.onclick = () => tsOpenBoxSheet(done);
@@ -2508,8 +2528,8 @@ function sdRenderNodes(nodes, parent, skipMark) {
             const state = SiddurCore.evaluate(m.atoms, sdCtx);
             const full = SiddurCore.plain(node);
             if (!node.replaces) {
-                const lab = sdEl('span', 'sd-v-lab' + (state === 'on' ? ' is-on' : state === 'off' && !sdPrefs.all ? ' is-off' : ''), sdCap(sdAtomsLabel(m.atoms)) + ' :');
-                lab.lang = 'fr';
+                const lab = sdEl('span', 'sd-v-lab' + (state === 'on' ? ' is-on' : state === 'off' && !sdPrefs.all ? ' is-off' : ''), sdCap(sdAtomsLabel(m.atoms)) + SD_COLON);
+                lab.lang = UI_LANG;
                 lab.dir = 'ltr';
                 lab.title = full.split(':')[0].trim();
                 parent.appendChild(lab);
@@ -2538,7 +2558,7 @@ function sdRenderNodes(nodes, parent, skipMark) {
             // « בקטע זה המילים בארמית נאמרות בלחש » : sur sa propre ligne (en ligne, elle se coupait en fin de ligne et les mots araméens s'intercalaient) ; seul, elle dit qu'on saute le Targoum.
             if (node.n === 'small' && !m && SiddurMinyanCore.isAramaicRubric(SiddurCore.stripNiqqud(SiddurCore.plain(node)))) {
                 const r = sdEl('span', 'sd-small sd-small-rub sd-aram-note', sdPrefs.alone ? SiddurMinyanCore.ARAMAIC_RUBRIC_ALONE : sdInlineRubricFr(SiddurCore.plain(node)) || SiddurCore.plain(node));
-                r.lang = 'fr'; r.dir = 'ltr';
+                r.lang = UI_LANG; r.dir = 'ltr';
                 parent.appendChild(r);
                 return;
             }
@@ -2548,11 +2568,11 @@ function sdRenderNodes(nodes, parent, skipMark) {
             // La consigne des trois pas en arrière après le Kaddich : sur sa propre ligne, avant Ossé chalom (en ligne, il s'intercalait dans le texte hébreu).
             // Une longue consigne aussi : en ligne, elle s'étirait sur la largeur du texte justifié.
             const ownLine = inlineFr && (inlineFr.length > 90 || /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim()));
-            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : '') + (inlineFr.length > 90 ? ' sd-rub-long' : '') + (m ? ' ' + sdVariantClass(m) : ''), inlineFr); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r); return; }
+            if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : '') + (inlineFr.length > 90 ? ' sd-rub-long' : '') + (m ? ' ' + sdVariantClass(m) : ''), inlineFr); r.lang = UI_LANG; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
             if (split) {
                 // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
-                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest || split.fr.length > 90 ? ' sd-rub-line' : '') + (split.fr.length > 90 ? ' sd-rub-long' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? ' :' : '')); r.lang = 'fr'; r.dir = 'ltr'; parent.appendChild(r);
+                const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest || split.fr.length > 90 ? ' sd-rub-line' : '') + (split.fr.length > 90 ? ' sd-rub-long' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? SD_COLON : '')); r.lang = UI_LANG; r.dir = 'ltr'; parent.appendChild(r);
                 if (split.rest) { const h = sdEl('strong', 'sd-small sd-small-text'); h.lang = 'he'; h.dir = 'rtl'; h.appendChild(sdTextNode(' ' + split.rest)); parent.appendChild(h); }
                 if (split.tail) parent.appendChild(document.createTextNode(split.tail));
                 return;
@@ -3050,7 +3070,7 @@ function sdInlineRubricFr(he) {
     k = k.replace(/\s*:$/, '').trim();
     const fr = SD_INLINE_RUBRICS[k] || SD_INLINE_RUBRICS[k.replace(/\u05BE/g, '')];     // « ראש־השנה » (avec maqaf) ou « ראשהשנה » : même consigne
     if (!fr) return null;
-    return (paren ? '(' : '') + fr + (colon ? ' :' : '') + (paren ? ')' : '');
+    return (paren ? '(' : '') + sdT(fr) + (colon ? SD_COLON : '') + (paren ? ')' : '');
 }
 // Une consigne qui suit son texte (« ביותר ממין אחד יאמר: כל מין על מינו ») ou une consigne vocalisée par erreur de frappe : la consigne en français, puis ce qu'il faut dire en hébreu.
 // → { fr, rest, tail } ou null si la liste ne connaît pas la consigne.
@@ -3121,11 +3141,11 @@ function sdErrNote(atoms, bodyText) {
 }
 // Une règle courte s'affiche telle quelle ; une longue se replie sous « Si l'on s'est trompé ».
 function sdNoteEl(text) {
-    if (text.length <= 170) { const p = sdEl('p', 'sd-var-note', text); p.lang = 'fr'; return p; }
+    if (text.length <= 170) { const p = sdEl('p', 'sd-var-note', text); p.lang = UI_LANG; return p; }
     const d = sdEl('details', 'sd-var-note sd-var-more');
     d.appendChild(sdEl('summary', '', 'Si l\'on s\'est trompé'));
     const p = sdEl('p', '', text);
-    p.lang = 'fr';
+    p.lang = UI_LANG;
     d.appendChild(p);
     return d;
 }
@@ -3175,7 +3195,7 @@ function sdHallelFinalNote(rite) {
     const p = sdEl('p', 'sd-origin sd-hallel-final', '');
     p.appendChild(sdEl('strong', '', 'Bénédiction finale · '));
     p.appendChild(document.createTextNode(SD_HALLEL_FINAL[rite]));
-    p.lang = 'fr';
+    p.lang = UI_LANG;
     return p;
 }
 
@@ -3191,7 +3211,7 @@ function sdRubricEl(tree, fr) {
     if (state === 'on') el.appendChild(sdEl('span', 'sd-chip', 'Aujourd\'hui'));
     if (!fr) fr = sdInlineRubricFr(SiddurCore.plain(tree));       // pas de traduction du segment : la table des consignes courtes
     if (fr && !sdPrefs.heRub) {
-        el.lang = 'fr';
+        el.lang = UI_LANG;
         el.appendChild(document.createTextNode(fr));
     } else {
         el.lang = 'he'; el.dir = 'rtl';
@@ -3533,7 +3553,7 @@ function sdJuxta(p, big) {
         if (tk.bold) h.appendChild(inner);
         if (tk.tail) h.appendChild(document.createTextNode(tk.tail));
         const g = sdEl('span', 'sd-jx-f', tk.el ? tk.gloss : sdGloss(tk.w));
-        g.lang = 'fr';
+        g.lang = UI_LANG;
         w.appendChild(h);
         w.appendChild(g);
         box.appendChild(w);
@@ -3728,7 +3748,7 @@ function sdMourningBlock(n) {
 }
 function sdAloneNote(n) {
     const p = sdEl('p', 'sd-alone-note' + (n.kind === 'kmn' ? ' is-kmn' : ''));
-    p.lang = 'fr';
+    p.lang = UI_LANG;
     if (n.he) { const he = sdEl('span', 'sd-alone-he', n.he); he.lang = 'he'; he.dir = 'rtl'; p.appendChild(he); }
     p.appendChild(sdEl('span', 'sd-alone-txt', n.text));
     return p;
@@ -3757,7 +3777,7 @@ function sdMinyanBox(name, kind) {
     b.appendChild(tag);
     // Un court rappel sous le titre : le Hallel (complet ou demi), ou le rôle de l'officiant.
     const note = hs && hs.hint ? hs.hint : role ? role.hint : '';
-    if (note) { const h = sdEl('p', 'sd-alone-note', note); h.lang = 'fr'; b.appendChild(h); }
+    if (note) { const h = sdEl('p', 'sd-alone-note', note); h.lang = UI_LANG; b.appendChild(h); }
     return b;
 }
 // Les autres passages qui demandent un minyan : Barékhou (et la réponse), Modim dérabbanan et la Birkat Kohanim de la répétition.
@@ -3903,7 +3923,7 @@ function sdKaddichTree(tree) {
 }
 // La traduction d'un Kaddich : les réponses « [Amen] » du livre font aller à la ligne, comme dans le texte hébreu.
 function sdKaddichFr(fr) {
-    return fr ? fr.replace(/\s*\((?:[^()]*:\s*)?Amen\.?\)/g, '').replace(/\s*\[[^\]]*\]\s*([,;])\s*/g, '$1\n').replace(/\s*\[[^\]]*\]\s*/g, '\n').replace(/\.\s+(?=Béni, loué)/, '.\n').replace(/\n+$/, '').replace(/\s+\n/g, '\n') : fr;
+    return fr ? fr.replace(/\s*\((?:[^()]*:\s*)?Amen\.?\)/g, '').replace(/\s*\[[^\]]*\]\s*([,;])\s*/g, '$1\n').replace(/\s*\[[^\]]*\]\s*/g, '\n').replace(/\.\s+(?=Béni, loué|Blessed and praised)/, '.\n').replace(/\n+$/, '').replace(/\s+\n/g, '\n') : fr;
 }
 // Le dernier segment du Kaddich qui commence en i (ses paragraphes suivants : Titqabal, Yehé chlama, Al Israël…), ou -1.
 function sdKaddichEnd(bares, i, byHeader) {
@@ -3974,13 +3994,13 @@ function sdTahanounHalakha() {
      ['Posture', 'On dit le Vidouï (« Ana Adonaï… Achamnou ») debout, puis on s\'assoit pour « El Mélekh yochev », « Vayaavor » et la suite de Nefilat Apayim (Ben Ish Haï, Yalkout Yossef). Seul, on saute « El Mélekh yochev » et « Vayaavor » : on dit le Vidouï debout, puis on s\'assoit pour « Lédavid élékha » ; celui qui est fatigué peut dire le Vidouï assis.'],
      ['Cas fréquents', 'Si un dixième homme quitte la synagogue avant le Tahanoun, on ne dit ni « El Mélekh yochev » ni « Vayaavor » : le Tahanoun est distinct de la répétition de la Amida, et la règle qui permet d\'achever à neuf ce qu\'on a commencé à dix ne s\'applique pas ici. Celui qui prie chez lui à l\'heure où la communauté prie à la synagogue reste un orant seul : il saute ces passages.']].forEach(r => {
         const row = sdEl('p', 'sd-about-row');
-        row.lang = 'fr';
+        row.lang = UI_LANG;
         row.appendChild(sdEl('strong', '', r[0] + (/\?$/.test(r[0]) ? ' ' : '. ')));
-        row.appendChild(document.createTextNode(r[1]));
+        row.appendChild(document.createTextNode(sdT(r[1])));
         fold.appendChild(row);
     });
     const src = sdEl('p', 'sd-about-note', 'Sources : Choul\'han Aroukh, Ora\'h \'Haïm 565:5 ; Ben Ish Haï ; Kaf haHaïm ; Yalkout Yossef. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
-    src.lang = 'fr';
+    src.lang = UI_LANG;
     fold.appendChild(src);
     return fold;
 }
@@ -4028,6 +4048,13 @@ function sdAboutCard(about) {
 
 // Les longues consignes du livre, en français : des notes de halakha repliées (js/siddurRubricFold.js) ; celles qui se suivent n'en font qu'une.
 // Une consigne qui vaut aujourd'hui reste ouverte. Le guide de la 'halla et celui du Gomel sont des textes à lire : ils restent tels quels.
+// Le titre d'une note repliée. Dans une autre langue : le titre écrit à la main se reconnaît sur le texte français, puis se traduit ; les autres se tirent de la traduction.
+function sdFoldTitle(text) {
+    const source = sdFrenchOf.get(text);
+    if (!source) return SiddurRubricFold.title(text);
+    const own = SiddurRubricFold.ownTitle(source);
+    return own ? sdT(own) : SiddurRubricFold.title(text, tx('Halakha\u00a0: '));
+}
 function sdFoldRubrics(box, sectionId) {
     if (sdPrefs.heRub || /^(hala|chabbat-ch-gomel)$/.test(SiddurCore.parseRangeId(sectionId).base)) return;
     // une longue consigne au début d'une ligne de prière : on l'en sort, pour la replier comme les autres
@@ -4035,26 +4062,26 @@ function sdFoldRubrics(box, sectionId) {
         const seg = r.parentNode, before = r.previousSibling;
         if (r.textContent.length < SiddurRubricFold.LONG || (before && before.textContent.trim())) return;
         const p = sdEl('p', 'sd-rub', r.textContent);
-        p.lang = 'fr';
+        p.lang = UI_LANG;
         seg.parentNode.insertBefore(p, seg);
         while (r.nextSibling && (r.nextSibling.nodeName === 'BR' || !r.nextSibling.textContent.trim())) r.nextSibling.remove();
         r.remove();
         if (!seg.textContent.trim()) seg.remove();
     });
-    const parents = new Set(Array.from(box.querySelectorAll('.sd-rub[lang="fr"]')).map(r => r.parentNode));
+    const parents = new Set(Array.from(box.querySelectorAll('.sd-rub[lang="' + UI_LANG + '"]')).map(r => r.parentNode));
     parents.forEach(parent => {
         const kids = Array.from(parent.children);
         const textOf = k => k.lastChild ? k.lastChild.nodeValue || '' : '';
-        const lengths = kids.map(k => k.classList.contains('sd-rub') && k.lang === 'fr' && !k.classList.contains('sd-rub-head') ? textOf(k).length : 0);
+        const lengths = kids.map(k => k.classList.contains('sd-rub') && k.lang === UI_LANG && !k.classList.contains('sd-rub-head') ? textOf(k).length : 0);
         SiddurRubricFold.runs(lengths).forEach(([from, to]) => {
             const group = kids.slice(from, to + 1);
             const fold = sdEl('details', 'sd-about sd-halakha sd-rub-fold');
             const sum = sdEl('summary');
             if (group.some(k => k.classList.contains('is-on'))) { fold.open = true; sum.appendChild(sdEl('span', 'sd-chip', 'Aujourd\'hui')); }
-            sum.appendChild(document.createTextNode(SiddurRubricFold.title(textOf(group[0]))));
-            sum.lang = 'fr';
+            sum.appendChild(document.createTextNode(sdFoldTitle(textOf(group[0]))));
+            sum.lang = UI_LANG;
             fold.appendChild(sum);
-            group.forEach(k => SiddurRubricFold.paragraphs(textOf(k)).forEach(t => { const p = sdEl('p', 'sd-about-row', t); p.lang = 'fr'; fold.appendChild(p); }));
+            group.forEach(k => SiddurRubricFold.paragraphs(textOf(k)).forEach(t => { const p = sdEl('p', 'sd-about-row', t); p.lang = UI_LANG; fold.appendChild(p); }));
             parent.insertBefore(fold, group[0]);
             group.forEach(k => k.remove());
         });
@@ -4065,7 +4092,7 @@ function sdFoldRubrics(box, sectionId) {
 function sdHalakhaCard(data) {
     const fold = sdEl('details', 'sd-about sd-halakha');
     fold.appendChild(sdEl('summary', '', data.summary));
-    const fr = (el) => { el.lang = 'fr'; return el; };
+    const fr = (el) => { el.lang = UI_LANG; return el; };
     if (data.intro) fold.appendChild(fr(sdEl('p', 'sd-about-row', data.intro)));
     data.blocks.forEach(b => {
         fold.appendChild(fr(sdEl('h5', 'sd-halakha-h', b.h)));
@@ -4073,7 +4100,7 @@ function sdHalakhaCard(data) {
         (b.he || []).forEach(t => { const hp = sdEl('p', 'sd-halakha-he', t); hp.lang = 'he'; hp.dir = 'rtl'; fold.appendChild(hp); });
         (b.items || []).forEach(it => {
             const row = fr(sdEl('p', 'sd-about-row'));
-            if (Array.isArray(it)) { row.appendChild(sdEl('strong', '', it[0] + '. ')); row.appendChild(document.createTextNode(it[1])); } else row.appendChild(document.createTextNode(it));
+            if (Array.isArray(it)) { row.appendChild(sdEl('strong', '', sdT(it[0]) + '. ')); row.appendChild(document.createTextNode(sdT(it[1]))); } else row.appendChild(document.createTextNode(sdT(it)));
             fold.appendChild(row);
         });
         if (b.table) {
@@ -4098,7 +4125,7 @@ function sdHalakhaCard(data) {
 function sdWorldCard(world) {
     const fold = sdEl('details', 'sd-about sd-world');
     const sum = sdEl('summary');
-    sum.lang = 'fr';
+    sum.lang = UI_LANG;
     sum.appendChild(sdEl('span', 'sd-world-title', world.title));
     if (world.end) {
         const end = sdEl('span', 'sd-world-end', '(' + world.end[0]);
@@ -4112,9 +4139,9 @@ function sdWorldCard(world) {
     fold.appendChild(sum);
     world.rows.forEach(r => {
         const row = sdEl('p', 'sd-about-row');
-        row.lang = 'fr';
+        row.lang = UI_LANG;
         row.appendChild(sdEl('strong', '', r[0] + (/\?$/.test(r[0]) ? ' ' : '. ')));
-        row.appendChild(document.createTextNode(r[1]));
+        row.appendChild(document.createTextNode(sdT(r[1])));
         fold.appendChild(row);
     });
     return fold;
@@ -4273,13 +4300,13 @@ function sdMayimHalakha() {
      ['Sans interruption', 'On commence le Birkat haMazon tout de suite après le lavage et l\'essuyage, sans parler ni s\'interrompre. En cas d\'interruption ou de parole inutile, on refait Mayim Aharonim.'],
      ['À plusieurs', 'Avec Zimoun (trois hommes ou plus), si l\'assemblée compte cinq personnes ou plus, on donne Mayim Aharonim en premier à celui qui dirige le Zimoun, pour qu\'il se prépare pendant que les autres se lavent les mains.']].forEach(r => {
         const row = sdEl('p', 'sd-about-row');
-        row.lang = 'fr';
+        row.lang = UI_LANG;
         row.appendChild(sdEl('strong', '', r[0] + (/\?$/.test(r[0]) ? ' ' : '. ')));
-        row.appendChild(document.createTextNode(r[1]));
+        row.appendChild(document.createTextNode(sdT(r[1])));
         fold.appendChild(row);
     });
     const src = sdEl('p', 'sd-about-note', 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 181. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
-    src.lang = 'fr';
+    src.lang = UI_LANG;
     fold.appendChild(src);
     return fold;
 }
@@ -4322,13 +4349,13 @@ function sdZimounHalakha() {
      ['Père et fils', 'Chez son père, le fils lui laisse diriger. Si le père est invité chez son fils, celui-ci lui cède l\'honneur par respect (kiboud av), sauf si le fils est un grand Rav et que son père lui cède la place.'],
      ['Fêtes', 'Au mariage ou à une Brit Mila, c\'est en général le marié ou le père du bébé qui dirige, ou le Rav à qui ils cèdent. Un invité de marque honoré par le maître de maison dirige à sa place ; il le bénit ensuite (« Haraḥaman hou yévarekh et ba\'al habayit hazé »).']].forEach(r => {
         const row = sdEl('p', 'sd-about-row');
-        row.lang = 'fr';
+        row.lang = UI_LANG;
         row.appendChild(sdEl('strong', '', r[0] + '. '));
-        row.appendChild(document.createTextNode(r[1]));
+        row.appendChild(document.createTextNode(sdT(r[1])));
         fold.appendChild(row);
     });
     const src = sdEl('p', 'sd-about-note', 'Source : Choul\'han Aroukh, Ora\'h \'Haïm 201. En cas de doute, demandez à votre rav : les usages varient selon les communautés.');
-    src.lang = 'fr';
+    src.lang = UI_LANG;
     fold.appendChild(src);
     return fold;
 }
@@ -4378,12 +4405,12 @@ function sdZimounControls(withForm) {
         box.appendChild(g);
     }
     const note = sdEl('p', 'sd-origin', sdPrefs.zim === 1 ? 'Seul ou à deux, on ne fait pas de Zimoun : on commence directement par la première bénédiction.' : 'Trois hommes adultes au moins doivent avoir mangé ensemble pour faire le Zimoun. À dix (minyan), on ajoute « Élohénou » et au moins sept d\'entre eux doivent avoir mangé du pain. Une fois que dix hommes ont mangé ensemble, il est interdit de se séparer en petits groupes pour le Zimoun.');
-    note.lang = 'fr';
+    note.lang = UI_LANG;
     box.appendChild(note);
     if (sdPrefs.zim !== 1) box.appendChild(sdZimounHalakha());
     return box;
 }
-function sdRoleEl(kind) { const r = sdEl('p', 'sd-role is-' + kind, SD_ROLES[kind]); r.lang = 'fr'; return r; }
+function sdRoleEl(kind) { const r = sdEl('p', 'sd-role is-' + kind, SD_ROLES[kind]); r.lang = UI_LANG; return r; }
 function sdHeLine(chunks) {
     const p = sdEl('p', 'sd-seg'); p.lang = 'he'; p.dir = 'rtl';
     chunks.forEach(c => { if (typeof c === 'string') p.appendChild(sdTextNode(c)); else if (c.ten === 10 && sdPrefs.zim === 10) { const b = sdEl('b'); b.appendChild(sdTextNode(c.he)); p.appendChild(b); } });
@@ -4398,7 +4425,7 @@ function sdZimounSefarade() {
     const ten = { ten: 10, he: ' אֱלֹהֵינוּ' };
     const who = sdZimounWho().map(k => sdZimounHe(k) + ', ').join('');      // « בִּרְשׁוּת הָרַב, בִּרְשׁוּת הַכֹּהֲנִים, … » dans l'ordre de préséance
     if (sdPrefs.zimWed) {       // le Zimoun d'un mariage : « chéhassim'ha bim'ono », le poème d'ouverture, et la suite des sept bénédictions
-        const wl = (t) => { const e = sdEl('p', 'sd-origin', t); e.lang = 'fr'; return e; };
+        const wl = (t) => { const e = sdEl('p', 'sd-origin', t); e.lang = UI_LANG; return e; };
         box.appendChild(sdRoleEl('lead'));
         box.appendChild(wl('Le meneur tient une coupe de vin (kos chel bérakha) dans la main droite. Poème d\'ouverture, dit ou chanté avant le Zimoun :'));
         box.appendChild(sdHeLine(['דְּוַי הָסֵר וְגַם חָרוֹן. וְאָז אִלֵּם בְּשִׁיר יָרוֹן. נְחֵנוּ בְּמַעְגְּלֵי צֶדֶק. שְׁעֵה בִּרְכַּת יְשׁוּרוּן.']));
@@ -4419,9 +4446,9 @@ function sdZimounSefarade() {
          ['Conditions', 'Pour dire les sept bénédictions complètes après le Zimoun : la présence d\'un minyan (dix hommes, dont le marié), celle des deux époux, et un repas pris chez le couple ou dans la salle de réception.'],
          ['Partir avant la fin', 'Tous les invités de la salle forment un seul groupe pour le Zimoun. Comme les mariages se prolongent tard, un invité qui doit partir avant le Birkat haMazon général peut faire un Zimoun à trois avec d\'autres personnes qui partent aussi, ou dire son Birkat haMazon seul en cas de nécessité.']].forEach(r => {
             const row = sdEl('p', 'sd-about-row');
-            row.lang = 'fr';
+            row.lang = UI_LANG;
             row.appendChild(sdEl('strong', '', r[0] + '. '));
-            row.appendChild(document.createTextNode(r[1]));
+            row.appendChild(document.createTextNode(sdT(r[1])));
             fold.appendChild(row);
         });
         box.appendChild(fold);
@@ -4435,7 +4462,7 @@ function sdZimounSefarade() {
     box.appendChild(sdHeLine(['בִּרְשׁוּת מַלְכָּא עִלָּאָה קַדִּישָׁא, ' + who + 'וּבִרְשׁוּת מָרָנָן וְרַבָּנָן וְרַבּוֹתַי, נְבָרֵךְ', ten, ' שֶׁאָכַלְנוּ מִשֶּׁלּוֹ']));
     if (!who) {
         const more = sdEl('p', 'sd-origin', 'Selon l\'assistance, cochez plus haut les personnes présentes : leur permission (« birchout… ») s\'ajoute alors ici.');
-        more.lang = 'fr';
+        more.lang = UI_LANG;
         box.appendChild(more);
     }
     box.appendChild(sdRoleEl('resp'));
@@ -4473,11 +4500,11 @@ function sdBannerEl(b) {
     he.lang = 'he'; he.dir = 'rtl';
     he.appendChild(sdTextNode(b.he));
     box.appendChild(he);
-    if (b.intro) { const p = sdEl('p', 'sd-banner-intro', b.intro); p.lang = 'fr'; box.appendChild(p); }
+    if (b.intro) { const p = sdEl('p', 'sd-banner-intro', b.intro); p.lang = UI_LANG; box.appendChild(p); }
     if (b.legend) {
         const g = sdEl('div', 'sd-vtab sd-vtab-fr');
-        b.legend.forEach(c => { const h = sdEl('div', 'sd-vtab-head', c[0]); h.lang = 'fr'; g.appendChild(h); });
-        b.legend.forEach((c, n) => { const e = sdEl('div', 'sd-vtab-cell' + (n === 0 ? ' is-first' : ''), c[1]); e.lang = 'fr'; g.appendChild(e); });
+        b.legend.forEach(c => { const h = sdEl('div', 'sd-vtab-head', c[0]); h.lang = UI_LANG; g.appendChild(h); });
+        b.legend.forEach((c, n) => { const e = sdEl('div', 'sd-vtab-cell' + (n === 0 ? ' is-first' : ''), c[1]); e.lang = UI_LANG; g.appendChild(e); });
         box.appendChild(g);
     }
     return box;
@@ -4498,14 +4525,14 @@ function sdMcTable(trees) {
     const rows = Math.max.apply(null, cols.map(c => c.length));
     const box = sdEl('div', 'sd-vtab');
     box.dir = 'rtl';
-    SD_MC_HEADS.forEach(h => { const e = sdEl('div', 'sd-vtab-head', h); e.lang = 'fr'; e.dir = 'ltr'; box.appendChild(e); });
+    SD_MC_HEADS.forEach(h => { const e = sdEl('div', 'sd-vtab-head', h); e.lang = UI_LANG; e.dir = 'ltr'; box.appendChild(e); });
     for (let r = 0; r < rows; r++) {
-        if (rows > 1) { const cap = sdEl('div', 'sd-vtab-cap', r === 0 ? 'Si la nourriture ne provient pas d\'Israël' : 'Si la nourriture provient d\'Israël'); cap.lang = 'fr'; cap.dir = 'ltr'; box.appendChild(cap); }
+        if (rows > 1) { const cap = sdEl('div', 'sd-vtab-cap', r === 0 ? 'Si la nourriture ne provient pas d\'Israël' : 'Si la nourriture provient d\'Israël'); cap.lang = UI_LANG; cap.dir = 'ltr'; box.appendChild(cap); }
         cols.forEach((c, n) => {
             const cell = sdEl('div', 'sd-vtab-cell' + (n === 0 ? ' is-first' : '')); cell.lang = 'he'; cell.dir = 'rtl';
             (c[r] || []).forEach(k => {
                 const lab = k.t === 'tag' && k.n === 'small' ? SD_MC_LABELS[SiddurCore.plain(k).replace(/\s+/g, ' ').trim()] : null;
-                if (lab) { const l = sdEl('span', 'sd-vtab-lab', lab); l.lang = 'fr'; l.dir = 'ltr'; cell.appendChild(l); }
+                if (lab) { const l = sdEl('span', 'sd-vtab-lab', lab); l.lang = UI_LANG; l.dir = 'ltr'; cell.appendChild(l); }
                 else sdRenderNodes([k], cell, true);
             });
             box.appendChild(cell);
@@ -4717,8 +4744,8 @@ function sdNameVerseBlock() {
         p.lang = 'he'; p.dir = 'rtl';
         sdRenderNodes(tree.c, p);
         wrap.appendChild(p);
-        if (sdPrefs.fr) { const fr = sdEl('p', 'sd-fr-seg', v.fr + ' (' + v.ref + ')'); fr.lang = 'fr'; wrap.appendChild(fr); }
-        if (v.note) { const n = sdEl('p', 'sd-var-note', v.note); n.lang = 'fr'; wrap.appendChild(n); }
+        if (sdPrefs.fr) { const fr = sdEl('p', 'sd-fr-seg', v.fr + ' (' + v.ref + ')'); fr.lang = UI_LANG; wrap.appendChild(fr); }
+        if (v.note) { const n = sdEl('p', 'sd-var-note', v.note); n.lang = UI_LANG; wrap.appendChild(n); }
     }).catch(() => { showButton(); });
     return wrap;
 }
@@ -4778,7 +4805,7 @@ function sdOpenNameVerses() {
                     he.appendChild(sdTextNode(v.he));
                     b.appendChild(he);
                     const meta = sdEl('span', 'sd-nv-meta', v.ref + (v.alt ? ' · autre choix' : '') + (v.ex.length ? ' · ex. : ' + v.ex.join(', ') : ''));
-                    meta.lang = 'fr';
+                    meta.lang = UI_LANG;
                     b.appendChild(meta);
                     b.onclick = () => choose(v.id);
                     list.appendChild(b);
@@ -4801,7 +4828,7 @@ function sdDreamBlock() {
     const D = SiddurCore.DREAM;
     return sdVarBlock([], D.label, D.he, host => {
         const note = sdEl('p', 'sd-var-note', D.intro);
-        note.lang = 'fr';
+        note.lang = UI_LANG;
         host.appendChild(note);
         const tree = SiddurCore.analyseSegment(D.he, { n: 1 });
         sdMarkNames(tree);
@@ -4811,7 +4838,7 @@ function sdDreamBlock() {
         host.appendChild(p);
         if (sdPrefs.fr) {
             const fr = sdEl('p', 'sd-fr-seg', D.fr);
-            fr.lang = 'fr';
+            fr.lang = UI_LANG;
             host.appendChild(fr);
         }
     }, 'fold-unknown');
@@ -4852,7 +4879,7 @@ function sdRenderSection(section) {
         box.appendChild(head);
     }
     if (section.about) box.appendChild(sdAboutCard(section.about));
-    if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = 'fr'; box.appendChild(tn); }
+    if (sdPrefs.alone && SiddurMinyanCore.isTorahReadingSection(section.id)) { const tn = sdEl('p', 'sd-alone-note', SiddurMinyanCore.TORAH_NOTE); tn.lang = UI_LANG; box.appendChild(tn); }
     // Les notes de halakha de la page dans ce rite (js/siddurHalakhaData.js, puis js/siddurHalakhaMore.js).
     if (typeof SiddurHalakhaMore !== 'undefined') SiddurHalakhaMore.all(section.id, sdRite()).forEach(h => box.appendChild(sdHalakhaCard(h)));
     // La mise des téfilines (les trois rites), profil « Homme » seulement : le guide pas à pas, les halakhot et le miroir (js/app/tefilin.js) ; le retour ramène ici.
@@ -4915,7 +4942,7 @@ function sdRenderSection(section) {
     if (section.id === 'omer' && sdCtx.omer > 0) box.appendChild(sdEl('p', 'sd-omer-note', t('tools.sd_omer_today', { n: sdCtx.omer })));
     if (alenouBows) {
         const lg = sdEl('p', 'sd-rub sd-bow-legend');
-        lg.lang = 'fr';
+        lg.lang = UI_LANG;
         lg.appendChild(sdSpecialNode({ k: 'bow' }));
         lg.appendChild(document.createTextNode('À Alénou, on s\'incline à ce signe (« Va\'anahnou mishtahavim »), sans fléchir les genoux, après une courte pause à la fin de « lahével varik ». On se redresse à « lifnei Mélekh ».'));
         box.appendChild(lg);
@@ -4928,7 +4955,7 @@ function sdRenderSection(section) {
     const hallelBless = isHallel && /^בימים שגומרים בהם את ההלל אומר החזן/.test(bares[1] || '') && /^בימים שגומרים בהם את ההלל מברכים/.test(bares[3] || '') && /^ברוך אתה/.test(bares[4] || '');
     const halfHallel = hallelBless && !sdPrefs.all && sdCtx && sdCtx.flags.hallelFull === false;
     if (halfHallel) (function swap(n) { (n.c || []).forEach(k => { if (k.t === 'text') k.v = k.v.replace(/לִגְמֹר|לִגְמוֹר/, 'לִקְרוֹא'); else swap(k); }); })(trees[4]);
-    const frOf = (i) => { const tr = frAll && frAll[i]; const r = tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; 
+    const frenchOf = (i) => { const tr = frAll && frAll[i]; const r = tr && tr[0] === SiddurCore.fingerprint(section.segments[i]) ? ProfileCore.adaptFr(tr[1], gender) : null; 
         if (hallelBless && (i === 1 || i === 3) && !sdPrefs.all && sdCtx) {      // les deux consignes disent le jour : Hallel complet ou demi-Hallel
             const f = sdCtx.flags, kind = f.hallelFull ? 'Au Hallel complet' : (f.rc || f.chPesach) ? 'Au demi-Hallel' : null;
             if (kind) return kind + ' (aujourd\'hui), ' + (i === 1 ? 'l\'officiant dit :' : 'on bénit :');
@@ -4942,12 +4969,22 @@ function sdRenderSection(section) {
         if (r && !sdPrefs.all && sdCtx && (!sdCtx.flags.hanukkah || sdCtx.flags.rc) && /à Hanouka il ne dit que le demi-Kaddich/.test(r)) return r.replace(/\s;\sà Hanouka il ne dit que le demi-Kaddich/, '');      // Hanouka n'est pas aujourd'hui, ou Roch 'Hodech y tombe : Titqabal complet
         if (r && !sdPrefs.all && sdCtx && !sdCtx.flags.tishaBav && /Selon l'usage de Jérusalem, à Arvit du 9 Av/.test(r)) return SiddurCore.frWithoutNahem(r);      // « Na'hem » (9 Av) : pas aujourd'hui
         return r && halfHallel && i === 4 ? r.replace('terminer le Hallel', 'lire le Hallel') : r; };
+    // Dans une autre langue : la traduction du segment. Un texte français changé selon le jour ou le profil (ci-dessus, ProfileCore.adaptFr) est cherché parmi les phrases ;
+    // les quelques segments où seule une partie change sont adaptés de la même façon dans la traduction (sdAdaptTr).
+    const frOf = (i) => {
+        const r = frenchOf(i);
+        if (UI_LANG === LanguageCore.BASE || !r) return r;
+        const tr = frAll && frAll[i];
+        const out = tr && tr[2] ? sdAdaptTr(tr[1], r, tr[2], gender) : sdT(r);
+        sdFrenchOf.set(out, r);
+        return out;
+    };
     if (sdPrefs.fr && !frAll) box.appendChild(sdEl('p', 'sd-fr-missing', t('tools.sd_fr_missing')));
     // Un segment du Kaddich (de « Yitgadal » à « Ossé chalom ») : même présentation partout.
     const inKaddich = (i) => { for (let j = i; j >= 0 && i - j < 6; j--) if (SD_KADDICH_START.test(bares[j])) return sdKaddichEnd(bares, j, byHeader) >= i; return false; };
     const seg0 = (i) => {
         const role = /^birkat-hamazon/.test(section.id) ? SiddurCore.zimounRole(bares[i]) : null;
-        if (role) { const r = sdEl('p', 'sd-role is-' + role, SD_ROLES[role]); r.lang = 'fr'; return r; }
+        if (role) { const r = sdEl('p', 'sd-role is-' + role, SD_ROLES[role]); r.lang = UI_LANG; return r; }
         const kad = inKaddich(i);
         const fr = kad ? sdKaddichFr(frOf(i)) : frOf(i);
         const modim = /^מודים דרבנן/.test(bares[i]) && trees[i].c.length && /הקהל אומרים/.test(bares[i]);
@@ -4980,7 +5017,7 @@ function sdRenderSection(section) {
             if (!parts.length) return el;
             if (parts.every(c => c.matches('details.sd-fold'))) {
                 const frIn = sdEl('p', 'sd-fr-seg', fr);
-                frIn.lang = 'fr';
+                frIn.lang = UI_LANG;
                 parts[parts.length - 1].appendChild(frIn);
                 return el;
             }
@@ -4988,7 +5025,7 @@ function sdRenderSection(section) {
         const wrap = document.createDocumentFragment();
         wrap.appendChild(el);
         const frEl = sdEl('p', 'sd-fr-seg', fr);
-        frEl.lang = 'fr';
+        frEl.lang = UI_LANG;
         wrap.appendChild(frEl);
         return wrap;
     };
@@ -5009,7 +5046,7 @@ function sdRenderSection(section) {
     let open = null;
     let persoDone = false;     // la prière personnelle (Chéma Kolénou) : une seule fois
     let pendingEnd = null;     // « Fin de la quatrième bérakha » : après le segment qui la porte
-    const flushEnd = () => { if (!pendingEnd) return; const p = sdEl('p', 'sd-hat', '(' + pendingEnd + ')'); p.lang = 'fr'; out.appendChild(p); pendingEnd = null; };
+    const flushEnd = () => { if (!pendingEnd) return; const p = sdEl('p', 'sd-hat', '(' + pendingEnd + ')'); p.lang = UI_LANG; out.appendChild(p); pendingEnd = null; };
     const headFor = (from, to) => {
         if (!bkList) return;
         for (let k = from; k <= to; k++) {
@@ -5019,7 +5056,7 @@ function sdRenderSection(section) {
             out = box;
             if (b.id === 'avot' && bows) {
                 const lg = sdEl('p', 'sd-rub sd-bow-legend');
-                lg.lang = 'fr';
+                lg.lang = UI_LANG;
                 const ic = sdSpecialNode({ k: 'bow' });
                 lg.appendChild(ic);
                 lg.appendChild(document.createTextNode('On s\'incline au début et à la fin de la première bénédiction, et au début et à la fin de Modim, aux endroits marqués de ce signe ; pas pour les autres bénédictions. Façon de s\'incliner selon les Séfaradim : quand on dit « Baroukh », on se courbe sans fléchir les genoux ; quand on dit « Atta », on baisse la tête ; quand on prononce le Nom divin, on se redresse.'));
@@ -5032,7 +5069,7 @@ function sdRenderSection(section) {
             he.lang = 'he'; he.dir = 'rtl';
             h.appendChild(he);
             out.appendChild(h);
-            if (b.origin && !(k > 0 && SD_BH_SRC_NOTE.test(bares[k - 1]))) { const o = sdEl('p', 'sd-origin', b.origin); o.lang = 'fr'; out.appendChild(o); }
+            if (b.origin && !(k > 0 && SD_BH_SRC_NOTE.test(bares[k - 1]))) { const o = sdEl('p', 'sd-origin', b.origin); o.lang = UI_LANG; out.appendChild(o); }
             pendingEnd = b.endNote || null;
             open = b.hat ? b : null;
             return;
@@ -5046,7 +5083,7 @@ function sdRenderSection(section) {
         const on = (atom) => SiddurCore.evaluate([atom], sdCtx) === 'on';
         const hat = open.hatAseret && on('aseret') ? open.hatAseret : open.hatTishaBav && on('tishaBav') ? open.hatTishaBav : open.hat;
         const p = sdEl('p', 'sd-hat', '[… ' + hat + '.]');
-        p.lang = 'fr';
+        p.lang = UI_LANG;
         out.appendChild(p);
         open = null;
     };
@@ -5118,7 +5155,7 @@ function sdRenderSection(section) {
         if (ps) ps = SiddurMinyanCore.houseDayPsalmState(ps, bares[i], mp);
         if (ps) {
             const fr = frOf(i);
-            const label = fr ? fr.split(/\s*:/)[0].replace(/,?\s*on dit$/, '').trim() : SiddurCore.plain(trees[i]).trim();
+            const label = fr ? fr.split(/\s*:/)[0].replace(/,?\s*(on dit|one says)$/, '').trim() : SiddurCore.plain(trees[i]).trim();
             const h = i;
             // « היום יום רביעי בשבת קודש… » se récite : on le garde en hébreu, comme texte de prière ; le reste de l'en-tête est le nom du bloc.
             const head = SiddurCore.plain(trees[h]).replace(/\s+/g, ' ').trim();
@@ -5191,7 +5228,7 @@ function sdRenderSection(section) {
         if (mt) {
             mt.pre.forEach(p => out.appendChild(sdVarBlock([], p.label, SiddurCore.plain(trees.slice(p.from, p.to + 1)), host => sdAppendSegs(host, p.from, p.to, bares, byHeader, seg, tahan), p.state)));
             out.appendChild(sdVarBlock([], mt.label, SiddurCore.plain(trees.slice(mt.from, mt.to + 1)), host => {
-                if (mt.intro) { const note = sdEl('p', 'sd-var-note', mt.intro); note.lang = 'fr'; host.appendChild(note); }
+                if (mt.intro) { const note = sdEl('p', 'sd-var-note', mt.intro); note.lang = UI_LANG; host.appendChild(note); }
                 sdAppendSegs(host, mt.from, mt.to, bares, byHeader, seg, tahan);
             }, mt.state));
             i = mt.to + 1;
@@ -5224,7 +5261,7 @@ function sdRenderSection(section) {
                 const wrap = document.createDocumentFragment();
                 wrap.appendChild(el);
                 const frEl = sdEl('p', 'sd-fr-seg', f);
-                frEl.lang = 'fr';
+                frEl.lang = UI_LANG;
                 wrap.appendChild(frEl);
                 return wrap;
             };
@@ -5262,7 +5299,7 @@ function sdRenderSection(section) {
             if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
             if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);
-            if (sh) { const hp = sdEl('p', 'sd-hat', '[… ' + sh + '.]'); hp.lang = 'fr'; out.appendChild(hp); }
+            if (sh) { const hp = sdEl('p', 'sd-hat', '[… ' + sh + '.]'); hp.lang = UI_LANG; out.appendChild(hp); }
             if (/^birkat-hamazon/.test(section.id) && /מים אחרונים/.test(bares[i]) && i < 8) out.appendChild(sdMayimHalakha());
             if (section.id === 'birkat-hamazon' && /^הרחמן הוא יטע תורתו/.test(bares[i])) { out.appendChild(sdGuestBlock()); out.appendChild(sdOccasionBlocks()); }
             if ((section.id === 'chacharit-tora' || section.id === 'chabbat-ch-tora') && /אשר בחר בנו מכל העמים/.test(bares[i])) out.appendChild(sdReadingButton(section.id === 'chabbat-ch-tora' && !(sdDayCtx && SiddurCore.yomTovFestival(sdDayCtx)) ? 'shabbat' : null));
@@ -5307,7 +5344,7 @@ function sdRenderSection(section) {
     if (section.id === 'birkat-hamazon' && sdPrefs.zimWed && sdPrefs.zim !== 1) {
         const note = sdEl('div', 'sd-chevaberakhot');
         const tx = sdEl('p', 'sd-origin', 'Repas de mariage : on récite maintenant les sept bénédictions nuptiales sur une coupe de vin (voir le texte).');
-        tx.lang = 'fr';
+        tx.lang = UI_LANG;
         note.appendChild(tx);
         const btn = sdEl('button', 'tool-history-chip', 'Ouvrir les sept bénédictions');
         btn.type = 'button';

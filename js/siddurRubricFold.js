@@ -127,29 +127,36 @@
         }
         return out;
     }
-    function title(text) {
-        const s = clean(text);
-        const plain = s.replace(/\s+/g, ' ');
+    // Le titre écrit à la main d'un texte français, ou null.
+    function ownTitle(text) {
+        const plain = clean(text).replace(/\s+/g, ' ');
         const hit = TITLES.find(p => p[0].test(plain));
-        if (hit) return hit[2] ? hit[1] : 'Halakha\u00a0: ' + hit[1];
+        return !hit ? null : hit[2] ? hit[1] : 'Halakha\u00a0: ' + hit[1];
+    }
+    // `prefix` : « Halakha : » dans une autre langue (le texte est alors une traduction : pas de titre écrit à la main).
+    function title(text, prefix) {
+        const s = clean(text);
+        const own = prefix ? null : ownTitle(text);
+        if (own) return own;
         // la première proposition ; trop longue, on la coupe entre deux mots
         const end = s.slice(12).search(/[,;:.?!](\s|$)|\s[;:?!]/);
         let first = (end < 0 ? s : s.slice(0, end + 12)).trim();
         if (first.length > 64) first = first.slice(0, 64).replace(/\s+\S*$/, '');
         if ((first.match(/«/g) || []).length > (first.match(/»/g) || []).length) first += '\u00a0»';
-        first = 'Halakha\u00a0: ' + first;
-        return first.length < s.length && !/[.?!»]$/.test(first) ? first + '…' : first;
+        if ((first.match(/“/g) || []).length > (first.match(/”/g) || []).length) first += '”';
+        first = (prefix || 'Halakha\u00a0: ') + first;
+        return first.length < s.length && !/[.?!»”]$/.test(first) ? first + '…' : first;
     }
     function paragraphs(text) {
         const s = clean(text).replace(/\s*:$/, '.');
         const out = [];
         let cur = '';
-        s.replace(/([.?!]»?|[.?!]\s»|\))\s+(?=[A-ZÉÈÀÂÊÔÎÇ«[])/g, '$1\n').split('\n').forEach(p => {
+        s.replace(/([.?!][»”]?|[.?!]\s»|\))\s+(?=[A-ZÉÈÀÂÊÔÎÇ«“[])/g, '$1\n').split('\n').forEach(p => {
             cur += (cur ? ' ' : '') + p;
             if (cur.length >= PARA) { out.push(cur); cur = ''; }
         });
         if (cur) { if (out.length && cur.length < 80) out[out.length - 1] += ' ' + cur; else out.push(cur); }
         return out;
     }
-    return { runs: runs, title: title, paragraphs: paragraphs, LONG: LONG, PART: PART };
+    return { runs: runs, title: title, ownTitle: ownTitle, titles: () => TITLES.map(p => (p[2] ? '' : 'Halakha\u00a0: ') + p[1]), paragraphs: paragraphs, LONG: LONG, PART: PART };
 });
