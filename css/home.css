@@ -795,6 +795,7 @@ div.home-card:active { background: var(--surface); }
     box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.25);
 }
 .home-path-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.home-path-label { margin-bottom: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
 .home-path-banner .he { align-self: flex-start; font-family: var(--home-heb); font-weight: 700; font-size: 20px; color: #dba95a; }
 .home-path-banner .fr { font-size: 19px; font-weight: 800; }
 .home-path-banner .fr.is-long { font-size: 16.5px; line-height: 1.25; }

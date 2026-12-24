@@ -752,7 +752,8 @@ function homeSection(content, section) {
         content.appendChild(details);
         return;
     }
-    if (!section.untitled) content.appendChild(hEl('h2', 'home-section-title', section.title));   // `untitled` : la suite de la section précédente
+    // `untitled` : la suite de la section précédente. Le bandeau du Chemin porte déjà son nom : pas de titre au-dessus.
+    if (!section.untitled && section.as !== 'banner') content.appendChild(hEl('h2', 'home-section-title', section.title));
     if (section.as === 'rows') { content.appendChild(homeRows(entries, section.subs && section.subs())); return; }
     if (section.as === 'games') {
         const cards = homeGameCards(entries, section.subs && section.subs(), section.id);
@@ -817,6 +818,12 @@ function homeBlueBanner(heText, fr, desc, go, onclick, ratio) {
     return b;
 }
 
+// L'intitulé du premier bandeau d'un onglet, dans la carte (comme « À cette heure » sur Aujourd'hui) : en titre au-dessus, il écartait la carte de l'en-tête.
+function homeBannerLabel(banner, label) {
+    banner.querySelector('.home-path-text').prepend(hEl('span', 'home-path-label', label));
+    return banner;
+}
+
 // « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna, du Talmud et des livres de la Bibliothèque notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
 // le bandeau y ramène. Rien de noté : il propose d'ouvrir le Tanakh.
 const HOME_STUDY_KEY = 'torahaxe_last_study';
@@ -873,13 +880,12 @@ function homeStudyResume(r) {
 
 function homeResumeBanner(content, title) {
     const r = homeStudyLast();
-    content.appendChild(hEl('h2', 'home-section-title', r ? title : tx('Pour commencer')));
     if (r) {
-        content.appendChild(homeBlueBanner(r.he || HOME_ENTRIES[r.tool].he, r.title, tx('{v} · là où vous vous étiez arrêté', { v: HOME_STUDY_TOOLS[r.tool] }), tx('Continuer'),
-            () => homeStudyResume(r), typeof r.ratio === 'number' ? r.ratio : undefined));
+        content.appendChild(homeBannerLabel(homeBlueBanner(r.he || HOME_ENTRIES[r.tool].he, r.title, tx('{v} · là où vous vous étiez arrêté', { v: HOME_STUDY_TOOLS[r.tool] }), tx('Continuer'),
+            () => homeStudyResume(r), typeof r.ratio === 'number' ? r.ratio : undefined), title));
         return;
     }
-    content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, tx('Le Tanakh'), tx('Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit'), tx('Ouvrir'), HOME_ENTRIES.tanakh.run));
+    content.appendChild(homeBannerLabel(homeBlueBanner(HOME_ENTRIES.tanakh.he, tx('Le Tanakh'), tx('Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit'), tx('Ouvrir'), HOME_ENTRIES.tanakh.run), tx('Pour commencer')));
 }
 
 // Le bandeau « Prochains siyoumim » du haut de « Tous les livres » (js/app/sefarim.js) : le cycle commun (Rambam, Téhilim, Daf Yomi…) qui se termine le plus tôt, et le suivant.
@@ -945,8 +951,7 @@ function homeSeasonFill(holder, model) {
     const x = pick.item;
     const dates = ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil');
     const note = x.note ? String(x.note).replace(/\.\s*$/, '') : '';
-    holder.appendChild(hEl('h2', 'home-section-title', pick.title));
-    holder.appendChild(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })));
+    holder.appendChild(homeBannerLabel(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })), pick.title));
 }
 
 function homeSeasonBanner(content) {
