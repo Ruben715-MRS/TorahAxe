@@ -26,7 +26,7 @@ const PACKS = [
     // calendriers du jour (daily.json, daily3.json : lus par les widgets) ; les index restent aussi (CORE_NAME).
     {
         id: 'bibliotheque', label: 'Bibliothèque',
-        test: rel => /^sefarim\/(?!tanya\/)[a-z-]+\/(fr-)?p\d+\.json$/.test(rel) || /^choulhan\/[a-z-]+-\d+\.json$/.test(rel)
+        test: rel => /^sefarim\/(?!tanya\/)[a-z-]+\/(fr-|notes-)?p\d+\.json$/.test(rel) || /^choulhan\/[a-z-]+-\d+\.json$/.test(rel)
     },
     {
         id: 'commentaires', label: 'Commentaires du Tanakh',

@@ -1564,6 +1564,7 @@ window.TORAHAXE_UI = {
   },
   "chemirat": {
    "card_label": "Chafetz Chaim of the day",
+   "full_book": "Open the complete book",
    "position": "Day {n} of {total} · cycle {cycle}"
   },
   "cycles": {
@@ -2663,6 +2664,9 @@ window.TORAHAXE_UI = {
    "unsaved": "Removed from saved texts"
   },
   "sefarim": {
+   "unit_seif": "seif {n}",
+   "notes_open": "Be'er Mayim Chaim open",
+   "notes_name": "Be'er Mayim Chaim",
    "loading": "Loading…",
    "unavailable": "This book could not be loaded. Check your connection and try again."
   },

@@ -4649,22 +4649,6 @@
     {
      "fr": "Illustrations et annexes",
      "he": "ציורים ונספחים"
-    },
-    {
-     "fr": "Beér Mayim ’Haïm · Introductions",
-     "he": "באר מים חיים · הקדמות"
-    },
-    {
-     "fr": "Beér Mayim ’Haïm · Lois : lachon hara",
-     "he": "באר מים חיים · הלכות לשון הרע"
-    },
-    {
-     "fr": "Beér Mayim ’Haïm · Lois : rekhilout",
-     "he": "באר מים חיים · הלכות רכילות"
-    },
-    {
-     "fr": "Beér Mayim ’Haïm · Illustrations",
-     "he": "באר מים חיים · ציורים"
     }
    ],
    "parts": [
@@ -4676,8 +4660,7 @@
      "unit": "",
      "chapters": [
       34
-     ],
-     "src": 0
+     ]
     },
     {
      "id": "p2",
@@ -4687,8 +4670,7 @@
      "unit": "",
      "chapters": [
       11
-     ],
-     "src": 0
+     ]
     },
     {
      "id": "p3",
@@ -4699,7 +4681,7 @@
      "chapters": [
       16
      ],
-     "src": 0
+     "notes": true
     },
     {
      "id": "p4",
@@ -4710,7 +4692,7 @@
      "chapters": [
       14
      ],
-     "src": 0
+     "notes": true
     },
     {
      "id": "p5",
@@ -4721,7 +4703,7 @@
      "chapters": [
       8
      ],
-     "src": 0
+     "notes": true
     },
     {
      "id": "p6",
@@ -4740,7 +4722,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "lh1",
+     "notes": true
     },
     {
      "id": "p7",
@@ -4763,7 +4746,8 @@
       2,
       1
      ],
-     "src": 0
+     "key": "lh2",
+     "notes": true
     },
     {
      "id": "p8",
@@ -4781,7 +4765,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "lh3",
+     "notes": true
     },
     {
      "id": "p9",
@@ -4803,7 +4788,8 @@
       3,
       1
      ],
-     "src": 0
+     "key": "lh4",
+     "notes": true
     },
     {
      "id": "p10",
@@ -4821,7 +4807,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "lh5",
+     "notes": true
     },
     {
      "id": "p11",
@@ -4843,7 +4830,8 @@
       2,
       1
      ],
-     "src": 0
+     "key": "lh6",
+     "notes": true
     },
     {
      "id": "p12",
@@ -4867,7 +4855,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "lh7",
+     "notes": true
     },
     {
      "id": "p13",
@@ -4891,7 +4880,8 @@
       2,
       1
      ],
-     "src": 0
+     "key": "lh8",
+     "notes": true
     },
     {
      "id": "p14",
@@ -4907,7 +4897,8 @@
       2,
       1
      ],
-     "src": 0
+     "key": "lh9",
+     "notes": true
     },
     {
      "id": "p15",
@@ -4934,7 +4925,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "lh10",
+     "notes": true
     },
     {
      "id": "p16",
@@ -4955,7 +4947,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "rk1",
+     "notes": true
     },
     {
      "id": "p17",
@@ -4969,7 +4962,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "rk2",
+     "notes": true
     },
     {
      "id": "p18",
@@ -4983,7 +4977,8 @@
       3,
       1
      ],
-     "src": 0
+     "key": "rk3",
+     "notes": true
     },
     {
      "id": "p19",
@@ -4996,7 +4991,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "rk4",
+     "notes": true
     },
     {
      "id": "p20",
@@ -5013,7 +5009,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "rk5",
+     "notes": true
     },
     {
      "id": "p21",
@@ -5033,7 +5030,8 @@
       6,
       3
      ],
-     "src": 0
+     "key": "rk6",
+     "notes": true
     },
     {
      "id": "p22",
@@ -5048,7 +5046,8 @@
       2,
       1
      ],
-     "src": 0
+     "key": "rk7",
+     "notes": true
     },
     {
      "id": "p23",
@@ -5063,7 +5062,8 @@
       1,
       1
      ],
-     "src": 0
+     "key": "rk8",
+     "notes": true
     },
     {
      "id": "p24",
@@ -5088,7 +5088,8 @@
       2,
       5
      ],
-     "src": 0
+     "key": "rk9",
+     "notes": true
     },
     {
      "id": "p25",
@@ -5109,7 +5110,7 @@
       2,
       2
      ],
-     "src": 0
+     "notes": true
     },
     {
      "id": "p26",
@@ -5119,8 +5120,7 @@
      "unit": "",
      "chapters": [
       14
-     ],
-     "src": 0
+     ]
     },
     {
      "id": "p27",
@@ -5130,8 +5130,7 @@
      "unit": "",
      "chapters": [
       15
-     ],
-     "src": 0
+     ]
     },
     {
      "id": "p28",
@@ -5141,8 +5140,7 @@
      "unit": "",
      "chapters": [
       1
-     ],
-     "src": 0
+     ]
     },
     {
      "id": "p29",
@@ -5152,425 +5150,7 @@
      "unit": "",
      "chapters": [
       10
-     ],
-     "src": 0
-    },
-    {
-     "id": "p30",
-     "fr": "Beér Mayim ’Haïm · Ouverture : les interdits (lavin)",
-     "he": "באר מים חיים · לאוין",
-     "group": 4,
-     "unit": "",
-     "chapters": [
-      40
-     ],
-     "src": 1
-    },
-    {
-     "id": "p31",
-     "fr": "Beér Mayim ’Haïm · Ouverture : les obligations (assin)",
-     "he": "באר מים חיים · עשין",
-     "group": 4,
-     "unit": "",
-     "chapters": [
-      31
-     ],
-     "src": 1
-    },
-    {
-     "id": "p32",
-     "fr": "Beér Mayim ’Haïm · Ouverture : les malédictions",
-     "he": "באר מים חיים · ארורין",
-     "group": 4,
-     "unit": "",
-     "chapters": [
-      4
-     ],
-     "src": 1
-    },
-    {
-     "id": "p33",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 1",
-     "he": "באר מים חיים · לשון הרע כלל א",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      4,
-      0,
-      1,
-      1,
-      3,
-      1,
-      1,
-      3,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p34",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 2",
-     "he": "באר מים חיים · לשון הרע כלל ב",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      1,
-      2,
-      5,
-      3,
-      2,
-      1,
-      2,
-      3,
-      1,
-      0,
-      4,
-      1,
-      3
-     ],
-     "src": 1
-    },
-    {
-     "id": "p35",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 3",
-     "he": "באר מים חיים · לשון הרע כלל ג",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      1,
-      0,
-      1,
-      2,
-      1,
-      2,
-      4,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p36",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 4",
-     "he": "באר מים חיים · לשון הרע כלל ד",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      4,
-      4,
-      4,
-      10,
-      6,
-      0,
-      4,
-      3,
-      5,
-      3,
-      3,
-      3
-     ],
-     "src": 1
-    },
-    {
-     "id": "p37",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 5",
-     "he": "באר מים חיים · לשון הרע כלל ה",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      6,
-      0,
-      1,
-      1,
-      0,
-      1,
-      1,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p38",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 6",
-     "he": "באר מים חיים · לשון הרע כלל ו",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      1,
-      4,
-      0,
-      2,
-      8,
-      4,
-      1,
-      0,
-      4,
-      5,
-      3,
-      2
-     ],
-     "src": 1
-    },
-    {
-     "id": "p39",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 7",
-     "he": "באר מים חיים · לשון הרע כלל ז",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      1,
-      2,
-      4,
-      2,
-      1,
-      1,
-      2,
-      2,
-      6,
-      4,
-      2,
-      4,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p40",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 8",
-     "he": "באר מים חיים · לשון הרע כלל ח",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      3,
-      1,
-      3,
-      0,
-      4,
-      2,
-      2,
-      6,
-      2,
-      1,
-      1,
-      0,
-      1,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p41",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 9",
-     "he": "באר מים חיים · לשון הרע כלל ט",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      5,
-      2,
-      2,
-      5,
-      0,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p42",
-     "fr": "Beér Mayim ’Haïm · Lachon hara, klal 10",
-     "he": "באר מים חיים · לשון הרע כלל י",
-     "group": 5,
-     "unit": "seif",
-     "chapters": [
-      4,
-      8,
-      1,
-      6,
-      1,
-      2,
-      2,
-      1,
-      3,
-      2,
-      1,
-      1,
-      3,
-      4,
-      0,
-      2,
-      2
-     ],
-     "src": 1
-    },
-    {
-     "id": "p43",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 1",
-     "he": "באר מים חיים · רכילות כלל א",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      1,
-      5,
-      1,
-      2,
-      2,
-      2,
-      0,
-      2,
-      3,
-      1,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p44",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 2",
-     "he": "באר מים חיים · רכילות כלל ב",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      1,
-      2,
-      3,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p45",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 3",
-     "he": "באר מים חיים · רכילות כלל ג",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      2,
-      2,
-      3
-     ],
-     "src": 1
-    },
-    {
-     "id": "p46",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 4",
-     "he": "באר מים חיים · רכילות כלל ד",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      2,
-      1,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p47",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 5",
-     "he": "באר מים חיים · רכילות כלל ה",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      1,
-      2,
-      2,
-      2,
-      0,
-      1,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p48",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 6",
-     "he": "באר מים חיים · רכילות כלל ו",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      2,
-      2,
-      2,
-      1,
-      4,
-      3,
-      2,
-      1,
-      3
-     ],
-     "src": 1
-    },
-    {
-     "id": "p49",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 7",
-     "he": "באר מים חיים · רכילות כלל ז",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      2,
-      0,
-      1,
-      0
-     ],
-     "src": 1
-    },
-    {
-     "id": "p50",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 8",
-     "he": "באר מים חיים · רכילות כלל ח",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      1,
-      1,
-      2,
-      2,
-      1
-     ],
-     "src": 1
-    },
-    {
-     "id": "p51",
-     "fr": "Beér Mayim ’Haïm · Rekhilout, klal 9",
-     "he": "באר מים חיים · רכילות כלל ט",
-     "group": 6,
-     "unit": "seif",
-     "chapters": [
-      1,
-      8,
-      5,
-      0,
-      7,
-      1,
-      1,
-      2,
-      0,
-      3,
-      4,
-      3,
-      3,
-      2,
-      3
-     ],
-     "src": 1
-    },
-    {
-     "id": "p52",
-     "fr": "Beér Mayim ’Haïm · Illustrations (tsiyourim)",
-     "he": "באר מים חיים · ציורים",
-     "group": 7,
-     "unit": "texte",
-     "chapters": [
-      2,
-      2,
-      0,
-      0,
-      2,
-      4,
-      0,
-      2,
-      2,
-      2,
-      2
-     ],
-     "src": 1
+     ]
     }
    ]
   },

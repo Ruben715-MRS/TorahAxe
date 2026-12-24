@@ -226,6 +226,13 @@ function chemDraw(active, pos, today, n, day, he, fr) {
         mark.onclick = () => { studyToggle('chemirat', chemState.fixed); chemDraw(active, pos, today, n, day, he, fr); };
         body.appendChild(mark);
     }
+    // Le livre intégral (Bibliothèque), ouvert au premier seif du jour, avec les notes de l'auteur.
+    if (typeof sefOpenChapter === 'function') {
+        const full = chemEl('button', 'action-btn-wide chem-full', t('chemirat.full_book'));
+        full.type = 'button';
+        full.onclick = () => sefOpenChapter('hafets-haim', day.klal, day.seifim[0] - 1, 'screen-tool-chemirat');
+        body.appendChild(full);
+    }
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.advice')));
     body.appendChild(chemEl('p', 'tool-small chem-credits', t('chemirat.credits')));
 

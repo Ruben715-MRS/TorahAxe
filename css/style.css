@@ -21220,3 +21220,8 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
     .firstdaf-guide { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { .firstdaf-sheet, .firstdaf-sheet .talmud-xw, .firstdaf-progress > span { transition: none; } }
+
+/* Les notes de l'auteur sous un passage de la Bibliothèque : l'habillage de la Michna Broura du Choul'han Aroukh (css/home.css). */
+.sef-card { --chl-mb: #8fb8f0; --chl-mb-bg: rgba(143, 184, 240, 0.1); }
+:root:not([data-theme="dark"]) .sef-card { --chl-mb: #2f5f9e; --chl-mb-bg: rgba(47, 95, 158, 0.07); }
+.sef-card .chl-mb .chl-mb-text { margin: 0; padding: 10px 0; font-family: var(--home-heb); font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.8; text-align: right; }

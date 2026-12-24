@@ -159,6 +159,7 @@ function sefGo(view, patch) {
 function sefBack() {
     if (sefState.view === 'plan') { plansSetupBack(); return; }
     if (sefState.view === 'read' && sefState.read && sefState.read.planId) { sefGo('shelf'); return; }
+    if (sefState.view === 'read' && sefState.read && sefState.read.direct) { toolBack('sefarim'); return; }
     if (sefState.view === 'read') { sefGo('book'); return; }
     if (sefState.view === 'book') { sefGo('shelf'); return; }
     toolBack('sefarim');
@@ -467,15 +468,22 @@ function sefDrawRead(book) {
     const withFr = !!book.translation && sefWantsFr();
     const names = parts.map(pi => book.id + '/' + book.parts[pi].id);
     if (withFr) parts.forEach(pi => names.push(book.id + '/fr-' + book.parts[pi].id));
+    // Les notes de l'auteur ('Hafets 'Haïm) : un fichier par partie qui en a.
+    const noted = parts.filter(pi => book.parts[pi].notes);
+    const notesAt = names.length;
+    noted.forEach(pi => names.push(book.id + '/notes-' + book.parts[pi].id));
     Promise.all(names.map(sefFetch)).then(files => {
         if (token !== sefState.token) return;
         if (files.some(f => !f)) { sefUnavailable(() => sefDrawRead(book)); return; }
         const byPart = {};
         const frByPart = {};
         parts.forEach((pi, k) => { byPart[pi] = files[k]; if (withFr) frByPart[pi] = files[parts.length + k]; });
+        const notesByPart = {};
+        noted.forEach((pi, k) => { notesByPart[pi] = files[notesAt + k]; });
         toolClear(body);
         sefReadHeader(body, book, r, slices);
         if (book.translation) body.appendChild(sefFrSwitch(book, withFr));
+        if (noted.length) body.appendChild(sefNotesSwitch(body));
         const card = sefEl('article', 'chem-card sef-card');
         let lastPart = -1;
         slices.forEach(s => {
@@ -489,6 +497,7 @@ function sefDrawRead(book) {
             const paras = (byPart[s.part].chapters[s.chapter] || []).slice(s.from, s.to);
             const heads = ((byPart[s.part].heads || [])[s.chapter]) || [];
             const trans = frByPart[s.part] ? frByPart[s.part].chapters[s.chapter] || [] : [];
+            const notes = notesByPart[s.part] ? notesByPart[s.part].chapters[s.chapter] || [] : [];
             paras.forEach((text, i) => {
                 if (!text) return;
                 const halakha = heads.lastIndexOf(s.from + i);
@@ -498,6 +507,8 @@ function sefDrawRead(book) {
                 block.appendChild(sefEl('span', 'chem-seif-n', String(s.from + i + 1)));
                 block.appendChild(sefText(text));
                 if (trans[s.from + i]) block.appendChild(sefEl('p', 'tanakh-fr sef-fr', trans[s.from + i]));
+                const under = notes[s.from + i];
+                if (under && under.length) sefNotes(block, under);
                 card.appendChild(block);
             });
         });
@@ -522,6 +533,45 @@ function sefText(text) {
         el.appendChild(mark);
     });
     return el;
+}
+
+// Les notes du Beér Mayim 'Haïm, comme la Michna Broura du Choul'han Aroukh : une ligne à déplier sous le texte, et un interrupteur
+// pour les ouvrir toutes (fermées par défaut ; le choix est gardé).
+const SEF_NOTES_KEY = 'sefarimNotes';
+function sefWantsNotes() { try { return localStorage.getItem(SEF_NOTES_KEY) === '1'; } catch (e) { return false; } }
+function sefNotesSwitch(body) {
+    const list = uiList('sef-notes-options');
+    list.appendChild(uiSwitchRow({ title: t('sefarim.notes_open'), checked: sefWantsNotes(), onChange: on => {
+        try { localStorage.setItem(SEF_NOTES_KEY, on ? '1' : '0'); } catch (e) {}
+        body.querySelectorAll('.sef-notes').forEach(box => chlSetMb(box, on));
+    } }));
+    return list;
+}
+function sefNotes(block, notes) {
+    const box = sefEl('div', 'chl-mb sef-notes');
+    notes.forEach(text => box.appendChild(sefHebrew('p', 'chem-he chl-mb-text', text)));
+    const btn = sefButton('chl-mb-btn', '', () => chlSetMb(box, box.hidden));
+    btn.appendChild(sefEl('b', '', t('sefarim.notes_name')));
+    btn.appendChild(sefEl('small', '', t(notes.length > 1 ? 'choulhan.mb_count' : 'choulhan.mb_count_one', { n: notes.length })));
+    box._btn = btn;
+    block.appendChild(btn);
+    block.appendChild(box);
+    chlSetMb(box, sefWantsNotes());
+}
+
+// Ouvre un livre au chapitre d'une partie désignée par sa clé (« lh3 » : lachon hara, klal 3) ; « Retour » ramène à l'écran d'où l'on vient.
+function sefOpenChapter(bookId, key, chapter, back) {
+    sefLoadIndex().then(() => {
+        const book = sefBook(bookId);
+        if (!book) { sefOpenBook(bookId, back); return; }
+        const part = book.parts.findIndex(p => p.key === key);
+        if (part < 0 || !book.parts[part].chapters[chapter]) { sefOpenBook(bookId, back); return; }
+        sefState.view = 'read';
+        sefState.book = bookId;
+        sefState.read = { part: part, chapter: chapter, direct: true };
+        sefState.pending = true;
+        openTool('sefarim', back || 'screen-main');
+    });
 }
 
 function sefFrSwitch(book, checked) {
