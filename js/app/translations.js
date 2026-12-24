@@ -93,8 +93,23 @@ function translationGame(section, text) {
 }
 // Traduit sur place, dans `data` (objets et listes, à toute profondeur), les textes des champs `fields`. Rien à faire en français.
 function translateGameData(section, data, fields) {
+    return translationWalk(data, fields, v => translationGame(section, v));
+}
+// Les références aux sources (« Lévitique 1 ; 6:1-6 », « Michna Para 1:4 ») : les noms des livres et des traités sont remplacés, les chiffres restent.
+// Table `lists.cites` de ui/<langue>.js, les noms les plus longs d'abord.
+function translationCite(text) {
+    const cites = ((uiPack() || {}).lists || {}).cites;
+    if (UI_LANG === LanguageCore.BASE || !cites) return text;
+    const names = Object.keys(cites).sort((a, b) => b.length - a.length);
+    const found = new RegExp('(?<![A-Za-zÀ-ÿ])(' + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ÿ])', 'g');
+    return text.replace(found, name => cites[name]).replace(/[ \u00a0]+;/g, ';');
+}
+function translateCites(data, fields) {
+    return translationWalk(data, fields, translationCite);
+}
+function translationWalk(data, fields, translate) {
     if (UI_LANG === LanguageCore.BASE || !uiPack()) return data;
-    const seen = new Set(), one = v => (typeof v === 'string' && v ? translationGame(section, v) : v);
+    const seen = new Set(), one = v => (typeof v === 'string' && v ? translate(v) : v);
     const walk = v => {
         if (!v || typeof v !== 'object' || seen.has(v)) return;
         seen.add(v);
@@ -111,6 +126,15 @@ function translateGameData(section, data, fields) {
     walk(data);
     return data;
 }
+
+// Le contenu des écrans de l'Atelier : les textes dans ui/<langue>-jeux.js (`games[écran]`), les références des sources par translationCite.
+document.addEventListener('DOMContentLoaded', () => {
+    if (UI_LANG === LanguageCore.BASE || !uiPack()) return;
+    if (typeof KorbanotData !== 'undefined') {
+        translateGameData('korbanot', KorbanotData, ['SCOPES', 'SPECIES', 'SEXES', 'DUTIES', 'HOLINESS', 'fr', 'summary', 'part', 'situation', 'animal', 'one', 'many', 'measure', 'oil', 'note', 'text', 'tribe', 'prince', 'MENAHOT_NOTES', 'ANIMAL_NOTE', 'second']);
+        translateCites(KorbanotData, ['ref', 'SPECIES_REF']);
+    }
+});
 
 // Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
 // traductions entre elles (deux réponses ne doivent pas vouloir dire la même chose) : il leur faut donc les vraies. Les écrans de dictionnaire sont traduits à part (translateDictionaries).
