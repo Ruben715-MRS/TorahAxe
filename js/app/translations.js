@@ -138,6 +138,14 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('mishkan', MishkanCore, ['fr', 'hint', 'text', 'facts', 'dims', 'material', 'highFr', 'title', 'intro', 'halakha', 'colorFr', 'sign', 'duty', 'mishkan', 'first', 'second', 'herod', 'note', 'name', 'label']);
         translateCites(MishkanCore, ['ref']);
     }
+    if (typeof StatutsData !== 'undefined') {
+        translateGameData('statuts', StatutsData, ['fr', 'lead', 'frF', 'summary', 'skip', 'permise', 'rabbinique', 'lav', 'erva']);
+        translateCites(StatutsData, ['ref']);
+    }
+    if (typeof TsaraatData !== 'undefined') {
+        translateGameData('tsaraat', TsaraatData, ['fr', 'q', 'action', 't', 'short', 'text', 'todo', 'subject', 'later', 'lead', 'note', 'skinNote', 'title', 'lines']);
+        translateCites(TsaraatData, ['ref']);
+    }
 });
 
 // Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
