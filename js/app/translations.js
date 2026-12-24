@@ -95,6 +95,24 @@ function translationGame(section, text) {
 function translateGameData(section, data, fields) {
     return translationWalk(data, fields, v => translationGame(section, v));
 }
+// Remplace sur place, dans `data`, chaque texte présent mot pour mot dans la section (les clés, les noms hébreux et les notes internes restent).
+function translateExact(section, data) {
+    const texts = ((uiPack() || {}).games || {})[section];
+    if (UI_LANG === LanguageCore.BASE || !texts) return data;
+    const seen = new Set(), skip = ['id', 'he', 'sources', 'conjoint', 'statut'];
+    const walk = v => {
+        if (!v || typeof v !== 'object' || seen.has(v)) return;
+        seen.add(v);
+        Object.keys(v).forEach(k => {
+            if (skip.indexOf(k) >= 0) return;
+            const x = v[k];
+            if (typeof x !== 'string') { walk(x); return; }
+            if (Object.prototype.hasOwnProperty.call(texts, x) && !Object.isFrozen(v)) v[k] = texts[x];
+        });
+    };
+    walk(data);
+    return data;
+}
 // Les références aux sources (« Lévitique 1 ; 6:1-6 », « Michna Para 1:4 ») : les noms des livres et des traités sont remplacés, les chiffres restent.
 // Table `lists.cites` de ui/<langue>.js, les noms les plus longs d'abord.
 function translationCite(text) {
@@ -174,6 +192,9 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('periods', PeriodsData, ['fr', 'short', 'sum', 'lead', 'src', 'sefarade', 'ashkenaze', 'habad', 'note', 'grp', 'text', 'p0', 'p1', 'p2', 'p3',
             'hanouka', 'roshhodesh', 'mevarchim', 'chekalim', 'zakhor', 'para', 'hahodesh', 'hagadol', 'chazon', 'chouva']);
     }
+    // L'encens, les œuvres des sages et la chaîne : tout texte qui figure tel quel dans la section chain_bio, à toute profondeur.
+    translateExact('chain_bio', [typeof KetoretCore !== 'undefined' && KetoretCore, typeof LibraryCore !== 'undefined' && LibraryCore.WORKS,
+        typeof TransmissionCore !== 'undefined' && TransmissionCore]);
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
