@@ -146,6 +146,10 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('tsaraat', TsaraatData, ['fr', 'q', 'action', 't', 'short', 'text', 'todo', 'subject', 'later', 'lead', 'note', 'skinNote', 'title', 'lines']);
         translateCites(TsaraatData, ['ref']);
     }
+    if (typeof MessiahData !== 'undefined') {
+        translateGameData('messiah', MessiahData, ['fr', 'text', 'principle', 'failure', 'perfect', 'who', 'rambam', 'note', 'traditionsNote', 'other', 'safe', 'object']);
+        translateCites(MessiahData, ['ref', 'refs']);
+    }
 });
 
 // Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
