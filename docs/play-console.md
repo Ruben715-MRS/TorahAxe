@@ -12,7 +12,12 @@ npm run cap:sync:android      # build web allégé (--slim) + copie dans android
 npm run cap:open:android      # ouvre Android Studio ; ▶ pour lancer sur l'émulateur ou un téléphone
 ```
 
-Ligne de commande (JDK d'Android Studio : `export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`) :
+Ligne de commande, avec un JDK **21** (`brew install openjdk@21`) : celui d'Android Studio est passé à Java 25, que Gradle 8.14 ne sait pas
+utiliser (« Unsupported class file major version 69 »). Dans Android Studio, choisir aussi ce JDK dans Settings → Build Tools → Gradle → Gradle JDK.
+
+```bash
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+```
 
 ```bash
 npm run android:debug         # android/app/build/outputs/apk/debug/app-debug.apk

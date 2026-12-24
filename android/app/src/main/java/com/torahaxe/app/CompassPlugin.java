@@ -27,7 +27,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
     private boolean running = false;
     private boolean wanted = false;      // l'écran de la boussole est ouvert : à reprendre au retour de l'arrière-plan
     private int lastAccuracy = SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM;
-    private double lastSent = -1000;
+    private double lastSent = Double.NaN;      // NaN : rien envoyé, la prochaine mesure part toujours
     private final float[] matrix = new float[9];
     private final float[] orientation = new float[3];
 
@@ -61,7 +61,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
 
     private void listen() {
         // Un nouvel écran doit recevoir une mesure tout de suite, même si le téléphone n'a pas bougé depuis la dernière.
-        lastSent = -1000;
+        lastSent = Double.NaN;
         if (running) halt();
         running = sensorManager.registerListener(this, rotation, SensorManager.SENSOR_DELAY_UI);
     }
@@ -97,7 +97,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
         // Comme headingFilter = 1 sur iPhone : pas d'événement pour moins d'un degré de variation.
         double diff = Math.abs(azimuth - lastSent);
         if (diff > 180) diff = 360 - diff;
-        if (diff < 1) return;
+        if (diff < 1) return;          // toujours faux quand lastSent vaut NaN
         lastSent = azimuth;
         JSObject data = new JSObject();
         data.put("magneticHeading", azimuth);
