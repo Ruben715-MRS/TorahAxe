@@ -14,7 +14,8 @@
     var CATEGORIES = DATA.CATEGORIES;
 
     // Les clés de chaque entrée : les mots français, la transcription et les autres écritures, avec et sans réduction phonétique.
-    ENTRIES.forEach(function (e, i) {
+    // `reindex` les refait quand les mots changent de langue (js/app/translations.js).
+    function reindex() { ENTRIES.forEach(function (e, i) {
         e.index = i;
         var names = e.fr.concat([e.tr], e.alias);
         e.keys = names.map(G.fold);
@@ -22,7 +23,8 @@
         e.heKey = G.normalize(e.he);
         e.noteKey = G.fold(e.note);
         e.sortKey = G.normalize(e.fr[0]);
-    });
+    }); }
+    reindex();
 
     function byAlpha(a, b) { return a.sortKey < b.sortKey ? -1 : a.sortKey > b.sortKey ? 1 : a.index - b.index; }
 
@@ -53,7 +55,7 @@
         var raw = String(query == null ? '' : query).trim();
         if (!raw) return pool;
         var all = raw.split(/\s+/).filter(Boolean);
-        var words = all.filter(function (w) { return !/^(de|des|du|la|le|les|d'|l')$/i.test(w); });
+        var words = all.filter(function (w) { return !/^(de|des|du|la|le|les|d'|l'|the|of)$/i.test(w); });
         if (!words.length) words = all;
         var withNote = !(options && options.namesOnly);
         var scored = [];
@@ -80,5 +82,5 @@
         return out;
     }
 
-    return { ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, list: list, search: search, wordsFor: wordsFor };
+    return { ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, list: list, search: search, wordsFor: wordsFor, reindex: reindex };
 }));

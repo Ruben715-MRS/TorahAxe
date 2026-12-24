@@ -5,6 +5,7 @@
 // js/app/translations.js, textes de ui/<langue>-jeux.js) ; ce qu'une partie assemble elle-même (« Le bon ordre », « Commandements ») l'est à sa création, dans son écran.
 if (UI_LANG !== LanguageCore.BASE) {
     translateDictionaries();
+    translateGlossary();
     translateGameData('catalog', [GamesCatalog.SECTIONS, GamesCatalog.GAMES], ['title', 'fr', 'desc', 'card', 'kw', 'q', 'chips', 'items']);
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);

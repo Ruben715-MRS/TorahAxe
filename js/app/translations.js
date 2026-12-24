@@ -120,6 +120,31 @@ function translateDictionaries() {
     put(LexiconCore.ENTRIES, words.lexicon || {}, e => e.id);
     put(GemaraCore.ENTRIES, words.gemara || {}, e => e.key);
     put(GemaraCore.ABBREVIATIONS, words.gemara || {}, a => 'a:' + a.key);
+    // Siddour, Michna et mots courants : `words.glosses[sens français]`, ou `[sens|mot]` quand le même mot français traduit deux mots différents.
+    const glosses = words.glosses || {};
+    [SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, CommonWords.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]].forEach(list => list.forEach(e => {
+        const key = e.fr.join(' / ');
+        const texts = glosses[key + '|' + e.he] || glosses[key];
+        e.note = null;
+        if (texts) e.fr = texts;
+    }));
+}
+// Le glossaire de la vie juive et « Mot juste » : textes anglais posés sur les entrées elles-mêmes, puis clés de recherche recalculées (js/app/games-translation.js).
+function translateGlossary() {
+    const pack = uiPack();
+    if (!pack || !pack.glossary) return;
+    GlossaryCore.ENTRIES.forEach(e => {
+        const g = pack.glossary[e.id];
+        if (g) { e.tr = g[0]; e.alias = g[1]; e.fr = g[2]; }
+    });
+    MotJusteCore.ENTRIES.forEach(e => {
+        const m = (pack.motJuste || {})[e.cat + '|' + e.fr.join(' / ')];
+        if (!m) return;
+        e.fr = m[0]; e.tr = m[1]; e.alias = m[2];
+        if (m[3]) e.note = m[3];
+    });
+    GlossaryCore.reindex();
+    MotJusteCore.reindex();
 }
 // « Genèse 1:7 » avec le nom du livre dans la langue choisie ; la référence française reste celle des données (liens).
 function translationRef(ref) {

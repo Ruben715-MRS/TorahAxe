@@ -40,8 +40,9 @@
         return x;
     }
 
+    // Les clés de recherche, calculées à la lecture ; `reindex` les refait quand les textes changent de langue (js/app/translations.js).
     var byId = {};
-    ENTRIES.forEach(function (e) {
+    function reindex() { ENTRIES.forEach(function (e) {
         byId[e.id] = e;
         e.key = fold(e.tr);
         e.keys = [e.tr].concat(e.alias).map(fold);
@@ -52,7 +53,8 @@
         e.rawKeys = [e.tr].concat(e.alias).map(normalize);
         e.rawHay = normalize([e.tr, e.alias.join(' '), e.id].join(' '));
         e.rawFr = normalize(e.fr);
-    });
+    }); }
+    reindex();
 
     function get(id) { return byId[id] || null; }
 
@@ -147,7 +149,7 @@
 
     return {
         ENTRIES: ENTRIES, CATEGORIES: CATEGORIES, GO_TARGETS: GO_TARGETS,
-        normalize: normalize, fold: fold, get: get, list: list, search: search, initials: initials, byInitial: byInitial,
+        normalize: normalize, fold: fold, reindex: reindex, get: get, list: list, search: search, initials: initials, byInitial: byInitial,
         related: related, backlinks: backlinks, parseGo: parseGo, goLabelKey: goLabelKey
     };
 }));

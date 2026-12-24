@@ -265,3 +265,27 @@ test('jeux : leçons du Chemin et listes de chaque jeu traduites', () => {
     });
     assert.deepStrictEqual(missing, []);
 });
+
+// Le Siddour, la Michna et les mots courants (dictionnaire au toucher) : `words.glosses[sens français]`. Un sens français ajouté ou modifié doit l'être aussi ici.
+test('dictionnaire au toucher : chaque mot du Siddour, de la Michna et des mots courants a son sens anglais', () => {
+    const glosses = I.loadPack('en').words.glosses;
+    const Common = require('../js/commonWordsCore.js');
+    const entries = [].concat(require('../js/siddurLexiconCore.js').ENTRIES, require('../js/michnaLexiconCore.js').ENTRIES, Common.ENTRIES, [Common.HACHEM, Common.ON]);
+    const missing = entries.map(e => e.fr.join(' / ')).filter((key, i) => !plain([].concat(glosses[key + '|' + entries[i].he] || glosses[key] || []).join(' ')));
+    assert.deepStrictEqual(missing, []);
+});
+
+test('glossaire de la vie juive et « Mot juste » : toutes les fiches traduites', () => {
+    const pack = I.loadPack('en'), G = require('../js/glossaryData.js'), M = require('../js/motJusteData.js');
+    assert.deepStrictEqual(Object.keys(pack.glossary), G.ENTRIES.map(e => e.id));
+    G.ENTRIES.forEach(e => {
+        const [name, alias, text] = pack.glossary[e.id];
+        assert.ok(name && plain(text) && Array.isArray(alias), e.id);
+    });
+    const keys = M.ENTRIES.map(e => e.cat + '|' + e.fr.join(' / '));
+    assert.deepStrictEqual(Object.keys(pack.motJuste), keys);
+    M.ENTRIES.forEach((e, i) => {
+        const [words, tr, alias, note] = pack.motJuste[keys[i]];
+        assert.ok(words.length && words.every(Boolean) && tr && Array.isArray(alias) && !!note === !!e.note, keys[i]);
+    });
+});
