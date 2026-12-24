@@ -48,6 +48,10 @@ test('613 détails : un « en bref » qui ne fait que répéter le titre n\'est 
     assert.strictEqual(C.briefAddsInfo('Ne pas consulter un ov', 'Ne pas consulter un ov (un nécromancien).'), true);
 });
 
+test('613 détails : aucun « en bref » ne répète seulement le titre', () => {
+    assert.deepStrictEqual(C.list613('all').filter(c => !C.briefAddsInfo(c.text, c.detail.brief)).map(c => c.kind + c.n), []);
+});
+
 test('613 sources talmudiques : une liste non vide pour chaque commandement, au bon format', () => {
     const S = require('../js/commandmentsSourcesData.js');
     assert.strictEqual(S.POSITIVE.length, N.POSITIVE.length);
