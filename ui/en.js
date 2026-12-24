@@ -2093,6 +2093,7 @@ window.TORAHAXE_UI = {
    "button_file": "Other calendar (Google, Outlook…): .ics file",
    "calname": "TorahAxe: Hebrew calendar",
    "calname_native": "TorahAxe",
+   "denied_android": "TorahAxe does not have access to your calendar. Allow it in Settings › Apps › TorahAxe › Permissions › Calendar, then try again.",
    "denied": "TorahAxe does not have access to your calendar. Allow it in Settings › TorahAxe › Calendars, then try again.",
    "done": "File ready: {file} ({n} events).",
    "error": "Unable to create the file on this device.",

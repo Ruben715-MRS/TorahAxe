@@ -55,6 +55,12 @@ function icsBuild(o) {
 // L'application iOS écrit directement dans l'app Calendrier (plugin natif CalendarExport) ; ailleurs, null.
 function icsDirect() { return IcsCore.calendarPlugin({ capacitor: window.Capacitor }); }
 
+// L'accès au calendrier refusé : où le rétablir (le chemin n'est pas le même sur iPhone et sur Android).
+function icsDeniedText() {
+    const cap = window.Capacitor;
+    return cap && typeof cap.getPlatform === 'function' && cap.getPlatform() === 'android' ? t('ics.denied_android') : t('ics.denied');
+}
+
 // Remet le fichier à l'appareil (feuille de partage d'iOS dans l'application, sinon celle du navigateur, sinon un téléchargement) : voir IcsCore.deliver.
 function icsDeliver(name, text, opts) {
     return IcsCore.deliver({ capacitor: window.Capacitor, navigator: navigator, document: document, URL: URL, Blob: Blob, File: typeof File === 'undefined' ? undefined : File }, name, text, opts);
@@ -137,7 +143,7 @@ function icsPanel(ctx) {
         add.type = 'button';
         add.onclick = () => run(r => IcsCore.addToCalendar({ capacitor: window.Capacitor }, r.list, t('ics.calname_native')).then(res => {
             status.textContent = res.state === 'done' ? t('ics.added', { n: res.added, calendar: res.calendar })
-                : res.state === 'denied' ? t('ics.denied') : t('ics.error_calendar');
+                : res.state === 'denied' ? icsDeniedText() : t('ics.error_calendar');
         }));
         buttons.push(add);
         box.appendChild(add);
