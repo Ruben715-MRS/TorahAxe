@@ -5,8 +5,9 @@
 // mamzer, guer, divorcée, veuve…), puis les raisons et les sources de chaque règle du calculateur « père + mère → union et enfant ». Les calculs
 // sont dans js/statutsCore.js (testés dans tests/statutsCore.test.js).
 //
-// Source unique : le Rambam, Michné Torah, Séfer Kédoucha, Hilkhot Issouré Biah (ch. 1, 12, 15, 17, 18, 19), avec le principe de la Michna
+// Source principale : le Rambam, Michné Torah, Séfer Kédoucha, Hilkhot Issouré Biah (ch. 1, 12, 15, 17, 18, 19), avec le principe de la Michna
 // Kidouchin 3:12 pour la transmission du statut. Chaque règle cite sa halakha ; les citations sont vérifiées contre le texte hébreu.
+// Une seule exception, signalée à l'écran : la fille d'un non-Juif (Choulhan Aroukh, Even HaEzer 4:19 et 7:17).
 // C'est un outil pédagogique d'étude du Rambam, pas une décision halakhique : le Choulhan Aroukh et les usages locaux peuvent différer.
 //
 // Choix de périmètre (version de départ) :
@@ -65,7 +66,7 @@
           summary: 'Veuve sans enfant qui a fait la \'halitsa (déchaussement) avec son beau-frère au lieu du lévirat. Interdite au cohen par décret des sages (comme une divorcée), permise aux autres.',
           ref: 'Issouré Biah 17:7, 19:8' },
         { id: 'zonah', group: 'femmes', fr: 'Zona', he: 'זונה', father: false, mother: true,
-          summary: 'Terme technique, sans le sens péjoratif courant : Juive qui a eu une relation interdite à elle par un interdit égal pour tous (parenté, ou un non-Juif, mamzer, \'halal…). Interdite au cohen, permise aux autres. Le Rambam appelle aussi « zona » la convertie.',
+          summary: 'Terme technique, sans le sens péjoratif courant : Juive qui a eu une relation interdite à elle par un interdit égal pour tous (parenté, non-Juif, mamzer…), ou avec un \'halal, même si elle avait le droit de l\'épouser. Interdite au cohen, permise aux autres. Le Rambam appelle aussi « zona » la convertie.',
           ref: 'Issouré Biah 18:1, 18:2, 18:3' },
         { id: 'eshet_ish', group: 'femmes', fr: 'Femme mariée', he: 'אשת איש', father: false, mother: true,
           summary: 'Femme mariée à un autre homme que le père (en hébreu : « eshet ich »). C\'est une \'erva : l\'union est un adultère, passible du retranchement et, par le tribunal, de la strangulation. Les kidouchin n\'ont aucun effet ; l\'enfant est mamzer, sauf si le père est un non-Juif ou un esclave.',
@@ -109,7 +110,7 @@
         'union-nochri': { fr: 'Un Juif ne peut pas épouser une non-Juive, ni une Juive un non-Juif : « Tu ne t\'allieras pas par mariage avec eux » (Deutéronome 7:3). L\'interdit vaut pour toutes les nations.', ref: 'Issouré Biah 12:1' },
         'union-cohen-femmes': { fr: 'Le cohen ne peut épouser ni divorcée, ni zona, ni \'halala (Lévitique 21:7) : la convertie est assimilée à la zona, et la \'halala vaut la zona.', ref: 'Issouré Biah 17:1, 18:3, 19:11' },
         'union-cohen-halutzah': { fr: 'La \'halouça est interdite au cohen par décret des sages seulement, comme une divorcée.', ref: 'Issouré Biah 17:7' },
-        'union-cohen-shifha': { fr: 'Toute femme qui n\'est pas une Israélite est une « zona » au sens de la Torah : interdite au cohen.', ref: 'Issouré Biah 18:1, 17:6' },
+        'union-cohen-shifha': { fr: 'Toute femme qui n\'est pas une Israélite est une « zona » au sens de la Torah : interdite au cohen.', ref: 'Issouré Biah 18:1' },
         'union-mamzer': { fr: '« Un mamzer n\'entrera pas dans l\'assemblée de l\'Éternel » (Deutéronome 23:3) : un mamzer ne peut épouser qu\'une mamzeret ou une convertie, et une mamzeret qu\'un mamzer ou un guer.', ref: 'Issouré Biah 15:2, 15:7, 19:11' },
         'union-mamzer-shifha': { fr: 'Les sages ont permis au mamzer d\'épouser une shifha : ses enfants seront esclaves, puis affranchis, donc kasher.', ref: 'Issouré Biah 15:4' },
         'union-shifha': { fr: 'La shifha est interdite à l\'homme libre par décret des sages : sans peine de la Torah, mais passible de la makat mardout.', ref: 'Issouré Biah 12:11' },
@@ -130,7 +131,12 @@
     var NOTES = {
         'mere-zona': { fr: 'La Juive qui a une relation avec un non-Juif devient « zona » : elle est désormais interdite au cohen. Si elle est bat cohen, elle perd aussi la terouma.', ref: 'Issouré Biah 18:3' },
         'cohen-nochri': { fr: 'Pour le cohen, la relation avec une non-Juive est aussi passible des lashes au titre de « zona », même sans kidouchin.', ref: 'Issouré Biah 12:3, 17:6' },
-        'convertis-fille': { fr: 'Si le père et la mère sont tous deux convertis, sans ancêtre israélite, une fille de ce couple (même des générations plus tard) est interdite au cohen. L\'enfant est Israël kasher, mais cette fille ne pourra pas épouser un cohen.', ref: 'Issouré Biah 19:12' },
+        'convertis-fille': { fr: 'Si le père et la mère sont tous deux convertis, sans ancêtre israélite, une fille de ce couple (même des générations plus tard) ne doit pas, a priori, épouser un cohen ; si elle l\'a déjà épousé, on ne les sépare pas. L\'enfant est Israël kasher.', ref: 'Issouré Biah 19:12' },
+        'convertis-mamzer': { fr: 'L\'enfant de deux convertis, tout en étant Israël, peut encore épouser un mamzer ou une mamzeret, et ses descendants aussi, tant qu\'on sait qu\'ils viennent de convertis. Avec un parent israélite de naissance, il ne le peut pas.', ref: 'Issouré Biah 15:8, 15:9' },
+        'mere-devient-zona': { fr: 'Par la relation avec ce père, la femme devient « zona » : elle ne pourra plus épouser un cohen, et si elle est bat cohen elle perd la terouma. C\'est vrai même quand l\'union est permise.', ref: 'Issouré Biah 18:1, 18:2, 18:3' },
+        'mere-halala': { fr: 'Une fois l\'union consommée avec le cohen, la femme devient elle-même « \'halala ».', ref: 'Issouré Biah 19:1, 19:3, 19:6' },
+        'mere-halala-rabbinique': { fr: 'Une fois l\'union consommée avec le cohen, la \'halouça devient « \'halala », par décret des sages.', ref: 'Issouré Biah 19:8' },
+        'fille-nochri': { fr: 'Si l\'enfant est une fille, elle est « pegouma » (diminuée) pour la kehouna : on ne la marie pas à un cohen. Cette règle vient du Choulhan Aroukh ; les halakhot du Rambam citées ici ne la précisent pas.', ref: 'Choulhan Aroukh, Even HaEzer 4:19, 7:17' },
         'halal-fille-israel': { fr: 'La fille qu\'un Israël a d\'une \'halala est kasher et peut épouser un cohen d\'emblée.', ref: 'Issouré Biah 19:14' },
         'bat-cohen-ger-halal': { fr: 'La bat cohen peut épouser un \'halal ou un guer : l\'interdit de Lévitique 21 vise « les fils d\'Aharon », pas ses filles.', ref: 'Issouré Biah 19:11' },
         'almanah-cohen': { fr: 'Seul le Cohen Gadol ne peut épouser une veuve ; le cohen ordinaire le peut. Le Cohen Gadol n\'est pas encore dans le calculateur.', ref: 'Issouré Biah 17:1' },

@@ -84,7 +84,7 @@
         // 2. Un non-Juif et une Juive : l'union est interdite, les kidouchin n'ont pas d'effet, l'enfant suit sa mère.
         if (!fJew && mJew) {
             if (motherId === 'eshet_ish') {
-                notes.push('mere-zona');
+                notes.push('mere-zona', 'fille-nochri');
                 return result(fatherId, motherId, {
                     union: union('erva', ['union-eshet-ish', 'union-nochri']),
                     kiddushin: 'sans-effet', rule: 'mere',
@@ -93,6 +93,7 @@
                 });
             }
             if (motherId !== 'zonah') notes.push('mere-zona');
+            if (motherId !== 'mamzer') notes.push('fille-nochri');
             return result(fatherId, motherId, {
                 union: union('lav', ['union-nochri']),
                 kiddushin: 'sans-effet', rule: 'mere',
@@ -156,7 +157,13 @@
             childReasons = ['enfant-pere']; rule = 'pere';
         }
 
-        if (fatherId === 'ger' && motherId === 'ger') notes.push('convertis-fille');
+        // Ce que la relation change pour la femme (18:1-3, 19:1-8). Rien à ajouter si elle est déjà dans cet état.
+        if (fatherId === 'halal' && !has(['zonah', 'ger', 'halal'], motherId)) notes.push('mere-devient-zona');
+        if (fatherId === 'mamzer' && !has(['zonah', 'ger', 'halal', 'mamzer'], motherId)) notes.push('mere-devient-zona');
+        if (fatherId === 'cohen' && has(['ger', 'gerushah', 'zonah'], motherId)) notes.push('mere-halala');
+        if (fatherId === 'cohen' && motherId === 'halutzah') notes.push('mere-halala-rabbinique');
+
+        if (fatherId === 'ger' && motherId === 'ger') notes.push('convertis-fille', 'convertis-mamzer');
         if (fatherId === 'israel' && motherId === 'halal') notes.push('halal-fille-israel');
         if ((fatherId === 'halal' || fatherId === 'ger') && motherId === 'cohen') notes.push('bat-cohen-ger-halal');
         if (fatherId === 'cohen' && motherId === 'almanah') notes.push('almanah-cohen');
