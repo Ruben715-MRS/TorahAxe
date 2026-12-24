@@ -284,6 +284,13 @@
         return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’`\-]/g, '');
     }
 
+    // La ligne En bref ne vaut d'être affichée que s'il dit un mot que le titre ne dit pas : une copie du titre, même dans un autre ordre, est tue.
+    function briefAddsInfo(title, brief) {
+        var words = function (s) { return normalize(s).split(/[^0-9a-z\u0590-\u05ff]+/).filter(Boolean); };
+        var known = words(title);
+        return words(brief || '').some(function (w) { return known.indexOf(w) < 0; });
+    }
+
     // --- La sanction de chaque commandement (js/commandmentsSanctionsData.js) ------------------------------------------------------------------
 
     // Les codes de sanction, dans l'ordre de la légende ; les libellés sont dans ui/fr.json (tools.cmd_sanction_<code>, et cmd_sanction_help_<code>).
@@ -649,7 +656,7 @@
     return {
         SETS: SETS, LISTS613: LISTS613, KARET_CASES: KARET_CASES,
         getSet: getSet, itemsOf: itemsOf, itemKey: itemKey, fieldsOf: fieldsOf, neighbor: neighbor,
-        kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize,
+        kindsOf: kindsOf, list613: list613, groupOf: groupOf, search613: search613, normalize: normalize, briefAddsInfo: briefAddsInfo,
         SANCTION_CODES: SANCTION_CODES, SANCTION_FILTERS: SANCTION_FILTERS, sanctionOf: sanctionOf, matchesSanction: matchesSanction,
         parseVerseRef: parseVerseRef, parseSources: parseSources, parseChoulhan: parseChoulhan, rambamPartOf: rambamPartOf, workRefOf: workRefOf, parseSource: parseSource, TRACTATE_IDS: TRACTATE_IDS
     };

@@ -343,7 +343,7 @@ function update613() {
                 appendVerseLinks(r, c.ref);
                 // Avec un détail : seul le titre est visible, et un appui déplie le détail, puis la source et la sanction. Sinon, tout reste affiché.
                 if (c.detail) {
-                    const detail = detailBlock(c.detail);
+                    const detail = detailBlock(c.text, c.detail);
                     detail.append(r, sanctionLine(c.sanction));
                     li.appendChild(name);
                     makeExpandable(li, name, detail);
@@ -357,9 +357,9 @@ function update613() {
     });
 }
 
-// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva), « Aujourd'hui » (ce qu'il en est de nos jours)
+// Le détail d'un commandement des 613, replié sous son titre : « En bref » (ce que demande la mitsva, s'il dit plus que le titre), « Aujourd'hui » (ce qu'il en est de nos jours)
 // et ses sources talmudiques.
-function detailBlock(detail) {
+function detailBlock(title, detail) {
     const box = document.createElement('div');
     box.className = 'cmd-detail';
     const section = (titleKey, text, className) => {
@@ -370,7 +370,7 @@ function detailBlock(detail) {
         p.append(label, document.createTextNode(text));
         return p;
     };
-    box.appendChild(section('cmd_detail_brief', detail.brief));
+    if (CommandmentsCore.briefAddsInfo(title, detail.brief)) box.appendChild(section('cmd_detail_brief', detail.brief));
     const today = section('cmd_detail_today', cmdText('cmd_today_' + detail.today), 'cmd-detail-today is-' + detail.today);
     if (detail.note) today.appendChild(document.createTextNode(' ' + detail.note));
     box.appendChild(today);

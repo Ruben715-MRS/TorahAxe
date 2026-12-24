@@ -42,6 +42,12 @@ test('613 détails : la recherche porte aussi sur l\'explication « en bref »'
     assert.ok(found.every(c => C.normalize(c.text + ' ' + c.ref + ' ' + c.detail.brief).includes('astrologie')));
 });
 
+test('613 détails : un « en bref » qui ne fait que répéter le titre n\'est pas affiché', () => {
+    assert.strictEqual(C.briefAddsInfo('Ne pas faire de faux témoignage', 'Ne pas faire de faux témoignage.'), false);
+    assert.strictEqual(C.briefAddsInfo('Offrir un sacrifice supplémentaire à Chavouot', 'Offrir à Chavouot un sacrifice supplémentaire.'), false);
+    assert.strictEqual(C.briefAddsInfo('Ne pas consulter un ov', 'Ne pas consulter un ov (un nécromancien).'), true);
+});
+
 test('613 sources talmudiques : une liste non vide pour chaque commandement, au bon format', () => {
     const S = require('../js/commandmentsSourcesData.js');
     assert.strictEqual(S.POSITIVE.length, N.POSITIVE.length);
