@@ -1526,6 +1526,7 @@
     <script src="js/mapGameCore.js"></script>
     <script src="js/pathLessons.js"></script>
     <script src="js/pathCore.js"></script>
+    <script src="js/firstDafCore.js"></script>
     <script src="js/dailyGameCore.js"></script>
     <script src="js/gamesCatalog.js"></script>
     <script src="js/progressCore.js"></script>
@@ -1556,6 +1557,7 @@
     <script src="js/app/order-game.js"></script>
     <script src="js/app/map-game.js"></script>
     <script src="js/app/daily-game.js"></script>
+    <script src="js/app/first-daf.js"></script>
     <script src="js/app/path.js"></script>
     <script src="js/rambamYomiTable.js"></script>
     <script src="js/rambamYomiCore.js"></script>
@@ -1791,6 +1793,19 @@
             <h3 data-i18n="arcade.over">Partie terminée</h3>
             <p id="dailygame-over-text"></p>
             <p id="dailygame-over-progress"></p>
+        </div>
+    </div>
+
+<div id="screen-first-daf" class="list-screen hidden">
+        <button class="back-btn" id="firstdaf-back" onclick="firstDafBack()" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title" id="firstdaf-title" data-i18n="firstdaf.title">Ma première page de Guémara</h2>
+        <div class="firstdaf-progress" aria-hidden="true"><span id="firstdaf-bar"></span></div>
+        <div class="firstdaf-body">
+            <div class="firstdaf-frame" id="firstdaf-frame"></div>
+            <div class="firstdaf-side">
+                <div class="firstdaf-guide" id="firstdaf-guide"></div>
+                <div class="firstdaf-dock" id="firstdaf-dock"></div>
+            </div>
         </div>
     </div>
 

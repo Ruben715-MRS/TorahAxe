@@ -21171,3 +21171,47 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .dedication-names-row { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); gap: 6px; margin-top: 6px; }
 .dedication-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-top: 8px; }
 .dedication-message { font-size: 13px; margin: 8px 0 0; min-height: 1em; }
+
+/* « Ma première page de Guémara » (js/app/first-daf.js) : la page en haut, le guide dessous ; côte à côte quand l'écran est large. L'écran ne défile pas : le guide, si besoin. */
+#screen-first-daf { overflow: hidden; padding-bottom: 0; }
+#screen-first-daf > .header-title { margin-bottom: 8px; }
+.firstdaf-progress { flex: none; width: 100%; max-width: 760px; height: 4px; border-radius: 2px; background: var(--border-soft); overflow: hidden; }
+.firstdaf-progress > span { display: block; width: 0; height: 100%; background: var(--progress-green); transition: width 0.3s; }
+.firstdaf-body { flex: 1; min-height: 0; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; padding-top: 10px; box-sizing: border-box; }
+.firstdaf-frame { flex: 0 0 auto; position: relative; height: min(43vh, 108vw); overflow: hidden; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); direction: ltr; touch-action: manipulation; cursor: pointer; }
+.firstdaf-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 0.7s ease; -webkit-user-select: none; user-select: none; }
+.firstdaf-sheet .talmud-xw { transition: opacity 0.3s; }
+.firstdaf-sheet.has-lit .talmud-xw { opacity: 0.28; }
+.firstdaf-sheet.has-lit .talmud-xw.is-lit { opacity: 1; background: rgba(212, 160, 23, 0.3); box-shadow: 0 0 0 0.12em rgba(212, 160, 23, 0.3); }
+.firstdaf-side { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.firstdaf-guide { flex: 1; min-height: 0; overflow-y: auto; color: var(--text-dark); font-size: 15px; line-height: 1.45; }
+.firstdaf-guide.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent); }   /* il reste du texte plus bas */
+.firstdaf-guide p { margin: 0 0 8px; }
+.firstdaf-step { margin: 0 0 6px; font-size: 18px; font-weight: 700; color: var(--text-dark); outline: none; }
+.firstdaf-ask { font-weight: 600; }
+.firstdaf-quote { margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); }
+.firstdaf-quote p { margin: 0; }
+.firstdaf-he { font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; font-size: 23px; line-height: 1.5; text-align: right; }
+.firstdaf-ph { font-size: 13px; font-style: italic; color: var(--muted-text); }
+.firstdaf-tr { font-weight: 600; }
+.firstdaf-choices { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.firstdaf-choice { padding: 10px 14px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; text-align: start; cursor: pointer; }
+.firstdaf-choice.is-wrong { opacity: 0.5; text-decoration: line-through; }
+.firstdaf-choice.is-good { border-color: var(--progress-green); font-weight: 700; }
+.firstdaf-guide .firstdaf-status { font-weight: 700; color: var(--danger-red-text); }
+.firstdaf-guide .firstdaf-status.is-good { color: var(--success-text); }
+.firstdaf-status:empty { display: none; }
+.firstdaf-recap { list-style: none; margin: 0; padding: 0; }
+.firstdaf-recap li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--border-soft); }
+.firstdaf-recap span { text-align: end; color: var(--muted-text); }
+.firstdaf-dock { flex: none; display: flex; gap: 8px; padding: 8px 0 calc(12px + env(safe-area-inset-bottom, 0px)); }
+.firstdaf-dock > .btn { flex: 1; padding: 12px 10px; }
+.firstdaf-dock > .btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
+:root[data-theme="dark"] .firstdaf-dock > .btn-secondary { color: var(--text-dark); }
+@media (min-width: 900px) and (orientation: landscape) {
+    #screen-first-daf .firstdaf-body, #screen-first-daf .firstdaf-progress { max-width: 1100px; }
+    .firstdaf-body { flex-direction: row; gap: 24px; padding-bottom: 16px; }
+    .firstdaf-frame { flex: 1.3; height: auto; }
+    .firstdaf-guide { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .firstdaf-sheet, .firstdaf-sheet .talmud-xw, .firstdaf-progress > span { transition: none; } }
