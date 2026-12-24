@@ -208,6 +208,7 @@ function pathRenderWorld(container, world, progress, currentId, season) {
     head.appendChild(pathEl('span', 'path-world-stars', '★ ' + PathCore.worldStars(world, progress) + ' / ' + PathCore.worldMaxStars(world)));
     section.appendChild(head);
     pathRenderWorldNote(section, world, progress, open, season);
+    if (world.id === 'fondations' && typeof firstDafPathCard === 'function') section.appendChild(firstDafPathCard());   // l'initiation à la page de Guémara, ouverte à tous
     if (!world.parent) PathCore.islandsOf(world).forEach(island => section.appendChild(pathIslandCard(island, world, progress, season)));
 
     const count = levels.length;

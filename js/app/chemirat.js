@@ -220,11 +220,31 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     // « Lu » : le suivi d'étude (Réglages), seulement s'il est activé et pour la loi d'aujourd'hui.
     if (n === today && typeof studyOn === 'function' && studyOn() && typeof studyStore === 'function') {
         const done = StudyCore.isDone(studyStore(), 'chemirat', chemState.fixed);
-        const mark = chemEl('button', 'btn-secondary chem-read' + (done ? ' is-done' : ''), done ? t('chemirat.read_done') : t('chemirat.read_todo'));
+        // Le style des boutons d'un livre de la Bibliothèque ; une fois lu, une coche verte.
+        const mark = chemEl('button', 'settings-link-btn chem-read' + (done ? ' is-done' : ''));
         mark.type = 'button';
+        if (done) {
+            const check = chemEl('span', 'chem-check', '✓');
+            check.setAttribute('aria-hidden', 'true');
+            mark.appendChild(check);
+        }
+        mark.appendChild(document.createTextNode(done ? t('chemirat.read_done') : t('chemirat.read_todo')));
         mark.setAttribute('aria-pressed', done ? 'true' : 'false');
-        mark.onclick = () => { studyToggle('chemirat', chemState.fixed); chemDraw(active, pos, today, n, day, he, fr); };
+        mark.onclick = () => {
+            studyToggle('chemirat', chemState.fixed);
+            chemDraw(active, pos, today, n, day, he, fr);
+            // La coche apparaît d'un petit bond, au toucher seulement (pas à chaque réouverture de l'écran).
+            const tick = toolEl('chem-body').querySelector('.chem-check');
+            if (tick) tick.classList.add('is-new');
+        };
         body.appendChild(mark);
+    }
+    // Le livre intégral (Bibliothèque), ouvert au premier seif du jour, avec les notes de l'auteur.
+    if (typeof sefOpenChapter === 'function') {
+        const full = chemEl('button', 'action-btn-wide chem-full', t('chemirat.full_book'));
+        full.type = 'button';
+        full.onclick = () => sefOpenChapter('hafets-haim', day.klal, day.seifim[0] - 1, 'screen-tool-chemirat');
+        body.appendChild(full);
     }
     body.appendChild(chemEl('p', 'tool-small', t('chemirat.advice')));
     body.appendChild(chemEl('p', 'tool-small chem-credits', t('chemirat.credits')));

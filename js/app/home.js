@@ -56,6 +56,7 @@ const HOME_ENTRIES = {
     letters: { he: 'אלף־בית', fr: tx('Lire l\'hébreu'), desc: tx('Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi'), kw: tx('rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture'), ex: { kind: 'word', he: 'א ב ג', q: tx('Alef, bet, guimel…') }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: tx('Hébreu'), desc: tx('8 000 mots de la Bible, dans les deux sens, avec leur racine'), kw: tx('dictionnaire français hébreu vocabulaire racine'), ex: { kind: 'word', he: 'מֶלֶךְ', q: 'roi · racine מ־ל־ך' }, run: homeTool('lexicon') },
     glossary: { he: 'מילון', fr: tx('Glossaire'), desc: tx('Plus de 400 mots de la vie juive, et le mot juste en français : Décalogue, lévirat, mosaïque…'), kw: tx('mot juste français traduction dictionnaire inversé deutéronome décalogue lévirat pontife glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel'), ex: { kind: 'choice', q: tx('Louange : Psaumes 113 à 118'), chips: [tx('Hallel')], ok: 0 }, run: homeTool('glossary') },
+    firstDaf: { he: 'דַּף ב׳', fr: tx('Initiation au Talmud'), desc: tx('Une vraie page, pas à pas, de la Michna à Rachi'), kw: tx('ma première page guemara gemara talmud débuter débutant initiation apprendre page daf berakhot rachi tossafot michna'), ex: { kind: 'word', he: 'מֵאֵימָתַי', q: tx('À partir de quand ?') }, run: () => openFirstDaf('screen-main') },
     gemara: { he: 'ארמית', fr: tx('Araméen'), desc: tx('Le vocabulaire de la Guémara, ses abréviations et ses sages'), kw: 'dictionnaire guemara talmud vocabulaire', ex: { kind: 'word', he: 'תָּא חֲזֵי', q: tx('« viens, vois »') }, run: homeTool('gemara') },
     gematria: { he: 'גימטריה', fr: tx('Guématria'), desc: tx('La valeur des lettres d\'un mot, en quatre modes de calcul'), kw: 'valeur lettres nombres', ex: { kind: 'equation', he: 'שלום', value: '376', q: tx('Valeur standard') }, run: homeTool('gematria') },
     genealogy: { he: 'תולדות', fr: tx('Généalogie'), desc: tx('D\'Adam aux rois et aux prophètes, dans un seul arbre'), kw: tx('arbre adam abraham rois juges prophètes nations'), ex: { kind: 'chain', items: [tx('Avraham'), tx('Yits\'hak'), tx('Yaakov')] }, run: homeTool('genealogy') },
@@ -111,8 +112,8 @@ const HOME_LAYOUT = {
         // La Bibliothèque : les rayons des livres (js/sefarimCore.js), et « Tous les livres ». Un livre de plus va dans un rayon, pas dans l'onglet.
         { id: 'textes', title: tx('Bibliothèque'), as: 'texts', ids: ['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'shelfMidrash'] },
         { id: 'daily', title: tx('Mon étude'), as: 'games', ids: ['plans', 'chemirat', 'tanyaToday', 'choulhan', 'saved'], subs: () => ({ plans: homePlansDesc(), saved: typeof savedHomeDesc === 'function' ? savedHomeDesc() : HOME_ENTRIES.saved.desc }) },
-        // Lire les textes : le Tikkoun (s'entraîner à lire dans le rouleau) en tête, puis l'alphabet, le vocabulaire et la guématria.
-        { id: 'hebreu', title: tx('Lire les textes'), as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'gematria'] },
+        // Lire les textes : le Tikkoun (s'entraîner à lire dans le rouleau) en tête, puis l'alphabet, l'hébreu, l'araméen, une première page du Talmud et la guématria.
+        { id: 'hebreu', title: tx('Lire les textes'), as: 'games', ids: ['torahReader', 'letters', 'lexicon', 'gemara', 'firstDaf', 'gematria'] },
         { id: 'halakha', title: tx('Repères'), as: 'games', ids: ['commandments', 'messiah', 'library', 'glossary'] }
     ],
     explorer: [
@@ -751,7 +752,8 @@ function homeSection(content, section) {
         content.appendChild(details);
         return;
     }
-    if (!section.untitled) content.appendChild(hEl('h2', 'home-section-title', section.title));   // `untitled` : la suite de la section précédente
+    // `untitled` : la suite de la section précédente. Le bandeau du Chemin porte déjà son nom : pas de titre au-dessus.
+    if (!section.untitled && section.as !== 'banner') content.appendChild(hEl('h2', 'home-section-title', section.title));
     if (section.as === 'rows') { content.appendChild(homeRows(entries, section.subs && section.subs())); return; }
     if (section.as === 'games') {
         const cards = homeGameCards(entries, section.subs && section.subs(), section.id);
@@ -816,6 +818,12 @@ function homeBlueBanner(heText, fr, desc, go, onclick, ratio) {
     return b;
 }
 
+// L'intitulé du premier bandeau d'un onglet, dans la carte (comme « À cette heure » sur Aujourd'hui) : en titre au-dessus, il écartait la carte de l'en-tête.
+function homeBannerLabel(banner, label) {
+    banner.querySelector('.home-path-text').prepend(hEl('span', 'home-path-label', label));
+    return banner;
+}
+
 // « Reprendre » (Étude) : les lecteurs du Tikkoun, du Tanakh, de la Michna, du Talmud et des livres de la Bibliothèque notent ce qu'on lit (homeStudyMark, à chaque passage affiché) ;
 // le bandeau y ramène. Rien de noté : il propose d'ouvrir le Tanakh.
 const HOME_STUDY_KEY = 'torahaxe_last_study';
@@ -872,13 +880,12 @@ function homeStudyResume(r) {
 
 function homeResumeBanner(content, title) {
     const r = homeStudyLast();
-    content.appendChild(hEl('h2', 'home-section-title', r ? title : tx('Pour commencer')));
     if (r) {
-        content.appendChild(homeBlueBanner(r.he || HOME_ENTRIES[r.tool].he, r.title, tx('{v} · là où vous vous étiez arrêté', { v: HOME_STUDY_TOOLS[r.tool] }), tx('Continuer'),
-            () => homeStudyResume(r), typeof r.ratio === 'number' ? r.ratio : undefined));
+        content.appendChild(homeBannerLabel(homeBlueBanner(r.he || HOME_ENTRIES[r.tool].he, r.title, tx('{v} · là où vous vous étiez arrêté', { v: HOME_STUDY_TOOLS[r.tool] }), tx('Continuer'),
+            () => homeStudyResume(r), typeof r.ratio === 'number' ? r.ratio : undefined), title));
         return;
     }
-    content.appendChild(homeBlueBanner(HOME_ENTRIES.tanakh.he, tx('Le Tanakh'), tx('Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit'), tx('Ouvrir'), HOME_ENTRIES.tanakh.run));
+    content.appendChild(homeBannerLabel(homeBlueBanner(HOME_ENTRIES.tanakh.he, tx('Le Tanakh'), tx('Les 24 livres, verset par verset, avec les commentaires : commencez par Béréchit'), tx('Ouvrir'), HOME_ENTRIES.tanakh.run), tx('Pour commencer')));
 }
 
 // Le bandeau « Prochains siyoumim » du haut de « Tous les livres » (js/app/sefarim.js) : le cycle commun (Rambam, Téhilim, Daf Yomi…) qui se termine le plus tôt, et le suivant.
@@ -944,8 +951,7 @@ function homeSeasonFill(holder, model) {
     const x = pick.item;
     const dates = ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil');
     const note = x.note ? String(x.note).replace(/\.\s*$/, '') : '';
-    holder.appendChild(hEl('h2', 'home-section-title', pick.title));
-    holder.appendChild(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })));
+    holder.appendChild(homeBannerLabel(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })), pick.title));
 }
 
 function homeSeasonBanner(content) {

@@ -59,7 +59,7 @@ disponible à part.
 
 | | Monde | Niveaux |
 |---|---|---|
-| ✅ | 📜 **Les fondations** | Torah écrite, Torah orale · La chaîne de la transmission (+ « Maîtres et élèves ») · Les grands livres de la halakha · Qu'est-ce qu'une halakha ? · 👑 Le grand examen des fondations |
+| ✅ | 📜 **Les fondations** | Torah écrite, Torah orale · La chaîne de la transmission (+ « Maîtres et élèves ») · Les grands livres de la halakha · Qu'est-ce qu'une halakha ? · 👑 Le grand examen des fondations · carte « Initiation au Talmud » (js/app/first-daf.js) : l'initiation sur Berakhot 2a et 2b |
 
 ### Arc I · Ma journée (Ora'h 'Haïm 1 à 240)
 

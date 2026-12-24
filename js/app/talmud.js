@@ -787,6 +787,51 @@ function talmudDafPlanLines(tr, book, page, layout) {
     return lines;
 }
 
+// La feuille d'un plan, ligne par ligne : { sheet, fit (resserre les lignes à la largeur affichée), words (les mots de chaque flux, dans l'ordre du plan) }.
+// Sert aussi à « Initiation au Talmud » (js/app/first-daf.js).
+function talmudDafSheet(layout, lines) {
+    const sheet = talmudNode('div', 'talmud-xpage');
+    const pageH = TalmudCore.dafHeight(layout);   // même blanc en bas qu'en haut
+    sheet.style.aspectRatio = layout.w + ' / ' + pageH;
+    const words = {};
+    for (const s of ['G', 'R', 'T']) {
+        const st = layout.streams[s];
+        words[s] = [];
+        lines[s].forEach(l => {
+            const el = talmudNode('div', 'talmud-xl talmud-xl-' + s + (l.full ? ' is-full' : '') + (l.frame ? ' is-frame' : ''));
+            el.lang = 'he';
+            const h = l.frame ? l.h : st.p;   // un cadre (premier mot du traité) garde la hauteur imprimée ; son mot y est en grand
+            el.style.left = (l.x0 / layout.w * 100) + '%';
+            el.style.width = ((l.x1 - l.x0) / layout.w * 100) + '%';
+            el.style.top = ((l.y - h / 2) / pageH * 100) + '%';
+            el.style.height = (h / pageH * 100) + '%';
+            el.style.fontSize = 'calc(var(--daf-s) * ' + (l.frame ? Math.round(h * 0.42) : st.fs) + 'px)';
+            l.words.forEach(w => {
+                const sp = talmudNode('span', 'talmud-xw');
+                sp.vocalText = w.v;   // les voyelles, que la page n'affiche pas : le dictionnaire au toucher en a besoin
+                w.runs.forEach(r => sp.appendChild(r[1] ? talmudNode('b', '', r[0]) : document.createTextNode(r[0])));
+                el.appendChild(sp);
+                words[s].push(sp);
+            });
+            sheet.appendChild(el);
+        });
+    }
+    const fit = () => {
+        const w = sheet.clientWidth;
+        if (!w) return;
+        sheet.style.setProperty('--daf-s', String(w / layout.w));
+        // Une ligne dont les mots, dans la police de l'application, dépassent la largeur imprimée est resserrée plutôt que de déborder.
+        sheet.querySelectorAll('.talmud-xl:not(.is-frame)').forEach(el => {
+            el.style.transform = '';
+            const kids = Array.from(el.children);
+            const need = kids.reduce((n, k) => n + k.getBoundingClientRect().width, 0) + Math.max(0, kids.length - 1) * (parseFloat(getComputedStyle(el).columnGap) || 0);
+            const room = el.getBoundingClientRect().width;
+            if (need > room * 1.003) { el.style.transformOrigin = 'right center'; el.style.transform = 'scaleX(' + (room / need) + ')'; }
+        });
+    };
+    return { sheet, fit, words };
+}
+
 function talmudDafExactNode(tr, book, page, layout) {
     const lines = talmudDafPlanLines(tr, book, page, layout);
     if (lines === undefined) {
@@ -807,42 +852,7 @@ function talmudDafExactNode(tr, book, page, layout) {
     full.type = 'button';
     bar.appendChild(out); bar.appendChild(level); bar.appendChild(zin); bar.appendChild(full);
     const frame = talmudNode('div', 'talmud-xframe');
-    const sheet = talmudNode('div', 'talmud-xpage');
-    const pageH = TalmudCore.dafHeight(layout);   // même blanc en bas qu'en haut
-    sheet.style.aspectRatio = layout.w + ' / ' + pageH;
-    for (const s of ['G', 'R', 'T']) {
-        const st = layout.streams[s];
-        lines[s].forEach(l => {
-            const el = talmudNode('div', 'talmud-xl talmud-xl-' + s + (l.full ? ' is-full' : '') + (l.frame ? ' is-frame' : ''));
-            el.lang = 'he';
-            const h = l.frame ? l.h : st.p;   // un cadre (premier mot du traité) garde la hauteur imprimée ; son mot y est en grand
-            el.style.left = (l.x0 / layout.w * 100) + '%';
-            el.style.width = ((l.x1 - l.x0) / layout.w * 100) + '%';
-            el.style.top = ((l.y - h / 2) / pageH * 100) + '%';
-            el.style.height = (h / pageH * 100) + '%';
-            el.style.fontSize = 'calc(var(--daf-s) * ' + (l.frame ? Math.round(h * 0.42) : st.fs) + 'px)';
-            l.words.forEach(w => {
-                const sp = talmudNode('span', 'talmud-xw');
-                sp.vocalText = w.v;   // les voyelles, que la page n'affiche pas : le dictionnaire au toucher en a besoin
-                w.runs.forEach(r => sp.appendChild(r[1] ? talmudNode('b', '', r[0]) : document.createTextNode(r[0])));
-                el.appendChild(sp);
-            });
-            sheet.appendChild(el);
-        });
-    }
-    const fit = () => {
-        const w = sheet.clientWidth;
-        if (!w) return;
-        sheet.style.setProperty('--daf-s', String(w / layout.w));
-        // Une ligne dont les mots, dans la police de l'application, dépassent la largeur imprimée est resserrée plutôt que de déborder.
-        sheet.querySelectorAll('.talmud-xl:not(.is-frame)').forEach(el => {
-            el.style.transform = '';
-            const kids = Array.from(el.children);
-            const need = kids.reduce((n, k) => n + k.getBoundingClientRect().width, 0) + Math.max(0, kids.length - 1) * (parseFloat(getComputedStyle(el).columnGap) || 0);
-            const room = el.getBoundingClientRect().width;
-            if (need > room * 1.003) { el.style.transformOrigin = 'right center'; el.style.transform = 'scaleX(' + (room / need) + ')'; }
-        });
-    };
+    const { sheet, fit } = talmudDafSheet(layout, lines);
     const apply = () => {
         sheet.style.width = (talmudDafZoom * 100) + '%';
         level.textContent = t('tools.talmud_scan_zoom') + ' ' + Math.round(talmudDafZoom * 100) + ' %';
