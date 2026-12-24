@@ -1827,7 +1827,7 @@
     "export_ready": "Fichier prêt.",
     "export_done": "Fichier téléchargé ({name}).",
     "import_done": "{added} ajouté(s), {skipped} ignoré(s).",
-    "home_empty": "Appuyez longuement sur un verset, une michna ou un passage du Talmud pour le garder ici",
+    "home_empty": "Appuyez longuement sur un passage pour le garder",
     "home_count_one": "1 passage gardé, avec vos notes",
     "home_count": "{n} passages gardés, avec vos notes",
     "err_storage": "Impossible d'enregistrer sur cet appareil : le stockage est plein ou indisponible.",
