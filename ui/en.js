@@ -4341,6 +4341,8 @@ window.TORAHAXE_UI = {
   "État d'Israël": "State of Israel",
   "Des origines antiques à aujourd'hui : fondation, guerres, construction nationale": "From ancient origins to today: founding, wars, nation building",
   "frise israël chronologie": "timeline israel chronology",
+  "Rejouer": "Play again",
+  "Retour à l'accueil": "Back to home",
   "frise histoire chronologie": "timeline history chronology",
   "frise hassidisme chronologie": "timeline hasidism chasidism chronology",
   "L'affaire Dreyfus": "The Dreyfus Affair",
