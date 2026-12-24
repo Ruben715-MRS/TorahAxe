@@ -7947,6 +7947,9 @@ window.TORAHAXE_UI = {
    "expression": "expression"
  },
  "phrases": {
+  "Masquer les noms des groupes": "Hide the group names",
+  "Disposition de la frise": "Timeline layout",
+  "Dix jours de pénitence": "Ten Days of Repentance",
   "bélier": "ram",
   "béliers": "rams",
   "bouc de 'hatat": "goat of the chatat",

@@ -134,6 +134,10 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('korbanot', KorbanotData, ['SCOPES', 'SPECIES', 'SEXES', 'DUTIES', 'HOLINESS', 'fr', 'summary', 'part', 'situation', 'animal', 'one', 'many', 'measure', 'oil', 'note', 'text', 'tribe', 'prince', 'MENAHOT_NOTES', 'ANIMAL_NOTE', 'second']);
         translateCites(KorbanotData, ['ref', 'SPECIES_REF']);
     }
+    if (typeof MishkanCore !== 'undefined') {
+        translateGameData('mishkan', MishkanCore, ['fr', 'hint', 'text', 'facts', 'dims', 'material', 'highFr', 'title', 'intro', 'halakha', 'colorFr', 'sign', 'duty', 'mishkan', 'first', 'second', 'herod', 'note', 'name', 'label']);
+        translateCites(MishkanCore, ['ref']);
+    }
 });
 
 // Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
