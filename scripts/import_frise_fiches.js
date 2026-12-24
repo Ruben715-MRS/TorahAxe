@@ -6,6 +6,8 @@
 // Un titre différent (corrigé depuis dans HistoriAxe) est repris d'HistoriAxe, avec sa description, et signalé.
 // Typographie de TorahAxe : espaces insécables avant « : ; ? ! » et dans les guillemets (MichnaCore.frenchTypography), et entre un nombre et « % ».
 //
+// Attention : des titres, des dates et des fiches ont été corrigés ici depuis (décembre 2026) ; relancer l'import les remplacerait par ceux d'HistoriAxe.
+//
 // Usage : node scripts/import_frise_fiches.js <dossier du dépôt HistoriAxe>
 'use strict';
 const fs = require('fs');

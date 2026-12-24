@@ -2608,7 +2608,7 @@
                         'On les noue 613 fois au total',
                         'On les embrasse 613 fois par an'
                     ],
-                    explain: 'Le mot « tsitsit » vaut 600 ; avec huit fils et cinq nœuds, 613. La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».',
+                    explain: 'La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».',
                     src: 'Rachi sur Bamidbar 15:39',
                     review: true
                 },
@@ -2700,7 +2700,7 @@
                         'On les dénoue, puis on les renoue',
                         'Rien de particulier'
                     ],
-                    explain: 'On rassemble les quatre franges avant le Chéma. On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.',
+                    explain: 'On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 24:2-4',
                     review: true
                 },
@@ -3221,7 +3221,7 @@
                     id: 'pr-femmes-2',
                     q: 'Selon l’usage séfarade, quelles Amidot une femme dit-elle chaque jour ?',
                     choices: ['Chaharit et Minha', 'Les trois, comme les hommes', 'Seulement Arvit, le soir', 'Aucune, seulement des Psaumes'],
-                    explain: 'Chaharit et Minha ; Arvit n’est pas une obligation pour elle. Selon Rav Ovadia Yossef, la femme dit Chaharit et Minha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
+                    explain: 'Selon Rav Ovadia Yossef, la femme dit Chaharit et Minha ; Arvit n’est pas une obligation pour elle. Une femme très occupée dit au minimum les bénédictions du matin, les bénédictions de la Torah et la Amida, et il est recommandé d’ajouter le Chéma.',
                     src: 'Michna Beroura 106:4 ; Yalkout Yossef',
                     review: false,
                     rite: 'sefarade'
@@ -5456,7 +5456,7 @@
                     id: 'ti-elloul-1',
                     q: 'Quel verset les Sages lisent-ils dans les initiales du mot « Elloul » ?',
                     choices: ['« Je suis à mon bien-aimé… »', '« Écoute, Israël… »', '« Au commencement… »', '« Souviens-toi d’Amalek »'],
-                    explain: '« Ani lédodi védodi li » : « je suis à mon bien-aimé et mon bien-aimé est à moi » (Chir haChirim 6:2). Elloul est le mois où l’on se rapproche de D.ieu avant le jugement.',
+                    explain: '« Ani lédodi védodi li » : « je suis à mon bien-aimé et mon bien-aimé est à moi » (Chir haChirim 6:3). Elloul est le mois où l’on se rapproche de D.ieu avant le jugement.',
                     src: 'Chir haChirim 6:3 ; Avoudraham',
                     review: true
                 },

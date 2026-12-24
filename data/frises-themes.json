@@ -177,7 +177,7 @@
           "id": "hjc_22",
           "axe": "Hagiographes (Ketouvim)",
           "date": -516,
-          "titre": "Inauguration et reconstruction du Deuxième Temple",
+          "titre": "Reconstruction et inauguration du Deuxième Temple",
           "wikipedia": "https://fr.wikipedia.org/wiki/Second_Temple_de_J%C3%A9rusalem",
           "description": "Sous la direction de Zorobabel et Josué fils de Tsadok, le Second Temple de Jérusalem est achevé et solennellement inauguré (353 AEC trad. / 516 AEC hist.). Le Second Temple est moins somptueux que le premier. Il reste le centre du culte pendant près de six siècles."
         },
@@ -332,7 +332,7 @@
           "date": 1096,
           "titre": "Massacres de Rhénanie lors de la première croisade",
           "wikipedia": "https://fr.wikipedia.org/wiki/Pers%C3%A9cution_des_Juifs_pendant_la_premi%C3%A8re_croisade",
-          "description": "Les croisés en route vers l'Orient anéantissent les florissantes communautés juives de Spire, Worms et Mayence (massacres de Gzeirot Tatnav). Des milliers de Juifs sont tués ou contraints au baptême. Certains choisissent de se donner la mort plutôt que d'être convertis."
+          "description": "Les croisés en route vers l'Orient anéantissent les florissantes communautés juives de Spire, Worms et Mayence (massacres de Gzeirot Tatnou). Des milliers de Juifs sont tués ou contraints au baptême. Certains choisissent de se donner la mort plutôt que d'être convertis."
         },
         {
           "id": "hjc_40",
@@ -356,7 +356,7 @@
           "date": 1290,
           "titre": "Expulsion des Juifs d’Angleterre",
           "wikipedia": "https://fr.wikipedia.org/wiki/Expulsion_des_Juifs_d%27Angleterre",
-          "description": "Le roi Édouard Ier signe l'édit d'expulsion bannissant tous les Juifs du royaume d'Angleterre, interdiction qui perdurera pendant plus de trois siècles. Environ seize mille Juifs quittent le royaume. Ils ne pourront y revenir qu'au XVIIe siècle, sous Cromwell."
+          "description": "Le roi Édouard Ier signe l'édit d'expulsion bannissant tous les Juifs du royaume d'Angleterre, interdiction qui perdurera pendant plus de trois siècles. Deux à trois mille Juifs environ quittent le royaume. Ils ne pourront y revenir qu'au XVIIe siècle, sous Cromwell."
         },
         {
           "id": "hjc_50",
@@ -551,22 +551,6 @@
           "titre": "Signature des Accords d’Abraham",
           "wikipedia": "https://fr.wikipedia.org/wiki/Accords_d%27Abraham",
           "description": "Normalisation diplomatique historique entre l'État d'Israël, les Émirats arabes unis, Bahreïn, le Maroc et le Soudan sous l'égide des États-Unis. Les accords sont signés le 15 septembre 2020 à la Maison-Blanche. Le Maroc et le Soudan les rejoignent ensuite."
-        },
-        {
-          "id": "hjc_69",
-          "axe": "Sionisme, Souveraineté et État d’Israël",
-          "date": 1993,
-          "titre": "Signature des accords d'Oslo à Washington",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Accords_d%27Oslo",
-          "description": "Le Premier ministre israélien Yitzhak Rabin et le président de l'OLP Yasser Arafat signent sur la pelouse de la Maison-Blanche, sous l'égide de Bill Clinton, la Déclaration de principes sur des arrangements intérimaires d'autogouvernement. Cet accord historique établit la reconnaissance mutuelle entre Israël et l'OLP et crée l'Autorité palestinienne, ouvrant une décennie d'espoir de paix au Proche-Orient. Il est suivi par d'autres accords, mais le processus de paix s'enlise par la suite."
-        },
-        {
-          "id": "hjc_70",
-          "axe": "Sionisme, Souveraineté et État d’Israël",
-          "date": 2020,
-          "titre": "Signature des accords d'Abraham de normalisation diplomatique",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Accords_d%27Abraham",
-          "description": "L'État d'Israël, les Émirats arabes unis, Bahreïn, le Maroc et le Soudan signent à Washington les accords d'Abraham sous médiation américaine. En établissant des relations diplomatiques, économiques et sécuritaires officielles complètes, ces traités marquent un tournant géopolitique majeur vers la normalisation des relations entre Israël et plusieurs nations du monde arabo-musulman. Ils sont accueillis de façon contrastée dans la région."
         }
       ],
       "axeOrder": [
@@ -609,7 +593,7 @@
         "hjc_57",
         "hjc_63",
         "hjc_66",
-        "hjc_69"
+        "hjc_67"
       ]
     },
     {
@@ -711,7 +695,7 @@
           "date": 930,
           "titre": "Mort d’Adam",
           "wikipedia": "https://fr.wikipedia.org/wiki/Adam",
-          "description": "En l'an 930 meurt Adam, le premier homme, après neuf siècles et demi d'existence. Sa mort accomplit l'avertissement lié à la faute de l'Arbre de la Connaissance et scelle la condition mortelle de l'humanité. La tradition juive le tient pour l'ancêtre commun de tous les hommes, fondement de l'unité du genre humain avant toute distinction de peuples."
+          "description": "En l'an 930 meurt Adam, le premier homme, après plus de neuf siècles d'existence. Sa mort accomplit l'avertissement lié à la faute de l'Arbre de la Connaissance et scelle la condition mortelle de l'humanité. La tradition juive le tient pour l'ancêtre commun de tous les hommes, fondement de l'unité du genre humain avant toute distinction de peuples."
         },
         {
           "id": "hjh_82",
@@ -791,7 +775,7 @@
           "date": 1787,
           "titre": "Naissance de Réou",
           "wikipedia": "https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9alogies_de_la_Gen%C3%A8se",
-          "description": "En l'an 1787 naît Réou, fils de Péleg, dans les générations qui suivent immédiatement la dispersion de Babel. Les durées de vie déclinent désormais rapidement, passant de plusieurs siècles à quelques décennies. Cette généalogie resserrée prépare l'apparition d'Abraham, cinq générations plus loin."
+          "description": "En l'an 1787 naît Réou, fils de Péleg, dans les générations proches de la dispersion de Babel. Les durées de vie déclinent désormais rapidement. Cette généalogie resserrée prépare l'apparition d'Abraham, quatre générations plus loin."
         },
         {
           "id": "hjh_91",
@@ -946,20 +930,20 @@
           "description": "À partir de l'an 2185 et pendant ses vingt années chez Lavan, Jacob épouse Léa puis Rachel, ainsi que Bilha et Zilpa, et onze fils lui naissent avec sa fille Dina. Ces fils deviendront les ancêtres éponymes des tribus d'Israël. La famille patriarcale se transforme ainsi en un peuple structuré en douze maisons, base de toute l'organisation ultérieure d'Israël."
         },
         {
-          "id": "hjh_105",
-          "axe": "Torah : les Patriarches",
-          "date": 2199,
-          "titre": "Naissance de Binyamin",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Benjamin_(Bible)",
-          "description": "Vers l'an 2199 naît Binyamin (Benjamin), douzième et dernier fils de Jacob, seul à voir le jour en Terre de Canaan. Rachel, sa mère, meurt en lui donnant naissance sur la route de Bethléem. Sa tribu fournira plus tard le premier roi d'Israël, Saül, et son territoire abritera le Temple de Jérusalem."
-        },
-        {
           "id": "hjh_106",
           "axe": "Torah : les Patriarches",
           "date": 2205,
           "titre": "Mort de Rivka",
           "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9becca",
           "description": "En l'an 2205 meurt Rivka, deuxième des Matriarches, et elle est inhumée dans la grotte de Makhpéla à Hébron. La Torah passe sa mort sous silence, ce que les commentateurs expliquent par le contexte troublé de la famille à cette époque. Son action décisive en faveur de Jacob avait pourtant assuré la transmission de l'alliance."
+        },
+        {
+          "id": "hjh_105",
+          "axe": "Torah : les Patriarches",
+          "date": 2208,
+          "titre": "Naissance de Binyamin",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Benjamin_(Bible)",
+          "description": "En l'an 2208 naît Binyamin (Benjamin), douzième et dernier fils de Jacob, seul à voir le jour en Terre de Canaan. Rachel, sa mère, meurt en lui donnant naissance sur la route de Bethléem. Sa tribu fournira plus tard le premier roi d'Israël, Saül, et son territoire abritera le Temple de Jérusalem."
         },
         {
           "id": "hjh_107",
@@ -1103,7 +1087,7 @@
           "date": 2449,
           "titre": "Les quarante années d’errance au désert",
           "wikipedia": "https://fr.wikipedia.org/wiki/Livre_des_Nombres",
-          "description": "De 2449 à 2487, Israël chemine dans le désert du Sinaï, campant d'étape en étape, nourri de la manne et guidé par la nuée. Ces décennies voient l'épisode des serpents d'airain, les prophéties de Bilaam et les guerres victorieuses contre Si'hon et Og en Transjordanie. Cette longue traversée forge une génération née dans la liberté, seule jugée apte à entrer en Terre promise."
+          "description": "De 2449 à 2487, Israël chemine dans le désert du Sinaï, campant d'étape en étape, nourri de la manne et guidé par la nuée. Ces décennies voient l'épisode du serpent d'airain, les prophéties de Bilaam et les guerres victorieuses contre Si'hon et Og en Transjordanie. Cette longue traversée forge une génération née dans la liberté, seule jugée apte à entrer en Terre promise."
         },
         {
           "id": "hjh_121",
@@ -1431,7 +1415,7 @@
           "date": 3390,
           "titre": "Décret de Cyrus (fin de l’exil de Babylone)",
           "wikipedia": "https://fr.wikipedia.org/wiki/Cylindre_de_Cyrus",
-          "description": "En l'an 3390, le roi perse Cyrus le Grand, vainqueur de Babylone, autorise les Judéens exilés à regagner Jérusalem et à y rebâtir le Temple. Un premier convoi, conduit par Zorobabel et le Grand Prêtre Josué fils de Tsadok, remonte vers la Terre d'Israël. Ce décret met fin aux soixante-dix ans annoncés par Jérémie et ouvre l'époque du Second Temple (371 AEC trad. / 538 AEC hist.)."
+          "description": "En l'an 3390, le roi perse Cyrus le Grand, vainqueur de Babylone, autorise les Judéens exilés à regagner Jérusalem et à y rebâtir le Temple. Un premier convoi, conduit par Zorobabel et le Grand Prêtre Josué fils de Tsadok, remonte vers la Terre d'Israël. Ce décret ouvre la voie à la fin des soixante-dix ans annoncés par Jérémie et à l'époque du Second Temple (371 AEC trad. / 538 AEC hist.)."
         },
         {
           "id": "hjh_23",
@@ -1543,7 +1527,7 @@
           "date": 3404,
           "titre": "La Meguila d’Esther",
           "wikipedia": "https://fr.wikipedia.org/wiki/Livre_d%27Esther",
-          "description": "La Meguilat Esther relate les événements de Pourim survenus vers 3404 sous le règne d'Assuérus et fut mise par écrit peu après, vers 3406. Elle est le seul livre du Tanakh où le Nom divin n'apparaît jamais, la délivrance passant tout entière par des enchaînements apparemment fortuits. Sa lecture publique, deux fois lors de la fête de Pourim, est une obligation pour les hommes comme pour les femmes."
+          "description": "La Meguilat Esther relate les événements de Pourim survenus vers 3404 sous le règne d'Assuérus et fut mise par écrit peu après, vers 3406. Elle est l'un des seuls livres du Tanakh où le Nom divin n'apparaît pas explicitement, la délivrance passant tout entière par des enchaînements apparemment fortuits. Sa lecture publique, deux fois lors de la fête de Pourim, est une obligation pour les hommes comme pour les femmes."
         },
         {
           "id": "hjh_162",
@@ -1743,7 +1727,7 @@
           "date": 4856,
           "titre": "Massacres de Rhénanie durant la première croisade",
           "wikipedia": "https://fr.wikipedia.org/wiki/Pers%C3%A9cution_des_Juifs_pendant_la_premi%C3%A8re_croisade",
-          "description": "En l'an 4856, des bandes de croisés en route vers l'Orient anéantissent les communautés juives de Spire, Worms, Mayence et Cologne. Des milliers de Juifs sont tués ou se donnent la mort pour ne pas être baptisés de force, geste appelé kiddouch Hachem. Ces massacres, dits Gzeirot Tatnav, brisent le judaïsme rhénan alors florissant et inaugurent des siècles de violences antijuives en Europe chrétienne."
+          "description": "En l'an 4856, des bandes de croisés en route vers l'Orient anéantissent les communautés juives de Spire, Worms, Mayence et Cologne. Des milliers de Juifs sont tués ou se donnent la mort pour ne pas être baptisés de force, geste appelé kiddouch Hachem. Ces massacres, dits Gzeirot Tatnou, brisent le judaïsme rhénan alors florissant et inaugurent des siècles de violences antijuives en Europe chrétienne."
         },
         {
           "id": "hjh_49",
@@ -1751,7 +1735,7 @@
           "date": 5050,
           "titre": "Expulsion des Juifs d’Angleterre",
           "wikipedia": "https://fr.wikipedia.org/wiki/Expulsion_des_Juifs_d%27Angleterre",
-          "description": "En l'an 5050, le roi Édouard Ier signe l'édit bannissant tous les Juifs du royaume d'Angleterre, après un siècle de spoliations et d'accusations de crime rituel. Environ deux mille personnes doivent quitter le pays en quelques mois. L'interdiction durera plus de trois siècles et demi, jusqu'au retour autorisé sous Cromwell, et servira de modèle aux expulsions suivantes en Europe occidentale."
+          "description": "En l'an 5050, le roi Édouard Ier signe l'édit bannissant tous les Juifs du royaume d'Angleterre, après un siècle de spoliations et d'accusations de crime rituel. Deux à trois mille personnes environ doivent quitter le pays en quelques mois. L'interdiction durera plus de trois siècles et demi, jusqu'au retour autorisé sous Cromwell, et servira de modèle aux expulsions suivantes en Europe occidentale."
         },
         {
           "id": "hjh_50",
@@ -2108,7 +2092,7 @@
           "id": "has_15",
           "axe": "Le Maggid de Mezeritch et la première expansion en Europe de l'Est",
           "date": 1766,
-          "titre": "Cour de Mezeritch devient le quartier général intellectuel",
+          "titre": "La cour de Mezeritch devient le quartier général intellectuel",
           "wikipedia": "https://fr.wikipedia.org/wiki/Dov_Baer_de_Mezeritch",
           "description": "Le Maggid Dov Baer installe son centre d'études à Mezeritch en Volhynie. Attirant les plus brillants esprits rabbiniques de Pologne, de Lituanie et d'Ukraine (« la Sainte Société » ou Chevra Kaddisha), il forme la génération de maîtres qui essaimera dans toute l'Europe orientale. De nombreux disciples du Maggid fonderont ensuite leurs propres cours. Mezeritch devient ainsi le berceau de nombreuses dynasties hassidiques."
         },
@@ -2132,7 +2116,7 @@
           "id": "has_18",
           "axe": "Le Maggid de Mezeritch et la première expansion en Europe de l'Est",
           "date": 1772,
-          "titre": "Le premier anathème (Herem) proclamé par le Gaon",
+          "titre": "Le premier anathème (Herem) proclamé par le Gaon de Vilna",
           "wikipedia": "https://fr.wikipedia.org/wiki/Gaon_de_Vilna",
           "description": "Le plus illustre génie talmudique de son temps, Eliyahou ben Shlomo Zalman (le Gaon de Vilna), publie un décret d'excommunication solennel contre le hassidisme à Vilna. Dénonçant les innovations liturgiques (rite séfarade d'Ari Zal), l'enthousiasme extatique et le culte du Tsaddik, il lance la résistance des Mitnagdim. Le Gaon de Vilna craint que le hassidisme n'affaiblisse l'étude du Talmud. Les opposants, appelés mitnagdim, mènent une longue lutte contre le mouvement."
         },
@@ -2156,7 +2140,7 @@
           "id": "has_21",
           "axe": "Le Maggid de Mezeritch et la première expansion en Europe de l'Est",
           "date": 1780,
-          "titre": "Publication du Toledot Yaakov Yossef, livre imprimé hassidique",
+          "titre": "Publication du Toledot Yaakov Yossef, premier livre hassidique imprimé",
           "wikipedia": "https://fr.wikipedia.org/wiki/Jacob_Joseph_de_Polonne",
           "description": "Le rabbin Yaakov Yossef de Polonne publie à Koretz le Toledot Yaakov Yossef contenant les citations authentiques et paraboles directes du Besht. L'ouvrage fait scandale chez les Mitnagdim qui en brûlent publiquement des exemplaires à Brody et Vilna, attisant la querelle religieuse. Le livre est publié à Korets en 1780. Les mitnagdim y voient une menace et le condamnent."
         },
@@ -2172,17 +2156,17 @@
           "id": "has_23",
           "axe": "Le Maggid de Mezeritch et la première expansion en Europe de l'Est",
           "date": 1787,
-          "titre": "Elimelech de Lizhensk publie Noam Elimelech",
+          "titre": "Publication du Noam Elimelech, livre d'Elimelech de Lizhensk",
           "wikipedia": "https://fr.wikipedia.org/wiki/Elimelekh_de_Le%C5%BCajsk",
-          "description": "Le maître Elimelech de Lizhensk publie le Noam Elimelech, texte fondateur régissant la théologie et le rôle social et spirituel du Tsaddik en Pologne et Galicie. Son tombeau à Leżajsk devient le plus grand lieu de rassemblement hassidique annuel de Pologne. Elimelech y insiste sur le rôle du Tsaddik comme intercesseur. Le livre est étudié par de nombreuses dynasties hassidiques."
+          "description": "Le Noam Elimelech du maître Elimelech de Lizhensk est publié : c'est un texte fondateur régissant la théologie et le rôle social et spirituel du Tsaddik en Pologne et Galicie. Son tombeau à Leżajsk devient le plus grand lieu de rassemblement hassidique annuel de Pologne. Elimelech y insiste sur le rôle du Tsaddik comme intercesseur. Le livre est étudié par de nombreuses dynasties hassidiques."
         },
         {
           "id": "has_24",
           "axe": "Le Maggid de Mezeritch et la première expansion en Europe de l'Est",
           "date": 1788,
-          "titre": "Frères Elimelech de Lizhensk et Zusha d'Anipoli",
+          "titre": "Les frères Elimelech de Lizhensk et Zusha d'Anipoli",
           "wikipedia": "https://fr.wikipedia.org/wiki/Zusha_d%27Anipoli",
-          "description": "Pendant des années d'errance volontaire incognito à travers les villages polonais, les deux frères saints Elimelech et Zusha incarnent la simplicité évangélique et l'humilité absolue. Le mot célèbre de Zusha mourant (« Dieu ne me demandera pas pourquoi je n'ai pas été Moïse, mais pourquoi je n'ai pas été Zusha ») inspire la morale hassidique. Elimelech et Zusha voyagent dans les villages pour apprendre l'humilité. Leur histoire est devenue un récit populaire dans la tradition hassidique."
+          "description": "Pendant des années d'errance volontaire incognito à travers les villages polonais, les deux frères saints Elimelech et Zusha incarnent la simplicité et l'humilité absolue. Le mot célèbre de Zusha mourant (« Dieu ne me demandera pas pourquoi je n'ai pas été Moïse, mais pourquoi je n'ai pas été Zusha ») inspire la morale hassidique. Elimelech et Zusha voyagent dans les villages pour apprendre l'humilité. Leur histoire est devenue un récit populaire dans la tradition hassidique."
         },
         {
           "id": "has_25",
@@ -2196,7 +2180,7 @@
           "id": "has_26",
           "axe": "Le Maggid de Mezeritch et la première expansion en Europe de l'Est",
           "date": 1798,
-          "titre": "Libération de Schneur Zalman, forteresse Pierre-et-Paul, Saint-Pétersbourg",
+          "titre": "Libération de Schneur Zalman, emprisonné à Saint-Pétersbourg",
           "wikipedia": "https://fr.wikipedia.org/wiki/Schneur_Zalman_de_Liadi",
           "description": "Dénoncé aux autorités tsaristes par des Mitnagdim pour trahison, Schneur Zalman est incarcéré à Saint-Pétersbourg avant d'être totalement acquitté et libéré par le tsar Paul Ier le 19 Kislev 5559. Cet événement est célébré chaque année par les Loubavitch comme le « Nouvel An du hassidisme » (Roch Hachana la-Hassidout)."
         },
@@ -2244,7 +2228,7 @@
           "id": "has_32",
           "axe": "Grandes dynasties et écoles (Chabad, Bratslav, Tchernobyl, Ruzhin, Kotzk)",
           "date": 1812,
-          "titre": "Schneur Zalman soutient tsar Alexandre Ier contre Napoléon",
+          "titre": "Schneur Zalman soutient le tsar Alexandre Ier contre Napoléon",
           "wikipedia": "https://fr.wikipedia.org/wiki/Schneur_Zalman_de_Liadi",
           "description": "Lors de l'invasion de la Russie par la Grande Armée de Napoléon, Schneur Zalman prend fait et cause pour le tsar, redoutant que l'émancipation laïque et les Lumières apportées par la France n'entraînent l'assimilation et la perte de la ferveur religieuse juive. Fuyant devant les combats, il s'éteint dans un village de Koursk. Il craint que les idées des Lumières ne mènent à l'assimilation. Il meurt en décembre 1812 pendant la retraite de la Grande Armée."
         },
@@ -2260,7 +2244,7 @@
           "id": "has_34",
           "axe": "Grandes dynasties et écoles (Chabad, Bratslav, Tchernobyl, Ruzhin, Kotzk)",
           "date": 1815,
-          "titre": "Saint Juif, Yaakov Yitzchak de Przysucha",
+          "titre": "Le Saint Juif, Yaakov Yitzchak de Przysucha",
           "wikipedia": "https://fr.wikipedia.org/wiki/Saint_Juif",
           "description": "Rompu aux attentes populaires de miracles, le « Saint Juif » de Przysucha fonde une école élitiste d'introspection radicale contre l'hypocrisie et la complaisance religieuse, privilégiant la méditation rigoureuse et la sincérité absolue sur le spectacle extérieur du culte. Il enseigne à ses disciples à se méfier de la facilité. Il prépare ainsi la voie à l'école plus exigeante de Kotzk."
         },
@@ -2292,7 +2276,7 @@
           "id": "has_38",
           "axe": "Grandes dynasties et écoles (Chabad, Bratslav, Tchernobyl, Ruzhin, Kotzk)",
           "date": 1859,
-          "titre": "Yitzchak Meir Alter fonde dynastie hassidique de Ger",
+          "titre": "Yitzchak Meir Alter fonde la dynastie hassidique de Ger",
           "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_G%C3%B3ra_Kalwaria",
           "description": "Le rabbin Yitzchak Meir Alter (auteur du Hiddushei HaRim) fonde la cour de Ger près de Varsovie. Alliant étude talmudique intense, autodiscipline et activisme communautaire de masse, la dynastie de Ger devient la plus nombreuse et influente de toute la Pologne jusqu'à la Seconde Guerre mondiale. Ger devient un centre majeur du hassidisme polonais. Après la Shoah, la dynastie se reconstitue en Israël."
         },
@@ -2316,7 +2300,7 @@
           "id": "has_41",
           "axe": "Grandes dynasties et écoles (Chabad, Bratslav, Tchernobyl, Ruzhin, Kotzk)",
           "date": 1880,
-          "titre": "Les « Rebbes morts » de Bratslav",
+          "titre": "Les « hassidim morts » de Bratslav",
           "wikipedia": "https://fr.wikipedia.org/wiki/Hassidisme_de_Bratslav",
           "description": "Après la mort de Rebbe Nachman, les hassidim de Bratslav refusent d'élire un nouveau Rebbe vivant, affirmant que Nachman demeure leur guide spirituel éternel. Surnommés les Toite Hassidim (« hassidim morts ») par dérision, ils transforment cette singularité en un foyer de renouveau dévotionnel. Cette tradition continue aujourd'hui chez les hassidim de Bratslav. Le nom Na Nach est lié à un courant plus récent."
         },
@@ -2332,7 +2316,7 @@
           "id": "has_43",
           "axe": "Épreuves de la modernité, Haskalah et la Shoah au XXe s.",
           "date": 1912,
-          "titre": "Fondation de l'Agoudat Israel à Katowice sous l'égide",
+          "titre": "Fondation de l'Agoudat Israel à Katowice",
           "wikipedia": "https://fr.wikipedia.org/wiki/Agoudat_Israel",
           "description": "Les Rebbes de Ger, de Chortkov et les grands rabbins lituaniens créent le mouvement politique orthodoxe Agoudat Israel à Katowice pour unir les forces religieuses traditionnelles face à la montée du sionisme laïque, du socialisme et de l'assimilation en Europe centrale. Cette organisation défend les intérêts du judaïsme orthodoxe. Elle joue un rôle important dans la vie politique juive."
         },
@@ -2340,7 +2324,7 @@
           "id": "has_44",
           "axe": "Épreuves de la modernité, Haskalah et la Shoah au XXe s.",
           "date": 1917,
-          "titre": "Les Rebbes hassidiques",
+          "titre": "Les Rebbes hassidiques face à la persécution soviétique",
           "wikipedia": "https://fr.wikipedia.org/wiki/Yosef_Yitzchok_Schneersohn",
           "description": "Après la prise du pouvoir par les bolcheviks, la section juive du Parti communiste (la Yevsektsia) mène une persécution féroce contre la religion juive, fermant les synagogues et mikvés. Le sixième Rebbe de Loubavitch Yosef Yitzchak Schneersohn organise un réseau clandestin héroïque d'écoles juives. Après la révolution de 1917, les institutions religieuses sont étroitement surveillées par le pouvoir soviétique. Le Rebbe poursuit son action malgré les risques."
         },
@@ -2380,9 +2364,9 @@
           "id": "has_49",
           "axe": "Épreuves de la modernité, Haskalah et la Shoah au XXe s.",
           "date": 1944,
-          "titre": "La fuite tragique",
+          "titre": "La fuite tragique du Rebbe de Belz",
           "wikipedia": "https://fr.wikipedia.org/wiki/Aharon_Rokeach",
-          "description": "Ayant perdu toute sa famille massacrée en Galicie, le Rebbe de Belz Aharon Rokeach traverse clandestinement l'Europe sous de fausses identités avec son frère Mordechai de Bilgoray avant d'atteindre Tel-Aviv en 1944, d'où il relance la dynastie de Belz en Israël. Le Rebbe de Belz arrive en Israël à la fin de la guerre. Il y reconstruit sa communauté."
+          "description": "Ayant perdu toute sa famille massacrée en Galicie, le Rebbe de Belz Aharon Rokeach traverse clandestinement l'Europe sous de fausses identités avec son frère Mordechai de Bilgoray avant d'atteindre Tel-Aviv en 1944, d'où il relance la dynastie de Belz. Il y reconstruit sa communauté."
         },
         {
           "id": "has_50",
@@ -2395,18 +2379,10 @@
         {
           "id": "has_51",
           "axe": "Épreuves de la modernité, Haskalah et la Shoah au XXe s.",
-          "date": 1947,
-          "titre": "Le Rebbe Yisrael Alter (le Beit Yisrael) reconstruit",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_G%C3%B3ra_Kalwaria",
-          "description": "Rescapé de la Shoah ayant perdu son épouse et ses enfants, le Rebbe Yisrael Alter s'installe à Jérusalem et relance la dynastie de Ger. Imposant une discipline communautaire stricte et ouvrant des dizaines de yeshivot en Israël, il devient l'un des dirigeants les plus écoutés du monde ultra-orthodoxe. Sous sa direction, le mouvement se reconstitue après la guerre. Ger devient l'une des plus grandes communautés hassidiques d'Israël."
-        },
-        {
-          "id": "has_52",
-          "axe": "Épreuves de la modernité, Haskalah et la Shoah au XXe s.",
           "date": 1948,
-          "titre": "Fondation de la cité hassidique de Kiryas Joel",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Kiryas_Joel",
-          "description": "Le Rebbe Yoel Teitelbaum achète des terrains dans le comté d'Orange à Monroe pour créer une municipalité autonome exclusivement hassidique, Kiryas Joel (« la Ville de Joël »), permettant à sa communauté de vivre à l'abri des influences de la culture profane moderne. La ville de Kiryas Joel est fondée par des hassidim de Satmar. Elle est devenue l'une des communautés qui connaissent la plus forte croissance aux États-Unis."
+          "titre": "Le Rebbe Yisrael Alter (le Beit Yisrael) reconstruit Ger",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_G%C3%B3ra_Kalwaria",
+          "description": "Rescapé de la Shoah ayant perdu son épouse et ses enfants, le Rebbe Yisrael Alter succède à son père en 1948, à Jérusalem, et relance la dynastie de Ger. Imposant une discipline communautaire stricte et ouvrant des dizaines de yeshivot en Israël, il devient l'un des dirigeants les plus écoutés du monde ultra-orthodoxe. Sous sa direction, le mouvement se reconstitue après la guerre. Ger devient l'une des plus grandes communautés hassidiques d'Israël."
         },
         {
           "id": "has_53",
@@ -2422,15 +2398,15 @@
           "date": 1951,
           "titre": "Menachem Mendel Schneerson devient 7e Rebbe de Loubavitch",
           "wikipedia": "https://fr.wikipedia.org/wiki/Menachem_Mendel_Schneerson",
-          "description": "Gendre du précédent Rebbe et ingénieur diplômé de la Sorbonne et de Berlin, Menachem Mendel Schneerson accepte la direction du mouvement Chabad-Loubavitch le 10 Chevat 5711, prononçant le discours Basi LeGani lançant la campagne mondiale pour amener la rédemption messianique. Il prend la tête de Chabad après la mort de son beau-père. Sous sa direction, le mouvement s'étend à travers le monde."
+          "description": "Gendre du précédent Rebbe et ingénieur, après des études à Berlin et à Paris, Menachem Mendel Schneerson accepte la direction du mouvement Chabad-Loubavitch le 10 Chevat 5711, prononçant le discours Basi LeGani lançant la campagne mondiale pour amener la rédemption messianique. Il prend la tête de Chabad après la mort de son beau-père. Sous sa direction, le mouvement s'étend à travers le monde."
         },
         {
           "id": "has_55",
           "axe": "Épreuves de la modernité, Haskalah et la Shoah au XXe s.",
           "date": 1955,
-          "titre": "Klausenberg",
+          "titre": "Le Rebbe de Klausenberg fonde Kiryat Sanz",
           "wikipedia": "https://fr.wikipedia.org/wiki/Yekousiel_Yehouda_Halberstam",
-          "description": "Ayant perdu sa femme et ses onze enfants dans les camps nazis, le Rebbe de Klausenberg fonde le quartier religieux de Kiryat Sanz à Netanya en Israël et érige l'hôpital Laniado fondé sur le principe de soigner tout être humain sans distinction de race ni de religion, sublimant son deuil dans l'action salvatrice. Cette réalisation illustre l'engagement du Rebbe de Klausenberg pour la vie après la Shoah. L'hôpital Laniado soigne des patients de toutes origines."
+          "description": "Ayant perdu sa femme et ses onze enfants pendant la Shoah, le Rebbe de Klausenberg fonde le quartier religieux de Kiryat Sanz à Netanya en Israël et y érige plus tard l'hôpital Laniado, fondé sur le principe de soigner tout être humain sans distinction de race ni de religion, sublimant son deuil dans l'action salvatrice. Cette réalisation illustre l'engagement du Rebbe de Klausenberg pour la vie après la Shoah. L'hôpital Laniado soigne des patients de toutes origines."
         },
         {
           "id": "has_56",
@@ -2444,9 +2420,17 @@
           "id": "has_57",
           "axe": "Renaissance contemporaine, grands centres et rayonnement mondial",
           "date": 1967,
-          "titre": "Rebbe de Loubavitch lance Campagne des Téfilines",
+          "titre": "Le Rebbe de Loubavitch lance la campagne des Téfilines",
           "wikipedia": "https://fr.wikipedia.org/wiki/Menachem_Mendel_Schneerson",
           "description": "À la veille de la guerre des Six Jours, Menachem Mendel Schneerson lance la première des dix « Mivtzoïm » (campagnes de mitsvot), incitant chaque homme juif du monde entier à mettre les téfilines (phylactères) pour la protection divine des soldats d'Israël, démocratisant la pratique publique des commandements. Cette campagne invite les hommes juifs à mettre les téfilines. Elle est suivie par d'autres campagnes comme celle des bougies de Chabbat."
+        },
+        {
+          "id": "has_52",
+          "axe": "Renaissance contemporaine, grands centres et rayonnement mondial",
+          "date": 1974,
+          "titre": "Fondation de la cité hassidique de Kiryas Joel",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Kiryas_Joel",
+          "description": "Les premières familles s'installent en 1974 sur des terrains achetés à Monroe, dans l'État de New York. Le Rebbe Yoel Teitelbaum veut y créer une municipalité autonome exclusivement hassidique, Kiryas Joel (« la Ville de Joël »), permettant à sa communauté de vivre à l'abri des influences de la culture profane moderne. Kiryas Joel est devenue l'une des communautés qui connaissent la plus forte croissance aux États-Unis."
         },
         {
           "id": "has_58",
@@ -2460,17 +2444,9 @@
           "id": "has_59",
           "axe": "Renaissance contemporaine, grands centres et rayonnement mondial",
           "date": 1977,
-          "titre": "Rebbe de Loubavitch reçoit le président égyptien Anouar",
+          "titre": "Le Rebbe de Loubavitch reçoit Menahem Begin",
           "wikipedia": "https://fr.wikipedia.org/wiki/Menachem_Mendel_Schneerson",
-          "description": "Figure d'envergure planétaire consultée par les présidents américains et les Premiers ministres israéliens, le Rebbe de Loubavitch reçoit des dignitaires mondiaux au 770 Eastern Parkway, prônant l'éducation morale universelle à travers les Sept Lois noachiques pour l'ensemble de l'humanité. Le Rebbe reçoit chaque semaine des milliers de personnes pour des conseils. Il défend aussi l'éducation morale fondée sur les lois noachides."
-        },
-        {
-          "id": "has_60",
-          "axe": "Renaissance contemporaine, grands centres et rayonnement mondial",
-          "date": 1980,
-          "titre": "Inauguration de la Synagogue de Belz à Jérusalem",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_Belz",
-          "description": "Sous la conduite du Rebbe Yissachar Dov Rokeach, la communauté de Belz érige à Jérusalem un gigantesque complexe synagogal surplombant la ville, capable d'accueillir plus de six mille fidèles et doté d'un lustre en cristal monumental de dix mille pièces, symbolisant le triomphe sur la destruction nazie. Cette synagogue est l'un des plus grands bâtiments religieux d'Israël. Elle est inaugurée en 1999 dans le quartier de Kerem Avraham."
+          "description": "En juillet 1977, Menahem Begin, qui vient d'être élu Premier ministre d'Israël, rend visite au Rebbe de Loubavitch au 770 Eastern Parkway, à Brooklyn, avant de rencontrer le président Carter à Washington. De nombreux dirigeants israéliens et américains consultent alors le Rebbe. Celui-ci défend aussi une éducation morale pour toute l'humanité, fondée sur les sept lois noachides."
         },
         {
           "id": "has_61",
@@ -2478,7 +2454,7 @@
           "date": 1984,
           "titre": "Le Rebbe de Loubavitch institue l'étude quotidienne universelle",
           "wikipedia": "https://fr.wikipedia.org/wiki/Michn%C3%A9_Torah",
-          "description": "Menachem Mendel Schneerson instaure le cycle d'étude quotidien du Michné Torah du Rambam (trois chapitres ou un chapitre par jour) pour rassembler l'ensemble du peuple juif dans la maîtrise intégrale de toutes les lois de la Torah, cycle suivi par des centaines de milliers de fidèles à travers la planète. Ce cycle d'étude est suivi par des milliers de personnes. Il a été conçu pour que la loi juive soit étudiée dans son ensemble chaque année."
+          "description": "Menachem Mendel Schneerson instaure le cycle d'étude quotidien du Michné Torah du Rambam (trois chapitres ou un chapitre par jour) pour rassembler l'ensemble du peuple juif dans la maîtrise intégrale de toutes les lois de la Torah, cycle suivi par un grand nombre de fidèles à travers la planète. Il a été conçu pour que la loi juive soit étudiée dans son ensemble, chaque année pour ceux qui étudient trois chapitres par jour."
         },
         {
           "id": "has_62",
@@ -2502,7 +2478,7 @@
           "date": 1994,
           "titre": "Disparition du Rebbe de Loubavitch Menachem Mendel Schneerson",
           "wikipedia": "https://fr.wikipedia.org/wiki/Ohel_(Loubavitch)",
-          "description": "Le 12 juin 1994, le Rebbe de Loubavitch s'éteint à New York à l'âge de quatre-vingt-douze ans. Son Ohel au cimetière de Montefiore dans le Queens devient un haut lieu de recueillement mondial visité par des millions de personnes de toutes origines, le Congrès américain lui décernant la médaille d'or du Congrès à titre posthume. Les funérailles ont lieu le lendemain. Le Rebbe est enterré près de son beau-père, le sixième Rebbe."
+          "description": "Le 12 juin 1994, le Rebbe de Loubavitch s'éteint à New York à l'âge de quatre-vingt-douze ans. Son Ohel au cimetière de Montefiore dans le Queens devient un haut lieu de recueillement mondial visité par un grand nombre de personnes de toutes origines, le Congrès américain lui décernant la médaille d'or du Congrès à titre posthume. Les funérailles ont lieu le jour même. Le Rebbe est enterré près de son beau-père, le sixième Rebbe."
         },
         {
           "id": "has_65",
@@ -2511,6 +2487,14 @@
           "titre": "L'expansion démographique du monde hassidique à Bnei Brak",
           "wikipedia": "https://fr.wikipedia.org/wiki/Bnei_Brak",
           "description": "Bénéficiant d'un taux de natalité exceptionnel et d'une cohésion sociale forte, les communautés hassidiques (Ger, Belz, Vizhnitz, Satmar, Toldot Aharon) connaissent une croissance spectaculaire en Israël à Bnei Brak, Jérusalem, Bet Shemesh et Modiin Illit, devenant une force démographique et politique majeure. Ces communautés ont de nombreux enfants par famille. Elles créent leurs propres institutions éducatives et commerciales."
+        },
+        {
+          "id": "has_60",
+          "axe": "Renaissance contemporaine, grands centres et rayonnement mondial",
+          "date": 2000,
+          "titre": "Inauguration de la grande synagogue de Belz à Jérusalem",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_Belz",
+          "description": "Sous la conduite du Rebbe Yissachar Dov Rokeach, la communauté de Belz construit à Jérusalem un gigantesque complexe synagogal surplombant la ville, capable d'accueillir plus de six mille fidèles et doté d'un lustre en cristal monumental, symbolisant le triomphe sur la destruction nazie. Cette synagogue est l'un des plus grands bâtiments religieux d'Israël. Commencée dans les années 1980, elle est inaugurée en 2000."
         },
         {
           "id": "has_66",
@@ -2540,9 +2524,9 @@
           "id": "has_69",
           "axe": "Renaissance contemporaine, grands centres et rayonnement mondial",
           "date": 2020,
-          "titre": "Le pèlerinage d'Ouman rassemble plus de cinquante mille",
+          "titre": "Le pèlerinage d'Ouman, rassemblement de dizaines de milliers de fidèles",
           "wikipedia": "https://fr.wikipedia.org/wiki/P%C3%A8lerinage_de_Nahman_de_Bratslav_%C3%A0_Ouman",
-          "description": "Chaque année à l'automne en Ukraine, plus de cinquante mille pèlerins venus d'Israël, des États-Unis et de France se rassemblent autour du tombeau de Rebbe Nachman à Ouman pour prier, chanter et danser jour et nuit lors du grand kibboutz de Roch Hachana, bravant les tensions géopolitiques. Le pèlerinage d'Ouman est l'un des plus grands rassemblements religieux juifs. Il suscite chaque année des débats sur la sécurité et les relations avec les autorités locales."
+          "description": "Chaque année à l'automne en Ukraine, des dizaines de milliers de pèlerins venus d'Israël, des États-Unis et de France se rassemblent autour du tombeau de Rebbe Nachman à Ouman pour prier, chanter et danser jour et nuit lors du grand kibboutz de Roch Hachana, bravant les tensions géopolitiques. En 2020, la fermeture des frontières due à la pandémie empêche la plupart d'entre eux de venir. Le pèlerinage d'Ouman est l'un des plus grands rassemblements religieux juifs. Il suscite chaque année des débats sur la sécurité et les relations avec les autorités locales."
         },
         {
           "id": "has_70",
@@ -2611,9 +2595,9 @@
           "id": "isr3",
           "axe": "Origines antiques et Terre d'Israël (jusqu'en 1897)",
           "date": -586,
-          "titre": "Destruction du Temple et exil Babylone",
+          "titre": "Destruction du Temple et exil à Babylone",
           "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_J%C3%A9rusalem_(587-586_av._J.-C.)",
-          "description": "Le roi babylonien Nabuchodonosor II prend d'assaut Jérusalem, incendie entièrement le Temple de Salomon et déporte l'élite du royaume de Juda en captivité à Babylone. Durant cet exil fondateur, les prophètes et scribes compilent, rédigent et préservent les rouleaux des textes sacrés de la Torah. Cet événement douloureux forge la mémoire collective et l'identité religieuse du judaïsme."
+          "description": "Le roi babylonien Nabuchodonosor II prend d'assaut Jérusalem, incendie entièrement le Temple de Salomon et déporte l'élite du royaume de Juda en captivité à Babylone. Durant cet exil fondateur, les prophètes et les scribes préservent et transmettent les textes sacrés. Cet événement douloureux forge la mémoire collective et l'identité religieuse du judaïsme."
         },
         {
           "id": "isr4",
@@ -2643,7 +2627,7 @@
           "id": "isr7",
           "axe": "Origines antiques et Terre d'Israël (jusqu'en 1897)",
           "date": 70,
-          "titre": "Destruction du Second Temple Titus",
+          "titre": "Destruction du Second Temple par Titus",
           "wikipedia": "https://fr.wikipedia.org/wiki/Si%C3%A8ge_de_J%C3%A9rusalem_(70)",
           "description": "En 70 de notre ère, le futur empereur romain Titus détruit le Second Temple de Jérusalem en réprimant la Grande Révolte juive, événement d'une portée traumatique considérable pour le judaïsme. Cette destruction met fin au culte sacrificiel traditionnel et transforme profondément la pratique religieuse juive, désormais centrée sur la synagogue et l'étude. Elle marque le début d'une longue diaspora juive à travers le monde."
         },
@@ -2667,7 +2651,7 @@
           "id": "isr10",
           "axe": "Origines antiques et Terre d'Israël (jusqu'en 1897)",
           "date": 200,
-          "titre": "Rédaction de la Mishna par Juda",
+          "titre": "Rédaction de la Mishna par Juda Hanassi",
           "wikipedia": "https://fr.wikipedia.org/wiki/Mishna",
           "description": "Le patriarche rabbinique Juda Hanassi (Juda le Prince) compile et consigne par écrit à Tsippori en Galilée la Mishna, recueil fondamental de la loi orale juive structuré en six ordres. Ce monument juridique et théologique forme la base de discussions des académies de Galilée et de Babylonie qui donneront naissance au Talmud de Jérusalem et au Talmud de Babylone. Cette œuvre assure la pérennité culturelle du judaïsme en Diaspora."
         },
@@ -2691,7 +2675,7 @@
           "id": "isr13",
           "axe": "Mouvement sioniste et Mandat britannique (1897–1948)",
           "date": 1910,
-          "titre": "Fondation de Degania premier kibboutz",
+          "titre": "Fondation de Degania, premier kibboutz",
           "wikipedia": "https://fr.wikipedia.org/wiki/Degania",
           "description": "Un groupe de douze jeunes pionniers socialistes fonde la communauté agricole collective de Degania sur les rives du lac de Tibériade, créant le tout premier kibboutz d'Israël. Fondé sur les principes d'égalité absolue, de partage des biens, de travail de la terre et de démocratie directe, le modèle kibboutzique façonne l'idéologie des pionniers (Haloutzim). Les kibboutzim jouent un rôle moteur dans la colonisation agricole et la défense."
         },
@@ -2725,7 +2709,7 @@
           "date": 1925,
           "titre": "Inauguration de l'Université hébraïque",
           "wikipedia": "https://fr.wikipedia.org/wiki/Universit%C3%A9_h%C3%A9bra%C3%AFque_de_J%C3%A9rusalem",
-          "description": "L'Université hébraïque de Jérusalem est solennellement inaugurée sur le mont Scopus en présence d'Arthur Balfour, du poète Chaïm Nahman Bialik et du physicien Albert Einstein, membre de son conseil d'administration. L'institution devient le phare intellectuel et scientifique de la renaissance linguistique de l'hébreu moderne portée par Éliézer Ben-Yehouda. Elle forme l'élite académique, médicale et juridique du futur État."
+          "description": "L'Université hébraïque de Jérusalem est solennellement inaugurée sur le mont Scopus en présence d'Arthur Balfour et du poète Chaïm Nahman Bialik ; le physicien Albert Einstein est membre de son conseil des gouverneurs. L'institution devient le phare intellectuel et scientifique de la renaissance linguistique de l'hébreu moderne portée par Éliézer Ben-Yehouda. Elle forme l'élite académique, médicale et juridique du futur État."
         },
         {
           "id": "isr18",
@@ -2739,7 +2723,7 @@
           "id": "isr19",
           "axe": "Mouvement sioniste et Mandat britannique (1897–1948)",
           "date": 1947,
-          "titre": "L'épopée tragique de l'Exodus 1947",
+          "titre": "L'épopée tragique du navire Exodus",
           "wikipedia": "https://fr.wikipedia.org/wiki/Exodus_1947",
           "description": "Le navire de réfugiés Exodus 1947 transportant plus de 4 500 survivants de la Shoah est arraisonné par la marine britannique au large de Haïfa puis refoulé de force vers des camps en Allemagne. Les images poignantes des rescapés de l'Holocauste enfermés derrière des barbelés britanniques suscitent une indignation morale planétaire et discréditent la politique de Londres. Cet événement accélère la décision britannique de renoncer à son mandat."
         },
@@ -2771,7 +2755,7 @@
           "id": "isr23",
           "axe": "Fondation, guerres et construction nationale (1948–1967)",
           "date": 1949,
-          "titre": "Accords d'armistice et admission ONU",
+          "titre": "Accords d'armistice et admission à l'ONU",
           "wikipedia": "https://fr.wikipedia.org/wiki/Conventions_d%27armistice_de_1949",
           "description": "Israël signe sous l'égide du médiateur de l'ONU Ralph Bunche des conventions d'armistice bilatérales avec l'Égypte, le Liban, la Jordanie et la Syrie à Rhodes, fixant les lignes de cessez-le-feu de la « Ligne verte ». Le 11 mai 1949, l'État d'Israël est solennellement admis comme 59e État membre de plein droit des Nations unies. La première Knesset parlementaire s'installe à Jérusalem proclamée capitale nationale."
         },
@@ -2795,7 +2779,7 @@
           "id": "isr26",
           "axe": "Fondation, guerres et construction nationale (1948–1967)",
           "date": 1956,
-          "titre": "Campagne du Sinaï et crise Suez",
+          "titre": "Campagne du Sinaï et crise de Suez",
           "wikipedia": "https://fr.wikipedia.org/wiki/Crise_du_canal_de_Suez",
           "description": "En coordination secrète avec la France et la Grande-Bretagne après la nationalisation égyptienne du canal de Suez et le blocus du détroit de Tiran, Tsahal lance l'opération Kadesh et conquiert la péninsule du Sinaï en cent heures. Sous la pression conjointe des États-Unis et de l'URSS, les troupes se retirent contre la garantie internationale de liberté de navigation dans le golfe d'Aqaba. Cette victoire militaire éclatante démontre la supériorité doctrinale de Tsahal."
         },
@@ -2827,7 +2811,7 @@
           "id": "isr30",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1967,
-          "titre": "Victoire de guerre des Six Jours",
+          "titre": "Victoire de la guerre des Six Jours",
           "wikipedia": "https://fr.wikipedia.org/wiki/Guerre_des_Six_Jours",
           "description": "Face au blocus égyptien et au déploiement de troupes arabes aux frontières, l'aviation israélienne détruit l'aviation égyptienne au sol par une frappe préventive foudroyante le 5 juin 1967. En six jours de combats éclairs, Tsahal s'empare de la péninsule du Sinaï, de la bande de Gaza, de la Cisjordanie, du plateau du Golan et de Jérusalem-Est (« Le mont du Temple est entre nos mains »). Cette victoire militaire prodigieuse bouleverse la géopolitique du Moyen-Orient."
         },
@@ -2835,7 +2819,7 @@
           "id": "isr31",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1969,
-          "titre": "Golda Meir Première ministre d'Israël",
+          "titre": "Golda Meir, Première ministre d'Israël",
           "wikipedia": "https://fr.wikipedia.org/wiki/Golda_Meir",
           "description": "Figure historique du sionisme travailliste et ancienne ministre des Affaires étrangères, Golda Meir est élue Première ministre, devenant la première femme à diriger Israël et la troisième femme au monde à la tête d'un gouvernement démocratique. Femme d'État résolue à l'autorité morale indomptable, elle guide le pays pendant la guerre d'usure avec l'Égypte et fait face aux défis sécuritaires majeurs. Son mandat marque une étape marquante de l'histoire politique."
         },
@@ -2843,7 +2827,7 @@
           "id": "isr32",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1972,
-          "titre": "Prise d'otages aux JO Munich",
+          "titre": "Prise d'otages aux JO de Munich",
           "wikipedia": "https://fr.wikipedia.org/wiki/Prise_d%27otages_des_Jeux_olympiques_de_Munich",
           "description": "Huit terroristes palestiniens de l'organisation Septembre Noir s'infiltrent dans le village olympique des Jeux de Munich, assassinant deux athlètes israéliens et prenant neuf autres en otage. La tentative ratée de libération par la police allemande à l'aérodrome de Fürstenfeldbruck se solde par le massacre de tous les otages israéliens. En riposte, Golda Meir ordonne l'opération clandestine « Colère de Dieu » pour éliminer les commanditaires de l'attentat."
         },
@@ -2851,7 +2835,7 @@
           "id": "isr33",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1973,
-          "titre": "Guerre héroïque du Kippour",
+          "titre": "Guerre de Kippour",
           "wikipedia": "https://fr.wikipedia.org/wiki/Guerre_du_Kippour",
           "description": "En 1973, l'Égypte et la Syrie lancent une attaque surprise contre Israël le jour sacré du Kippour, provoquant initialement de lourdes pertes israéliennes avant un retournement militaire favorable à Israël. Cette guerre, malgré la victoire finale israélienne, révèle une vulnérabilité inattendue qui ébranle la confiance nationale. Elle ouvre la voie, quelques années plus tard, au processus de paix israélo-égyptien."
         },
@@ -2867,7 +2851,7 @@
           "id": "isr35",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1977,
-          "titre": "Victoire électorale du Likoud Begin",
+          "titre": "Victoire électorale du Likoud de Begin",
           "wikipedia": "https://fr.wikipedia.org/wiki/Menahem_Begin",
           "description": "Menahem Begin et son parti de droite nationaliste le Likoud remportent les élections législatives, réalisant le premier changement d'alternance politique démocratique pacifique (le Mahapakh) après vingt-neuf ans d'hégémonie ininterrompue de la gauche travailliste. Porté par le vote des Juifs séfarades et mizrahim marginalisés par les élites ashkénazes, Begin forme un gouvernement libéral et conservateur. Cette victoire transforme durablement le paysage politique israélien."
         },
@@ -2891,7 +2875,7 @@
           "id": "isr38",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1981,
-          "titre": "Raid aérien d'Osirak en Irak",
+          "titre": "Raid aérien sur Osirak en Irak",
           "wikipedia": "https://fr.wikipedia.org/wiki/Op%C3%A9ration_Op%C3%A9ra",
           "description": "Huit avions de chasse F-16 de l'armée de l'air israélienne mènent l'opération Opéra et détruisent par surprise le réacteur nucléaire militaire irakien d'Osirak (Tammuz 1) près de Bagdad avant sa mise en service. Le gouvernement Begin formule la « doctrine Begin » stipulant qu'Israël ne permettra à aucun régime hostile de la région d'acquérir l'arme nucléaire. Cette frappe préventive neutralise le programme atomique de Saddam Hussein."
         },
@@ -2899,7 +2883,7 @@
           "id": "isr39",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1982,
-          "titre": "Guerre du Liban en 1982",
+          "titre": "Première guerre du Liban",
           "wikipedia": "https://fr.wikipedia.org/wiki/Guerre_du_Liban",
           "description": "Tsahal pénètre au Liban pour détruire l'infrastructure terroriste de l'OLP de Yasser Arafat qui bombardait les localités du nord d'Israël, et assiège Beyrouth-Ouest. L'OLP est contrainte d'évacuer ses combattants vers Tunis sous protection internationale. Le massacre perpétré par les milices chrétiennes phalangistes dans les camps de Sabra et Chatila suscite une manifestation monstre de 400 000 citoyens à Tel-Aviv exigeant une commission d'enquête."
         },
@@ -2907,7 +2891,7 @@
           "id": "isr40",
           "axe": "Conflits régionaux et processus de paix (1967–1993)",
           "date": 1984,
-          "titre": "Opération Moïse pour Juifs d'Éthiopie",
+          "titre": "Opération Moïse pour les Juifs d'Éthiopie",
           "wikipedia": "https://fr.wikipedia.org/wiki/Op%C3%A9ration_Mo%C3%AFse",
           "description": "Le Mossad et l'armée de l'air israélienne mènent l'opération Moïse, pont aérien humanitaire secret évacuant 8 000 Juifs éthiopiens (Beta Israël) réfugiés au Soudan après une marche épuisante à travers le désert. Complétée en 1991 par l'opération Salomon transportant 14 000 personnes en trente-six heures à bord d'avions civils, cette opération réintègre cette communauté ancestrale au sein de la nation. Elle concrétise la promesse sioniste du rassemblement des exilés."
         },
@@ -2963,7 +2947,7 @@
           "id": "isr47",
           "axe": "Accords d'Oslo et Israël contemporain (depuis 1993)",
           "date": 2005,
-          "titre": "Désengagement unilatéral de la bande Gaza",
+          "titre": "Désengagement unilatéral de la bande de Gaza",
           "wikipedia": "https://fr.wikipedia.org/wiki/Plan_de_d%C3%A9sengagement_de_la_bande_de_Gaza",
           "description": "Le Premier ministre Ariel Sharon met en œuvre le plan de désengagement unilatéral d'Israël de la bande de Gaza, évacuant vingt-et-une colonies juives (le Gush Katif) et relogeant huit mille résidents israéliens. L'armée israélienne démantèle toutes ses bases militaires et remet l'administration de l'enclave à l'Autorité palestinienne. En 2007, l'organisation islamiste armée Hamas prend violemment le contrôle de la bande de Gaza."
         },
@@ -2971,7 +2955,7 @@
           "id": "isr48",
           "axe": "Accords d'Oslo et Israël contemporain (depuis 1993)",
           "date": 2006,
-          "titre": "Seconde Guerre du Liban contre Hezbollah",
+          "titre": "Seconde guerre du Liban contre le Hezbollah",
           "wikipedia": "https://fr.wikipedia.org/wiki/Seconde_Guerre_du_Liban",
           "description": "Après l'enlèvement de deux soldats israéliens par un commando du Hezbollah à la frontière nord, Israël lance une offensive militaire aérienne et terrestre de trente-trois jours au Liban. Des milliers de roquettes frappent les villes du nord d'Israël tandis que Tsahal détruit les infrastructures du Hezbollah avant l'adoption de la résolution 1701 de l'ONU. Le conflit conduit à une réévaluation doctrinale des forces armées."
         },
@@ -3003,7 +2987,7 @@
           "id": "isr52",
           "axe": "Accords d'Oslo et Israël contemporain (depuis 1993)",
           "date": 2023,
-          "titre": "Attaque du 7 Octobre et guerre",
+          "titre": "Attaque du 7 octobre et guerre",
           "wikipedia": "https://fr.wikipedia.org/wiki/Attaque_du_Hamas_contre_Isra%C3%ABl",
           "description": "Le 7 octobre 2023, le mouvement islamiste palestinien Hamas lance depuis la bande de Gaza une attaque surprise d'une ampleur inédite contre Israël, faisant environ 1 200 morts et prenant de nombreux otages. Cette attaque déclenche une guerre dévastatrice d'Israël contre Gaza, provoquant un nombre très élevé de victimes palestiniennes et une grave crise humanitaire. Ce conflit relance dramatiquement la question israélo-palestinienne sur la scène internationale, avec des répercussions diplomatiques mondiales majeures."
         }

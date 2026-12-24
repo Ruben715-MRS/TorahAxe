@@ -356,7 +356,7 @@
           "date": 1290,
           "titre": "Expulsion of the Jews from England",
           "wikipedia": "https://fr.wikipedia.org/wiki/Expulsion_des_Juifs_d%27Angleterre",
-          "description": "King Edward I signs the edict of expulsion banishing all Jews from the kingdom of England, a ban that will last for more than three centuries. About sixteen thousand Jews leave the kingdom. They will not be able to return until the 17th century, under Cromwell."
+          "description": "King Edward I signs the edict of expulsion banishing all Jews from the kingdom of England, a ban that will last for more than three centuries. About two to three thousand Jews leave the kingdom. They will not be able to return until the 17th century, under Cromwell."
         },
         {
           "id": "hjc_50",
@@ -551,22 +551,6 @@
           "titre": "The Abraham Accords are signed",
           "wikipedia": "https://fr.wikipedia.org/wiki/Accords_d%27Abraham",
           "description": "Historic normalization of diplomatic relations between the State of Israel, the United Arab Emirates, Bahrain, Morocco and Sudan under the auspices of the United States. The accords are signed on September 15, 2020 at the White House. Morocco and Sudan join them later."
-        },
-        {
-          "id": "hjc_69",
-          "axe": "Zionism, sovereignty and the State of Israel",
-          "date": 1993,
-          "titre": "Signing of the Oslo Accords in Washington",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Accords_d%27Oslo",
-          "description": "On the White House lawn, under the auspices of Bill Clinton, Israeli Prime Minister Yitzhak Rabin and PLO chairman Yasser Arafat take part in the signing of the Declaration of Principles on Interim Self-Government Arrangements. This historic agreement establishes mutual recognition between Israel and the PLO and creates the Palestinian Authority, opening a decade of hope for peace in the Middle East. Other agreements follow, but the peace process later stalls."
-        },
-        {
-          "id": "hjc_70",
-          "axe": "Zionism, sovereignty and the State of Israel",
-          "date": 2020,
-          "titre": "Signing of the Abraham Accords on normalized relations",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Accords_d%27Abraham",
-          "description": "The State of Israel, the United Arab Emirates, Bahrain, Morocco and Sudan sign the Abraham Accords through American mediation. By establishing full official diplomatic, economic and security relations, these treaties mark a major geopolitical turning point toward normal relations between Israel and several nations of the Arab-Muslim world. They receive a mixed welcome in the region."
         }
       ],
       "axeOrder": [
@@ -609,7 +593,7 @@
         "hjc_57",
         "hjc_63",
         "hjc_66",
-        "hjc_69"
+        "hjc_67"
       ]
     },
     {
@@ -791,7 +775,7 @@
           "date": 1787,
           "titre": "The birth of Reu",
           "wikipedia": "https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9alogies_de_la_Gen%C3%A8se",
-          "description": "In the year 1787 Reu is born, son of Peleg, in the generations close to the scattering of Babel. Life spans now decline rapidly. This tightening genealogy prepares the appearance of Abraham, five generations later."
+          "description": "In the year 1787 Reu is born, son of Peleg, in the generations close to the scattering of Babel. Life spans now decline rapidly. This tightening genealogy prepares the appearance of Abraham, four generations later."
         },
         {
           "id": "hjh_91",
@@ -946,20 +930,20 @@
           "description": "From the year 2185 and during his twenty years with Laban, Jacob marries Leah and Rachel, as well as Bilhah and Zilpah, and eleven sons are born to him along with his daughter Dinah. These sons will become the ancestors who give the tribes of Israel their names. The family of the Patriarchs thus turns into a people structured in twelve houses, the basis of all of Israel's later organization."
         },
         {
-          "id": "hjh_105",
-          "axe": "Torah: the Patriarchs",
-          "date": 2199,
-          "titre": "The birth of Benjamin",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Benjamin_(Bible)",
-          "description": "Around the year 2199 Benjamin is born, the twelfth and last son of Jacob, the only one to be born in the Land of Canaan. Rachel, his mother, dies giving birth to him on the road to Bethlehem. His tribe will later provide the first king of Israel, Saul, and its territory will house the Temple of Jerusalem."
-        },
-        {
           "id": "hjh_106",
           "axe": "Torah: the Patriarchs",
           "date": 2205,
           "titre": "The death of Rebekah",
           "wikipedia": "https://fr.wikipedia.org/wiki/R%C3%A9becca",
           "description": "In the year 2205 Rebekah dies, the second of the Matriarchs, and is buried in the Cave of Machpelah in Hebron. The Torah passes over her death in silence, which the commentators explain by the family's troubled circumstances at that time. Yet her decisive action in favor of Jacob had ensured that the covenant was handed on."
+        },
+        {
+          "id": "hjh_105",
+          "axe": "Torah: the Patriarchs",
+          "date": 2208,
+          "titre": "The birth of Benjamin",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Benjamin_(Bible)",
+          "description": "In the year 2208 Benjamin is born, the twelfth and last son of Jacob, the only one to be born in the Land of Canaan. Rachel, his mother, dies giving birth to him on the road to Bethlehem. His tribe will later provide the first king of Israel, Saul, and its territory will house the Temple of Jerusalem."
         },
         {
           "id": "hjh_107",
@@ -1751,7 +1735,7 @@
           "date": 5050,
           "titre": "Expulsion of the Jews from England",
           "wikipedia": "https://fr.wikipedia.org/wiki/Expulsion_des_Juifs_d%27Angleterre",
-          "description": "In the year 5050, King Edward I signs the edict banishing all Jews from the kingdom of England, after a century of plunder and blood libels. About two thousand people have to leave the country within a few months. The ban will last more than three and a half centuries, until return is permitted under Cromwell, and will serve as a model for later expulsions in Western Europe."
+          "description": "In the year 5050, King Edward I signs the edict banishing all Jews from the kingdom of England, after a century of plunder and blood libels. About two to three thousand people have to leave the country within a few months. The ban will last more than three and a half centuries, until return is permitted under Cromwell, and will serve as a model for later expulsions in Western Europe."
         },
         {
           "id": "hjh_50",
@@ -2182,7 +2166,7 @@
           "date": 1788,
           "titre": "The brothers Elimelech of Lizhensk and Zusha of Anipoli",
           "wikipedia": "https://fr.wikipedia.org/wiki/Zusha_d%27Anipoli",
-          "description": "During years of voluntary wandering incognito through the villages of Poland, the two holy brothers Elimelech and Zusha embody utter simplicity and absolute humility. The famous words of the dying Zusha (“God will not ask me why I was not Moses, but why I was not Zusha”) inspire Hasidic ethics. Elimelech and Zusha travel through the villages to learn humility. Their story has become a popular tale in Hasidic tradition."
+          "description": "During years of voluntary wandering incognito through the villages of Poland, the two holy brothers Elimelech and Zusha embody simplicity and absolute humility. The famous words of the dying Zusha (“God will not ask me why I was not Moses, but why I was not Zusha”) inspire Hasidic ethics. Elimelech and Zusha travel through the villages to learn humility. Their story has become a popular tale in Hasidic tradition."
         },
         {
           "id": "has_25",
@@ -2382,7 +2366,7 @@
           "date": 1944,
           "titre": "The tragic flight of the Rebbe of Belz",
           "wikipedia": "https://fr.wikipedia.org/wiki/Aharon_Rokeach",
-          "description": "Having lost his whole family, massacred in Galicia, the Rebbe of Belz, Aharon Rokeach, crosses Europe in secret under false identities with his brother Mordechai of Bilgoray before reaching the Land of Israel in 1944; from Tel Aviv he revives the Belz dynasty. The Rebbe of Belz arrives there before the end of the war. He rebuilds his community there."
+          "description": "Having lost his whole family, massacred in Galicia, the Rebbe of Belz, Aharon Rokeach, crosses Europe in secret under false identities with his brother Mordechai of Bilgoray before reaching the Land of Israel in 1944; from Tel Aviv he revives the Belz dynasty. He rebuilds his community there."
         },
         {
           "id": "has_50",
@@ -2395,18 +2379,10 @@
         {
           "id": "has_51",
           "axe": "Trials of modernity, the Haskalah and the Shoah in the 20th century",
-          "date": 1947,
+          "date": 1948,
           "titre": "Rebbe Yisrael Alter (the Beit Yisrael) rebuilds Ger",
           "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_G%C3%B3ra_Kalwaria",
-          "description": "A bereaved survivor who lost his wife and children in the Shoah, Rebbe Yisrael Alter lives in Jerusalem and revives the Ger dynasty. Imposing strict community discipline and opening dozens of yeshivot in Israel, he becomes one of the most respected leaders of the ultra-Orthodox world. Under his leadership, the movement is rebuilt after the war. Ger becomes one of the largest Hasidic communities in Israel."
-        },
-        {
-          "id": "has_52",
-          "axe": "Trials of modernity, the Haskalah and the Shoah in the 20th century",
-          "date": 1948,
-          "titre": "The Hasidic town of Kiryas Joel is founded",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Kiryas_Joel",
-          "description": "Rebbe Yoel Teitelbaum plans a self-governing, exclusively Hasidic municipality on land bought in Monroe, in Orange County, New York: Kiryas Joel (“the Town of Joel”), allowing his community to live sheltered from the influences of modern secular culture. The town of Kiryas Joel is founded by Satmar Hasidim. It has become one of the fastest-growing communities in the United States."
+          "description": "A bereaved survivor who lost his wife and children in the Shoah, Rebbe Yisrael Alter succeeds his father in Jerusalem in 1948 and revives the Ger dynasty. Imposing strict community discipline and opening dozens of yeshivot in Israel, he becomes one of the most respected leaders of the ultra-Orthodox world. Under his leadership, the movement is rebuilt after the war. Ger becomes one of the largest Hasidic communities in Israel."
         },
         {
           "id": "has_53",
@@ -2449,6 +2425,14 @@
           "description": "On the eve of the Six-Day War, Menachem Mendel Schneerson launches the first of the ten “Mivtzoim” (mitzvah campaigns), encouraging every Jewish man in the world to put on tefillin for the divine protection of the soldiers of Israel, and opening the public practice of the commandments to all. It is followed by other campaigns, such as that of the Shabbat candles."
         },
         {
+          "id": "has_52",
+          "axe": "Contemporary renewal, major centers and worldwide influence",
+          "date": 1974,
+          "titre": "The Hasidic town of Kiryas Joel is founded",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Kiryas_Joel",
+          "description": "The first families settle in 1974 on land bought in Monroe, in the State of New York. Rebbe Yoel Teitelbaum wants to create there a self-governing, exclusively Hasidic municipality: Kiryas Joel (“the Town of Joel”), allowing his community to live sheltered from the influences of modern secular culture. Kiryas Joel has become one of the fastest-growing communities in the United States."
+        },
+        {
           "id": "has_58",
           "axe": "Contemporary renewal, major centers and worldwide influence",
           "date": 1974,
@@ -2460,17 +2444,9 @@
           "id": "has_59",
           "axe": "Contemporary renewal, major centers and worldwide influence",
           "date": 1977,
-          "titre": "The Lubavitcher Rebbe receives world leaders",
+          "titre": "The Lubavitcher Rebbe receives Menachem Begin",
           "wikipedia": "https://fr.wikipedia.org/wiki/Menachem_Mendel_Schneerson",
-          "description": "A figure of worldwide stature consulted by American politicians and Israeli prime ministers, the Lubavitcher Rebbe receives dignitaries from all over the world at 770 Eastern Parkway, advocating universal moral education through the Seven Noahide Laws for all humanity. The Rebbe receives great numbers of people seeking advice."
-        },
-        {
-          "id": "has_60",
-          "axe": "Contemporary renewal, major centers and worldwide influence",
-          "date": 1980,
-          "titre": "The great Belz synagogue in Jerusalem",
-          "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_Belz",
-          "description": "Under the leadership of Rebbe Yissachar Dov Rokeach, the Belz community undertakes to build in Jerusalem a gigantic synagogue complex overlooking the city, able to hold more than six thousand worshippers and fitted with a monumental crystal chandelier, symbolizing the triumph over the Nazi destruction. This synagogue is one of the largest religious buildings in Israel. The work lasts many years, and it is inaugurated around the year 2000."
+          "description": "In July 1977, Menachem Begin, newly elected Prime Minister of Israel, visits the Lubavitcher Rebbe at 770 Eastern Parkway in Brooklyn before meeting President Carter in Washington. Many Israeli and American leaders consult the Rebbe at that time. He also advocates moral education for all humanity, founded on the Seven Noahide Laws."
         },
         {
           "id": "has_61",
@@ -2511,6 +2487,14 @@
           "titre": "The population growth of the Hasidic world in Bnei Brak",
           "wikipedia": "https://fr.wikipedia.org/wiki/Bnei_Brak",
           "description": "With an exceptional birth rate and strong social cohesion, the Hasidic communities (Ger, Belz, Vizhnitz, Satmar, Toldot Aharon) grow spectacularly in Israel, in Bnei Brak, Jerusalem, Beit Shemesh and Modi'in Illit, becoming a major demographic and political force. These communities have many children per family. They create their own educational and commercial institutions."
+        },
+        {
+          "id": "has_60",
+          "axe": "Contemporary renewal, major centers and worldwide influence",
+          "date": 2000,
+          "titre": "The great Belz synagogue is dedicated in Jerusalem",
+          "wikipedia": "https://fr.wikipedia.org/wiki/Dynastie_hassidique_de_Belz",
+          "description": "Under the leadership of Rebbe Yissachar Dov Rokeach, the Belz community builds in Jerusalem a gigantic synagogue complex overlooking the city, able to hold more than six thousand worshippers and fitted with a monumental crystal chandelier, symbolizing the triumph over the Nazi destruction. This synagogue is one of the largest religious buildings in Israel. Begun in the 1980s, it is dedicated in 2000."
         },
         {
           "id": "has_66",

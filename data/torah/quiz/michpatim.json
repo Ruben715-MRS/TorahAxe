@@ -221,18 +221,18 @@
     "x": "Ils contemplèrent la Divinité d'Israël."
    },
    {
-    "q": "Combien de pièces de gros bétail celui qui vole et égorge un bœuf doit-il payer ?",
-    "a": "Cinq pièces",
+    "q": "Combien de bœufs doit payer celui qui vole un bœuf et l'égorge ?",
+    "a": "Cinq bœufs",
     "w": [
-     "Quatre pièces",
-     "Deux pièces",
-     "Sept pièces"
+     "Quatre bœufs",
+     "Deux bœufs",
+     "Sept bœufs"
     ],
     "ref": "21:37",
     "proof": [
      "cinq pièces de gros bétail"
     ],
-    "x": "Il donne quatre pièces de menu bétail pour une brebis."
+    "x": "Pour une brebis, il en paie quatre."
    },
    {
     "q": "Que doit payer le voleur, si l'objet volé est retrouvé intact entre ses mains ?",

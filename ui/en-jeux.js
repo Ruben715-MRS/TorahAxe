@@ -2203,7 +2203,7 @@ window.TORAHAXE_UI.games = {
   "Metuschélah": "Methuselah",
   "Lémec": "Lamech",
   "Noé": "Noah",
-  "1ᵉʳ génération": "1st generation",
+  "1ʳᵉ génération": "1st generation",
   "2ᵉ génération": "2nd generation",
   "3ᵉ génération": "3rd generation",
   "4ᵉ génération": "4th generation",

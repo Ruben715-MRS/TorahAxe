@@ -201,18 +201,18 @@
     "x": "Un jeune homme court l'annoncer à Moïse."
    },
    {
-    "q": "Combien d'omer celui qui en recueillit le moins ramasse-t-il de cailles ?",
-    "a": "Dix omer",
+    "q": "Combien de ’homer de cailles ramasse celui qui en recueille le moins ?",
+    "a": "Dix ’homer",
     "w": [
-     "Un seul omer",
-     "Sept omer",
-     "Cent omer"
+     "Un seul ’homer",
+     "Sept ’homer",
+     "Cent ’homer"
     ],
     "ref": "11:32",
     "proof": [
-     "dix omer"
+     "celui qui en recueillit le moins en eut encore dix"
     ],
-    "x": "Le peuple ramasse les cailles tout ce jour-là, toute la nuit et toute la journée du lendemain."
+    "x": "Le ’homer est une grande mesure de capacité. Le peuple ramasse les cailles tout ce jour-là, toute la nuit et toute la journée du lendemain."
    },
    {
     "q": "À quelle hauteur les cailles tombent-elles sur le sol autour du camp ?",
@@ -361,7 +361,7 @@
     "x": "Rachi sur Nombres 12:1 : rabbi Nathan dit : Miryam était à côté de Tsippora quand on dit à Moïse « Eldad et Médad prophétisent »."
    },
    {
-    "q": "Selon Rachi, pourquoi Moïse prie-t-il « qu'elle ne soit pas comme un mort » ?",
+    "q": "Selon Rachi, pourquoi Aaron dit-il de Miryam « qu'elle ne soit pas comme un mort » ?",
     "a": "Parce que le lépreux est considéré comme un mort",
     "w": [
      "Parce que Miryam était sur le point de mourir",

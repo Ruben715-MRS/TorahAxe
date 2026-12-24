@@ -244,18 +244,18 @@
     "x": "C'est une commémoration perpétuelle devant le Seigneur."
    },
    {
-    "q": "Qu'est-ce qui est entremêlé aux grenades au bord de la robe de l'éphod ?",
-    "a": "Des clochettes d'or",
+    "q": "Qu'est-ce qui garnit l'ouverture de la robe de l'éphod, pour qu'elle ne se déchire pas ?",
+    "a": "Un ourlet tissé",
     "w": [
-     "Des anneaux d'argent",
-     "Des chaînettes de cuivre",
-     "Des fleurs de lin"
+     "Un anneau d'argent",
+     "Une chaînette d'or",
+     "Une bande de cuir"
     ],
-    "ref": "28:33",
+    "ref": "28:32",
     "proof": [
-     "clochettes d'or entremêlées"
+     "ourlet tissu"
     ],
-    "x": "Les grenades sont d'azur, de pourpre et d'écarlate."
+    "x": "Elle est faite comme l'ouverture d'une cotte de mailles."
    },
    {
     "q": "Où applique-t-on le sang du taureau de la consécration, avec le doigt ?",

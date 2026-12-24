@@ -217,18 +217,18 @@
     "x": "Il oint ensuite l'autel, tous ses ustensiles, la cuve et son support."
    },
    {
-    "q": "Où est-il mangé, le surplus de l'oblation, selon Moïse ?",
-    "a": "En lieu saint, dans le parvis de la Tente d'assignation",
+    "q": "Quelle partie des victimes rémunératoires donne-t-on au pontife, comme portion prélevée ?",
+    "a": "La cuisse droite",
     "w": [
-     "Dans la tente d'Aaron, à l'ombre de l'autel",
-     "Au pied de la montagne, près des anciens",
-     "Hors du camp, dans un lieu pur"
+     "La tête",
+     "Le cou",
+     "La cuisse gauche"
     ],
-    "ref": "6:9",
+    "ref": "7:32",
     "proof": [
-     "parvis de la Tente d'assignation"
+     "la cuisse droite au pontife"
     ],
-    "x": "On le mange sous forme d'azymes."
+    "x": "Elle revient à celui des fils d'Aaron qui offre le sang et la graisse."
    },
    {
     "q": "Qui consomme l'expiatoire, dans le parvis, en lieu saint ?",
