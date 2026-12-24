@@ -11,7 +11,12 @@ if (UI_LANG !== LanguageCore.BASE) {
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
     translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);
     translateGameData('trades', [MetiersCore.TYPES, MetiersCore.FICHES], ['fr', 'job', 'when', 'src', 'story']);
-    translateGameData('chain', [TransmissionCore.SAGES, TransmissionCore.EDGES], ['fr', 'src']);
+    translateGameData('gematria', GematriaExamples.THEMES, ['label']);
+    translateGameData('gematria', GematriaExamples.LIST, ['title', 'note', 'source']);
+    translateGameData('gematria', GematriaExamples.LIST.map(e => e.words), ['tr', 'fr']);
+    translateGameData('trades', [MetiersCore.CATEGORIES, MetiersCore.ERAS], ['fr']);
+    translateGameData('chain', [TransmissionCore.SAGES, TransmissionCore.EDGES], ['fr', 'src', 'courant']);
+    translateGameData('chain', TransmissionCore.HASS_COURANTS, ['label']);
     translateGameData('purity', PurityGameCore.ITEMS, ['fr', 'why', 'ref']);
     translateGameData('map', MapGameCore.RIVERS, ['fr']);
     translateGameData('wheel', CalendarWheel.CALENDARS, ['title', 'short', 'intro', 'months', 'name', 'when', 'explain']);
