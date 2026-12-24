@@ -1,4 +1,4 @@
-// Les références d'un texte traduit (« Deuteronomy 15:7-8 », « Shulchan Arukh, Yoreh De'ah 249:1 ») se lisent avec les règles écrites pour le français
+// Les références d'un texte traduit (« Deuteronomy 15:7-8 », « Shulchan Arukh, Yoreh De'ah 249:1 ») se lisent avec les règles écrites pour le français
 // (js/commandmentsCore.js, js/dafRefsCore.js) : les noms et les mots de liaison sont remplacés par leur forme française, et l'on garde la place de chaque morceau
 // pour réafficher le texte traduit, à la lettre près. Pur : testé dans tests/refAlignCore.test.js ; employé par withRefsAligned (js/app/commandments.js).
 (function (root, factory) {
@@ -6,7 +6,7 @@
     else root.RefAlignCore = factory();
 }(typeof self !== 'undefined' ? self : this, function () {
     // `names` : nom français → nom traduit (livres, traités, parachiot). `refs` : forme traduite → forme française (ouvrages, mots de liaison) ; elle l'emporte.
-    // `known(fr)` : le nom français est-il lu par les liens ? Il départage deux graphies (« Méila », « Meïla ») qui ont la même traduction.
+    // `known(fr)` : le nom français est-il lu par les liens ? Il départage deux graphies (« Méila », « Meïla ») qui ont la même traduction.
     // Rend align(text) → { fr, at(i) } : le texte en français, et la place dans `text` de la position i de `fr`.
     function build(names, refs, known) {
         var table = Object.create(null);
