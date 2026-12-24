@@ -45,7 +45,7 @@ function translationNames(value, names) {
 }
 // Les contenus rédigés pour TorahAxe (résumés de chapitre, hilloulot, lectures spéciales) : le même fichier, traduit en entier dans data/<langue>/. S'il manque
 // (hors connexion, pas encore traduit), c'est le fichier français qui est lu. tests/englishContents.test.js vérifie que les deux ont la même forme.
-const TRANSLATED_FILES = /^data\/((?:tanakh\/resume-[a-z]+|(?:michna|talmud)\/resume|hilloulot\/hilloulot|torah\/special-readings)\.json)$/;
+const TRANSLATED_FILES = /^data\/((?:tanakh\/resume-[a-z]+|(?:michna|talmud)\/resume|hilloulot\/hilloulot|torah\/special-readings|torah\/quiz\/[a-z-]+)\.json)$/;
 if (UI_LANG !== LanguageCore.BASE) {
     const plainFetch = window.fetch.bind(window);
     const nativeFetch = (url, options) => {
@@ -76,3 +76,54 @@ if (UI_LANG !== LanguageCore.BASE) document.addEventListener('DOMContentLoaded',
     put(Commandments613Data.NEGATIVE, lists.mitsvotNegatives, setName);
     put(TehilimIntentions.LINES, lists.tehilimIntentions, (target, i, text) => { target[i] = text; });
 });
+
+// --- Les données des jeux ---------------------------------------------------------------------------------------------------------------------
+// ui/<langue>-jeux.js : `games[rayon][texte français]`. Un rayon par jeu : « Lieu » est un poisson ici, un endroit ailleurs. À défaut, le nom d'un livre, puis la phrase commune (`tx`).
+function translationGame(section, text) {
+    const texts = ((uiPack() || {}).games || {})[section] || {};
+    return Object.prototype.hasOwnProperty.call(texts, text) ? texts[text] : ((uiPack() || {}).names || {})[text] || tx(text);
+}
+// Traduit sur place, dans `data` (objets et listes, à toute profondeur), les textes des champs `fields`. Rien à faire en français.
+function translateGameData(section, data, fields) {
+    if (UI_LANG === LanguageCore.BASE || !uiPack()) return data;
+    const seen = new Set(), one = v => (typeof v === 'string' && v ? translationGame(section, v) : v);
+    const walk = v => {
+        if (!v || typeof v !== 'object' || seen.has(v)) return;
+        seen.add(v);
+        Object.keys(v).forEach(k => {
+            const x = v[k];
+            if (!Array.isArray(v) && fields.indexOf(k) >= 0) {
+                if (typeof x === 'string') { v[k] = one(x); return; }
+                if (Array.isArray(x)) x.forEach((y, i) => { x[i] = one(y); });
+                else if (x && typeof x === 'object') Object.keys(x).forEach(y => { x[y] = one(x[y]); });
+            }
+            walk(x);
+        });
+    };
+    walk(data);
+    return data;
+}
+
+// Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
+// traductions entre elles (deux réponses ne doivent pas vouloir dire la même chose) : il leur faut donc les vraies. Le dictionnaire lui-même garde ses données françaises.
+function translationWords() { return (UI_LANG !== LanguageCore.BASE && (uiPack() || {}).words) || null; }
+function translationLexicon(core) {
+    const words = (translationWords() || {}).lexicon;
+    if (!words) return core;
+    const entries = core.ENTRIES.map(e => (words[e.id] ? Object.assign({}, e, { fr: words[e.id], frKeys: words[e.id].map(core.normalizeFrench) }) : e));
+    const mine = list => list.map(e => entries[e.id]);
+    return Object.assign({}, core, {
+        ENTRIES: entries, entryById: id => entries[id] || null, family: root => mine(core.family(root)),
+        search: text => { const r = core.search(text); return Object.assign({}, r, { results: mine(r.results) }); }
+    });
+}
+function translationGemara(core) {
+    const words = (translationWords() || {}).gemara;
+    if (!words) return core;
+    const gloss = (e, id) => (words[id] ? Object.assign({}, e, { fr: words[id] }) : e);
+    return Object.assign({}, core, {
+        ENTRIES: core.ENTRIES.map(e => gloss(e, e.key)), ABBREVIATIONS: core.ABBREVIATIONS.map(a => gloss(a, 'a:' + a.key)),
+        // `base` : le nom français, que l'écran des Sages connaît.
+        SAGES: core.SAGES.map(s => Object.assign({}, s, { base: s.name, name: translationGame('sages', s.name), period: translationGame('sages', s.period), bio: translationGame('sages', s.bio) }))
+    });
+}

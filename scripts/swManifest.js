@@ -8,8 +8,8 @@ const crypto = require('crypto');
 const SHELL_FILES = ['index.html', 'manifest.webmanifest', 'apple_icon.jpg'];
 const SHELL_DIRS = ['css', 'js', 'ui', 'assets'];
 // Rangés nulle part : sources de build, licences, et la police d'icônes (jamais utilisée : 1,1 Mo pour rien).
-// ui/<langue>.js : lu seulement par qui a choisi cette langue (js/offlineCore.js le range alors comme un texte, à la première lecture).
-const SKIP = /(^|\/)(tailwind-input\.css|material-symbols-outlined\.woff2|\.DS_Store)$|\.(txt|map|md)$|^ui\/[a-z]{2}\.js$/;
+// ui/<langue>.js, ui/<langue>-jeux.js : lu seulement par qui a choisi cette langue (js/offlineCore.js le range alors comme un texte, à la première lecture).
+const SKIP = /(^|\/)(tailwind-input\.css|material-symbols-outlined\.woff2|\.DS_Store)$|\.(txt|map|md)$|^ui\/[a-z]{2}(-jeux)?\.js$/;
 
 function walk(root, dir, out) {
     const abs = path.join(root, dir);

@@ -23,7 +23,7 @@
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./gemaraCore.js'), require('./lexiconCore.js'), require('./quizCore.js'), require('./srs.js'));
-    else root.GemaraGameCore = factory(root.GemaraCore, root.LexiconCore, root.QuizCore, root.SRS);
+    else root.GemaraGameCore = factory(root.TranslatedGemara || root.GemaraCore, root.LexiconCore, root.QuizCore, root.SRS);
 }(typeof self !== 'undefined' ? self : this, function (Gemara, Lexicon, Quiz, SRS) {
     'use strict';
 

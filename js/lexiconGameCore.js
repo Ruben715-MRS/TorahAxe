@@ -34,7 +34,7 @@
 
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./lexiconCore.js'), require('./quizCore.js'), require('./srs.js'), require('./gematriaCore.js'));
-    else root.LexiconGameCore = factory(root.LexiconCore, root.QuizCore, root.SRS, root.GematriaCore);
+    else root.LexiconGameCore = factory(root.TranslatedLexicon || root.LexiconCore, root.QuizCore, root.SRS, root.GematriaCore);
 }(typeof self !== 'undefined' ? self : this, function (Lexicon, Quiz, SRS, Gematria) {
     'use strict';
 

@@ -25,7 +25,7 @@
     var TYPES_PLAN = ['job', 'job', 'job', 'who', 'who', 'who', 'place', 'place', 'kind', 'kind'];
     var KINDS = ['verset', 'talmud', 'histoire', 'tradition'];
     // Une fiche « histoire » dont le récit s'appuie sur « on raconte », « selon la tradition »… n'est pas posée en « kind » : tradition et histoire s'y mêlent.
-    var MIXED = /tradition|on raconte|on lui prête|selon/i;
+    var MIXED = /tradition|on raconte|on lui prête|selon|it is told|attributed to him|according to/i;
 
     function random(rng) { return (rng || Math.random)(); }
 

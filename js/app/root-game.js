@@ -56,7 +56,7 @@ function rootgameRender() {
 
 // « קֹדֶשׁ (sainteté) ; קָדַשׁ (être saint) ; … » : toute la famille d'une racine.
 function rootgameFamily(r) {
-    return RootGameCore.family(r).map(w => rootgameHe(w.he) + ' (' + w.fr + ')').join(' ; ');
+    return RootGameCore.family(r).map(w => rootgameHe(w.he) + ' (' + w.fr + ')').join(tx(' ; '));
 }
 
 // La fiche : la bonne réponse, puis la famille de la racine.

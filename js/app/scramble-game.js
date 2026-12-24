@@ -51,7 +51,7 @@ function scrgameLoad(then) {
     scrgameLoading = true;
     const note = document.getElementById('scrgame-load');
     note.textContent = t('scrgame.loading');
-    Promise.all(TorahRefs.BOOK_IDS.map(id => fetch('data/tanakh/' + id + '.json').then(r => { if (!r.ok) throw new Error(id); return r.json(); }))).then(books => {
+    Promise.all(TorahRefs.BOOK_IDS.map(id => fetch('data/tanakh/' + id + '.json').then(r => { if (!r.ok) throw new Error(id); return r.json(); }).then(translationBook))).then(books => {
         scrgameBooks = books;
         scrgameLoading = false;
         then();

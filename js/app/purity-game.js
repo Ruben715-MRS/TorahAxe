@@ -61,7 +61,7 @@ function purgameRender() {
 function purgameInfo(q, timedOut) {
     const it = q.item;
     return {
-        line: (timedOut ? t('purgame.timeout') + ' ' : '') + it.fr + ' : ' + t('purgame.is_' + it.status) + '. ' + it.why,
+        line: (timedOut ? t('purgame.timeout') + ' ' : '') + it.fr + tx(' : ') + t('purgame.is_' + it.status) + '. ' + it.why,
         note: it.ref || ''
     };
 }

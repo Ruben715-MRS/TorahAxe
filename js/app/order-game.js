@@ -58,6 +58,7 @@ function ordergameSetup() {
 function ordergameStart() {
     if (!ordergameData) return;
     ordergame = OrderGameCore.createGame({ data: ordergameData, section: ordergameSection });
+    translateGameData('order', ordergame.questions, ['instruction', 'label', 'note', 'after']);
     QuizUI.phase('ordergame', 'play');
     ordergameRender();
 }

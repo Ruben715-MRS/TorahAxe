@@ -72,7 +72,7 @@ function authgameInfo(q) {
     }
     // « le plus ancien » : les quatre œuvres, avec leur date, de la plus ancienne à la plus récente.
     const all = q.options.map(o => LibraryCore.byId(o.id)).sort((a, b) => a.from - b.from);
-    return { line: t(q.last ? 'authgame.line_newest' : 'authgame.line_oldest', { work: w.fr, when: LibraryCore.dating(w) }), extra: t('authgame.order', { list: all.map(x => x.fr + ' (' + LibraryCore.dating(x) + ')').join(' ; ') }), note: w.desc };
+    return { line: t(q.last ? 'authgame.line_newest' : 'authgame.line_oldest', { work: w.fr, when: LibraryCore.dating(w) }), extra: t('authgame.order', { list: all.map(x => x.fr + ' (' + LibraryCore.dating(x) + ')').join(tx(' ; ')) }), note: w.desc };
 }
 
 function authgameAnswer(choice) {

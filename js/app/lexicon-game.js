@@ -137,7 +137,7 @@ function lexgameRender() {
 // Ce que la fiche ajoute à la traduction, selon la question : la famille de la racine, ou le détail du calcul en guématria.
 function lexgameExtra(q) {
     if (q.type === 'root') {
-        const words = LexiconCore.family(q.word.root).map(e => e.he + ' (' + e.fr[0] + ')').join(', ');
+        const words = TranslatedLexicon.family(q.word.root).map(e => e.he + ' (' + e.fr[0] + ')').join(', ');
         return t('lexgame.family', { root: '\u2068' + q.word.root + '\u2069', words: words });
     }
     if (q.type === 'value') {
@@ -154,7 +154,7 @@ function lexgameAnswer(choice) {
     // Enregistrée aussitôt : une partie quittée en route n'est pas perdue.
     if (!g.multi) lexiconRecord(q.strong, g.resolved === 'right');
     // La fiche du mot : toutes ses traductions, sa remarque ; jamais sa transcription.
-    QuizUI.resolve('lexgame', g, q, choice, { line: q.word.he + ' : ' + q.word.fr.join(' ; '), extra: lexgameExtra(q), note: q.word.note });
+    QuizUI.resolve('lexgame', g, q, choice, { line: q.word.he + tx(' : ') + q.word.fr.join(tx(' ; ')), extra: lexgameExtra(q), note: translationWords() ? '' : q.word.note });
 }
 
 // Du retour à l'écran du dictionnaire, on retrouve la partie en cours : le bouton « Voir dans le dictionnaire » y mène.

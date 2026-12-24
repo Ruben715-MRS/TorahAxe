@@ -166,7 +166,10 @@
     }
 
     // Une œuvre dont on peut demander l'auteur : auteur unique et connu, pas d'attribution traditionnelle à part, titre qui ne donne pas la réponse.
-    function authorAsked(work) { return !!AUTHORS[work.authorId] && !work.trad && !EXCLUDED[work.id] && !leaks(work); }
+    // Calculé une fois, sur les titres français (les alias le sont aussi) : les mêmes œuvres sont demandées dans toutes les langues.
+    var LEAKS = {};
+    Library.WORKS.forEach(function (w) { if (leaks(w)) LEAKS[w.id] = true; });
+    function authorAsked(work) { return !!AUTHORS[work.authorId] && !work.trad && !EXCLUDED[work.id] && !LEAKS[work.id]; }
 
     // Une œuvre dont on peut demander l'époque : datée sur moins de soixante ans (ou, pour le complément de la Bibliothèque, par une vie d'auteur tout entière dans une époque), loin des frontières.
     function eraAsked(work) {
