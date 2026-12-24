@@ -4578,6 +4578,7 @@ window.TORAHAXE_UI = {
    "locution": "expression",
    "abréviation": "abbreviation",
    "nombre": "number",
+   "nom d’un traité": "tractate name",
    "verbe (impératif)": "verb (imperative)",
    "verbe (infinitif)": "verb (infinitive)",
    "préposition + suffixe": "preposition + suffix",

@@ -120,14 +120,15 @@ function translateDictionaries() {
     put(LexiconCore.ENTRIES, words.lexicon || {}, e => e.id);
     put(GemaraCore.ENTRIES, words.gemara || {}, e => e.key);
     put(GemaraCore.ABBREVIATIONS, words.gemara || {}, a => 'a:' + a.key);
-    // Siddour, Michna et mots courants : `words.glosses[sens français]`, ou `[sens|mot]` quand le même mot français traduit deux mots différents.
+    // Siddour, Michna, mots courants et liste de secours du Talmud : `words.glosses[sens français]`, ou `[sens|mot]` quand le même mot français traduit deux mots différents.
     const glosses = words.glosses || {};
-    [SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, CommonWords.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]].forEach(list => list.forEach(e => {
+    [SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, CommonWords.ENTRIES, TalmudFallback.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]].forEach(list => list.forEach(e => {
         const key = e.fr.join(' / ');
         const texts = glosses[key + '|' + e.he] || glosses[key];
         e.note = null;
         if (texts) e.fr = texts;
     }));
+    Object.assign(TalmudFallback.WORDS, words.talmud || {});
 }
 // Le glossaire de la vie juive et « Mot juste » : textes anglais posés sur les entrées elles-mêmes, puis clés de recherche recalculées (js/app/games-translation.js).
 function translateGlossary() {

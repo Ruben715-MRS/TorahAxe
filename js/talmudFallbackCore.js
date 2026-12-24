@@ -16,7 +16,17 @@
 })(typeof self !== 'undefined' ? self : this, function (Data, Gemara, Common, Lexicon) {
     'use strict';
 
-    var PREFIXES = { 'ו': 'et', 'ד': 'que, de', 'ש': 'que', 'ה': 'le, la', 'ב': 'dans, avec', 'ל': 'à, pour', 'כ': 'comme', 'מ': 'de, depuis', 'א': 'sur, à propos de' };
+    // Les textes français composés ici (préfixe retiré, nombre, nom de traité). Dans une autre langue, ils sont remplacés sur place par `words.talmud`
+    // de ui/<langue>-jeux.js (js/app/translations.js) ; `tractates` rend le nom d'un traité (« Chabbat ») dans cette langue.
+    var WORDS = {
+        prefixes: { 'ו': 'et', 'ד': 'que, de', 'ש': 'que', 'ה': 'le, la', 'ב': 'dans, avec', 'ל': 'à, pour', 'כ': 'comme', 'מ': 'de, depuis', 'א': 'sur, à propos de' },
+        quoted: '{letter} «\u00a0{meaning}\u00a0»',
+        numberNote: 'Des lettres qui valent un nombre : souvent le numéro d’un feuillet (דף) ou d’un chapitre.',
+        tractate: 'traité {name}',
+        yerushalmi: 'traité {name} du Talmud de Jérusalem',
+        tractateNote: 'Ici, le mot désigne le traité, cité par son nom.',
+        tractates: {}
+    };
     var QUOTE = /[״']/;
 
     // Les lettres et les marques d'abréviation seules : guillemets et apostrophes ramenés à une seule écriture, voyelles retirées.
@@ -79,15 +89,15 @@
         var hit = find(key, false);
         if (hit) return { prefix: '', entries: hit.entries, abbr: hit.abbr, bible: false };
         var rest = key, removed = [];
-        while (removed.length < 3 && PREFIXES[rest.charAt(0)] && rest.length > 2) {
-            removed.push(rest.charAt(0) + ' « ' + PREFIXES[rest.charAt(0)] + ' »');
+        while (removed.length < 3 && WORDS.prefixes[rest.charAt(0)] && rest.length > 2) {
+            removed.push(WORDS.quoted.replace('{letter}', rest.charAt(0)).replace('{meaning}', WORDS.prefixes[rest.charAt(0)]));
             rest = rest.slice(1);
             if (rest.charAt(0) === '״' || rest.charAt(0) === "'") break;
             hit = find(rest, true);
             if (hit) return { prefix: removed.join(' + '), entries: hit.entries, abbr: hit.abbr, bible: false };
         }
         var n = numberOf(key);
-        if (n) return { prefix: '', abbr: [], bible: false, entries: [{ id: 'n' + n, common: true, michna: true, he: key, forms: [key], tr: '', pos: 'nombre', fr: [String(n)], note: 'Des lettres qui valent un nombre : souvent le numéro d’un feuillet (דף) ou d’un chapitre.', root: null, level: 0 }] };
+        if (n) return { prefix: '', abbr: [], bible: false, entries: [{ id: 'n' + n, common: true, michna: true, he: key, forms: [key], tr: '', pos: 'nombre', fr: [String(n)], note: WORDS.numberNote, root: null, level: 0 }] };
         var bible = bibleOf(key);
         return bible.length ? { prefix: '', entries: bible, abbr: [], bible: true } : null;
     }
@@ -124,9 +134,10 @@
 
     // La fiche d'un traité, au même format que celles de la liste de secours.
     function tractateCard(t) {
-        return { id: 't' + t.he, common: true, michna: true, he: t.he, forms: [t.he], tr: t.fr, pos: 'nom d’un traité',
-            fr: ['traité ' + t.fr + (t.yerushalmi ? ' du Talmud de Jérusalem' : '')], note: 'Ici, le mot désigne le traité, cité par son nom.', root: null, level: 0 };
+        var name = WORDS.tractates[t.fr] || t.fr;
+        return { id: 't' + t.he, common: true, michna: true, he: t.he, forms: [t.he], tr: name, pos: 'nom d’un traité',
+            fr: [(t.yerushalmi ? WORDS.yerushalmi : WORDS.tractate).replace('{name}', name)], note: WORDS.tractateNote, root: null, level: 0 };
     }
 
-    return { tractateOf: tractateOf, tractateCard: tractateCard, lookup: lookup, keyOf: keyOf, numberOf: numberOf, ENTRIES: ENTRIES };
+    return { tractateOf: tractateOf, tractateCard: tractateCard, lookup: lookup, keyOf: keyOf, numberOf: numberOf, ENTRIES: ENTRIES, WORDS: WORDS };
 });

@@ -275,6 +275,15 @@ test('dictionnaire au toucher : chaque mot du Siddour, de la Michna et des mots 
     assert.deepStrictEqual(missing, []);
 });
 
+// La liste de secours du dictionnaire du Talmud (js/talmudFallbackData.js) : mêmes `words.glosses` ; les textes composés par le code dans `words.talmud`.
+test('liste de secours du Talmud : sens, préfixes et noms de traités en anglais', () => {
+    const words = I.loadPack('en').words, F = require('../js/talmudFallbackCore.js');
+    const missing = F.ENTRIES.filter(e => !plain([].concat(words.glosses[e.fr.join(' / ') + '|' + e.he] || words.glosses[e.fr.join(' / ')] || []).join(' '))).map(e => e.fr.join(' / '));
+    assert.deepStrictEqual(missing, []);
+    assert.deepStrictEqual(Object.keys(words.talmud).sort(), Object.keys(F.WORDS).sort());
+    assert.deepStrictEqual(Object.keys(words.talmud.prefixes), Object.keys(F.WORDS.prefixes));
+});
+
 test('glossaire de la vie juive et « Mot juste » : toutes les fiches traduites', () => {
     const pack = I.loadPack('en'), G = require('../js/glossaryData.js'), M = require('../js/motJusteData.js');
     assert.deepStrictEqual(Object.keys(pack.glossary), G.ENTRIES.map(e => e.id));
