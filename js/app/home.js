@@ -1292,7 +1292,7 @@ function homeLoadHilloulot() {
     if (homeHilPromise) return homeHilPromise;
     const redraw = () => { if (homeVisible() && homeTab === 'today') homeRender(true); };
     // Les maîtres de data/hilloulot/hilloulot.json (dates vérifiées), puis ceux du fichier des tombeaux qui ont un jour et un mois précis et n'y figurent pas.
-    homeHilPromise = fetch('data/hilloulot/hilloulot.json').then(r => (r.ok ? r.json() : null)).then(json => {
+    homeHilPromise = (UI_LANG === LanguageCore.BASE ? fetch('data/hilloulot/hilloulot.json').then(r => (r.ok ? r.json() : null)) : translationFetch('hilloulot/hilloulot.json')).then(json => {
         if (json && Array.isArray(json.entries)) { homeHil = json.entries; redraw(); }
     }).catch(() => { /* sans hilloulot : le reste fonctionne */ }).then(() => (typeof kevLoad === 'function' ? kevLoad() : null)).then(list => {
         if (list) { homeHil = (homeHil || []).concat(KevarimCore.hilloulot(list)); redraw(); }

@@ -47,7 +47,7 @@ function widgetLoadData() {
     }));
     if (!widgetHaftarot) jobs.push(widgetFetchJson('data/torah/haftarot.json').then(d => { widgetHaftarot = d; }));
     // hilloulot.json (dates vérifiées), complété des maîtres du fichier des tombeaux qui ont un jour et un mois précis (js/kevarimCore.js).
-    if (!widgetHilloulot) jobs.push(Promise.all([widgetFetchJson('data/hilloulot/hilloulot.json'), widgetFetchJson('data/kevarim/kevarim.json'), translationFetch('kevarim/names.json')]).then(([d, k, names]) => {
+    if (!widgetHilloulot) jobs.push(Promise.all([UI_LANG === LanguageCore.BASE ? widgetFetchJson('data/hilloulot/hilloulot.json') : translationFetch('hilloulot/hilloulot.json'), widgetFetchJson('data/kevarim/kevarim.json'), translationFetch('kevarim/names.json')]).then(([d, k, names]) => {
         const base = d && Array.isArray(d.entries) ? d.entries : null;
         if (names && k) (k.entries || []).forEach(e => { if (names[e.id]) [e.fr, e.bio] = names[e.id]; });   // comme l'écran Tombeaux (js/app/kevarim.js)
         const extra = k && Array.isArray(k.entries) && typeof KevarimCore !== 'undefined' ? KevarimCore.hilloulot(k.entries) : [];
