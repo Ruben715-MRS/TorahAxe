@@ -933,7 +933,7 @@ function homeSeasonPick(model) {
     const item = season && model.byId[season.item];
     if (item && (feast.ongoing || feast.days <= HOME_SEASON_DAYS)) {
         const name = t('tools.hcal_f_' + feast.id + '_name');
-        const when = feast.ongoing ? tx('en ce moment') : feast.days === 1 ? 'demain' : tx('dans {days} jours', { days: feast.days });
+        const when = feast.ongoing ? tx('en ce moment') : feast.days === 1 ? tx('demain') : tx('dans {days} jours', { days: feast.days });
         return { title: name + ' · ' + when, he: season.he, item: item };
     }
     // Le nom hébreu : celui de la frise, sinon celui de la fiche du maître (js/transmissionCore.js).
@@ -1220,7 +1220,7 @@ function homeSchedule(content, day, service, countdown) {
         cell.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
         cell.appendChild(value);
         show();
-        cell.appendChild(hEl('span', 'home-time-label', HOME_ZMAN_SHORT[entry.key] + (entry.tomorrow ? ' +1j' : '')));
+        cell.appendChild(hEl('span', 'home-time-label', HOME_ZMAN_SHORT[entry.key] + (entry.tomorrow ? tx(' +1j') : '')));
         times.appendChild(cell);
     });
     card.appendChild(times);

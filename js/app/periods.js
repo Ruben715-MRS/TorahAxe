@@ -60,7 +60,7 @@ function perOccName(range) {
     const p = PeriodsCore.periodById(range.id);
     if (range.feast && p && p.feasts && p.feasts.length > 1) return t('tools.hcal_f_' + range.feast + '_name');
     if (range.month) return t('tools.per_rc_of', { month: hcalMonthName(range.year, range.month) });
-    if (p && p.kind === 'shabbatot') return range.phases.map(ph => p.phases.filter(x => x.id === ph.id)[0].fr).join(' · ');
+    if (p && p.kind === 'shabbatot') return range.phases.map(ph => tx(p.phases.filter(x => x.id === ph.id)[0].fr)).join(' · ');
     return '';
 }
 
@@ -160,9 +160,9 @@ function perCard(s) {
     const card = perNode('button', 'per-card' + (s.state === 'active' ? ' is-active' : ''));
     card.type = 'button';
     card.id = 'per-card-' + s.id;
-    card.setAttribute('aria-label', t('tools.per_open_aria', { name: p.fr }));
+    card.setAttribute('aria-label', t('tools.per_open_aria', { name: tx(p.fr) }));
     const head = perNode('div', 'per-card-head');
-    head.appendChild(perNode('strong', 'per-card-name', p.fr));
+    head.appendChild(perNode('strong', 'per-card-name', tx(p.fr)));
     head.appendChild(perHebrew('span', p.he, 'per-card-he'));
     card.appendChild(head);
     const occ = perOccName(s.range);
@@ -172,7 +172,7 @@ function perCard(s) {
     meta.appendChild(perNode('span', 'per-badge per-badge-' + s.state, when));
     meta.appendChild(perNode('span', 'tool-small', perRangeText(s.range)));
     card.appendChild(meta);
-    card.appendChild(perNode('span', 'tool-small', p.sum));
+    card.appendChild(perNode('span', 'tool-small', tx(p.sum)));
     card.onclick = () => perPick(s.id);
     return card;
 }
@@ -204,7 +204,7 @@ function perRenderDetail(body) {
     }
 
     const head = perNode('div', 'per-head');
-    head.appendChild(perNode('h3', 'per-title', view.fr));
+    head.appendChild(perNode('h3', 'per-title', tx(view.fr)));
     head.appendChild(perHebrew('span', view.he, 'per-card-he'));
     body.appendChild(head);
     body.appendChild(perNode('p', 'tool-small', view.lead));
@@ -320,8 +320,8 @@ function periodsTodayCards(day) {
         let sub;
         if (s.state === 'active') {
             const ph = v.phases.filter(x => x.id === v.phase)[0];
-            sub = p.kind === 'shabbatot' ? perOccName(s.range) : (ph ? ph.fr : (perOccName(s.range) || v.until || p.sum));
+            sub = p.kind === 'shabbatot' ? perOccName(s.range) : (ph ? tx(ph.fr) : (perOccName(s.range) || tx(v.until || p.sum)));
         } else sub = perWhenText(s);
-        return { id: s.id, label: t(s.state === 'active' ? 'tools.per_card_label' : 'tools.per_card_soon'), value: p.fr, sub: sub };
+        return { id: s.id, label: t(s.state === 'active' ? 'tools.per_card_label' : 'tools.per_card_soon'), value: tx(p.fr), sub: sub };
     });
 }

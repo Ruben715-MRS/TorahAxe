@@ -29,7 +29,16 @@ const UI_LANG = (() => {
 // document.write, volontairement : le fichier de langue est lu avant les scripts suivants, y compris dans les applications iOS et Android. Jamais en français.
 // Deux fichiers par langue : l'interface (ui/<langue>.js), puis les données des jeux (ui/<langue>-jeux.js).
 if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG + '.js"><\/script><script src="ui/' + UI_LANG + '-jeux.js"><\/script>');
-function uiPack() { return UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null; }
+// Le nom anglais de l'office du soir (Arvit ou Maariv), appliqué au fichier de langue à sa première lecture ; en changer recharge la page.
+const UI_EVENING = (() => {
+    try { return LanguageCore.eveningName(localStorage.getItem(LanguageCore.EVENING_KEY)); } catch (e) { return LanguageCore.EVENING_NAMES[0]; }
+})();
+let uiPackRenamed = false;
+function uiPack() {
+    const pack = UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null;
+    if (pack && !uiPackRenamed) { uiPackRenamed = true; LanguageCore.renameEvening(pack, UI_EVENING); }
+    return pack;
+}
 
 class I18nManager {
     constructor() {

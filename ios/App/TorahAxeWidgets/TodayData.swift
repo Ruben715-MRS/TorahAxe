@@ -377,7 +377,7 @@ struct TodayEntry: TimelineEntry {
         let all = [
             zman("alot", axe("Aube", "Dawn"), axe("Aube", "Dawn"), -560, "06:08"), zman("misheyakir", axe("Talit & Téfilines", "Tallit & tefillin"), axe("Talit", "Tallit"), -520, "06:48"), zman("netz", axe("Lever", "Sunrise"), axe("Lever", "Sunrise"), -471, "07:37"),
             zman("shemaGra", axe("Fin du Chéma", "End of Shema"), axe("Chéma", "Shema"), -328, "10:00"), zman("tefilaGra", axe("Fin de la Téfila", "End of Tefillah"), axe("Téfila", "Tefillah"), -281, "10:47"),
-            zman("chatzot", axe("Midi solaire", "Solar noon"), axe("Midi", "Midday"), -184, "12:24"), zman("minchaGedola", axe("Minha Guédola", "Minchah Gedolah"), axe("Minha", "Mincha"), -154, "12:54"),
+            zman("chatzot", axe("Midi solaire", "Solar noon"), axe("Midi", "Midday"), -184, "12:24"), zman("minchaGedola", axe("Minha Guédola", "Mincha Gedolah"), axe("Minha", "Mincha"), -154, "12:54"),
             zman("plag", axe("Plag haMinha", "Plag HaMinchah"), "Plag", -47, "16:11"), zman("shkia", axe("Coucher", "Sunset"), axe("Couch.", "Sunset"), 12, "17:10"),
             zman("tzeit", axe("Sortie des étoiles", "Nightfall"), axe("Étoil.", "Stars"), 51, "17:49"), zman("chatzotLayla", axe("Minuit", "Midnight"), axe("Minuit", "Midnight"), 446, "00:24")
         ]

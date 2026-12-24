@@ -42,7 +42,7 @@ const AP_GROUPS = [
 const SETTINGS_CATS = [
     { id: 'apparence', name: tx('Apparence'), icon: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',
       value: () => apOptionName('theme') + ' · ' + apOptionName('accent'),
-      render: body => { langRender(body); apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
+      render: body => { langRender(body); eveningNameRender(body); apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
     { id: 'profil', name: tx('Profil et rite'), icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
       value: () => t(RITE_NAMES[riteFull()]),
       render: body => { ritRender(body); profileRender(body); } },
@@ -280,6 +280,24 @@ function langRender(body) {
         row.appendChild(b);
     });
     rdGroup(body, tx('Langue'), row);
+}
+// En anglais seulement : l'office du soir s'appelle « Arvit » ou « Maariv », selon l'usage de chacun.
+function eveningNameRender(body) {
+    if (UI_LANG !== 'en') return;
+    const row = document.createElement('div');
+    row.className = 'ben-rites seg-2';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', tx('Office du soir'));
+    LanguageCore.EVENING_NAMES.forEach(function (name) {
+        const b = rdChip(name, name === UI_EVENING, function () {
+            if (name === UI_EVENING) return;
+            try { localStorage.setItem(LanguageCore.EVENING_KEY, name); } catch (e) { return; }
+            location.reload();
+        });
+        b.classList.add('ben-rite');
+        row.appendChild(b);
+    });
+    rdGroup(body, tx('Office du soir'), row);
 }
 function ritRender(body) {
     const group = document.createElement('div');

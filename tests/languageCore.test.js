@@ -56,8 +56,20 @@ function siddurTexts() {
     return code.concat(data).join('\n');
 }
 
+// Les noms des périodes (js/periodsData.js) : l'écran les passe à `tx` (carte de l'accueil « Bientôt · Chabbat · Demain »).
+function periodNames() {
+    const { PERIODS } = require('../js/periodsData.js');
+    return PERIODS.flatMap(p => [p.fr, p.sum, ...(p.phases || []).map(x => x.fr), ...(typeof p.until === 'string' ? [p.until] : Object.values(p.until || {}))]).filter(Boolean);
+}
+
+test('en : la carte des périodes de l\'accueil est entièrement traduite', () => {
+    const pack = I.loadPack('en');
+    periodNames().forEach(n => assert.ok(pack.phrases[n], n));
+    Object.keys(require('../ui/fr.json').tools).filter(k => k.startsWith('per_')).forEach(k => assert.ok(pack.strings.tools[k], k));
+});
+
 test('ui/<langue>.js : chaque clé et chaque phrase existe en français, avec les mêmes paramètres', () => {
-    const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = new Set([...I.phrases(), ...I.practice()]), siddur = siddurTexts();
+    const base = I.baseStrings(), html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), known = new Set([...I.phrases(), ...I.practice(), ...periodNames()]), siddur = siddurTexts();
     const holes = s => [...s.matchAll(/\{(\w+)(?::ord)?\}/g)].map(m => m[1]).sort();
     L.LANGUAGES.filter(l => l.id !== L.BASE).forEach(l => {
         const pack = I.loadPack(l.id), strings = I.flatten(pack.strings, '', {});
@@ -116,4 +128,11 @@ test('hors-ligne : un fichier de langue se range à la première lecture, pas ch
     const files = require('../scripts/swManifest.js').buildManifest(ROOT).files;
     assert.ok(files.includes('ui/fr.json') && !files.some(f => /^ui\/en/.test(f)));
     ['ui/en.js', 'ui/en-jeux.js'].forEach(f => assert.strictEqual(O.classify('https://x/' + f, 'https://x/', new Set(files)), 'data', f));
+});
+
+test('office du soir : « Maariv » remplace « Arvit » dans les valeurs anglaises seulement', () => {
+    const pack = { phrases: { 'Arvit': 'Arvit', 'Arvit du vendredi soir': 'Arvit for Friday Night' }, games: [['Shacharit, Mincha, Arvit']] };
+    assert.strictEqual(L.eveningName('nimporte'), 'Arvit');
+    assert.deepStrictEqual(L.renameEvening(pack, L.eveningName('Maariv')),
+        { phrases: { 'Arvit': 'Maariv', 'Arvit du vendredi soir': 'Maariv for Friday Night' }, games: [['Shacharit, Mincha, Maariv']] });
 });

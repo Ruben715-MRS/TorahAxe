@@ -51,9 +51,20 @@
         return p && Object.prototype.hasOwnProperty.call(p, text) && p[text] ? p[text] : text;
     }
 
+    // L'office du soir en anglais : « Arvit » (celui des fichiers ui/en*.js) ou « Maariv », au choix dans les Réglages.
+    var EVENING_KEY = 'torahaxe_evening_name_v1';
+    var EVENING_NAMES = ['Arvit', 'Maariv'];
+    function eveningName(stored) { return EVENING_NAMES.indexOf(stored) >= 0 ? stored : EVENING_NAMES[0]; }
+    // Remplace « Arvit » dans toutes les valeurs d'un fichier de langue (jamais dans les clés, qui sont françaises).
+    function renameEvening(node, name) {
+        if (typeof node === 'string') return name === EVENING_NAMES[0] ? node : node.replace(/\bArvit\b/g, name);
+        if (node && typeof node === 'object') Object.keys(node).forEach(function (k) { node[k] = renameEvening(node[k], name); });
+        return node;
+    }
+
     // Les textes traduits (Tanakh, Michna, Talmud…) d'une langue ont leur propre dossier, data/<langue>/, avec la même arborescence que data/ :
     // l'hébreu n'est jamais dupliqué (packs de l'application native : scripts/dataPacks.js). `path` est relatif à data/.
     function textPath(lang, path) { return 'data/' + (lang === BASE ? '' : lang + '/') + path; }
 
-    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath };
+    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath, EVENING_KEY: EVENING_KEY, EVENING_NAMES: EVENING_NAMES, eveningName: eveningName, renameEvening: renameEvening };
 }));
