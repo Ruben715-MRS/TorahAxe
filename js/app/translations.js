@@ -159,6 +159,16 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('bible_maps', maps, ['name', 'summary', 'label', 'text', 'note', 'n', 'title', 't']);
         translateCites(maps, ['ref']);
     }
+    // Les 613 commandements : chaque entrée est une liste [énoncé, verset] ou [résumé, code, note].
+    if (typeof Commandments613Data !== 'undefined' && typeof CommandmentsDetailsData !== 'undefined') {
+        ['POSITIVE', 'NEGATIVE'].forEach(kind => {
+            Commandments613Data[kind].forEach(e => { e[0] = translationGame('mitsvot', e[0]); });
+            CommandmentsDetailsData[kind].forEach(d => {
+                d[0] = translationGame('mitsvot', d[0]);
+                if (d[2]) d[2] = translationGame('mitsvot', d[2]);
+            });
+        });
+    }
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
