@@ -89,7 +89,6 @@ function firstDafCamera(animate) {
     const step = FirstDafCore.STEPS[firstDafStep], page = firstDafPage(step.page), sheet = page.sheet;
     const W = frame.clientWidth, H = frame.clientHeight, w = Math.min(W, H * page.ratio), h = w / page.ratio;
     if (page.width !== w) {
-        sheet.style.transition = 'none';
         sheet.style.transform = 'none';
         sheet.style.width = w + 'px';
         page.fit();
@@ -108,9 +107,33 @@ function firstDafCamera(animate) {
     const { k, x, y } = firstDafShown = firstDafView || auto;
     document.getElementById('firstdaf-zoom-out').disabled = k <= all.k + 0.001;
     document.getElementById('firstdaf-zoom-in').disabled = k >= FIRSTDAF_ZOOM_MAX - 0.001;
-    if (animate) void sheet.offsetWidth;
-    sheet.style.transition = animate ? '' : 'none';
-    sheet.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
+    firstDafMove(sheet, firstDafShown, animate);
+}
+
+// Amène la page à { k, x, y }. Pas de transition CSS : le navigateur y étire une image déjà dessinée, et le texte reste flou jusqu'à l'arrivée.
+// Ici la page est redessinée à chaque image du mouvement, donc toujours nette.
+const FIRSTDAF_MOVE_MS = 600;
+let firstDafFrame = 0;      // l'animation en cours
+let firstDafAt = null;      // où en est la page à cet instant : { k, x, y }
+function firstDafMove(sheet, to, animate) {
+    cancelAnimationFrame(firstDafFrame);
+    const paint = at => {
+        firstDafAt = at;
+        sheet.style.transform = 'translate(' + at.x + 'px,' + at.y + 'px) scale(' + at.k + ')';
+    };
+    const from = firstDafAt;
+    if (!animate || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(to); return; }
+    if (Math.abs(from.k - to.k) < 0.001 && Math.hypot(from.x - to.x, from.y - to.y) < 0.5) { paint(to); return; }
+    paint(from);
+    let start = 0;
+    const tick = now => {
+        if (!start) start = now;
+        const p = Math.min(1, (now - start) / FIRSTDAF_MOVE_MS), e = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+        if (p >= 1) { paint(to); return; }
+        paint({ k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e });
+        firstDafFrame = requestAnimationFrame(tick);
+    };
+    firstDafFrame = requestAnimationFrame(tick);
 }
 
 // Agrandit `by` fois autour d'un point du cadre (par défaut son centre).
@@ -143,6 +166,7 @@ function firstDafPointerMove(ev) {
         if (Math.hypot(now.x - firstDafDown.x, now.y - firstDafDown.y) < 8) return;      // un doigt qui tremble n'est pas un glissement
         firstDafMoved = true;
     }
+    if (firstDafAt) firstDafShown = firstDafAt;      // un geste pendant le mouvement repart de ce qu'on voit
     ev.currentTarget.setPointerCapture(ev.pointerId);
     const other = [...firstDafFingers].find(e => e[0] !== ev.pointerId);
     firstDafFingers.set(ev.pointerId, now);

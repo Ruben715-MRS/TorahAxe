@@ -21183,10 +21183,11 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .firstdaf-progress > span { display: block; width: 0; height: 100%; background: var(--progress-green); transition: width 0.3s; }
 .firstdaf-body { flex: 1; min-height: 0; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; padding-top: 10px; box-sizing: border-box; }
 .firstdaf-frame { flex: 0 0 auto; position: relative; height: min(43vh, 108vw); overflow: hidden; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); direction: ltr; touch-action: none; cursor: pointer; }   /* les gestes (écarter, glisser) sont les nôtres : js/app/first-daf.js */
-.firstdaf-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 0.7s ease; -webkit-user-select: none; user-select: none; }
-.firstdaf-sheet .talmud-xw { transition: opacity 0.3s; }
-.firstdaf-sheet.has-lit .talmud-xw { opacity: 0.28; }
-.firstdaf-sheet.has-lit .talmud-xw.is-lit { opacity: 1; background: rgba(212, 160, 23, 0.3); box-shadow: 0 0 0 0.12em rgba(212, 160, 23, 0.3); }
+.firstdaf-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; --firstdaf-dim: rgba(20, 28, 38, 0.28); -webkit-user-select: none; user-select: none; }
+:root[data-theme="dark"] .firstdaf-sheet { --firstdaf-dim: rgba(232, 236, 242, 0.28); }
+/* Une couleur pâle, pas une opacité : avec elle, chaque mot devient une image à part, floue pendant que la page s'approche. */
+.firstdaf-sheet.has-lit .talmud-xw { color: var(--firstdaf-dim); }
+.firstdaf-sheet.has-lit .talmud-xw.is-lit { color: inherit; background: rgba(212, 160, 23, 0.3); box-shadow: 0 0 0 0.12em rgba(212, 160, 23, 0.3); }
 .firstdaf-side { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .firstdaf-guide { flex: 1; min-height: 0; overflow-y: auto; color: var(--text-dark); font-size: 15px; line-height: 1.45; }
 .firstdaf-guide.has-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent); }   /* il reste du texte plus bas */
@@ -21219,7 +21220,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
     .firstdaf-frame { flex: 1.3; height: auto; }
     .firstdaf-guide { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .firstdaf-sheet, .firstdaf-sheet .talmud-xw, .firstdaf-progress > span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .firstdaf-progress > span { transition: none; } }
 
 /* Les notes de l'auteur sous un passage de la Bibliothèque : l'habillage de la Michna Broura du Choul'han Aroukh (css/home.css). */
 .sef-card { --chl-mb: #8fb8f0; --chl-mb-bg: rgba(143, 184, 240, 0.1); }
