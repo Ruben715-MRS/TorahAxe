@@ -6842,6 +6842,20 @@ body {
     -webkit-touch-callout: none;
 }
 
+/* Android : la barre des boutons (Retour, Accueil) est transparente. Une bande de la couleur du fond empêche le texte de défiler dessous
+   et de les rendre illisibles. Classe posée par js/app/android-back.js. */
+html.is-android::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--sab);
+    background: var(--bg-color);
+    z-index: 54;
+    pointer-events: none;
+}
+
 body > [id^="screen-"] {
     padding-top: var(--sat);
     padding-bottom: var(--sab);

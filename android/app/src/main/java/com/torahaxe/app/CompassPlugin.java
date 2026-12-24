@@ -25,6 +25,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
     private SensorManager sensorManager;
     private Sensor rotation;
     private boolean running = false;
+    private boolean wanted = false;      // l'écran de la boussole est ouvert : à reprendre au retour de l'arrière-plan
     private int lastAccuracy = SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM;
     private double lastSent = -1000;
     private final float[] matrix = new float[9];
@@ -36,15 +37,16 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
             sensorManager = (SensorManager) getContext().getSystemService(Context.SENSOR_SERVICE);
         }
         rotation = sensorManager == null ? null : sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+        // Sans gyroscope, certains téléphones n'ont que la version géomagnétique (accéléromètre et magnétomètre).
+        if (rotation == null && sensorManager != null) rotation = sensorManager.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
         if (rotation == null) {
             JSObject r = new JSObject();
             r.put("available", false);
             call.resolve(r);
             return;
         }
-        if (!running) {
-            running = sensorManager.registerListener(this, rotation, SensorManager.SENSOR_DELAY_UI);
-        }
+        wanted = true;
+        listen();
         JSObject r = new JSObject();
         r.put("available", running);
         call.resolve(r);
@@ -52,8 +54,16 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
 
     @PluginMethod
     public void stop(PluginCall call) {
+        wanted = false;
         halt();
         call.resolve();
+    }
+
+    private void listen() {
+        // Un nouvel écran doit recevoir une mesure tout de suite, même si le téléphone n'a pas bougé depuis la dernière.
+        lastSent = -1000;
+        if (running) halt();
+        running = sensorManager.registerListener(this, rotation, SensorManager.SENSOR_DELAY_UI);
     }
 
     private void halt() {
@@ -63,8 +73,13 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
 
     @Override
     protected void handleOnPause() {
-        // Pas de capteur actif quand l'app est en arrière-plan : la page relance start() au retour de l'écran.
+        // Pas de capteur actif quand l'app est en arrière-plan.
         halt();
+    }
+
+    @Override
+    protected void handleOnResume() {
+        if (wanted && !running && rotation != null) listen();
     }
 
     @Override
@@ -74,7 +89,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
 
     @Override
     public void onSensorChanged(SensorEvent event) {
-        if (event.sensor.getType() != Sensor.TYPE_ROTATION_VECTOR) return;
+        if (rotation == null || event.sensor.getType() != rotation.getType()) return;
         SensorManager.getRotationMatrixFromVector(matrix, event.values);
         SensorManager.getOrientation(matrix, orientation);
         double azimuth = Math.toDegrees(orientation[0]);
@@ -86,7 +101,7 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
         lastSent = azimuth;
         JSObject data = new JSObject();
         data.put("magneticHeading", azimuth);
-        data.put("accuracy", accuracyDegrees(lastAccuracy));
+        data.put("accuracy", accuracyDegrees(event.values, lastAccuracy));
         notifyListeners("heading", data);
     }
 
@@ -95,13 +110,16 @@ public class CompassPlugin extends Plugin implements SensorEventListener {
         lastAccuracy = accuracy;
     }
 
-    // Précision Android (0 à 3) en degrés d'incertitude, comme CLHeading.headingAccuracy ; -1 : invalide.
-    private static double accuracyDegrees(int accuracy) {
+    // Incertitude en degrés, comme CLHeading.headingAccuracy. Android annonce souvent « non fiable » tant que le téléphone n'a pas
+    // été calibré, voire toujours sur certains modèles, alors que le cap reste utilisable : on ne renvoie donc jamais -1 (la page
+    // ignorerait toutes les mesures et resterait sur « Connexion à la boussole… »).
+    private static double accuracyDegrees(float[] values, int accuracy) {
+        if (values.length > 4 && values[4] > 0) return Math.toDegrees(values[4]);
         switch (accuracy) {
             case SensorManager.SENSOR_STATUS_ACCURACY_HIGH: return 5;
             case SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM: return 15;
             case SensorManager.SENSOR_STATUS_ACCURACY_LOW: return 30;
-            default: return -1;
+            default: return 60;
         }
     }
 }
