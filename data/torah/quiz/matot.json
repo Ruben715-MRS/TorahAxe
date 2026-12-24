@@ -113,12 +113,12 @@
     "x": "Ils agissent comme l'Éternel l'avait ordonné à Moïse."
    },
    {
-    "q": "Qu'emmènent les Israélites de Madian, avec les bêtes de somme et les troupeaux ?",
-    "a": "Les femmes de Madian et leurs enfants, prisonniers",
+    "q": "Qui les Israélites font-ils prisonniers à Madian, en plus des bêtes de somme et des troupeaux ?",
+    "a": "Les femmes de Madian et leurs enfants",
     "w": [
-     "Les chefs de Madian et leurs armes, prisonniers",
-     "Les prêtres de Madian et leurs idoles, prisonniers",
-     "Les rois de Madian et leurs chars, prisonniers"
+     "Les chefs de Madian et leurs écuyers",
+     "Les prêtres de Madian et leurs serviteurs",
+     "Les rois de Madian et leurs cochers"
     ],
     "ref": "31:9",
     "proof": [
@@ -412,32 +412,32 @@
     "x": "Rachi sur Nombres 31:16 : il leur dit : même si vous les attaquez, vous ne pourrez rien contre eux ; venez, je vous conseille : leur Dieu hait l'immoralité."
    },
    {
-    "q": "Selon Rachi, comment rend-on propres les ustensiles qui servent par le feu ?",
-    "a": "On les épure par le feu : comme leur usage",
+    "q": "Selon Rachi, comment purifie-t-on les ustensiles qui servent à rôtir sur le feu ?",
+    "a": "On les passe au feu, de la manière dont ils servent",
     "w": [
-     "On les lave dans l'eau, comme leur usage",
-     "On les frotte avec du sel, comme leur usage",
-     "On les couvre de poussière, comme leur usage"
+     "On les lave à l'eau froide, de la manière dont on les range",
+     "On les frotte avec du sel, comme on sale la viande",
+     "On les couvre de terre, comme on enfouit les cendres"
     ],
     "ref": "31:23",
     "proof": [
      "כדרך תשמישו הגעלתו"
     ],
-    "x": "Rachi sur Nombres 31:23 : on rend chaque ustensile selon son usage : celui qui sert avec de l'eau chaude, par de l'eau chaude ; celui qui sert au rôtissage, par le feu."
+    "x": "Rachi sur Nombres 31:23 : on purifie chaque ustensile selon son usage : celui qui sert avec de l'eau chaude, par de l'eau chaude ; celui qui sert au rôtissage, par le feu."
    },
    {
     "q": "Selon Rachi, que signifie « vous le ferez passer par l'eau » pour les objets qui ne vont pas au feu ?",
-    "a": "On les plonge seulement dans l'eau : cela suffit, surtout pour les ustensiles de métal",
+    "a": "On les plonge seulement dans l'eau : cela suffit, et cela ne vaut que pour les ustensiles de métal",
     "w": [
-     "On les passe seulement au feu : cela suffit, surtout pour les ustensiles de bois",
-     "On les frotte seulement au sable : cela suffit, surtout pour les ustensiles d'argile",
-     "On les cache seulement sous terre : cela suffit, surtout pour les ustensiles de pierre"
+     "On les passe seulement au feu : cela suffit, et cela ne vaut que pour les ustensiles de bois",
+     "On les frotte seulement au sable : cela suffit, et cela ne vaut que pour les ustensiles d'argile",
+     "On les cache seulement sous terre : cela suffit, et cela ne vaut que pour les ustensiles de pierre"
     ],
     "ref": "31:23",
     "proof": [
      "מטבילן ודיו"
     ],
-    "x": "Rachi sur Nombres 31:23 : on les trempe seulement, et cela suffit ; et surtout pour des ustensiles de métal."
+    "x": "Rachi sur Nombres 31:23 : on les trempe seulement, et cela suffit ; et cela ne vaut que pour les ustensiles de métal."
    },
    {
     "q": "Selon Rachi, que sont les « bracelets de cheville » (etsada) offerts par les officiers ?",

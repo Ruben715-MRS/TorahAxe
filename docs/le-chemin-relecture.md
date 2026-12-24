@@ -301,7 +301,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 54. **Selon Rachi, comment les tsitsit rappellent-ils les 613 commandements ?** `t-tsitsit-4`
    - Réponse attendue : Par la valeur du mot, des fils et des nœuds
    - Autres réponses proposées (fausses) : Ils ont exactement 613 fils, tressés ensemble ; On les noue 613 fois au total ; On les embrasse 613 fois par an
-   - Explication affichée : Le mot « tsitsit » vaut 600 ; avec huit fils et cinq nœuds, 613. La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».
+   - Explication affichée : La valeur numérique de « tsitsit » (ציצית) est 600 ; avec les huit fils et les cinq nœuds, on arrive à 613 : « vous vous souviendrez de tous les commandements ».
    - Source : Rachi sur Bamidbar 15:39
 55. **Les femmes ont-elles l’obligation des tsitsit ?** `t-tsitsit-5`
    - Réponse attendue : Non, elles en sont dispensées
@@ -334,7 +334,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 60. **Que fait-on des tsitsit en récitant le Chéma ?** `t-talith-5`
    - Réponse attendue : On les tient et on les embrasse
    - Autres réponses proposées (fausses) : On les cache sous la chemise ; On les dénoue, puis on les renoue ; Rien de particulier
-   - Explication affichée : On rassemble les quatre franges avant le Chéma. On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.
+   - Explication affichée : On rassemble les quatre franges à « véhavi’énou léchalom » et on les tient pendant le Chéma ; on les embrasse chaque fois que le mot « tsitsit » est dit.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 24:2-4
 61. **Le talith se porte-t-il à la prière du soir ?** `t-talith-6`
    - Réponse attendue : Non, sauf à Kol Nidré
@@ -1363,7 +1363,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 245. **Quel verset les Sages lisent-ils dans les initiales du mot « Elloul » ?** `ti-elloul-1`
    - Réponse attendue : « Je suis à mon bien-aimé… »
    - Autres réponses proposées (fausses) : « Écoute, Israël… » ; « Au commencement… » ; « Souviens-toi d’Amalek »
-   - Explication affichée : « Ani lédodi védodi li » : « je suis à mon bien-aimé et mon bien-aimé est à moi » (Chir haChirim 6:2). Elloul est le mois où l’on se rapproche de D.ieu avant le jugement.
+   - Explication affichée : « Ani lédodi védodi li » : « je suis à mon bien-aimé et mon bien-aimé est à moi » (Chir haChirim 6:3). Elloul est le mois où l’on se rapproche de D.ieu avant le jugement.
    - Source : Chir haChirim 6:3 ; Avoudraham
 246. **Selon l’usage séfarade, quand commence-t-on à dire les Seli’hot ?** `ti-elloul-2`
    - Réponse attendue : Le 2 Elloul

@@ -4082,7 +4082,7 @@ window.TORAHAXE_UI = {
    "flash_show": "Show the reading"
   },
   "modal": {
-   "wiki_link": "See on Wikipedia",
+   "wiki_link": "See on Wikipedia (in French)",
    "report_link": "⚑ Report an error",
    "report_nothing": "Nothing opened?",
    "report_copy": "Copy the address",
@@ -4345,6 +4345,11 @@ window.TORAHAXE_UI = {
   "État d'Israël": "State of Israel",
   "Des origines antiques à aujourd'hui : fondation, guerres, construction nationale": "From ancient origins to today: founding, wars, nation building",
   "frise israël chronologie": "timeline israel chronology",
+  "Rejouer": "Play again",
+  "Retour à l'accueil": "Back to home",
+  "frise histoire chronologie": "timeline history chronology",
+  "frise hassidisme chronologie": "timeline hasidism chasidism chronology",
+  "L'affaire Dreyfus": "The Dreyfus Affair",
   "Douze ans pour la vérité (1894-1906)": "Twelve years for the truth (1894-1906)",
   "récit histoire france": "story history france",
   "Création de l'État d'Israël": "Creation of the State of Israel",

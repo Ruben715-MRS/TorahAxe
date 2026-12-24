@@ -1238,7 +1238,7 @@
         ["סְמִיכָה", "smikha", "kodachim", ["appui des mains (sur l’animal)"], null, "hébreu", "Le propriétaire appuie les mains sur la tête de l’animal (Lévitique 1:4).", "", null, 3],
         ["תְּנוּפָה", "tnoufa", "kodachim", ["geste de balancement (de l’offrande)"], null, "hébreu", "L’offrande est balancée devant Dieu (Lévitique 7:30).", "", null, 3],
         ["הַגָּשָׁה", "hagacha", "kodachim", ["approche (de l’offrande à l’autel)"], null, "hébreu", "La farine est apportée à l’autel (Lévitique 2:8).", "", null, 3],
-        ["מְלִיקָה", "mliqa", "kodachim", ["nipper (le cou d’un oiseau)"], null, "hébreu", "Le prêtre coupe le cou de l’oiseau avec l’ongle (Lévitique 1:15).", "", null, 3],
+        ["מְלִיקָה", "mliqa", "kodachim", ["pincer (le cou d’un oiseau)"], null, "hébreu", "Le prêtre coupe le cou de l’oiseau avec l’ongle (Lévitique 1:15).", "", null, 3],
         ["הַקְטָרָה", "haqtara", "kodachim", ["fait de brûler (sur l’autel)"], null, "hébreu", "Brûler sur l’autel la part qui lui revient (Lévitique 1:9).", "", null, 3],
         ["אֵימוּרִין", "éimourin", "kodachim", ["parties brûlées sur l’autel (graisses)"], null, "hébreu", "Les graisses et organes de l’animal que l’on brûle (Lévitique 3:3-5).", "", null, 3],
         ["תְּרוּמַת הַדֶּשֶׁן", "troumat hadéchén", "kodachim", ["prélèvement des cendres"], null, "hébreu", "Chaque matin, le prêtre retire un peu de cendres de l’autel (Lévitique 6:3).", "", null, 3],

@@ -59,7 +59,7 @@
             after: 'Cet ordre diffère de celui de la Michna : par exemple, Roch Hachana précède Yoma dans le Talmud, et le suit dans la Michna.'
         });
         out.push({ id: 'generations', section: 'personnages', instruction: 'Remettez ces personnages dans l’ordre des générations, d’Adam à Noé.',
-            items: genealogyItems(genealogyIds('ten'), function (i) { return ordinal(i + 1) + ' génération'; }) });
+            items: genealogyItems(genealogyIds('ten'), function (i) { return (i ? ordinal(i + 1) : '1ʳᵉ') + ' génération'; }) });
         out.push({ id: 'fils', section: 'personnages', instruction: 'Remettez ces fils de Jacob dans l’ordre de leur naissance.',
             items: genealogyItems(genealogyIds('tribes'), function (i) { return ordinal(i + 1) + ' fils'; }) });
         out.push({ id: 'rois', section: 'personnages', instruction: 'Remettez ces souverains dans l’ordre de leur règne : Saül, David et Salomon, puis ceux de Juda.',

@@ -328,7 +328,8 @@ const QuizUI = (function () {
 
     // Lance la partie du jeu `p` à plusieurs : la prochaine partie créée par le jeu est rattachée aux joueurs (quizCore.createState).
     function multiStartWith(p, names) {
-        const set = QuizCore.setPendingPlayers(names);
+        // Un joueur sans nom : « Joueur n », dans la langue de l'interface.
+        const set = QuizCore.setPendingPlayers(names && names.map((name, i) => String(name || '').trim() || t('multi.name_placeholder', { n: i + 1 })));
         try {
             const start = window[p + 'Start'];
             if (typeof start === 'function') start();
