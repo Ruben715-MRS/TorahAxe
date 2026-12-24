@@ -53,9 +53,13 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Un nouvel aliment ou un texte modifié sans anglais fait échouer `tests/englishContents.test.js`.
 - Halakha pratique retrouve une note du Siddour par son titre français ; `hlSame` (`js/app/halakha.js`) la reconnaît sous son titre traduit.
 
+## Les liens vers les sources
+
+- Les références (« Deuteronomy 15:7-8 », « Shulchan Arukh, Yoreh De'ah 249:1 ») se lisent avec les règles du français : `js/refAlignCore.js` remplace les noms par leur forme française, le lien se fait, puis le texte affiché est remis tel quel.
+- Les noms viennent de `names` et de `refs` dans `ui/en.js` (`refs` : forme anglaise → forme française, pour les ouvrages et les mots de liaison). Une graphie non reconnue s'ajoute à `refs`.
+
 ## Pas encore préparé
 
-- Les liens automatiques vers les sources (`js/app/ref-links.js`) ne reconnaissent que les noms français, sauf le Talmud : en anglais, « Deuteronomy 15:7-8 » ou « Shulchan Arukh, Yoreh De'ah 249:1 » restent du texte.
 - Les contenus propres à TorahAxe (`js/*Data.js`, le catalogue des jeux, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
 
 ## Où en est l'anglais

@@ -437,10 +437,32 @@ function appendChoulhanLinks(parent, str, screen, rest) {
     });
 }
 
+// Dans une autre langue que le français, les noms cités sont lus sous leur forme française (js/refAlignCore.js) : `build` met les liens dans un fragment, puis chaque morceau
+// reprend le texte affiché. En français, `build` travaille directement.
+let refAlign = null, refAligning = false;
+function withRefsAligned(parent, text, build) {
+    if (UI_LANG === LanguageCore.BASE || refAligning) { build(parent, text); return; }
+    if (!refAlign) {
+        const pack = uiPack() || {}, C = CommandmentsCore;
+        refAlign = RefAlignCore.build(pack.names, pack.refs, fr => !!(C.parseSources(fr + ' 1:1')[0].type || C.TRACTATE_IDS[fr]));
+    }
+    const a = refAlign(String(text)), frag = document.createDocumentFragment();
+    refAligning = true;
+    try { build(frag, a.fr); } finally { refAligning = false; }
+    const walker = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT);
+    let pos = 0;
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const from = pos;
+        pos += n.nodeValue.length;
+        n.nodeValue = text.slice(a.at(from), a.at(pos));
+    }
+    parent.appendChild(frag);
+}
+
 // Une ligne de sources (versets, Talmud, Michna, Choul'han Aroukh) dont chaque morceau reconnu est un lien : le verset s'ouvre dans le Tanakh (chapitre, versets marqués),
 // l'amoud dans le Talmud, la michna dans la Michna, le siman dans le Choul'han Aroukh. `screen` : l'écran où le retour ramène. Le reste (Tour, Yalkout Yossef…) garde son texte.
 function appendSourceLinks(parent, str, screen) {
-    appendChoulhanLinks(parent, str, screen, text => appendOtherSourceLinks(parent, text, screen));
+    withRefsAligned(parent, str, (to, src) => appendChoulhanLinks(to, src, screen, text => appendOtherSourceLinks(to, text, screen)));
 }
 function appendOtherSourceLinks(parent, str, screen) {
     CommandmentsCore.parseSources(str).forEach(seg => {
@@ -470,7 +492,7 @@ const RAMBAM_REF = /(?:(?:Rambam|Maïmonide)(?:,\s*|\s+)(?:(?:Mishné|Michné|Mi
 const WORK_REF = /Zohar(?:\s+(?:I{1,3}|[123])\b[,\s]*|[^\d;:)«»]{0,50}?[\s,]*)(?:p\.\s*)?\d{1,3}[ab](?:\s*[-–]\s*\d{1,3}[ab])?|(?:Séfer |Sefer )?(?:ha-?)?[’'‘]?Hinoukh,\s*mitsva\s+\d+|Abrégé du Choul[’']?han Arou[’']?(?:kh|h|k),\s+\d+|(?:Le )?Kitsour Choul[’']?han Arou[’']?(?:kh|h|k)\s+\d+(?::\d+)?(?:\s+et\s+\d+:\d+)?|Tanya \(Likoutei Amarim\),?\s*chapitre\s+\d+|Messilat Yecharim,?\s*chapitre\s+\d+|(?:Rabbi Yéhouda Halévi,\s*)?Kuzari,?\s*(?:I{1,3}|IV|V|[1-5])[:,]\s*\d+/gu;
 const LIBRARY_REF = new RegExp(RAMBAM_REF.source + '|' + WORK_REF.source, 'gu');
 function appendLinkedText(parent, text, screen) {
-    appendChoulhanLinks(parent, text, screen, part => appendDafLinks(parent, part, screen));
+    withRefsAligned(parent, text, (to, src) => appendChoulhanLinks(to, src, screen, part => appendDafLinks(to, part, screen)));
 }
 // Les pages du Talmud (« Bava Batra 9a », js/dafRefsCore.js) ; ce qui les entoure passe aux autres ouvrages.
 function appendDafLinks(parent, text, screen) {
@@ -485,6 +507,9 @@ function appendDafLinks(parent, text, screen) {
 // Les seuls livres de loi (Choul'han Aroukh, Rema, Michna Broura, Kitsour) : pour le Siddour et les lecteurs, où l'on ne lie pas le reste.
 const LAW_REF = /(?:Abrégé du |(?:Le )?Kitsour )Choul[’']?han Arou[’']?(?:kh|h|k),?\s+\d+(?::\d+)?/gu;
 function appendLawLinks(parent, text, screen) {
+    withRefsAligned(parent, text, (to, src) => appendLawLinksIn(to, src, screen));
+}
+function appendLawLinksIn(parent, text, screen) {
     appendChoulhanLinks(parent, text, screen, part => {
         let last = 0, m;
         LAW_REF.lastIndex = 0;
