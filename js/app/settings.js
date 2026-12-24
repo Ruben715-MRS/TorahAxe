@@ -22,7 +22,9 @@ function apApply() {
 
 const AP_GROUPS = [
     { key: 'theme', label: tx('Thème'), options: [['auto', tx('Auto')], ['light', tx('Clair')], ['dark', tx('Sombre')]],
-      note: tx('« Auto » suit le mode clair ou sombre du téléphone. L\'icône de l\'app se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier › Personnaliser (iOS 18 ou plus).') },
+      note: tx('« Auto » suit le mode clair ou sombre du téléphone.')
+        // L'icône ne se personnalise ainsi que sur iPhone et iPad.
+        + (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android' ? '' : ' ' + tx('L\'icône de l\'app se règle depuis l\'écran d\'accueil de l\'iPhone : appui long sur le fond, puis Modifier › Personnaliser (iOS 18 ou plus).')) },
     // Une pastille par teinte (la 3e valeur : sa couleur, la même que --accent dans css/style.css).
     { key: 'accent', label: tx('Couleur'), swatches: true,
       options: [['blue', tx('Bleu nuit'), '#001a4b'], ['green', tx('Vert sapin'), '#0f3d2e'], ['burgundy', tx('Bordeaux'), '#5c1424'],
