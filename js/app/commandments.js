@@ -16,6 +16,8 @@ let commandmentsLang = 'fr';
 try { if (localStorage.getItem('commandmentsLang') === 'he') commandmentsLang = 'he'; } catch (e) { /* stockage indisponible : « A » */ }
 
 function cmdText(key) { return t(key.indexOf('tools.') === 0 ? key : 'tools.' + key); }
+// « Source : … » prend une espace avant les deux-points en français, pas dans les autres langues.
+function cmdColon() { return UI_LANG === LanguageCore.BASE ? ' : ' : ': '; }
 
 // Profil « Femme » : à la première ouverture de l'écran dans la séance, il s'ouvre sur l'onglet des mitsvot des femmes (un autre choix ensuite est respecté).
 let commandmentsProfileApplied = false;
@@ -32,6 +34,14 @@ function commandmentsSetLang(lang) {
     commandmentsLang = lang === 'he' ? 'he' : 'fr';
     try { localStorage.setItem('commandmentsLang', commandmentsLang); } catch (e) { /* stockage indisponible */ }
     renderCommandments();
+}
+
+// Une source talmudique (« Michna Péa 7:2 ») avec le nom du traité dans la langue choisie ; en français, le texte est rendu tel quel.
+function cmdTractate(src) {
+    if (UI_LANG === LanguageCore.BASE) return src;
+    const map = ((uiPack() || {}).lists || {}).tractates || {};
+    return src.replace(/^(Michna )?(.+?)( \d.*)$/, (all, michna, name, rest) =>
+        (michna ? 'Mishnah ' : '') + (map[name] || translationRef(name + rest).slice(0, -rest.length)) + rest);
 }
 
 // Un texte en lettres hébraïques : lu de droite à gauche, avec la langue déclarée pour les lecteurs d'écran.
@@ -338,7 +348,7 @@ function update613() {
                 const r = document.createElement('p');
                 r.className = 'cmd-ref';
                 const label = document.createElement('span');
-                label.textContent = cmdText('commandments_source') + ' : ';
+                label.textContent = cmdText('commandments_source') + cmdColon();
                 r.append(label);
                 appendVerseLinks(r, c.ref);
                 // Avec un détail : seul le titre est visible, et un appui déplie le détail, puis la source et la sanction. Sinon, tout reste affiché.
@@ -366,7 +376,7 @@ function detailBlock(title, detail) {
         const p = document.createElement('p');
         p.className = 'cmd-detail-text' + (className ? ' ' + className : '');
         const label = document.createElement('strong');
-        label.textContent = cmdText(titleKey) + ' : ';
+        label.textContent = cmdText(titleKey) + cmdColon();
         p.append(label, document.createTextNode(text));
         return p;
     };
@@ -380,7 +390,7 @@ function detailBlock(title, detail) {
             if (i) talmud.appendChild(document.createTextNode(' · '));
             const parsed = CommandmentsCore.parseSource(src);
             if (parsed && parsed.type === 'y') talmud.appendChild(sefariaLink(parsed));   // Talmud de Jérusalem : pas de lecteur dans l'app, un lien vers Sefaria
-            else if (parsed) talmud.appendChild(cmdLink(src, () => openSource(parsed)));
+            else if (parsed) talmud.appendChild(cmdLink(cmdTractate(src), () => openSource(parsed)));
             else talmud.appendChild(document.createTextNode(src));
         });
         box.appendChild(talmud);
@@ -406,8 +416,9 @@ function sefariaLink(source) {
     link.href = source.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = source.text.replace(/^Talmud de Jérusalem, /, 'Jérusalem : ');
-    link.setAttribute('aria-label', source.text + ' — ' + cmdText('cmd_sefaria_open'));
+    const passage = cmdTractate(source.text.replace(/^Talmud de Jérusalem, /, ''));
+    link.textContent = tx('Jérusalem : {passage}', { passage });
+    link.setAttribute('aria-label', tx('Talmud de Jérusalem, {passage}', { passage }) + ' — ' + cmdText('cmd_sefaria_open'));
     link.title = cmdText('cmd_sefaria_open');
     return link;
 }
@@ -627,7 +638,7 @@ function sanctionLine(sanction) {
     p.className = 'cmd-ref cmd-sanction';
     if (!sanction) return p;
     const label = document.createElement('span');
-    label.textContent = cmdText('cmd_sanction_label') + ' : ';
+    label.textContent = cmdText('cmd_sanction_label') + cmdColon();
     p.append(label, document.createTextNode(sanction.codes.map(code => cmdText('cmd_sanction_' + code)).join(' · ')));
     // `sanction.uncertain` (classement moins sûr, un « ? » dans les données) est une note pour le développeur : jamais affichée.
     return p;
@@ -729,7 +740,7 @@ function commandmentItem(setId, itemId, hebrew, showRef = true) {
         const c = document.createElement('p');
         c.className = 'cmd-ref';
         const clabel = document.createElement('span');
-        clabel.textContent = cmdText('commandments_cond') + ' : ';
+        clabel.textContent = cmdText('commandments_cond') + cmdColon();
         c.append(clabel, document.createTextNode(cond));
         li.appendChild(c);
     }
@@ -739,7 +750,7 @@ function commandmentItem(setId, itemId, hebrew, showRef = true) {
         const r = document.createElement('p');
         r.className = 'cmd-ref';
         const label = document.createElement('span');
-        label.textContent = cmdText('commandments_source') + ' : ';
+        label.textContent = cmdText('commandments_source') + cmdColon();
         r.append(label, document.createTextNode(ref));
         li.appendChild(r);
     }

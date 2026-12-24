@@ -76,6 +76,12 @@ if (UI_LANG !== LanguageCore.BASE) document.addEventListener('DOMContentLoaded',
     const setName = (target, i, text) => { target[i][0] = text; };
     put(Commandments613Data.POSITIVE, lists.mitsvotPositives, setName);
     put(Commandments613Data.NEGATIVE, lists.mitsvotNegatives, setName);
+    // Les 613 : « En bref » dans l'ordre des commandements ; la note (souvent partagée) d'après son texte français.
+    const setBrief = (target, i, text) => { target[i][0] = text; };
+    put(CommandmentsDetailsData.POSITIVE, lists.mitsvotBriefPositives, setBrief);
+    put(CommandmentsDetailsData.NEGATIVE, lists.mitsvotBriefNegatives, setBrief);
+    const notes = lists.mitsvotNotes || {};
+    [CommandmentsDetailsData.POSITIVE, CommandmentsDetailsData.NEGATIVE].forEach(list => list.forEach(entry => { if (notes[entry[2]]) entry[2] = notes[entry[2]]; }));
     put(TehilimIntentions.LINES, lists.tehilimIntentions, (target, i, text) => { target[i] = text; });
 });
 
