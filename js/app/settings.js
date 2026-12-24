@@ -42,7 +42,7 @@ const AP_GROUPS = [
 const SETTINGS_CATS = [
     { id: 'apparence', name: tx('Apparence'), icon: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',
       value: () => apOptionName('theme') + ' · ' + apOptionName('accent'),
-      render: body => { langRender(body); eveningNameRender(body); apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
+      render: body => { langRender(body); eveningNameRender(body); hourFormatRender(body); apGroupsRender(body); if (typeof widgetThemeRender === 'function') widgetThemeRender(body); } },
     { id: 'profil', name: tx('Profil et rite'), icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
       value: () => t(RITE_NAMES[riteFull()]),
       render: body => { ritRender(body); profileRender(body); } },
@@ -280,6 +280,25 @@ function langRender(body) {
         row.appendChild(b);
     });
     rdGroup(body, tx('Langue'), row);
+}
+// En anglais seulement : l'heure sur 12 h (AM/PM) ou sur 24 h.
+function hourFormatRender(body) {
+    if (UI_LANG !== 'en') return;
+    const row = document.createElement('div');
+    row.className = 'ben-rites seg-2';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', tx('Format de l\'heure'));
+    [['12', 'AM/PM'], ['24', '24h']].forEach(function (option) {
+        const current = UI_HOUR12 ? '12' : '24';
+        const b = rdChip(option[1], option[0] === current, function () {
+            if (option[0] === current) return;
+            try { localStorage.setItem(LanguageCore.HOUR_KEY, option[0]); } catch (e) { return; }
+            location.reload();
+        });
+        b.classList.add('ben-rite');
+        row.appendChild(b);
+    });
+    rdGroup(body, tx('Format de l\'heure'), row);
 }
 // En anglais seulement : l'office du soir s'appelle « Arvit » ou « Maariv », selon l'usage de chacun.
 function eveningNameRender(body) {

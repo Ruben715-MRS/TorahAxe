@@ -274,7 +274,7 @@ function simCtaLabel(d) {
     const g = CalendarYearCore.fixedToGregorian(fixed);
     const w = ClockCore.instantToWall(simTzOf(d.place), Clock.realNow());
     const today = CalendarYearCore.gregorianToFixed(w.year, w.month, w.day);
-    const time = d.time, month = SIM_MONTHS[g.month - 1];
+    const time = ZmanimCore.formatClock(d.time), month = SIM_MONTHS[g.month - 1];
     if (fixed === today) return tx('Voir l’app aujourd’hui à {time}', { time: time });
     if (fixed === today + 1) return tx('Voir l’app demain à {time}', { time: time });
     if (fixed === today - 1) return tx('Voir l’app hier à {time}', { time: time });
@@ -293,8 +293,8 @@ function simLiveUpdate() {
     simLive.knob.style.left = pct;
     simLive.line.style.left = pct;
     simLive.knob.setAttribute('aria-valuenow', String(minute));
-    simLive.knob.setAttribute('aria-valuetext', UI_LANG === 'fr' ? d.time.replace(':', ' h ') : d.time);
-    simLive.time.textContent = d.time;
+    simLive.knob.setAttribute('aria-valuetext', UI_LANG === 'fr' ? d.time.replace(':', ' h ') : ZmanimCore.formatClock(d.time));
+    simLive.time.textContent = ZmanimCore.formatClock(d.time);
     simLive.hebrew.textContent = simHebrewLine(d);
     simLive.cta.textContent = simCtaLabel(d);
     const pv = simPreview(d);
@@ -400,7 +400,7 @@ function simExactRender(d) {
     const tm = /^(\d{1,2}):(\d{2})$/.exec(d.time) || ['', '9', '00'];
     const hourSel = simEl('select', 'tool-input sim-input sim-time');
     hourSel.setAttribute('aria-label', tx('Heure simulée : heures'));
-    for (let h = 0; h < 24; h++) hourSel.appendChild(Object.assign(simEl('option', '', simPad(h)), { value: simPad(h) }));
+    for (let h = 0; h < 24; h++) hourSel.appendChild(Object.assign(simEl('option', '', UI_HOUR12 ? (h % 12 || 12) + (h < 12 ? ' AM' : ' PM') : simPad(h)), { value: simPad(h) }));
     hourSel.value = simPad(+tm[1]);
     const minSel = simEl('select', 'tool-input sim-input sim-time');
     minSel.setAttribute('aria-label', tx('Heure simulée : minutes'));
@@ -511,7 +511,7 @@ function simSheetRender() {
     left.appendChild(simEl('strong', 'sim-when-day', UI_LANG === 'fr' ? longDate : shortDate()));
     const hebrew = simEl('span', 'sim-when-heb', '');
     left.appendChild(hebrew);
-    const time = simEl('div', 'sim-when-time', d.time);
+    const time = simEl('div', 'sim-when-time', ZmanimCore.formatClock(d.time));
     time.setAttribute('aria-hidden', 'true');
     head.append(left, time);
     body.appendChild(head);
@@ -632,7 +632,7 @@ function simBarText() {
     let when;
     try {
         const date = new Date(Clock.now()).toLocaleDateString(uiLocale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz });
-        const time = new Date(Clock.now()).toLocaleTimeString(uiLocale(), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz });
+        const time = ZmanimCore.formatTime(Clock.now(), tz, uiLocale());
         when = date + ' · ' + time;
     } catch (e) { when = new Date(Clock.now()).toLocaleString(uiLocale()); }
     return tx('Simulation · {when}', { when: when }) + (p ? ' · ' + p.name : '') + (Clock.isRunning() ? ' · ' + tx('l’heure avance') : '');

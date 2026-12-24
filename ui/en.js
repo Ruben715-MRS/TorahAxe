@@ -4668,6 +4668,7 @@ window.TORAHAXE_UI = {
    "expression": "expression"
  },
  "phrases": {
+  "Format de l'heure": "Time format",
   "Choisissez un jour et une heure.": "Choose a day and a time.",
   "{day}/{month}/{year}": "{month}/{day}/{year}",
   "dim": "Sun",

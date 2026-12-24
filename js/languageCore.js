@@ -63,9 +63,13 @@
         return node;
     }
 
+    // L'heure en anglais : sur 12 h (AM/PM, par défaut) ou sur 24 h, au choix dans les Réglages. En français, toujours 24 h.
+    var HOUR_KEY = 'torahaxe_hour_format_v1';
+    function hourFormat(stored) { return stored === '24' ? '24' : '12'; }
+
     // Les textes traduits (Tanakh, Michna, Talmud…) d'une langue ont leur propre dossier, data/<langue>/, avec la même arborescence que data/ :
     // l'hébreu n'est jamais dupliqué (packs de l'application native : scripts/dataPacks.js). `path` est relatif à data/.
     function textPath(lang, path) { return 'data/' + (lang === BASE ? '' : lang + '/') + path; }
 
-    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath, EVENING_KEY: EVENING_KEY, EVENING_NAMES: EVENING_NAMES, eveningName: eveningName, renameEvening: renameEvening };
+    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath, EVENING_KEY: EVENING_KEY, EVENING_NAMES: EVENING_NAMES, eveningName: eveningName, HOUR_KEY: HOUR_KEY, hourFormat: hourFormat, renameEvening: renameEvening };
 }));

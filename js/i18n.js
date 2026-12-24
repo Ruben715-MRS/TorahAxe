@@ -33,6 +33,11 @@ if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG +
 const UI_EVENING = (() => {
     try { return LanguageCore.eveningName(localStorage.getItem(LanguageCore.EVENING_KEY)); } catch (e) { return LanguageCore.eveningName(null); }
 })();
+// Heures sur 12 h (AM/PM) : en anglais seulement, sauf si « 24h » est choisi ; en changer recharge la page.
+const UI_HOUR12 = (() => {
+    if (UI_LANG !== 'en') return false;
+    try { return LanguageCore.hourFormat(localStorage.getItem(LanguageCore.HOUR_KEY)) === '12'; } catch (e) { return true; }
+})();
 let uiPackRenamed = false;
 function uiPack() {
     const pack = UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null;

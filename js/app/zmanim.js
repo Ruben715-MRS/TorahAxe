@@ -15,6 +15,7 @@ const ZM_REVERSE = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
 const ZM_SHOWN = 3;          // résultats de recherche montrés d'abord ; le reste derrière « Voir plus de résultats »
 const ZM_DAY_MS = 86400000;
 
+ZmanimCore.setHour12(typeof UI_HOUR12 === 'boolean' && UI_HOUR12);
 let zmPlace = null;          // le lieu courant { name, lat, lon, elevation, tz }
 let zmFavs = [];             // les lieux favoris
 let zmOpts = {};             // les opinions choisies (clés de ZmanimCore.DEFAULTS)
@@ -167,8 +168,12 @@ function zmEl(tag, className, text) { return hcalEl(tag, className, text); }
 // Sert à la liste du jour et à la frise de l'accueil.
 function zmShowTime(el, shownMs, exactMs, tz, precise, locale) {
     const on = precise && exactMs !== null && exactMs !== undefined;
-    el.textContent = ZmanimCore.formatTime(on ? exactMs : shownMs, tz, locale);
-    if (on) el.appendChild(zmEl('span', 'zm-sec', ZmanimCore.formatSeconds(exactMs)));
+    const text = ZmanimCore.formatTime(on ? exactMs : shownMs, tz, locale);
+    if (!on) { el.textContent = text; return; }
+    // Les secondes en petit, juste après les minutes (avant « AM »/« PM »).
+    const cut = /^(\d{1,2}:\d{2})(.*)$/.exec(text);
+    el.textContent = cut[1];
+    el.append(zmEl('span', 'zm-sec', ZmanimCore.formatSeconds(exactMs)), cut[2]);
 }
 
 // « dans 1 h 12 » / « dans 8 min »

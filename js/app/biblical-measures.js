@@ -64,7 +64,7 @@ function toolMeasuresRender() {
 // --- Le temps : un tableau comparatif des moments du jour, selon le Gra et le Magen Avraham -------------------------------------------
 function hm(minutes) {
     const m = Math.round(minutes);
-    return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    return ZmanimCore.formatClock(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
 }
 
 function measuresTemps() {

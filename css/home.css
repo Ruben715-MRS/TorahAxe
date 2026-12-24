@@ -529,6 +529,8 @@ div.home-card:active { background: var(--surface); }
 .home-schedule .home-times.can-scroll-left { --fade-left: transparent; }
 .home-schedule .home-times.can-scroll-right { --fade-right: transparent; }
 .home-schedule .home-time { flex: 0 0 88px; box-sizing: border-box; padding: 0 8px; text-align: center; color: var(--muted-text); opacity: 1; }
+.home-schedule .home-time b { white-space: nowrap; }   /* « 12:38 AM • » reste sur une ligne */
+.home-schedule .home-time:has(b:only-of-type) { flex-basis: auto; min-width: 88px; }
 .home-schedule .home-time + .home-time { border-inline-start: 1px solid var(--border-soft); }
 .home-time-label { display: block; margin-top: 3px; white-space: nowrap; }
 .home-schedule .home-time { cursor: pointer; }

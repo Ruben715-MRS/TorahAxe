@@ -138,3 +138,16 @@ test('office du soir : « Maariv » remplace « Arvit » dans les valeurs anglai
     assert.deepStrictEqual(L.renameEvening(pack, L.eveningName('Maariv')),
         { phrases: { 'Arvit': 'Maariv', 'Arvit du vendredi soir': 'Maariv for Friday Night' }, games: [['Shacharit, Mincha, Maariv']] });
 });
+
+test('heure : AM/PM par défaut en anglais, « 24 » garde les 24 h', () => {
+    const Z = require('../js/zmanimCore.js'), at = Date.UTC(2026, 11, 24, 16, 47, 5);
+    assert.strictEqual(L.hourFormat(null), '12');
+    assert.strictEqual(L.hourFormat('24'), '24');
+    assert.strictEqual(Z.formatTime(at, 'Europe/Paris', 'en'), '17:47');
+    Z.setHour12(true);
+    try {
+        assert.strictEqual(Z.formatTime(at, 'Europe/Paris', 'fr').replace(/\s/g, ' '), '5:47 PM');
+        assert.strictEqual(Z.formatClock('00:05'), '12:05 AM');
+        assert.strictEqual(Z.formatClock('12:30'), '12:30 PM');
+    } finally { Z.setHour12(false); }
+});

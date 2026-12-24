@@ -319,9 +319,20 @@
     function rounded(z, key) { return roundMinute(z[key], ROUNDING[key] || 'round'); }
 
     // « 07:26 », dans le fuseau du lieu. null → « — ».
-    function formatTime(ms, tz, locale) {
+    // Heures sur 12 h (« 5:47 PM ») au choix de l'utilisateur en anglais (js/i18n.js pose ce réglage au démarrage) ; sinon sur 24 h.
+    var hour12 = false;
+    function setHour12(on) { hour12 = !!on; }
+    // `seconds` : ajoute les secondes (tronquées), avant « AM »/« PM » sur 12 h.
+    function formatTime(ms, tz, locale, seconds) {
         if (ms === null || ms === undefined) return '—';
-        return new Intl.DateTimeFormat(locale || 'fr-FR', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+        var o = hour12 ? { timeZone: tz, hour: 'numeric', minute: '2-digit', hourCycle: 'h12' } : { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+        if (seconds) o.second = '2-digit';
+        return new Intl.DateTimeFormat(hour12 ? 'en-US' : locale || 'fr-FR', o).format(new Date(ms));
+    }
+    // Une heure écrite « HH:MM » (choisie sur une frise, un sélecteur…), au même format que les horaires.
+    function formatClock(text) {
+        var m = /^(\d{1,2}):(\d{2})$/.exec(text || '');
+        return m && hour12 ? (+m[1] % 12 || 12) + ':' + m[2] + (+m[1] < 12 ? ' AM' : ' PM') : text;
     }
     // Les secondes d'un instant, « :07 » (tronquées, comme les minutes de formatTime) : l'horaire précis montré au toucher.
     function formatSeconds(ms) {
@@ -546,7 +557,7 @@
         MASECHTOT: MASECHTOT, DAF_CYCLE_LENGTH: DAF_CYCLE_LENGTH, TEHILIM_DAYS: TEHILIM_DAYS, TEHILIM_WEEK: TEHILIM_WEEK,
         isValidTimeZone: isValidTimeZone, tzOffsetMs: tzOffsetMs, localToUtc: localToUtc, civilDateOf: civilDateOf,
         solarEvent: solarEvent, solarNoon: solarNoon, inIsrael: inIsrael, candleMinutes: candleMinutes,
-        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatSeconds: formatSeconds, formatDuration: formatDuration,
+        zmanim: zmanim, hametsTimes: hametsTimes, roundMinute: roundMinute, rounded: rounded, formatTime: formatTime, formatClock: formatClock, setHour12: setHour12, formatSeconds: formatSeconds, formatDuration: formatDuration,
         shabbatOf: shabbatOf, dafYomi: dafYomi, tehilimOfDay: tehilimOfDay, tehilimPart: tehilimPart, noTachanun: noTachanun, tachanunStatus: tachanunStatus,
         moladOf: moladOf, levanaWindow: levanaWindow, levanaEvenings: levanaEvenings,
         hilloulotFor: hilloulotFor, normalizePlace: normalizePlace, parseGeocoding: parseGeocoding, parseReverseGeocoding: parseReverseGeocoding, sameSpot: sameSpot
