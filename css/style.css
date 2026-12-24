@@ -19471,6 +19471,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }
+.han-bar:empty { display: none; }
 
 /* --- Généalogie biblique : les trois présentations (Fiche · Lignées · Arbre), voir js/app/genealogy.js --- */
 .gen-views { display: inline-flex; margin-top: 8px; padding: 3px; gap: 2px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface-2); }
