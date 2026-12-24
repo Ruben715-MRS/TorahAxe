@@ -1,7 +1,7 @@
 # Langues de l'interface
 
 Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le code, et s'affiche partout où une autre langue n'a pas encore de traduction.
-**Aujourd'hui, le public ne voit que le français.** L'anglais est « en préparation » (`ready: false` dans `js/languageCore.js`).
+**L'anglais est ouvert au public depuis le 24 décembre 2026** (`ready: true` dans `js/languageCore.js`) : on le choisit dans les Réglages ; le français reste la langue par défaut, même sur un téléphone en anglais.
 
 ## Écrire un texte d'interface
 
@@ -42,7 +42,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - D'où vient l'anglais : traduit de l'hébreu pour l'application, en s'appuyant sur le siddour linéaire Metsudah d'A. Davis, 1981 (CC-BY), la Bible JPS 1917 (domaine public) et la Michna de J. Kulp (CC-BY), via Sefaria ; le crédit est affiché dans le Siddour.
 - Titres, consignes, règles et notes de halakha : `phrases` de `ui/en.js`, cherchés par leur texte français avec `sdT` (`sdEl` le fait seul). Un texte français modifié, même d'une virgule, perd sa traduction jusqu'à ce que sa clé soit mise à jour.
 - Versets des prénoms : `data/en/siddur/versets-prenoms.json`.
-- **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, surtout les piyoutim des jeûnes ashkénazes, les Hochaanot, les seli'hot de Yom Kippour Katan et les zemirot, dont le français est parfois un résumé.
+- **À faire relire par un anglophone compétent**, surtout les piyoutim des jeûnes ashkénazes, les Hochaanot, les seli'hot de Yom Kippour Katan et les zemirot, dont le français est parfois un résumé.
 - Encore en français : la phonétique. Les mots propres au glossaire du dictionnaire au toucher sont traduits (voir « Les jeux », `words.glosses`).
 
 ## Les écrans de pratique
@@ -57,7 +57,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Les widgets de l'iPhone et les activités en direct suivent la langue choisie **dans TorahAxe**. Leurs données (dates, fêtes, étude, prières) sont préparées en anglais par `js/app/widgets.js` ; les textes écrits en Swift s'écrivent `axe("Terminé", "Done")` (`ios/App/App/PrayerActivityAttributes.swift`).
 - Les noms des widgets dans la galerie de l'iPhone suivent aussi cette langue, mais iOS peut garder les anciens un moment après un changement.
 - Le réveil de Chabbat d'Android : l'app donne au code Java le texte de la notification (`wake.native_title`, `wake.native_text`).
-- Les demandes d'autorisation d'iOS (calendrier, caméra, position) sont écrites par iOS dans la langue **du téléphone** : `ios/App/App/fr.lproj` et `en.lproj/InfoPlist.strings`. Ces fichiers ne sont pas encore déclarés dans le projet Xcode, car un iPhone en anglais les montrerait déjà au public. À l'ouverture de l'anglais (`ready: true`), lancer `node scripts/ios_langues.js` (`tests/iosLangues.test.js` le rappelle).
+- Les demandes d'autorisation d'iOS (calendrier, caméra, position) sont écrites par iOS dans la langue **du téléphone** : `ios/App/App/fr.lproj` et `en.lproj/InfoPlist.strings`. Ils sont déclarés dans le projet Xcode pour les seules langues ouvertes au public : à l'ouverture d'une langue (`ready: true`), lancer `node scripts/ios_langues.js` (`tests/iosLangues.test.js` le rappelle).
 - Android écrit lui-même ses demandes d'autorisation, et TorahAxe n'a pas de widget Android.
 
 ## Les récits
@@ -80,7 +80,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - `glossary[identifiant]` et `motJuste[catégorie|mots français]`, dans le même fichier : le glossaire de la vie juive et « Mot juste » (`translateGlossary`).
 - Les formes à suffixe des prépositions (« sur nous ») sont traduites (`translationForm`) ; pour les noms et les verbes conjugués, l'anglais montre la fiche du mot de base.
 - Les fiches des frises renvoient à Wikipédia en français (le bouton le dit).
-- **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, comme le Siddour.
+- **À faire relire par un anglophone compétent**, comme le Siddour.
 
 ## Les liens vers les sources
 

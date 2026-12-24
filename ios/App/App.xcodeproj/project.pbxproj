@@ -59,6 +59,7 @@
 		1621BFC4551E3A6657B4F81A /* DatesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80281B96C3C33FEF14254D6 /* DatesWidget.swift */; };
 		66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */; };
 		3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */; };
+		A4C0030000000000000000F1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A4C0030000000000000000F0 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -142,6 +143,8 @@
 		C80281B96C3C33FEF14254D6 /* DatesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatesWidget.swift; sourceTree = "<group>"; };
 		DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HilloulotWidget.swift; sourceTree = "<group>"; };
 		5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingWidget.swift; sourceTree = "<group>"; };
+		A4C003000000000000006672 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A4C00300000000000000656E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -185,6 +188,7 @@
 		504EC3061FED79650016851F /* App */ = {
 			isa = PBXGroup;
 			children = (
+				A4C0030000000000000000F0 /* InfoPlist.strings */,
 				9582B6822FE993A50072D4E8 /* SceneDelegate.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -338,6 +342,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A4C0030000000000000000F1 /* InfoPlist.strings in Resources */,
 				504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */,
 				50B271D11FEDC1A000F3C39B /* public in Resources */,
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
@@ -440,6 +445,15 @@
 				504EC3111FED79650016851F /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		A4C0030000000000000000F0 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A4C003000000000000006672 /* fr */,
+				A4C00300000000000000656E /* en */,
+			);
+			name = InfoPlist.strings;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

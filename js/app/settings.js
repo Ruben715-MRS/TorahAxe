@@ -262,7 +262,7 @@ function langRender(body) {
     const langs = LanguageCore.ready();
     if (langs.length < 2) return;
     const row = document.createElement('div');
-    row.className = 'ben-rites';
+    row.className = 'ben-rites seg-2';
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', tx('Langue'));
     langs.forEach(function (l) {
@@ -272,6 +272,7 @@ function langRender(body) {
             location.reload();   // les écrans construisent leurs tableaux au chargement
         });
         b.lang = l.id;
+        b.classList.add('ben-rite');
         row.appendChild(b);
     });
     rdGroup(body, tx('Langue'), row);
