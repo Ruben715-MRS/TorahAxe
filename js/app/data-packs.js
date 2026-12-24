@@ -182,7 +182,7 @@ const TorahPacks = (() => {
         if (!manifestPromise) {
             manifestPromise = realFetch('data/packs.json')
                 .then(r => (r.ok ? r.json() : null))
-                .then(m => { manifest = DataPacksCore.valid(m) ? m : null; return manifest; })
+                .then(m => { manifest = DataPacksCore.valid(m) ? DataPacksCore.forLang(m, UI_LANG) : null; return manifest; })
                 .catch(() => null);
         }
         return manifestPromise;
@@ -268,8 +268,9 @@ const TorahPacks = (() => {
     function removePack(id) {
         return loadManifest().then(m => {
             if (!m || !m.packs[id]) return;
-            return Promise.all(Object.keys(m.packs[id].files).map(rel => fs().deleteFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY }).catch(() => { /* absent : rien à retirer */ }).then(() => { have.delete(rel); stale.delete(rel); })))
-                .then(() => { const rec = recorded(); Object.keys(m.packs[id].files).forEach(rel => { delete rec[rel]; }); saveRecorded(rec); });
+            const files = Object.keys(m.packs[id].files).concat(m.packs[id].others || []);
+            return Promise.all(files.map(rel => fs().deleteFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY }).catch(() => { /* absent : rien à retirer */ }).then(() => { have.delete(rel); stale.delete(rel); })))
+                .then(() => { const rec = recorded(); files.forEach(rel => { delete rec[rel]; }); saveRecorded(rec); });
         });
     }
 

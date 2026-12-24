@@ -52,11 +52,8 @@
     }
 
     // Les textes traduits (Tanakh, Michna, Talmud…) d'une langue ont leur propre dossier, data/<langue>/, avec la même arborescence que data/ :
-    // l'hébreu n'est jamais dupliqué, et chaque langue forme ses propres packs. `path` est relatif à data/.
+    // l'hébreu n'est jamais dupliqué (packs de l'application native : scripts/dataPacks.js). `path` est relatif à data/.
     function textPath(lang, path) { return 'data/' + (lang === BASE ? '' : lang + '/') + path; }
 
-    // Un pack de textes concerne-t-il cette langue ? Sans `lang`, il est commun à toutes (l'hébreu et ce qui l'accompagne).
-    function packFor(pack, lang) { return !!pack && (!pack.lang || pack.lang === lang); }
-
-    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath, packFor: packFor };
+    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath };
 }));

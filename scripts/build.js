@@ -76,7 +76,7 @@ if (SLIM) {
     fs.writeFileSync(path.join(wwwDir, 'data', 'packs.json'), JSON.stringify(manifest));
     Object.keys(manifest.packs).forEach(id => {
         const p = manifest.packs[id];
-        console.log(`✓ Pack « ${id} » : ${Object.keys(p.files).length} fichiers, ${(p.bytes / 1048576).toFixed(1)} Mo, hors du binaire`);
+        console.log(`✓ Pack « ${id} » : ${DataPacks.filesOf(p).length} fichiers, ${DataPacks.sizeText(p, 1)}, hors du binaire`);
     });
 }
 

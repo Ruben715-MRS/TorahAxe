@@ -76,7 +76,7 @@ function main() {
         process.exit(1);
     }
     console.log('  ✓ ' + c.mb.toFixed(0) + ' Mo dans l\'app (dont ' + c.dataMb.toFixed(0) + ' Mo de textes)');
-    Object.keys(c.packs).forEach(id => console.log('  ✓ Pack « ' + id + ' » : ' + (c.packs[id].bytes / 1048576).toFixed(0) + ' Mo, téléchargé à la demande'));
+    Object.keys(c.packs).forEach(id => console.log('  ✓ Pack « ' + id + ' » : ' + DataPacks.sizeText(c.packs[id]) + ', téléchargé à la demande'));
     console.log('\n✓ App allégée prête. Dans Xcode : Product › Clean Build Folder, puis Run. Sur l\'iPhone : supprimez l\'ancienne app avant d\'installer si elle était complète.');
 }
 

@@ -19,7 +19,7 @@ Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le 
 ## Textes traduits (Tanakh, Michna, Talmud…)
 
 - Ils vont dans `data/en/`, même arborescence que `data/` ; l'hébreu n'est pas dupliqué. Adresse : `LanguageCore.textPath(UI_LANG, 'talmud/shabbat.json')`.
-- Au build allégé, ils forment leurs propres packs (`en-talmud`, `en-tanakh`…) : jamais dans le binaire, proposés seulement en anglais. Un build complet, lui, les embarque.
+- Dans l'application allégée, ils sont embarqués (12 Mo) : on change de langue sans rien télécharger. Seul le Talmud (50 Mo, inutile sans l'hébreu) reste à la demande : il voyage avec le pack Talmud, et ne se télécharge qu'en anglais. Il n'y a donc que quatre packs dans toutes les langues (`scripts/dataPacks.js`, `DataPacksCore.forLang`).
 - Produits par `node scripts/build_english.js` (couverture et licences vérifiées à chaque lancement ; mêmes découpages que l'hébreu, `tests/englishTexts.test.js`) :
   - Tanakh : JPS 1917 (domaine public) ; Rachi sur la Torah : Rosenbaum et Silbermann (domaine public ; 20 commentaires absents, surtout des passages que les traducteurs ont omis : l'écran montre l'hébreu) ;
   - Michna : J. Kulp (CC-BY) ; Talmud : William Davidson (**CC-BY-NC : usage non commercial seulement**).
