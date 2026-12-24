@@ -6,6 +6,16 @@
 if (UI_LANG !== LanguageCore.BASE) {
     translateDictionaries();
     translateGlossary();
+    // Les fiches des Sages du dictionnaire du Talmud : noms (et ceux cités comme maîtres, disciples ou sous un sigle), époques et notices.
+    const sage = v => translationGame('gemara', v);
+    GemaraCore.SAGES.forEach(a => {
+        ['name', 'period', 'bio'].forEach(f => { a[f] = sage(a[f]); });
+        a.masters = a.masters.map(sage);
+        a.disciples = a.disciples.map(sage);
+        a.frKeys = a.frKeys.concat(LexiconCore.normalizeFrench(a.name));
+        a.bioWords = LexiconCore.normalizeFrench(a.bio).split(' ');
+    });
+    GemaraCore.ABBREVIATIONS.forEach(b => { b.sages = b.sages.map(sage); });
     translateGameData('catalog', [GamesCatalog.SECTIONS, GamesCatalog.GAMES], ['title', 'fr', 'desc', 'card', 'kw', 'q', 'chips', 'items']);
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
