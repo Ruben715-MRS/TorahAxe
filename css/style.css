@@ -21225,3 +21225,10 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .sef-card { --chl-mb: #8fb8f0; --chl-mb-bg: rgba(143, 184, 240, 0.1); }
 :root:not([data-theme="dark"]) .sef-card { --chl-mb: #2f5f9e; --chl-mb-bg: rgba(47, 95, 158, 0.07); }
 .sef-card .chl-mb .chl-mb-text { margin: 0; padding: 10px 0; font-family: var(--home-heb); font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.8; text-align: right; }
+
+/* « Marquer comme lu » ('Hafets 'Haïm du jour) : comme « Étudier chaque jour », centré sur toute la largeur ; la coche verte une fois lu. */
+.settings-link-btn.chem-read { align-self: stretch; min-height: 48px; margin-top: 10px; text-align: center; }
+.chem-check { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-inline-end: 8px; border-radius: 50%; background: #1f8a4c; color: #fff; font-size: 14px; font-weight: 700; vertical-align: middle; }
+.chem-check.is-new { animation: chemCheckIn 0.35s ease-out; }
+@keyframes chemCheckIn { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .chem-check.is-new { animation: none; } }

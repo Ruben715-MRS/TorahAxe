@@ -10340,8 +10340,8 @@
     "lang_fr": "Français",
     "lang_he": "עברית",
     "lang_both": "Les deux",
-    "read_todo": "○ Marquer comme lu",
-    "read_done": "✓ Lu",
+    "read_todo": "Marquer comme lu",
+    "read_done": "Lu",
     "no_translation": "Traduction française en cours : pour l'instant, seul le texte hébreu est disponible.",
     "credits": "Texte hébreu : Séfer 'Hafets 'Haïm (1873), domaine public ; version numérique de Wikisource, via Sefaria, licence CC-BY-SA. Traduction et découpage en jours : TorahAxe."
   },
