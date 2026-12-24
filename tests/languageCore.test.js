@@ -90,18 +90,23 @@ test('names : tous les livres, traités et parachiot des index ont un nom dans c
     });
 });
 
-test('packs : les textes d\'une langue ont leurs propres packs, hors du français', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'packs-'));
+test('packs : les traductions sont embarquées, sauf le Talmud, joint au pack Talmud dans sa langue', () => {
+    const C = require('../js/dataPacksCore.js'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'packs-'));
     try {
-        ['talmud/shabbat.json', 'en/talmud/shabbat.json', 'en/tanakh/index.json', 'en/divers/x.json'].forEach(f => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), '{}'); });
-        const m = P.buildManifest(dir), ids = lang => Object.keys(m.packs).filter(id => L.packFor(m.packs[id], lang));
-        assert.deepStrictEqual(Object.keys(m.packs.talmud.files), ['talmud/shabbat.json']);
-        assert.deepStrictEqual(Object.keys(m.packs['en-talmud'].files), ['en/talmud/shabbat.json']);
-        assert.strictEqual(P.packOf('en/tanakh/index.json'), 'en-tanakh', 'même un index anglais reste hors du binaire');
-        assert.strictEqual(P.packOf('en/divers/x.json'), 'en-autres');
-        assert.ok(!m.packs['en-michna'], 'pas de pack vide');
-        assert.ok(ids('fr').every(id => !id.startsWith('en-')));
-        assert.ok(ids('en').includes('en-talmud') && ids('en').includes('talmud'));
+        ['talmud/shabbat.json', 'michna/avot.json', 'en/talmud/shabbat.json', 'en/talmud/resume.json', 'en/michna/avot.json', 'en/tanakh/genesis.json'].forEach(f => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), '{}'); });
+        ['en/talmud/resume.json', 'en/talmud/sugyot.json', 'en/michna/avot.json', 'en/tanakh/genesis.json', 'en/torah/quiz/noa-h.json', 'en/siddur/x.json'].forEach(f => assert.strictEqual(P.packOf(f), null, f));
+        assert.strictEqual(P.packOf('en/talmud/shabbat.json'), 'talmud');
+        const m = P.buildManifest(dir), files = lang => Object.keys(C.forLang(m, lang).packs.talmud.files);
+        assert.deepStrictEqual(Object.keys(m.packs), ['talmud', 'michna', 'bibliotheque', 'commentaires'], 'quatre packs, dans toutes les langues');
+        assert.deepStrictEqual(files('fr'), ['talmud/shabbat.json']);
+        assert.deepStrictEqual(files('en'), ['talmud/shabbat.json', 'en/talmud/shabbat.json']);
+        const fr = C.forLang(m, 'fr'), en = C.forLang(m, 'en');
+        assert.deepStrictEqual([fr.packs.talmud.bytes, en.packs.talmud.bytes], [2, 4]);
+        assert.deepStrictEqual([fr.packs.talmud.others, en.packs.talmud.others], [['en/talmud/shabbat.json'], []], 'retirer le pack retire aussi les traductions des autres langues');
+        assert.ok(C.hashOf(en, 'en/talmud/shabbat.json') && !C.packOf(fr, 'en/talmud/shabbat.json'));
+        assert.strictEqual(C.state(C.progress(en, 'talmud', new Set(['talmud/shabbat.json']))), 'partial', 'passé en anglais, le pack se complète');
+        P.stagePacks(dir, path.join(dir, 'out'));
+        assert.ok(fs.existsSync(path.join(dir, 'out/data/en/talmud/shabbat.json')) && !fs.existsSync(path.join(dir, 'out/data/en/michna')));
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     assert.strictEqual(L.textPath('fr', 'talmud/shabbat.json'), 'data/talmud/shabbat.json');
     assert.strictEqual(L.textPath('en', 'talmud/shabbat.json'), 'data/en/talmud/shabbat.json');

@@ -52,6 +52,21 @@
         return !!manifest && manifest.format === FORMAT && typeof manifest.base === 'string' && !!manifest.packs && typeof manifest.packs === 'object';
     }
 
+    // Le manifeste vu depuis une langue : les fichiers traduits d'un pack (`translations`, scripts/dataPacks.js) s'ajoutent aux siens, un seul téléchargement pour l'utilisateur.
+    // Ceux des autres langues sont gardés dans `others` : retirer le pack de l'appareil les retire aussi.
+    function forLang(manifest, lang) {
+        if (!valid(manifest)) return manifest;
+        var packs = {};
+        Object.keys(manifest.packs).forEach(function (id) {
+            var p = manifest.packs[id], tr = p.translations;
+            if (!tr) { packs[id] = p; return; }
+            var mine = tr[lang] || { bytes: 0, files: {}, hashes: {} }, others = [];
+            Object.keys(tr).forEach(function (l) { if (l !== lang) others = others.concat(Object.keys(tr[l].files)); });
+            packs[id] = { label: p.label, bytes: p.bytes + mine.bytes, files: Object.assign({}, p.files, mine.files), hashes: Object.assign({}, p.hashes, mine.hashes), others: others };
+        });
+        return { format: manifest.format, base: manifest.base, packs: packs };
+    }
+
     // Identifiant du pack qui contient ce chemin de data/, ou null (fichier du noyau, ou manifeste absent).
     function packOf(manifest, rel) {
         if (!valid(manifest) || !rel) return null;
@@ -92,10 +107,11 @@
         return !h || recorded === h;
     }
 
-    // « 74 Mo », « 850 Ko ».
+    // « 74 Mo », « 850 Ko » ; en MB et KB dans une autre langue que le français.
     function formatBytes(n) {
-        if (n >= 1048576) return Math.round(n / 1048576) + ' Mo';
-        return Math.max(1, Math.round(n / 1024)) + ' Ko';
+        var unit = typeof UI_LANG === 'undefined' || UI_LANG === 'fr' ? 'o' : 'B';
+        if (n >= 1048576) return Math.round(n / 1048576) + ' M' + unit;
+        return Math.max(1, Math.round(n / 1024)) + ' K' + unit;
     }
 
     // État d'un pack pour l'écran Réglages, d'après progress() : 'full' (tout est sur l'appareil), 'partial' (une partie : lecture déjà faite), 'outdated' (un texte a changé depuis le téléchargement), 'none'.
@@ -112,5 +128,5 @@
         return Math.max(0, Math.min(100, Math.round(done * 100 / total)));
     }
 
-    return { FORMAT: FORMAT, state: state, percent: percent, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
+    return { FORMAT: FORMAT, forLang: forLang, state: state, percent: percent, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
 }));

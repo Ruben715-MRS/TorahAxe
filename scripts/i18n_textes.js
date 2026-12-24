@@ -11,7 +11,7 @@ function walk(dir, out) {
 }
 // Les textes français passés à tx() dans js/.
 function phrases() {
-    const set = new Set();
+    const set = new Set(require('./dataPacks.js').PACKS.map(p => p.label));   // les noms des packs, traduits à l'affichage
     walk(path.join(ROOT, 'js'), []).filter(f => path.basename(f) !== 'i18n.js').forEach(f => {
         const code = fs.readFileSync(f, 'utf8');
         for (const m of code.matchAll(/\btx\(('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")/g)) set.add(vm.runInNewContext(m[1]));

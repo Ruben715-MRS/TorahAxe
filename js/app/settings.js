@@ -539,7 +539,7 @@ function plRender(body) {
     rdGroup(body, tx('Textes hors-ligne'), wrap, tx('Ces textes ne sont pas dans l\'application : ils se téléchargent une fois, puis restent lisibles sans connexion. Les tailles sont celles occupées sur l\'appareil. Sans téléchargement préalable, un texte se télécharge à la première ouverture (connexion nécessaire).'));
     TorahPacks.manifest().then(function (m) {
         if (!m || !wrap.isConnected) return;
-        const ids = Object.keys(m.packs).filter(function (id) { return LanguageCore.packFor(m.packs[id], UI_LANG); });
+        const ids = Object.keys(m.packs);
         return Promise.all(ids.map(function (id) { return TorahPacks.status(id); })).then(function (list) {
             if (!wrap.isConnected) return;
             ids.forEach(function (id, i) {

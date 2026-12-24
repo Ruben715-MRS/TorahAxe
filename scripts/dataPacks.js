@@ -37,21 +37,20 @@ const PACKS = [
     }
 ];
 
-// Les textes traduits d'une langue sont dans data/<langue>/, avec la même arborescence que data/ (js/languageCore.js, docs/langues.md). Chaque langue a ses propres
-// packs, « en-talmud », « en-tanakh »… : l'application ne propose et ne télécharge que ceux de la langue choisie. Aucun n'est embarqué dans le binaire allégé.
-const LANG_PACKS = [];
-LanguageCore.LANGUAGES.filter(l => l.id !== LanguageCore.BASE).forEach(l => {
-    [['tanakh', 'Tanakh'], ['michna', 'Michna'], ['talmud', 'Talmud'], ['siddur', 'Siddour'], ['autres', 'Autres textes']].forEach(([dir, name]) => LANG_PACKS.push({
-        id: l.id + '-' + dir, lang: l.id, label: name + ' (' + l.name + ')',
-        test: rel => rel.startsWith(l.id + '/') && rel.endsWith('.json') && (dir === 'autres' || rel.startsWith(l.id + '/' + dir + '/'))
-    }));
-});
-const ALL_PACKS = PACKS.concat(LANG_PACKS);
+// Les textes traduits d'une langue sont dans data/<langue>/, avec la même arborescence que data/ (js/languageCore.js, docs/langues.md). Ils sont dans le binaire, pour qu'on
+// change de langue sans rien télécharger, sauf ceux des packs de TRANSLATED_PACKS : trop lourds, et inutiles sans leur hébreu. Ceux-là voyagent avec le pack hébreu,
+// dans son champ `translations` : l'application ne les télécharge que dans cette langue, sans pack de plus (DataPacksCore.forLang).
+const TRANSLATED_PACKS = ['talmud'];
+const LANGS = LanguageCore.LANGUAGES.map(l => l.id).filter(id => id !== LanguageCore.BASE);
+function langOf(rel) { return LANGS.find(id => rel.startsWith(id + '/')) || null; }
 
 // Identifiant du pack d'un fichier de data/ (chemin relatif à data/, avec « / »), ou null s'il reste dans le noyau.
 function packOf(rel) {
-    const lang = LANG_PACKS.find(p => p.test(rel));
-    if (lang) return lang.id;
+    const lang = langOf(rel);
+    if (lang) {
+        const id = packOf(rel.slice(lang.length + 1));
+        return TRANSLATED_PACKS.includes(id) ? id : null;
+    }
     if (CORE_NAME.test(rel.slice(rel.lastIndexOf('/') + 1))) return null;
     for (let i = 0; i < PACKS.length; i++) if (PACKS[i].test(rel)) return PACKS[i].id;
     return null;
@@ -66,29 +65,41 @@ function walk(dir, base, out) {
     });
 }
 
-// Les packs de `dataDir` : { format, packs: { id: { label, bytes, files: { rel: octets } } } }.
+// Les packs de `dataDir` : { format, packs: { id: { label, bytes, files: { rel: octets }, hashes, translations: { <langue>: { bytes, files, hashes } } } } }.
 function buildManifest(dataDir) {
     const files = [];
     walk(dataDir, '', files);
     const packs = {};
-    ALL_PACKS.forEach(p => { packs[p.id] = Object.assign({ label: p.label, bytes: 0, files: {}, hashes: {} }, p.lang ? { lang: p.lang } : {}); });
+    PACKS.forEach(p => { packs[p.id] = { label: p.label, bytes: 0, files: {}, hashes: {} }; });
     files.sort((a, b) => (a.rel < b.rel ? -1 : 1)).forEach(f => {
         const id = packOf(f.rel);
         if (!id) return;
         const size = fs.statSync(f.abs).size;
-        packs[id].files[f.rel] = size;
-        packs[id].hashes[f.rel] = crypto.createHash('sha1').update(fs.readFileSync(f.abs)).digest('hex').slice(0, 10);   // change dès que le texte change : l'app sait alors qu'elle doit le retélécharger
-        packs[id].bytes += size;
+        const lang = langOf(f.rel);
+        if (lang && !packs[id].translations) packs[id].translations = {};
+        const part = !lang ? packs[id] : packs[id].translations[lang] || (packs[id].translations[lang] = { bytes: 0, files: {}, hashes: {} });
+        part.files[f.rel] = size;
+        part.hashes[f.rel] = crypto.createHash('sha1').update(fs.readFileSync(f.abs)).digest('hex').slice(0, 10);   // change dès que le texte change : l'app sait alors qu'elle doit le retélécharger
+        part.bytes += size;
     });
-    LANG_PACKS.forEach(p => { if (!Object.keys(packs[p.id].files).length) delete packs[p.id]; });   // langue sans textes pour l'instant : pas de pack vide
     return { format: PACK_FORMAT, base: PACK_BASE_URL, packs };
+}
+
+// Tous les fichiers d'un pack, traductions comprises.
+function filesOf(pack) {
+    return Object.keys(pack.files).concat(...Object.values(pack.translations || {}).map(t => Object.keys(t.files)));
+}
+// La taille d'un pack, en clair : « 72 Mo », ou « 72 Mo, plus 50 Mo de traduction (English) ».
+function sizeText(pack, digits) {
+    const mb = n => (n / 1048576).toFixed(digits || 0) + ' Mo';
+    return mb(pack.bytes) + Object.keys(pack.translations || {}).map(l => ', plus ' + mb(pack.translations[l].bytes) + ' de traduction (' + LanguageCore.get(l).name + ', dans cette langue seulement)').join('');
 }
 
 // Copie les seuls fichiers des packs dans `outDir`/data/… (même arborescence que sur le site), prêts à envoyer sur le stockage. Renvoie le manifeste.
 function stagePacks(dataDir, outDir) {
     const manifest = buildManifest(dataDir);
     fs.rmSync(outDir, { recursive: true, force: true });
-    Object.keys(manifest.packs).forEach(id => Object.keys(manifest.packs[id].files).forEach(rel => {
+    Object.keys(manifest.packs).forEach(id => filesOf(manifest.packs[id]).forEach(rel => {
         const dest = path.join(outDir, 'data', rel);
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         fs.copyFileSync(path.join(dataDir, rel), dest);
@@ -96,4 +107,4 @@ function stagePacks(dataDir, outDir) {
     return manifest;
 }
 
-module.exports = { PACK_FORMAT, PACKS_STAGE_DIR: 'packs-dist', stagePacks, PACK_BASE_URL, PACKS, LANG_PACKS, packOf, buildManifest };
+module.exports = { PACK_FORMAT, PACKS_STAGE_DIR: 'packs-dist', stagePacks, PACK_BASE_URL, PACKS, packOf, filesOf, sizeText, buildManifest };
