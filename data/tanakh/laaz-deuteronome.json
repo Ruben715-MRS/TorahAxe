@@ -1,4 +1,4 @@
-{"v": 1, "id": "deuteronome", "source": "Moché Catane, Otzar La'azei Rashi (Sefaria) ; sens traduits de l'hébreu en français", "license": "CC BY-SA 3.0", "relire": "Sens français traduits automatiquement de l'hébreu de Catane (champ he) : à relire. a = null : mot non retrouvé avec certitude dans le Rachi embarqué.","entries":[
+{"v": 1, "id": "deuteronome", "source": "Moché Catane, Otzar La'azei Rashi (Sefaria) ; sens traduits de l'hébreu en français", "license": "CC BY-SA 3.0", "relire": "Sens français traduits automatiquement de l'hébreu de Catane (champ he) : à relire. note : écart entre Catane et le Rachi embarqué, affiché dans la fiche.","entries":[
 {"n":3235,"c":1,"v":16,"k":2,"a":"אודנ\"ט","mot":"שמע","ancien":"odant","sens":"en entendant","he":"בשמעכם"},
 {"n":3236,"c":4,"v":24,"k":0,"a":"אנפר\"מנט","mot":"קנא","ancien":"enprendre","sens":"s'enflammer de colère","he":"לכעוס"},
 {"n":3237,"c":9,"v":21,"k":0,"a":"מולא\"נט","mot":"טחון","ancien":"molant","sens":"en moulant","he":"בטחנו"},
@@ -27,10 +27,10 @@
 {"n":3260,"c":32,"v":20,"k":3,"a":"נורריטור\"ה","mot":"אמן","ancien":"norture","sens":"éducation","he":"חינוך"},
 {"n":3261,"c":32,"v":30,"k":1,"a":"דליב\"ר","mot":"הסגירם","ancien":"delivrer","sens":"livrer","he":"למסור, להסגיר"},
 {"n":3262,"c":32,"v":36,"k":4,"a":"מיינטינ\"דור","mot":"עצור ועזוב","ancien":"meintenedor","sens":"celui qui domine, qui gouverne","he":"שולט"},
-{"n":3263,"c":32,"v":36,"k":null,"a":null,"mot":"עצור","ancien":"meintenud","sens":"gouverné, dominé","he":"נשלט"},
+{"n":3263,"c":32,"v":36,"k":3,"a":"עצור","mot":"עצור","ancien":"meintenud","sens":"gouverné, dominé","he":"נשלט","note":"Ce mot n'est pas écrit dans l'édition de Rachi affichée ; Catane le donne à propos de ce terme."},
 {"n":3264,"c":32,"v":36,"k":4,"a":"אינפורצדו\"ר","mot":"עזוב","ancien":"enforcied","sens":"renforcé","he":"מחוזק"},
 {"n":3265,"c":32,"v":41,"k":0,"a":"שפלנ\"דור","mot":"ברק","ancien":"plandur","sens":"éclat, splendeur","he":"ברק, זוהר"},
 {"n":3266,"c":32,"v":41,"k":2,"a":"יושטיצ\"א","mot":"משפט","ancien":"justice","sens":"justice (châtiment)","he":"ענישה"},
 {"n":3267,"c":33,"v":3,"k":5,"a":"טי\"ש פורפרלירש","mot":"מדברתיך","ancien":"tes porparledures","sens":"tes paroles (à toi-même)","he":"דיבוריך (עם עצמך)"},
-{"n":32671,"c":33,"v":25,"k":null,"a":null,"mot":"דבאך","ancien":"escoront","sens":"ils couleront en abondance","he":"ינהרו, ישפעו"}
+{"n":32671,"c":33,"v":25,"k":1,"a":"אשקו\"רנט","mot":"דבאך","ancien":"escoront","sens":"ils couleront en abondance","he":"ינהרו, ישפעו"}
 ]}

@@ -10,7 +10,7 @@
 {"n":3009,"c":4,"v":23,"k":2,"a":"מקא\"דורה","mot":"(פצעי) [פצע]","ancien":"navredure","sens":"blessure","he":"פצע"},
 {"n":3010,"c":11,"v":3,"k":1,"a":"אפר\"לייר","mot":"הבה","ancien":"apareilier","sens":"se préparer","he":"להיכון"},
 {"n":3011,"c":11,"v":3,"k":3,"a":"טוויל\"ש","mot":"לבנים","ancien":"tiules","sens":"tuiles","he":"רעפים"},
-{"n":3012,"c":14,"v":14,"k":null,"a":null,"mot":"וירק","ancien":"armer","sens":"armer","he":"לצייד בנשק"},
+{"n":3012,"c":14,"v":14,"k":0,"a":"וירק","mot":"וירק","ancien":"armer","sens":"armer","he":"לצייד בנשק","note":"Ce mot n'est pas écrit dans l'édition de Rachi affichée ; Catane le relève dans des manuscrits et dans la première impression."},
 {"n":3013,"c":14,"v":14,"k":1,"a":"אינצ\"נייר","mot":"חניכיו","ancien":"inicier","sens":"initier, inaugurer","he":"לחנוך"},
 {"n":3014,"c":15,"v":2,"k":0,"a":"דישאנפנטיש","mot":"ערירי","ancien":"desanfantez","sens":"sans enfants","he":"חסר-ילדים"},
 {"n":3015,"c":19,"v":17,"k":4,"a":"אשמוצי\"ר","mot":"המלט","ancien":"esmucier","sens":"se cacher, s'échapper","he":"להיחבא, להינצל"},

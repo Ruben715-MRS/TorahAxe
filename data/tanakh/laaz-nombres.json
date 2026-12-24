@@ -1,4 +1,4 @@
-{"v": 1, "id": "nombres", "source": "Moché Catane, Otzar La'azei Rashi (Sefaria) ; sens traduits de l'hébreu en français", "license": "CC BY-SA 3.0", "relire": "Sens français traduits automatiquement de l'hébreu de Catane (champ he) : à relire. a = null : mot non retrouvé avec certitude dans le Rachi embarqué.","entries":[
+{"v": 1, "id": "nombres", "source": "Moché Catane, Otzar La'azei Rashi (Sefaria) ; sens traduits de l'hébreu en français", "license": "CC BY-SA 3.0", "relire": "Sens français traduits automatiquement de l'hébreu de Catane (champ he) : à relire. note : écart entre Catane et le Rachi embarqué, affiché dans la fiche.","entries":[
 {"n":3206,"c":2,"v":17,"k":2,"a":"אינשו\"ן איש\"א","mot":"על ידו","ancien":"en son aise","sens":"à son aise","he":"ברווחתו"},
 {"n":3207,"c":4,"v":9,"k":2,"a":"לוצי\"ש","mot":"(נרתיה)[נרות]","ancien":"loces","sens":"lampes","he":"מנורות"},
 {"n":3208,"c":4,"v":14,"k":2,"a":"וודי\"ל","mot":"יעים","ancien":"wadil","sens":"pelle","he":"יעה, מגרפה"},
@@ -20,7 +20,7 @@
 {"n":3224,"c":17,"v":4,"k":0,"a":"איטינ\"דריש","mot":"וירקעום","ancien":"atenvirent","sens":"ils amincirent","he":"הֵדֵקו"},
 {"n":3225,"c":17,"v":25,"k":1,"a":"מרמור\"יש","mot":"(תלונתם)[תלונות]","ancien":"murmurdiz","sens":"murmures, plaintes","he":"קול תלונות"},
 {"n":3226,"c":21,"v":4,"k":2,"a":"וּבְלַעַ\"ז אנקרוט\"לור","mot":"ותקצר נפש העם","ancien":"encrot lor","sens":"ils en ont assez, cela leur pèse","he":"נמאס להם"},
-{"n":3227,"c":21,"v":5,"k":null,"a":null,"mot":"קצה","ancien":"encreist","sens":"elle est dégoûtée","he":"מואסת, בוחלת"},
+{"n":3227,"c":21,"v":5,"k":2,"a":"ונפשנו קצה","mot":"קצה","ancien":"encreist","sens":"elle est dégoûtée","he":"מואסת, בוחלת","note":"Ce mot n'est pas écrit dans l'édition de Rachi affichée ; selon Catane, il manque aussi dans les éditions savantes."},
 {"n":3228,"c":21,"v":8,"k":0,"a":"פירק\"א","mot":"נס","ancien":"perche","sens":"perche","he":"מוט"},
 {"n":3229,"c":23,"v":27,"k":0,"a":"מלדי\"רש בְּלַעַז","mot":"וקבתו","ancien":"maldiras lui","sens":"tu le maudiras","he":"תקלל אותו"},
 {"n":3230,"c":24,"v":17,"k":1,"a":"דישט\"נט","mot":"דרך","ancien":"destent","sens":"jaillissant (il jaillit)","he":"מזנק"},

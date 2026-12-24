@@ -21270,5 +21270,6 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .laaz-card { margin: 2px 0 8px; padding: 2px 12px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.4; text-align: start; }
 .laaz-card > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; }
 .laaz-card > div + div { border-top: 1px solid var(--border-soft, #c9ced8); }
+.laaz-note { margin: 0; padding: 7px 0; border-top: 1px solid var(--border-soft, #c9ced8); color: var(--muted-text); font-size: 13px; }
 .laaz-card dt { color: var(--muted-text); }
 .laaz-card dd { margin: 0; color: var(--text-dark); font-weight: 600; text-align: end; }

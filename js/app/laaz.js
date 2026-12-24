@@ -33,5 +33,11 @@ function laazCard(entry) {
         row.append(dt, dd);
         card.appendChild(row);
     });
+    if (entry.note) {   // l'édition affichée et Catane ne disent pas la même chose : on le dit sous la fiche
+        const note = document.createElement('p');
+        note.className = 'laaz-note';
+        note.textContent = entry.note;
+        card.appendChild(note);
+    }
     return card;
 }

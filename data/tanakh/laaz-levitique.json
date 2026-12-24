@@ -1,5 +1,5 @@
-{"v": 1, "id": "levitique", "source": "Moché Catane, Otzar La'azei Rashi (Sefaria) ; sens traduits de l'hébreu en français", "license": "CC BY-SA 3.0", "relire": "Sens français traduits automatiquement de l'hébreu de Catane (champ he) : à relire. a = null : mot non retrouvé avec certitude dans le Rachi embarqué.","entries":[
-{"n":3154,"c":1,"v":9,"k":null,"a":null,"mot":"אשה","ancien":"foede","sens":"feu, foyer","he":"אש, מוקד"},
+{"v": 1, "id": "levitique", "source": "Moché Catane, Otzar La'azei Rashi (Sefaria) ; sens traduits de l'hébreu en français", "license": "CC BY-SA 3.0", "relire": "Sens français traduits automatiquement de l'hébreu de Catane (champ he) : à relire. note : écart entre Catane et le Rachi embarqué, affiché dans la fiche.","entries":[
+{"n":3154,"c":1,"v":9,"k":1,"a":"פוש\"ייר","mot":"אשה","ancien":"foede","sens":"feu, foyer","he":"אש, מוקד","note":"L'édition affichée écrit ici une autre forme que celle retenue par Catane."},
 {"n":3155,"c":3,"v":4,"k":0,"a":"פלנק\"ש","mot":"כסלים","ancien":"flancs","sens":"flancs (muscles des reins)","he":"כסלים (השרירים הפנימיים של הירך)"},
 {"n":3156,"c":3,"v":4,"k":0,"a":"לונבי\"לוש","mot":"מתנים","ancien":"lonbels","sens":"lombes, région des reins","he":"חלק הבטן שבאיזור הכליות"},
 {"n":3157,"c":3,"v":4,"k":1,"a":"איברי\"ש","mot":"(ה)יתרת על הכבד","ancien":"ebres","sens":"diaphragme","he":"סרעפת"},
@@ -7,7 +7,7 @@
 {"n":3159,"c":6,"v":21,"k":1,"a":"אשקור\"מנט","mot":"ומרק","ancien":"escurement","sens":"écurage, nettoyage","he":"ניקוי מתוך סילוק"},
 {"n":3160,"c":11,"v":3,"k":1,"a":"פלנט\"א","mot":"פרסה","ancien":"plante","sens":"plante du pied","he":"כף רגל"},
 {"n":3161,"c":11,"v":11,"k":2,"a":"מושיירונ\"ש","mot":"יבחושין","ancien":"moscherons","sens":"moucherons","he":"יבחושים"},
-{"n":3162,"c":11,"v":16,"k":0,"a":"אשפר\"ויר","mot":"נץ","ancien":"esparvier","sens":"épervier","he":"נץ גדול"},
+{"n":3162,"c":11,"v":16,"k":0,"a":"אשפר\"ויר","mot":"נץ","ancien":"esparvier","sens":"épervier","he":"נץ גדול","note":"L'édition affichée suit la variante esparvier ; Catane retient ostoir."},
 {"n":3163,"c":11,"v":17,"k":1,"a":"צואי\"טש","mot":"כוס","ancien":"cuetes","sens":"chouette","he":"כוס (עוף לילי)"},
 {"n":3164,"c":11,"v":17,"k":1,"a":"יי\"בו","mot":"ינשוף","ancien":"javan","sens":"chat-huant","he":"לילית"},
 {"n":3165,"c":11,"v":18,"k":0,"a":"קלב\"א ש\"וריץ","mot":"תנשמת","ancien":"chalve soriz","sens":"chauve-souris","he":"עטלף"},
@@ -37,7 +37,7 @@
 {"n":3190,"c":15,"v":9,"k":0,"a":"ארצו\"ן","mot":"תפוס של סרגא","ancien":"arcon","sens":"arçon de selle","he":"שלד-אוכף"},
 {"n":3191,"c":15,"v":9,"k":0,"a":"סל\"ויש","mot":"אוכף","ancien":"alwes","sens":"siège de selle (alvéoles)","he":"מושב-אוכף"},
 {"n":3192,"c":19,"v":16,"k":0,"a":"אשפיי\"מנט","mot":"רכיל","ancien":"espiement","sens":"espionnage","he":"ריגול"},
-{"n":3194,"c":19,"v":19,"k":null,"a":null,"mot":"נוז","ancien":"mester","sens":"mélanger","he":"לערבב"},
+{"n":3194,"c":19,"v":19,"k":1,"a":"טישט\"יר","mot":"נוז","ancien":"mester","sens":"mélanger","he":"לערבב","note":"L'édition affichée écrit ici un autre mot. Selon Catane, mester manque dans les manuscrits."},
 {"n":31941,"c":19,"v":19,"k":1,"a":"פליש\"טרא","mot":"כמוש","ancien":"fleistrir","sens":"se flétrir, se faner","he":"לכמוש, לנבול"},
 {"n":3195,"c":19,"v":28,"k":2,"a":"פורפו\"ינט","mot":"קעקע","ancien":"porpoint","sens":"piqué, brodé à l'aiguille","he":"תקוע"},
 {"n":3196,"c":21,"v":20,"k":0,"a":"שׁורי\"ציולש","mot":"גבן","ancien":"sorcilos","sens":"aux sourcils longs et touffus","he":"בעל גבות ארוכות וסבוכות"},
@@ -47,7 +47,7 @@
 {"n":3200,"c":22,"v":22,"k":3,"a":"ורו\"אה","mot":"יבלת","ancien":"werue","sens":"verrue","he":"יבלת"},
 {"n":3201,"c":23,"v":8,"k":2,"a":"שטי\"נא","mot":"שבעת","ancien":"seiteine","sens":"groupe de sept","he":"קבוצה של שבעה"},
 {"n":3202,"c":23,"v":14,"k":1,"a":"גרניי\"ליש","mot":"כרמל","ancien":"graneis","sens":"grains (forme ancienne incertaine)","he":"גרעינים…"},
-{"n":3203,"c":26,"v":13,"k":null,"a":null,"mot":"מטת","ancien":"conjongle","sens":"lien, attache","he":"חיבור, כבל"},
-{"n":3204,"c":26,"v":13,"k":1,"a":"יָתֵד","mot":"מטת","ancien":"chevile","sens":"cheville","he":"חגורות, חבלים"},
+{"n":3203,"c":26,"v":13,"k":1,"a":"מטת","mot":"מטת","ancien":"conjongle","sens":"lien, attache","he":"חיבור, כבל","note":"Ce mot n'est pas écrit dans l'édition de Rachi affichée ; Catane le donne comme une autre leçon."},
+{"n":3204,"c":26,"v":13,"k":1,"a":"יָתֵד","mot":"מטת","ancien":"chevile","sens":"cheville","he":"חגורות, חבלים","note":"Catane classe ici jodes (liens) ; l'édition affichée écrit chevile, qu'il cite aussi."},
 {"n":3205,"c":26,"v":16,"k":1,"a":"אנפו\"ליש","mot":"שחפת","ancien":"anpoles","sens":"ampoules (cloques)","he":"בועות (תפיחות בעור, מלאות נוזלים)"}
 ]}
