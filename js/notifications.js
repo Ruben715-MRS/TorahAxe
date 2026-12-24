@@ -154,7 +154,7 @@
         var rite = deps.rite ? deps.rite() : 'sefarade';
         var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite, israelNow) : [];
         var tefilinDay = deps.tefilinCore ? deps.tefilinCore() : null;
-        var tefilinItems = tefilinDay && place && deps.tefilin ? tefilinDay.plan(deps.tefilin(), place, deps.opts(), deps.now(), HORIZON_DAYS, israelNow, rite) : [];
+        var tefilinItems = tefilinDay && place && deps.tefilin ? tefilinDay.plan(deps.tefilin(), place, deps.opts(), deps.now(), HORIZON_DAYS, israelNow) : [];
         var allItems = zmanimItems.concat(personalItems, tefilinItems).sort(function (a, b) { return a.at - b.at; });
         var wake = wakePlan(place, israelNow);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');

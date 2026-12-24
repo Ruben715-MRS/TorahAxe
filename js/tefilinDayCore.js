@@ -4,7 +4,7 @@
 // Pour qui s'engage à les mettre chaque jour : la carte de l'accueil dit s'il reste à le faire et jusqu'à quand, « C'est fait » le coche, et un
 // rappel part avant la chkia SEULEMENT si ce n'est pas coché. Rien le Chabbat ni à Yom Tov ; à 'Hol haMoed, selon l'usage.
 // Le compteur additionne les jours cochés (mois hébraïque et total) : pas de « série » qu'un oubli remettrait à zéro.
-// Usage à 'Hol haMoed par défaut (« auto ») : seuls les ashkénazes hors d'Israël les mettent. À RELIRE PAR UN RAV.
+// À 'Hol haMoed, par défaut on ne les met pas ; qui a cet usage le choisit dans « Suivi ».
 // Testé dans tests/tefilinDayCore.test.js. Écrans : js/app/tefilin-day.js ; rappels : js/notifications.js.
 
 (function (root, factory) {
@@ -15,9 +15,9 @@
 
     var MIN = 60000, DAY = 86400000;
     var BEFORE = [0, 30, 60, 120, 180];       // minutes avant la chkia ; 0 : pas de rappel
-    var CHOL = ['auto', 'yes', 'no'];         // 'Hol haMoed
+    var CHOL = ['no', 'yes'];                 // les met-on à 'Hol haMoed ?
 
-    function defaults() { return { on: false, before: 60, chol: 'auto', done: [] }; }
+    function defaults() { return { on: false, before: 60, chol: 'no', done: [] }; }
 
     function normalize(raw) {
         var out = defaults();
@@ -36,15 +36,11 @@
     }
     function fixedOf(date) { return CY.gregorianToFixed(date.year, date.month, date.day); }
 
-    function wearsAtCholHamoed(chol, israel, rite) {
-        return chol === 'yes' || (chol === 'auto' && rite === 'ashkenaze' && !israel);
-    }
-
     // Met-on les téfilines ce jour-là ? (`fixed` : numéro du jour, voir CalendarYearCore)
-    function isTefilinDay(fixed, israel, chol, rite) {
+    function isTefilinDay(fixed, israel, chol) {
         var f = S.contextFor(fixed, israel).flags;
         if (f.shabbat || f.yomTov) return false;
-        return !f.ch || wearsAtCholHamoed(chol, israel, rite);
+        return !f.ch || chol === 'yes';
     }
 
     function toggle(stateRaw, key) {
@@ -71,14 +67,14 @@
 
     // La journée en cours : null si l'on ne met pas les téfilines aujourd'hui.
     //  phase : 'early' (avant l'heure) | 'open' | 'over' (après la chkia) | 'unknown' (pas de lieu, ou pas de coucher du soleil).
-    function view(stateRaw, place, zmanimOpts, now, israelOpt, rite) {
+    function view(stateRaw, place, zmanimOpts, now, israelOpt) {
         var s = normalize(stateRaw);
         var date;
         if (place) date = Z.civilDateOf(place.tz, now);
         else { var d = new Date(now); date = { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() }; }
         var israel = israelFor(place, israelOpt);
         var fixed = fixedOf(date);
-        if (!isTefilinDay(fixed, israel, s.chol, rite)) return null;
+        if (!isTefilinDay(fixed, israel, s.chol)) return null;
         var z = place ? Z.zmanim(place, date.year, date.month, date.day, zmanimOpts) : null;
         var start = z ? Z.rounded(z, 'misheyakir') : null;
         var end = z ? Z.rounded(z, 'shkia') : null;
@@ -88,7 +84,7 @@
     }
 
     // Les rappels des prochains jours : [{ at, kind: 'tefilin', time }] (`time` : la chkia). Rien pour un jour déjà coché.
-    function plan(stateRaw, place, zmanimOpts, fromMs, days, israelOpt, rite) {
+    function plan(stateRaw, place, zmanimOpts, fromMs, days, israelOpt) {
         var s = normalize(stateRaw);
         if (!s.on || !s.before || !place) return [];
         var israel = israelFor(place, israelOpt);
@@ -97,7 +93,7 @@
         for (var i = 0; i <= days; i++) {
             var u = new Date(Date.UTC(today.year, today.month - 1, today.day) + i * DAY);
             var date = { year: u.getUTCFullYear(), month: u.getUTCMonth() + 1, day: u.getUTCDate() };
-            if (s.done.indexOf(iso(date)) !== -1 || !isTefilinDay(fixedOf(date), israel, s.chol, rite)) continue;
+            if (s.done.indexOf(iso(date)) !== -1 || !isTefilinDay(fixedOf(date), israel, s.chol)) continue;
             var end = Z.rounded(Z.zmanim(place, date.year, date.month, date.day, zmanimOpts), 'shkia');
             if (!Number.isFinite(end)) continue;
             var at = end - s.before * MIN;

@@ -10,19 +10,19 @@ const hebrew = (month, day) => CY.hebrewToFixed(5787, month, day);
 const on = { on: true, before: 60 };
 
 test('téfilines : ni Chabbat ni Yom Tov ; les autres jours oui', () => {
-    assert.equal(T.isTefilinDay(fixed(2026, 12, 24), false, 'auto', 'sefarade'), true);   // jeudi
-    assert.equal(T.isTefilinDay(fixed(2026, 12, 26), false, 'auto', 'sefarade'), false);  // Chabbat
-    assert.equal(T.isTefilinDay(hebrew('Nisan', 15), false, 'auto', 'sefarade'), false);  // Pessah
-    assert.equal(T.isTefilinDay(hebrew('Nisan', 16), false, 'yes', 'ashkenaze'), false);  // 2e jour, diaspora : Yom Tov
+    assert.equal(T.isTefilinDay(fixed(2026, 12, 24), false, 'no'), true);   // jeudi
+    assert.equal(T.isTefilinDay(fixed(2026, 12, 26), false, 'no'), false);  // Chabbat
+    assert.equal(T.isTefilinDay(hebrew('Nisan', 15), false, 'no'), false);  // Pessah
+    assert.equal(T.isTefilinDay(hebrew('Nisan', 16), false, 'yes'), false);  // 2e jour, diaspora : Yom Tov
 });
 
-test('téfilines : \'Hol haMoed selon le choix, sinon selon le rite et le pays', () => {
+test('téfilines : à \'Hol haMoed, par défaut on ne les met pas', () => {
     const ch = hebrew('Nisan', 18);
-    assert.equal(T.isTefilinDay(ch, false, 'auto', 'sefarade'), false);
-    assert.equal(T.isTefilinDay(ch, false, 'auto', 'ashkenaze'), true);
-    assert.equal(T.isTefilinDay(ch, true, 'auto', 'ashkenaze'), false);
-    assert.equal(T.isTefilinDay(ch, false, 'no', 'ashkenaze'), false);
-    assert.equal(T.isTefilinDay(ch, false, 'yes', 'sefarade'), true);
+    assert.equal(T.defaults().chol, 'no');
+    assert.equal(T.normalize({ chol: 'auto' }).chol, 'no');
+    assert.equal(T.isTefilinDay(ch, false, T.defaults().chol), false);
+    assert.equal(T.isTefilinDay(ch, false, 'yes'), true);
+    assert.equal(T.defaults().on, false);                            // le suivi est coupé tant qu'on ne l'active pas
 });
 
 test('téfilines : cocher, décocher, compter le mois hébraïque et le total', () => {
@@ -36,21 +36,23 @@ test('téfilines : cocher, décocher, compter le mois hébraïque et le total', 
 
 test('téfilines : la journée (avant l\'heure, à faire, après le coucher)', () => {
     const at = h => Date.parse('2026-12-24T' + h + ':00+01:00');
-    const view = h => T.view(on, paris, {}, at(h), false, 'sefarade');
+    const view = h => T.view(on, paris, {}, at(h), false);
     assert.equal(view('05:00').phase, 'early');
     assert.equal(view('12:00').phase, 'open');
     assert.equal(view('22:00').phase, 'over');
-    assert.equal(T.view(on, paris, {}, Date.parse('2026-12-26T12:00:00+01:00'), false, 'sefarade'), null);
-    assert.equal(T.view(on, null, {}, at('12:00'), false, 'sefarade').phase, 'unknown');
+    const end = view('12:00').end;                                   // à la chkia même, c'est fini
+    assert.equal(T.view(on, paris, {}, end, false).phase, 'over');
+    assert.equal(T.view(on, paris, {}, Date.parse('2026-12-26T12:00:00+01:00'), false), null);
+    assert.equal(T.view(on, null, {}, at('12:00'), false).phase, 'unknown');
 });
 
 test('téfilines : rappel avant la chkia, sauf les jours cochés et le Chabbat', () => {
     const from = Date.parse('2026-12-24T08:00:00+01:00');
-    const days = s => T.plan(s, paris, {}, from, 3, false, 'sefarade').map(x => Z.civilDateOf(paris.tz, x.at).day);
+    const days = s => T.plan(s, paris, {}, from, 3, false).map(x => Z.civilDateOf(paris.tz, x.at).day);
     assert.deepEqual(days(on), [24, 25, 27]);                       // le 26 est Chabbat
     assert.deepEqual(days(T.toggle(on, '2026-12-24')), [25, 27]);
     assert.deepEqual(days({ on: false, before: 60 }), []);
     assert.deepEqual(days({ on: true, before: 0 }), []);
-    const first = T.plan(on, paris, {}, from, 0, false, 'sefarade')[0];
+    const first = T.plan(on, paris, {}, from, 0, false)[0];
     assert.equal(first.time - first.at, 3600000);
 });

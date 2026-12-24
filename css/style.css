@@ -21281,3 +21281,8 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .tfd-main span { font-size: 13px; color: var(--muted-text); overflow-wrap: anywhere; }
 .tfd-check { flex: none; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--primary-blue); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .tfd-card.is-done .tfd-check { background: none; border: 1px solid var(--border-soft); color: var(--muted-text); }
+.tf-art.tfd-art { flex: none; width: 92px; margin: 0; }
+#tool-tefilin-body > .tf-art.tfd-art { width: 200px; margin: 6px auto 10px; }
+.tfd-gauge { display: block; height: 4px; margin-top: 4px; border-radius: 99px; background: var(--border-soft); overflow: hidden; }
+.tfd-gauge i { display: block; height: 100%; background: var(--primary-blue); }
+:root[data-theme="dark"] .tfd-gauge i { background: var(--accent-soft); }
