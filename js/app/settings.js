@@ -273,6 +273,10 @@ function langRender(body) {
         });
         b.lang = l.id;
         b.classList.add('ben-rite');
+        const flag = document.createElement('span');
+        flag.textContent = l.flag + ' ';
+        flag.setAttribute('aria-hidden', 'true');   // le nom de la langue suffit au lecteur d'écran
+        b.prepend(flag);
         row.appendChild(b);
     });
     rdGroup(body, tx('Langue'), row);
