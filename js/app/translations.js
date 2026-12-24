@@ -170,6 +170,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     if (typeof PeriodsData !== 'undefined') translateGameData('rites', PeriodsData.RITES, ['fr', 'short']);
+    if (typeof PeriodsData !== 'undefined') {
+        translateGameData('periods', PeriodsData, ['fr', 'short', 'sum', 'lead', 'src', 'sefarade', 'ashkenaze', 'habad', 'note', 'grp', 'text', 'p0', 'p1', 'p2', 'p3',
+            'hanouka', 'roshhodesh', 'mevarchim', 'chekalim', 'zakhor', 'para', 'hahodesh', 'hagadol', 'chazon', 'chouva']);
+    }
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
