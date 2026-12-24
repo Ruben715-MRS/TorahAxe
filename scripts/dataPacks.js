@@ -15,8 +15,9 @@ const PACK_BASE_URL = (process.env.TORAHAXE_PACKS_URL || 'https://torahaxe.verce
 // Commentaires du Tanakh hors Rachi et Onkelos (qui restent dans le noyau avec le texte de base).
 const TANAKH_COMMENTATORS = ['abarbanel', 'baalhaturim', 'daatzekenim', 'ibnezra', 'kliyakar', 'malbim', 'netziv', 'orhachaim', 'radak', 'ramban', 'rashbam', 'sforno'];
 
-// Fichiers qui restent TOUJOURS dans le binaire, même dans un dossier de pack : index, résumés et compteurs (petits, lus dès l'ouverture d'un écran).
-const CORE_NAME = /^(index|resume|michna-ref)\.json$|^counts-/;
+// Fichiers qui restent TOUJOURS dans le binaire, même dans un dossier de pack : index, résumés et compteurs (petits, lus dès l'ouverture d'un écran), et les titres de sugya
+// (0,7 Mo compressé : l'accueil et la recherche globale les lisent, sans avoir téléchargé le Talmud).
+const CORE_NAME = /^(index|resume|michna-ref|sugyot)\.json$|^counts-/;
 
 const PACKS = [
     { id: 'talmud', label: 'Talmud', test: rel => /^talmud\/[^/]+\.json$/.test(rel) },

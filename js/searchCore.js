@@ -13,21 +13,20 @@
 
     // Une lettre sans accent, en minuscule ; les signes qui séparent deux mots (apostrophe, trait d'union) deviennent des espaces.
     function foldChar(c) {
-        var f = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+        var f = c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
         if (/['’‑-]/.test(f)) return ' ';
         return f;
     }
     function normalize(s) {
-        var out = '';
-        String(s == null ? '' : s).split('').forEach(function (c) { out += foldChar(c); });
-        return out;
+        // Le texte entier d'un coup (même résultat que lettre par lettre, bien plus rapide : la recherche dans le Talmud simplifie plus de dix mille titres).
+        return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/['’‑-]/g, ' ');
     }
     function words(query) { return normalize(query).split(/\s+/).filter(Boolean); }
 
     // --- Les graphies voisines ---------------------------------------------------------------------------------------------------------------
     // Le même mot s'écrit de plusieurs façons en français (Hanouka, Hanukkah, Chanukah…). Chaque ligne est un groupe de graphies équivalentes, écrites
     // comme `normalize` les voit (sans accents, en minuscules). Un mot tapé qui est l'une d'elles, ou le début de l'une d'elles (on tape encore), fait
-    // aussi chercher les autres. Les noms propres de personnes ne sont pas dans la table : on les cherche tels que l'app les écrit.
+    // aussi chercher les autres. Les noms propres de personnes ne sont pas dans la table (sauf Kamtsa, écrit de deux façons) : on les cherche tels que l'app les écrit.
     var ALIASES = [
         'hanouka hanoukka hanukkah hanukah hanuka chanukah chanouka chanoukah chanuka hanouca',
         'kippour kipour kippur kipur', 'yom youm', 'roch rosh', 'hodech hodesh chodesh', 'hachana hashana hashanah',
@@ -42,7 +41,8 @@
         'techouva teshouva teshuva tchouva', 'ketoret qetoret ktoret', 'hassidout hasidout hasidut hassidut',
         'guemara gemara gemarah', 'michna mishna mishnah', 'tanakh tanach tanak', 'chaharit shaharit chacharit shacharit',
         'minha mincha minkha', 'arvit maariv', 'moussaf mussaf musaf', 'haggada haggadah aggada', 'tachlich tashlich',
-        'kapparot kaparot kapara', 'rachi rashi', 'rambam maimonide maimonides', 'esther ester', 'tichabav tishabav'
+        'kapparot kaparot kapara', 'rachi rashi', 'rambam maimonide maimonides', 'esther ester', 'tichabav tishabav',
+        'kamtsa kamtza', 'terouma teroumah', 'soukka soucca souka'
     ].map(function (g) { return g.split(' ').map(normalize).filter(Boolean); });
 
     function aliasesOf(word) {
@@ -118,6 +118,35 @@
         return parts;
     }
 
+    // --- Les titres (sujets du Talmud) : chaque mot tapé doit être un mot du titre, ou son début (« rêve » trouve « rêves », pas « trêve ») ---------------------------------
+    // Les petits mots français ne comptent pas s'il en reste d'autres, ni la marque du pluriel d'un mot long (« objets trouvés » trouve « objet trouvé »).
+    var SMALL = /^(?:l|d|le|la|les|un|une|des|de|du|et|en|a|au|aux)$/;
+    function titleKey(title) { return ' ' + normalize(title).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim() + ' '; }
+    function titleWords(query) {
+        var w = titleKey(query).trim().split(' ').filter(Boolean);
+        var big = w.filter(function (x) { return !SMALL.test(x); });
+        return (big.length ? big : w).map(function (x) { return x.length > 4 ? x.replace(/[sx]$/, '') : x; });
+    }
+    // `list` = [ { key: titleKey(titre), … } ] ; rend les éléments trouvés, dans l'ordre de la liste : ceux où les mots tapés se suivent d'abord, puis les autres.
+    // Les titres qui ont les mots entiers suffisent (« rêve » ne ramène pas « réveil ») ; à défaut, ceux dont un mot commence comme eux (on tape encore).
+    function matchTitles(list, query) {
+        var tries = variants(query).map(titleWords).filter(function (w) { return w.length && w.join('').length >= 2; });
+        var whole = [[], []], begun = [];
+        if (!tries.length) return [];
+        (list || []).forEach(function (e) {
+            var best = 0;
+            tries.forEach(function (w) {
+                if (!w.every(function (x) { return e.key.indexOf(' ' + x) !== -1; })) return;
+                best = best || 1;
+                if (!w.every(function (x) { return e.key.indexOf(' ' + x + ' ') !== -1 || e.key.indexOf(' ' + x + 's ') !== -1 || e.key.indexOf(' ' + x + 'x ') !== -1; })) return;
+                best = Math.max(best, w.length === 1 || e.key.replace(/([^ ]{4})[sx](?= )/g, '$1').indexOf(' ' + w.join(' ') + ' ') !== -1 ? 3 : 2);
+            });
+            if (best === 1) begun.push(e); else if (best) whole[3 - best].push(e);
+        });
+        var full = whole[0].concat(whole[1]);
+        return full.length ? full : begun;
+    }
+
     // Range les résultats : `parts` = [{ id, title, items }] dans l'ordre voulu ; les types vides disparaissent, chacun est coupé à `max` éléments
     // (`more` dit combien ont été laissés de côté).
     function groups(parts, max) {
@@ -126,5 +155,5 @@
         });
     }
 
-    return { normalize: normalize, words: words, variants: variants, aliasesOf: aliasesOf, searchAll: searchAll, matchEntries: matchEntries, highlight: highlight, groups: groups };
+    return { normalize: normalize, words: words, variants: variants, aliasesOf: aliasesOf, searchAll: searchAll, matchEntries: matchEntries, titleKey: titleKey, matchTitles: matchTitles, highlight: highlight, groups: groups };
 }));

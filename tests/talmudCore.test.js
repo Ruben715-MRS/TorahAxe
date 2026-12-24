@@ -547,3 +547,30 @@ test('mots hébreux des commentaires : le sens courant avant l’homographe aram
     assert.strictEqual(first('העריב'), 'le soir est venu, (le soleil) s’est couché');
     assert.ok(C.whole('אוֹרוֹ')[0].fr.some(f => f.startsWith('ils ont enseigné')), 'le sens araméen de la Guémara reste proposé');
 });
+
+test('dafSugyot : les sujets d\'un daf, sans l\'index ; une sugya venue du daf précédent s\'ouvre au début de celui-ci', () => {
+    const data = { tractates: { temurah: [
+        { from: '2a:1', to: '3a:4', title: 'A' }, { from: '3b:15', to: '4a:2', title: 'B' }, { from: '4a:3', to: '4b:13', title: 'C' }, { from: '4b:14', to: '6b:9', title: 'D' }, { from: '14a:1', to: '14b:2', title: 'E' }
+    ] } };
+    const C = require('../js/talmudCore.js');
+    assert.deepStrictEqual(C.dafSugyot(data, 'temurah', 4), [
+        { title: 'B', label: '4a', seg: 0, carried: true }, { title: 'C', label: '4a', seg: 2, carried: false }, { title: 'D', label: '4b', seg: 13, carried: false }]);
+    assert.deepStrictEqual(C.dafSugyot(data, 'temurah', 5).map(s => s.title), ['D']);
+    assert.deepStrictEqual(C.dafSugyot(data, 'inconnu', 4), []);
+    assert.deepStrictEqual(C.dafSugyot(null, 'temurah', 4), []);
+});
+
+test('sugyotAll : tous les titres livrés mènent à un amoud et à un segment qui existent, et chaque daf d\'un traité a au moins un sujet', () => {
+    const fs = require('node:fs'), path = require('node:path');
+    const C = require('../js/talmudCore.js');
+    const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'talmud', f), 'utf8'));
+    const data = read('sugyot.json'), index = read('index.json');
+    const all = C.sugyotAll(data, index);
+    assert.strictEqual(all.length, Object.values(data.tractates).reduce((n, l) => n + l.length, 0));
+    C.tractates(index).forEach(tr => {
+        const pages = read(tr.id + '.json').pages;
+        all.filter(s => s.id === tr.id).forEach(s => assert.ok(pages[C.pageOf(tr, s.label)][s.seg] !== undefined, tr.id + ' ' + s.label + ':' + (s.seg + 1)));
+        const last = parseInt(C.amoudLabel(tr.start, tr.amudim - 1), 10), first = parseInt(C.amoudLabel(tr.start, 0), 10);
+        for (let d = first; d <= last; d++) assert.ok(C.dafSugyot(data, tr.id, d).length, tr.id + ' ' + d);
+    });
+});

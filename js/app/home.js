@@ -239,7 +239,7 @@ function homeIcon(name) {
 function homeDisclosure(id, title, icon, description) {
     const details = hEl('details', 'home-disclosure');
     details.id = 'home-disclosure-' + id;
-    // Sur iPad, la place ne manque pas : l'étude du jour (et, en paysage, les jeux) s'ouvre d'elle-même, tant qu'on ne l'a pas refermée.
+    // Sur iPad, la place ne manque pas : un volet (et, en paysage, celui des jeux) s'ouvre de lui-même, tant qu'on ne l'a pas refermé.
     details.open = id in homeDisclosures ? !!homeDisclosures[id] : homeColumnsCount() >= (id === 'games' ? 3 : 2);
     const summary = hEl('summary');
     if (icon) summary.appendChild(homeIcon(icon));
@@ -1322,6 +1322,43 @@ function homeInfoCard(label, value, detail, onclick) {
     return card;
 }
 
+// Le Daf Yomi en clair : sous la référence, les sujets du daf (titres de sugya), une ligne chacun, qui ouvre le Talmud au bon passage. Trois lignes, puis « Voir les autres ».
+// Les titres arrivent après le dessin de l'accueil ; sans eux (hors connexion), la carte garde sa seule référence.
+const HOME_DAF_ROWS = 3;
+let homeDafOpen = '';          // le daf dont la liste est dépliée : elle le reste quand l'accueil se redessine
+function homeDafCard(head, id, daf) {
+    const card = hEl('div', 'home-card home-daf');
+    head.className = 'home-daf-head';
+    card.appendChild(head);
+    const list = hEl('div', 'home-daf-list');
+    card.appendChild(list);
+    const key = id + daf;
+    const fill = data => {
+        const all = TalmudCore.dafSugyot(data, id, daf);
+        const open = homeDafOpen === key || all.length <= HOME_DAF_ROWS + 1;   // pas de bouton pour une seule ligne de plus
+        list.replaceChildren(...all.slice(0, open ? all.length : HOME_DAF_ROWS).map(s => {
+            const row = hButton('home-daf-row', () => talmudOpenPassage(id, s.label, s.seg));
+            row.append(hEl('span', 'home-daf-ref', s.label), hEl('span', 'home-daf-title', s.title));
+            const chev = hEl('span', 'chev', '›');
+            chev.setAttribute('aria-hidden', 'true');
+            row.appendChild(chev);
+            return row;
+        }));
+        if (open) return;
+        const more = hButton('home-daf-more', () => {
+            homeDafOpen = key;
+            fill(data);
+            const next = list.children[HOME_DAF_ROWS];
+            if (next) next.focus();
+        });
+        more.textContent = tx('Voir les {n} autres sujets', { n: all.length - HOME_DAF_ROWS });
+        list.appendChild(more);
+    };
+    if (talmudSugyot) fill(talmudSugyot);
+    else talmudSugyotData().then(fill).catch(() => { /* la référence seule */ });
+    return card;
+}
+
 function homeHanoukaCard(lighting) {
     const { night } = lighting;
     const card = homeActionCard(
@@ -1432,22 +1469,6 @@ function homeStudyItem(card, fixed) {
     item.append(card, check);
     return item;
 }
-function homeStudyColumn(card) {
-    const heading = hEl('span', 'home-study-column-heading');
-    heading.append(card.querySelector('small'), homeIcon('etude'));
-    const bottom = hEl('span', 'home-study-column-bottom');
-    const detail = card.querySelector('em');
-    if (detail) bottom.appendChild(detail);
-    if (card.tagName === 'BUTTON') {
-        const arrow = hEl('span', 'home-study-column-arrow', '›');
-        arrow.setAttribute('aria-hidden', 'true');
-        bottom.appendChild(arrow);
-    }
-    card.prepend(heading);
-    card.appendChild(bottom);
-    return card;
-}
-
 // Même ordre que data/torah/parashot.json. Pour une lecture double, la carte
 // réutilise déjà le premier indice renvoyé par le calendrier.
 const HOME_PARASHA_ART = [
@@ -1696,17 +1717,18 @@ function homeRenderToday(content) {
         }
     }
 
-    // L'étude du jour : une entrée visible et les autres dans un volet. Les réglages
-    // continuent de choisir quelles études proposer ; aucune étude masquée n'est réintroduite.
+    // L'étude du jour : une carte par étude. Les réglages continuent de choisir quelles études proposer ; aucune étude masquée n'est réintroduite.
     const cardOn = kind => (typeof studyCardOn === 'function' ? studyCardOn(kind) : kind !== 'mitsva');
     const firstRow = [];
+    let dafCard = null;
     const daf = cardOn('daf') ? ZmanimCore.dafYomi(day.fixed) : null;
     if (daf) {
         // La carte ouvre le Talmud à l'amoud du jour (le premier du daf) ; sans Guémara ici (Chekalim, Kinnim, Midot), elle reste une simple information.
         const dafTarget = TalmudCore.dafYomiTarget(null, daf);
-        firstRow.push(homeInfoCard(tx('Daf Yomi'), translationRef(daf.masechet + ' ' + daf.daf), daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
-            dafTarget ? () => { openTool('talmud', 'screen-main'); talmudOpenAt(dafTarget.id, dafTarget.label); } : null));
-        firstRow[firstRow.length - 1].dataset.studyKind = 'daf';
+        dafCard = homeInfoCard(tx('Daf Yomi'), translationRef(daf.masechet + ' ' + daf.daf), daf.daysLeft === 0 ? t('tools.zm_daf_siyum_today') : t('tools.zm_daf_siyum', { n: daf.daysLeft }),
+            dafTarget ? () => { openTool('talmud', 'screen-main'); talmudOpenAt(dafTarget.id, dafTarget.label); } : null);
+        if (dafTarget) dafCard = homeDafCard(dafCard, dafTarget.id, daf.daf);
+        dafCard.dataset.studyKind = 'daf';
     }
     const h = day.ctx.hebrew;
     const tehilim = cardOn('tehilim') ? zmTehilimText(h, tehilimPlan()) : null;
@@ -1780,6 +1802,9 @@ function homeRenderToday(content) {
     if (chemCard) {
         study.appendChild(homeStudyItem(chemCard, day.fixed));
     }
+    if (dafCard) {
+        study.appendChild(homeStudyItem(dafCard, day.fixed));
+    }
     // Mes plans d'étude (js/app/plans.js) : une carte par plan qui a une part aujourd'hui ; ajoutées dès que les textes sont chargés.
     const hasPlans = typeof plansAll === 'function' && plansAll().length > 0;
     if (hasPlans) {
@@ -1787,15 +1812,8 @@ function homeRenderToday(content) {
         study.appendChild(plansBox);
         plansHomeCards(plansBox, day.fixed);
     }
-    const otherStudies = [...secondRow, ...firstRow];
-    if (otherStudies.length) {
-        const more = homeDisclosure('study', tx('Les autres études du jour'));
-        const list = hEl('div', 'home-study-list');
-        otherStudies.forEach(card => list.appendChild(homeStudyItem(homeStudyColumn(card), day.fixed)));
-        more.appendChild(list);
-        study.appendChild(more);
-    }
-    if (featured || mitsvaCard || chemCard || hasPlans || otherStudies.length) content.appendChild(study);
+    secondRow.forEach(card => study.appendChild(homeStudyItem(card, day.fixed)));   // la Michna Yomit
+    if (featured || mitsvaCard || chemCard || dafCard || hasPlans || secondRow.length) content.appendChild(study);
     // Profil « Femme » (js/app/first-profile.js) : un accès direct aux mitsvot des femmes.
     if (typeof profileGender === 'function' && profileGender() === 'f') {
         const wrow = hEl('div', 'home-cards');

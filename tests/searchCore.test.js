@@ -80,3 +80,29 @@ test('searchAll : réunit les graphies sans doublon, la saisie d\'abord, puis cl
     const plain = S.searchAll('hanouka', q => base[q] ? base[q].map(r => ({ id: r.id })) : [], r => r.id);
     assert.deepStrictEqual(plain.map(r => r.id), ['a', 'b']);
 });
+
+test('normalize : le texte entier donne le même résultat que lettre par lettre, et « œ » vaut « oe »', () => {
+    assert.strictEqual(S.normalize('Mauvais Œil'), 'mauvais oeil');
+    assert.deepStrictEqual(S.highlight('Le mauvais œil', 'oeil').filter(x => x.hit).map(x => x.text), ['œil']);
+});
+
+test('matchTitles : tous les mots, au début d\'un mot du titre ; les mots qui se suivent d\'abord', () => {
+    const list = ['La trêve et le pacte', 'Les rêves : un songe non interprété', 'L\'œil jaloux, puis un mauvais présage', 'Le mauvais œil et la descendance de Joseph', 'Un objet trouvé dans la rue']
+        .map(title => ({ title, key: S.titleKey(title) }));
+    const find = q => S.matchTitles(list, q).map(e => list.indexOf(e));
+    assert.deepStrictEqual(find('rêve'), [1], 'pas « trêve »');
+    assert.deepStrictEqual(find('mauvais oeil'), [3, 2]);
+    assert.deepStrictEqual(find('objets trouvés'), [4], 'le pluriel trouve le singulier');
+    assert.deepStrictEqual(find('le mauvais oeil'), [3, 2], 'les petits mots ne comptent pas');
+    assert.deepStrictEqual(find('kotel'), []);
+    assert.deepStrictEqual(find('  '), []);
+});
+
+test('matchTitles : un mot entier suffit à écarter les débuts de mot, qui ne servent que pendant la frappe', () => {
+    const list = ['Le bon rêve et son réveil', 'Le réveil de David', 'Kamtza et Bar Kamtza'].map(title => ({ title, key: S.titleKey(title) }));
+    const find = q => S.matchTitles(list, q).map(e => list.indexOf(e));
+    assert.deepStrictEqual(find('reve'), [0]);
+    assert.deepStrictEqual(find('réve'), [0]);
+    assert.deepStrictEqual(find('révei'), [0, 1]);
+    assert.deepStrictEqual(find('bar kamtsa'), [2]);
+});
