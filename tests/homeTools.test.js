@@ -80,7 +80,7 @@ test('Étude : les textes, la Bibliothèque (ses rayons), « Mon étude », puis
     assert.deepStrictEqual(order, ['Reprendre', 'Les textes', 'Bibliothèque', 'Mon étude', 'Lire les textes', 'Repères']);
     // Les textes : la Torah écrite, puis la Torah orale. Le Tikkoun (une façon de lire le Houmach) ouvre « Lire les textes ».
     assert.match(etude, /title: 'Les textes', as: 'texts', ids: \['torah', 'nakh', 'michna', 'talmud'\]/);
-    assert.match(etude, /title: 'Lire les textes', as: 'games', ids: \['torahReader', 'letters', 'firstDaf', 'lexicon', 'gemara', 'gematria'\]/);
+    assert.match(etude, /title: 'Lire les textes', as: 'games', ids: \['torahReader', 'letters', 'lexicon', 'gemara', 'firstDaf', 'gematria'\]/);
     assert.match(etude, /title: 'Bibliothèque', as: 'texts', ids: \['shelfHalakha', 'shelfMoussar', 'shelfPensee', 'shelfMidrash'\]/);
     assert.match(etude, /title: 'Mon étude', as: 'games', ids: \['plans', 'chemirat', 'tanyaToday', 'choulhan', 'saved'\]/);
 });

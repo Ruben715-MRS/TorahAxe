@@ -1,4 +1,4 @@
-// « Ma première page de Guémara » : chaque passage demandé est bien sur la page, chaque étape a ses textes, et la page embarquée est celle du Talmud.
+// « Initiation au Talmud » : chaque passage demandé est bien sur la page, chaque étape a ses textes, et la page embarquée est celle du Talmud.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');

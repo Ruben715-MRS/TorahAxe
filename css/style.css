@@ -21172,13 +21172,17 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .dedication-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-top: 8px; }
 .dedication-message { font-size: 13px; margin: 8px 0 0; min-height: 1em; }
 
-/* « Ma première page de Guémara » (js/app/first-daf.js) : la page en haut, le guide dessous ; côte à côte quand l'écran est large. L'écran ne défile pas : le guide, si besoin. */
+/* « Initiation au Talmud » (js/app/first-daf.js) : la page en haut, le guide dessous ; côte à côte quand l'écran est large. L'écran ne défile pas : le guide, si besoin. */
 #screen-first-daf { overflow: hidden; padding-bottom: 0; }
 #screen-first-daf > .header-title { margin-bottom: 8px; }
+.firstdaf-zoom { position: fixed; z-index: 60; top: calc(19px + var(--sat-fixed)); right: max(20px, calc((100vw - 760px) / 2)); display: flex; gap: 8px; }   /* en face de la flèche « Retour » */
+.firstdaf-zoom > button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--accent); font: inherit; font-size: 24px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+:root[data-theme="dark"] .firstdaf-zoom > button { color: var(--text-dark); }
+.firstdaf-zoom > button:disabled { opacity: 0.35; }
 .firstdaf-progress { flex: none; width: 100%; max-width: 760px; height: 4px; border-radius: 2px; background: var(--border-soft); overflow: hidden; }
 .firstdaf-progress > span { display: block; width: 0; height: 100%; background: var(--progress-green); transition: width 0.3s; }
 .firstdaf-body { flex: 1; min-height: 0; width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 10px; padding-top: 10px; box-sizing: border-box; }
-.firstdaf-frame { flex: 0 0 auto; position: relative; height: min(43vh, 108vw); overflow: hidden; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); direction: ltr; touch-action: manipulation; cursor: pointer; }
+.firstdaf-frame { flex: 0 0 auto; position: relative; height: min(43vh, 108vw); overflow: hidden; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); direction: ltr; touch-action: none; cursor: pointer; }   /* les gestes (écarter, glisser) sont les nôtres : js/app/first-daf.js */
 .firstdaf-sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform 0.7s ease; -webkit-user-select: none; user-select: none; }
 .firstdaf-sheet .talmud-xw { transition: opacity 0.3s; }
 .firstdaf-sheet.has-lit .talmud-xw { opacity: 0.28; }
@@ -21210,6 +21214,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 :root[data-theme="dark"] .firstdaf-dock > .btn-secondary { color: var(--text-dark); }
 @media (min-width: 900px) and (orientation: landscape) {
     #screen-first-daf .firstdaf-body, #screen-first-daf .firstdaf-progress { max-width: 1100px; }
+    .firstdaf-zoom { right: max(20px, calc((100vw - 1100px) / 2)); }
     .firstdaf-body { flex-direction: row; gap: 24px; padding-bottom: 16px; }
     .firstdaf-frame { flex: 1.3; height: auto; }
     .firstdaf-guide { font-size: 17px; }

@@ -2170,9 +2170,9 @@ window.TORAHAXE_UI = {
    "bar_avot": "Pirkei Avot"
   },
   "firstdaf": {
-   "title": "My first page of Gemara",
+   "title": "Intro to the Talmud",
    "page_title": "Berakhot {page}",
-   "card_kicker": "Guided introduction",
+   "card_kicker": "Step by step",
    "error": "The page could not be loaded.",
    "retry": "Try again",
    "start": "Start",
@@ -4113,10 +4113,10 @@ window.TORAHAXE_UI = {
   }
  },
  "phrases": {
-  "Ma première page de Guémara": "My first page of Gemara",
-  "Une initiation guidée sur la vraie page : la Michna, la Guémara, Rachi, Tossafot": "A guided introduction on the real page: the Mishnah, the Gemara, Rashi, Tosafot",
-  "guemara gemara talmud débuter débutant initiation apprendre page daf berakhot rachi tossafot michna": "gemara talmud begin beginner introduction learn page daf berakhot rashi tosafot mishnah",
-  "Le premier mot du Talmud": "The first word of the Talmud",
+  "Initiation au Talmud": "Intro to the Talmud",
+  "Une vraie page, pas à pas, de la Michna à Rachi": "A real page, step by step, from the Mishnah to Rashi",
+  "ma première page guemara gemara talmud débuter débutant initiation apprendre page daf berakhot rachi tossafot michna": "my first page gemara talmud begin beginner introduction learn page daf berakhot rashi tosafot mishnah",
+  "À partir de quand ?": "From when?",
   "Aujourd'hui": "Today",
   "Étude": "Study",
   "Explorer": "Explore",

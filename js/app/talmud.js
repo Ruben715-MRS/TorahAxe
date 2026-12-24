@@ -788,7 +788,7 @@ function talmudDafPlanLines(tr, book, page, layout) {
 }
 
 // La feuille d'un plan, ligne par ligne : { sheet, fit (resserre les lignes à la largeur affichée), words (les mots de chaque flux, dans l'ordre du plan) }.
-// Sert aussi à « Ma première page de Guémara » (js/app/first-daf.js).
+// Sert aussi à « Initiation au Talmud » (js/app/first-daf.js).
 function talmudDafSheet(layout, lines) {
     const sheet = talmudNode('div', 'talmud-xpage');
     const pageH = TalmudCore.dafHeight(layout);   // même blanc en bas qu'en haut

@@ -1,5 +1,5 @@
 // =========================================================================
-// === TORAHAXE — « MA PREMIÈRE PAGE DE GUÉMARA » : LES ÉTAPES ET LES PASSAGES (pur, sans DOM, testé) ===
+// === TORAHAXE — « INITIATION AU TALMUD » : LES ÉTAPES ET LES PASSAGES (pur, sans DOM, testé) ===
 // =========================================================================
 // Une initiation guidée sur la vraie page de Vilna, Berakhot 2a puis 2b : on touche la Michna, la Guémara, Rachi, Tossafot, puis on lit une question et sa réponse.
 // Ici : la suite des étapes et le calcul des passages. L'écran est js/app/first-daf.js ; les textes sont dans ui/fr.json (« firstdaf », clé = l'étape) ; la page,

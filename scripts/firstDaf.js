@@ -1,4 +1,4 @@
-// « Ma première page de Guémara » (js/firstDafCore.js, js/app/first-daf.js) : les deux premières pages de Berakhot (2a, 2b) avec Rachi, Tossafot et leur plan,
+// « Initiation au Talmud » (js/firstDafCore.js, js/app/first-daf.js) : les deux premières pages de Berakhot (2a, 2b) avec Rachi, Tossafot et leur plan,
 // réunies dans un petit fichier qui reste dans l'application : l'initiation s'ouvre sans télécharger tout le Talmud.
 // À relancer si data/talmud/berakhot.json, ses commentaires ou les plans 2a et 2b changent (tests/firstDaf.test.js le signale) : node scripts/firstDaf.js
 const fs = require('fs');

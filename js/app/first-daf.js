@@ -1,5 +1,5 @@
 // =========================================================================
-// === « MA PREMIÈRE PAGE DE GUÉMARA » : L'INITIATION GUIDÉE ===
+// === « INITIATION AU TALMUD » : L'INITIATION GUIDÉE ===
 // =========================================================================
 // La vraie page (Berakhot 2a, puis 2b), dessinée comme dans le lecteur du Talmud (talmudDafSheet, js/app/talmud.js), et un guide dessous. La page s'approche du passage
 // qu'on lit ; on y touche ce que le guide demande. Les étapes : js/firstDafCore.js ; les textes : ui/fr.json (« firstdaf »).
@@ -7,6 +7,9 @@
 const FIRSTDAF_KEY = 'torahaxe_first_daf_v1';
 const FIRSTDAF_ZOOM = 3.2;       // la page ne s'approche pas davantage
 let firstDafData = null;         // data/premiere-page.json
+const FIRSTDAF_ZOOM_MAX = 6;     // à la main, on peut aller plus près
+let firstDafView = null;         // ce que le lecteur a choisi lui-même : { k, x, y } ; null : la page suit l'étape
+let firstDafShown = null;        // ce que la page montre : { k, x, y }
 let firstDafReturn = 'screen-main';
 let firstDafStep = 0;
 let firstDafSolved = false;      // l'étape « touchez » ou la question est réussie (ou montrée)
@@ -70,6 +73,15 @@ function firstDafPage(i) {
     return page;
 }
 
+// Jamais de vide au bord de la page.
+function firstDafKeep(size, room, at) { return size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, at)); }
+// Ce qu'il faut pour montrer ces mots, et eux seuls, dans le cadre W × H (la page, à l'échelle 1, fait w × h).
+function firstDafFit(list, pad, W, H, w, h) {
+    const x0 = Math.min(...list.map(b => b.x0)) - pad, x1 = Math.max(...list.map(b => b.x1)) + pad, y0 = Math.min(...list.map(b => b.y0)) - pad, y1 = Math.max(...list.map(b => b.y1)) + pad;
+    const k = Math.max(1, Math.min(FIRSTDAF_ZOOM, W / (x1 - x0), H / (y1 - y0)));
+    return { k: k, x: firstDafKeep(w * k, W, W / 2 - k * (x0 + x1) / 2), y: firstDafKeep(h * k, H, H / 2 - k * (y0 + y1) / 2) };
+}
+
 // La page à la taille du cadre, puis approchée du passage de l'étape.
 function firstDafCamera(animate) {
     const frame = document.getElementById('firstdaf-frame');
@@ -86,18 +98,65 @@ function firstDafCamera(animate) {
         page.boxes = {};
         ['G', 'R', 'T'].forEach(s => { page.boxes[s] = page.words[s].map(el => { const r = el.getBoundingClientRect(); return { x0: r.left - base.left, x1: r.right - base.left, y0: r.top - base.top, y1: r.bottom - base.top }; }); });
     }
-    // Sans passage à montrer de près : toute la page, sans ses marges blanches.
-    const r = step.view && FirstDafCore.range(page.tokens, step.view), pad = r ? 10 : 6;
-    const list = r ? page.boxes[r.s].slice(r.from, r.to) : [].concat(page.boxes.G, page.boxes.R, page.boxes.T);
-    const x0 = Math.min(...list.map(b => b.x0)) - pad, x1 = Math.max(...list.map(b => b.x1)) + pad, y0 = Math.min(...list.map(b => b.y0)) - pad, y1 = Math.max(...list.map(b => b.y1)) + pad;
-    const k = Math.max(1, Math.min(FIRSTDAF_ZOOM, W / (x1 - x0), H / (y1 - y0)));
-    const keep = (size, room, at) => (size <= room ? (room - size) / 2 : Math.min(0, Math.max(room - size, at)));   // jamais de vide au bord de la page
-    const x = keep(w * k, W, W / 2 - k * (x0 + x1) / 2);
-    const y = keep(h * k, H, H / 2 - k * (y0 + y1) / 2);
+    const all = firstDafFit([].concat(page.boxes.G, page.boxes.R, page.boxes.T), 6, W, H, w, h);
+    const r = step.view && FirstDafCore.range(page.tokens, step.view);
+    const auto = r ? firstDafFit(page.boxes[r.s].slice(r.from, r.to), 10, W, H, w, h) : all;
+    if (firstDafView) {     // le lecteur a agrandi ou déplacé la page lui-même
+        const k = Math.min(FIRSTDAF_ZOOM_MAX, firstDafView.k);
+        firstDafView = k <= all.k ? Object.assign({}, all) : { k: k, x: firstDafKeep(w * k, W, firstDafView.x), y: firstDafKeep(h * k, H, firstDafView.y) };
+    }
+    const { k, x, y } = firstDafShown = firstDafView || auto;
+    document.getElementById('firstdaf-zoom-out').disabled = k <= all.k + 0.001;
+    document.getElementById('firstdaf-zoom-in').disabled = k >= FIRSTDAF_ZOOM_MAX - 0.001;
     if (animate) void sheet.offsetWidth;
     sheet.style.transition = animate ? '' : 'none';
     sheet.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
 }
+
+// Agrandit `by` fois autour d'un point du cadre (par défaut son centre).
+function firstDafZoomBy(by, at) {
+    if (!firstDafShown) return;
+    const frame = document.getElementById('firstdaf-frame'), from = firstDafShown;
+    const px = at ? at.x : frame.clientWidth / 2, py = at ? at.y : frame.clientHeight / 2;
+    const k = Math.min(FIRSTDAF_ZOOM_MAX, from.k * by), f = k / from.k;
+    firstDafView = { k: k, x: px - (px - from.x) * f, y: py - (py - from.y) * f };
+    firstDafCamera(!at);
+}
+
+// Un doigt déplace la page, deux doigts l'agrandissent ; un toucher sans mouvement reste une réponse. À la souris : glisser, et Ctrl + molette (ou pincer le pavé).
+const firstDafFingers = new Map();
+let firstDafMoved = false, firstDafDown = null;
+function firstDafPoint(ev) {
+    const b = document.getElementById('firstdaf-frame').getBoundingClientRect();
+    return { x: ev.clientX - b.left, y: ev.clientY - b.top };
+}
+function firstDafPointerDown(ev) {
+    if (!firstDafFingers.size) { firstDafMoved = false; firstDafDown = firstDafPoint(ev); }
+    firstDafFingers.set(ev.pointerId, firstDafPoint(ev));
+    if (firstDafFingers.size > 1) firstDafMoved = true;
+}
+function firstDafPointerMove(ev) {
+    const old = firstDafFingers.get(ev.pointerId), now = firstDafPoint(ev);
+    if (!old || !firstDafShown) return;
+    if (ev.pointerType === 'mouse' && !ev.buttons) { firstDafPointerEnd(ev); return; }      // bouton relâché hors du cadre
+    if (!firstDafMoved) {
+        if (Math.hypot(now.x - firstDafDown.x, now.y - firstDafDown.y) < 8) return;      // un doigt qui tremble n'est pas un glissement
+        firstDafMoved = true;
+    }
+    ev.currentTarget.setPointerCapture(ev.pointerId);
+    const other = [...firstDafFingers].find(e => e[0] !== ev.pointerId);
+    firstDafFingers.set(ev.pointerId, now);
+    if (!other) {
+        firstDafView = { k: firstDafShown.k, x: firstDafShown.x + now.x - old.x, y: firstDafShown.y + now.y - old.y };
+        firstDafCamera(false);
+        return;
+    }
+    const o = other[1], apart = (a, b) => Math.max(20, Math.hypot(a.x - b.x, a.y - b.y));
+    const from = firstDafShown, k = Math.min(FIRSTDAF_ZOOM_MAX, from.k * apart(now, o) / apart(old, o)), f = k / from.k;
+    firstDafView = { k: k, x: (now.x + o.x) / 2 - ((old.x + o.x) / 2 - from.x) * f, y: (now.y + o.y) / 2 - ((old.y + o.y) / 2 - from.y) * f };
+    firstDafCamera(false);
+}
+function firstDafPointerEnd(ev) { firstDafFingers.delete(ev.pointerId); }
 
 // Éclaire un passage (le reste de la page pâlit) ; sans passage, toute la page est claire.
 function firstDafLight(place) {
@@ -120,7 +179,7 @@ function firstDafWordAt(ev) {
     return best;
 }
 function firstDafTouch(ev) {
-    if (!firstDafData) return;
+    if (!firstDafData || firstDafMoved) return;
     const step = FirstDafCore.STEPS[firstDafStep];
     if (step.kind !== 'touch' || firstDafSolved) return;
     const at = firstDafWordAt(ev);
@@ -134,6 +193,7 @@ function firstDafTouch(ev) {
 
 function firstDafSolve(found) {
     firstDafSolved = true;
+    if (!found) { firstDafView = null; firstDafCamera(true); }     // « Montrez-moi » : la page revient sur le passage
     firstDafLight(FirstDafCore.STEPS[firstDafStep].target);
     firstDafGuide(found);
 }
@@ -145,6 +205,7 @@ function firstDafGo(n) {
 function firstDafShow() {
     const step = FirstDafCore.STEPS[firstDafStep];
     firstDafSolved = false;
+    firstDafView = null;
     firstDafSave(step.kind === 'end' ? { step: firstDafStep, done: true } : { step: firstDafStep });
     const frame = document.getElementById('firstdaf-frame'), sheet = firstDafPage(step.page).sheet;
     const turned = sheet.parentNode !== frame;
@@ -249,6 +310,11 @@ function firstDafInit() {
     firstDafReady = true;
     const frame = document.getElementById('firstdaf-frame');
     frame.addEventListener('click', firstDafTouch);
+    frame.addEventListener('pointerdown', firstDafPointerDown);
+    frame.addEventListener('pointermove', firstDafPointerMove);
+    // Pas « lostpointercapture » : il arrive aussi quand le cadre reprend au mot touché un doigt toujours posé.
+    ['pointerup', 'pointercancel'].forEach(type => frame.addEventListener(type, firstDafPointerEnd));
+    frame.addEventListener('wheel', ev => { if (ev.ctrlKey) { ev.preventDefault(); firstDafZoomBy(Math.exp(-ev.deltaY / 100), firstDafPoint(ev)); } }, { passive: false });
     document.getElementById('firstdaf-guide').addEventListener('scroll', firstDafMore, { passive: true });
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => { firstDafCamera(false); firstDafMore(); }).observe(frame);
     // Les polices de la page arrivent à la demande : les lignes sont resserrées et les mots remesurés une fois qu'elles sont là.

@@ -1225,9 +1225,9 @@
     "share": "🧭 HistoriAxe — Expédition · {theme}\n{row}\n🏆 {score} points · ❤️ {lives}\n\nJoue sur HistoriAxe !"
   },
   "firstdaf": {
-    "title": "Ma première page de Guémara",
+    "title": "Initiation au Talmud",
     "page_title": "Berakhot {page}",
-    "card_kicker": "Initiation guidée",
+    "card_kicker": "Pas à pas",
     "error": "La page n'a pas pu être chargée.",
     "retry": "Réessayer",
     "start": "Commencer",
