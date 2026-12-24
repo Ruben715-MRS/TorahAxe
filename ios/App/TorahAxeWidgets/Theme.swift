@@ -51,8 +51,14 @@ extension View {
     // `appearance` : le choix de Réglages › Apparence des widgets (auto, light ou dark) ; nil ou inconnu = auto.
     // Sur l'écran verrouillé, iOS recolore le contenu à partir de sa luminosité : on force donc la palette
     // sombre (texte clair), quel que soit le mode du système ou le choix de l'utilisateur.
-    @ViewBuilder
+    // Dans une autre langue que le français, les durées écrites par iOS (« 2 h 14 min ») suivent la langue de l'app.
     func axeContainerBackground(for family: WidgetFamily, appearance: String?) -> some View {
+        axeBackground(for: family, appearance: appearance)
+            .transformEnvironment(\.locale) { if AxeLanguage.isEnglish { $0 = Locale(identifier: "en_US") } }
+    }
+
+    @ViewBuilder
+    private func axeBackground(for family: WidgetFamily, appearance: String?) -> some View {
         switch family {
         case .accessoryInline, .accessoryCircular, .accessoryRectangular:
             containerBackground(for: .widget) { Color.clear }

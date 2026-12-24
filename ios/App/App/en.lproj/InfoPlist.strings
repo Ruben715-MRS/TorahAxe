@@ -1,0 +1,5 @@
+/* Demandes d'autorisation d'iOS, dans la langue du téléphone. Mises en service par scripts/ios_langues.js (docs/langues.md). */
+"NSCalendarsFullAccessUsageDescription" = "TorahAxe adds the festivals, fasts, Shabbat and dates you choose to a “TorahAxe” calendar in your Calendar app. Only that calendar is read or changed; nothing is sent from your device.";
+"NSCalendarsUsageDescription" = "TorahAxe adds the festivals, fasts, Shabbat and dates you choose to a “TorahAxe” calendar in your Calendar app. Only that calendar is read or changed; nothing is sent from your device.";
+"NSCameraUsageDescription" = "The camera serves as a mirror to help you place your tefillin correctly and to read the QR code of a backup. The image stays on your phone: nothing is saved or sent.";
+"NSLocationWhenInUseUsageDescription" = "Your location is used to calculate the times (Zmanim) where you are and the direction of Jerusalem. It stays on your device.";

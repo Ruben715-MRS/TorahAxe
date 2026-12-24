@@ -20,7 +20,7 @@ struct PrayerActivityWidget: Widget {
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     HStack {
-                        Text("Fin à \(context.attributes.deadlineLabel)").font(.caption)
+                        Text(axe("Fin à \(context.attributes.deadlineLabel)", "Ends at \(context.attributes.deadlineLabel)")).font(.caption)
                         Spacer()
                         finishButton(context.attributes, stale: context.isStale)
                     }
@@ -42,7 +42,7 @@ struct PrayerActivityWidget: Widget {
 @MainActor
 private func finishButton(_ attributes: PrayerActivityAttributes, stale: Bool) -> some View {
     Button(intent: FinishPrayerIntent(prayerID: attributes.prayerID)) {
-        Label(stale ? "Fermer" : "Terminé", systemImage: stale ? "xmark" : "checkmark")
+        Label(stale ? axe("Fermer", "Close") : axe("Terminé", "Done"), systemImage: stale ? "xmark" : "checkmark")
             .font(.caption2.weight(.medium))
             .foregroundStyle(Color.white.opacity(0.8))
             .padding(.horizontal, 9)
@@ -53,7 +53,7 @@ private func finishButton(_ attributes: PrayerActivityAttributes, stale: Bool) -
             .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(stale ? "Fermer l’activité" : "Prière terminée")
+    .accessibilityLabel(stale ? axe("Fermer l’activité", "Close the activity") : axe("Prière terminée", "Prayer finished"))
 }
 
 private struct PrayerActivityCard: View {
@@ -65,14 +65,14 @@ private struct PrayerActivityCard: View {
                 Text("TorahAxe").font(.caption.weight(.semibold))
                 Spacer()
                 if context.isStale {
-                    Text("Horaire dépassé").font(.caption2)
+                    Text(axe("Horaire dépassé", "Time passed")).font(.caption2)
                 }
                 finishButton(context.attributes, stale: context.isStale)
             }
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(context.attributes.name).font(.headline)
-                    Text("Fin à \(context.attributes.deadlineLabel)").font(.subheadline)
+                    Text(axe("Fin à \(context.attributes.deadlineLabel)", "Ends at \(context.attributes.deadlineLabel)")).font(.subheadline)
                 }
                 Spacer(minLength: 8)
                 PrayerActivityTimer(context: context)

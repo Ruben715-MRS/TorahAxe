@@ -61,9 +61,11 @@
     };
     var TACHANUN = { yes: 'Avec Tahanoun', morning: 'Tahanoun le matin', no: 'Sans Tahanoun' };
 
-    // Les textes par défaut (français), remplacés champ par champ par ceux de l'appelant.
+    // Les textes par défaut (français), remplacés champ par champ par ceux de l'appelant. `tr` traduit un libellé écrit dans ce fichier, `ref` une référence (« Exode 23:1 »,
+    // « Temoura 4 »), `locale` écrit les dates : dans une autre langue que le français, l'appelant les donne (js/app/widgets.js).
     function defaultText() {
         return {
+            locale: 'fr-FR', tr: function (s) { return s; }, ref: function (s) { return s; },
             month: function (year, id) { return FR_MONTHS[HC.monthLabelId(year, id)] || FR_MONTHS[id] || id; },
             feast: function (id) { return id; },
             roshChodesh: "Roch ‘Hodech",
@@ -203,8 +205,8 @@
     }
 
     // « vendredi 20 novembre »
-    function civilLabel(civil) {
-        return new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })
+    function civilLabel(civil, text) {
+        return new Intl.DateTimeFormat(text ? text.locale : 'fr-FR', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' })
             .format(new Date(Date.UTC(civil.year, civil.month - 1, civil.day, 12)));
     }
 
@@ -218,7 +220,7 @@
     function studyOf(fixed, input, text) {
         var out = {};
         var daf = Z.dafYomi(fixed);
-        if (daf) out.daf = { text: daf.masechet + ' ' + daf.daf, he: daf.he + ' ' + HC.hebrewNumeral(daf.daf), sub: text.dafSiyum(daf.daysLeft) };
+        if (daf) out.daf = { text: (text.ref || String)(daf.masechet + ' ' + daf.daf), he: daf.he + ' ' + HC.hebrewNumeral(daf.daf), sub: text.dafSiyum(daf.daysLeft) };
         var h = HC.hebrewFromFixed(fixed);
         var week = input.tehilimPlan === 'week';   // le découpage choisi dans l'écran Téhilim : par mois (défaut) ou par semaine
         var r = Z.tehilimPart(h, week ? 'week' : 'month');
@@ -235,11 +237,13 @@
 
     // Ce que le widget « Citation du jour » montre d'une citation de data/citations.json : { fr, auteur, ref, resume }.
     // `ref` : la première source, sans le nom de l'auteur quand elle commence par lui (« Rabbi X, Titre » : l'auteur est déjà écrit).
-    function quoteItem(c) {
+    // Les guillemets de la parole sont ajoutés par le widget : ceux qu'elle contient déjà passent d'un cran (“ ” en français, ‘ ’ quand `locale` est une autre langue).
+    function quoteItem(c, locale) {
         if (!c || typeof c.fr !== 'string' || !c.fr) return null;
         var ref = c.sources && c.sources[0] && typeof c.sources[0].ref === 'string' ? c.sources[0].ref : '';
         if (c.auteur && ref.indexOf(c.auteur + ', ') === 0) ref = ref.slice(c.auteur.length + 2);
-        return { fr: c.fr.replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D'), auteur: c.auteur || '', ref: ref, resume: c.fidelite === 'resume' };
+        var fr = locale && locale !== 'fr-FR' ? c.fr.replace(/\u201C/g, '\u2018').replace(/\u201D/g, '\u2019') : c.fr.replace(/«\s*/g, '\u201C').replace(/\s*»/g, '\u201D');
+        return { fr: fr, auteur: c.auteur || '', ref: ref, resume: c.fidelite === 'resume' };
     }
 
     // Le nom d'un jour saint : la fête en cours, ou « Chabbat » et sa paracha.
@@ -268,7 +272,7 @@
             var holyToday = today.flags.shabbat || today.flags.yomTov, holyNext = next.flags.shabbat || next.flags.yomTov;
             if (holyNext && !holyToday) {
                 var candles = Z.rounded(zOf(i), 'candles');
-                current = { start: candles, startTime: candles === null ? null : Z.formatTime(candles, tz, 'fr'), startDay: civilLabel(civilOfFixed(fixed)),
+                current = { start: candles, startTime: candles === null ? null : Z.formatTime(candles, tz, 'fr'), startDay: civilLabel(civilOfFixed(fixed), text),
                     names: [], parasha: null, haftara: null, shabbat: false, yomTov: false };
             }
             if (holyToday && current) {
@@ -286,7 +290,7 @@
                 out.push({
                     name: current.names.join(' · '), kind: current.yomTov ? (current.shabbat ? 'both' : 'yomtov') : 'shabbat',
                     start: current.start, startTime: current.startTime, startDay: current.startDay,
-                    end: havdalah, endTime: havdalah === null ? null : Z.formatTime(havdalah, tz, 'fr'), endDay: civilLabel(civilOfFixed(fixed)),
+                    end: havdalah, endTime: havdalah === null ? null : Z.formatTime(havdalah, tz, 'fr'), endDay: civilLabel(civilOfFixed(fixed), text),
                     parasha: current.parasha, haftara: current.haftara
                 });
                 current = null;
@@ -302,13 +306,14 @@
     //  - Arvit : de la sortie des étoiles à 'Hatsot laïla ; après-coup jusqu'à l'aube suivante.
     // Les heures sont celles de l'écran Zmanim (arrondies, avec les opinions choisies). `zOf(i)` : les horaires du jour civil firstFixed + i ;
     // on part de i = 0 (la veille) : l'Arvit d'hier soir peut durer jusqu'à ce matin.
-    function tefilotOf(zOf, days, tz) {
+    function tefilotOf(zOf, days, tz, text) {
         var out = [];
-        function point(ms, label) { return ms === null || ms === undefined ? null : { at: ms, label: label, time: Z.formatTime(ms, tz, 'fr') }; }
+        var tr = (text || defaultText()).tr;
+        function point(ms, label) { return ms === null || ms === undefined ? null : { at: ms, label: tr(label), time: Z.formatTime(ms, tz, 'fr') }; }
         function add(key, name, start, end, endLabel, late) {
             if (start === null || start === undefined || end === null || end === undefined || end <= start) return;
             out.push({
-                key: key, name: name, start: start, startTime: Z.formatTime(start, tz, 'fr'), end: end, endLabel: endLabel, endTime: Z.formatTime(end, tz, 'fr'),
+                key: key, name: tr(name), start: start, startTime: Z.formatTime(start, tz, 'fr'), end: end, endLabel: tr(endLabel), endTime: Z.formatTime(end, tz, 'fr'),
                 late: late ? { end: late.at, label: late.label, time: late.time } : null
             });
         }
@@ -324,12 +329,12 @@
 
     // --- Lot 3 ----------------------------------------------------------------------------------------------------------------------------
     // L'Omer : le soir où l'on compte le premier jour (la veille du 16 Nissan), vu du jour `todayFixed`. Pendant le compte, le prochain.
-    function omerStart(todayFixed) {
+    function omerStart(todayFixed, text) {
         var h = HC.hebrewFromFixed(todayFixed);
         var first = HC.hebrewToGregorian(h.year, 'Nisan', 16).fixed;
         if (first + 48 < todayFixed) first = HC.hebrewToGregorian(h.year + 1, 'Nisan', 16).fixed;
         var eve = civilOfFixed(first - 1);
-        return { day: dayKeyOf(eve), label: civilLabel(eve) };
+        return { day: dayKeyOf(eve), label: civilLabel(eve, text) };
     }
 
     // Les prochaines fêtes (de la Torah et rabbiniques) et les jeûnes, à partir du jour `todayFixed` : [{ name, kind, day, label, ongoing }].
@@ -345,13 +350,13 @@
         return list.slice(0, count || 5).map(function (f) {
             var ongoing = f.fixed <= todayFixed;
             var c = civilOfFixed(f.fixed);
-            return { name: text.feast(ongoing ? HC.feastNameId(f.id, todayFixed, israel) : f.id), kind: f.kind, day: dayKeyOf(c), label: civilLabel(c), ongoing: ongoing };
+            return { name: text.feast(ongoing ? HC.feastNameId(f.id, todayFixed, israel) : f.id), kind: f.kind, day: dayKeyOf(c), label: civilLabel(c, text), ongoing: ongoing };
         });
     }
 
     // La fenêtre de Birkat haLévana du mois (ou du suivant si elle est passée), comme l'écran Zmanim (zmLevanaInfo) : du premier au dernier
     // soir, avec les instants où elle s'ouvre (sortie des étoiles du premier soir) et se ferme (fin de la fenêtre). null sans lieu.
-    function levanaOf(place, todayFixed, opts) {
+    function levanaOf(place, todayFixed, opts, text) {
         if (!place) return null;
         var h = HC.hebrewFromFixed(todayFixed);
         var months = HC.monthsOf(h.year);
@@ -368,8 +373,8 @@
             var z = Z.zmanim(place, ev.first.year, ev.first.month, ev.first.day, opts || {});
             var open = Z.rounded(z, 'tzeit');
             return {
-                firstDay: dayKeyOf(ev.first), firstLabel: civilLabel(ev.first),
-                lastDay: dayKeyOf(ev.last), lastLabel: civilLabel(ev.last),
+                firstDay: dayKeyOf(ev.first), firstLabel: civilLabel(ev.first, text),
+                lastDay: dayKeyOf(ev.last), lastLabel: civilLabel(ev.last, text),
                 start: open === null ? win.start : Math.max(open, win.start), end: win.end
             };
         }
@@ -384,7 +389,7 @@
             var h = HC.hebrewFromFixed(f);
             Z.hilloulotFor(entries, h).forEach(function (e) {
                 var c = civilOfFixed(f);
-                out.push({ fr: e.fr, he: e.he, bio: e.bio || '', hebrew: h.day + ' ' + text.month(h.year, h.month), day: dayKeyOf(c), label: civilLabel(c) });
+                out.push({ fr: e.fr, he: e.he, bio: e.bio || '', hebrew: h.day + ' ' + text.month(h.year, h.month), day: dayKeyOf(c), label: civilLabel(c, text) });
             });
         }
         return out.slice(0, count || 6);
@@ -398,7 +403,7 @@
             var c = civilOfFixed(o.fixed);
             return {
                 name: o.item.name, type: o.item.type, kind: text.dateShort(o.item.type), years: text.dateYears(o.item, o.years),
-                hebrew: o.hebrew.day + ' ' + text.month(o.hebrew.year, o.hebrew.month), day: dayKeyOf(c), label: civilLabel(c)
+                hebrew: o.hebrew.day + ' ' + text.month(o.hebrew.year, o.hebrew.month), day: dayKeyOf(c), label: civilLabel(c, text)
             };
         });
     }
@@ -410,7 +415,7 @@
     //   days     : le nombre de jours à préparer (30 par défaut) ;
     //   deviceTz : le fuseau de l'appareil, pour les jours sans lieu ;
     //   parashot : la liste des parachiot de data/torah/parashot.json ({ fr, he }) ;
-    //   text     : { month(year, id), feast(id), tachanun: { yes, morning, no }, today, tomorrow, inDays }, chaque champ facultatif ;
+    //   text     : { month(year, id), feast(id), tachanun: { yes, morning, no }, today, tomorrow, inDays, locale, tr, ref… }, chaque champ facultatif (defaultText) ;
     //   zmanimLabels : { clé: libellé } facultatif ;
     //   mishnaOf, mitsvaOf : (fixed) → { text, sub } ou null, pour l'étude du jour ;
     //   haftaraOf : (civil, israel) → texte de la haftara du Chabbat (civil : { year, month, day }), facultatif ;
@@ -453,8 +458,8 @@
             if (i >= 1 && i <= days) {
                 var nextCivil = civilOfFixed(firstFixed + i + 1);
                 civilDays.push({ day: dayKeyOf(civil), start: midnight, end: Z.localToUtc(tz, nextCivil.year, nextCivil.month, nextCivil.day, 0),
-                    label: civilLabel(civil), study: studyOf(firstFixed + i, input, text),
-                    quote: input.quoteOf ? quoteItem(input.quoteOf(firstFixed + i, HC.hebrewFromFixed(firstFixed + i))) : null });
+                    label: civilLabel(civil, text), study: studyOf(firstFixed + i, input, text),
+                    quote: input.quoteOf ? quoteItem(input.quoteOf(firstFixed + i, HC.hebrewFromFixed(firstFixed + i)), text.locale) : null });
             }
             if (!place) { bounds.push({ fixed: firstFixed + i, start: midnight }); continue; }
             var z = zOf(i);
@@ -471,7 +476,7 @@
                 if (item.fastOnly && !fastDay) return;
                 var ms = Z.rounded(z, item.key === 'fastEnd' && tishaBav ? 'fastEndAv' : item.key);
                 if (ms === null || ms === undefined) return;
-                zmanim.push({ key: item.key, label: labels[item.key] || item.label, short: item.short, at: ms, time: Z.formatTime(ms, tz, 'fr'), day: dayKeyOf(civil) });
+                zmanim.push({ key: item.key, label: labels[item.key] || text.tr(item.label), short: text.tr(item.short), at: ms, time: Z.formatTime(ms, tz, 'fr'), day: dayKeyOf(civil) });
             });
         }
         for (var j = 0; j + 1 < bounds.length; j++) {
@@ -491,11 +496,11 @@
             lockFasts: lockFasts,
             zmanim: zmanim.filter(function (e) { return e.at > nowMs - DAY_MS; }),
             days: civilDays,
-            tefilot: place ? tefilotOf(zOf, days, tz).filter(function (t) { return (t.late ? t.late.end : t.end) > nowMs; }) : [],
+            tefilot: place ? tefilotOf(zOf, days, tz, text).filter(function (t) { return (t.late ? t.late.end : t.end) > nowMs; }) : [],
             holy: place ? holyPeriods(firstFixed, days, israel, zOf, tz, input, text).filter(function (h) { return h.end === null || h.end > nowMs; }) : [],
-            omerStart: omerStart(firstFixed + 1),
+            omerStart: omerStart(firstFixed + 1, text),
             feasts: upcomingFeasts(firstFixed + 1, israel, text, 6),
-            levana: levanaOf(place, firstFixed + 1, input.opts),
+            levana: levanaOf(place, firstFixed + 1, input.opts, text),
             hilloulotNext: upcomingHilloulot(input.hilloulot, firstFixed + 1, text, 6),
             dates: upcomingDates(input.dates, firstFixed + 1, input.rite, text, 8)
         };

@@ -144,6 +144,11 @@ function recitsListBack() {
     showScreen(recitsListReturn, 'back');
 }
 
+// Dans une autre langue, l'écran prévient : les récits ne sont écrits qu'en français. Rien en français.
+function recitsFrenchOnly(box) {
+    if (UI_LANG !== LanguageCore.BASE) box.appendChild(recitEl('p', 'tool-small', tx('Les récits ne sont disponibles qu’en français pour l’instant.')));
+}
+
 function renderRecitsList() {
     const box = document.getElementById('recits-list');
     if (!box) return;
@@ -153,6 +158,7 @@ function renderRecitsList() {
             box.appendChild(recitEl('p', 'tool-small', t('recits.empty')));
             return;
         }
+        recitsFrenchOnly(box);
         const states = recitsAllStates();
         RecitsCore.byChronology(list).forEach(entry => {
             box.appendChild(recitCard(entry, states[entry.id] || {}));
@@ -219,7 +225,7 @@ function renderRecitsHomeCard(container) {
         text.appendChild(recitEl('span', 'recits-home-title', pick.status === 'relire' ? t('recits.home_all') : entry.titre));
         text.appendChild(recitEl('span', 'recits-home-meta', pick.status === 'relire'
             ? t('recits.home_all_sub', { count: list.length })
-            : entry.sousTitre + ' · ' + recitMinutesLabel(entry)));
+            : (UI_LANG === LanguageCore.BASE ? entry.sousTitre : tx('En français seulement')) + ' · ' + recitMinutesLabel(entry)));
         if (pick.status === 'reprendre') {
             const bar = recitEl('span', 'recits-home-bar');
             const fill = recitEl('span', 'recits-home-bar-fill');
@@ -298,6 +304,7 @@ function renderRecitChapter(scrollRatio) {
         head.appendChild(recitEl('p', 'recit-subtitle', recit.sousTitre));
         const meta = [t('recits.reading_time', { min: RecitsCore.readingMinutes(recit) }), recit.auteur];
         head.appendChild(recitEl('p', 'recit-meta', meta.join(' · ')));
+        recitsFrenchOnly(head);
         article.appendChild(head);
     }
     article.appendChild(recitEl('h2', 'recit-chapter-title', ch.titre));

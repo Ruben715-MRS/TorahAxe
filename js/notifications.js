@@ -114,7 +114,7 @@
     function setAndroidAlarms(wake) {
         var w = deps.wakePlugin ? deps.wakePlugin() : null;
         if (!w) return Promise.resolve();
-        return w.set({ alarms: wake.alarms.map(function (a) { return { at: a.at, seconds: wake.seconds, sound: a.sound }; }) }).catch(function () {});
+        return w.set({ alarms: wake.alarms.map(function (a) { return { at: a.at, seconds: wake.seconds, sound: a.sound }; }), title: deps.tr('wake.native_title'), text: deps.tr('wake.native_text') }).catch(function () {});
     }
 
     // « Essayer la sonnerie », dans `seconds` secondes : le temps de verrouiller le téléphone. Une seule sonnerie ; `sound` : le fichier de l'air, sans extension.

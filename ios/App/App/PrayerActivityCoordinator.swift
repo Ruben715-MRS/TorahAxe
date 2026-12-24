@@ -123,7 +123,7 @@ final class PrayerActivityCoordinator {
             let id = old.prayerID
             if activity.activityState == .dismissed || activity.activityState == .ended { continue }
             guard let next = desired[id], hidden[id] == nil, !retained.contains(id),
-                  next.start == old.start, next.deadline == old.deadline, next.deadlineLabel == old.deadlineLabel,
+                  next.name == old.name, next.start == old.start, next.deadline == old.deadline, next.deadlineLabel == old.deadlineLabel,
                   next.countdownStart == old.countdownStart else {
                 await activity.end(nil, dismissalPolicy: .immediate)
                 if hidden[id] == nil && !retained.contains(id) { known.removeValue(forKey: id) }
@@ -151,7 +151,7 @@ final class PrayerActivityCoordinator {
                 do {
                     let current = Date()
                     if attributes.countdownStart > current {
-                        let alert = AlertConfiguration(title: "\(attributes.name)", body: "Fin à \(attributes.deadlineLabel)", sound: .default)
+                        let alert = AlertConfiguration(title: "\(attributes.name)", body: "\(axe("Fin à \(attributes.deadlineLabel)", "Ends at \(attributes.deadlineLabel)"))", sound: .default)
                         _ = try Activity<PrayerActivityAttributes>.request(attributes: attributes,
                             content: content(for: attributes, at: attributes.countdownStart), pushType: nil,
                             style: .standard, alertConfiguration: alert, start: attributes.countdownStart)

@@ -14,8 +14,8 @@ struct TefilaWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider(prayerThresholds: true)) { entry in
             TefilaView(entry: entry)
         }
-        .configurationDisplayName("Fin de la téfila")
-        .description("Le temps qui reste pour Chaharit, Minha ou Arvit, d'après les horaires de votre lieu.")
+        .configurationDisplayName(axe("Fin de la téfila", "End of Prayer Time"))
+        .description(axe("Le temps qui reste pour Chaharit, Minha ou Arvit, d'après les horaires de votre lieu.", "The time left for Shacharit, Mincha or Arvit, based on the times for your location."))
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -33,14 +33,14 @@ struct TefilaDisplay {
     init(_ phase: TodayFile.TefilaPhase) {
         switch phase {
         case .inTime(let t):
-            name = t.name; caption = t.endLabel; prefix = "Reste"; time = t.endTime
+            name = t.name; caption = t.endLabel; prefix = axe("Reste", "Time left"); time = t.endTime
             from = t.startDate; until = t.endDate; late = false
         case .late(let t):
             let l = t.late
-            name = t.name; caption = "Après-coup · jusqu'à \(l?.label ?? t.endLabel)"; prefix = "Reste"; time = l?.time ?? t.endTime
+            name = t.name; caption = axe("Après-coup · jusqu'à \(l?.label ?? t.endLabel)", "After the fact · until \(l?.label ?? t.endLabel)"); prefix = axe("Reste", "Time left"); time = l?.time ?? t.endTime
             from = t.endDate; until = l?.endDate ?? t.endDate; late = true
         case .waiting(let t):
-            name = t.name; caption = "Début \(t.ofName)"; prefix = "Dans"; time = t.startTime
+            name = t.name; caption = axe("Début", "Start") + " \(t.ofName)"; prefix = axe("Dans", "In"); time = t.startTime
             from = t.startDate.addingTimeInterval(-1800); until = t.startDate; late = false
         }
     }
@@ -52,9 +52,9 @@ struct TefilaDisplay {
     // Pour la galerie des widgets et les aperçus : Chaharit, à deux heures de la fin.
     static let sample: TefilaDisplay = {
         let now = Date()
-        let t = TodayFile.Tefila(key: "shacharit", name: "Chaharit", start: now.addingTimeInterval(-3 * 3600).timeIntervalSince1970 * 1000,
+        let t = TodayFile.Tefila(key: "shacharit", name: axe("Chaharit", "Shacharit"), start: now.addingTimeInterval(-3 * 3600).timeIntervalSince1970 * 1000,
                                  startTime: "07:08", end: now.addingTimeInterval(2 * 3600 + 14 * 60).timeIntervalSince1970 * 1000,
-                                 endLabel: "Fin de la Téfila", endTime: "10:47", late: nil)
+                                 endLabel: axe("Fin de la Téfila", "End of Tefillah"), endTime: "10:47", late: nil)
         return TefilaDisplay(.inTime(t))
     }()
 }
@@ -100,9 +100,9 @@ struct TefilaView: View {
     }
 
     private static let samplePrayer = TodayFile.Tefila(
-        key: "shacharit", name: "Chaharit", start: Date().addingTimeInterval(-3600).timeIntervalSince1970 * 1000,
+        key: "shacharit", name: axe("Chaharit", "Shacharit"), start: Date().addingTimeInterval(-3600).timeIntervalSince1970 * 1000,
         startTime: "07:08", end: Date().addingTimeInterval(45 * 60).timeIntervalSince1970 * 1000,
-        endLabel: "Fin de la Téfila", endTime: "11:00", late: nil)
+        endLabel: axe("Fin de la Téfila", "End of Tefillah"), endTime: "11:00", late: nil)
 
     @ViewBuilder
     private var noPlace: some View {
@@ -113,7 +113,7 @@ struct TefilaView: View {
                 Image(systemName: "location.slash")
             }
         case .accessoryRectangular, .accessoryInline:
-            Text("Choisissez un lieu dans les Zmanim de TorahAxe.").font(.caption).lineLimit(3)
+            Text(axe("Choisissez un lieu dans les Zmanim de TorahAxe.", "Choose a location in TorahAxe's Zmanim.")).font(.caption).lineLimit(3)
         default:
             PlaceNeededView()
         }
@@ -135,7 +135,7 @@ struct TefilaPriorityRectangular: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 3) {
                 // Le délai est ici, et non à côté de l'heure : sur un grand iPhone, l'heure prend à elle seule les deux tiers de la largeur.
-                (waiting ? Text("\(prayer.name) dans ") + Text(prayer.startDate, style: .relative) : Text("Fin \(prayer.ofName)"))
+                (waiting ? Text(prayer.name + axe(" dans ", " in ")) + Text(prayer.startDate, style: .relative) : Text(axe("Fin", "End") + " \(prayer.ofName)"))
                     .font(.caption.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
                 Spacer(minLength: 0)
                 if counting { Text(prayer.endTime).font(.caption.weight(.semibold).monospacedDigit()) }
@@ -162,11 +162,11 @@ struct TefilaPriorityRectangular: View {
             .widgetAccentable()
             HStack(spacing: 3) {
                 if waiting {
-                    Text("Fin")
+                    Text(axe("Fin", "End"))
                     Spacer(minLength: 0)
                     Text(prayer.endTime)
                 } else if let following {
-                    Text("Puis fin \(following.ofName)")
+                    Text(axe("Puis fin", "Then end") + " \(following.ofName)")
                     Spacer(minLength: 0)
                     Text(following.endTime)
                 }
@@ -249,7 +249,7 @@ struct TefilaSmall: View {
             }
             .progressViewStyle(.linear)
             .tint(d.tint)
-            Text("à \(d.time)")
+            Text(axe("à", "at") + " \(d.time)")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(Color.axeInk.opacity(0.75))
         }

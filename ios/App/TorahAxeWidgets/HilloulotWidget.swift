@@ -10,8 +10,8 @@ struct HilloulotWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             HilloulotView(entry: entry)
         }
-        .configurationDisplayName("Hilloulot")
-        .description("Les tsadikim dont c'est aujourd'hui la hilloula, ou les prochains.")
+        .configurationDisplayName(axe("Hilloulot", "Yahrzeits"))
+        .description(axe("Les tsadikim dont c'est aujourd'hui la hilloula, ou les prochains.", "The tzaddikim whose yahrzeit (hillula) is today, or the next ones."))
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -21,7 +21,7 @@ private struct NextHilloula: Identifiable {
     let item: TodayFile.Hilloula
     let days: Int
 
-    var when: String { days == 0 ? "aujourd'hui" : (days == 1 ? "demain" : "dans \(days) jours") }
+    var when: String { days == 0 ? axe("aujourd'hui", "today") : (days == 1 ? axe("demain", "tomorrow") : axe("dans \(days) jours", "in \(days) days")) }
 }
 
 struct HilloulotView: View {
@@ -52,7 +52,7 @@ struct HilloulotView: View {
             TodayMessageView(state: entry.state, family: family)
         } else {
             VStack(alignment: .leading, spacing: 4) {
-                Text(today.isEmpty ? "Prochaine hilloula" : "Hilloula aujourd'hui")
+                Text(today.isEmpty ? axe("Prochaine hilloula", "Next yahrzeit") : axe("Hilloula aujourd'hui", "Yahrzeit today"))
                     .font(.caption2.weight(.semibold))
                     .textCase(.uppercase)
                     .axeGold()
@@ -71,12 +71,12 @@ struct HilloulotView: View {
                             .foregroundStyle(Color.axeInk.opacity(0.75))
                             .lineLimit(2)
                         if today.count > 1 {
-                            Text("Et aussi : " + today.dropFirst().map(\.fr).joined(separator: ", "))
+                            Text(axe("Et aussi : ", "Also: ") + today.dropFirst().map(\.fr).joined(separator: ", "))
                                 .font(.caption2)
                                 .foregroundStyle(Color.axeInk.opacity(0.65))
                                 .lineLimit(1)
                         } else if let next = upcoming.first {
-                            Text("Ensuite : \(next.item.fr), \(next.item.hebrew)")
+                            Text(axe("Ensuite : \(next.item.fr), \(next.item.hebrew)", "Next: \(next.item.fr), \(next.item.hebrew)"))
                                 .font(.caption2)
                                 .foregroundStyle(Color.axeInk.opacity(0.65))
                                 .lineLimit(1)
@@ -99,7 +99,7 @@ struct HilloulotView: View {
                             .lineLimit(2)
                     }
                 } else {
-                    Text("Ouvrez TorahAxe pour mettre à jour.").font(.footnote)
+                    Text(axe("Ouvrez TorahAxe pour mettre à jour.", "Open TorahAxe to update.")).font(.footnote)
                 }
                 Spacer(minLength: 0)
             }

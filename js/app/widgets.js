@@ -9,6 +9,7 @@
 // Toucher un widget ouvre l'app sur un lien torahaxe://widget/<écran>. Le lien est reçu par l'app native (SceneDelegate), qui le garde et
 // prévient la page (événement « axewidgetroute ») ; la page le reprend avec WidgetBridge.takeRoute(). Le même lien arrive aussi par le plugin
 // App (appUrlOpen) : on prend le premier des deux, et l'écran ne s'ouvre qu'une fois.
+// La langue de l'application est jointe aux données (`lang`) : les textes écrits dans les widgets eux-mêmes la suivent (axe(…), PrayerActivityAttributes.swift).
 // Écrans : today (l'accueil), zmanim, shabbat (les Zmanim, vue Chabbat), daf, tehilim, mishna, mitsva (l'étude du jour), omer (le compte),
 // dates (les dates personnelles), calendar (le calendrier hébraïque), quote (la fiche de la citation du jour).
 // Sur le web (PWA), il n'y a pas de widget : tout ce fichier est sans effet.
@@ -46,8 +47,9 @@ function widgetLoadData() {
     }));
     if (!widgetHaftarot) jobs.push(widgetFetchJson('data/torah/haftarot.json').then(d => { widgetHaftarot = d; }));
     // hilloulot.json (dates vérifiées), complété des maîtres du fichier des tombeaux qui ont un jour et un mois précis (js/kevarimCore.js).
-    if (!widgetHilloulot) jobs.push(Promise.all([widgetFetchJson('data/hilloulot/hilloulot.json'), widgetFetchJson('data/kevarim/kevarim.json')]).then(([d, k]) => {
+    if (!widgetHilloulot) jobs.push(Promise.all([widgetFetchJson('data/hilloulot/hilloulot.json'), widgetFetchJson('data/kevarim/kevarim.json'), translationFetch('kevarim/names.json')]).then(([d, k, names]) => {
         const base = d && Array.isArray(d.entries) ? d.entries : null;
+        if (names && k) (k.entries || []).forEach(e => { if (names[e.id]) [e.fr, e.bio] = names[e.id]; });   // comme l'écran Tombeaux (js/app/kevarim.js)
         const extra = k && Array.isArray(k.entries) && typeof KevarimCore !== 'undefined' ? KevarimCore.hilloulot(k.entries) : [];
         widgetHilloulot = base ? base.concat(extra) : (extra.length ? extra : null);
     }));
@@ -241,13 +243,13 @@ function widgetMitsvaOf(fixed) {
     const c = items[0];
     const others = items.length - 1;
     const more = others > 0 ? ' · ' + (others === 1 ? t('study.mitsva_more_one') : t('study.mitsva_more_many', { n: others })) : '';
-    return { text: c.text, sub: t(c.kind === 'pos' ? 'study.mitsva_pos' : 'study.mitsva_neg', { n: c.n }) + ' · ' + c.ref + more };
+    return { text: c.text, sub: t(c.kind === 'pos' ? 'study.mitsva_pos' : 'study.mitsva_neg', { n: c.n }) + ' · ' + translationRef(c.ref) + more };
 }
 
 function widgetMishnaOf(fixed) {
     if (typeof MishnaYomiCore === 'undefined') return null;
     const my = MishnaYomiCore.forFixed(fixed);
-    return my ? { text: MishnaYomiCore.label(my), sub: t('mishnayomi.card_sub_short', { n: my.daysLeft }) } : null;
+    return my ? { text: translationRef(MishnaYomiCore.label(my)), sub: t('mishnayomi.card_sub_short', { n: my.daysLeft }) } : null;
 }
 
 // La haftara d'un Chabbat (rite séfarade quand il diffère), comme l'écran Zmanim.
@@ -256,13 +258,14 @@ function widgetHaftaraOf(civil, israel) {
     const date = new Date(civil.year, civil.month - 1, civil.day);
     const sab = HaftarotCore.sabbathInfo(TorahCore.parashaForDate(null, date, israel), widgetHaftarot, date);
     const refs = sab && sab.haftara ? (sab.haftara.s || sab.haftara.a) : null;
-    return refs && refs.length ? HaftarotCore.refsLabel(refs) : null;
+    return refs && refs.length ? translationRef(HaftarotCore.refsLabel(refs)) : null;
 }
 
 // Le nom d'un livre du Rambam : son nom français, ou le mot entre parenthèses quand il y en a un (« Déot », « Techouva »), plus court. L'article est gardé : « Le vol », « Les rois et les guerres ».
+function widgetBookName(part) { return ((uiPack() || {}).names || {})[part.fr] || part.fr; }
 function widgetRambamName(part) {
-    const m = part.fr.match(/\(([^)]+)\)/);
-    return m ? m[1] : part.fr;
+    const name = widgetBookName(part), m = name.match(/\(([^)]+)\)/);
+    return m ? m[1] : name;
 }
 
 // Les 3 chapitres du jour : [{ part, name, from, to }] (les quatre premiers jours du cycle valent une partie entière : from et to nuls), ou null.
@@ -308,7 +311,7 @@ function widgetCyclesOf(fixed, israel) {
         if (widgetTanya && typeof SefarimCore !== 'undefined' && typeof sefHebrewDate === 'function') {
             const lesson = SefarimCore.tanyaLesson(widgetTanya.daily, sefHebrewDate(fixed));
             const part = lesson ? widgetTanya.book.parts[lesson.from.part] : null;
-            if (part) text = part.fr + (part.unit ? ' · ' + part.unit + ' ' + (lesson.from.chapter + 1) : '');
+            if (part) text = widgetBookName(part) + (part.unit ? ' · ' + tx(part.unit) + ' ' + (lesson.from.chapter + 1) : '');
         }
         out.tanya = { text: text, sub: t('widgets.tanya_sub', { day: ty.day, length: ty.length }) };
     }
@@ -318,7 +321,7 @@ function widgetCyclesOf(fixed, israel) {
         if (names.length) out.houmach = { text: names.join(' – '), sub: h.extra.left > 0 ? t(h.extra.left === 1 ? 'cycles.left_one' : 'cycles.left_many', { n: h.extra.left }) : t('widgets.houmach_last') };
     }
     const chem = typeof chemTodayLesson === 'function' ? chemTodayLesson(fixed) : null;
-    if (chem) out.chemirat = { text: chem.day.titre, sub: t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }) };
+    if (chem) out.chemirat = { text: tx(chem.day.titre), sub: t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }) };
     return out;
 }
 
@@ -344,6 +347,8 @@ function widgetBuild() {
         dates: typeof datesStore === 'function' ? datesStore().items : [],
         rite: typeof riteGet === 'function' ? riteGet() : 'sefarade',
         text: {
+            locale: uiLocale(), tr: s => tx(s), ref: s => translationRef(s),
+            today: tx('Aujourd\'hui'), tomorrow: tx('Demain'), inDays: tx('Dans {n} jours'), shabbat: tx('Chabbat'),
             month: (year, id) => t('tools.hcal_month_' + HC.monthLabelId(year, id)),
             feast: id => t('tools.hcal_f_' + id + '_name'),
             roshChodesh: t('tools.hcal_roch_hodesh'),
@@ -371,7 +376,7 @@ function widgetsRefresh() {
             const plugin = widgetPlugin();
             if (!plugin) return;
             try {
-                plugin.setData({ json: JSON.stringify(widgetBuild()) }).catch(() => { /* App Group absent : rien à faire */ });
+                plugin.setData({ json: JSON.stringify(widgetBuild()), lang: UI_LANG }).catch(() => { /* App Group absent : rien à faire */ });
             } catch (e) { /* un calcul impossible ne doit jamais gêner l'app */ }
         });
     }, 300);

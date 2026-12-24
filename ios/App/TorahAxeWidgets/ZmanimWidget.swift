@@ -10,8 +10,8 @@ struct ZmanimWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             ZmanimWidgetView(entry: entry)
         }
-        .configurationDisplayName("Zmanim du jour")
-        .description("Tous les horaires du jour pour votre lieu, le prochain mis en avant.")
+        .configurationDisplayName(axe("Zmanim du jour", "Today's Zmanim"))
+        .description(axe("Tous les horaires du jour pour votre lieu, le prochain mis en avant.", "All of today's times for your location, with the next one highlighted."))
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }
@@ -121,7 +121,7 @@ struct PlaceNeededView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("TorahAxe").font(.caption.weight(.semibold)).axeGold()
-            Text("Choisissez votre lieu dans les Zmanim de TorahAxe pour afficher les horaires.")
+            Text(axe("Choisissez votre lieu dans les Zmanim de TorahAxe pour afficher les horaires.", "Choose your location in TorahAxe's Zmanim to show the times."))
                 .font(.footnote)
                 .foregroundStyle(Color.axeInk)
         }

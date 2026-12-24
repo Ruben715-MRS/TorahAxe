@@ -10,8 +10,8 @@ struct TodayWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             TodayWidgetView(entry: entry)
         }
-        .configurationDisplayName("Aujourd'hui")
-        .description("La date hébraïque, la paracha, Tahanoun, le prochain horaire et le compte de l'Omer.")
+        .configurationDisplayName(axe("Aujourd'hui", "Today"))
+        .description(axe("La date hébraïque, la paracha, Tahanoun, le prochain horaire et le compte de l'Omer.", "The Hebrew date, the parashah, Tachanun, the next zman and the Omer count."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryRectangular])
     }
 }
@@ -45,7 +45,7 @@ struct TodayWidgetView: View {
 private func headline(_ period: TodayFile.Period) -> String {
     if let p = period.parasha { return p }
     if let f = period.feast, f.ongoing { return f.name }
-    return period.weekday == 6 ? "Chabbat" : ""
+    return period.weekday == 6 ? axe("Chabbat", "Shabbat") : ""
 }
 
 // --- Petit ----------------------------------------------------------------------------------------------------------------------------------
@@ -67,7 +67,7 @@ struct TodaySmallView: View {
                 .foregroundStyle(Color.axeInk.opacity(0.75))
                 .lineLimit(1)
             if let n = period.omer, n > 0 {
-                Text("Omer : jour \(n)")
+                Text(axe("Omer : jour \(n)", "Omer: day \(n)"))
                     .font(.caption2.weight(.semibold))
                     .axeGold()
                     .lineLimit(1)
@@ -81,7 +81,7 @@ struct TodaySmallView: View {
                 Text(z.time)
                     .font(.title2.weight(.semibold).monospacedDigit())
             } else if !entry.hasPlace {
-                Text("Choisissez un lieu dans les Zmanim pour les horaires.")
+                Text(axe("Choisissez un lieu dans les Zmanim pour les horaires.", "Choose a location in Zmanim to see the times."))
                     .font(.caption2)
                     .foregroundStyle(Color.axeInk.opacity(0.75))
                     .lineLimit(3)
@@ -118,7 +118,7 @@ struct TodayMediumView: View {
                     .foregroundStyle(Color.axeInk.opacity(0.75))
                     .lineLimit(1)
                 if let n = period.omer, n > 0 {
-                    Text(period.omerText ?? "Omer : jour \(n)")
+                    Text(period.omerText ?? axe("Omer : jour \(n)", "Omer: day \(n)"))
                         .font(.caption.weight(.semibold))
                         .axeGold()
                         .lineLimit(1)
@@ -144,7 +144,7 @@ struct TodayMediumView: View {
                             .lineLimit(1)
                     }
                     if entry.next.isEmpty {
-                        Text(entry.hasPlace ? "Plus d'horaire préparé : ouvrez TorahAxe." : "Choisissez un lieu dans les Zmanim pour les horaires.")
+                        Text(entry.hasPlace ? axe("Plus d'horaire préparé : ouvrez TorahAxe.", "No more times prepared: open TorahAxe.") : axe("Choisissez un lieu dans les Zmanim pour les horaires.", "Choose a location in Zmanim to see the times."))
                             .font(.caption2)
                             .foregroundStyle(Color.axeInk.opacity(0.75))
                     }
@@ -211,13 +211,13 @@ struct TodayMessageView: View {
     let family: WidgetFamily
 
     private var text: String {
-        state == .stale ? "Ouvrez TorahAxe pour mettre à jour." : "Ouvrez TorahAxe une fois pour afficher le jour."
+        state == .stale ? axe("Ouvrez TorahAxe pour mettre à jour.", "Open TorahAxe to update.") : axe("Ouvrez TorahAxe une fois pour afficher le jour.", "Open TorahAxe once to show the day.")
     }
 
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text("TorahAxe : ouvrez l'app")
+            Text(axe("TorahAxe : ouvrez l'app", "TorahAxe: open the app"))
         case .accessoryRectangular, .accessoryCircular:
             Text(text).font(.caption).lineLimit(3)
         default:

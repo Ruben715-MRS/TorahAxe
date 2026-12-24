@@ -11,8 +11,8 @@ struct UpcomingWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             UpcomingView(entry: entry)
         }
-        .configurationDisplayName("À venir")
-        .description("Les prochaines fêtes et les jeûnes, et Birkat haLévana.")
+        .configurationDisplayName(axe("À venir", "Coming Up"))
+        .description(axe("Les prochaines fêtes et les jeûnes, et Birkat haLévana.", "The next festivals and fasts, and Birkat HaLevanah."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
@@ -23,8 +23,8 @@ private struct FeastRow: Identifiable {
     let days: Int
 
     var when: String {
-        if days <= 0 { return "en ce moment" }
-        return days == 1 ? "demain" : "dans \(days) j"
+        if days <= 0 { return axe("en ce moment", "now") }
+        return days == 1 ? axe("demain", "tomorrow") : axe("dans \(days) j", "in \(days) d")
     }
 }
 
@@ -47,8 +47,8 @@ struct UpcomingView: View {
         guard let l = entry.file?.levana else { return nil }
         let now = entry.date.timeIntervalSince1970 * 1000
         if now > l.end { return nil }
-        if now >= l.start { return "Jusqu'au soir du \(l.lastLabel)" }
-        return "Du soir du \(l.firstLabel) au \(l.lastLabel)"
+        if now >= l.start { return axe("Jusqu'au soir du \(l.lastLabel)", "Until the evening of \(l.lastLabel)") }
+        return axe("Du soir du \(l.firstLabel) au \(l.lastLabel)", "From the evening of \(l.firstLabel) to \(l.lastLabel)")
     }
 
     var body: some View {
@@ -68,7 +68,7 @@ struct UpcomingView: View {
             case .systemMedium:
                 HStack(alignment: .top, spacing: 14) {
                     VStack(alignment: .leading, spacing: 5) {
-                        heading("À venir")
+                        heading(axe("À venir", "Coming up"))
                         ForEach(feasts.prefix(3)) { f in
                             HStack(alignment: .firstTextBaseline, spacing: 6) {
                                 Image(systemName: f.item.kind == "fast" ? "moon.zzz" : "star.fill")
@@ -89,7 +89,7 @@ struct UpcomingView: View {
                     .frame(maxWidth: .infinity, alignment: .topLeading)
                     if let l = levanaText {
                         VStack(alignment: .leading, spacing: 4) {
-                            heading("Birkat haLévana")
+                            heading(axe("Birkat haLévana", "Birkat HaLevanah"))
                             Image(systemName: "moon.stars.fill")
                                 .font(.title3)
                                 .axeGold()
@@ -106,7 +106,7 @@ struct UpcomingView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             default:
                 VStack(alignment: .leading, spacing: 2) {
-                    heading("À venir")
+                    heading(axe("À venir", "Coming up"))
                     if let f = feasts.first {
                         Text(f.item.name)
                             .font(.headline)
@@ -116,7 +116,7 @@ struct UpcomingView: View {
                             .font(f.days > 1 ? Font.system(size: 30, weight: .bold, design: .rounded).monospacedDigit() : Font.callout.weight(.bold))
                             .axeGold()
                         if f.days > 1 {
-                            Text("jours · \(f.item.label)")
+                            Text(axe("jours · \(f.item.label)", "days · \(f.item.label)"))
                                 .font(.caption2)
                                 .foregroundStyle(Color.axeInk.opacity(0.7))
                                 .lineLimit(1)
@@ -170,15 +170,15 @@ private struct LockEventsRectangular: View {
         if let fast = currentFast, fast.id == event.id { return fast.countdown(at: entry.date) }
         let now = entry.date.timeIntervalSince1970 * 1000
         if event.days == 0, let fast = entry.file?.lockFasts?.first(where: { $0.id == event.id && $0.dayStart > now && $0.dayStart - now < 26 * 3_600_000 }) {
-            if !fast.isVisible(at: entry.date) { return "Demain" }
+            if !fast.isVisible(at: entry.date) { return axe("Demain", "Tomorrow") }
         }
         return event.countdown
     }
 
     private var tahanoun: String? {
         guard let period = entry.period else { return nil }
-        if period.tachanun == "no" { return "Sans Tahanoun" }
-        if period.tachanun == "morning", period.weekday != 5 { return "Sans Tahanoun à Minha" }
+        if period.tachanun == "no" { return axe("Sans Tahanoun", "No Tachanun") }
+        if period.tachanun == "morning", period.weekday != 5 { return axe("Sans Tahanoun à Minha", "No Tachanun at Mincha") }
         return nil
     }
 

@@ -52,6 +52,15 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Un nouvel aliment ou un texte modifié sans anglais fait échouer `tests/englishContents.test.js`.
 - Halakha pratique retrouve une note du Siddour par son titre français ; `hlSame` (`js/app/halakha.js`) la reconnaît sous son titre traduit.
 
+## Widgets et textes natifs
+
+- Les widgets de l'iPhone et les activités en direct suivent la langue choisie **dans TorahAxe**. Leurs données (dates, fêtes, étude, prières) sont préparées en anglais par `js/app/widgets.js` ; les textes écrits en Swift s'écrivent `axe("Terminé", "Done")` (`ios/App/App/PrayerActivityAttributes.swift`).
+- Les noms des widgets dans la galerie de l'iPhone suivent aussi cette langue, mais iOS peut garder les anciens un moment après un changement.
+- Le réveil de Chabbat d'Android : l'app donne au code Java le texte de la notification (`wake.native_title`, `wake.native_text`).
+- Les demandes d'autorisation d'iOS (calendrier, caméra, position) sont écrites par iOS dans la langue **du téléphone** : `ios/App/App/fr.lproj` et `en.lproj/InfoPlist.strings`. Ces fichiers ne sont pas encore déclarés dans le projet Xcode, car un iPhone en anglais les montrerait déjà au public. À l'ouverture de l'anglais (`ready: true`), lancer `node scripts/ios_langues.js` (`tests/iosLangues.test.js` le rappelle).
+- Android écrit lui-même ses demandes d'autorisation, et TorahAxe n'a pas de widget Android.
+- Récits : en français seulement, l'écran le dit en anglais.
+
 ## Les jeux
 
 - `ui/en-jeux.js`, lu seulement en anglais :

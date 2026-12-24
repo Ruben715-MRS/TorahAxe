@@ -1774,7 +1774,7 @@ function homeRenderToday(content) {
     const chem = cardOn('chemirat') && typeof chemTodayLesson === 'function' ? chemTodayLesson(day.fixed) : null;
     let chemCard = null;
     if (chem) {
-        chemCard = homeInfoCard(t('chemirat.card_label'), chem.day.titre, t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }),
+        chemCard = homeInfoCard(t('chemirat.card_label'), tx(chem.day.titre), t('chemirat.position', { n: chem.position.day, total: chem.total, cycle: chem.position.cycle }),
             () => openTool('chemirat', 'screen-main'));
         chemCard.classList.add('home-card-compact', 'home-chemirat-open');
         chemCard.dataset.studyKind = 'chemirat';

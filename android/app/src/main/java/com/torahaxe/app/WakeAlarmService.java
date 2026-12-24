@@ -107,12 +107,12 @@ public class WakeAlarmService extends Service {
 
     private Notification notification() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL, "Réveil de Chabbat", NotificationManager.IMPORTANCE_LOW));
+            getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL, WakeAlarmStore.title(this), NotificationManager.IMPORTANCE_LOW));
         }
         return new NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_torahaxe)
-            .setContentTitle("Réveil de Chabbat")
-            .setContentText("La sonnerie s'arrête toute seule.")
+            .setContentTitle(WakeAlarmStore.title(this))
+            .setContentText(WakeAlarmStore.text(this))
             .setOngoing(true)
             .build();
     }

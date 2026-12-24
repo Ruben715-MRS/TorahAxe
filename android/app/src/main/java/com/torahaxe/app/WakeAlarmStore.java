@@ -34,6 +34,19 @@ final class WakeAlarmStore {
         return armAll(c);
     }
 
+    // Les textes de la notification : gardés ici, car la sonnerie part sans que l'app soit ouverte. En français tant que l'app ne les a pas donnés.
+    static void setTexts(Context c, String title, String text) {
+        if (title != null && text != null) prefs(c).edit().putString("title", title).putString("text", text).commit();
+    }
+
+    static String title(Context c) {
+        return prefs(c).getString("title", "Réveil de Chabbat");
+    }
+
+    static String text(Context c) {
+        return prefs(c).getString("text", "La sonnerie s'arrête toute seule.");
+    }
+
     static boolean armAll(Context c) {
         AlarmManager manager = c.getSystemService(AlarmManager.class);
         for (int i = 0; i < MAX; i++) manager.cancel(ring(c, REQUEST_BASE + i, 0, null));

@@ -11,8 +11,8 @@ struct StudyWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             StudyWidgetView(entry: entry)
         }
-        .configurationDisplayName("Étude du jour")
-        .description("Daf Yomi, Téhilim, Michna Yomit, Mitsva du jour, Rambam et Houmach ; en grand, aussi Tanya et 'Hafets 'Haïm. Chaque ligne ouvre son texte.")
+        .configurationDisplayName(axe("Étude du jour", "Daily Study"))
+        .description(axe("Daf Yomi, Téhilim, Michna Yomit, Mitsva du jour, Rambam et Houmach ; en grand, aussi Tanya et 'Hafets 'Haïm. Chaque ligne ouvre son texte.", "Daf Yomi, Tehillim, Mishnah Yomit, mitzvah of the day, Rambam and Chumash; in large, also Tanya and Chofetz Chaim. Each line opens its text."))
         .supportedFamilies([.systemMedium, .systemLarge])
     }
 }
@@ -32,14 +32,14 @@ struct StudyWidgetView: View {
         let cards = entry.studyCards
         var out: [StudyLine] = []
         if let daf = study.daf, cards?.daf ?? true { out.append(StudyLine(id: "daf", title: "Daf Yomi", item: daf)) }
-        if let t = study.tehilim, cards?.tehilim ?? true { out.append(StudyLine(id: "tehilim", title: "Téhilim", item: t)) }
-        if let m = study.mishna, cards?.mishna ?? true { out.append(StudyLine(id: "mishna", title: "Michna Yomit", item: m)) }
-        if let m = study.mitsva, cards?.mitsva ?? false { out.append(StudyLine(id: "mitsva", title: "Mitsva du jour", item: m)) }
+        if let t = study.tehilim, cards?.tehilim ?? true { out.append(StudyLine(id: "tehilim", title: axe("Téhilim", "Tehillim"), item: t)) }
+        if let m = study.mishna, cards?.mishna ?? true { out.append(StudyLine(id: "mishna", title: axe("Michna Yomit", "Mishnah Yomit"), item: m)) }
+        if let m = study.mitsva, cards?.mitsva ?? false { out.append(StudyLine(id: "mitsva", title: axe("Mitsva du jour", "Daily mitzvah"), item: m)) }
         // Les cycles d'étude communs et la loi du jour : le moyen format garde les quatre premières cartes, puis le Rambam et le Houmach.
         if let r = study.rambam { out.append(StudyLine(id: "rambam", title: "Rambam", item: r)) }
         if let y = study.tanya { out.append(StudyLine(id: "tanya", title: "Tanya", item: y)) }
-        if let h = study.houmach { out.append(StudyLine(id: "houmach", title: "Houmach", item: h)) }
-        if let c = study.chemirat, cards?.chemirat ?? true { out.append(StudyLine(id: "chemirat", title: "'Hafets 'Haïm", item: c)) }
+        if let h = study.houmach { out.append(StudyLine(id: "houmach", title: axe("Houmach", "Chumash"), item: h)) }
+        if let c = study.chemirat, cards?.chemirat ?? true { out.append(StudyLine(id: "chemirat", title: axe("'Hafets 'Haïm", "Chofetz Chaim"), item: c)) }
         if family == .systemLarge { return out }
         let base = out.filter { !["rambam", "tanya", "houmach", "chemirat"].contains($0.id) }
         let cycles = out.filter { ["rambam", "houmach"].contains($0.id) }
@@ -61,7 +61,7 @@ struct StudyWidgetView: View {
             let dense = large && lines.count > 5   // huit lignes : on resserre pour que la dernière ne soit pas coupée
             VStack(alignment: .leading, spacing: dense ? 5 : (large ? 10 : 3)) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text("Étude du jour")
+                    Text(axe("Étude du jour", "Daily study"))
                         .font(.caption2.weight(.semibold))
                         .textCase(.uppercase)
                         .axeGold()
@@ -72,7 +72,7 @@ struct StudyWidgetView: View {
                         .lineLimit(1)
                 }
                 if lines.isEmpty {
-                    Text("Toutes les cartes d'étude sont masquées dans les réglages de TorahAxe.")
+                    Text(axe("Toutes les cartes d'étude sont masquées dans les réglages de TorahAxe.", "All study cards are hidden in TorahAxe's settings."))
                         .font(.footnote)
                 }
                 ForEach(lines) { line in

@@ -9147,6 +9147,8 @@
     "card_quote": "Citation du jour (une parole de sage, avec son contexte et ses sources)"
   },
   "wake": {
+    "native_title": "Réveil de Chabbat",
+    "native_text": "La sonnerie s'arrête toute seule.",
     "label": "Réveil de Chabbat et Yom Tov",
     "on": "Me réveiller pour les prières",
     "chaharit": "Chaharit",

@@ -51,6 +51,7 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         do {
             try data.write(to: dir.appendingPathComponent(Self.dataFile), options: .atomic)
+            AxeLanguage.defaults?.set(call.getString("lang") ?? "fr", forKey: AxeLanguage.key)   // avant de redessiner les widgets
             WidgetCenter.shared.reloadAllTimelines()
             Task { @MainActor in await PrayerActivityCoordinator.shared.refresh() }
             call.resolve()

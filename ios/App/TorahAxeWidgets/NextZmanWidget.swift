@@ -11,8 +11,8 @@ struct NextZmanWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             NextZmanView(entry: entry)
         }
-        .configurationDisplayName("Prochain horaire")
-        .description("Le prochain zman de votre lieu et le temps qui reste.")
+        .configurationDisplayName(axe("Prochain horaire", "Next Zman"))
+        .description(axe("Le prochain zman de votre lieu et le temps qui reste.", "The next zman for your location and the time left."))
         .supportedFamilies([.accessoryCircular, .accessoryRectangular])
     }
 }
@@ -42,7 +42,7 @@ struct NextZmanView: View {
                     Image(systemName: "location.slash")
                 }
             } else {
-                Text("Choisissez un lieu dans les Zmanim de TorahAxe.").font(.caption).lineLimit(3)
+                Text(axe("Choisissez un lieu dans les Zmanim de TorahAxe.", "Choose a location in TorahAxe's Zmanim.")).font(.caption).lineLimit(3)
             }
         } else {
             TodayMessageView(state: entry.state == .ready ? .stale : entry.state, family: family)
@@ -101,7 +101,7 @@ struct NextZmanRectangular: View {
                 .font(.caption)
                 .lineLimit(1)
             if let following {
-                Text("puis \(following.label.lowercased()) \(following.time)")
+                Text(axe("puis \(following.label.lowercased()) \(following.time)", "then \(following.label) \(following.time)"))
                     .font(.caption.monospacedDigit())
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

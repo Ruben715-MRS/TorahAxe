@@ -34,8 +34,8 @@ struct TodayFile: Decodable {
         let total: Int
 
         var countdown: String {
-            if days > 0 { return "J−\(days)" }
-            return total > 1 ? "J\(day)/\(total)" : "Aujourd’hui"
+            if days > 0 { return axe("J−\(days)", days == 1 ? "1 day" : "\(days) days") }
+            return total > 1 ? axe("J\(day)/\(total)", "Day \(day)/\(total)") : axe("Aujourd’hui", "Today")
         }
     }
 
@@ -55,14 +55,14 @@ struct TodayFile: Decodable {
 
         func countdown(at date: Date) -> String {
             let ms = date.timeIntervalSince1970 * 1000
-            if let end, ms >= end { return "Terminé" }
-            guard let endTime else { return "Aujourd’hui" }
+            if let end, ms >= end { return axe("Terminé", "Ended") }
+            guard let endTime else { return axe("Aujourd’hui", "Today") }
             return endTime
         }
 
         func subtitle(at date: Date) -> String? {
             guard endTime != nil else { return nil }
-            return date.timeIntervalSince1970 * 1000 < dayStart ? "Fin demain" : "Fin du jeûne"
+            return date.timeIntervalSince1970 * 1000 < dayStart ? axe("Fin demain", "Ends tomorrow") : axe("Fin du jeûne", "End of fast")
         }
     }
 
@@ -215,8 +215,8 @@ struct TodayFile: Decodable {
         let endTime: String           // « 10:47 », dans le fuseau du lieu
         let late: Late?
 
-        // « de Chaharit », « de Minha », « d'Arvit »
-        var ofName: String { key == "arvit" ? "d'\(name)" : "de \(name)" }
+        // « de Chaharit », « de Minha », « d'Arvit » ; en anglais, « of Shacharit »
+        var ofName: String { axe(key == "arvit" ? "d'\(name)" : "de \(name)", "of \(name)") }
         var startDate: Date { Date(timeIntervalSince1970: start / 1000) }
         var endDate: Date { Date(timeIntervalSince1970: end / 1000) }
     }
@@ -356,7 +356,7 @@ struct TodayEntry: TimelineEntry {
             date: date,
             state: period == nil ? .stale : .ready,
             period: period,
-            placeName: file.place.map { $0.name.isEmpty ? "Mon lieu" : $0.name },
+            placeName: file.place.map { $0.name.isEmpty ? axe("Mon lieu", "My location") : $0.name },
             next: file.upcoming(after: date, count: 3),
             previous: file.previous(before: date),
             civilDay: civil,
@@ -375,35 +375,35 @@ struct TodayEntry: TimelineEntry {
             TodayFile.Zman(key: key, label: label, short: short, at: (base + minutes * 60) * 1000, time: time, day: "2026-11-19")
         }
         let all = [
-            zman("alot", "Aube", "Aube", -560, "06:08"), zman("misheyakir", "Talit & Téfilines", "Talit", -520, "06:48"), zman("netz", "Lever", "Lever", -471, "07:37"),
-            zman("shemaGra", "Fin du Chéma", "Chéma", -328, "10:00"), zman("tefilaGra", "Fin de la Téfila", "Téfila", -281, "10:47"),
-            zman("chatzot", "Midi solaire", "Midi", -184, "12:24"), zman("minchaGedola", "Minha Guédola", "Minha", -154, "12:54"),
-            zman("plag", "Plag haMinha", "Plag", -47, "16:11"), zman("shkia", "Coucher", "Couch.", 12, "17:10"),
-            zman("tzeit", "Sortie des étoiles", "Étoil.", 51, "17:49"), zman("chatzotLayla", "Minuit", "Minuit", 446, "00:24")
+            zman("alot", axe("Aube", "Dawn"), axe("Aube", "Dawn"), -560, "06:08"), zman("misheyakir", axe("Talit & Téfilines", "Tallit & tefillin"), axe("Talit", "Tallit"), -520, "06:48"), zman("netz", axe("Lever", "Sunrise"), axe("Lever", "Sunrise"), -471, "07:37"),
+            zman("shemaGra", axe("Fin du Chéma", "End of Shema"), axe("Chéma", "Shema"), -328, "10:00"), zman("tefilaGra", axe("Fin de la Téfila", "End of Tefillah"), axe("Téfila", "Tefillah"), -281, "10:47"),
+            zman("chatzot", axe("Midi solaire", "Solar noon"), axe("Midi", "Midday"), -184, "12:24"), zman("minchaGedola", axe("Minha Guédola", "Minchah Gedolah"), axe("Minha", "Mincha"), -154, "12:54"),
+            zman("plag", axe("Plag haMinha", "Plag HaMinchah"), "Plag", -47, "16:11"), zman("shkia", axe("Coucher", "Sunset"), axe("Couch.", "Sunset"), 12, "17:10"),
+            zman("tzeit", axe("Sortie des étoiles", "Nightfall"), axe("Étoil.", "Stars"), 51, "17:49"), zman("chatzotLayla", axe("Minuit", "Midnight"), axe("Minuit", "Midnight"), 446, "00:24")
         ]
         let period = TodayFile.Period(
             start: (base - 3600) * 1000, end: (base + 3600 * 20) * 1000, weekday: 4,
             hebrew: "9 Kislev 5787", hebrewShort: "9 Kislev", hebrewLetters: "ט׳ כסלו",
-            parasha: "Vayétsé", parashaHe: "ויצא", tachanun: "yes", tachanunLabel: "Avec Tahanoun",
-            feast: TodayFile.Feast(name: "Hanouka", when: "Dans 16 jours", ongoing: false, days: 16),
+            parasha: axe("Vayétsé", "Vayetzei"), parashaHe: "ויצא", tachanun: "yes", tachanunLabel: axe("Avec Tahanoun", "With Tachanun"),
+            feast: TodayFile.Feast(name: axe("Hanouka", "Chanukah"), when: axe("Dans 16 jours", "In 16 days"), ongoing: false, days: 16),
             omer: 0, omerText: nil, hilloulot: [],
-            lockEvents: [.init(id: "hanouka", name: "Hanouka", days: 16, day: 0, total: 8)]
+            lockEvents: [.init(id: "hanouka", name: axe("Hanouka", "Chanukah"), days: 16, day: 0, total: 8)]
         )
         let study = TodayFile.Study(
-            daf: TodayFile.StudyItem(text: "Arakhin 2", sub: "Jours restants dans le traité : 32", he: "ערכין ב׳"),
-            tehilim: TodayFile.StudyItem(text: "49–54", sub: "Jour 9 du mois hébraïque", he: nil),
-            mishna: TodayFile.StudyItem(text: "Nega’im 1:4-5", sub: "305 jours avant la fin du cycle", he: nil),
-            mitsva: TodayFile.StudyItem(text: "Permettre à l'ouvrier de manger de ce qu'il travaille", sub: "Mitsva positive n° 201 · Deutéronome 23:25-26", he: nil),
-            rambam: TodayFile.StudyItem(text: "Les héritages 1-3", sub: "Jour 313 sur 339 · siyoum dans 26 j", he: nil),
-            tanya: TodayFile.StudyItem(text: "Likoutei Amarim · chapitre 4", sub: "Leçon du jour · jour 1 sur 354", he: nil),
-            houmach: TodayFile.StudyItem(text: "Vayétsé", sub: "il reste 24 parachiot", he: nil),
-            chemirat: TodayFile.StudyItem(text: "Les lois de la médisance", sub: "Jour 88 sur 144 · cycle 2", he: nil)
+            daf: TodayFile.StudyItem(text: "Arakhin 2", sub: axe("Jours restants dans le traité : 32", "Days left in the tractate: 32"), he: "ערכין ב׳"),
+            tehilim: TodayFile.StudyItem(text: "49–54", sub: axe("Jour 9 du mois hébraïque", "Day 9 of the Hebrew month"), he: nil),
+            mishna: TodayFile.StudyItem(text: "Nega’im 1:4-5", sub: axe("305 jours avant la fin du cycle", "305 days until the end of the cycle"), he: nil),
+            mitsva: TodayFile.StudyItem(text: axe("Permettre à l'ouvrier de manger de ce qu'il travaille", "To let a worker eat of what he is harvesting"), sub: axe("Mitsva positive n° 201 · Deutéronome 23:25-26", "Positive mitzvah no. 201 · Deuteronomy 23:25-26"), he: nil),
+            rambam: TodayFile.StudyItem(text: axe("Les héritages 1-3", "Inheritances 1-3"), sub: axe("Jour 313 sur 339 · siyoum dans 26 j", "Day 313 of 339 · siyum in 26 d"), he: nil),
+            tanya: TodayFile.StudyItem(text: axe("Likoutei Amarim · chapitre 4", "Likutei Amarim · chapter 4"), sub: axe("Leçon du jour · jour 1 sur 354", "Lesson of the day · day 1 of 354"), he: nil),
+            houmach: TodayFile.StudyItem(text: axe("Vayétsé", "Vayetzei"), sub: axe("il reste 24 parachiot", "24 parashiyot left"), he: nil),
+            chemirat: TodayFile.StudyItem(text: axe("Les lois de la médisance", "The laws of evil speech"), sub: axe("Jour 88 sur 144 · cycle 2", "Day 88 of 144 · cycle 2"), he: nil)
         )
-        let day = TodayFile.CivilDay(day: "2026-11-19", start: (base - 3600 * 17) * 1000, end: (base + 3600 * 7) * 1000, label: "jeudi 19 novembre", study: study,
-                                     quote: TodayFile.Quote(fr: "Si je ne suis pas pour moi, qui sera pour moi ? Et quand je suis pour moi seul, que suis-je ? Et si ce n'est pas maintenant, quand ?", auteur: "Hillel l'Ancien", ref: "Pirkei Avot 1:14", resume: false))
-        let holy = TodayFile.Holy(name: "Chabbat Vayétsé", kind: "shabbat", start: (base + 3600 * 23) * 1000, startTime: "16:52",
-                                  startDay: "vendredi 20 novembre", end: (base + 3600 * 48) * 1000, endTime: "17:56", endDay: "samedi 21 novembre",
-                                  parasha: "Vayétsé", haftara: "Osée 11:7–12:12")
+        let day = TodayFile.CivilDay(day: "2026-11-19", start: (base - 3600 * 17) * 1000, end: (base + 3600 * 7) * 1000, label: axe("jeudi 19 novembre", "Thursday, November 19"), study: study,
+                                     quote: TodayFile.Quote(fr: axe("Si je ne suis pas pour moi, qui sera pour moi ? Et quand je suis pour moi seul, que suis-je ? Et si ce n'est pas maintenant, quand ?", "If I am not for myself, who will be for me? And when I am only for myself, what am I? And if not now, when?"), auteur: axe("Hillel l'Ancien", "Hillel the Elder"), ref: "Pirkei Avot 1:14", resume: false))
+        let holy = TodayFile.Holy(name: axe("Chabbat Vayétsé", "Shabbat Vayetzei"), kind: "shabbat", start: (base + 3600 * 23) * 1000, startTime: "16:52",
+                                  startDay: axe("vendredi 20 novembre", "Friday, November 20"), end: (base + 3600 * 48) * 1000, endTime: "17:56", endDay: axe("samedi 21 novembre", "Saturday, November 21"),
+                                  parasha: axe("Vayétsé", "Vayetzei"), haftara: axe("Osée 11:7–12:12", "Hosea 11:7–12:12"))
         return TodayEntry(
             date: now, state: .ready, period: period, placeName: "Marseille",
             next: Array(all[8...10]), previous: all[7], civilDay: day, dayZmanim: all, holy: holy,

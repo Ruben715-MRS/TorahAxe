@@ -10,15 +10,16 @@ struct ShabbatWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             ShabbatWidgetView(entry: entry)
         }
-        .configurationDisplayName("Chabbat et fêtes")
-        .description("L'allumage des bougies et la sortie du prochain Chabbat ou de la prochaine fête.")
+        .configurationDisplayName(axe("Chabbat et fêtes", "Shabbat and Festivals"))
+        .description(axe("L'allumage des bougies et la sortie du prochain Chabbat ou de la prochaine fête.", "Candle lighting and the end of the next Shabbat or festival."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
 
-// « vendredi 20 novembre » → « ven. »
+// « vendredi 20 novembre » → « ven. » ; « Friday, November 20 » → « Fri »
 private func shortWeekday(_ label: String) -> String {
     let first = label.split(separator: " ").first.map(String.init) ?? label
+    if AxeLanguage.isEnglish { return String(first.prefix(3)) }
     return first.count > 4 ? String(first.prefix(3)) + "." : first
 }
 
@@ -41,7 +42,7 @@ struct ShabbatWidgetView: View {
     private var content: some View {
         if entry.state == .ready, !entry.hasPlace {
             if family == .accessoryRectangular {
-                Text("Choisissez un lieu dans les Zmanim de TorahAxe.").font(.caption).lineLimit(3)
+                Text(axe("Choisissez un lieu dans les Zmanim de TorahAxe.", "Choose a location in TorahAxe's Zmanim.")).font(.caption).lineLimit(3)
             } else {
                 PlaceNeededView()
             }
@@ -57,7 +58,9 @@ struct ShabbatWidgetView: View {
     }
 
     private func title(_ holy: TodayFile.Holy) -> String {
-        ongoing ? (holy.kind == "shabbat" ? "Chabbat Chalom" : "Bonne fête") : (holy.kind == "shabbat" ? "Chabbat" : "Fête")
+        holy.kind == "shabbat"
+            ? (ongoing ? axe("Chabbat Chalom", "Shabbat Shalom") : axe("Chabbat", "Shabbat"))
+            : (ongoing ? axe("Bonne fête", "Chag Sameach") : axe("Fête", "Festival"))
     }
 
     private func small(_ holy: TodayFile.Holy) -> some View {
@@ -99,19 +102,19 @@ struct ShabbatWidgetView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
             if !ongoing, let time = holy.startTime {
-                DetailLine(symbol: "flame.fill", text: "Allumage · \(holy.startDay)", time: time)
+                DetailLine(symbol: "flame.fill", text: axe("Allumage · \(holy.startDay)", "Candles · \(holy.startDay)"), time: time)
             }
             if let time = holy.endTime {
-                DetailLine(symbol: "sparkles", text: "Sortie · \(holy.endDay)", time: time)
+                DetailLine(symbol: "sparkles", text: axe("Sortie · \(holy.endDay)", "Ends · \(holy.endDay)"), time: time)
             }
             Spacer(minLength: 0)
             if let haftara = holy.haftara {
-                Text("Haftara : \(haftara)")
+                Text(axe("Haftara : \(haftara)", "Haftarah: \(haftara)"))
                     .font(.caption2)
                     .foregroundStyle(Color.axeInk.opacity(0.7))
                     .lineLimit(1)
             } else if !ongoing, let start = holy.startDate, start.timeIntervalSince(entry.date) < 2 * 86400 {
-                (Text("Allumage dans ") + Text(start, style: .relative))
+                (Text(axe("Allumage dans ", "Candle lighting in ")) + Text(start, style: .relative))
                     .font(.caption2)
                     .foregroundStyle(Color.axeInk.opacity(0.7))
                     .lineLimit(1)
@@ -129,10 +132,10 @@ struct ShabbatWidgetView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             if !ongoing, let time = holy.startTime {
-                Text("Allumage \(shortWeekday(holy.startDay)) \(time)").font(.caption.monospacedDigit()).lineLimit(1)
+                Text(axe("Allumage", "Candles") + " \(shortWeekday(holy.startDay)) \(time)").font(.caption.monospacedDigit()).lineLimit(1)
             }
             if let time = holy.endTime {
-                Text("Sortie \(shortWeekday(holy.endDay)) \(time)").font(.caption.monospacedDigit()).lineLimit(1)
+                Text(axe("Sortie", "Ends") + " \(shortWeekday(holy.endDay)) \(time)").font(.caption.monospacedDigit()).lineLimit(1)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

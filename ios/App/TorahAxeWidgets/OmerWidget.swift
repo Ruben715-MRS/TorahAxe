@@ -10,8 +10,8 @@ struct OmerWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             OmerView(entry: entry)
         }
-        .configurationDisplayName("Compte de l'Omer")
-        .description("Le jour du compte de l'Omer, de Pessah à Chavouot.")
+        .configurationDisplayName(axe("Compte de l'Omer", "Omer Count"))
+        .description(axe("Le jour du compte de l'Omer, de Pessah à Chavouot.", "The day of the Omer count, from Pesach to Shavuot."))
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -35,9 +35,9 @@ struct OmerView: View {
     }
 
     private var waitText: String {
-        guard let d = daysToStart, let start = entry.file?.omerStart else { return "Ouvrez TorahAxe" }
-        if d <= 0 { return "Premier compte ce soir" }
-        return d == 1 ? "Premier compte demain soir" : "Premier compte le \(start.label) au soir"
+        guard let d = daysToStart, let start = entry.file?.omerStart else { return axe("Ouvrez TorahAxe", "Open TorahAxe") }
+        if d <= 0 { return axe("Premier compte ce soir", "First count tonight") }
+        return d == 1 ? axe("Premier compte demain soir", "First count tomorrow night") : axe("Premier compte le \(start.label) au soir", "First count on the evening of \(start.label)")
     }
 
     @ViewBuilder
@@ -55,10 +55,10 @@ struct OmerView: View {
                 .gaugeStyle(.accessoryCircular)
                 .widgetAccentable()
             case .accessoryInline:
-                Text("Omer : \(day)\(day == 1 ? "er" : "e") jour")
+                Text(axe("Omer : \(day)\(day == 1 ? "er" : "e") jour", "Omer: day \(day)"))
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Omer : \(day)\(day == 1 ? "er" : "e") jour").font(.headline).widgetAccentable()
+                    Text(axe("Omer : \(day)\(day == 1 ? "er" : "e") jour", "Omer: day \(day)")).font(.headline).widgetAccentable()
                     Text(entry.period?.omerText ?? "").font(.caption).lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -94,14 +94,14 @@ struct OmerView: View {
                     AccessoryWidgetBackground()
                     VStack(spacing: 0) {
                         Text("Omer").font(.system(size: 10))
-                        Text(daysToStart.map { "J-\($0)" } ?? "—").font(.system(size: 14, weight: .bold))
+                        Text(daysToStart.map { axe("J-\($0)", "\($0) d") } ?? "—").font(.system(size: 14, weight: .bold))
                     }
                 }
             case .accessoryInline:
-                Text(daysToStart.map { "Omer dans \($0) jours" } ?? "Omer")
+                Text(daysToStart.map { axe("Omer dans \($0) jours", "Omer in \($0) days") } ?? "Omer")
             case .accessoryRectangular:
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Compte de l'Omer").font(.headline).widgetAccentable()
+                    Text(axe("Compte de l'Omer", "Omer count")).font(.headline).widgetAccentable()
                     Text(waitText).font(.caption).lineLimit(2)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -112,7 +112,7 @@ struct OmerView: View {
                         .textCase(.uppercase)
                         .axeGold()
                     if let d = daysToStart, d > 0 {
-                        Text("Dans \(d) jour\(d > 1 ? "s" : "")")
+                        Text(axe("Dans \(d) jour\(d > 1 ? "s" : "")", "In \(d) day\(d > 1 ? "s" : "")"))
                             .font(.title3.weight(.bold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)

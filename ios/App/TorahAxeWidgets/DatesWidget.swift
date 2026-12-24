@@ -10,8 +10,8 @@ struct DatesWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             DatesView(entry: entry)
         }
-        .configurationDisplayName("Dates personnelles")
-        .description("Les prochaines Hazkarot et anniversaires hébraïques que vous avez enregistrés.")
+        .configurationDisplayName(axe("Dates personnelles", "Personal Dates"))
+        .description(axe("Les prochaines Hazkarot et anniversaires hébraïques que vous avez enregistrés.", "The upcoming yahrzeits and Hebrew birthdays you have saved."))
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }
@@ -21,7 +21,7 @@ private struct DateRow: Identifiable {
     let item: TodayFile.PersonalDate
     let days: Int
 
-    var when: String { days == 0 ? "aujourd'hui" : (days == 1 ? "demain" : "dans \(days) jours") }
+    var when: String { days == 0 ? axe("aujourd'hui", "today") : (days == 1 ? axe("demain", "tomorrow") : axe("dans \(days) jours", "in \(days) days")) }
     // Une Hazkara commence la veille au soir.
     var eve: Bool { item.type == "hazkara" && days <= 1 }
 }
@@ -50,11 +50,11 @@ struct DatesView: View {
             TodayMessageView(state: entry.state, family: family)
         } else if rows.isEmpty {
             if family == .accessoryRectangular {
-                Text("Aucune date à venir").font(.caption)
+                Text(axe("Aucune date à venir", "No upcoming dates")).font(.caption)
             } else {
                 VStack(alignment: .leading, spacing: 4) {
                     title
-                    Text("Ajoutez vos Hazkarot et anniversaires hébraïques dans TorahAxe : ils s'afficheront ici.")
+                    Text(axe("Ajoutez vos Hazkarot et anniversaires hébraïques dans TorahAxe : ils s'afficheront ici.", "Add your yahrzeits and Hebrew birthdays in TorahAxe: they will appear here."))
                         .font(.caption)
                         .foregroundStyle(Color.axeInk)
                 }
@@ -80,7 +80,7 @@ struct DatesView: View {
                                     .font(.callout.weight(.semibold))
                                     .lineLimit(1)
                                     .privacySensitive()
-                                Text("\(r.item.kind) · \(r.item.hebrew)\(r.eve ? " · dès la veille au soir" : "")")
+                                Text("\(r.item.kind) · \(r.item.hebrew)" + (r.eve ? axe(" · dès la veille au soir", " · from the evening before") : ""))
                                     .font(.caption2)
                                     .foregroundStyle(Color.axeInk.opacity(0.7))
                                     .lineLimit(1)
@@ -123,7 +123,7 @@ struct DatesView: View {
     }
 
     private var title: some View {
-        Text("Dates personnelles")
+        Text(axe("Dates personnelles", "Personal dates"))
             .font(.caption2.weight(.semibold))
             .textCase(.uppercase)
             .axeGold()

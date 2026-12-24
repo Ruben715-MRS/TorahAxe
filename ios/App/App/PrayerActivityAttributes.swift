@@ -2,6 +2,17 @@ import ActivityKit
 import AppIntents
 import Foundation
 
+// La langue des textes écrits en Swift (widgets et activités en direct) : celle choisie dans TorahAxe, pas celle du téléphone. L'app la dépose avec les données
+// des widgets (WidgetBridgePlugin.setData, champ « lang » de js/app/widgets.js) ; sans elle, le français. Ce fichier est dans les deux cibles, l'app et ses widgets.
+enum AxeLanguage {
+    static let key = "axeLanguage"
+    static var defaults: UserDefaults? { UserDefaults(suiteName: "group.com.torahaxe.app") }
+    static var isEnglish: Bool { defaults?.string(forKey: key) == "en" }
+}
+
+// Le texte dans la langue de l'app : axe("Terminé", "Done").
+func axe(_ french: String, _ english: String) -> String { AxeLanguage.isEnglish ? english : french }
+
 struct PrayerActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         var urgent: Bool

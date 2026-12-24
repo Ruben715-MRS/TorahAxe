@@ -11,8 +11,8 @@ struct QuoteWidget: Widget {
         StaticConfiguration(kind: kind, provider: TodayProvider()) { entry in
             QuoteView(entry: entry)
         }
-        .configurationDisplayName("Citation du jour")
-        .description("Une parole de sage chaque jour, avec son auteur et sa source.")
+        .configurationDisplayName(axe("Citation du jour", "Quote of the Day"))
+        .description(axe("Une parole de sage chaque jour, avec son auteur et sa source.", "A saying of the Sages every day, with its author and source."))
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge, .accessoryRectangular])
     }
 }
@@ -54,7 +54,7 @@ struct QuoteView: View {
         } else if let q = quote {
             if family == .accessoryRectangular {
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("« \(q.fr) »")
+                    Text(axe("« \(q.fr) »", "“\(q.fr)”"))
                         .font(quoteFont)
                         .lineLimit(lineLimit)
                         .minimumScaleFactor(0.7)
@@ -66,11 +66,11 @@ struct QuoteView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Citation du jour")
+                    Text(axe("Citation du jour", "Quote of the day"))
                         .font(.caption2.weight(.semibold))
                         .textCase(.uppercase)
                         .axeGold()
-                    Text("« \(q.fr) »")
+                    Text(axe("« \(q.fr) »", "“\(q.fr)”"))
                         .font(quoteFont)
                         .foregroundStyle(Color.axeInk)
                         .lineLimit(lineLimit)
@@ -83,7 +83,7 @@ struct QuoteView: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                         if family != .systemSmall, !q.ref.isEmpty {
-                            Text(q.ref + (q.resume == true ? " · idée résumée" : ""))
+                            Text(q.ref + (q.resume == true ? axe(" · idée résumée", " · idea summarized") : ""))
                                 .font(.caption2)
                                 .foregroundStyle(Color.axeInk.opacity(0.7))
                                 .lineLimit(1)
@@ -96,11 +96,11 @@ struct QuoteView: View {
             // Les citations ne sont pas encore chargées par l'app (première ouverture) : on le dit au lieu d'un cadre vide.
             switch family {
             case .accessoryRectangular:
-                Text("Ouvrez TorahAxe pour afficher la citation du jour.").font(.caption).lineLimit(3)
+                Text(axe("Ouvrez TorahAxe pour afficher la citation du jour.", "Open TorahAxe to show the quote of the day.")).font(.caption).lineLimit(3)
             default:
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Citation du jour").font(.caption2.weight(.semibold)).textCase(.uppercase).axeGold()
-                    Text("Ouvrez TorahAxe pour afficher la citation du jour.").font(.footnote).foregroundStyle(Color.axeInk)
+                    Text(axe("Citation du jour", "Quote of the day")).font(.caption2.weight(.semibold)).textCase(.uppercase).axeGold()
+                    Text(axe("Ouvrez TorahAxe pour afficher la citation du jour.", "Open TorahAxe to show the quote of the day.")).font(.footnote).foregroundStyle(Color.axeInk)
                     Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
