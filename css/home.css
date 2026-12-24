@@ -537,6 +537,7 @@ div.home-card:active { background: var(--surface); }
 .home-schedule .home-time.is-past b { color: var(--muted-text); }
 .home-schedule .home-time.is-next b { color: var(--primary-blue); }
 .home-schedule .home-time.is-next[aria-pressed="false"] b::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-inline-start: 4px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.home-schedule .home-time.is-next[aria-pressed="false"] b::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-inline-start: 4px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 :root[data-theme="dark"] .home-schedule .home-time.is-next b { color: var(--text-dark); }
 .home-schedule .home-times:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 3px; border-radius: 3px; }
 .home-card.home-action-card { gap: 0; padding: 12px 12px 8px; text-align: center; }
