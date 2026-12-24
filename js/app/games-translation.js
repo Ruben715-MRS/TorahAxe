@@ -4,6 +4,7 @@
 // Lu après les règles et les données des jeux, avant les écrans. Rien en français. Les listes fixes sont traduites une fois, sur place (translateGameData,
 // js/app/translations.js, textes de ui/<langue>-jeux.js) ; ce qu'une partie assemble elle-même (« Le bon ordre », « Commandements ») l'est à sa création, dans son écran.
 if (UI_LANG !== LanguageCore.BASE) {
+    translateDictionaries();
     translateGameData('catalog', [GamesCatalog.SECTIONS, GamesCatalog.GAMES], ['title', 'fr', 'desc', 'card', 'kw', 'q', 'chips', 'items']);
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);

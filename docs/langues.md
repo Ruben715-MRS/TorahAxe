@@ -43,7 +43,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Titres, consignes, règles et notes de halakha : `phrases` de `ui/en.js`, cherchés par leur texte français avec `sdT` (`sdEl` le fait seul). Un texte français modifié, même d'une virgule, perd sa traduction jusqu'à ce que sa clé soit mise à jour.
 - Versets des prénoms : `data/en/siddur/versets-prenoms.json`.
 - **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, surtout les piyoutim des jeûnes ashkénazes, les Hochaanot, les seli'hot de Yom Kippour Katan et les zemirot, dont le français est parfois un résumé.
-- Encore en français : le dictionnaire au toucher (`js/siddurLexiconData.js`, comme celui de la Bible) et la phonétique.
+- Encore en français : les mots propres au glossaire du dictionnaire au toucher (`js/siddurLexiconData.js`) et la phonétique.
 
 ## Les écrans de pratique
 
@@ -68,7 +68,9 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
   - `lessons` : les leçons du Chemin, dont se sert aussi le défi du jour ;
   - `words.lexicon[id]` et `words.gemara[key]` (abréviations : `a:key`) : les sens de chaque mot des jeux. Le premier sens est la réponse affichée ; s'il est commun à plusieurs mots du jeu, le deuxième s'y ajoute.
 - Un mot, une question ou un événement ajouté en français sans anglais fait échouer `tests/englishContents.test.js`.
-- Les notes de grammaire du dictionnaire ne sont pas traduites : elles ne s'affichent pas en anglais.
+- Les remarques du dictionnaire ne sont pas traduites : elles ne s'affichent pas en anglais.
+- `words` sert aussi aux écrans de dictionnaire (hébreu et araméen) et au dictionnaire au toucher (`translateDictionaries`, `js/app/translations.js`) : tous les mots de la Bible et de la Guémara ont leur sens anglais. Les noms propres suivent l'orthographe de la Bible JPS 1917.
+- Les formes à suffixe des prépositions (« sur nous ») sont traduites (`translationForm`) ; pour les noms et les verbes conjugués, l'anglais montre la fiche du mot de base.
 - Les fiches des frises renvoient à Wikipédia en français (le bouton le dit).
 - **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, comme le Siddour.
 
@@ -84,6 +86,6 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 ## Où en est l'anglais
 
 - Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, tous les jeux, et les contenus ci-dessus.
-- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le dictionnaire au toucher, les récits, les autres outils.
+- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, les glossaires du Siddour, de la Michna et de la vie juive, les remarques du dictionnaire, l'onglet « Sages », les récits, les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).

@@ -1223,7 +1223,7 @@ function talmudLookupCards(word) {
     found.abbr.forEach(a => body.appendChild(talmudLookupAbbrCard(a)));
     // Pas de fiche propre dans la Guémara (זֶה, יוֹם, הֵם, עָלָיו…) : le sens simple d'abord, celui du dictionnaire hébreu, avant toute expression ou hypothèse.
     const plain = (!found.direct.length || found.doubt) && !found.abbr.length && typeof LexiconCore !== 'undefined'
-        ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? LexiconSuffix.analyze : null, main)
+        ? TalmudCore.plainLookup(typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.lookup : LexiconCore.lookup, typeof LexiconSuffix !== 'undefined' ? w => (LexiconSuffix.analyze(w) || []).map(translationForm).filter(Boolean) : null, main)
         : null;
     // Aucune fiche dans aucun dictionnaire : le secours (abréviations à préfixe, liste des mots qui manquaient, nombres, formes de la Bible).
     const fallback = typeof TalmudFallback !== 'undefined' && !found.prefix && !found.direct.length && !found.abbr.length && !found.guess

@@ -105,8 +105,53 @@ function translateGameData(section, data, fields) {
 }
 
 // Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
-// traductions entre elles (deux réponses ne doivent pas vouloir dire la même chose) : il leur faut donc les vraies. Le dictionnaire lui-même garde ses données françaises.
+// traductions entre elles (deux réponses ne doivent pas vouloir dire la même chose) : il leur faut donc les vraies. Les écrans de dictionnaire sont traduits à part (translateDictionaries).
 function translationWords() { return (UI_LANG !== LanguageCore.BASE && (uiPack() || {}).words) || null; }
+// Les écrans de dictionnaire et le dictionnaire au toucher : sens anglais posés sur les entrées elles-mêmes, une fois au démarrage (js/app/games-translation.js).
+// Les remarques ne sont pas traduites : elles disparaissent plutôt que de rester en français.
+function translateDictionaries() {
+    const words = translationWords();
+    if (!words) return;
+    const put = (list, texts, key) => list.forEach(e => {
+        const fr = texts[key(e)];
+        e.note = null;
+        if (fr) { e.fr = fr; e.frKeys = fr.map(LexiconCore.normalizeFrench); }
+    });
+    put(LexiconCore.ENTRIES, words.lexicon || {}, e => e.id);
+    put(GemaraCore.ENTRIES, words.gemara || {}, e => e.key);
+    put(GemaraCore.ABBREVIATIONS, words.gemara || {}, a => 'a:' + a.key);
+}
+// « Genèse 1:7 » avec le nom du livre dans la langue choisie ; la référence française reste celle des données (liens).
+function translationRef(ref) {
+    const names = (uiPack() || {}).names || {};
+    return UI_LANG === LanguageCore.BASE ? ref : ref.replace(/^(.+?)(\s+\d+:\d+)$/, (all, book, place) => (names[book] || book) + place);
+}
+// La nature d'un mot (« nom f. ») dans la langue choisie : section `pos` de ui/<langue>.js. Les données restent en français (les jeux les lisent).
+function translationPos(pos) {
+    return (UI_LANG !== LanguageCore.BASE && ((uiPack() || {}).pos || {})[pos]) || pos;
+}
+// Les formes à suffixe des prépositions (« à lui, pour lui », « et en eux ») sont composées en français par js/lexiconSuffixCore.js, à partir d'un petit nombre
+// de mots : on les traduit mot à mot. Les autres formes (noms, verbes) rendent null : l'écran montre alors la fiche du mot de base.
+const FORM_WORDS = {
+    'et': 'and', 'dans': 'in', 'à': 'to', 'comme': 'like', 'de': 'from', 'en': 'in', 'pour': 'for', 'avec': 'with', 'sur': 'on', 'vers': 'to', 'après': 'after',
+    'derrière': 'behind', 'sous': 'under', 'entre': 'between',
+    'moi': 'me', 'toi': 'you', 'lui': 'him', 'elle': 'her', 'nous': 'us', 'vous': 'you', 'eux': 'them', 'elles': 'them'
+};
+const FORM_OBJECTS = { me: 'me', te: 'you', le: 'him', la: 'her', nous: 'us', vous: 'you', les: 'them' };
+function translationForm(form) {
+    if (UI_LANG === LanguageCore.BASE) return form;
+    if (form.kind !== 'preposition' && form.kind !== 'object') return null;
+    const object = /^(.*?)(me|te|le|la|nous|vous|les) \(objet direct\)$/.exec(form.fr);
+    let unknown = false;
+    const words = text => text.replace(/d\u2019/g, 'de ').replace(/[A-Za-zÀ-ÿ]+/g, w => {
+        if (Object.prototype.hasOwnProperty.call(FORM_WORDS, w)) return FORM_WORDS[w];
+        unknown = true;
+        return w;
+    });
+    const text = object ? words(object[1]) + FORM_OBJECTS[object[2]] + ' (direct object)' : words(form.fr);
+    // Le commentaire grammatical (`label`) est en français : il ne s'affiche pas.
+    return unknown ? null : Object.assign({}, form, { fr: text, label: null, pos: form.pos ? translationPos(form.pos) : form.pos });
+}
 function translationLexicon(core) {
     const words = (translationWords() || {}).lexicon;
     if (!words) return core;

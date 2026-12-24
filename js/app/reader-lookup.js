@@ -121,7 +121,7 @@ function readerLookupCard(entry, scope) {
     he.dir = 'rtl';
     head.appendChild(he);
     head.appendChild(readerLookupNode('span', 'lex-tr', entry.tr));
-    head.appendChild(readerLookupNode('span', 'tool-small lex-pos', entry.gemara ? t('tools.gemara_cat_' + entry.cat) : entry.pos));
+    head.appendChild(readerLookupNode('span', 'tool-small lex-pos', entry.gemara ? t('tools.gemara_cat_' + entry.cat) : translationPos(entry.pos)));
     const badge = readerLookupBadge(entry, scope);
     if (badge) head.appendChild(badge);
     card.appendChild(head);
@@ -182,6 +182,19 @@ function readerLookupOpen(id, word, range, place) {
         const morph = morphData && typeof LexiconMorph !== 'undefined' ? LexiconMorph.analyze(word, morphData, place) : null;
         if (morph) forms = morph[0].bare ? null : morph;
         else if (typeof LexiconSuffix !== 'undefined') forms = LexiconSuffix.analyze(word);
+    }
+    // Les fiches de forme composent leur traduction en français : dans une autre langue, on la traduit, sinon on montre la fiche du mot de base ; jamais un homographe à la place.
+    if (forms && UI_LANG !== LanguageCore.BASE) {
+        const bases = forms.map(f => f.entry).filter((e, i, all) => e && all.indexOf(e) === i);
+        // Une préposition ou une particule : sa forme composée par les règles des suffixes, qui seule se traduit (l'analyse grammaticale écrit la sienne en français).
+        const small = bases.every(e => /^(préposition|particule|pronom)/.test(e.pos));
+        const shown = small && typeof LexiconSuffix !== 'undefined' ? (LexiconSuffix.analyze(word) || []).map(translationForm).filter(Boolean) : [];
+        if (!shown.length) {
+            found.direct = bases;
+            found.moreDirect = 0;
+            found.near = [];
+        }
+        forms = shown.length ? shown : null;
     }
     if (morphBook && readerLookupMorphData[morphBook] === undefined) {
         readerLookupLoadMorph(morphBook).then(data => {

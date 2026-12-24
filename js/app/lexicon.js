@@ -220,7 +220,7 @@ function lexiconCard(entry) {
     head.appendChild(tr);
     const pos = document.createElement('span');
     pos.className = 'tool-small lex-pos';
-    pos.textContent = entry.pos;
+    pos.textContent = translationPos(entry.pos);
     head.appendChild(pos);
     if (entry.level > 0) head.appendChild(lexiconLevelBadge(entry.level));
     if (lexiconMastered && lexiconMastered.has(entry.strong)) {
@@ -254,14 +254,14 @@ function lexiconCard(entry) {
         const link = document.createElement('button');
         link.type = 'button';
         link.className = 'cmd-link';
-        link.textContent = entry.ref;
-        link.setAttribute('aria-label', t('tools.lexicon_ref_open', { ref: entry.ref }));
+        link.textContent = translationRef(entry.ref);
+        link.setAttribute('aria-label', t('tools.lexicon_ref_open', { ref: translationRef(entry.ref) }));
         link.onclick = () => {
             toolReturns.tanakh = 'screen-tool-lexicon';
             tanakhOpenAt(target.book, target.chapter, undefined, [target.verse, target.verse]);
         };
         ref.appendChild(link);
-    } else ref.appendChild(document.createTextNode(entry.ref));
+    } else ref.appendChild(document.createTextNode(translationRef(entry.ref)));
     ref.appendChild(document.createTextNode(' · ' + t(entry.occ === 1 ? 'tools.lexicon_occ_one' : 'tools.lexicon_occ', { n: entry.occ.toLocaleString(uiLocale()) })
         + ' (' + (entry.torah > 0 ? t('tools.lexicon_in_torah', { n: entry.torah.toLocaleString(uiLocale()) }) : t('tools.lexicon_not_in_torah')) + ')'));
     foot.appendChild(ref);
@@ -356,7 +356,7 @@ function toolLexiconSuggestRender() {
     toolSuggestFill(box, {
         none: t('tools.lexicon_none'),
         items: results.slice(0, LEXICON_SUGGEST).map(entry => ({
-            main: entry.fr.join(', '), sub: entry.tr + ' · ' + entry.pos, he: entry.he, onPick: () => { lexiconPicked = entry; blur(); }
+            main: entry.fr.join(', '), sub: entry.tr + ' · ' + translationPos(entry.pos), he: entry.he, onPick: () => { lexiconPicked = entry; blur(); }
         })),
         allLabel: results.length === 1 ? t('tools.lexicon_suggest_all_one') : t('tools.lexicon_suggest_all', { n: results.length.toLocaleString(uiLocale()) }),
         onAll: () => { lexiconPicked = null; blur(); }

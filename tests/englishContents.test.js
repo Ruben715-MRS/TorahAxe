@@ -233,6 +233,8 @@ test('jeux de mots : chaque mot du Tanakh et de la Guemara a son sens en anglais
     const good = list => Array.isArray(list) && list.length > 0 && list.every(plain) && new Set(list).size === list.length;
     // Les mots des jeux seulement : les noms propres et quelques particules n'y sont pas.
     assert.deepStrictEqual(L.ENTRIES.filter(e => P.isPlayable(e) && !good(words.lexicon[e.id])).map(e => e.id), []);
+    // Le dictionnaire et le dictionnaire au toucher montrent tous les mots : aucun ne doit rester sans anglais, noms propres compris.
+    assert.deepStrictEqual(L.ENTRIES.filter(e => !good(words.lexicon[e.id])).map(e => e.id), []);
     assert.deepStrictEqual(G.ENTRIES.filter(e => !good(words.gemara[e.key])).map(e => e.key), []);
     assert.deepStrictEqual(G.ABBREVIATIONS.filter(a => !good(words.gemara['a:' + a.key])).map(a => a.key), []);
 });

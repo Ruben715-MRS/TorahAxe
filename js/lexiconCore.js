@@ -237,7 +237,7 @@
         // À rang égal, l'homographe qui a les voyelles du mot touché passe devant (אַל « ne… pas » avant אֵל « vers »).
         // La préposition est rangée sous אֵל, mais les textes écrivent אֶל (« vers ») et réservent אֵל à Dieu.
         var voc = vowelKey(word), voiced = /[\u05B4-\u05BB\u05C7]/.test(voc);
-        var other = function (e) { var h = vowelKey(e.he === 'אֵל' && e.fr[0] === 'vers' ? 'אֶל' : e.he); return voiced && voc.slice(-h.length) === h ? 0 : 1; };
+        var other = function (e) { var h = vowelKey(e.he === 'אֵל' && e.strong === 'H413' ? 'אֶל' : e.he); return voiced && voc.slice(-h.length) === h ? 0 : 1; };
         var direct = found.results.filter(isDirect)
             .map(function (e, i) { return { e: e, r: rank(e), o: other(e), i: i }; })
             .sort(function (a, b) { return a.r - b.r || a.o - b.o || a.i - b.i; })
