@@ -1,5 +1,5 @@
 // =========================================================================
-// === PUR ET IMPUR : ANIMAUX ET ALIMENTS — FILTRES ET RÈGLES (sans DOM) ===
+// === LA CACHEROUT — FILTRES ET RÈGLES (sans DOM) ===
 // =========================================================================
 // Les données sont dans js/foodLawsData.js ; l'écran dans js/app/foodlaws.js. Ici, ce qui se calcule, testé dans tests/foodLawsCore.test.js :
 //  - le tableau des animaux (quadrupèdes, eau, rampants, insectes), filtré par catégorie, statut, signes, texte ;

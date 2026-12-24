@@ -1,34 +1,28 @@
 // =========================================================================
-// === PUR ET IMPUR : ANIMAUX ET ALIMENTS (écran de l'Atelier, groupe « Bible et tradition ») ===
+// === LA CACHEROUT (écran de l'Atelier, groupe « Bible et tradition ») ===
 // =========================================================================
-// Cinq onglets : (1) les signes de pureté par sorte d'animal ; (2) le tableau des animaux, à filtrer (catégorie, statut, signes, recherche) ; (3) les oiseaux
-// interdits, avec leur verset dans le Lévitique et dans le Deutéronome ; (4) les quatre sauterelles permises, avec une vérification des signes ; (5) les
-// mélanges interdits (kilayim, viande et lait). Mêmes filtres que « Offrandes et sacrifices ». Les données sont dans js/foodLawsData.js, les filtres dans
+// Trois onglets : (1) « Principes » : les trois familles d'aliments et l'essentiel des règles, en rubriques repliables ; (2) « Animaux » : une sous-rangée
+// par famille (quadrupèdes, poissons, oiseaux, insectes), chacune avec ses signes, puis les noms de la Torah, puis les listes d'aujourd'hui ;
+// (3) « Mélanges » : la viande et le lait, puis les autres mélanges de la Torah (kilayim). Les données sont dans js/foodLawsData.js, les filtres dans
 // js/foodLawsCore.js (testés), les textes de l'écran sous `tools.food_*` de ui/fr.json. Outil d'étude, pas une décision de halakha. Tout passe par
 // textContent, jamais par du HTML.
 
-// Onglets de la rangée principale, puis les trois de « Aujourd'hui » (une sous-rangée, séparée par des barres, comme la fin d'un niveau).
-const FOOD_TOP_TABS = ['signes', 'animaux', 'oiseaux', 'sauterelles', 'melanges'];
-const FOOD_TODAY_TABS = ['terrestres', 'poissons', 'oiseaux_casher'];
-const FOOD_TABS = FOOD_TOP_TABS.concat(FOOD_TODAY_TABS);
-let foodTab = 'signes';
-const foodState = {
-    animals: { cat: 'all', status: 'all', signs: 'all', query: '' },
-    birds: { source: 'all', query: '' },
-    locust: [],
-    mixtures: { cat: 'all', query: '' },
-    fish: { query: '' },
-    land: { query: '' },
-    casherBirds: { query: '' }
-};
+const FOOD_TABS = ['principes', 'animaux', 'melanges'];
+const FOOD_FAMILIES = ['quadrupedes', 'poissons', 'oiseaux', 'insectes'];
+const FOOD_CONSISTOIRE_URL = 'https://www.consistoire.org/produit/';
+let foodTab = 'principes';
+let foodFamily = 'quadrupedes';
+const foodState = { locust: [], query: { fish: '', land: '', casherBirds: '', birds: '' } };
 
 function toolFoodLawsInit() {
-    foodTab = 'signes';
+    foodTab = 'principes';
+    foodFamily = 'quadrupedes';
     foodRender();
 }
 
-function foodPick(tab) {
-    foodTab = FOOD_TABS.indexOf(tab) >= 0 ? tab : 'signes';
+function foodPick(tab, family) {
+    foodTab = FOOD_TABS.indexOf(tab) >= 0 ? tab : 'principes';
+    if (FOOD_FAMILIES.indexOf(family) >= 0) foodFamily = family;
     foodRender();
     const screen = toolEl('screen-tool-foodlaws');
     if (screen) screen.scrollTop = 0;
@@ -48,189 +42,254 @@ function foodHebrew(tag, text, className) {
     return el;
 }
 
-function foodSelect(id, labelKey, options, current, onChange) {
-    const wrap = foodNode('label', 'kor-filter');
-    wrap.appendChild(foodNode('span', 'tool-small', t(labelKey)));
-    const select = foodNode('select', 'tool-input');
-    select.id = id;
-    options.forEach(o => {
-        const opt = foodNode('option', '', o.label);
-        opt.value = o.id;
-        select.appendChild(opt);
-    });
-    select.value = current;
-    select.onchange = () => onChange(select.value);
-    wrap.appendChild(select);
-    return wrap;
-}
-
-function foodOptions(map) {
-    return [{ id: 'all', label: t('tools.food_all') }].concat(Object.keys(map).map(id => ({ id: id, label: map[id] })));
-}
-
-function foodSearch(id, current, onInput) {
-    const wrap = foodNode('label', 'kor-filter kor-search');
-    wrap.appendChild(foodNode('span', 'tool-small', t('tools.food_search')));
-    const input = foodNode('input', 'tool-input');
-    input.type = 'search';
-    input.id = id;
-    input.autocomplete = 'off';
-    input.placeholder = t('tools.food_search_placeholder');
-    input.value = current;
-    input.oninput = () => onInput(input.value);
-    wrap.appendChild(input);
-    return wrap;
-}
-
-function foodResetButton(id, onReset) {
-    const reset = foodNode('button', 'tool-history-chip kor-reset', t('tools.food_reset'));
-    reset.type = 'button';
-    reset.id = id;
-    reset.onclick = onReset;
-    return reset;
-}
-
 function foodRender() {
-    const inToday = FOOD_TODAY_TABS.indexOf(foodTab) >= 0;
     const tabs = toolEl('tool-food-tabs');
     toolClear(tabs);
-    // « Liste contemporaine » ouvre la sous-rangée (premier choix par défaut) ; elle reste ouverte tant qu'un de ses trois onglets est choisi.
-    toolTabs(tabs, FOOD_TOP_TABS.concat(['today']).map(id => ({ id: id, label: t('tools.food_tab_' + id), btnId: 'tool-food-tab-' + id })),
-        inToday ? 'today' : foodTab, id => foodPick(id === 'today' ? FOOD_TODAY_TABS[0] : id));
+    toolTabs(tabs, FOOD_TABS.map(id => ({ id: id, label: t('tools.food_tab_' + id), btnId: 'tool-food-tab-' + id })), foodTab, foodPick);
 
-    const todayRow = toolEl('tool-food-today');
-    toolClear(todayRow);
-    todayRow.classList.toggle('hidden', !inToday);
-    // Lien vers la liste officielle du Consistoire, entre « Liste contemporaine » et ses sous-onglets (ouvert dans un nouvel onglet).
-    const oldLink = document.getElementById('tool-food-consistoire');
-    if (oldLink) oldLink.remove();
-    if (inToday) {
-        const consistoire = foodNode('a', 'final-link food-consistoire', t('tools.food_consistoire_link'));
-        consistoire.id = 'tool-food-consistoire';
-        consistoire.href = 'https://www.consistoire.org/produit/';
-        consistoire.target = '_blank';
-        consistoire.rel = 'noopener noreferrer';
-        todayRow.parentNode.insertBefore(consistoire, todayRow);
-    }
-    if (inToday) toolSubTabs(todayRow, FOOD_TODAY_TABS.map(id => ({ id: id, label: t('tools.food_tab_' + id), btnId: 'tool-food-tab-' + id })), foodTab, foodPick);
+    const families = toolEl('tool-food-families');
+    toolClear(families);
+    families.classList.toggle('hidden', foodTab !== 'animaux');
+    if (foodTab === 'animaux') toolSubTabs(families, FOOD_FAMILIES.map(id => ({ id: id, label: t('tools.food_fam_' + id), btnId: 'tool-food-fam-' + id })),
+        foodFamily, id => foodPick('animaux', id));
+
     const body = toolEl('tool-food-body');
     toolClear(body);
-    body.appendChild(foodNode('p', 'tool-small', t('tools.food_lead_' + foodTab)));
-    ({ signes: foodRenderSigns, animaux: foodRenderAnimals, oiseaux: foodRenderBirds, sauterelles: foodRenderLocusts, melanges: foodRenderMixtures, poissons: foodRenderFish, terrestres: foodRenderLand, oiseaux_casher: foodRenderCasherBirds }[foodTab])(body);
+    if (foodTab === 'principes') foodRenderPrinciples(body);
+    else if (foodTab === 'melanges') foodRenderMixtures(body);
+    else ({ quadrupedes: foodRenderLand, poissons: foodRenderFish, oiseaux: foodRenderBirds, insectes: foodRenderInsects }[foodFamily])(body);
 }
 
-// --- 1. Les signes -----------------------------------------------------------------------------------------------------------------
-function foodRenderSigns(body) {
-    FoodLawsData.SIGN_CARDS.forEach(c => {
-        const card = foodNode('article', 'tool-result kor-type');
-        const head = foodNode('div', 'kor-type-head');
-        head.appendChild(foodHebrew('strong', c.he, 'kor-he'));
-        head.appendChild(foodNode('span', 'kor-type-name', c.fr));
-        card.appendChild(head);
-        card.appendChild(foodNode('p', 'tool-small', c.text));
-        card.appendChild(foodNode('p', 'tool-small kor-ref', c.ref));
-        card.dataset.sign = c.id;
-        body.appendChild(card);
-    });
+// --- Les briques communes ------------------------------------------------------------------------------------------------------------
+// Une rubrique repliable : un titre, sous lui une ligne discrète (`hint`), à droite un effectif (`count`).
+function foodFold(id, title, hint, count) {
+    const box = foodNode('details', 'kor-details food-fold');
+    box.id = 'food-fold-' + id;
+    const summary = foodNode('summary');
+    const main = foodNode('span', 'food-fold-title', title);
+    if (hint) main.appendChild(foodNode('small', 'food-fold-hint', hint));
+    summary.appendChild(main);
+    if (count) summary.appendChild(foodNode('span', 'food-fold-count', String(count)));
+    box.appendChild(summary);
+    return box;
 }
 
-// --- 2. Le tableau des animaux -----------------------------------------------------------------------------------------------------
-function foodRenderAnimals(body) {
-    const D = FoodLawsData;
-    const f = foodState.animals;
-    const grid = foodNode('div', 'kor-filters');
-    const set = key => value => { f[key] = value; foodRenderAnimalRows(); };
-    grid.appendChild(foodSelect('food-f-cat', 'tools.food_f_cat', foodOptions(D.CATEGORIES), f.cat, set('cat')));
-    grid.appendChild(foodSelect('food-f-status', 'tools.food_f_status', foodOptions(D.STATUS), f.status, set('status')));
-    grid.appendChild(foodSelect('food-f-signs', 'tools.food_f_signs', foodOptions({ both: D.SIGNS.both, hoof: D.SIGNS.hoof, cud: D.SIGNS.cud }), f.signs, set('signs')));
-    body.appendChild(grid);
-    body.appendChild(foodSearch('food-f-query', f.query, v => { f.query = v; foodRenderAnimalRows(); }));
-    body.appendChild(foodResetButton('food-reset', () => { Object.assign(f, { cat: 'all', status: 'all', signs: 'all', query: '' }); foodRender(); }));
+// Une liste à lignes serrées, et ses lignes : nom à gauche, hébreu à droite, précisions dessous.
+function foodList(id) {
+    const list = foodNode('div', 'food-rows');
+    if (id) list.id = id;
+    return list;
+}
+
+function foodRow(name, he, lines, tone) {
+    const row = foodNode('div', 'food-row' + (tone ? ' is-' + tone : ''));
+    row.appendChild(foodNode('span', 'food-row-name', name));
+    if (he) row.appendChild(foodHebrew('span', he, 'food-row-he'));
+    lines.filter(Boolean).forEach(line => row.appendChild(foodNode('small', 'food-row-sub', line)));
+    return row;
+}
+
+function foodGroupTitle(text) { return foodNode('h4', 'food-group-title', text); }
+
+// La carte des signes d'une famille (« Il en faut deux… »).
+function foodSignCard(id) {
+    const c = FoodLawsData.SIGN_CARDS.filter(x => x.id === id)[0];
+    const card = foodNode('article', 'tool-result kor-type');
+    const head = foodNode('div', 'kor-type-head');
+    head.appendChild(foodHebrew('strong', c.he, 'kor-he'));
+    head.appendChild(foodNode('span', 'kor-type-name', c.fr));
+    card.appendChild(head);
+    card.appendChild(foodNode('p', 'tool-small', c.text));
+    card.appendChild(foodNode('p', 'tool-small kor-ref', c.ref));
+    card.dataset.sign = c.id;
+    return card;
+}
+
+function foodConsistoireLink() {
+    const link = foodNode('a', 'final-link food-consistoire', t('tools.food_consistoire_link'));
+    link.href = FOOD_CONSISTOIRE_URL;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+}
+
+// Une liste longue à chercher : le champ, un message (effectif ou « rien »), puis les lignes, redessinées à chaque frappe.
+// `spec` : { key (dans foodState.query), filter(query) → éléments, draw(list, éléments), countKey, total }.
+function foodSearchable(box, spec) {
+    const input = foodNode('input', 'tool-input food-search');
+    input.type = 'search';
+    input.id = 'food-q-' + spec.key;
+    input.autocomplete = 'off';
+    input.placeholder = t('tools.food_search_placeholder');
+    input.setAttribute('aria-label', t('tools.food_search'));
+    input.value = foodState.query[spec.key];
     const msg = foodNode('p', 'tool-msg', '');
-    msg.id = 'food-msg';
     msg.setAttribute('role', 'status');
-    body.appendChild(msg);
-    const list = foodNode('div', 'kor-list');
-    list.id = 'food-rows';
-    body.appendChild(list);
-    foodRenderAnimalRows();
+    const list = foodNode('div', 'food-results');
+    list.id = 'food-results-' + spec.key;
+    const run = () => {
+        const q = foodState.query[spec.key];
+        const rows = spec.filter(q);
+        toolClear(list);
+        spec.draw(list, rows);
+        msg.textContent = !rows.length ? t('tools.food_none') : (q ? t(spec.countKey, { n: rows.length, total: spec.total }) : '');
+    };
+    input.oninput = () => { foodState.query[spec.key] = input.value; run(); };
+    box.appendChild(input);
+    box.appendChild(msg);
+    box.appendChild(list);
+    run();
 }
 
-function foodRenderAnimalRows() {
+// --- 1. Les principes ----------------------------------------------------------------------------------------------------------------
+function foodRenderPrinciples(body) {
     const D = FoodLawsData;
-    const rows = FoodLawsCore.filterAnimals(foodState.animals);
-    const list = toolEl('food-rows');
-    toolClear(list);
-    rows.forEach(a => {
-        const card = foodNode('article', 'tool-result kor-card food-card is-' + a.status);
-        card.dataset.row = a.id;
-        const head = foodNode('div', 'kor-card-head');
-        head.appendChild(foodHebrew('strong', a.he, 'kor-he'));
-        head.appendChild(foodNode('span', 'kor-situation', a.fr));
-        card.appendChild(head);
-        const tags = foodNode('div', 'kor-tags');
-        tags.appendChild(foodNode('span', 'kor-tag food-tag-' + a.status, D.STATUS[a.status]));
-        tags.appendChild(foodNode('span', 'kor-tag', D.CATEGORIES[a.cat]));
-        if (a.cat === 'terre') {
-            tags.appendChild(foodNode('span', 'kor-tag', t(a.hoof ? 'tools.food_hoof_yes' : 'tools.food_hoof_no')));
-            tags.appendChild(foodNode('span', 'kor-tag', t(a.cud ? 'tools.food_cud_yes' : 'tools.food_cud_no')));
+    const basics = foodNode('div', 'food-basics');
+    D.BASICS.forEach(b => {
+        const cell = foodNode('article', 'food-basic is-' + b.id);
+        cell.appendChild(foodHebrew('strong', b.he, 'food-basic-he'));
+        cell.appendChild(foodNode('span', 'food-basic-name', b.fr));
+        cell.appendChild(foodNode('small', 'food-basic-text', b.text));
+        basics.appendChild(cell);
+    });
+    body.appendChild(basics);
+    D.PRINCIPLES.forEach(p => {
+        const fold = foodFold(p.id, p.title, p.hint);
+        const list = foodNode('ul', 'food-points');
+        p.items.forEach(item => {
+            const li = foodNode('li', '', item.text);
+            if (item.ref) li.appendChild(foodNode('small', 'food-point-ref', item.ref));
+            list.appendChild(li);
+        });
+        fold.appendChild(list);
+        if (p.go) {
+            const go = foodNode('button', 'tool-history-chip food-go', p.go.label + ' ›');
+            go.type = 'button';
+            go.onclick = () => foodPick(p.go.tab);
+            fold.appendChild(go);
         }
-        card.appendChild(tags);
-        if (a.note) card.appendChild(foodNode('p', 'tool-small', a.note));
-        card.appendChild(foodNode('p', 'tool-small kor-ref', a.ref));
-        list.appendChild(card);
+        body.appendChild(fold);
     });
-    toolEl('food-msg').textContent = rows.length ? t('tools.food_count', { n: rows.length, total: D.ANIMALS.length }) : t('tools.food_none');
 }
 
-// --- 3. Les oiseaux ----------------------------------------------------------------------------------------------------------------
+// --- 2. Les animaux : les quadrupèdes ------------------------------------------------------------------------------------------------
+function foodRenderLand(body) {
+    const D = FoodLawsData;
+    body.appendChild(foodSignCard('terre'));
+
+    const torah = D.ANIMALS.filter(a => a.cat === 'terre');
+    const named = foodFold('land-torah', t('tools.food_torah_named'), t('tools.food_names_note'), torah.length);
+    [['pur', 'tools.food_group_pure'], ['impur', 'tools.food_group_one_sign']].forEach(group => {
+        named.appendChild(foodGroupTitle(t(group[1])));
+        const list = foodList();
+        torah.filter(a => a.status === group[0]).forEach(a => list.appendChild(foodRow(a.fr, a.he, [a.note, a.ref], a.status)));
+        named.appendChild(list);
+    });
+    body.appendChild(named);
+
+    const today = foodFold('land-today', t('tools.food_today'), t('tools.food_today_compiled'), D.LAND_CONTEMPORARY.length);
+    today.appendChild(foodNode('p', 'tool-small', t('tools.food_land_note')));
+    today.appendChild(foodConsistoireLink());
+    foodSearchable(today, {
+        key: 'land', total: D.LAND_CONTEMPORARY.length, countKey: 'tools.food_land_count',
+        filter: q => FoodLawsCore.filterLand({ query: q }),
+        draw: (box, rows) => Object.keys(D.LAND_GROUPS).forEach(group => {
+            const mine = rows.filter(a => a.group === group);
+            if (!mine.length) return;
+            box.appendChild(foodGroupTitle(D.LAND_GROUPS[group]));
+            const list = foodList();
+            mine.forEach(a => list.appendChild(foodRow(a.fr, '', [a.lat, a.note], 'pur')));
+            box.appendChild(list);
+        })
+    });
+    body.appendChild(today);
+}
+
+// --- 2 bis. Les poissons (liste du Consistoire, séparée du texte biblique) -------------------------------------------------------------
+function foodRenderFish(body) {
+    const D = FoodLawsData;
+    body.appendChild(foodSignCard('eau'));
+    const today = foodFold('fish-today', t('tools.food_today'), t('tools.food_today_fish'), D.CONSISTOIRE_POISSONS.length);
+    today.appendChild(foodNode('p', 'tool-small', t('tools.food_fish_note')));
+    today.appendChild(foodConsistoireLink());
+    foodSearchable(today, {
+        key: 'fish', total: D.CONSISTOIRE_POISSONS.length, countKey: 'tools.food_fish_count',
+        filter: q => FoodLawsCore.filterFish({ query: q }),
+        draw: (box, rows) => {
+            if (!rows.length) return;
+            const list = foodList();
+            rows.forEach(p => list.appendChild(foodRow(p.fr, '', [p.lat,
+                p.alias ? t('tools.food_fish_alias', { alias: p.alias }) : '',
+                p.excl ? t('tools.food_fish_excl', { excl: p.excl }) : '',
+                p.note], 'pur')));
+            box.appendChild(list);
+        }
+    });
+    body.appendChild(today);
+}
+
+// --- 2 ter. Les oiseaux ----------------------------------------------------------------------------------------------------------------
 function foodRenderBirds(body) {
-    const f = foodState.birds;
-    const grid = foodNode('div', 'kor-filters');
-    const sources = { lev: t('tools.food_src_lev'), dt: t('tools.food_src_dt'), both: t('tools.food_src_both') };
-    grid.appendChild(foodSelect('food-f-source', 'tools.food_f_source', foodOptions(sources), f.source, v => { f.source = v; foodRenderBirdRows(); }));
-    body.appendChild(grid);
-    body.appendChild(foodSearch('food-b-query', f.query, v => { f.query = v; foodRenderBirdRows(); }));
-    body.appendChild(foodResetButton('food-b-reset', () => { Object.assign(f, { source: 'all', query: '' }); foodRender(); }));
-    const msg = foodNode('p', 'tool-msg', '');
-    msg.id = 'food-b-msg';
-    msg.setAttribute('role', 'status');
-    body.appendChild(msg);
-    const list = foodNode('div', 'kor-list');
-    list.id = 'food-b-rows';
-    body.appendChild(list);
-    // Les signes de la Michna : sous la liste.
-    const signs = foodNode('article', 'tool-result kor-type');
-    signs.appendChild(foodNode('strong', '', t('tools.food_bird_signs')));
-    FoodLawsData.BIRD_SIGNS.forEach(s => signs.appendChild(foodNode('p', 'tool-small', (s.pure ? '✓ ' + t('tools.food_pure') : '✗ ' + t('tools.food_impure')) + ' : ' + s.fr + ' (' + s.ref + ')')));
-    body.appendChild(signs);
-    foodRenderBirdRows();
-}
+    const D = FoodLawsData;
+    const card = foodSignCard('oiseaux');
+    card.appendChild(foodNode('strong', 'food-signs-title', t('tools.food_bird_signs')));
+    D.BIRD_SIGNS.forEach(s => card.appendChild(foodNode('p', 'tool-small food-sign-line', (s.pure ? '✓ ' + t('tools.food_pure') : '✗ ' + t('tools.food_impure')) + ' : ' + s.fr)));
+    body.appendChild(card);
 
-function foodRenderBirdRows() {
-    const rows = FoodLawsCore.filterBirds(foodState.birds);
-    const list = toolEl('food-b-rows');
-    toolClear(list);
-    rows.forEach(b => {
-        const card = foodNode('article', 'tool-result kor-card food-card is-impur');
-        card.dataset.row = b.id;
-        const head = foodNode('div', 'kor-card-head');
-        head.appendChild(foodHebrew('strong', b.he, 'kor-he'));
-        head.appendChild(foodNode('span', 'kor-situation', b.fr));
-        card.appendChild(head);
-        const tags = foodNode('div', 'kor-tags');
-        if (b.lev) tags.appendChild(foodNode('span', 'kor-tag', t('tools.food_lev', { v: b.lev })));
-        if (b.dt) tags.appendChild(foodNode('span', 'kor-tag', t('tools.food_dt', { v: b.dt })));
-        card.appendChild(tags);
-        if (b.note) card.appendChild(foodNode('p', 'tool-small', b.note));
-        list.appendChild(card);
+    const torah = foodFold('birds-torah', t('tools.food_birds_forbidden'), t('tools.food_names_note'), D.BIRDS.length);
+    torah.appendChild(foodNode('p', 'tool-small', t('tools.food_birds_lead')));
+    foodSearchable(torah, {
+        key: 'birds', total: D.BIRDS.length, countKey: 'tools.food_birds_count',
+        filter: q => FoodLawsCore.filterBirds({ query: q }),
+        draw: (box, rows) => {
+            if (!rows.length) return;
+            const list = foodList();
+            rows.forEach(b => {
+                const verses = [b.lev ? t('tools.food_lev', { v: b.lev }) : '', b.dt ? t('tools.food_dt', { v: b.dt }) : ''].filter(Boolean).join(' · ');
+                list.appendChild(foodRow(b.fr, b.he, [b.note, verses], 'impur'));
+            });
+            box.appendChild(list);
+        }
     });
-    toolEl('food-b-msg').textContent = rows.length ? t('tools.food_birds_count', { n: rows.length, total: FoodLawsData.BIRDS.length }) : t('tools.food_none');
+    body.appendChild(torah);
+
+    const today = foodFold('birds-today', t('tools.food_today'), t('tools.food_today_compiled'), D.BIRDS_CASHER.length);
+    today.appendChild(foodNode('p', 'tool-small', t('tools.food_casher_birds_note')));
+    today.appendChild(foodConsistoireLink());
+    foodSearchable(today, {
+        key: 'casherBirds', total: D.BIRDS_CASHER.length, countKey: 'tools.food_casher_birds_count',
+        filter: q => FoodLawsCore.filterCasherBirds({ query: q }),
+        draw: (box, rows) => Object.keys(D.BIRDS_CASHER_STATUS).forEach(status => {
+            const mine = rows.filter(b => b.status === status);
+            if (!mine.length) return;
+            box.appendChild(foodGroupTitle(D.BIRDS_CASHER_STATUS[status]));
+            const list = foodList();
+            // Vert pour les oiseaux acceptés, rouge pour les interdits, neutre pour les cas litigieux.
+            const tone = status === 'refuse' ? 'impur' : (status === 'litigieux' ? '' : 'pur');
+            mine.forEach(b => list.appendChild(foodRow(b.fr, '', [b.lat, b.note], tone)));
+            box.appendChild(list);
+        })
+    });
+    body.appendChild(today);
 }
 
-// --- 4. Les sauterelles ------------------------------------------------------------------------------------------------------------
+// --- 2 quater. Les insectes : les sauterelles à vérifier, puis les rampants -------------------------------------------------------------
+function foodRenderInsects(body) {
+    const D = FoodLawsData;
+    body.appendChild(foodSignCard('insectes'));
+    foodRenderLocusts(body);
+    const crawling = D.ANIMALS.filter(a => a.cat === 'rampant');
+    const fold = foodFold('crawling', t('tools.food_crawling'), t('tools.food_names_note'), crawling.length);
+    fold.appendChild(foodSignCard('rampants'));
+    const list = foodList();
+    crawling.forEach(a => list.appendChild(foodRow(a.fr, a.he, [a.note, a.ref], 'impur')));
+    fold.appendChild(list);
+    body.appendChild(fold);
+}
+
 function foodRenderLocusts(body) {
     const D = FoodLawsData;
+    body.appendChild(foodNode('h4', 'tool-h', t('tools.food_locust_check')));
     const names = foodNode('div', 'kor-tags food-locusts');
     D.LOCUSTS.forEach(l => {
         const tag = foodNode('span', 'kor-tag');
@@ -239,7 +298,7 @@ function foodRenderLocusts(body) {
         names.appendChild(tag);
     });
     body.appendChild(names);
-    body.appendChild(foodNode('h4', 'tool-h', t('tools.food_locust_check')));
+    body.appendChild(foodNode('p', 'tool-small', t('tools.food_locust_lead')));
     const box = foodNode('div', 'food-checks');
     D.LOCUST_SIGNS.forEach(s => {
         const label = foodNode('label', 'food-check');
@@ -278,151 +337,39 @@ function foodRenderLocustVerdict() {
     }
 }
 
-// --- 5. Les mélanges ---------------------------------------------------------------------------------------------------------------
+// --- 3. Les mélanges ---------------------------------------------------------------------------------------------------------------
 function foodRenderMixtures(body) {
-    const f = foodState.mixtures;
-    const grid = foodNode('div', 'kor-filters');
-    grid.appendChild(foodSelect('food-f-mix', 'tools.food_f_mix', foodOptions(FoodLawsData.MIXTURES_CATS), f.cat, v => { f.cat = v; foodRenderMixtureRows(); }));
-    body.appendChild(grid);
-    body.appendChild(foodSearch('food-m-query', f.query, v => { f.query = v; foodRenderMixtureRows(); }));
-    body.appendChild(foodResetButton('food-m-reset', () => { Object.assign(f, { cat: 'all', query: '' }); foodRender(); }));
-    const msg = foodNode('p', 'tool-msg', '');
-    msg.id = 'food-m-msg';
-    msg.setAttribute('role', 'status');
-    body.appendChild(msg);
-    const list = foodNode('div', 'kor-list');
-    list.id = 'food-m-rows';
-    body.appendChild(list);
-    foodRenderMixtureRows();
-}
-
-function foodRenderMixtureRows() {
     const D = FoodLawsData;
-    const rows = FoodLawsCore.filterMixtures(foodState.mixtures);
-    const list = toolEl('food-m-rows');
-    toolClear(list);
-    rows.forEach(m => {
-        const card = foodNode('article', 'tool-result kor-card food-card is-impur');
-        card.dataset.row = m.id;
-        const head = foodNode('div', 'kor-card-head');
-        head.appendChild(foodHebrew('strong', m.he, 'kor-he'));
-        head.appendChild(foodNode('span', 'kor-situation', m.fr));
-        card.appendChild(head);
-        const tags = foodNode('div', 'kor-tags');
-        tags.appendChild(foodNode('span', 'kor-tag', D.MIXTURES_CATS[m.cat]));
-        card.appendChild(tags);
-        card.appendChild(foodNode('p', 'tool-small', m.text));
-        card.appendChild(foodNode('p', 'tool-small kor-ref', m.ref));
-        card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_sources', { src: m.sources })));
-        list.appendChild(card);
+    // Viande et lait : le verset, puis la pratique.
+    const verse = D.MIXTURES.filter(m => m.cat === 'viande')[0];
+    const card = foodNode('article', 'tool-result kor-type');
+    const head = foodNode('div', 'kor-type-head');
+    head.appendChild(foodHebrew('strong', verse.he, 'kor-he'));
+    head.appendChild(foodNode('span', 'kor-type-name', verse.fr));
+    card.appendChild(head);
+    card.appendChild(foodNode('p', 'tool-small', verse.text));
+    card.appendChild(foodNode('p', 'tool-small kor-ref', verse.ref));
+    card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_sources', { src: verse.sources })));
+    body.appendChild(card);
+
+    const rules = foodList('food-meat-milk');
+    rules.classList.add('is-prose');
+    D.MEAT_MILK.forEach(r => {
+        const row = foodRow(r.title, '', [r.text, r.ref]);
+        row.dataset.row = r.id;
+        rules.appendChild(row);
     });
-    toolEl('food-m-msg').textContent = rows.length ? t('tools.food_mix_count', { n: rows.length, total: D.MIXTURES.length }) : t('tools.food_none');
-}
+    body.appendChild(rules);
 
-// --- 6. Les poissons autorisés aujourd'hui (liste du Consistoire, séparée du texte biblique) ------------------------------------------
-function foodRenderFish(body) {
-    const f = foodState.fish;
-    body.appendChild(foodNode('p', 'tool-small food-fish-note', t('tools.food_fish_note')));
-    body.appendChild(foodSearch('food-p-query', f.query, v => { f.query = v; foodRenderFishRows(); }));
-    body.appendChild(foodResetButton('food-p-reset', () => { Object.assign(f, { query: '' }); foodRender(); }));
-    const msg = foodNode('p', 'tool-msg', '');
-    msg.id = 'food-p-msg';
-    msg.setAttribute('role', 'status');
-    body.appendChild(msg);
-    const list = foodNode('div', 'kor-list');
-    list.id = 'food-p-rows';
-    body.appendChild(list);
-    foodRenderFishRows();
-}
-
-function foodRenderFishRows() {
-    const rows = FoodLawsCore.filterFish(foodState.fish);
-    const list = toolEl('food-p-rows');
-    toolClear(list);
-    rows.forEach(p => {
-        const card = foodNode('article', 'tool-result kor-card food-card is-pur');
-        const head = foodNode('div', 'kor-card-head');
-        head.appendChild(foodNode('span', 'kor-situation', p.fr));
-        card.appendChild(head);
-        if (p.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: p.lat })));
-        if (p.alias) card.appendChild(foodNode('p', 'tool-small', t('tools.food_fish_alias', { alias: p.alias })));
-        if (p.excl) card.appendChild(foodNode('p', 'tool-small food-fish-excl', t('tools.food_fish_excl', { excl: p.excl })));
-        if (p.note) card.appendChild(foodNode('p', 'tool-small', p.note));
-        list.appendChild(card);
+    const others = D.MIXTURES.filter(m => m.cat !== 'viande');
+    const fold = foodFold('kilayim', t('tools.food_kilayim'), t('tools.food_kilayim_hint'), others.length);
+    const list = foodList('food-kilayim');
+    list.classList.add('is-prose');
+    others.forEach(m => {
+        const row = foodRow(m.fr, m.he, [m.text, m.ref + ' · ' + m.sources]);
+        row.dataset.row = m.id;
+        list.appendChild(row);
     });
-    toolEl('food-p-msg').textContent = rows.length ? t('tools.food_fish_count', { n: rows.length, total: FoodLawsData.CONSISTOIRE_POISSONS.length }) : t('tools.food_none');
-}
-
-// --- 7. Les animaux terrestres aujourd'hui (compilation de sources, séparée du texte biblique) ---------------------------------------
-function foodRenderLand(body) {
-    const f = foodState.land;
-    body.appendChild(foodNode('p', 'tool-small food-fish-note', t('tools.food_land_note')));
-    body.appendChild(foodSearch('food-t-query', f.query, v => { f.query = v; foodRenderLandRows(); }));
-    body.appendChild(foodResetButton('food-t-reset', () => { Object.assign(f, { query: '' }); foodRender(); }));
-    const msg = foodNode('p', 'tool-msg', '');
-    msg.id = 'food-t-msg';
-    msg.setAttribute('role', 'status');
-    body.appendChild(msg);
-    const list = foodNode('div', 'kor-list');
-    list.id = 'food-t-rows';
-    body.appendChild(list);
-    foodRenderLandRows();
-}
-
-function foodRenderLandRows() {
-    const D = FoodLawsData;
-    const rows = FoodLawsCore.filterLand(foodState.land);
-    const list = toolEl('food-t-rows');
-    toolClear(list);
-    rows.forEach(a => {
-        const card = foodNode('article', 'tool-result kor-card food-card is-pur');
-        const head = foodNode('div', 'kor-card-head');
-        head.appendChild(foodNode('span', 'kor-situation', a.fr));
-        card.appendChild(head);
-        const tags = foodNode('div', 'kor-tags');
-        tags.appendChild(foodNode('span', 'kor-tag', D.LAND_GROUPS[a.group]));
-        card.appendChild(tags);
-        if (a.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: a.lat })));
-        if (a.note) card.appendChild(foodNode('p', 'tool-small', a.note));
-        list.appendChild(card);
-    });
-    toolEl('food-t-msg').textContent = rows.length ? t('tools.food_land_count', { n: rows.length, total: D.LAND_CONTEMPORARY.length }) : t('tools.food_none');
-}
-
-// --- 8. Les oiseaux réputés casher aujourd'hui (compilation de sources, séparée des noms bibliques) ----------------------------------
-function foodRenderCasherBirds(body) {
-    const f = foodState.casherBirds;
-    body.appendChild(foodNode('p', 'tool-small food-fish-note', t('tools.food_casher_birds_note')));
-    body.appendChild(foodSearch('food-c-query', f.query, v => { f.query = v; foodRenderCasherBirdRows(); }));
-    body.appendChild(foodResetButton('food-c-reset', () => { Object.assign(f, { query: '' }); foodRender(); }));
-    const msg = foodNode('p', 'tool-msg', '');
-    msg.id = 'food-c-msg';
-    msg.setAttribute('role', 'status');
-    body.appendChild(msg);
-    const list = foodNode('div', 'kor-list');
-    list.id = 'food-c-rows';
-    body.appendChild(list);
-    foodRenderCasherBirdRows();
-}
-
-function foodRenderCasherBirdRows() {
-    const D = FoodLawsData;
-    const rows = FoodLawsCore.filterCasherBirds(foodState.casherBirds);
-    const list = toolEl('food-c-rows');
-    toolClear(list);
-    rows.forEach(b => {
-        // Vert pour les oiseaux acceptés, rouge pour les interdits, neutre pour les cas litigieux.
-        const cls = b.status === 'refuse' ? 'impur' : (b.status === 'litigieux' ? '' : 'pur');
-        const card = foodNode('article', 'tool-result kor-card food-card' + (cls ? ' is-' + cls : ''));
-        const head = foodNode('div', 'kor-card-head');
-        head.appendChild(foodNode('span', 'kor-situation', b.fr));
-        card.appendChild(head);
-        const tags = foodNode('div', 'kor-tags');
-        tags.appendChild(foodNode('span', 'kor-tag' + (cls ? ' food-tag-' + cls : ''), D.BIRDS_CASHER_STATUS[b.status]));
-        card.appendChild(tags);
-        if (b.lat) card.appendChild(foodNode('p', 'tool-small kor-ref', t('tools.food_land_lat', { lat: b.lat })));
-        if (b.note) card.appendChild(foodNode('p', 'tool-small', b.note));
-        list.appendChild(card);
-    });
-    toolEl('food-c-msg').textContent = rows.length ? t('tools.food_casher_birds_count', { n: rows.length, total: D.BIRDS_CASHER.length }) : t('tools.food_none');
+    fold.appendChild(list);
+    body.appendChild(fold);
 }

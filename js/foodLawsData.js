@@ -1,7 +1,7 @@
 // =========================================================================
-// === PUR ET IMPUR : ANIMAUX ET ALIMENTS (DONNÉES) ===
+// === LA CACHEROUT (DONNÉES) ===
 // =========================================================================
-// Les animaux permis et interdits (Lévitique 11, Deutéronome 14), les oiseaux interdits, les quatre sauterelles permises et les mélanges interdits
+// Les principes de la cacherout, les animaux permis et interdits (Lévitique 11, Deutéronome 14), les oiseaux interdits, les quatre sauterelles permises et les mélanges interdits
 // (kilayim, viande et lait). Les noms hébreux sont ceux du texte (sans voyelles) ; les noms français sont ceux de la Bible du Rabbinat (1899), qui n'est
 // qu'une des identifications possibles : pour beaucoup d'espèces (le chafan, les oiseaux, les sauterelles), l'identification s'est perdue ou est discutée,
 // et la pratique n'admet que ce qu'une tradition transmise (mésora) désigne. Outil d'étude, pas une décision de halakha. À relire par une personne compétente.
@@ -51,7 +51,7 @@
         { id: 'tinchemet', cat: 'rampant', status: 'impur', he: 'תנשמת', fr: 'Le caméléon', hoof: null, cud: null, signs: 'none', ref: 'Lévitique 11:30', note: 'Le même mot désigne aussi un oiseau interdit (Lévitique 11:18).' },
         { id: 'rampants-autres', cat: 'rampant', status: 'impur', he: 'כל שרץ השרץ על הארץ', fr: 'Tout ce qui rampe sur le ventre, sur quatre pattes ou sur beaucoup de pattes', hoof: null, cud: null, signs: 'none', ref: 'Lévitique 11:41-44', note: 'Interdit : « Ne vous rendez pas abominables par ces rampants ».' },
         // Les insectes ailés.
-        { id: 'sauterelles', cat: 'insecte', status: 'pur', he: 'ארבה, סלעם, חרגל, חגב', fr: 'Les quatre sortes de sauterelles', hoof: null, cud: null, signs: 'none', ref: 'Lévitique 11:21-22', note: 'Les seuls insectes ailés permis ; voir l’onglet « Sauterelles ».' },
+        { id: 'sauterelles', cat: 'insecte', status: 'pur', he: 'ארבה, סלעם, חרגל, חגב', fr: 'Les quatre sortes de sauterelles', hoof: null, cud: null, signs: 'none', ref: 'Lévitique 11:21-22', note: 'Les seuls insectes ailés permis.' },
         { id: 'insectes-autres', cat: 'insecte', status: 'impur', he: 'שרץ העוף', fr: 'Tout autre insecte ailé', hoof: null, cud: null, signs: 'none', ref: 'Lévitique 11:20, 23 ; Deutéronome 14:19', note: 'Interdit : « Tout insecte ailé est impur pour vous ; on n’en mangera point ».' }
     ];
 
@@ -128,11 +128,82 @@
         { id: 'eau', he: 'מים', fr: 'Animaux aquatiques', ref: 'Lévitique 11:9-12 ; Deutéronome 14:9-10',
             text: 'Deux signes réunis : des nageoires (« snapir ») ET des écailles (« kaskéset »). Tout ce qui vit dans l’eau sans les deux est « chéketz », abominable. Selon la Michna (Nida 6:9), tout poisson à écailles a aussi des nageoires, mais non l’inverse : voir une écaille suffit à reconnaître un poisson pur.' },
         { id: 'oiseaux', he: 'עוף', fr: 'Oiseaux', ref: 'Lévitique 11:13-19 ; Deutéronome 14:11-18',
-            text: 'La Torah ne donne pas de signe : elle nomme les oiseaux interdits (voir l’onglet « Oiseaux »). Les Sages en tirent des signes (Michna Houlin 3:6) : l’oiseau qui saisit sa proie avec ses serres (« dorès ») est impur ; le doigt supplémentaire, le jabot et le gésier qu’on épluche sont des signes de pureté. Aujourd’hui, on ne mange que les oiseaux dont on a une tradition transmise (Choulhan Aroukh Yoré Déa 82).' },
+            text: 'La Torah ne donne pas de signe : elle nomme les oiseaux interdits (liste ci-dessous). Les Sages en tirent des signes (Michna Houlin 3:6) : l’oiseau qui saisit sa proie avec ses serres (« dorès ») est impur ; le doigt supplémentaire, le jabot et le gésier qu’on épluche sont des signes de pureté. Aujourd’hui, on ne mange que les oiseaux dont on a une tradition transmise (Choulhan Aroukh Yoré Déa 82).' },
         { id: 'insectes', he: 'שרץ העוף', fr: 'Insectes ailés', ref: 'Lévitique 11:20-23 ; Deutéronome 14:19',
-            text: 'Tout insecte ailé est interdit, sauf quatre sortes de sauterelles dont les signes sont donnés en Lévitique 11:21 : voir l’onglet « Sauterelles ».' },
+            text: 'Tout insecte ailé est interdit, sauf quatre sortes de sauterelles dont les signes sont donnés en Lévitique 11:21 : à vérifier ci-dessous.' },
         { id: 'rampants', he: 'שרץ', fr: 'Rampants', ref: 'Lévitique 11:29-31, 41-44',
             text: 'Huit rampants sont nommés comme impurs (la taupe, le rat, le lézard, le hérisson, le crocodile, la salamandre, la limace, le caméléon) ; tout ce qui rampe sur le ventre, sur quatre pattes ou sur beaucoup de pattes est interdit. Leur cadavre transmet l’impureté (Lévitique 11:31-38).' }
+    ];
+
+    // --- L'onglet « Principes » : l'essentiel de la cacherout. Références : Choulhan Aroukh (Yoré Déa, Orah Haïm) ; à relire par un rav. -----------
+    // Les trois familles d'aliments.
+    var BASICS = [
+        { id: 'viande', he: 'בשר', fr: 'Viande', text: 'Mammifères et volailles permis, abattus et préparés selon la règle.' },
+        { id: 'lait', he: 'חלב', fr: 'Lait', text: 'Le lait des animaux permis et tout ce qui en vient.' },
+        { id: 'parve', he: 'פרווה', fr: 'Parvé', text: 'Ni viande ni lait : fruits, légumes, céréales, œufs, poissons.' }
+    ];
+    // Une rubrique : { id, title, hint, items: [{ text, ref }], go (facultatif) : { tab, label } }.
+    var PRINCIPLES = [
+        { id: 'especes', title: 'Les espèces permises', hint: 'Chaque famille d’animaux a ses signes', go: { tab: 'animaux', label: 'Voir les animaux' }, items: [
+            { text: 'Quadrupèdes : le pied fendu en deux ET la rumination. Le porc, le lapin, le cheval et le chameau sont interdits.', ref: 'Lévitique 11:3-8' },
+            { text: 'Poissons : des nageoires ET des écailles qui se détachent sans déchirer la peau. Crustacés, coquillages, anguille et lotte sont interdits.', ref: 'Lévitique 11:9-12 ; Yoré Déa 83:1' },
+            { text: 'Oiseaux : la Torah nomme les interdits. On ne mange que ceux qu’une tradition transmise autorise : poulet, dinde, canard, oie, pigeon…', ref: 'Lévitique 11:13-19 ; Yoré Déa 82' },
+            { text: 'Insectes et rampants : interdits, sauf quatre sortes de sauterelles pour les communautés qui en ont la tradition.', ref: 'Lévitique 11:20-23, 41-44' },
+            { text: 'Ce qui sort d’un animal interdit l’est aussi (son lait, ses œufs). Le miel d’abeille est permis.', ref: 'Yoré Déa 81' }
+        ] },
+        { id: 'viande', title: 'La viande : de l’animal à l’assiette', hint: 'Une espèce permise ne suffit pas', items: [
+            { text: 'Abattage rituel (« shehita ») par un « shohet » : une lame parfaitement lisse, un geste continu. Une bête morte d’elle-même est interdite.', ref: 'Deutéronome 12:21 ; 14:21 ; Yoré Déa 1 à 28' },
+            { text: 'Examen de la bête (« bedika ») : certaines lésions la rendent « taref », même bien abattue. On regarde d’abord les poumons. Les Séfarades demandent une viande « halak Beit Yossef », sans adhérence ; l’usage ashkénaze en admet certaines.', ref: 'Exode 22:30 ; Yoré Déa 39' },
+            { text: 'On retire les graisses interdites (« hélev ») et le nerf sciatique (« guid hanashé »).', ref: 'Lévitique 7:23 ; Genèse 32:33' },
+            { text: 'Le sang est interdit : on le fait sortir par trempage, salage au gros sel et rinçage, dans les trois jours qui suivent l’abattage. Souvent le boucher l’a déjà fait.', ref: 'Lévitique 17:10-14 ; Yoré Déa 69' },
+            { text: 'Le foie, trop riche en sang, se grille directement sur la flamme.', ref: 'Yoré Déa 73:1' },
+            { text: 'Les poissons ne demandent ni abattage rituel ni salage.', ref: 'Houlin 27b' }
+        ] },
+        { id: 'laitviande', title: 'Viande et lait : jamais ensemble', hint: 'Ni cuits, ni mangés, ni utilisés ensemble', go: { tab: 'melanges', label: 'Les délais et les détails' }, items: [
+            { text: 'La Torah le dit trois fois : on ne cuit pas, on ne mange pas et on ne tire aucun profit d’un mélange de viande et de lait. Pour la volaille, l’interdit vient des Sages.', ref: 'Exode 23:19 ; 34:26 ; Deutéronome 14:21 ; Yoré Déa 87' },
+            { text: 'Après la viande, on attend avant de prendre du lait, et chaque famille a sa vaisselle.', ref: 'Yoré Déa 89' }
+        ] },
+        { id: 'vegetal', title: 'Fruits, légumes et œufs', hint: 'Permis, mais à vérifier', items: [
+            { text: 'Les insectes sont interdits : on lave et on examine les légumes à feuilles, les herbes, les choux, certains fruits secs et les légumineuses.', ref: 'Yoré Déa 84' },
+            { text: 'Œuf avec une tache de sang : beaucoup le jettent en entier ; des autorités permettent, pour les œufs d’élevage non fécondés, de retirer seulement la tache.', ref: 'Yoré Déa 66:3' },
+            { text: 'Les fruits des trois premières années d’un arbre (« orla ») sont interdits, même hors d’Israël.', ref: 'Lévitique 19:23 ; Yoré Déa 294' },
+            { text: 'Les produits de la terre d’Israël ont aussi leurs lois : prélèvements (« térouma » et « maasser ») et année sabbatique (« chemita »).', ref: 'Lévitique 25:1-7 ; Nombres 18' }
+        ] },
+        { id: 'produits', title: 'Les produits du commerce', hint: 'La liste des ingrédients ne suffit pas', items: [
+            { text: 'Présure, gélatine, émulsifiants (E471), arômes, vinaigre de vin, chaînes de fabrication partagées : « sans porc » ou « végétarien » ne veut pas dire casher. On se fie à une surveillance reconnue (« hekhsher ») ou aux listes d’un Beth Din.', ref: '' },
+            { text: 'Vin et jus de raisin : seulement sous surveillance. Un vin « mévouchal » (chauffé) reste permis même servi par un non-Juif.', ref: 'Yoré Déa 123' },
+            { text: 'Le fromage demande une surveillance juive ; beaucoup ne prennent aussi que du lait surveillé (« halav Israël »).', ref: 'Yoré Déa 115' },
+            { text: 'Les Sages ont encadré le pain et certains plats cuits par un non-Juif (« pat Israël », « bichoul Israël »). Pour la cuisson, il faut selon le Choulhan Aroukh qu’un Juif pose le plat sur le feu ; selon le Rema (Ashkénazes), allumer le feu suffit.', ref: 'Yoré Déa 112 et 113' }
+        ] },
+        { id: 'cuisine', title: 'La vaisselle et la cuisine', hint: 'Le goût passe d’un aliment à l’ustensile', items: [
+            { text: 'Un ustensile garde le goût de ce qu’on y a préparé. La chaleur le transmet, mais aussi un long trempage, une forte salaison ou un aliment piquant (oignon, ail) coupé au couteau.', ref: 'Yoré Déa 96 et 105' },
+            { text: 'D’où deux vaisselles séparées, viande et lait, avec leurs éponges et leurs planches.', ref: '' },
+            { text: 'Cachériser : l’ustensile rejette comme il a absorbé. Eau bouillante (« hagala ») s’il a servi avec un liquide, chauffage au rouge (« liboun ») s’il a été au feu à sec. La terre cuite et, en général, la porcelaine ne se cachérisent pas.', ref: 'Orah Haïm 451 ; Yoré Déa 121' },
+            { text: 'Le verre : pour le Choulhan Aroukh (Séfarades) il n’absorbe pas ; l’usage ashkénaze est de ne pas le cachériser pour Pessah.', ref: 'Orah Haïm 451:26' },
+            { text: 'La vaisselle de métal ou de verre achetée à un non-Juif se trempe au « mikvé » avant le premier usage (« tevilat kélim »).', ref: 'Yoré Déa 120' }
+        ] },
+        { id: 'erreur', title: 'Un mélange par erreur', hint: 'Demander avant de jeter', items: [
+            { text: 'Souvent, un interdit mélangé par accident s’annule si le permis fait soixante fois son volume.', ref: 'Yoré Déa 98:1' },
+            { text: 'La réponse dépend de beaucoup de choses : chaud ou froid, ustensile utilisé ou non depuis 24 heures, aliment piquant. Un insecte entier ne s’annule jamais.', ref: 'Yoré Déa 100 ; 103:5 ; 105' },
+            { text: 'On ne mélange jamais exprès pour annuler. Pour un cas réel, demandez à un rav.', ref: 'Yoré Déa 99:5' }
+        ] },
+        { id: 'sens', title: 'Pourquoi ces lois ?', hint: 'La sainteté, et plusieurs explications', items: [
+            { text: 'La Torah parle de sainteté et de séparation : « Soyez saints, car je suis saint ».', ref: 'Lévitique 11:44-45 ; 20:25-26' },
+            { text: 'On ne dit pas « le porc me dégoûte », mais « j’en voudrais bien, mais que faire ? Mon Père qui est au ciel me l’a interdit ».', ref: 'Rachi sur Lévitique 20:26' },
+            { text: 'Pour le Rambam, les aliments interdits sont mauvais pour le corps.', ref: 'Guide des égarés 3:48' },
+            { text: 'Pour le Ramban, manger des rapaces rendrait le caractère cruel.', ref: 'Ramban sur Lévitique 11:13' }
+        ] }
+    ];
+
+    // L'onglet « Mélanges » : la viande et le lait en pratique.
+    var MEAT_MILK = [
+        { id: 'quelle-viande', title: 'Quelle viande ?', ref: 'Yoré Déa 87:3', text: 'La Torah vise la viande de bétail ; la volaille et le gibier avec du lait sont interdits à manger par les Sages. Le poisson et les sauterelles ne comptent pas comme de la viande.' },
+        { id: 'apres-viande', title: 'Après la viande', ref: 'Yoré Déa 89:1', text: 'On attend avant de prendre du lait. Le Choulhan Aroukh demande six heures (usage séfarade, et de beaucoup d’Ashkénazes) ; des communautés attendent trois heures, d’autres une heure. Suivez l’usage de votre famille.' },
+        { id: 'apres-lait', title: 'Après le lait', ref: 'Yoré Déa 89:2', text: 'On peut passer à la viande : vérifier ses mains, manger un peu de pain ou autre chose, se rincer la bouche. Après un fromage à pâte dure, beaucoup attendent aussi longtemps qu’après la viande.' },
+        { id: 'table', title: 'À table', ref: 'Yoré Déa 88', text: 'On ne pose pas de viande sur la table où l’on mange du fromage, ni l’inverse.' },
+        { id: 'parve', title: 'Les aliments parvé', ref: 'Yoré Déa 95', text: 'Ils vont avec la viande comme avec le lait. S’ils ont été cuits ou coupés avec un ustensile de viande ou de lait, leur statut peut changer : les usages diffèrent.' },
+        { id: 'poisson-viande', title: 'Poisson et viande', ref: 'Yoré Déa 116:2-3', text: 'On ne les mange pas ensemble, pour la santé. Entre les deux, on mange et on boit quelque chose.' },
+        { id: 'poisson-lait', title: 'Poisson et lait', ref: 'Beit Yossef, Yoré Déa 87', text: 'Des communautés, surtout séfarades, s’en abstiennent ; d’autres le permettent. Suivez votre usage.' }
     ];
 
     // Liste contemporaine des poissons autorisés, publiée par le Consistoire de Paris (https://www.consistoire.org/poissons-autorises/).
@@ -315,5 +386,5 @@
         { status: 'refuse', fr: 'Oiseaux sans aucune tradition', note: 'La quasi-totalité des oiseaux sans tradition, y compris les oiseaux du Nouveau Monde (sauf la dinde).' }
     ];
 
-    return { SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS, LAND_GROUPS: LAND_GROUPS, LAND_CONTEMPORARY: LAND_CONTEMPORARY, BIRDS_CASHER_STATUS: BIRDS_CASHER_STATUS, BIRDS_CASHER: BIRDS_CASHER };
+    return { BASICS: BASICS, PRINCIPLES: PRINCIPLES, MEAT_MILK: MEAT_MILK, SIGN_CARDS: SIGN_CARDS, CATEGORIES: CATEGORIES, STATUS: STATUS, SIGNS: SIGNS, ANIMALS: ANIMALS, BIRDS: BIRDS, BIRD_SIGNS: BIRD_SIGNS, LOCUSTS: LOCUSTS, LOCUST_SIGNS: LOCUST_SIGNS, MIXTURES_CATS: MIXTURES_CATS, MIXTURES: MIXTURES, CONSISTOIRE_POISSONS: CONSISTOIRE_POISSONS, LAND_GROUPS: LAND_GROUPS, LAND_CONTEMPORARY: LAND_CONTEMPORARY, BIRDS_CASHER_STATUS: BIRDS_CASHER_STATUS, BIRDS_CASHER: BIRDS_CASHER };
 }));
