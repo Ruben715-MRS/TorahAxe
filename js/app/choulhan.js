@@ -35,6 +35,8 @@ function chlLoadIndex() {
         chlIndexPromise = fetch('data/choulhan/index.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
             chlIndex = json && Array.isArray(json.parts) ? json : null;
             if (!chlIndex) chlIndexPromise = null;
+            // Les noms des quatre parties, en anglais quand l'application est en anglais.
+            if (chlIndex && UI_LANG !== LanguageCore.BASE) translateGameData('choulhan_parts', chlIndex.parts, ['fr']);
             return chlIndex;
         });
     }

@@ -20,7 +20,8 @@ if (UI_LANG !== LanguageCore.BASE) {
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
     translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);
-    translateGameData('trades', [MetiersCore.TYPES, MetiersCore.FICHES], ['fr', 'job', 'when', 'src', 'story']);
+    translateGameData('library', LibraryCore.GENRES, ['fr']);
+    translateGameData('trades', [MetiersCore.TYPES, MetiersCore.FICHES], ['fr', 'job', 'when', 'src', 'story', 'lesson']);
     translateGameData('gematria', GematriaExamples.THEMES, ['label']);
     translateGameData('gematria', GematriaExamples.LIST, ['title', 'note', 'source']);
     translateGameData('gematria', GematriaExamples.LIST.map(e => e.words), ['tr', 'fr']);
