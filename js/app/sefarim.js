@@ -53,6 +53,8 @@ function sefLoadIndex() {
         sefIndexPromise = fetch('data/sefarim/index.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
             sefIndex = json && Array.isArray(json.books) ? json : null;
             if (!sefIndex) sefIndexPromise = null;
+            // Titres, descriptions, auteurs et parties : en anglais quand l'application est en anglais.
+            if (sefIndex && UI_LANG !== LanguageCore.BASE) translateGameData('sefarim', sefIndex.books, ['fr', 'desc', 'author']);
             return sefIndex;
         });
     }

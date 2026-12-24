@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+    if (typeof PeriodsData !== 'undefined') translateGameData('rites', PeriodsData.RITES, ['fr', 'short']);
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
