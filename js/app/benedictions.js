@@ -551,7 +551,7 @@ function benRenderFinalsRule() {
 // Les autres bénédictions du groupe « Bénédictions » du Siddour : à la vue de…, odorat, tonnerre, Chéhé'héyanou…
 const BEN_OTHER = [
     { he: 'ברכות הראייה', fr: 'À la vue de…', desc: 'Merveilles de la nature, lieux, sages et rois, cimetière', ids: ['birkhot-hareiyot'], title: 'Birkhot haRéyiyot' },
-    { he: 'ברכות הריח', fr: 'À l\'odorat', desc: 'Aromates, arbustes, herbes, fruits odoriférants', ids: ['birkhot-hareach'], title: 'Birkhot haRéa\'h' },
+    { he: 'ברכות הריח', fr: tx('À l\'odorat'), desc: 'Aromates, arbustes, herbes, fruits odoriférants', ids: ['birkhot-hareach'], title: 'Birkhot haRéa\'h' },
     { he: 'קשת', fr: 'Arc-en-ciel', desc: 'Celui qui se souvient de l\'alliance', ids: ['arc-en-ciel'], title: 'Arc-en-ciel' },
     { he: 'ברקים', fr: 'Éclairs et tonnerre', desc: 'Œuvre de la Création ; Sa force remplit le monde', ids: ['eclairs-tonnerre'], title: 'Éclairs et tonnerre' },
     { he: 'שהחיינו', fr: 'Chéhé\'héyanou', desc: 'Vêtement neuf, fruit de saison, nouvelle maison', ids: ['chehehyanou'], title: 'Chéhé\'héyanou' },

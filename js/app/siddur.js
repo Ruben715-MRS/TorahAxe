@@ -255,7 +255,7 @@ function sdFindSection(id) {
 // ouvrables par leur identifiant (sdFindSection), sans apparaître dans les listes.
 const SD_RITE_FAMILIES = [
     { fr: 'Birkat haMazon', ids: { sefarade: 'birkat-hamazon', ashkenaze: 'birkat-hamazon-ashkenaze', habad: 'birkat-hamazon-habad' } },
-    { fr: 'Bérakha Méeïn chalosh (Al haMih\'ya, Al haGuéfen, Al haEts)', ids: { sefarade: 'al-hamihya', ashkenaze: 'al-hamihya-ashkenaze', habad: 'al-hamihya-ashkenaze' } }
+    { fr: tx('Bérakha Méeïn chalosh (Al haMih\'ya, Al haGuéfen, Al haEts)'), ids: { sefarade: 'al-hamihya', ashkenaze: 'al-hamihya-ashkenaze', habad: 'al-hamihya-ashkenaze' } }
 ];
 let sdRiteHidden = [];
 let sdRiteOrig = null;            // les sections d'origine des groupes concernés : { groupId: [sections] }
@@ -4413,7 +4413,7 @@ function sdZimounControls(withForm) {
         r.appendChild(seg);
         (parent || box).appendChild(r);
     };
-    row('Hommes ayant mangé ensemble', 'zim', [[1, '1 ou 2'], [3, '3 à 9'], [10, '10 ou plus']]);
+    row('Hommes ayant mangé ensemble', 'zim', [[1, '1 ou 2'], [3, tx('3 à 9')], [10, '10 ou plus']]);
     if (withForm && sdPrefs.zim !== 1) row('Formule d\'ouverture', 'zimForm', [['a', 'Hav lan…'], ['b', 'Birchoutkhèm…']]);
     if (withForm && sdPrefs.zim !== 1) {
         const lab = sdEl('label', 'sd-check');

@@ -7950,6 +7950,8 @@ window.TORAHAXE_UI = {
    "expression": "expression"
  },
  "phrases": {
+  "À l'odorat": "Over a fragrance",
+  "3 à 9": "3 to 9",
   "Masquer les noms des groupes": "Hide the group names",
   "Disposition de la frise": "Timeline layout",
   "Dix jours de pénitence": "Ten Days of Repentance",
