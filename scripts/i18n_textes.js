@@ -16,7 +16,16 @@ function phrases() {
         const code = fs.readFileSync(f, 'utf8');
         for (const m of code.matchAll(/\btx\(('(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*")/g)) set.add(vm.runInNewContext(m[1]));
     });
+    widgetTexts().forEach(s => set.add(s));
     return set;
+}
+// Les libellés de js/widgetDataCore.js, notés pendant un calcul, et les titres des leçons quotidiennes de Chemirat Halachone (widget « Étude du jour », accueil).
+function widgetTexts() {
+    const seen = new Set(['chapitre']);
+    require(path.join(ROOT, 'js', 'widgetDataCore.js')).build({ place: { name: '', lat: 43.3, lon: 5.37, elevation: 0, tz: 'Europe/Paris' }, nowMs: Date.UTC(2026, 11, 14), days: 9, text: { tr: s => { seen.add(s); return s; } } });
+    const titles = v => { if (v && typeof v === 'object') { if (typeof v.titre === 'string') seen.add(v.titre); Object.values(v).forEach(titles); } };
+    titles(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'chemirat', 'plan.json'), 'utf8')));
+    return seen;
 }
 // Les textes des écrans de pratique : ceux de leurs données (js/*Data.js, js/*Core.js) et ceux écrits dans l'écran (js/app/). Pas les aliments, traduits par numéro.
 const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', mezouza: 'mezouzaCore.js', tsedaka: 'tsedakaCore.js' };

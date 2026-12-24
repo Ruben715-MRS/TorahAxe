@@ -258,11 +258,12 @@ function widgetHaftaraOf(civil, israel) {
     const date = new Date(civil.year, civil.month - 1, civil.day);
     const sab = HaftarotCore.sabbathInfo(TorahCore.parashaForDate(null, date, israel), widgetHaftarot, date);
     const refs = sab && sab.haftara ? (sab.haftara.s || sab.haftara.a) : null;
-    return refs && refs.length ? translationRef(HaftarotCore.refsLabel(refs)) : null;
+    return refs && refs.length ? HaftarotCore.refsLabel(refs) : null;
 }
 
 // Le nom d'un livre du Rambam : son nom français, ou le mot entre parenthèses quand il y en a un (« Déot », « Techouva »), plus court. L'article est gardé : « Le vol », « Les rois et les guerres ».
-function widgetBookName(part) { return ((uiPack() || {}).names || {})[part.fr] || part.fr; }
+// Le nom d'une partie du Rambam ou du Tanya : `works` de ui/<langue>.js, à part de `names`, dont se sert la recherche des références.
+function widgetBookName(part) { return ((uiPack() || {}).works || {})[part.fr] || part.fr; }
 function widgetRambamName(part) {
     const name = widgetBookName(part), m = name.match(/\(([^)]+)\)/);
     return m ? m[1] : name;

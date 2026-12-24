@@ -47,8 +47,8 @@ struct UpcomingView: View {
         guard let l = entry.file?.levana else { return nil }
         let now = entry.date.timeIntervalSince1970 * 1000
         if now > l.end { return nil }
-        if now >= l.start { return axe("Jusqu'au soir du \(l.lastLabel)", "Until the evening of \(l.lastLabel)") }
-        return axe("Du soir du \(l.firstLabel) au \(l.lastLabel)", "From the evening of \(l.firstLabel) to \(l.lastLabel)")
+        if now >= l.start { return axe("Jusqu'au soir du \(l.lastLabel)", "Until the evening of \(shortDay(l.lastLabel))") }
+        return axe("Du soir du \(l.firstLabel) au \(l.lastLabel)", "From the evening of \(shortDay(l.firstLabel)) to \(shortDay(l.lastLabel))")
     }
 
     var body: some View {
@@ -290,4 +290,9 @@ private struct FestivalIcon: View {
     UpcomingWidget()
 } timeline: {
     Lot3Sample.entry()
+}
+
+// « Monday, November 23 » → « November 23 » : en anglais, avec le jour de la semaine, la date serait coupée. Un libellé français (sans virgule) ne change pas.
+private func shortDay(_ label: String) -> String {
+    label.components(separatedBy: ", ").last ?? label
 }

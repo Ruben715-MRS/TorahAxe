@@ -21,7 +21,7 @@ enum Lot3Sample {
          "zmanim":[],
          "omerStart":{"day":"\(key(150))","label":"\(axe("jeudi 22 avril", "Thursday, April 22"))"},
          "feasts":[{"name":"\(axe("Hanouka", "Chanukah"))","kind":"minor","day":"\(key(6))","label":"\(axe("samedi 5 décembre", "Saturday, December 5"))","ongoing":false},
-                   {"name":"\(axe("Jeûne du 10 Tévet", "Fast of the 10th of Tevet"))","kind":"fast","day":"\(key(21))","label":"\(axe("dimanche 20 décembre", "Sunday, December 20"))","ongoing":false},
+                   {"name":"\(axe("Jeûne du 10 Tévet", "Fast of 10 Tevet"))","kind":"fast","day":"\(key(21))","label":"\(axe("dimanche 20 décembre", "Sunday, December 20"))","ongoing":false},
                    {"name":"\(axe("Tou Bichvat", "Tu BiShvat"))","kind":"minor","day":"\(key(55))","label":"\(axe("samedi 23 janvier", "Saturday, January 23"))","ongoing":false}],
          "levana":{"firstDay":"\(key(-3))","firstLabel":"\(axe("lundi 16 novembre", "Monday, November 16"))","lastDay":"\(key(4))","lastLabel":"\(axe("lundi 23 novembre", "Monday, November 23"))",
                    "start":\(ms - 259_200_000),"end":\(ms + 345_600_000)},

@@ -39,6 +39,8 @@ test('données des widgets : tous les libellés écrits dans js/widgetDataCore.j
     assert.ok(seen.size > 15);
     assert.deepStrictEqual([...seen].filter(s => !phrases[s]), []);
     ['Aujourd\'hui', 'Demain', 'Dans {n} jours', 'Chabbat'].forEach(s => assert.ok(phrases[s], s));
+    const works = box.window.TORAHAXE_UI.works, books = JSON.parse(read('data/sefarim/index.json')).books;
+    ['rambam', 'tanya'].forEach(id => books.find(b => b.id === id).parts.forEach(p => assert.ok(works[p.fr], p.fr)));
     assert.strictEqual(d.days[0].label, 'Monday, December 14');
     assert.strictEqual(W.quoteItem({ fr: 'He said: “Go”.' }, 'en-US').fr, 'He said: ‘Go’.');
 });
