@@ -21273,3 +21273,11 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .laaz-note { margin: 0; padding: 7px 0; border-top: 1px solid var(--border-soft, #c9ced8); color: var(--muted-text); font-size: 13px; }
 .laaz-card dt { color: var(--muted-text); }
 .laaz-card dd { margin: 0; color: var(--text-dark); font-weight: 600; text-align: end; }
+
+/* Téfilines du jour (js/app/tefilin-day.js) : une ligne compacte, le bouton à droite. */
+.tfd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: 18px; box-shadow: var(--card-shadow); }
+.tfd-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 0; border: 0; background: none; color: var(--text-dark); font: inherit; text-align: start; cursor: pointer; }
+.tfd-main b { font-size: 15px; }
+.tfd-main span { font-size: 13px; color: var(--muted-text); overflow-wrap: anywhere; }
+.tfd-check { flex: none; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--primary-blue); color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.tfd-card.is-done .tfd-check { background: none; border: 1px solid var(--border-soft); color: var(--muted-text); }

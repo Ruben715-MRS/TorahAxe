@@ -2020,6 +2020,10 @@ function zmReminders(body) {
             onClick: () => TorahAxeNotifications.sendTest(5).then(ok => showToast(t(ok ? 'tools.zm_rem_test_sent' : 'tools.zm_rem_denied')))
         }));
     }
+    // Les téfilines ont leur propre rappel, avec le suivi du jour.
+    if (typeof tfdHidden === 'function' && !tfdHidden()) {
+        top.appendChild(uiLinkRow({ id: 'zm-r-tefilin', title: t('tools.tfd_link'), sub: t('tools.tfd_switch_sub'), onClick: () => { tfTab = 'suivi'; openTool('tefilin', 'screen-tool-zmanim'); } }));
+    }
     details.appendChild(top);
 
     // Bougies

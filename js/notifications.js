@@ -27,6 +27,9 @@
         datesCore: function () { return root.PersonalDatesCore; },
         dates: function () { try { return JSON.parse(root.localStorage.getItem('torahaxe_dates_v1') || 'null'); } catch (e) { return null; } },
         rite: function () { try { return root.localStorage.getItem('torahaxe_rite_v1') === 'ashkenaze' ? 'ashkenaze' : 'sefarade'; } catch (e) { return 'sefarade'; } },
+        // Les téfilines du jour (js/tefilinDayCore.js) : rien pour le profil « Femme ».
+        tefilinCore: function () { return root.TefilinDayCore; },
+        tefilin: function () { try { if (root.localStorage.getItem('torahaxe_gender_v1') === 'f') return null; return JSON.parse(root.localStorage.getItem('torahaxe_tefilin_v1') || 'null'); } catch (e) { return null; } },
         // Les rappels de citation (js/quoteReminderCore.js) : la liste [{ at, id, title, body }] à programmer, sans dépendre des Zmanim ni du lieu.
         quoteItems: function (now) {
             var core = root.QuoteReminderCore;
@@ -150,7 +153,9 @@
         var dates = deps.datesCore ? deps.datesCore() : null;
         var rite = deps.rite ? deps.rite() : 'sefarade';
         var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite, israelNow) : [];
-        var allItems = zmanimItems.concat(personalItems).sort(function (a, b) { return a.at - b.at; });
+        var tefilinDay = deps.tefilinCore ? deps.tefilinCore() : null;
+        var tefilinItems = tefilinDay && place && deps.tefilin ? tefilinDay.plan(deps.tefilin(), place, deps.opts(), deps.now(), HORIZON_DAYS, israelNow, rite) : [];
+        var allItems = zmanimItems.concat(personalItems, tefilinItems).sort(function (a, b) { return a.at - b.at; });
         var wake = wakePlan(place, israelNow);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');
         var quoteP = deps.quoteItems ? deps.quoteItems(deps.now()) : Promise.resolve([]);
@@ -163,12 +168,13 @@
                 return permission().then(function (state) {
                     if (state !== 'granted') return 0;
                     var list = items.map(function (item, i) {
-                        var text = item.kind === 'personal' ? dates.describe(item, deps.tr, term) : core.describe(item, deps.tr, place, deps.locale);
+                        var text = item.kind === 'personal' ? dates.describe(item, deps.tr, term) : item.kind === 'tefilin' ? tefilinDay.describe(item, deps.tr, place, deps.locale) : core.describe(item, deps.tr, place, deps.locale);
                         var n = { id: ID_BASE + i, title: text.title, body: text.body, schedule: { at: new Date(item.at), allowWhileIdle: true } };
                         // Ce qu'on ouvre en touchant la notification (voir onOpen)
                         if (item.kind === 'omer') n.extra = { route: 'omer', mode: item.when === 'morning' ? 'morning' : 'evening', day: item.day };
                         else if (item.kind === 'hanouka') n.extra = { route: 'hanouka', night: item.night, friday: !!item.friday };
                         else if (item.kind === 'personal') n.extra = { route: 'dates' };
+                        else if (item.kind === 'tefilin') n.extra = { route: 'tefilin' };
                         return n;
                     });
                     quotes.forEach(function (q, i) {

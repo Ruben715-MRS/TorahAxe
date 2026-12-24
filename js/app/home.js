@@ -1596,6 +1596,8 @@ function homeRenderToday(content) {
     const service = homeHero(content, day, homeCountdownState);
     homeSchedule(content, day, service, homeCountdownState);
     homeCountdownTick();
+    const tefilin = typeof tfdHomeCard === 'function' ? tfdHomeCard(day) : null;
+    if (tefilin) content.appendChild(tefilin);
 
     const cards = hEl('div', 'home-cards');
     const par = homeParashaName(day);
@@ -1885,6 +1887,7 @@ function remindersStart() {
         if (extra.route === 'omer' && typeof openOmer === 'function') openOmer('screen-main', { day: extra.day, mode: extra.mode });
         else if (extra.route === 'hanouka' && typeof openHanouka === 'function') openHanouka('screen-main', { night: extra.night, friday: extra.friday });
         else if (extra.route === 'dates' && typeof openDates === 'function') openDates('screen-main');
+        else if (extra.route === 'tefilin' && typeof openTefilinGuide === 'function') openTefilinGuide('screen-main');
         else if (extra.route === 'wake' && typeof wakeAlarmOpen === 'function') wakeAlarmOpen();
         else if (extra.route === 'quote' && typeof quoteOpenById === 'function') quoteOpenById(extra.id);
     });

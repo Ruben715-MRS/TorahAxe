@@ -76,7 +76,7 @@ function tfRender() {
         { id: 'pose', label: tx('Pose'), btnId: 'tf-tab-pose' },
         { id: 'halakhot', label: tx('Halakhot'), btnId: 'tf-tab-halakhot' },
         { id: 'mirror', label: tx('Miroir'), btnId: 'tf-tab-mirror' }
-    ], tfTab, id => { tfTab = id; tfRender(); });
+    ].concat(typeof tfdHidden === 'function' && !tfdHidden() ? [{ id: 'suivi', label: t('tools.tfd_tab'), btnId: 'tf-tab-suivi' }] : []), tfTab, id => { tfTab = id; tfRender(); });
     body.appendChild(tabs);
 
     const rite = tfEl('p', 'tf-rite');
@@ -89,6 +89,7 @@ function tfRender() {
 
     if (tfTab === 'halakhot') tfRenderHalakhot(body);
     else if (tfTab === 'mirror') tfRenderMirror(body);
+    else if (tfTab === 'suivi' && typeof tfdRenderTab === 'function') tfdRenderTab(body, tfRender);
     else tfRenderPose(body);
 }
 
