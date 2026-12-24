@@ -4352,6 +4352,8 @@ window.TORAHAXE_UI = {
   "État d'Israël": "State of Israel",
   "Des origines antiques à aujourd'hui : fondation, guerres, construction nationale": "From ancient origins to today: founding, wars, nation building",
   "frise israël chronologie": "timeline israel chronology",
+  "Michna et commentaires": "Mishnah and commentaries",
+  "Commentaires du Tanakh": "Tanakh commentaries",
   "Rejouer": "Play again",
   "Retour à l'accueil": "Back to home",
   "frise histoire chronologie": "timeline history chronology",

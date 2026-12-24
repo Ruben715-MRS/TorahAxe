@@ -107,10 +107,11 @@
         return !h || recorded === h;
     }
 
-    // « 74 Mo », « 850 Ko ».
+    // « 74 Mo », « 850 Ko » ; en MB et KB dans une autre langue que le français.
     function formatBytes(n) {
-        if (n >= 1048576) return Math.round(n / 1048576) + ' Mo';
-        return Math.max(1, Math.round(n / 1024)) + ' Ko';
+        var unit = typeof UI_LANG === 'undefined' || UI_LANG === 'fr' ? 'o' : 'B';
+        if (n >= 1048576) return Math.round(n / 1048576) + ' M' + unit;
+        return Math.max(1, Math.round(n / 1024)) + ' K' + unit;
     }
 
     // État d'un pack pour l'écran Réglages, d'après progress() : 'full' (tout est sur l'appareil), 'partial' (une partie : lecture déjà faite), 'outdated' (un texte a changé depuis le téléchargement), 'none'.
