@@ -14,6 +14,28 @@ if (UI_LANG !== LanguageCore.BASE) {
     translateGameData('map', MapGameCore.RIVERS, ['fr']);
     translateGameData('wheel', CalendarWheel.CALENDARS, ['title', 'short', 'intro', 'months', 'name', 'when', 'explain']);
     translateGameData('path', [PathCore.ARCS, PathCore.WORLDS, PathCore.ISLANDS], ['title']);
+    // Les questions et les résumés du Chemin (aussi au Défi du jour) : `lessons`, par identifiant. Le bon choix reste le premier ; une question dont le nombre de choix ne va pas reste en français.
+    const lessons = (uiPack() || {}).lessons;
+    if (lessons) {
+        const source = item => { if (item.src) item.src = lessons.src[item.src] || item.src; };
+        Object.keys(PathLessons.SETS).forEach(id => {
+            const set = PathLessons.SETS[id];
+            set.title = lessons.sets[id] || set.title;
+            set.questions.forEach(q => {
+                const text = lessons.q[q.id], list = q.steps ? 'steps' : 'choices';
+                source(q);
+                if (!text || text[1].length !== q[list].length) return;
+                q.q = text[0];
+                q[list] = text[1];
+                if (q.explain) q.explain = text[2];
+            });
+        });
+        Object.keys(PathLessons.FICHES).forEach(id => {
+            const card = PathLessons.FICHES[id], points = lessons.fiches[id];
+            source(card);
+            if (points && points.length === card.points.length) card.points = points;
+        });
+    }
     // Les noms des livres dans les jeux de versets ; `hide` : ceux que les résumés masquent.
     translateGameData('books', { list: TorahRefs.BOOK_NAMES }, ['list']);
     translateGameData('books', [NakhRefs.GROUPS, NakhRefs.BOOKS], ['fr', 'hide']);
