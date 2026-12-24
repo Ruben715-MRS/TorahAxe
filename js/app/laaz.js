@@ -21,7 +21,7 @@ function laazCard(entry) {
     const card = document.createElement('dl');
     card.className = 'laaz-card';
     card.dataset.n = String(entry.n);
-    card.lang = 'fr';
+    card.lang = UI_LANG;
     card.dir = 'ltr';
     [[t('tools.laaz_word'), entry.mot, 'he'], [t('tools.laaz_old'), entry.ancien], [t('tools.laaz_sense'), entry.sens]].forEach(([label, value, lang]) => {
         const row = document.createElement('div');
