@@ -42,13 +42,14 @@ test('hilloulot et lectures spéciales : seuls les textes changent', () => {
     }));
 });
 
-// Les repères du Talmud : traduits traité par traité, donc seuls les traités présents sont exigés. Clé : le `from` français.
+// Les repères du Talmud : les 37 traités, tous les titres. Clé : le `from` français.
 // Nombres écrits autrement qu'en français et qui sont justes (nombre en lettres, siècle, erreur corrigée) : « traité from » → nombres attendus en anglais.
 const SUGYA_DIGITS = {};
 
 test('repères du Talmud : un titre anglais par titre français, mêmes nombres', () => {
     const fr = read('talmud/sugyot.json').tractates, en = read('en/talmud/sugyot.json').tractates;
-    assert.ok(Object.keys(en).length > 0);
+    assert.strictEqual(Object.keys(fr).length, 37);
+    assert.deepStrictEqual(Object.keys(en).sort(), Object.keys(fr).sort());
     Object.keys(en).forEach(id => {
         assert.deepStrictEqual(Object.keys(en[id]), fr[id].map(x => x.from), id);
         fr[id].forEach(x => {
