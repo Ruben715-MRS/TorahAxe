@@ -534,7 +534,7 @@ function pathOrderCheck() {
     document.getElementById('path-feedback-title').textContent = t(right ? 'path.right' : 'path.wrong');
     document.getElementById('path-feedback-text').textContent = q.explain;
     const extra = document.getElementById('path-feedback-extra');
-    extra.textContent = right ? '' : t('path.order_was', { list: q.steps.map((s, i) => (i + 1) + '. ' + s).join(' ; ') });
+    extra.textContent = right ? '' : t('path.order_was', { list: q.steps.map((s, i) => (i + 1) + '. ' + s).join(tx(' ; ')) });
     extra.classList.toggle('hidden', right);
     const note = document.getElementById('path-feedback-note');
     note.textContent = pathSourceNote(q);

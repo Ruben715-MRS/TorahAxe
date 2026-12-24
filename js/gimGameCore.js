@@ -14,7 +14,7 @@
 // toutes lettres (le Tétragramme, Adonaï) : on ne les additionne pas pour un jeu. Un mot est posé une fois au plus par partie, et deux entrées aux mêmes consonnes comptent pour un seul mot.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./gematriaCore.js'), require('./lexiconCore.js'));
-    else root.GimGameCore = factory(root.QuizCore, root.GematriaCore, root.LexiconCore);
+    else root.GimGameCore = factory(root.QuizCore, root.GematriaCore, root.TranslatedLexicon || root.LexiconCore);
 }(typeof self !== 'undefined' ? self : this, function (Quiz, Gematria, Lexicon) {
     'use strict';
 

@@ -74,7 +74,7 @@ function nakhgameLoadSummaries(then) {
 function nakhgameLoadFiles(ids, then, fail) {
     const missing = ids.filter(id => !nakhgameFiles[id]);
     if (!missing.length) { then(); return; }
-    Promise.all(missing.map(id => nakhgameJson('data/tanakh/' + id + '.json'))).then(all => {
+    Promise.all(missing.map(id => nakhgameJson('data/tanakh/' + id + '.json').then(translationBook))).then(all => {
         missing.forEach((id, i) => { nakhgameFiles[id] = all[i]; });
         then();
     }).catch(fail);

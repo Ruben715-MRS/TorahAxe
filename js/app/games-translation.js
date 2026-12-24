@@ -1,0 +1,30 @@
+// =========================================================================
+// === LES DONNÉES DES JEUX DANS LA LANGUE CHOISIE ===
+// =========================================================================
+// Lu après les règles et les données des jeux, avant les écrans. Rien en français. Les listes fixes sont traduites une fois, sur place (translateGameData,
+// js/app/translations.js, textes de ui/<langue>-jeux.js) ; ce qu'une partie assemble elle-même (« Le bon ordre », « Commandements ») l'est à sa création, dans son écran.
+if (UI_LANG !== LanguageCore.BASE) {
+    translateGameData('catalog', [GamesCatalog.SECTIONS, GamesCatalog.GAMES], ['title', 'fr', 'desc', 'kw', 'q', 'chips', 'items']);
+    translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
+    translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
+    translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);
+    translateGameData('trades', [MetiersCore.TYPES, MetiersCore.FICHES], ['fr', 'job', 'when', 'src', 'story']);
+    translateGameData('chain', [TransmissionCore.SAGES, TransmissionCore.EDGES], ['fr', 'src']);
+    translateGameData('purity', PurityGameCore.ITEMS, ['fr', 'why', 'ref']);
+    translateGameData('map', MapGameCore.RIVERS, ['fr']);
+    translateGameData('wheel', CalendarWheel.CALENDARS, ['title', 'short', 'intro', 'months', 'name', 'when', 'explain']);
+    translateGameData('path', [PathCore.ARCS, PathCore.WORLDS, PathCore.ISLANDS], ['title']);
+    // Les noms des livres dans les jeux de versets ; `hide` : ceux que les résumés masquent.
+    translateGameData('books', { list: TorahRefs.BOOK_NAMES }, ['list']);
+    translateGameData('books', [NakhRefs.GROUPS, NakhRefs.BOOKS], ['fr', 'hide']);
+    const L = LettersCore;
+    translateGameData('vowels', L.VOWELS, ['tr', 'trAsh']);
+    translateGameData('letters', [L.LETTERS, L.GROUPS, L.WORDS, L.LESSONS, L.VOWELS, L.VOWEL_GROUPS, L.RASHI, L.RASHI_GROUPS, L.RASHI_WORDS, L.CURSIVE, L.CURSIVE_GROUPS, L.CURSIVE_WORDS],
+        ['name', 'note', 'tips', 'fr', 'how', 'title', 'intro']);
+    translateGameData('readings', [L.LETTERS, L.WORDS, L.RASHI_WORDS, L.CURSIVE_WORDS, L.SYLLABLE_WORDS], ['tr', 'trAsh']);
+    // Les bénédictions : l'aliment tel que l'écran des bénédictions le nomme (sa liste `foods`), sauf les noms abrégés du jeu.
+    BlessGameCore.ORDER.forEach(b => BlessGameCore.foodsOf(b).forEach(f => { f.shown = f.shown === f.name ? benFood({ id: f.id, n: f.name }).n : translationGame('foods', f.shown); }));
+    // « vers 140–160 », « auteur : 1040–1105 »
+    const dating = LibraryCore.dating;
+    LibraryCore.dating = work => dating(work).replace(/^(auteur contemporain|auteur mort en |auteur\u00a0: )|vers /g, text => translationGame('library', text));
+}

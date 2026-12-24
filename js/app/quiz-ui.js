@@ -161,7 +161,7 @@ const QuizUI = (function () {
     function word(p, text, french) {
         const el = $(p + '-word');
         el.textContent = text;
-        el.lang = french ? 'fr' : 'he';
+        el.lang = french ? UI_LANG : 'he';
         el.dir = french ? 'ltr' : 'rtl';
         el.classList.toggle('is-french', !!french);
     }

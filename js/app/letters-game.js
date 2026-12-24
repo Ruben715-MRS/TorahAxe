@@ -102,12 +102,12 @@ function letgameInfo(q, errors, extra) {
         const group = (q.cursive ? LettersCore.CURSIVE_GROUPS : LettersCore.RASHI_GROUPS).filter(x => x.id === q.group)[0];
         const base = LettersCore.nameOf(LettersCore.squareOf(q.base), rite);
         const odd = LettersCore.nameOf(LettersCore.squareOf(q.intruder), rite);
-        return { line: t('letgame.line_odd', { base: base, odd: odd }), note: base + ' : ' + group.tips[q.base] + '. ' + odd + ' : ' + group.tips[q.intruder] + '.' };
+        return { line: t('letgame.line_odd', { base: base, odd: odd }), note: base + tx(' : ') + group.tips[q.base] + '. ' + odd + tx(' : ') + group.tips[q.intruder] + '.' };
     }
     if (q.type === 'odd' && q.syl) {
         return {
             line: t('letgame.line_odd_syl', { odd: q.intruder, oddTr: q.intruderTr, base: q.base, baseTr: q.baseTr }),
-            note: q.baseName + ' : ' + q.tips.base + '. ' + q.intruderName + ' : ' + q.tips.intruder + '.'
+            note: q.baseName + tx(' : ') + q.tips.base + '. ' + q.intruderName + tx(' : ') + q.tips.intruder + '.'
         };
     }
     if (q.type === 'odd') {
@@ -116,7 +116,7 @@ function letgameInfo(q, errors, extra) {
         const group = LettersCore.GROUPS.filter(x => x.id === q.group)[0];
         return {
             line: t('letgame.line_odd', { base: LettersCore.nameOf(base, rite), odd: LettersCore.nameOf(odd, rite) }),
-            note: group ? LettersCore.nameOf(base, rite) + ' : ' + group.tips[q.base] + '. ' + LettersCore.nameOf(odd, rite) + ' : ' + group.tips[q.intruder] + '.' : ''
+            note: group ? LettersCore.nameOf(base, rite) + tx(' : ') + group.tips[q.base] + '. ' + LettersCore.nameOf(odd, rite) + tx(' : ') + group.tips[q.intruder] + '.' : ''
         };
     }
     const names = q.rashi ? q.items.map(i => i.he + ' = ' + LettersCore.nameOf(LettersCore.squareOf(i.he), rite)).join(' · ') : q.items.map(i => i.he + ' ' + i.label).join(' · ');

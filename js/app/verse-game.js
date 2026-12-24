@@ -55,7 +55,7 @@ function versegameLoad(then) {
     const note = document.getElementById('parashagame-load');
     note.textContent = t('parashagame.loading');
     const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
-    Promise.all(TorahRefs.BOOK_IDS.map(id => json('data/tanakh/' + id + '.json')).concat([json('data/torah/parashot.json')])).then(all => {
+    Promise.all(TorahRefs.BOOK_IDS.map(id => json('data/tanakh/' + id + '.json').then(translationBook)).concat([json('data/torah/parashot.json')])).then(all => {
         versegameData = { books: all.slice(0, 5), parashot: all[5] };
         versegameLoading = false;
         then();

@@ -79,6 +79,7 @@ function mapgameSetup() {
 function mapgameStart() {
     if (!mapgameLand) return;
     mapgame = MapGameCore.createGame({ section: mapgameSection });
+    translateGameData('map', mapgame.questions, ['fr', 'note', 'ref']);
     QuizUI.phase('mapgame', 'play');
     mapgameRender();
 }
@@ -259,9 +260,9 @@ function mapgameCheck() {
     const feedback = document.getElementById('mapgame-feedback');
     feedback.classList.toggle('is-wrong', last.points < 100);
     document.getElementById('mapgame-feedback-title').textContent = t('mapgame.' + key, { km: km, points: last.points });
-    document.getElementById('mapgame-feedback-text').textContent = (q.ref ? q.ref + ' : ' : '') + q.note;
+    document.getElementById('mapgame-feedback-text').textContent = (q.ref ? q.ref + tx(' : ') : '') + q.note;
     const note = document.getElementById('mapgame-feedback-note');
-    note.textContent = t('mapgame.legend_you') + ' (bleu) · ' + t('mapgame.legend_target') + (q.ring ? ' (rouge)' : ' (vert)');
+    note.textContent = t('mapgame.legend_you') + tx(' (bleu) · ') + t('mapgame.legend_target') + (q.ring ? tx(' (rouge)') : tx(' (vert)'));
     note.classList.remove('hidden');
     const next = document.getElementById('mapgame-next');
     next.textContent = t(g.index + 1 >= g.questions.length ? 'mapgame.finish' : 'mapgame.next');

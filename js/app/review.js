@@ -73,7 +73,7 @@ function reviewAnswer(choice) {
     // Enregistrée aussitôt dans la progression du jeu d'où vient la question : une séance quittée en route n'est pas perdue.
     if (q.game === 'lexicon') {
         lexiconRecord(q.strong, right);
-        QuizUI.resolve('review', g, q, choice, { line: q.word.he + ' : ' + q.word.fr.join(' ; '), extra: lexgameExtra(q), note: q.word.note });
+        QuizUI.resolve('review', g, q, choice, { line: q.word.he + tx(' : ') + q.word.fr.join(tx(' ; ')), extra: lexgameExtra(q), note: translationWords() ? '' : q.word.note });
     } else {
         gemaraRecord(q.id, right);
         QuizUI.resolve('review', g, q, choice, gemgameCardInfo(q.card));

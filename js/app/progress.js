@@ -262,7 +262,7 @@ function progressMedalNext(m) {
     if (m.missing.n) need.push(t(m.missing.n === 1 ? 'progress.need_games_one' : 'progress.need_games_many', { n: m.missing.n }));
     if (m.missing.best) need.push(t('progress.need_best', { pct: ProgressCore.MEDAL_RULES[m.next].best }));
     if (m.missing.perfect) need.push(t(m.missing.perfect === 1 ? 'progress.need_perfect_one' : 'progress.need_perfect_many', { n: m.missing.perfect }));
-    const line = t('progress.medal_' + m.next) + ' : ' + need.join(t('progress.need_and'));
+    const line = t('progress.medal_' + m.next) + tx(' : ') + need.join(t('progress.need_and'));
     return m.n ? line : t('progress.not_played') + ' · ' + line;
 }
 
@@ -270,7 +270,7 @@ function progressWorldNext(w) {
     if (!w.done) return t('progress.world_need_boss');
     if (w.tier === 'or') return t('progress.world_all_stars', { max: w.max });
     const target = w.tier === 'bronze' ? Math.ceil(0.8 * w.max) : w.max;
-    return t('progress.world_stars', { stars: w.stars, max: w.max }) + ' · ' + t('progress.medal_' + (w.tier === 'bronze' ? 'argent' : 'or')) + ' : ' + t(target - w.stars === 1 ? 'progress.need_stars_one' : 'progress.need_stars_many', { n: target - w.stars });
+    return t('progress.world_stars', { stars: w.stars, max: w.max }) + ' · ' + t('progress.medal_' + (w.tier === 'bronze' ? 'argent' : 'or')) + tx(' : ') + t(target - w.stars === 1 ? 'progress.need_stars_one' : 'progress.need_stars_many', { n: target - w.stars });
 }
 
 // Une ligne de médaille : la médaille, le nom, la suite.

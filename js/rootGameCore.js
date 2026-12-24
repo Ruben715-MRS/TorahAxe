@@ -17,7 +17,7 @@
 // racine dans le dictionnaire. Outil d'étude. À relire par une personne compétente, en particulier la liste FAMILIES.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./lexiconCore.js'));
-    else root.RootGameCore = factory(root.QuizCore, root.LexiconCore);
+    else root.RootGameCore = factory(root.QuizCore, root.TranslatedLexicon || root.LexiconCore);
 }(typeof self !== 'undefined' ? self : this, function (Quiz, Lexicon) {
     'use strict';
 

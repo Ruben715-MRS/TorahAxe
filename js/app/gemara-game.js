@@ -122,9 +122,9 @@ function gemgameIsolate(text) { return '⁨' + text + '⁩'; }
 // La fiche de la carte après la réponse : une ligne, et une remarque (celle du dictionnaire, ou la biographie d'un sage).
 function gemgameCardInfo(card) {
     const r = card.ref;
-    if (card.kind === 'w') return { line: gemgameIsolate(r.he) + ' : ' + r.fr.join(' ; '), note: r.note || '' };
-    if (card.kind === 'a') return { line: gemgameIsolate(r.sigle) + ' = ' + gemgameIsolate(r.full) + ' : ' + r.fr.join(' ; '), note: r.note || '' };
-    return { line: gemgameIsolate(r.he) + ' : ' + r.name + ' — ' + t('tools.gemara_grp_' + r.grp) + ', ' + r.period, note: r.bio };
+    if (card.kind === 'w') return { line: gemgameIsolate(r.he) + tx(' : ') + r.fr.join(tx(' ; ')), note: (!translationWords() && r.note) || '' };
+    if (card.kind === 'a') return { line: gemgameIsolate(r.sigle) + ' = ' + gemgameIsolate(r.full) + tx(' : ') + r.fr.join(tx(' ; ')), note: (!translationWords() && r.note) || '' };
+    return { line: gemgameIsolate(r.he) + tx(' : ') + r.name + ' — ' + t('tools.gemara_grp_' + r.grp) + ', ' + r.period, note: r.bio };
 }
 
 function gemgameAnswer(choice) {
@@ -148,7 +148,7 @@ function gemgameOpenDictionary() {
     if (toolReturns.gemara !== 'screen-gemgame') gemgameDictOrigin = toolReturns.gemara || 'screen-main';
     openTool('gemara', 'screen-gemgame');
     if (card.kind === 'a') toolGemaraShow('abbr', card.ref.sigle);
-    else if (card.kind === 's') toolGemaraShow('sages', card.ref.name);
+    else if (card.kind === 's') toolGemaraShow('sages', card.ref.base || card.ref.name);
     else toolGemaraShow('words', card.ref.he);
 }
 

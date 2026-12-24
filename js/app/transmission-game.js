@@ -77,13 +77,13 @@ function trgameNames(links) {
         if (x.kind === 'pere' || x.kind === 'second' || x.kind === 'beaupere') notes.push(t('trgame.kind_' + x.kind));
         if (x.doubt) notes.push(t('trgame.kind_doubt'));
         return x.fr + (notes.length ? ' (' + notes.join(', ') + ')' : '');
-    }).join(' ; ');
+    }).join(tx(' ; '));
 }
 
 // La fiche après la réponse : les maîtres de l'élève, ou les élèves du maître et le nom de l'intrus ; la source des liens en remarque.
 function trgameInfo(q) {
     const links = q.type === 'who' ? q.masters : q.students;
-    const sources = links.map(x => x.src).filter((v, i, a) => v && a.indexOf(v) === i).join(' ; ');
+    const sources = links.map(x => x.src).filter((v, i, a) => v && a.indexOf(v) === i).join(tx(' ; '));
     const line = q.type === 'who'
         ? t('trgame.feedback_who', { student: q.shown, masters: trgameNames(q.masters) })
         : t('trgame.feedback_intrus', { master: q.shown, students: trgameNames(q.students), intrus: q.intrus });

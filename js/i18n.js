@@ -27,7 +27,8 @@ const UI_LANG = (() => {
     return LanguageCore.choose(stored, typeof location !== 'undefined' ? location.search : '', dev);
 })();
 // document.write, volontairement : le fichier de langue est lu avant les scripts suivants, y compris dans les applications iOS et Android. Jamais en français.
-if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG + '.js"><\/script>');
+// Deux fichiers par langue : l'interface (ui/<langue>.js), puis les données des jeux (ui/<langue>-jeux.js).
+if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG + '.js"><\/script><script src="ui/' + UI_LANG + '-jeux.js"><\/script>');
 function uiPack() { return UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null; }
 
 class I18nManager {

@@ -56,7 +56,8 @@ function flatten(o, prefix, out) {
 const baseStrings = () => flatten(JSON.parse(fs.readFileSync(path.join(ROOT, 'ui', 'fr.json'), 'utf8')), '', {});
 function loadPack(lang) {
     const box = { window: {} };
-    vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'ui', lang + '.js'), 'utf8'), box);
+    // L'interface, puis les données des jeux.
+    ['', '-jeux'].map(x => path.join(ROOT, 'ui', lang + x + '.js')).filter(f => fs.existsSync(f)).forEach(f => vm.runInNewContext(fs.readFileSync(f, 'utf8'), box));
     return JSON.parse(JSON.stringify(box.window.TORAHAXE_UI));
 }
 function missing(lang) {

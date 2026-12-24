@@ -40,6 +40,7 @@ function mitsvagameSetup() {
 function mitsvagameStart() {
     if (!mitsvagameParashot) return;
     mitsvagame = MitsvaGameCore.createGame({ parashot: mitsvagameParashot });
+    translateGameData('books', mitsvagame.questions, ['label', 'bookFr']);
     QuizUI.phase('mitsvagame', 'play');
     mitsvagameRender();
 }
@@ -61,7 +62,7 @@ function mitsvagameInfo(q, timedOut) {
     const p = mitsvagameParashot.parashot[it.parasha];
     const line = (timedOut ? t('mitsvagame.timeout') + ' ' : '') + t('mitsvagame.fb_' + it.kind, { n: it.n, text: it.text });
     const iso = x => '\u2068' + x + '\u2069';
-    const source = t('mitsvagame.fb_source', { ref: it.ref, parasha: p.fr + ' ' + iso(p.he), book: it.bookFr + ' ' + iso(mitsvagameParashot.books[it.book - 1]) });
+    const source = t('mitsvagame.fb_source', { ref: translationRef(it.ref), parasha: p.fr + ' ' + iso(p.he), book: it.bookFr + ' ' + iso(mitsvagameParashot.books[it.book - 1]) });
     return { line: line, note: it.trap ? t('mitsvagame.fb_trap') + ' ' + source : source };
 }
 

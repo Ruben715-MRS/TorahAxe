@@ -109,6 +109,6 @@ test('packs : les textes d\'une langue ont leurs propres packs, hors du françai
 
 test('hors-ligne : un fichier de langue se range à la première lecture, pas chez tout le monde', () => {
     const files = require('../scripts/swManifest.js').buildManifest(ROOT).files;
-    assert.ok(files.includes('ui/fr.json') && !files.includes('ui/en.js'));
-    assert.strictEqual(O.classify('https://x/ui/en.js', 'https://x/', new Set(files)), 'data');
+    assert.ok(files.includes('ui/fr.json') && !files.some(f => /^ui\/en/.test(f)));
+    ['ui/en.js', 'ui/en-jeux.js'].forEach(f => assert.strictEqual(O.classify('https://x/' + f, 'https://x/', new Set(files)), 'data', f));
 });

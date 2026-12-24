@@ -88,7 +88,7 @@ function gimgameInfo(q, timedOut) {
     if (q.type === 'letter') return { line: lead + t('gimgame.line_letter', { letter: gimgameHe(q.letter), name: q.name, value: q.value }), note: note };
     if (q.type === 'value') return { line: lead + gimgameLine(q.word.he, q.word.fr), note: note };
     const right = q.options[q.answer];
-    const others = q.options.filter((o, i) => i !== q.answer).map(o => t('gimgame.other', { he: gimgameHe(o.label), value: o.value })).join(' ; ');
+    const others = q.options.filter((o, i) => i !== q.answer).map(o => t('gimgame.other', { he: gimgameHe(o.label), value: o.value })).join(tx(' ; '));
     if (q.type === 'word') return { line: lead + gimgameLine(right.label, right.fr), extra: t('gimgame.others', { list: others }), note: note };
     return { line: lead + gimgameLine(q.word.he, q.word.fr) + ' ' + gimgameLine(right.label, right.fr), extra: t('gimgame.others', { list: others }), note: note };
 }
