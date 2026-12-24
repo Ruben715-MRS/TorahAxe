@@ -298,3 +298,37 @@ test('glossaire de la vie juive et « Mot juste » : toutes les fiches traduites
         assert.ok(words.length && words.every(Boolean) && tr && Array.isArray(alias) && !!note === !!e.note, keys[i]);
     });
 });
+
+// Les récits : le catalogue, les quatre textes et leurs cartes. `source` est ici un texte (la source d'une citation), pas une note du développeur.
+test('récits : même forme que le français, mêmes liens, et des cartes anglaises', () => {
+    const PROSE = ['titre', 'sousTitre', 'texte', 'legende', 'credit', 'source', 'date', 'auteur', 'resume', 'periode', 'imageLegende', 'sources'];
+    const readRoot = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+    const links = s => (s.match(/\|(evt|fiche):[\w-]+\]\]/g) || []).sort().join(' ');
+    const maps = new Set();
+    function same(fr, en, where, key) {
+        if (fr && typeof fr === 'object') {
+            assert.strictEqual(Array.isArray(en), Array.isArray(fr), where);
+            assert.deepStrictEqual(Object.keys(en), Object.keys(fr), where);
+            Object.keys(fr).forEach(k => same(fr[k], en[k], where + '/' + k, Array.isArray(fr) ? key : k));
+        } else if (key === 'src' && /\.svg$/.test(fr)) {
+            assert.strictEqual(en, fr.replace('assets/recits/', 'data/en/recits/'), where);
+            maps.add(fr);
+        } else if (typeof fr === 'string' && PROSE.includes(key)) {
+            assert.ok(en.trim() && !/[«»\u00a0\u202f]/.test(en), where + ' : ' + en);
+            assert.strictEqual(links(en), links(fr), where);
+            assert.strictEqual(en.split('*').length, fr.split('*').length, where);
+            assert.strictEqual(en.split('\n\n').length, fr.split('\n\n').length, where);
+        } else assert.deepStrictEqual(en, fr, where);
+    }
+    const names = fs.readdirSync(path.join(ROOT, 'assets/recits')).filter(f => f.endsWith('.json'));
+    names.forEach(f => same(readRoot('assets/recits/' + f), readRoot('data/en/recits/' + f), f));
+    assert.ok(maps.size >= 9, String(maps.size));
+    maps.forEach(m => {
+        const fr = fs.readFileSync(path.join(ROOT, m), 'utf8');
+        const en = fs.readFileSync(path.join(ROOT, m.replace('assets/recits/', 'data/en/recits/')), 'utf8');
+        // Même dessin : seuls les textes et la description changent.
+        const drawing = s => s.replace(/aria-label="[^"]*"/g, '').replace(/>[^<]*</g, '><');
+        assert.strictEqual(drawing(en), drawing(fr), m);
+        assert.ok(!/[«»]|\b(les?|des?|du)\s/.test((en.match(/>[^<]+</g) || []).join(' ').replace(/Puerto de Santa María/g, '')), m);
+    });
+});

@@ -1,0 +1,142 @@
+{
+  "recits": [
+    {
+      "id": "espagne-1492",
+      "fichier": "assets/recits/espagne-1492.json",
+      "titre": "The Expulsion of the Jews from Spain",
+      "sousTitre": "The end of Sefarad (1391-1492)",
+      "resume": "In early August 1492, tens of thousands of Jews leave Spain, where their ancestors had lived for more than a thousand years. Isabella and Ferdinand have given them four months to choose between baptism and exile. From the massacres of 1391 to the Inquisition, from a chief rabbi who was baptized to a financier who chose to leave, this is the story of the end of Sefarad and the birth of the Sephardi world.",
+      "periode": "Early modern period",
+      "annee": 1492,
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "rel_60",
+        "isl_67",
+        "isl_56",
+        "isl_70",
+        "hjc_40",
+        "hjc_49",
+        "hjc_50",
+        "isa_03",
+        "isa_06",
+        "isa_08",
+        "hjc_51",
+        "hjc_52",
+        "isa_16",
+        "chr105",
+        "hjc_41",
+        "rel_42",
+        "spinoza_04"
+      ],
+      "image": "assets/portraits/pan_es_isabelle1.jpg",
+      "imageLegende": "Isabella the Catholic, portrait by Luis de Madrazo (c. 1848)",
+      "publie": "2026-11-29"
+    },
+    {
+      "id": "affaire-dreyfus",
+      "fichier": "assets/recits/affaire-dreyfus.json",
+      "titre": "The Dreyfus Affair",
+      "sousTitre": "Twelve years for the truth (1894-1906)",
+      "resume": "In 1894, a Jewish captain is convicted of treason on the strength of a resemblance in handwriting, then deported to a rock off the coast of French Guiana. The real traitor is someone else, and the army knows it. Between an officer who refuses to keep quiet, a crude forgery and an article by Zola, this is the story of the affair that split France in two.",
+      "periode": "Modern era",
+      "annee": 1894,
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "hjc_54",
+        "hjc_55",
+        "pan_fr_zola",
+        "amfr102",
+        "pan_fr_dreyfus",
+        "f19_23",
+        "litty23",
+        "f19_85",
+        "f19_26",
+        "f19_27",
+        "hjc_60",
+        "f19_28",
+        "f19_87",
+        "f19_29",
+        "f19_30",
+        "f19_89"
+      ],
+      "image": "assets/portraits/pan_fr_dreyfus.jpg",
+      "imageLegende": "Alfred Dreyfus in officer’s uniform",
+      "publie": "2026-11-14"
+    },
+    {
+      "id": "israel-1948",
+      "fichier": "assets/recits/israel-1948.json",
+      "titre": "The creation of the State of Israel",
+      "sousTitre": "Two peoples, one land, one war (1881-1949)",
+      "resume": "On May 14, 1948, in Tel Aviv, David Ben-Gurion proclaims the State of Israel. For the Jews, it is the fulfillment of a dream born fifty years earlier and a rebirth after the Shoah; for the Arabs of Palestine, it is the Nakba, the catastrophe. This is the story of the fifty years and of the war that gave birth to a state and to hundreds of thousands of refugees.",
+      "periode": "Modern era",
+      "annee": 1948,
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "hjc_59",
+        "pan_il_bengourion",
+        "hjc_60",
+        "isr12",
+        "isr13",
+        "hjc_61",
+        "isr15",
+        "jo7",
+        "isr16",
+        "isr18",
+        "hjc_62",
+        "hjc_63",
+        "isr23",
+        "isr24",
+        "jo10"
+      ],
+      "image": "assets/portraits/pan_il_bengourion.jpg",
+      "imageLegende": "David Ben-Gurion",
+      "publie": "2026-11-14"
+    },
+    {
+      "id": "bar-kokhba",
+      "fichier": "assets/recits/bar-kokhba.json",
+      "titre": "The Bar Kokhba Revolt",
+      "sousTitre": "The last war of the Jews against Rome (132-135)",
+      "resume": "In 1960, in a cave in the Judean Desert, archaeologists discover letters signed “Shimon ben Kosiba”. Their author led, eighteen centuries earlier, the last great revolt of the Jews against Rome, facing the emperor Hadrian. Messiah to some, “son of the lie” to others: the story of a war about which much is still unknown, and which changed the face of Judaism.",
+      "periode": "Antiquity",
+      "annee": 132,
+      "niveau": "moyen",
+      "minutes": [
+        25,
+        35
+      ],
+      "evenements": [
+        "hjc_32",
+        "hjc_33",
+        "hjc_34",
+        "pan_es_hadrien",
+        "rrep90",
+        "rrep34",
+        "traj6",
+        "rrep35",
+        "rrep92",
+        "hjc_35",
+        "rrep93",
+        "hjc_36",
+        "hjc_37",
+        "pan_il_yadin"
+      ],
+      "image": "assets/portraits/pan_es_hadrien.jpg",
+      "imageLegende": "Hadrian, colossal marble head (2nd century)",
+      "publie": "2026-11-14"
+    }
+  ]
+}

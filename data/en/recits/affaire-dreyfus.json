@@ -1,0 +1,625 @@
+{
+  "id": "affaire-dreyfus",
+  "titre": "The Dreyfus Affair",
+  "sousTitre": "Twelve years for the truth (1894-1906)",
+  "auteur": "HistoriAxe editorial team",
+  "niveau": "moyen",
+  "themes": [
+    "thm_19fr",
+    "thm_fr",
+    "thm_histoire_juive_civile",
+    "thm_medias"
+  ],
+  "evenements": [
+    "hjc_54",
+    "hjc_55",
+    "pan_fr_zola",
+    "amfr102",
+    "pan_fr_dreyfus",
+    "f19_23",
+    "litty23",
+    "f19_85",
+    "f19_26",
+    "f19_27",
+    "hjc_60",
+    "f19_28",
+    "f19_87",
+    "f19_29",
+    "f19_30",
+    "f19_89"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Paris, Saturday, January 5, 1895, nine o’clock in the morning. It is bitterly cold in the great courtyard of the École militaire, on the Champ-de-Mars. Troops of every branch form an immense square: four thousand soldiers, standing at arms. Behind the railings, a crowd of several thousand people has been massing since dawn. Journalists from all over the world are there. People have come to see a rare spectacle: the degradation of an officer convicted of treason."
+        },
+        {
+          "type": "p",
+          "texte": "A drum roll. A man of thirty-five, slim, his face pale behind a pince-nez, is led to the middle of the courtyard by four artillerymen. The general commanding the ceremony shouts at him: “Alfred Dreyfus, you are unworthy to bear arms. In the name of the French people, we degrade you!” A warrant officer of the Republican Guard, a giant of a man, steps forward. One by one he rips off the braid from the cap and sleeves, the red stripes from the trousers, the buttons. Then he seizes the condemned man’s sword and breaks it over his knee."
+        },
+        {
+          "type": "p",
+          "texte": "All this time, the man cries out: “Soldiers, an innocent man is being degraded! Soldiers, an innocent man is being dishonored! Long live France! Long live the army!” Behind the railings, the crowd yells: “Death! Death to the Jew!” Then the condemned man has to march round the square, in front of the troops, under insults. Among the journalists is a correspondent of the *Neue Freie Presse*, the great Vienna daily. His name is Theodor Herzl."
+        },
+        {
+          "type": "p",
+          "texte": "That morning, almost all of France is convinced that Captain [[Alfred Dreyfus|evt:pan_fr_dreyfus]] is a traitor who sold the army’s secrets to Germany. Only a few people still believe in his innocence: his wife, his brother, a few relatives. Twelve years later, in the same École militaire, the same man would receive the Legion of Honor, to applause."
+        },
+        {
+          "type": "p",
+          "texte": "In between, the Dreyfus Affair would tear France apart as few events have. Families quarrel, friends stop speaking to each other, men fight duels. Writers, scholars, politicians, priests, workers, everyone has to choose a side. How could an innocent officer be convicted? Why did the army persist in its error, to the point of lying and forgery? How did the truth finally come out? To understand it, we have to go back to a defeat: that of 1870."
+        }
+      ]
+    },
+    {
+      "titre": "I – The ideal culprit",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The France of revenge"
+        },
+        {
+          "type": "p",
+          "texte": "In 1870, the France of Napoleon III was crushed in a few weeks by Prussia and its German allies. The emperor was taken prisoner, Paris besieged. By the Treaty of Frankfurt, in 1871, France had to cede to the newly unified Germany Alsace and part of Lorraine. For the French of the late 19th century, this wound does not close. People dream of revenge. The army, rebuilt, is the object of a veritable cult: it is the “holy ark” of the nation."
+        },
+        {
+          "type": "p",
+          "texte": "France has become a republic, the Third Republic, but it remains fragile. Monarchists and conservative Catholics do not accept it. In 1889, a popular general, Boulanger, nearly overthrew it: this was the [[Boulanger crisis|evt:f19_85]]. In 1892, the [[Panama scandal|evt:f19_26]] reveals that dozens of members of parliament were bought by the company digging the canal. Several of the go-betweens in the affair are Jews, which the antisemitic press immediately exploits."
+        },
+        {
+          "type": "p",
+          "texte": "For antisemitism is booming. In 1886, a journalist, [[Édouard Drumont|fiche:drumont]], published *La France juive* (Jewish France), an enormous pamphlet accusing the Jews of dominating and ruining the country. The book sells hundreds of thousands of copies. In 1892, Drumont founds a daily, *La Libre Parole*, whose motto is “France for the French”. It relentlessly denounces the presence of Jewish officers in the army. The same year, a Jewish captain, Armand Mayer, is killed in a duel by an antisemite, the Marquis de Morès, who had provoked him after these attacks."
+        },
+        {
+          "type": "p",
+          "texte": "Yet the Jews of France are few: about 70,000 in mainland France, out of nearly forty million inhabitants. France was the first country in Europe to grant them [[equal rights, in 1791|evt:hjc_54]]. Many are deeply attached to the Republic that emancipated them, and to the army. Several hundred officers are Jews. Many come from Alsace, the region that had the most Jews in France, and which has just been lost."
+        },
+        {
+          "type": "h",
+          "texte": "An officer with no history"
+        },
+        {
+          "type": "p",
+          "texte": "Alfred Dreyfus is one of them. He was born in 1859 in Mulhouse, into a family of textile manufacturers. He is eleven when the Germans enter the town. In 1872, the family chooses to remain French: the younger members settle in Paris, while an elder brother stays in Mulhouse to keep the factory running. Young Alfred decides to become a soldier, to win back Alsace one day."
+        },
+        {
+          "type": "p",
+          "texte": "He enters the École polytechnique, chooses the artillery, then passes the competitive examination for the École supérieure de guerre, which trains staff officers. In 1893, he is posted as a trainee to the army general staff, at the Ministry of War, rue Saint-Dominique in Paris. He is the only Jewish officer on the general staff. He is rich, hardworking, a little stiff, not much liked by some of his comrades, who find him arrogant. Married to Lucie Hadamard, he has two young children, Pierre and Jeanne."
+        },
+        {
+          "type": "p",
+          "texte": "His path has not been without obstacles. At the École supérieure de guerre, one of the examining generals gave him a dreadful mark, explaining that he did not want “any Jews on the general staff”. Dreyfus protested to the director of the school, to no effect. He nevertheless came out ninth in his year, out of more than eighty officers. He is convinced that in the army of the Republic, merit alone counts."
+        },
+        {
+          "type": "h",
+          "texte": "A paper in a wastebasket"
+        },
+        {
+          "type": "p",
+          "texte": "At the Ministry of War, a small service, the [[Statistical Section|fiche:section]], in fact handles espionage and counter-espionage. It has a precious source, which it calls “the ordinary way”: a cleaning woman at the German embassy, Marie Bastian, who collects the contents of the wastepaper baskets and secretly hands them to French agents. The torn pieces of paper are then stuck back together."
+        },
+        {
+          "type": "p",
+          "texte": "At the end of September 1894, the ordinary way brings in a document torn into six pieces. It is a letter with no date or signature, addressed to the German military attaché in Paris, Colonel [[Max von Schwartzkoppen|fiche:schwartzkoppen]]. Its author announces that he is sending several documents about the French army: a note on a hydraulic gun brake, information on the organization of the artillery and troops, a draft firing manual. It would be called the [[bordereau|fiche:bordereau]] (the “memorandum”)."
+        },
+        {
+          "type": "p",
+          "texte": "So there is a traitor at the ministry. Who? The investigators reason quickly, and badly. The documents concern the artillery: the traitor must be an artilleryman. He has access to several departments: he must be a trainee, moving from one office to another. They compare officers’ handwriting. Dreyfus’s shows a resemblance to that of the bordereau. And Dreyfus is a Jew. For many officers, steeped in antisemitism, that is enough to make the suspicion plausible."
+        },
+        {
+          "type": "p",
+          "texte": "Yet certain details should have given pause. The bordereau ends with these words: “I am off on maneuvers.” But the trainees of the general staff, like Dreyfus, had learned in May 1894 that they would not go on maneuvers that year. And several of the documents announced were of little interest to a staff officer. But nobody looks for what might clear the suspect. They look for confirmation of what they think they already know."
+        },
+        {
+          "type": "p",
+          "texte": "On October 15, 1894, Dreyfus is summoned to the ministry in civilian dress, on a pretext. An officer with a monocle, Major [[du Paty de Clam|fiche:du-paty]], asks him to write a letter at his dictation, on the pretext that he has a sore finger. The letter repeats phrases from the bordereau. Du Paty thinks he sees Dreyfus’s hand tremble. He stands up and announces: “In the name of the law, I arrest you. You are accused of the crime of high treason.” Dreyfus, stupefied, protests his innocence. He is taken to the military prison of Cherche-Midi."
+        }
+      ]
+    },
+    {
+      "titre": "II – The closed trial",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "“High treason. Arrest of the Jewish officer”"
+        },
+        {
+          "type": "p",
+          "texte": "For two weeks, the arrest remains secret. Du Paty questions Dreyfus dozens of times, at night, shining a lamp on him, showing him fragments of the bordereau. Dreyfus understands nothing of what he is accused of. He confesses nothing, since he has nothing to confess. No material proof is found: no money, no mistress, no debts, no documents. The file is empty, apart from the handwriting."
+        },
+        {
+          "type": "p",
+          "texte": "On the very day of the arrest, du Paty calls at the captain’s home, avenue du Trocadéro. He has the apartment searched and tells Lucie Dreyfus that her husband is accused of a very serious crime, without saying which. He orders her to keep absolute silence: a single word, and it would mean war with Germany. For two weeks, Lucie does not even know where her husband is."
+        },
+        {
+          "type": "p",
+          "texte": "The handwriting experts, moreover, do not agree. Two out of five judge that the bordereau is not by Dreyfus. One of those who accuse him, [[Alphonse Bertillon|fiche:bertillon]], head of the judicial identification service of the Paris police, is not a handwriting specialist. He invents an extravagant theory: if the writing of the bordereau does not quite resemble Dreyfus’s, it is because Dreyfus himself imitated it so as to be able to defend himself if discovered."
+        },
+        {
+          "type": "p",
+          "texte": "On November 1, *La Libre Parole*, informed by a leak from the ministry, runs the headline: “High treason. Arrest of the Jewish officer A. Dreyfus”. The whole press catches fire. The minister of war, General [[Mercier|fiche:mercier]], attacked for weakness, can no longer back down: he declares publicly that Dreyfus’s guilt is certain, even before the trial."
+        },
+        {
+          "type": "p",
+          "texte": "Why is Mercier so relentless? The minister is under attack, accused by the nationalist press of having let the army weaken. He has stated publicly that the traitor has been caught. If Dreyfus were acquitted, it is he who would be ridiculed, and perhaps brought down. From this moment on, Dreyfus’s guilt becomes a matter of honor for the minister, then for the whole general staff. Each new mistake would force them to commit another to hide it."
+        },
+        {
+          "type": "p",
+          "texte": "The Jews of France keep silent. Many fear that by defending Dreyfus they will be accused of putting religious solidarity before the fatherland. Some are even convinced of his guilt, like the rest of the country. The chief rabbi of France watches the storm in silence. For years, the Jewish community would remain very discreet."
+        },
+        {
+          "type": "h",
+          "texte": "The secret file"
+        },
+        {
+          "type": "p",
+          "texte": "The trial opens on December 19, 1894, before a [[court-martial|fiche:conseil-guerre]], a military court of seven officers, in Paris. It is held behind closed doors: the public and the press are excluded. Dreyfus’s lawyer, Edgar Demange, a leading figure of the Catholic bar, agreed to defend him after reading the file and becoming convinced of his innocence."
+        },
+        {
+          "type": "p",
+          "texte": "The charge is fragile. So an officer of the Statistical Section, Major [[Hubert Henry|fiche:henry]], a former private who had risen from the ranks, makes a great impression. On the witness stand, he states that an “honorable person” warned him of the presence of a traitor at the ministry. He turns, points at Dreyfus and exclaims: “There is the traitor!” He refuses to give the name of his source, swearing on his honor as an officer."
+        },
+        {
+          "type": "p",
+          "texte": "Above all, while the judges are deliberating, they are secretly handed, on the minister’s orders, an envelope containing a few documents: this is the [[secret file|fiche:dossier-secret]]. Neither Dreyfus nor his lawyer knows it exists. One of these documents is a letter from the German military attaché to his Italian colleague, which speaks of “that scoundrel D.” Nothing proves that it refers to Dreyfus; it would later be learned that the initial referred to another man. Passing documents to the judges without the defense being able to discuss them is a serious breach of the law."
+        },
+        {
+          "type": "p",
+          "texte": "On December 22, 1894, the seven judges unanimously find Dreyfus guilty. He is sentenced to deportation for life to a fortified enclosure and to military degradation. That evening, he writes to his wife that he is thinking of suicide. He gives up the idea, for his children and for his name. He decides to live to prove his innocence."
+        },
+        {
+          "type": "h",
+          "texte": "“I am innocent”"
+        },
+        {
+          "type": "p",
+          "texte": "After the degradation of January 5, a rumor spreads: Dreyfus is said to have confessed. A captain of the Republican Guard, Lebrun-Renault, relates that the condemned man told him that morning: “If I handed over documents, they were documents of no importance, and it was in order to get more substantial ones.” The sentence, taken out of context and reported at second hand, would long be brandished as a confession. Dreyfus had no doubt been recounting what du Paty had suggested he say to obtain leniency."
+        },
+        {
+          "type": "p",
+          "texte": "To make quite sure that the traitor does not escape, the government has a special law passed in February 1895. It designates as the place of deportation the Salvation Islands, off French Guiana, more than seven thousand kilometers from France, where the state has had a [[penal colony|evt:amfr102]] since the 1850s. One of these islands, the smallest, was formerly used to isolate lepers. It is called Devil’s Island."
+        }
+      ]
+    },
+    {
+      "titre": "III – Devil’s Island",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "A rock in the middle of the ocean"
+        },
+        {
+          "type": "p",
+          "texte": "Put on board at the Île de Ré in February 1895, Dreyfus travels in a barred cage in the depths of a ship. He arrives at the Salvation Islands in March, then is installed on [[Devil’s Island|fiche:ile-diable]] in April. He is its only prisoner. A stone hut four meters by four has been built for him. Guards watch him day and night, with orders not to speak to him. He is allowed to walk only on a small part of the island, under the crushing sun, amid mosquitoes and fevers."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/affaire-dreyfus/guyane.svg",
+          "legende": "French Guiana and the Salvation Islands. Devil’s Island, the smallest of the three, is barely more than a kilometer long.",
+          "credit": "HistoriAxe map"
+        },
+        {
+          "type": "p",
+          "texte": "His letters are read, copied, censored, and reach him months late. He writes to his wife almost every day, and keeps a diary. Several times he petitions the president of the Republic to have the real culprit sought. In September 1896, following a false report of his escape published by an English newspaper, the minister orders a palisade built around him and has him put in irons at night: for nearly two months, his ankles are fastened to his bed by a double iron loop. He holds out. In his letters to Lucie, he repeats that he is living for her, for their children and for their honor."
+        },
+        {
+          "type": "p",
+          "texte": "So as not to go mad, he imposes an iron discipline on himself. He reads everything he is allowed to read, Shakespeare, Montaigne, Balzac, magazines; he learns English, does mathematical exercises, draws. Lucie asks to join him, as the law allows the wives of deportees. Her request is refused."
+        },
+        {
+          "type": "h",
+          "texte": "The admirable brother"
+        },
+        {
+          "type": "p",
+          "texte": "In Paris, his family does not give up. His elder brother, [[Mathieu Dreyfus|fiche:mathieu]], leaves his business in Mulhouse to devote himself entirely to saving him. He would be called “the admirable brother”. He knocks at every door, consults handwriting experts, finances inquiries. He even goes to see a clairvoyant. But the doors remain closed: who would want to defend a Jewish traitor?"
+        },
+        {
+          "type": "p",
+          "texte": "In September 1896, to stir public opinion, Mathieu has an English newspaper publish the false report of his brother’s escape. The ruse gets the Affair talked about in the press, but it rebounds against the prisoner: it is after this rumor that he is put in irons. In 1898, the Dreyfusards would publish his letters to his wife under the title *Lettres d’un innocent* (Letters of an Innocent Man). Their dignity would move many readers."
+        },
+        {
+          "type": "p",
+          "texte": "In November 1896, a young Jewish writer and journalist, [[Bernard Lazare|fiche:lazare]], publishes in Brussels a pamphlet entitled *Une erreur judiciaire. La vérité sur l’affaire Dreyfus* (A Judicial Error. The Truth about the Dreyfus Affair). It is the first public text in favor of the condemned man. It goes almost unnoticed. The same month, the newspaper *Le Matin* publishes a facsimile of the bordereau, obtained from one of the experts. Everyone can now see the traitor’s handwriting. This detail would change everything."
+        },
+        {
+          "type": "h",
+          "texte": "The petit bleu"
+        },
+        {
+          "type": "p",
+          "texte": "Meanwhile, the Statistical Section has a new head. In July 1895, Lieutenant Colonel [[Georges Picquart|fiche:picquart]], a brilliant officer of forty, also from Alsace, took charge of it. He does not like Jews, like many officers of his time. But he is a man of honor, attached to the truth."
+        },
+        {
+          "type": "p",
+          "texte": "In the spring of 1896, the ordinary way brings in a new torn document: a “petit bleu”, a telegram card sent by pneumatic tube, which Schwartzkoppen in the end did not send. It is addressed to a French officer, Major [[Walsin Esterhazy|fiche:esterhazy]]. Picquart investigates this man. He discovers an officer riddled with debts, a gambler and a liar, who is trying to get posted to the ministry and takes a great interest in the artillery."
+        },
+        {
+          "type": "p",
+          "texte": "In August 1896, Picquart obtains letters written by Esterhazy. Seeing his handwriting, he gets a shock: it is that of the bordereau. He has it checked by Bertillon, who exclaims, not knowing whose it is: “That is the writing of the bordereau!” Picquart then opens the secret file that was used to convict Dreyfus. He finds it empty of any proof. He is now certain: Dreyfus is innocent, and the traitor is Esterhazy."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/affaire-dreyfus/pieces.svg",
+          "legende": "The four documents at the heart of the Affair: who wrote them, who found them, what they were used for.",
+          "credit": "HistoriAxe diagram"
+        },
+        {
+          "type": "h",
+          "texte": "“What is it to you?”"
+        },
+        {
+          "type": "p",
+          "texte": "Picquart informs his superiors, General de Boisdeffre, chief of the general staff, and General Gonse, his deputy. He expects the inquiry to be reopened. Instead, he is asked to keep the two cases separate: prosecute Esterhazy if you like, but do not touch Dreyfus. To reopen the trial would be to admit that the army was wrong, and that the minister had acted illegally. According to Picquart, Gonse says to him: “What is it to you if that Jew stays on Devil’s Island?” Picquart replies: “General, he is innocent. I will not carry this secret to the grave.”"
+        },
+        {
+          "type": "p",
+          "texte": "In November 1896, Picquart is removed from Paris, sent on a mission to eastern France, then to Tunisia, to a regiment of riflemen. His deputy, Major Henry, takes his place. And Henry manufactures a proof. He composes a false letter, attributed to the Italian military attaché, which this time names Dreyfus in full. It would be called the “Henry forgery”. The general staff adds it to the file, as the final proof of Dreyfus’s guilt."
+        },
+        {
+          "type": "p",
+          "texte": "Henry and du Paty do not stop there. They fabricate other documents to discredit Picquart, and warn Esterhazy of the danger threatening him. In October 1897, at secret meetings, du Paty, in disguise, and a mysterious “veiled lady” give him advice for his defense. The general staff now protects the real traitor in order to save its own mistake."
+        },
+        {
+          "type": "p",
+          "texte": "Picquart, worried, draws up a testament so that the truth will be known if anything happens to him. In June 1897, on leave in Paris, he confides in a lawyer friend, Louis Leblois. The truth is now outside the army."
+        }
+      ]
+    },
+    {
+      "titre": "IV – “J’accuse…!” (I accuse…!)",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "“There is no Dreyfus affair”"
+        },
+        {
+          "type": "p",
+          "texte": "Leblois warns a man respected by all: [[Auguste Scheurer-Kestner|fiche:scheurer]], vice-president of the Senate, an Alsatian, republican and Protestant. Convinced, he tries to convince the government. He meets a wall. The prime minister, Jules Méline, declares to the Chamber on December 4, 1897: “There is no Dreyfus affair.”"
+        },
+        {
+          "type": "p",
+          "texte": "But chance hastens things. A banker, seeing in a shop window the facsimile of the bordereau published by *Le Matin*, recognizes the handwriting of one of his clients: Esterhazy. He informs Mathieu Dreyfus. On November 15, 1897, Mathieu publicly denounces Esterhazy as the author of the bordereau, in a letter to the minister of war. Esterhazy is forced to ask to be tried, sure of being protected by the general staff, which secretly helps him."
+        },
+        {
+          "type": "p",
+          "texte": "Shortly afterwards, *Le Figaro* publishes letters written years earlier by Esterhazy to a former mistress. In them he expresses a furious hatred of France and the French army. In one of them, he writes that he would not harm a little dog, but that he would gladly have a hundred thousand Frenchmen killed, and dreams of entering Paris at the head of a squadron of uhlans, German cavalrymen. Esterhazy claims that these letters are forgeries."
+        },
+        {
+          "type": "p",
+          "texte": "His trial before a court-martial, on January 10 and 11, 1898, is a farce. The important proceedings take place behind closed doors. The experts judge that the writing of the bordereau is not Esterhazy’s. After a very short deliberation, he is unanimously acquitted. As he comes out, the crowd cheers him with cries of “Long live the army! Down with the Jews!” The next day, it is Picquart who is arrested and locked up at Mont Valérien for having disclosed secrets."
+        },
+        {
+          "type": "h",
+          "texte": "A bombshell on the front page"
+        },
+        {
+          "type": "p",
+          "texte": "[[Émile Zola|evt:pan_fr_zola]] is then the most famous writer in France. He is fifty-seven. His novels, such as *[[Germinal|evt:litty23]]*, sell all over the world. He has taken an interest in the Affair since the autumn, and has already written several articles. Esterhazy’s acquittal decides him to strike a great blow. In two days, he writes a long open letter to the president of the Republic, Félix Faure."
+        },
+        {
+          "type": "p",
+          "texte": "Zola is not a politician, and he hesitated for a long time. But in November and December 1897, he has already published in *Le Figaro* three articles in favor of a retrial, then two pamphlets, a *Letter to the Young* and a *Letter to France*. The readers of *Le Figaro* cancelled their subscriptions in droves, and the paper stopped publishing his articles. Zola looks for another platform."
+        },
+        {
+          "type": "p",
+          "texte": "On January 13, 1898, it appears on the front page of *L’Aurore*, a small republican daily run by Ernest Vaughan, whose leader writer is [[Georges Clemenceau|fiche:clemenceau]]. It is Clemenceau who finds the headline, in enormous letters: “[[J’accuse…!|evt:f19_28]]”. The paper, which usually prints thirty thousand copies, sells about three hundred thousand during the day. The newsboys shout themselves hoarse on the boulevards."
+        },
+        {
+          "type": "p",
+          "texte": "Zola tells the whole affair, then accuses by name, one after another, those responsible: du Paty de Clam, General Mercier, Generals de Boisdeffre and Gonse, the handwriting experts, the judges who convicted Dreyfus on a secret document, and those who acquitted Esterhazy “on orders”. He knows that these accusations lay him open to prosecution for libel. That is exactly what he wants: a public trial, where the truth can at last be told."
+        },
+        {
+          "type": "citation",
+          "texte": "I have only one passion, that of light, in the name of humanity which has suffered so much and is entitled to happiness. My fiery protest is simply the cry of my soul. Let them dare to bring me before a court of assizes, and let the inquiry be held in broad daylight! I am waiting.",
+          "source": "Émile Zola, “J’accuse…!”, L’Aurore, January 13, 1898."
+        },
+        {
+          "type": "h",
+          "texte": "The Zola trial"
+        },
+        {
+          "type": "p",
+          "texte": "Zola is tried in February 1898 before the assize court of the Seine. The trial lasts more than two weeks and grips the country. But the presiding judge forbids any question about the Dreyfus case itself, with a formula he repeats constantly: “The question will not be put.” Picquart testifies courageously. The generals come to affirm, hand on heart, that Dreyfus is guilty. One of them, de Pellieux, mentions an absolute proof: it is the Henry forgery."
+        },
+        {
+          "type": "p",
+          "texte": "The German government had made it known officially, as early as January 1898, through its foreign minister speaking before the Reichstag, that it had never had any dealings with Dreyfus. In France, the anti-Dreyfusards see this only as a maneuver of the enemy to sow trouble."
+        },
+        {
+          "type": "p",
+          "texte": "At each hearing, a hostile crowd waits for Zola as he leaves the law courts. He is hissed, threatened, pelted with stones; he has to be protected by the police. His lawyer, Fernand Labori, pleads with fire, as does Georges Clemenceau, allowed to speak alongside his brother Albert, the lawyer for L’Aurore. On March 5, a few days after the verdict, Picquart and Henry, who had called each other liars in court, fight a duel with swords. Henry is slightly wounded."
+        },
+        {
+          "type": "p",
+          "texte": "Zola is given the maximum sentence: one year in prison and a fine of three thousand francs. The judgment is quashed on a technicality, but a second trial, at Versailles in July, convicts him again. On the advice of his friends, he goes into exile in England that very evening, to avoid being served with the sentence. He stays there nearly a year, under a false name."
+        },
+        {
+          "type": "encadre",
+          "titre": "The birth of the “intellectuals”",
+          "texte": "The day after “J’accuse…!”, L’Aurore publishes a petition calling for a retrial. It is signed by writers, professors, scholars, artists: Anatole France, the young Marcel Proust, the painter Claude Monet, the historian Gabriel Monod, students of the École normale supérieure. Their opponents scornfully call them the “intellectuals”. The word, rarely used until then, becomes a banner.\n\nFor the first time, men and women known for their works come together to weigh on a political decision, in the name of truth and justice. It is this model of the committed intellectual, born of the Affair, that would run through the whole 20th century.\n\nOn the other side, other writers, such as Maurice Barrès, defend the army and the nation against what they consider a campaign that weakens it. For Barrès, it matters little whether Dreyfus is guilty or not: the interest of France comes before the truth about one individual."
+        },
+        {
+          "type": "h",
+          "texte": "France split in two"
+        },
+        {
+          "type": "p",
+          "texte": "In January and February 1898, antisemitic riots break out in more than fifty towns in France: the windows of Jewish shops are smashed, effigies of Zola are burned. In Algeria, where antisemitism is particularly violent, the riots leave several dead. In May, the voters of Algiers send Drumont to the Chamber of Deputies."
+        },
+        {
+          "type": "p",
+          "texte": "France divides into two camps. On one side, the Dreyfusards, who demand a retrial in the name of justice and human rights. In February 1898, they lay the foundations of the [[League of Human Rights|fiche:ligue]], officially founded in June. On the other, the anti-Dreyfusards, for whom the honor of the army and the unity of the nation come before everything. They found their own leagues, such as the League of the French Fatherland, and some of them violently attack Jews, Protestants and the “stateless”."
+        },
+        {
+          "type": "p",
+          "texte": "The camps do not exactly match left and right. There are Catholic Dreyfusards, and socialists who hesitate for a long time, before [[Jean Jaurès|evt:pan_fr_jaures]] draws them into the fight for Dreyfus. The cartoonist Caran d’Ache, an anti-Dreyfusard, sums up the situation in a famous drawing. In the first picture, a family sits down to dinner: “Above all, let’s not talk about the Dreyfus affair!” In the second, the table is overturned and the guests are fighting: “… They talked about it…”"
+        }
+      ]
+    },
+    {
+      "titre": "V – The forgery",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "A forgery discovered by lamplight"
+        },
+        {
+          "type": "p",
+          "texte": "In June 1898, a new minister of war, Godefroy Cavaignac, wants to put an end to it. Honest and convinced of Dreyfus’s guilt, on July 7 he triumphantly reads to the Chamber three documents from the file, including the Henry forgery. The enthusiastic deputies vote to have his speech posted up in the 36,000 communes of France. For the anti-Dreyfusards, the case is closed."
+        },
+        {
+          "type": "p",
+          "texte": "Cavaignac then orders a complete check of the file. On August 13, 1898, an officer in charge of this work, Captain Louis Cuignet, examines the Henry forgery in the evening, by the light of a lamp. He notices that the squared paper of the letter is made of two pieces, whose lines are not the same color. The heading and the signature belong to a genuine letter; the middle has been added. It is a crude forgery."
+        },
+        {
+          "type": "p",
+          "texte": "On August 30, Cavaignac questions Henry himself. After an hour of denials, Henry confesses: he fabricated the letter, “in the interest of the country”, to calm people’s minds. He is arrested and locked up at Mont Valérien. The next day, August 31, 1898, he is found dead in his cell, his throat cut with a razor. The chief of the general staff, General de Boisdeffre, resigns. Esterhazy flees to Belgium, then to England, where he would end up admitting to journalists that he wrote the bordereau."
+        },
+        {
+          "type": "p",
+          "texte": "Cavaignac, who had vouched for the forgery before the Chamber, resigns a few days later, while remaining convinced of Dreyfus’s guilt. Picquart is still in prison: arrested again in July 1898, he would stay there nearly a year, accused in his turn of having forged the petit bleu. The general staff does not give up trying to have him convicted."
+        },
+        {
+          "type": "p",
+          "texte": "For the Dreyfusards, a retrial is now inevitable. Yet some of the anti-Dreyfusards do not lay down their arms. A monarchist writer, Charles Maurras, presents Henry as a hero who committed a “patriotic forgery”. *La Libre Parole* opens a subscription to help his widow sue Joseph Reinach, a Dreyfusard who accused him. It receives thousands of donations, accompanied by hateful messages against the Jews, published under the name of the “Henry monument”."
+        },
+        {
+          "type": "h",
+          "texte": "The Republic in danger"
+        },
+        {
+          "type": "p",
+          "texte": "In February 1899, President Félix Faure dies suddenly at the Élysée. At his funeral, a fanatical nationalist, Paul Déroulède, tries to lead a regiment to the Élysée to overthrow the Republic. The general refuses; Déroulède is arrested. The attempt is ridiculous, but it shows that the Affair has become a crisis of the regime itself."
+        },
+        {
+          "type": "p",
+          "texte": "On June 3, 1899, the combined chambers of the [[Court of Cassation|fiche:cassation]], the highest court in the country, quash the judgment of 1894. They send Dreyfus before a new court-martial, at Rennes. A few days later, a new government is formed by a moderate republican, Pierre Waldeck-Rousseau. It is a government of “[[republican defense|evt:f19_87]]”, which wants to put an end to the agitation and take the army back in hand."
+        },
+        {
+          "type": "h",
+          "texte": "The return"
+        },
+        {
+          "type": "p",
+          "texte": "On Devil’s Island, Dreyfus learns the news from a simple telegram. He knows almost nothing of what has happened in four years: neither the discovery of Esterhazy, nor “J’accuse…!”, nor the Henry forgery. He does not even know Zola’s name in connection with his case. He is brought home and lands in the dead of night, on July 1, 1899, on a beach of the Quiberon peninsula, in Brittany, in driving rain. He is taken to the prison of Rennes, where he is reunited with his wife after nearly five years."
+        },
+        {
+          "type": "p",
+          "texte": "Those who see him are struck. At thirty-nine, he looks like an old man: emaciated, white-haired, he has lost teeth and has difficulty speaking, from so much silence. Many Dreyfusards, who fought for a symbol, are disappointed by this stiff, reserved man who speaks in a toneless voice. One activist is said to have remarked: “We were ready to die for Dreyfus, but Dreyfus wasn’t.” The saying may be invented, but it says something true."
+        },
+        {
+          "type": "h",
+          "texte": "Rennes"
+        },
+        {
+          "type": "p",
+          "texte": "The Rennes trial opens on August 7, 1899, in a hall of the town’s high school. The whole world follows it: more than four hundred journalists are present. General Mercier comes to defend his decision of 1894 and repeats that Dreyfus is guilty. On August 14, Dreyfus’s lawyer, Fernand Labori, is shot in the back by an unknown man, who would never be found."
+        },
+        {
+          "type": "p",
+          "texte": "During the proceedings, Dreyfus remains mostly silent, stiff on his chair, rising to answer in a monotonous voice. As the hearings go on, he discovers the whole story of his case. On the last day, invited to speak, he says only that he is certain in affirming before his country and before the army that he is innocent, and that all he asks is to restore honor to his children. He makes no oratorical effect. Many foreign journalists are struck by this dignity; some think it did him a disservice with judges who were perhaps expecting tears."
+        },
+        {
+          "type": "p",
+          "texte": "In Paris, meanwhile, the agitation continues. The head of the Antisemitic League, Jules Guérin, threatened with arrest for plotting against the Republic, shuts himself up with a few faithful followers in the headquarters of his league, rue de Chabrol. There for more than a month he withstands a farcical siege, supplied by his supporters, before the eyes of onlookers. The newspapers call it “Fort Chabrol”. He finally surrenders at the end of September."
+        },
+        {
+          "type": "p",
+          "texte": "On September 9, 1899, the verdict falls. By five votes to two, the judges find Dreyfus guilty again, but “with extenuating circumstances”. They sentence him to ten years’ detention. The verdict is absurd: how could treason have extenuating circumstances? The military judges did not want to disown their superiors. Abroad, the indignation is general."
+        },
+        {
+          "type": "p",
+          "texte": "The government looks for a way out. It offers Dreyfus a presidential pardon. To accept it is to give up the right of appeal, and so implicitly to admit his conviction. Some Dreyfusards, such as Clemenceau, want him to refuse, in order to carry on the fight. But Dreyfus is exhausted and ill, and his brother fears that he would not survive a new detention. He accepts. On September 19, 1899, President Émile Loubet pardons him. Dreyfus makes it known that he will go on fighting to have his innocence recognized. The minister of war, General de Galliffet, declares: “The incident is closed.”"
+        },
+        {
+          "type": "p",
+          "texte": "For some Dreyfusards, the pardon is a defeat in disguise. The writer Charles Péguy, who had fought for Dreyfus in the streets of the Latin Quarter, would later write that the Dreyfusard “mystique”, the fight for justice, had degenerated into “politics”, into party arrangements. For others, the essential thing is done: Dreyfus is free and alive, and the battle for the truth can go on."
+        },
+        {
+          "type": "frise",
+          "items": [
+            {
+              "date": "1894",
+              "texte": "Arrest, closed trial and conviction of Dreyfus"
+            },
+            {
+              "date": "1895",
+              "texte": "Degradation at the École militaire; deportation to Devil’s Island"
+            },
+            {
+              "date": "1896",
+              "texte": "Picquart discovers Esterhazy; Henry fabricates his forgery"
+            },
+            {
+              "date": "1898",
+              "texte": "Acquittal of Esterhazy; “J’accuse…!”; Henry’s confession and death"
+            },
+            {
+              "date": "1899",
+              "texte": "Judgment of 1894 quashed; Rennes trial; pardon"
+            },
+            {
+              "date": "1906",
+              "texte": "Rehabilitation by the Court of Cassation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Epilogue – The truth on the march",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Rehabilitated"
+        },
+        {
+          "type": "p",
+          "texte": "The incident is not closed. In 1900, an amnesty law ends all prosecutions connected with the Affair: neither Mercier, nor du Paty, nor Zola, nor Picquart would be tried. The Dreyfusards experience it as one more injustice. On September 29, 1902, Émile Zola dies in his Paris apartment, asphyxiated by the fumes from a blocked chimney. Accident or crime? Half a century later, a late testimony would claim that an anti-Dreyfusard chimney builder had blocked the flue. Nothing has ever been proved. At the funeral, Anatole France says of him: “He was a moment in the conscience of humanity.”"
+        },
+        {
+          "type": "p",
+          "texte": "In 1903, Jaurès reopens the Affair in the Chamber. A new inquiry is opened. On July 12, 1906, the Court of Cassation [[quashes without a retrial|evt:f19_89]] the judgment of Rennes: there is nothing left to try, Dreyfus is innocent. The next day, a law reinstates him in the army with the rank of chef d’escadron, equivalent to major. Picquart is made a general. A few months later, he becomes minister of war in Clemenceau’s government."
+        },
+        {
+          "type": "p",
+          "texte": "On July 21, 1906, in a courtyard of the École militaire, a few dozen meters from the place where he had been degraded, Dreyfus is made a knight of the Legion of Honor. When the ceremony ends, the crowd shouts: “Long live Dreyfus!” He replies: “No, please. Long live the Republic, long live the truth!” But the career stolen from him is not given back: the time spent in the penal colony is not counted in his seniority. He retires as early as 1907."
+        },
+        {
+          "type": "p",
+          "texte": "In 1908, during the transfer of Zola’s ashes to the Panthéon, a nationalist journalist fires two revolver shots at Dreyfus and wounds him in the arm. He is acquitted. During the First World War, Dreyfus, at fifty-five, returns to service as an artillery officer, notably at the Chemin des Dames and near Verdun. He dies in Paris on July 12, 1935, at seventy-five, twenty-nine years to the day after his rehabilitation."
+        },
+        {
+          "type": "p",
+          "texte": "Lucie Dreyfus survives her husband. During the Second World War, under the Occupation, she has to hide under a false name in the south of France. She dies in 1945. One of her granddaughters, Madeleine Lévy, a member of the Resistance, is arrested in Toulouse, deported to Auschwitz and dies there in 1944. The Dreyfus family did not escape the hatred of which the Affair had been a first warning."
+        },
+        {
+          "type": "encadre",
+          "titre": "What we know about the real traitor",
+          "texte": "Esterhazy was never tried for the bordereau. Having taken refuge in England, he gave several versions, sometimes claiming to have acted on his superiors’ orders to feed the Germans false information, which nothing confirms. He died in 1923 near London, under a false name.\n\nIn 1930, the notebooks of Max von Schwartzkoppen, the German military attaché, published after his death, confirmed that Esterhazy was indeed his informant, and that he had never had any contact with Dreyfus. According to his family, on his deathbed, in 1917, he again murmured: “Dreyfus is innocent.”\n\nAs for the documents handed over, historians think that they were of little value. The French army thus convicted an innocent man and protected a guilty one, for a treason that had cost it almost nothing."
+        },
+        {
+          "type": "h",
+          "texte": "What the Affair changed"
+        },
+        {
+          "type": "p",
+          "texte": "The Dreyfus Affair profoundly transformed France. The victory of the Dreyfusards strengthens the Republic and the republicans of the left. It leads to the [[1901 law on associations|evt:f19_29]], which strikes the religious congregations accused of having supported anti-Dreyfusism, then to the [[law separating the Churches and the State|evt:f19_30]] in 1905. The army is placed more closely under the control of the civil power."
+        },
+        {
+          "type": "p",
+          "texte": "But the Affair also gave birth to a nationalist and antisemitic far right, organized and lasting. Action française, founded in 1899 in the anti-Dreyfusard camp, becomes its most influential voice. When in 1945 its leader Charles Maurras is convicted of collaboration with the occupier, he cries out: “This is Dreyfus’s revenge!”"
+        },
+        {
+          "type": "p",
+          "texte": "The Affair had an attentive witness from Vienna. Theodor Herzl attended the degradation of 1895. A few months later, he writes *The Jewish State*, and in 1897 convenes in Basel the [[First Zionist Congress|evt:hjc_60]]. Herzl would later state that the Affair made him a Zionist. Historians qualify this: his notebooks of the time say little about it, and the antisemitism of Vienna, where an openly antisemitic mayor had just been elected, no doubt counted as much. But for many, the sight of the crowd shouting “Death to the Jews!” in the country of human rights was a shock."
+        },
+        {
+          "type": "p",
+          "texte": "The Affair gripped the whole world. In 1899, after the Rennes verdict, demonstrations take place outside French embassies, and some call for a boycott of the World’s Fair planned in Paris in 1900. It also deeply marked literature: Marcel Proust, a Dreyfusard from the first hour, made it one of the threads of *In Search of Lost Time*, where it divides the Paris salons as it divided France."
+        },
+        {
+          "type": "p",
+          "texte": "It took a long time for the military institution to officially recognize its error. In 1995, following a controversy caused by a note from an officer of the army’s historical service who still presented Dreyfus’s innocence as a mere “thesis”, the head of that service publicly declares that the Dreyfus affair was “a military conspiracy which ended in the deportation of an innocent man”. In Paris, a statue by the artist Tim shows the captain holding his broken sword, upright, at attention."
+        },
+        {
+          "type": "p",
+          "texte": "On July 12, 2006, for the centenary of the rehabilitation, the president of the Republic, Jacques Chirac, pays tribute to Dreyfus in the courtyard of the École militaire, the very place where he had been degraded and then decorated. He salutes “an exemplary officer” and all those who fought for justice."
+        },
+        {
+          "type": "p",
+          "texte": "In November 1897, Zola had written in *Le Figaro*: “Truth is on the march, and nothing will stop it.” It took twelve years to arrive. The Dreyfus Affair remains the symbol of a miscarriage of justice, of the power of prejudice and of antisemitism, but also of the courage of a few men and women: a wife, a brother, an officer who did not like Jews but loved the truth, a writer who risked everything. And of a man alone on a rock, who never stopped proclaiming his innocence."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "drumont": {
+      "titre": "Édouard Drumont",
+      "texte": "A journalist and writer (1844-1917), author of *La France juive* (1886), one of the greatest bestsellers of the 19th century, which made antisemitism a political idea in France. Founder of the daily *La Libre Parole* in 1892, he is one of the main leaders of the campaign against Dreyfus. He is elected deputy for Algiers in 1898."
+    },
+    "section": {
+      "titre": "The Statistical Section",
+      "texte": "The intelligence service of the French army general staff, created after the defeat of 1870. Its discreet name hides espionage and counter-espionage activities, aimed above all at Germany. Headed in 1894 by Colonel Sandherr, then by Picquart, it has only a few officers. It is reorganized after the Affair, which exposed its methods."
+    },
+    "schwartzkoppen": {
+      "titre": "Max von Schwartzkoppen",
+      "texte": "A Prussian officer (1850-1917), military attaché at the German embassy in Paris from 1891 to 1897. It is to him that the bordereau is addressed, and it is he who pays Esterhazy. Bound by secrecy and by his orders, he never says publicly that Dreyfus is innocent. His notebooks, published in 1930, confirm it."
+    },
+    "bordereau": {
+      "titre": "The bordereau",
+      "texte": "An unsigned handwritten letter, on onionskin paper, torn into six pieces, found at the German embassy in September 1894. Its author announces that he is sending five military documents. Attributed to Dreyfus on the strength of a resemblance in handwriting, it was in fact by Esterhazy. It is kept today at the National Archives in France."
+    },
+    "du-paty": {
+      "titre": "Du Paty de Clam",
+      "texte": "Major Armand du Paty de Clam (1853-1916), an officer of the general staff, in charge of the investigation in 1894. Fond of staging things, he organizes the dictation that traps Dreyfus and questions him for weeks. He then secretly helps Esterhazy. Retired after the Affair, he returns to service in 1914 and dies of his wounds."
+    },
+    "bertillon": {
+      "titre": "Alphonse Bertillon",
+      "texte": "A police officer and criminologist (1853-1914), inventor of anthropometry, a method of identifying criminals by their measurements, and of front and profile photographs. Famous throughout the world, he was not a handwriting expert. His complicated theory of Dreyfus’s “self-forgery” was demolished by mathematicians, including Henri Poincaré, in 1904."
+    },
+    "mercier": {
+      "titre": "General Mercier",
+      "texte": "Auguste Mercier (1833-1921), minister of war in 1894. Accused of weakness by the nationalist press, he pushes for Dreyfus’s conviction and has the secret file passed to the judges, in violation of the law. He never acknowledges his error and testifies against Dreyfus again at Rennes. Protected by the amnesty of 1900, he becomes a senator."
+    },
+    "conseil-guerre": {
+      "titre": "The court-martial",
+      "texte": "The military court responsible for trying soldiers and officers in peacetime as in wartime. It is made up of seven officers, who are not lawyers, and presided over by a colonel. Its decisions can be challenged only before a review board, or before the Court of Cassation if a new fact emerges."
+    },
+    "henry": {
+      "titre": "Major Henry",
+      "texte": "Hubert Henry (1846-1898), the son of peasants, enlisted as a private and became an officer, a member of the Statistical Section. It is he who receives the papers from the “ordinary way”. He testifies against Dreyfus in 1894, then fabricates the forgery that bears his name in 1896. Unmasked in August 1898, he confesses and dies the next day in his cell."
+    },
+    "dossier-secret": {
+      "titre": "The secret file",
+      "texte": "A set of documents gathered by the Statistical Section and passed secretly to the judges of 1894, without the defense knowing of it. It then grows to several hundred documents, many of them unconnected with the case, and some forgeries. Its illegal communication to the judges is one of the reasons why the first trial was quashed."
+    },
+    "ile-diable": {
+      "titre": "Devil’s Island",
+      "texte": "The smallest of the three Salvation Islands, off Kourou, in French Guiana. It measures about 1.2 kilometers long and 400 meters wide. It first houses lepers, then Dreyfus from 1895 to 1899, and later political deportees. The Guiana penal colony is closed after the Second World War; the last convicts return to France in 1953."
+    },
+    "mathieu": {
+      "titre": "Mathieu Dreyfus",
+      "texte": "Alfred’s elder brother (1857-1930), a manufacturer in Mulhouse. From the arrest onwards, he devotes all his time and part of his fortune to proving his brother’s innocence, with patience and discretion. It is he who publicly denounces Esterhazy in November 1897. His memoirs were published in 1978 under the title *L’Affaire telle que je l’ai vécue* (The Affair as I Lived It)."
+    },
+    "lazare": {
+      "titre": "Bernard Lazare",
+      "texte": "A writer and journalist (1865-1903), born in Nîmes into a Jewish family. He is the first to defend Dreyfus publicly, in a pamphlet published in 1896. Close to the anarchists, he then becomes a Zionist, before falling out with Herzl. In *Notre jeunesse* (Our Youth), the writer Charles Péguy portrayed him as a prophet."
+    },
+    "picquart": {
+      "titre": "Georges Picquart",
+      "texte": "An officer (1854-1914), born in Strasbourg, head of the Statistical Section from 1895. He discovers Esterhazy’s guilt and refuses to keep quiet, for which he is removed, imprisoned and driven out of the army. Reinstated as a general in 1906, he becomes minister of war in the Clemenceau government, from 1906 to 1909. He dies after a fall from his horse in 1914."
+    },
+    "esterhazy": {
+      "titre": "Walsin Esterhazy",
+      "texte": "Ferdinand Walsin Esterhazy (1847-1923), an infantry officer, from an illegitimate branch of a great Hungarian family. A gambler, deep in debt, he offers his services to the German military attaché in 1894 for money. Acquitted in 1898, he flees to England after Henry’s confession. He lives there under a false name until his death."
+    },
+    "scheurer": {
+      "titre": "Auguste Scheurer-Kestner",
+      "texte": "An Alsatian chemist and manufacturer (1833-1899), a republican and Protestant, senator for life and vice-president of the Senate. Convinced of Dreyfus’s innocence in 1897, he is the first leading politician to call for a retrial, which costs him his vice-presidency. He dies on September 19, 1899, the very day Dreyfus is pardoned."
+    },
+    "clemenceau": {
+      "titre": "Georges Clemenceau",
+      "texte": "A radical politician (1841-1929), a physician by training, defeated in the 1893 elections after the Panama scandal. As leader writer at L’Aurore, he writes hundreds of articles for Dreyfus and finds the headline “J’accuse…!”. He becomes prime minister in 1906, then again in 1917, when he leads France to victory."
+    },
+    "ligue": {
+      "titre": "The League of Human Rights",
+      "texte": "An association founded in 1898 by Senator Ludovic Trarieux and a group of Dreyfusards, to defend the principles of the Declaration of the Rights of Man and of the Citizen of 1789. It quickly has tens of thousands of members. It still exists and inspired the creation of similar leagues in other countries."
+    },
+    "cassation": {
+      "titre": "The Court of Cassation",
+      "texte": "The highest court of the judiciary in France, housed in the Paris law courts. It does not judge the facts, but checks that the law has been correctly applied. It can also review a conviction if a new fact emerges. In the Affair, it quashes the judgment of 1894 in 1899, then that of Rennes in 1906."
+    }
+  },
+  "sources": [
+    "Vincent Duclert, Alfred Dreyfus. L’honneur d’un patriote, Fayard, 2006; and L’Affaire Dreyfus, La Découverte, “Repères” series.",
+    "Jean-Denis Bredin, L’Affaire, Julliard, 1983; new edition, Fayard, 1993 (in English: The Affair, George Braziller, 1986).",
+    "Alfred Dreyfus, Cinq années de ma vie, 1901 (reissued by La Découverte, 2006).",
+    "Émile Zola, “J’accuse…!”, L’Aurore, January 13, 1898 (full text available online).",
+    "Musée d’art et d’histoire du judaïsme, Paris: Alfred and Lucie Dreyfus collection (mahj.org)."
+  ]
+}

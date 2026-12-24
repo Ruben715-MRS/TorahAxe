@@ -46,10 +46,12 @@ function translationNames(value, names) {
 // Les contenus rédigés pour TorahAxe (résumés de chapitre, le'azim de Rachi, hilloulot, lectures spéciales) : le même fichier, traduit en entier dans data/<langue>/. S'il manque
 // (hors connexion, pas encore traduit), c'est le fichier français qui est lu. tests/englishContents.test.js vérifie que les deux ont la même forme.
 const TRANSLATED_FILES = /^data\/((?:tanakh\/(?:resume|laaz)-[a-z]+|(?:michna|talmud)\/resume|hilloulot\/hilloulot|torah\/special-readings|torah\/quiz\/(?!index\.)[a-z-]+|frises-themes)\.json)$/;
+// Les récits, avec leur catalogue : les seuls textes rédigés rangés dans assets/ ; leur traduction est dans data/<langue>/recits/, cartes comprises.
+const TRANSLATED_STORIES = /^assets\/(recits\/[a-z0-9-]+\.json)$/;
 if (UI_LANG !== LanguageCore.BASE) {
     const plainFetch = window.fetch.bind(window);
     const nativeFetch = (url, options) => {
-        const m = typeof url === 'string' && TRANSLATED_FILES.exec(url);
+        const m = typeof url === 'string' && (TRANSLATED_FILES.exec(url) || TRANSLATED_STORIES.exec(url));
         if (!m) return plainFetch(url, options);
         return plainFetch(LanguageCore.textPath(UI_LANG, m[1]), options).then(res => (res.ok ? res : plainFetch(url, options)), () => plainFetch(url, options));
     };

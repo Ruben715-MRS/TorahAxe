@@ -1,0 +1,657 @@
+{
+  "id": "bar-kokhba",
+  "titre": "The Bar Kokhba Revolt",
+  "sousTitre": "The last war of the Jews against Rome (132-135)",
+  "auteur": "HistoriAxe editorial team",
+  "niveau": "moyen",
+  "themes": [
+    "thm_histoire_juive_civile",
+    "thm_isr",
+    "thm_traj",
+    "thm_rome"
+  ],
+  "evenements": [
+    "hjc_32",
+    "hjc_33",
+    "hjc_34",
+    "pan_es_hadrien",
+    "rrep90",
+    "rrep34",
+    "traj6",
+    "rrep35",
+    "rrep92",
+    "hjc_35",
+    "rrep93",
+    "hjc_36",
+    "hjc_37",
+    "pan_il_yadin"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "In the spring of 1960, volunteers hang from ropes over a sun-scorched ravine in the Judean Desert, a few kilometers from the Dead Sea. They are exploring a cave hollowed into the side of a cliff, in the bed of a dry torrent, Nahal Hever. It can be entered only by climbing down the rock face. At their head is a man of forty-two, a former chief of staff of the Israeli army turned archaeologist: [[Yigael Yadin|evt:pan_il_yadin]]."
+        },
+        {
+          "type": "p",
+          "texte": "Bedouin have been there before them and searched the cave for manuscripts to sell. But in a cleft in the rock, hidden under stones, the team discovers a leather waterskin. Inside is a bundle of folded papyri. They are letters, in Aramaic, Hebrew and Greek. Several begin with the same name: “Shimon ben Kosiba”. Specialists have known this name for only a short while. It is that of the man history remembers by the nickname Bar Kokhba, the leader of the last great revolt of the Jews against Rome, eighteen centuries earlier."
+        },
+        {
+          "type": "p",
+          "texte": "A few weeks later, in Jerusalem, Yadin presents his discovery at a reception at the home of the president of the state, Yitzhak Ben-Zvi. According to the account he would later give himself, he addresses him roughly in these words: “Your Excellency, I am honored to tell you that we have discovered fifteen dispatches written or dictated by the last president of ancient Israel.” The word “president” translates the title borne by the leader of the revolt, as we shall see. The emotion is immense. For the first time, one can read the words of a man known until then from a few lines by Greek historians, from rabbinic legends and from his coins."
+        },
+        {
+          "type": "p",
+          "texte": "Who was this man, whom sages hailed as the Messiah and others nicknamed the “son of the lie”? Why did the Jews of Judea rise against the most powerful empire in the world, only sixty years after the destruction of their Temple? How did Rome wage this war, which cost it so dearly that the emperor Hadrian did not dare write to the Senate that “the army was in good health”? And why did this defeat change the face of Judaism for centuries?"
+        },
+        {
+          "type": "p",
+          "texte": "Let us say it at once: this is a story full of holes. The sources are scarce, late and often biased. We do not know exactly why the war broke out, or how Bar Kokhba died. This story will tell what we know, what we suppose and what we do not know. To understand this revolt, we have to go back to the summer of the year 70, when Jerusalem is burning."
+        }
+      ]
+    },
+    {
+      "titre": "I – After the catastrophe",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "A Temple in ashes"
+        },
+        {
+          "type": "p",
+          "texte": "In 66, Judea, a Roman province for sixty years, rises against Rome: this is the [[Great Revolt|evt:hjc_32]]. The causes are many: brutal and corrupt governors, tensions between Jews and Greeks in the towns, heavy taxes, and among some, the hope of a divine deliverance. The rebels at first win some successes. Then Rome sends Vespasian, an experienced general, and his son Titus."
+        },
+        {
+          "type": "p",
+          "texte": "In the spring of the year 70, Titus besieges Jerusalem. The city is divided between rival factions that fight each other as much as they fight the Romans. After months of siege and famine, the legions break through the walls. At the end of the summer, the [[Temple is set on fire|evt:hjc_33]]. The sanctuary rebuilt by Herod, one of the greatest buildings of the Roman world, is now nothing but a ruin. The city is largely razed. A few years later, in 73 or 74, the fortress of [[Masada|evt:hjc_34]], the last refuge of the insurgents, falls in its turn."
+        },
+        {
+          "type": "p",
+          "texte": "We know this war thanks to an exceptional witness: Flavius Josephus, a Jewish aristocrat who commanded the rebels in Galilee before surrendering to the Romans and becoming the historian of their victory. For the Bar Kokhba revolt, sixty years later, there is no Josephus. This is one of the great differences between the two wars, and the reason why the second remains so mysterious."
+        },
+        {
+          "type": "p",
+          "texte": "Rome draws the consequences of its victory. The [[Tenth Legion|fiche:legion-x]] settles permanently on the ruins of Jerusalem. The Jews of the whole empire, who paid two drachmas every year for the upkeep of the Temple, must now pay the same sum to the Roman treasury, for the benefit of the temple of Jupiter Capitolinus in Rome: this is the [[fiscus Judaicus|fiche:fiscus]]. The humiliation is twofold. In Rome, the Arch of Titus shows the legionaries carrying off the great seven-branched candelabrum of the Temple."
+        },
+        {
+          "type": "h",
+          "texte": "Living without a Temple"
+        },
+        {
+          "type": "p",
+          "texte": "For the Jews, the loss of the Temple is an earthquake. For centuries, religious life had revolved around it: the sacrifices, the pilgrimages of the great festivals, the high priest. What becomes of a religion whose heart has disappeared? Part of the answer comes from a group of masters, the sages, who would later be called the rabbis."
+        },
+        {
+          "type": "p",
+          "texte": "Tradition relates that during the siege, one of them, Yohanan ben Zakkai, had himself carried out of Jerusalem hidden in a coffin and obtained from Vespasian the right to found a school at [[Yavneh|fiche:yavne]], a small town of the coastal plain. The anecdote is no doubt a legend, but Yavneh does become, after 70, the place where the sages meet. There they discuss the law, fix the calendar, adapt the prayers to replace the sacrifices. Study gradually takes the place of worship."
+        },
+        {
+          "type": "p",
+          "texte": "Among these masters, one man stands out: [[Rabbi Akiva|evt:pan_il_akiva]]. According to tradition, he was an illiterate shepherd who began studying only at forty. He becomes the most influential of the sages of his generation. Settled at Bnei Brak, near present-day Tel Aviv, he trains many disciples and organizes the immense mass of the oral law. We shall meet him again at the heart of the revolt."
+        },
+        {
+          "type": "p",
+          "texte": "In the countryside, life resumes. The Jewish villages of Judea, destroyed or depopulated by the war, slowly recover. Peasants again grow vines, olive trees and palms around Hebron, Bethlehem or Ein Gedi. But much land has been confiscated by Rome, and the Jews no longer have any recognized political institution. Jerusalem is now only a military camp amid the ruins. For many, the situation can only be temporary: the Temple will be rebuilt, as it was after the Babylonian exile, six centuries earlier."
+        },
+        {
+          "type": "h",
+          "texte": "The forgotten revolt"
+        },
+        {
+          "type": "p",
+          "texte": "In 114, the emperor Trajan, the most conquering of the Roman emperors, goes to war against the Parthians, the great rival empire that dominates Iran and Mesopotamia. He advances as far as the Persian Gulf and takes their capital, Ctesiphon, in 116. The Roman Empire then reaches [[its greatest extent|evt:rrep90]]. This is the moment the Jews of several provinces choose to rise up."
+        },
+        {
+          "type": "p",
+          "texte": "The revolt breaks out in 115 in Cyrenaica, present-day eastern Libya, then spreads to Egypt and the island of Cyprus, before reaching the Jewish communities of Mesopotamia, in the rear of Trajan’s army. Almost nothing is known of its causes. The sources speak of a leader, called Lukuas by the Christian historian Eusebius and Andreas by the Greek historian Cassius Dio, whom some are said to have considered a king. The fighting is extremely violent on both sides. Cassius Dio attributes to the rebels massacres of hundreds of thousands of Greeks, figures that cannot be verified and are no doubt greatly exaggerated."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/bar-kokhba/orient.svg",
+          "legende": "The eastern Mediterranean under Trajan and Hadrian: the centers of the revolt of the Jews of the diaspora (115-117), Hadrian’s journey (129-130) and the Judea of the Bar Kokhba revolt.",
+          "credit": "HistoriAxe map"
+        },
+        {
+          "type": "p",
+          "texte": "The repression is terrible. In Mesopotamia, it is entrusted to a general of Moorish origin, [[Lusius Quietus|fiche:quietus]], who is then appointed governor of Judea. The memory of a “war of Quietus” has been preserved in rabbinic texts. In Egypt, the papyri show that after 117 the Jewish community, one of the largest and most brilliant of the ancient world, has almost disappeared. In Cyprus, according to Cassius Dio, no Jew is any longer allowed to set foot on the island."
+        },
+        {
+          "type": "p",
+          "texte": "Did Judea take part in this revolt? Historians debate it. Nothing proves a large-scale uprising. But the presence of a governor as brutal as Quietus shows that Rome is wary. In August 117, Trajan dies. His successor is called Hadrian."
+        },
+        {
+          "type": "frise",
+          "items": [
+            {
+              "date": "66",
+              "texte": "Beginning of the Great Revolt in Judea"
+            },
+            {
+              "date": "70",
+              "texte": "Titus takes Jerusalem and burns the Temple"
+            },
+            {
+              "date": "73 or 74",
+              "texte": "Fall of Masada"
+            },
+            {
+              "date": "115-117",
+              "texte": "Revolt of the Jews of Cyrenaica, Egypt, Cyprus and Mesopotamia"
+            },
+            {
+              "date": "117",
+              "texte": "Death of Trajan, accession of Hadrian"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "II – The traveling emperor",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "A Greek on the throne of Rome"
+        },
+        {
+          "type": "p",
+          "texte": "[[Hadrian|evt:pan_es_hadrien]] was born in 76, into a family from Italica, in Spain. A cousin of Trajan, brought up under his protection, he becomes emperor in [[August 117|evt:rrep34]], in murky circumstances: the adoption that makes him heir was announced only at Trajan’s death, and some believed it was invented. In the first months of his reign, four former consuls accused of conspiracy are executed. Among them, Lusius Quietus."
+        },
+        {
+          "type": "p",
+          "texte": "Hadrian at once takes a surprising decision: he abandons the Mesopotamia that Trajan had just conquered. He judges these provinces impossible to hold. His program is no longer conquest, but the defense of what Rome already possesses. The [[wall that bears his name|evt:rrep35]], in the north of Britain, is its most famous symbol."
+        },
+        {
+          "type": "p",
+          "texte": "He is a cultivated, curious man, passionately fond of Greek culture, to the point of being nicknamed “the little Greek”. He is the first emperor to have himself portrayed, in all his official portraits, with a beard, like the Greek philosophers. He writes poems, draws up buildings, has the Pantheon of Rome rebuilt. He is also quick-tempered, jealous of his talents and capable of great harshness."
+        },
+        {
+          "type": "p",
+          "texte": "Above all, Hadrian travels. From 121, he [[tours the empire|evt:traj6]] for more than ten years, inspecting the armies, founding cities, distributing monuments and favors. He wants an empire unified by Greco-Roman civilization, with cities in the image of Rome and Athens, their temples, their baths and their theaters. In this vision, there is no place for a ruined city that its inhabitants would like to rebuild around a single, invisible God."
+        },
+        {
+          "type": "h",
+          "texte": "The journey to the East"
+        },
+        {
+          "type": "p",
+          "texte": "In 129, Hadrian arrives in the East. He passes through Antioch, then through the province of Arabia, where the city of Gerasa, present-day Jerash in Jordan, raises in his honor a triumphal arch that is still standing. In the course of the year 130, he crosses Judea. Coins struck later in Rome commemorate his “arrival in Judea”: on them the emperor is welcomed by a woman representing the province, accompanied by children carrying palms."
+        },
+        {
+          "type": "p",
+          "texte": "Then Hadrian goes on to Egypt. In the autumn of 130, his young favorite, [[Antinous|fiche:antinous]], drowns in the Nile in mysterious circumstances. Mad with grief, the emperor founds a city in his name and has him honored as a god throughout the East. This detail matters for our story: it shows an emperor who, at this moment of his life, is multiplying foundations of cities and cults."
+        },
+        {
+          "type": "h",
+          "texte": "Aelia Capitolina"
+        },
+        {
+          "type": "p",
+          "texte": "It is no doubt during this journey that Hadrian takes a decision that will set Judea ablaze: to rebuild Jerusalem, but to make it a Roman colony, a city peopled with veterans and dedicated to the gods of Rome. It will bear the name of [[Aelia Capitolina|fiche:aelia]]: Aelia, after the emperor’s family name, Publius Aelius Hadrianus, and Capitolina, in honor of Jupiter Capitolinus, the great god of Rome. The same god to whom the Jews have been paying the Temple tax for sixty years."
+        },
+        {
+          "type": "citation",
+          "texte": "At Jerusalem, he founded a city in place of the one that had been razed, and named it Aelia Capitolina; and on the site of the temple of the god, he raised another temple, to Jupiter. This brought on a war that was neither slight nor of brief duration.",
+          "source": "Cassius Dio, Roman History, LXIX, 12 (3rd century, known from a Byzantine summary)."
+        },
+        {
+          "type": "p",
+          "texte": "For [[Cassius Dio|fiche:dion]], then, the cause of the war is clear: the Jews cannot bear that foreigners should settle in their city and that pagan cults should be celebrated there. But another text gives another explanation. The [[Historia Augusta|fiche:histoire-auguste]], a collection of biographies of emperors written much later, states in a single sentence that the Jews “went to war because they were forbidden to mutilate their genitals”, that is, to practice circumcision."
+        },
+        {
+          "type": "p",
+          "texte": "Which should we believe? Perhaps both. Hadrian did indeed forbid castration in the empire, and a ban on circumcision may have been added to it, perhaps without targeting the Jews in particular. What is certain is that such a ban existed at some point: the Roman jurist Modestinus reports that Hadrian’s successor, Antoninus Pius, again authorized the Jews to circumcise their sons. But it may have been decided after the revolt, as a punishment, rather than before. As for the Christian historian [[Eusebius of Caesarea|fiche:eusebe]], he places the foundation of Aelia after the war. Historians remain divided, although most today think that the plan for the colony preceded the revolt."
+        },
+        {
+          "type": "encadre",
+          "titre": "How do we know all this?",
+          "texte": "For this war, there is no complete account. The longest text is that of Cassius Dio, a Greek senator who writes a history of Rome around 230, a century after the events. And even then: the book that interests us is lost; we have only a summary of it made by a Byzantine monk of the 11th century, Xiphilinus. It takes up two pages.\n\nTo this are added a few lines by Eusebius of Caesarea, a bishop of the 4th century, one sentence from the Historia Augusta, an allusion by the Christian writer Justin, who lived at the very time of the war, and the rabbinic traditions of the Talmud and the midrashim, rich but late and often legendary.\n\nIt is archaeology that has changed everything since the 1950s: the letters and contracts found in the caves of the Judean Desert, thousands of coins, the underground hideouts, the excavations of Betar. These direct sources are precious, but they mostly show the daily life of a few villages near the Dead Sea. They do not tell the story of the war."
+        },
+        {
+          "type": "h",
+          "texte": "Badly forged weapons"
+        },
+        {
+          "type": "p",
+          "texte": "According to Cassius Dio, the Jews do not rise at once. As long as the emperor is in the region, they keep quiet. But they prepare for war in secret. One ruse has remained famous: charged with making weapons for the Roman army, the Jewish smiths are said to have deliberately made them badly, so that they would be rejected and they could keep them."
+        },
+        {
+          "type": "p",
+          "texte": "They also prepare refuges. Cassius Dio speaks of fortified positions and underground galleries, with shafts for light and air. For a long time, this passage was taken for an exaggeration. Since the 1970s, archaeologists have discovered in the hills of Judea hundreds of [[underground hideouts|fiche:souterrains]]: cisterns, cellars and presses linked by narrow tunnels, dug beneath the village houses. Many have yielded coins and objects from the time of the revolt. On this point, Dio’s testimony was accurate."
+        },
+        {
+          "type": "p",
+          "texte": "In 132, Hadrian has left the East. The preparations are complete. Judea bursts into flames."
+        }
+      ]
+    },
+    {
+      "titre": "III – The prince of Israel",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "A leader out of the shadows"
+        },
+        {
+          "type": "p",
+          "texte": "Almost nothing is known of the youth of the man who takes the head of the revolt. Neither his date of birth, nor his village, nor his trade. His real name, which the letters found have revealed, is Shimon ben Kosiba, or bar Kosiba, “son of Kosiba”: perhaps the name of his father, perhaps that of a village. Christian authors call him Barchochebas, “the son of the star”. From this comes the name by which we know him."
+        },
+        {
+          "type": "p",
+          "texte": "In his official documents, he bears a title: [[Nasi|fiche:nasi]] of Israel, that is, “prince of Israel”. The word recalls the chiefs of the tribes in the Bible, and the prophecies about the future ruler of Israel. He does not call himself king, but the title has a strong religious resonance. At his side appears a certain “Eleazar the priest”, whose name is found on some coins: perhaps a priest who was to resume the worship when the Temple was rebuilt. We do not know who he was."
+        },
+        {
+          "type": "p",
+          "texte": "At first, the revolt is successful. The governor of Judea, [[Tineius Rufus|fiche:rufus]], is overwhelmed. The rebels quickly control a large part of Judea, especially the hills and the desert south of Jerusalem. The scale of the Roman losses has given rise to a hypothesis: an entire legion, the XXII Deiotariana, which had come from Egypt, is said to have been wiped out. It does indeed disappear from the sources at this time. But no text says that it was destroyed in Judea, and the question remains open."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/bar-kokhba/judee.svg",
+          "legende": "Judea and Galilee in the 2nd century: the heart of the revolt south of Jerusalem (approximate area), the caves of the Judean Desert, the Roman sites and the centers where the sages take refuge after the war.",
+          "credit": "HistoriAxe map"
+        },
+        {
+          "type": "h",
+          "texte": "“This is the King Messiah”"
+        },
+        {
+          "type": "p",
+          "texte": "Why do so many men follow Shimon ben Kosiba into a war against the most powerful army in the world? Part of the answer lies in messianic hope. For centuries, many Jews have been waiting for a descendant of King David who will deliver Israel and rebuild the Temple. A verse of the Bible, in the book of Numbers, announces: “A star shall come forth out of Jacob, and a scepter shall rise out of Israel.”"
+        },
+        {
+          "type": "p",
+          "texte": "According to a tradition reported by the [[Jerusalem Talmud|fiche:talmud-j]], Rabbi Akiva himself applied this verse to Bar Kosiba, playing on his name: not Kosiba, but Kokhba, “the star”. Another sage answered him curtly."
+        },
+        {
+          "type": "citation",
+          "texte": "When Rabbi Akiva saw Bar Koziba, he said: “This is the King Messiah.” Rabbi Yohanan ben Torta said to him: “Akiva, grass will grow from your cheeks, and the son of David will still not have come.”",
+          "source": "Jerusalem Talmud, tractate Taanit, 4:5 (written toward the end of the 4th century)."
+        },
+        {
+          "type": "p",
+          "texte": "This text was put into writing more than two centuries after the war. So we cannot be sure that Akiva spoke these words. But it shows that, in Jewish memory, the leader of the revolt was taken by some for the Messiah, and that others doubted it. The sages ended by giving him another nickname: Bar Koziba, “the son of the lie”, the one who betrayed hopes."
+        },
+        {
+          "type": "encadre",
+          "titre": "Bar Kokhba, Bar Kosiba, Bar Koziba",
+          "texte": "The same man bears three names, and each tells a story.\n\nBar Kosiba (or ben Kosiba) is his real name, as he writes it himself in his letters and contracts. It was read for the first time in 1952, on the documents of Wadi Murabba’at.\n\nBar Kokhba, “the son of the star”, is the messianic nickname, handed down by Christian authors. It is under this name that he entered history.\n\nBar Koziba, “the son of the lie”, is the name given him by rabbinic literature, which judges him severely after the defeat. The three words resemble one another in Hebrew and in Aramaic, and this play on sounds is no doubt deliberate."
+        },
+        {
+          "type": "p",
+          "texte": "The Christians of Judea do not follow him. For them, the Messiah has already come: he is Jesus. The Christian writer [[Justin|fiche:justin]], who writes some twenty years after the war, accuses Bar Kokhba of having persecuted them."
+        },
+        {
+          "type": "citation",
+          "texte": "In the Jewish war which lately raged, Barchochebas, the leader of the revolt of the Jews, gave orders that Christians alone should be led to cruel punishments, unless they would deny Jesus Christ and utter blasphemy.",
+          "source": "Justin, First Apology, 31 (around 150-155)."
+        },
+        {
+          "type": "p",
+          "texte": "The testimony is partial: Justin writes to defend the Christians before the emperor. But he is the only author contemporary with the war, and he shows that the revolt also deepened the gulf between Jews and Christians."
+        },
+        {
+          "type": "h",
+          "texte": "A state in miniature"
+        },
+        {
+          "type": "p",
+          "texte": "The documents found in the caves reveal something astonishing: for three years, Shimon ben Kosiba runs a real state. The contracts are dated according to a new era: “year one of the redemption of Israel”, then “year two of the freedom of Israel”. Lands, considered the property of the Nasi, are leased to peasants by his administrators. A contract of this kind is signed at [[Herodium|fiche:herodion]], Herod’s former fortress-palace, which serves as an administrative center."
+        },
+        {
+          "type": "p",
+          "texte": "The revolt also strikes its own coinage. Lacking metal and workshops, the rebels take Roman coins in circulation, efface the emperor’s portrait and restrike them with their own images. Under the Jewish motifs, the profile of Trajan or Hadrian can sometimes still be made out. The gesture is political: to efface the emperor is to proclaim independence."
+        },
+        {
+          "type": "p",
+          "texte": "The images are chosen with care. On the large silver pieces, the façade of the destroyed Temple, sometimes with a star above it. On others, the instruments of worship: the lyre, the trumpets, the priests’ jug, and the bouquet of the festival of Sukkot. The inscriptions are written in the ancient Hebrew alphabet, which had long ceased to be used in everyday life: a way of reconnecting with the time of the kings of Israel."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/bar-kokhba/monnaie.svg",
+          "legende": "The two faces of a silver tetradrachm of the revolt, in a schematic drawing: the façade of the Temple and the bouquet of Sukkot.",
+          "credit": "HistoriAxe drawing, after surviving coins"
+        },
+        {
+          "type": "p",
+          "texte": "A series of coins bears a more ambitious inscription: “For the freedom of Jerusalem”. Did the rebels retake the holy city? This is one of the great questions of this war. The excavations of Jerusalem have yielded thousands of Roman coins of the period, but almost no coin of the revolt. Most historians therefore think that the rebels never held Jerusalem, guarded by the Tenth Legion. The liberation of the city was a goal, not a reality."
+        },
+        {
+          "type": "h",
+          "texte": "A leader who does not joke"
+        },
+        {
+          "type": "p",
+          "texte": "The letters found in the caves show an authoritarian leader, concerned with details and quick to threaten. At Ein Gedi, an oasis on the shore of the Dead Sea, his representatives are called Yehonatan and Masabala. He reproaches them for not doing enough:"
+        },
+        {
+          "type": "citation",
+          "texte": "From Shimon ben Kosiba to the people of Ein Gedi, to Masabala and to Yehonatan bar Ba’ayan, peace. You sit in comfort, you eat and drink from the property of the House of Israel, and you care nothing for your brothers.",
+          "source": "Letter found in the Cave of Letters, Nahal Hever (approximate translation)."
+        },
+        {
+          "type": "p",
+          "texte": "Another letter, discovered at Wadi Murabba’at, is more threatening still. In it Shimon takes “Heaven to witness”: if any of the Galileans who are with his correspondent is mistreated, he will put him “in fetters”, as he did to a certain Ben Aflul. Who were these Galileans, and what were they doing in the Judean Desert? Refugees, perhaps. We do not know."
+        },
+        {
+          "type": "p",
+          "texte": "Yet in the middle of the war, the leader also thinks of the festival of Sukkot. In a letter in Aramaic, he orders palm branches and citrons to be sent “to the camp”, with branches of myrtle and willow: the [[Four Species|fiche:quatre-especes]] that are waved during the festival. Another letter, on the same subject, is written in Greek, and its author apologizes for this, in a sentence so obscure that it is still translated in several ways. These little papers give a very concrete picture of the revolt: a guerrilla war, waged by pious peasants who go on living according to Jewish law in the midst of the fighting."
+        }
+      ]
+    },
+    {
+      "titre": "IV – The war of attrition",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "Rome gathers its forces"
+        },
+        {
+          "type": "p",
+          "texte": "Rome could not let a province slip from its grasp. The governor of Syria comes to the aid of the governor of Judea. Reinforcements arrive from all over the East, then from farther away: the inscriptions of soldiers who died or were decorated show that troops from a dozen legions, from Egypt to the Danube, fought in Judea. The fleet is mobilized. It is one of the greatest concentrations of Roman forces in the 2nd century, for a territory the size of a French département or an English county."
+        },
+        {
+          "type": "p",
+          "texte": "Hadrian ends by calling on his best general, [[Sextus Julius Severus|fiche:severus]], then governor of distant Britain. That the emperor should summon a man from the other end of the empire says a great deal about the gravity of the situation. Did Hadrian himself come to Judea during the war? No source says so clearly, and most historians doubt it, or think that he came only at the end."
+        },
+        {
+          "type": "p",
+          "texte": "Severus understands that he must not seek a great battle. The rebels are too numerous, too determined, and they know the ground. He chooses another method, which Cassius Dio describes precisely."
+        },
+        {
+          "type": "citation",
+          "texte": "He did not venture to attack his opponents in the open at any one point, in view of their numbers and their desperation; but by intercepting small groups, thanks to the number of his soldiers and his officers, and by depriving them of food and shutting them up, he was able, rather slowly, to be sure, but with comparatively little danger, to crush, exhaust and exterminate them.",
+          "source": "Cassius Dio, Roman History, LXIX, 13."
+        },
+        {
+          "type": "h",
+          "texte": "Village after village"
+        },
+        {
+          "type": "p",
+          "texte": "The war becomes a war of attrition. The Romans advance slowly, occupy the heights, isolate the villages from one another. The rebels take refuge in their underground galleries. There archaeologists have found traces of the last days: oil lamps, jars, arrowheads, coins of the revolt. Some hideouts were blocked up, smoked out or forced open. We do not know what became of their occupants."
+        },
+        {
+          "type": "p",
+          "texte": "The countryside of Judea is devastated. Harvests are burned, villages destroyed, the inhabitants killed or sold as slaves. According to a Christian tradition, the slave markets of the region are so crowded with Jewish prisoners that their price collapses: a Jew is said to have been sold for the price of a horse."
+        },
+        {
+          "type": "p",
+          "texte": "The Romans also lose many men. Cassius Dio reports a telling detail. Emperors used to begin their letters to the Senate with a ritual formula: “If you and your children are in health, it is well; I and the legions are in health.” In the letter announcing the end of the war, Hadrian omits the second part. The army is not in good health."
+        },
+        {
+          "type": "encadre",
+          "titre": "580,000 dead?",
+          "texte": "Cassius Dio gives a precise toll: fifty fortresses and 985 villages destroyed, 580,000 men killed in the fighting, and a number of dead from hunger, disease and fire that “was past finding out”. “Thus nearly the whole of Judea,” he concludes, “was made desolate.”\n\nAre these figures credible? They cannot be verified. We do not even know how many inhabitants Judea had in the 2nd century: estimates vary by a factor of two. Ancient historians liked striking figures, and Dio’s have reached us through a Byzantine summary.\n\nWhat is certain is that archaeology confirms massive destruction. In the hills south of Jerusalem, a great many Jewish villages are abandoned after 135 and would not be reoccupied by Jews. Judea ceases to be the center of Jewish life."
+        },
+        {
+          "type": "h",
+          "texte": "Betar"
+        },
+        {
+          "type": "p",
+          "texte": "As the vise tightens, the last fighters fall back on a fortress: [[Betar|fiche:betar]], a small town perched on a ridge some ten kilometers southwest of Jerusalem. The site, today called Khirbet el-Yahud, “the ruin of the Jews”, overlooks deep valleys. It is easily accessible from only one side."
+        },
+        {
+          "type": "p",
+          "texte": "The Romans surround it with a siege wall several kilometers long, flanked by camps, the traces of which can still be seen on the ground. Near a spring, at the foot of the hill, soldiers of two legions from the banks of the Danube carved their names in the rock. Eusebius of Caesarea writes that the siege was long and that the besieged were reduced “by hunger and thirst”."
+        },
+        {
+          "type": "p",
+          "texte": "Betar falls in the course of the year 135. Eusebius places it in the eighteenth year of Hadrian’s reign. Jewish tradition retains a symbolic date: the [[9th of the month of Av|fiche:neuf-av]], the very day on which, according to tradition, the two Temples of Jerusalem had been destroyed."
+        },
+        {
+          "type": "citation",
+          "texte": "On the Ninth of Av it was decreed against our fathers that they should not enter the Land; the Temple was destroyed the first and the second time; Betar was taken; and the city was ploughed up.",
+          "source": "Mishnah, tractate Taanit, 4:6 (written around 200)."
+        },
+        {
+          "type": "p",
+          "texte": "Should we believe in this coincidence? It is possible that the town really did fall in summer. But the date of 9 Av was no doubt also chosen because it gave a meaning to the catastrophe: the fall of Betar became a new destruction of the Temple. Later rabbinic texts describe the massacre with terrifying and implausible images: horses wading in blood up to their nostrils, a river of blood rolling rocks down to the sea. These are images of mourning, not descriptions."
+        },
+        {
+          "type": "h",
+          "texte": "The death of a leader"
+        },
+        {
+          "type": "p",
+          "texte": "And Shimon ben Kosiba? We do not know how he died. Christian and rabbinic sources agree only in saying that he perished at Betar or shortly afterwards. The Jerusalem Talmud tells a legend: the leader, wrongly suspecting his uncle, a sage named Eleazar of Modiin, of treason, killed him with a kick; shortly afterwards, Betar fell, and the body of Bar Kosiba was found with a snake coiled around its neck. The story is a moral lesson: the leader who killed a sage was not killed by men, but by God."
+        },
+        {
+          "type": "p",
+          "texte": "These legends tell us more about the judgment of the sages than about the facts. For them, the man who had promised deliverance had led his people to disaster. But the war is not quite over. In the Judean Desert, whole families are still hiding."
+        }
+      ]
+    },
+    {
+      "titre": "V – The desert caves",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The last refuge"
+        },
+        {
+          "type": "p",
+          "texte": "East of Judea, the hills drop abruptly toward the Dead Sea. The torrents, dry most of the year, have carved deep gorges with vertical walls, pierced with caves. It is there that, at the end of the war, inhabitants of the neighboring villages take refuge, and notably those of [[Ein Gedi|fiche:ein-gedi]]. They carry off their most precious possessions: crockery, clothes, tools, and their papers."
+        },
+        {
+          "type": "p",
+          "texte": "The Romans follow them. At the top of the cliffs, just above two caves of Nahal Hever, archaeologists have discovered the remains of two small Roman camps. The soldiers had no need to launch an assault: they had only to wait. The refugees could not come out without being seen. Water must have run out."
+        },
+        {
+          "type": "p",
+          "texte": "In one of the caves, which the archaeologists called the “Cave of Horror”, the skeletons of some forty men, women and children were found. In the other, the [[Cave of Letters|fiche:grotte-lettres]], explored by Yadin in 1960 and 1961, there were fewer human remains, but the objects were abundant. The letters of Shimon ben Kosiba were there. How did they arrive in this hole in the desert? Perhaps brought by Yehonatan or Masabala, the leaders of Ein Gedi to whom they were addressed, when they fled."
+        },
+        {
+          "type": "p",
+          "texte": "The excavations also yielded a basket of Roman bronze vessels, no doubt taken from the enemy. On some of them, the images of gods and mythological figures had been carefully scraped off. The refugees wanted no idols, even as booty."
+        },
+        {
+          "type": "h",
+          "texte": "Babatha’s papers"
+        },
+        {
+          "type": "p",
+          "texte": "In 1961, during the second campaign, a volunteer slips his hand into a cleft in the cave and pulls out a leather bag. Inside, carefully rolled, are thirty-five documents. They are the papers of a woman, [[Babatha|fiche:babatha]], daughter of Shimon. They cover nearly forty years, from 94 to 132."
+        },
+        {
+          "type": "p",
+          "texte": "Babatha is neither a fighter nor a heroine. She is an ordinary woman, from a village south of the Dead Sea, in the Roman province of Arabia. Her papers tell her life: her marriage contract, the purchase of a date grove, the lawsuits she brings before the Roman governor against her son’s guardians, whom she accuses of mismanaging his inheritance, and the disputes with her second husband’s first wife, after his death."
+        },
+        {
+          "type": "encadre",
+          "titre": "Babatha, a woman before the Roman courts",
+          "texte": "Babatha’s papers form one of the finest private archives of Antiquity. In them we read contracts in Aramaic, Nabataean and Greek, drawn up according to Jewish, Nabataean and Roman law, sometimes mixed.\n\nIn them we see a Jewish woman who probably cannot write, but who knows her rights, who appears before the governor, who defends her property and that of her son. Her first husband is dead; the second, Yehudah, already had a wife, Miriam, with whom she fights over the inheritance.\n\nThe last document dates from August 132, a few weeks or a few months before the start of the revolt. Then nothing more. Babatha no doubt fled with the family of her husband, who came from Ein Gedi, and she probably died in the cave, like her neighbors. Her papers, which she had hidden so as to find them again after the war, waited eighteen centuries."
+        },
+        {
+          "type": "p",
+          "texte": "These documents do not speak of the war. But their presence in the cave is enough to tell it: a woman left her house carrying the proofs of her rights, because she believed she would return. She did not return."
+        },
+        {
+          "type": "h",
+          "texte": "The martyrs"
+        },
+        {
+          "type": "p",
+          "texte": "After the defeat, repression falls on those who remain. Rabbinic tradition remembers a period of persecution, the “time of danger”: the study of the Torah, circumcision and the observance of the Sabbath are said to have been forbidden. It is difficult to know how far these measures went and how long they lasted. But the memory of them remained vivid."
+        },
+        {
+          "type": "p",
+          "texte": "Rabbi Akiva is its most famous victim. According to the Babylonian Talmud, he is arrested for having continued to teach the Torah in public, despite the ban. He is executed at Caesarea, the Roman capital of the province. Tradition relates that his flesh is torn off with iron combs, and that he dies reciting the prayer of the Shema Yisrael, “Hear, O Israel, the Lord is our God, the Lord is one”, drawing out the last word until his last breath."
+        },
+        {
+          "type": "p",
+          "texte": "Other sages are put to death. Rabbi Hanina ben Teradion is said to have been burned wrapped in a Torah scroll. Later, the Jewish liturgy would bring together these masters and others, who died at different times, in the account of the “ten martyrs”, which is still read on Yom Kippur and on 9 Av. These accounts are pious narratives, embellished by time. But behind them lies a reality: the generation of the masters of Yavneh was decimated."
+        }
+      ]
+    },
+    {
+      "titre": "Epilogue – From Judea to Galilee",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "A forbidden city"
+        },
+        {
+          "type": "p",
+          "texte": "The [[war is over|evt:hjc_35]], no doubt in 135 or at the beginning of 136. Hadrian receives the title of imperator for the second time, and Severus and two other generals are rewarded with the honors of a triumph. Aelia Capitolina is built on the ruins of Jerusalem, with its colonnaded streets, its monumental gates and its temples. One of these gates, to the north, can still be seen beneath the present Damascus Gate."
+        },
+        {
+          "type": "p",
+          "texte": "The Jews are forbidden to stay in the city, on pain of death. Eusebius writes that they must not even see it from afar. The Christian community of Jerusalem, until then led by bishops of Jewish origin, receives for the first time a bishop from among the gentiles. For centuries, the Jews would be allowed to come only once a year, on 9 Av, to weep over the ruins. In 333, a Christian pilgrim from Bordeaux describes them, lamenting and rending their garments near a pierced stone, on the Temple Mount."
+        },
+        {
+          "type": "p",
+          "texte": "The very name of the province changes. From this time on, one no longer speaks of Judea, but of Syria-Palestine, Syria Palaestina. Many historians see in this a punishment: to erase the name of the Jews from the map. Others point out that the name Palestine had long been used by Greek authors to designate the region. The two are not mutually exclusive."
+        },
+        {
+          "type": "h",
+          "texte": "The toll of the war"
+        },
+        {
+          "type": "p",
+          "texte": "Judea proper, south of and around Jerusalem, is largely emptied of its Jewish inhabitants. Many are dead, others have been sold as slaves and scattered through the empire, still others have fled. Yet it would be wrong to say that the Jews were driven out of the country. They remain numerous in Galilee, in the north, a region that does not seem to have taken a major part in the revolt, and in a few areas of the south."
+        },
+        {
+          "type": "p",
+          "texte": "It is in Galilee that Jewish life is rebuilt. Shortly after the war, under Antoninus Pius, [[Hadrian’s successor|evt:rrep93]], the surviving sages meet at Usha, a village in Galilee. There they reorganize teaching and institutions. The center of rabbinic authority then moves from town to town, as far as Sepphoris and then Tiberias. Antoninus again authorizes circumcision. The persecutions cease."
+        },
+        {
+          "type": "p",
+          "texte": "Around 200, at Sepphoris, Rabbi Yehudah ha-Nasi, a descendant of a great family of sages, puts into writing the [[Mishnah|evt:hjc_36]], the collection of the oral law. Then the masters of Galilee and those of Babylonia comment on the Mishnah. Their discussions form the [[Jerusalem Talmud|evt:hjc_37]], completed toward the end of the 4th century, and later the Babylonian Talmud. The Judaism we know today was born of this reconstruction: a religion of study and text, without a Temple, without a state, but able to survive anywhere."
+        },
+        {
+          "type": "h",
+          "texte": "What is remembered of Bar Kokhba"
+        },
+        {
+          "type": "p",
+          "texte": "For the sages, the lesson is clear. One does not hasten the coming of the Messiah by force of arms. Rabbinic literature is henceforth wary of messianic leaders and speaks of Bar Kokhba only with severity. Hadrian dies in 138. In rabbinic texts, his name is often followed by a curse: “May his bones be crushed.”"
+        },
+        {
+          "type": "p",
+          "texte": "For centuries, Bar Kokhba remains a minor figure in Jewish memory. Everything changes at the end of the 19th century. The Zionists, who dream of a return of the Jews to the land of their ancestors, look for heroes who fought instead of submitting. Bar Kokhba becomes one of them. Jewish sports clubs bear his name. In the schools of the future Israel, the festival of Lag BaOmer, which tradition associated with the end of an epidemic among Rabbi Akiva’s pupils, becomes the festival of Bar Kokhba: children light bonfires and play with bows and arrows."
+        },
+        {
+          "type": "p",
+          "texte": "The discovery of the letters in 1960 gives this hero a face. The bones found in the Cave of Letters even receive, in May 1982, a state funeral, in the presence of Prime Minister Menachem Begin. The ceremony causes controversy: nothing proves that these dead were fighters, and some even doubt that they all date from that time."
+        },
+        {
+          "type": "encadre",
+          "titre": "A hero or a mistake?",
+          "texte": "In the same year, 1982, a former head of Israeli military intelligence turned academic, Yehoshafat Harkabi, publishes a book that causes a scandal. In it he judges the Bar Kokhba revolt to be a national catastrophe: an uprising with no chance of success, which cost the lives of a large part of the people of Judea and deprived them of their land for centuries.\n\nFor Harkabi, to admire Bar Kokhba is to admire the refusal of political realism. For his opponents, the revolt was an understandable response to a threat against the very existence of Judaism, with the foundation of Aelia and perhaps the ban on circumcision.\n\nThe debate is not settled. It shows above all that a war nineteen centuries old can still serve for reflecting on the choices of the present."
+        },
+        {
+          "type": "h",
+          "texte": "The traces of the war"
+        },
+        {
+          "type": "p",
+          "texte": "In 1975, an American tourist walking with a metal detector near Beit She’an, in the Jordan Valley, discovers fragments of a bronze statue. Restored, it is a statue of Hadrian in a cuirass, one of the finest that have come down to us. It stood at Tel Shalem, near a Roman camp. Not far from there, archaeologists found the pieces of a large Latin inscription, which may have adorned a triumphal arch celebrating the victory. The statue is today displayed at the Israel Museum, in Jerusalem, a few rooms away from the letters of Shimon ben Kosiba."
+        },
+        {
+          "type": "p",
+          "texte": "The emperor and the rebel are thus reunited, nineteen centuries later, in the same museum. The first left his face and almost no word about this war. The second left a few letters, but no face. Between the two, hundreds of thousands of anonymous victims, of whom nothing remains but underground hideouts, a few bones and the papers of a woman who thought she would return home."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "legion-x": {
+      "titre": "The Tenth Legion Fretensis",
+      "texte": "A Roman legion of about five thousand men, created by Octavian, the future Augustus. It takes part in the siege of Jerusalem in 70, then in that of Masada. It then settles permanently in the ruins of Jerusalem, where it remains for nearly two centuries. Its emblems include a boar and a ship, and its abbreviation, LXF, is found on tiles and bricks in Jerusalem."
+    },
+    "fiscus": {
+      "titre": "The fiscus Judaicus",
+      "texte": "A tax created by Vespasian after the destruction of the Temple in 70. All the Jews of the empire, men, women and children, must pay two drachmas every year, the sum they formerly gave for the upkeep of the Temple of Jerusalem. The money now goes to the temple of Jupiter Capitolinus in Rome. The tax, levied brutally under Domitian, is softened by Nerva in 96, but it still exists in the 3rd century."
+    },
+    "yavne": {
+      "titre": "Yavneh",
+      "texte": "A small town of the coastal plain, south of present-day Tel Aviv, called Jamnia by the Greeks and Romans. After the destruction of the Temple in 70, the sages gather there around Yohanan ben Zakkai, then Rabban Gamaliel II. There they reorganize Jewish religious life without the Temple. According to tradition, it is also at Yavneh that the list of the books of the Hebrew Bible was discussed, an idea much disputed by historians today."
+    },
+    "quietus": {
+      "titre": "Lusius Quietus",
+      "texte": "A Roman general of Moorish origin, leader of a renowned cavalry, who distinguishes himself in Trajan’s wars against the Dacians and then against the Parthians. In 116-117, he crushes the revolt of the Jews of Mesopotamia, then is appointed governor of Judea. Close to Trajan, he is thought to be a possible rival of Hadrian. He is executed in 118, at the start of the new reign, with three other former consuls accused of conspiracy."
+    },
+    "antinous": {
+      "titre": "Antinous",
+      "texte": "A young Greek from Bithynia, in Asia Minor, favorite of the emperor Hadrian. In October 130, during the emperor’s journey to Egypt, he drowns in the Nile. Accident, suicide, sacrifice? The ancient authors do not agree. Hadrian founds in his honor the city of Antinoopolis and has him honored as a god. Hundreds of statues of Antinous have been found throughout the empire."
+    },
+    "aelia": {
+      "titre": "Aelia Capitolina",
+      "texte": "The Roman colony founded by Hadrian on the ruins of Jerusalem. Its name combines that of the emperor, Publius Aelius Hadrianus, and that of Jupiter Capitolinus. The city is peopled with veterans and non-Jews; Jews are forbidden to stay there after the revolt. Its plan, with its two great colonnaded streets, has left its mark on the Old City of Jerusalem. The name of Aelia remains in use until the Arab conquest, in the 7th century."
+    },
+    "dion": {
+      "titre": "Cassius Dio",
+      "texte": "A Greek-speaking Roman senator, born around 165 in Bithynia, who was twice consul. He writes in Greek an immense Roman History in eighty books, from the origins of Rome to his own time. A large part of it is lost. For the reign of Hadrian, we have only the summary made of it in the 11th century by a Byzantine monk, John Xiphilinus."
+    },
+    "histoire-auguste": {
+      "titre": "The Historia Augusta",
+      "texte": "A collection of biographies of the Roman emperors, from Hadrian to the end of the 3rd century. It presents itself as the work of six authors of the early 4th century, but historians today think that it was written by a single author, toward the end of the 4th century, who mixes serious information with many inventions. It is therefore used only with caution."
+    },
+    "eusebe": {
+      "titre": "Eusebius of Caesarea",
+      "texte": "A bishop of Caesarea, in Palestine, born around 265 and died around 339. Close to the emperor Constantine, he is the author of the first great History of the Church, which preserves extracts from many texts now lost. He devotes a short chapter to the Bar Kokhba revolt, which he presents as a divine punishment of the Jews."
+    },
+    "nasi": {
+      "titre": "Nasi",
+      "texte": "A Hebrew word meaning “prince” or “chief”. In the Bible, it designates the chiefs of the tribes of Israel, and the prophet Ezekiel uses it for the future ruler of the people. Shimon ben Kosiba bears the title of “Nasi of Israel”. After the revolt, the word designates the patriarch, the head of the Jewish community of the Land of Israel, recognized by Rome until the beginning of the 5th century. In modern Hebrew, it is the title of the president of the State of Israel."
+    },
+    "rufus": {
+      "titre": "Tineius Rufus",
+      "texte": "Quintus Tineius Rufus is governor of the province of Judea at the time the revolt breaks out. Eusebius describes him as the man who leads the repression, and Jewish tradition makes him a cruel persecutor, called “Turnus Rufus”, who is said to have had the site of the Temple ploughed up and condemned Rabbi Akiva. He is also the hero of several legendary debates with the latter in rabbinic literature."
+    },
+    "talmud-j": {
+      "titre": "The Jerusalem Talmud",
+      "texte": "An immense collection of discussions by the masters of the Land of Israel on the Mishnah, put into writing in Galilee, especially at Tiberias, toward the end of the 4th century. Despite its name, it was not composed in Jerusalem, which was forbidden to Jews. Less studied than the Babylonian Talmud, which is longer and later, it preserves many traditions on the history of the Land of Israel, including several accounts of the Bar Kokhba revolt."
+    },
+    "justin": {
+      "titre": "Justin",
+      "texte": "A Christian philosopher born around 100 at Flavia Neapolis, present-day Nablus, in Samaria. Converted to Christianity, he teaches in Rome and writes to defend the Christians before the emperors. A contemporary of the revolt, he mentions it twice. He dies a martyr in Rome around 165. The Church venerates him under the name of Saint Justin."
+    },
+    "herodion": {
+      "titre": "Herodium",
+      "texte": "A fortress-palace built by King Herod the Great in the 1st century before our era, some twelve kilometers south of Jerusalem. It is built on top of a partly artificial, cone-shaped hill, visible from very far off. Herod was buried there. During the Bar Kokhba revolt, the rebels occupy it and dig galleries in it; leases of land are signed there in the name of the Nasi."
+    },
+    "quatre-especes": {
+      "titre": "The Four Species",
+      "texte": "During the festival of Sukkot, the Festival of Booths, which celebrates in autumn the harvest and the memory of the crossing of the desert, Jews wave a bouquet made of four plants: a date palm frond (lulav), a citron (etrog), and branches of myrtle and willow. The custom comes from a verse of Leviticus. The letters of Bar Kokhba show that he saw to it that his troops could observe this commandment."
+    },
+    "severus": {
+      "titre": "Sextus Julius Severus",
+      "texte": "A Roman general from Dalmatia, on the coast of present-day Croatia. Governor of Moesia then of Britain, he is summoned by Hadrian to put down the revolt in Judea, where he wages a methodical war of attrition. After the victory, he receives the ornaments of a triumph, then becomes governor of the new province of Syria-Palestine. An inscription from his native town traces his career."
+    },
+    "betar": {
+      "titre": "Betar",
+      "texte": "A small fortified town of Judea, some ten kilometers southwest of Jerusalem, near the present-day Palestinian village of Battir. Its site, called Khirbet el-Yahud, covers a few hectares on a ridge. The last stronghold of the revolt, it falls in 135 after a siege whose Roman camps and wall can still be seen. Its name was taken up in the 20th century by a Zionist youth movement."
+    },
+    "neuf-av": {
+      "titre": "The Ninth of Av",
+      "texte": "The ninth day of the Hebrew month of Av, in summer, is the great day of mourning of the Jewish calendar. Tradition gathers on it the misfortunes of the Jewish people: the destruction of the First Temple by the Babylonians, that of the Second by the Romans, the fall of Betar, and later other catastrophes. On it one fasts and reads the book of Lamentations, sitting on the floor, as in mourning."
+    },
+    "ein-gedi": {
+      "titre": "Ein Gedi",
+      "texte": "An oasis on the western shore of the Dead Sea, fed by springs that come down from the cliffs. In Antiquity, it is a prosperous Jewish village, renowned for its palm trees and its balsam, a precious perfume. During the revolt, it is administered by representatives of Bar Kokhba, to whom several of the letters found in the Cave of Letters are addressed."
+    },
+    "grotte-lettres": {
+      "titre": "The Cave of Letters",
+      "texte": "A cave hollowed in the north cliff of Nahal Hever, a ravine of the Judean Desert, between Ein Gedi and Masada. Excavated in 1960 and 1961 by Yigael Yadin’s team, it yielded letters of Shimon ben Kosiba, the archives of Babatha and other documents, objects of daily life and human remains. It is overlooked by the remains of a Roman camp."
+    },
+    "souterrains": {
+      "titre": "The underground hideouts",
+      "texte": "Networks of narrow galleries dug into the soft rock of the Judean hills, linking cisterns, cellars, silos or presses situated beneath the village houses. The passages, often so low that one has to crawl, could be blocked from inside. Archaeologists have identified several hundred of them, many of which have yielded coins and objects of the Bar Kokhba revolt."
+    },
+    "babatha": {
+      "titre": "Babatha",
+      "texte": "A Jewish woman born around 104, at Mahoza, a village south of the Dead Sea, in the Roman province of Arabia. Twice married, mother of a son, Yeshua, owner of date groves, she carefully keeps her papers. Thirty-five documents, dated from 94 to 132, were found in 1961 in the Cave of Letters, where she had no doubt taken refuge during the war. We do not know how she died."
+    }
+  },
+  "sources": [
+    "Mireille Hadas-Lebel, Jérusalem contre Rome, Cerf, 1990; new edition, CNRS Éditions, 2012.",
+    "Yigael Yadin, Bar-Kokhba: The Rediscovery of the Legendary Hero of the Last Jewish Revolt against Imperial Rome, Weidenfeld & Nicolson, 1971.",
+    "Peter Schäfer (ed.), The Bar Kokhba War Reconsidered, Mohr Siebeck, 2003.",
+    "Cassius Dio, Roman History, book LXIX, 12-14; Eusebius of Caesarea, Ecclesiastical History, IV, 6 (English translations available).",
+    "Israel Museum, Jerusalem: the statue of Hadrian from Tel Shalem and the documents from the Cave of Letters (imj.org.il)."
+  ]
+}

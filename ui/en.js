@@ -4513,6 +4513,7 @@ window.TORAHAXE_UI = {
   },
   "recits": {
    "title": "Stories",
+   "quote": "“{text}”",
    "subtitle": "Long history stories, to read like a book and then test yourself on.",
    "group_read": "Read",
    "tools_desc": "Long history stories (25 to 35 minutes), with maps and fact sheets.",
@@ -4790,8 +4791,6 @@ window.TORAHAXE_UI = {
   "Bein hachémachot": "Bein hashemashot",
   "Hatsot laïla": "Midnight (chatzot)",
   "chapitre": "chapter",
-  "Les récits ne sont disponibles qu’en français pour l’instant.": "The stories are only available in French for now.",
-  "En français seulement": "In French only",
   "Initiation au Talmud": "Intro to the Talmud",
   "Une vraie page, pas à pas, de la Michna à Rachi": "A real page, step by step, from the Mishnah to Rashi",
   "ma première page guemara gemara talmud débuter débutant initiation apprendre page daf berakhot rachi tossafot michna": "my first page gemara talmud begin beginner introduction learn page daf berakhot rashi tosafot mishnah",

@@ -1,0 +1,578 @@
+{
+  "id": "israel-1948",
+  "titre": "The creation of the State of Israel",
+  "sousTitre": "Two peoples, one land, one war (1881-1949)",
+  "auteur": "HistoriAxe editorial team",
+  "niveau": "moyen",
+  "themes": [
+    "thm_isr",
+    "thm_histoire_juive_civile",
+    "thm_jo",
+    "thm_20s"
+  ],
+  "evenements": [
+    "hjc_59",
+    "pan_il_bengourion",
+    "hjc_60",
+    "isr12",
+    "isr13",
+    "hjc_61",
+    "isr15",
+    "jo7",
+    "isr16",
+    "isr18",
+    "hjc_62",
+    "hjc_63",
+    "isr23",
+    "isr24",
+    "jo10"
+  ],
+  "chapitres": [
+    {
+      "titre": "Introduction",
+      "blocs": [
+        {
+          "type": "p",
+          "texte": "Tel Aviv, Friday, May 14, 1948, shortly before four in the afternoon. On Rothschild Boulevard, a crowd presses in front of a white two-story building, the former house of the city’s first mayor, now an [[art museum|fiche:musee]]. The guests, about two hundred and fifty, received the day before an invitation carried by messengers, with instructions to keep it secret. A bombing is feared. Inside, beneath a large portrait of Theodor Herzl, the founder of Zionism, the members of the provisional council take their seats behind a long table."
+        },
+        {
+          "type": "p",
+          "texte": "At four o’clock precisely, a short, stocky man with unruly white hair stands up. It is [[David Ben-Gurion|evt:pan_il_bengourion]], the head of the Jewish community of Palestine. He reads a text of a little more than a thousand words. Then comes the sentence everyone is waiting for."
+        },
+        {
+          "type": "citation",
+          "texte": "By virtue of the natural and historic right of the Jewish people and on the strength of the resolution of the United Nations General Assembly, we hereby declare the establishment of a Jewish state in the Land of Israel, to be known as the State of Israel.",
+          "source": "Declaration of Independence of the State of Israel, Tel Aviv, May 14, 1948 (translation)."
+        },
+        {
+          "type": "p",
+          "texte": "The hall rises and sings *Hatikvah*, the anthem of the Zionist movement. The ceremony has lasted about thirty minutes. At midnight, the British mandate over Palestine will come to an end. In the streets of Tel Aviv, people dance. That very evening, Ben-Gurion notes in his diary: “Throughout the country there is profound joy. And once again I am like a mourner among those who rejoice, as on November 29.” He knows that the next day, the armies of several Arab countries are going to enter Palestine."
+        },
+        {
+          "type": "p",
+          "texte": "A stone’s throw away, the Arab town of Jaffa, adjoining Tel Aviv, surrendered the day before. Most of its inhabitants have fled. All over the country, hundreds of thousands of Palestinian Arabs have already left their homes, and many more will follow. For them, these months of 1948 will remain the [[Nakba|fiche:nakba]], “the catastrophe”."
+        },
+        {
+          "type": "p",
+          "texte": "The same event is thus, for some, a birth, and for others, a catastrophe. How did it come to this? How could a movement born in Europe at the end of the 19th century found a state in the Middle East fifty years later? Why did Great Britain give up Palestine? Why did the partition voted by the UN lead to war? And why do historians still argue about what happened? To understand it, we have to go back to 1881."
+        }
+      ]
+    },
+    {
+      "titre": "I – A national home",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "An Ottoman province"
+        },
+        {
+          "type": "p",
+          "texte": "At the end of the 19th century, Palestine does not exist as a country. It is a region of the Ottoman Empire, divided into several districts. It has about half a million inhabitants. The great majority are Muslim Arabs, with a large Christian minority. About 25,000 Jews live there, mostly in the four holy cities of Judaism: Jerusalem, Hebron, Safed and Tiberias. They are very pious, often poor, and live partly on donations from the Jewish communities of Europe."
+        },
+        {
+          "type": "p",
+          "texte": "In 1881, the assassination of Tsar Alexander II sets off a wave of pogroms, outbreaks of violence against Jews, in the Russian Empire. Hundreds of thousands of Jews emigrate, most of them to America. A small minority chooses the land of their ancestors. This is the [[First Aliyah|evt:hjc_59]], the first “ascent” to the Land of Israel. These pioneers found farming villages, such as Rishon LeZion in 1882, often saved from bankruptcy by the money of Baron Edmond de Rothschild."
+        },
+        {
+          "type": "h",
+          "texte": "Herzl’s dream"
+        },
+        {
+          "type": "p",
+          "texte": "The project becomes political with a Viennese journalist, Theodor Herzl. A correspondent in Paris, he follows the beginnings of the Dreyfus Affair; he would later relate that he heard the crowd shout “Death to the Jews!”, a memory that some historians consider partly reconstructed. He concludes that assimilation has failed and that Jews will be safe only in a state of their own. In 1896, he publishes *The Jewish State*. In August 1897, he convenes in Basel, Switzerland, the [[First Zionist Congress|evt:hjc_60]]. Zionism, named after Zion, one of the hills of Jerusalem, sets itself the goal of creating a home for the Jewish people in Palestine."
+        },
+        {
+          "type": "citation",
+          "texte": "At Basel I founded the Jewish State. If I said this out loud today, I would be greeted by universal laughter. Perhaps in five years, and certainly in fifty, everyone will recognize it.",
+          "source": "Theodor Herzl, Diary, September 3, 1897."
+        },
+        {
+          "type": "p",
+          "texte": "Herzl seeks support from the great powers: he meets the Ottoman sultan, the German emperor, British ministers. In 1903, London offers him a territory in East Africa, in present-day Kenya. Herzl is tempted, so as to save the persecuted Jews of Russia as quickly as possible. But a large part of the movement refuses: for them, only the Land of Israel can mobilize the Jewish people. The project is abandoned in 1905."
+        },
+        {
+          "type": "p",
+          "texte": "Herzl dies in 1904. Meanwhile, a second wave of immigrants arrives from Russia. Often they are young socialists who want to become farmers and workers. Among them is a young man of twenty from Poland, David Grün, who would take the name Ben-Gurion. In 1909, they found a new neighborhood on the dunes north of Jaffa, which would become [[Tel Aviv|evt:isr12]], and in 1910 [[Degania|evt:isr13]], the first [[kibbutz|fiche:kibboutz]], a collective village. They turn Hebrew, the language of prayer, into an everyday language."
+        },
+        {
+          "type": "p",
+          "texte": "The revival of Hebrew is one of the most astonishing successes of this movement. For nearly two thousand years, it had been no one’s mother tongue. A linguist from Lithuania, Eliezer Ben-Yehuda, settled in Jerusalem in 1881, invents hundreds of modern words and raises his son in Hebrew only. In one generation, Hebrew becomes a living language again, spoken in the street, at school and in the newspapers."
+        },
+        {
+          "type": "p",
+          "texte": "The Arabs of Palestine watch these arrivals with concern. Land purchases by Zionist organizations sometimes lead to the eviction of Arab peasants who farmed these lands for large landowners living in Beirut or Damascus. As early as 1911, a Jaffa newspaper, *Filastin*, warns against Zionism. An Arab nationalism is being born, at the very moment when Jewish nationalism is born."
+        },
+        {
+          "type": "h",
+          "texte": "A British promise"
+        },
+        {
+          "type": "p",
+          "texte": "The First World War changes everything. The Ottoman Empire is Germany’s ally. To bring it down, the British multiply contradictory promises. To the Sharif Hussein of Mecca, they promise in 1915 a great Arab kingdom if he rises against the Ottomans. With France, they secretly divide up the Middle East in 1916: these are the Sykes-Picot agreements. And on November 2, 1917, the foreign secretary, Lord Balfour, sends a letter to Baron Rothschild, head of the British Jewish community."
+        },
+        {
+          "type": "citation",
+          "texte": "His Majesty’s Government view with favour the establishment in Palestine of a national home for the Jewish people, and will use their best endeavours to facilitate the achievement of this object, it being clearly understood that nothing shall be done which may prejudice the civil and religious rights of existing non-Jewish communities in Palestine.",
+          "source": "Balfour Declaration, November 2, 1917 (excerpt)."
+        },
+        {
+          "type": "p",
+          "texte": "The [[Balfour Declaration|evt:hjc_61]] is a victory for Zionism, obtained largely thanks to the chemist Chaim Weizmann. But it refers to the Arabs, who then make up nearly nine inhabitants out of ten, as “non-Jewish communities”, and speaks only of their civil and religious rights, not of their political rights. A month later, in December 1917, General Allenby’s troops enter Jerusalem."
+        },
+        {
+          "type": "p",
+          "texte": "The war has struck the small Jewish community hard. Many Jews, subjects of the tsar, are expelled by the Ottoman authorities as nationals of an enemy country; others die of hunger or epidemics, like a large part of the Arab population. Ben-Gurion himself is expelled and leaves for America. The Jewish population, which had reached about 85,000 in 1914, falls to fewer than 60,000 by the end of the war."
+        },
+        {
+          "type": "p",
+          "texte": "Just after the war, an understanding still seems possible. In January 1919, Emir Faisal, son of Sharif Hussein and leader of the Arab revolt, signs with Weizmann an agreement accepting Jewish immigration to Palestine. But Faisal adds a condition in his own hand: the agreement will be valid only if the Arabs obtain the promised independence. When France drives him out of Damascus in 1920, the agreement becomes a dead letter."
+        },
+        {
+          "type": "p",
+          "texte": "In 1922, the League of Nations entrusts to Great Britain a [[mandate|evt:isr16]] over Palestine, with the mission of establishing there the Jewish national home. A year earlier, the British had detached the part east of the Jordan to make it the [[Emirate of Transjordan|evt:jo7]], entrusted to Abdullah, a son of Sharif Hussein. The 1922 census counts about 750,000 inhabitants in Palestine, including 84,000 Jews. From now on two peoples would claim the same land, under the arbitration of a power that had made promises to both."
+        }
+      ]
+    },
+    {
+      "titre": "II – Two peoples, one land",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The first violence"
+        },
+        {
+          "type": "p",
+          "texte": "The clashes begin as early as 1920. In Jerusalem, during the Muslim festival of Nebi Musa, anti-Jewish riots leave nine dead. In 1921, in Jaffa, nearly a hundred people, Jews and Arabs, are killed. The Jewish community, called the [[Yishuv|fiche:yichouv]], draws a lesson: the British will not always protect it. It creates a clandestine defense organization, the [[Haganah|evt:isr15]]."
+        },
+        {
+          "type": "p",
+          "texte": "In August 1929, a quarrel over access to the Western Wall, in Jerusalem, sets the country on fire. In Hebron, 67 Jews are massacred by Arab rioters; hundreds of others are saved by Arab neighbors who hide them. In Safed, about twenty Jews are killed. In one week, 133 Jews and 116 Arabs die, the latter mostly under British police fire. The old Jewish community of Hebron, present for centuries, leaves the town."
+        },
+        {
+          "type": "p",
+          "texte": "Jewish society is built in parallel with Arab society, with almost no contact. It has its Hebrew schools, its trade unions, its parties, its university, inaugurated in 1925 on Mount Scopus, and a government-in-waiting, the [[Jewish Agency|fiche:agence-juive]]. The Arabs of Palestine are divided between rival great families. The most powerful is that of the Husseinis, one of whose members, [[Haj Amin al-Husseini|evt:pan_machrek_husseini]], is appointed grand mufti of Jerusalem by the British in 1921."
+        },
+        {
+          "type": "p",
+          "texte": "Land purchases are another source of conflict. In the 1920s, Zionist organizations buy, notably, vast lands in the Jezreel Valley, in the north of the country, from a rich Beirut family, the Sursocks. The Arab peasants who had farmed them for generations as sharecroppers have to leave, with compensation. For the Zionists, it is a legal purchase; for the peasants, it is dispossession."
+        },
+        {
+          "type": "h",
+          "texte": "The great revolt"
+        },
+        {
+          "type": "p",
+          "texte": "In the 1930s, Hitler’s rise to power drives the Jews of Germany and Central Europe to flee. The doors of America are almost closed. Many come to Palestine. In 1935, more than 60,000 Jewish immigrants arrive in a single year. The Jews, who made up 17% of the population in 1931, soon represent nearly a third. For the Arabs, the threat becomes concrete: they risk becoming a minority in their own country."
+        },
+        {
+          "type": "p",
+          "texte": "In November 1935, a Muslim preacher from Haifa, [[Izz al-Din al-Qassam|evt:pan_machrek_qassam]], who had taken to the hills with a few followers to fight the British and the Zionists, is killed by the British police. His death makes him a martyr. A few months later, the country is ablaze."
+        },
+        {
+          "type": "p",
+          "texte": "In April 1936 the [[great Arab revolt|evt:isr18]] breaks out. It begins with a six-month general strike, then becomes an armed insurrection against the British and against the Jews. It lasts three years. The British crush it with great harshness: house demolitions, executions, deportations. About 5,000 Arabs are killed, according to the most common estimate, as well as several hundred Jews and Britons. The Arab leaders are killed, imprisoned or exiled, and the mufti flees to Lebanon. The Arab society of Palestine comes out of the revolt exhausted and leaderless, which would weigh heavily ten years later."
+        },
+        {
+          "type": "p",
+          "texte": "The revolt also has consequences for the Yishuv. The British arm and train Jewish policemen to protect the settlements and the oil pipeline crossing the country. A British officer passionate about the Bible, Orde Wingate, forms mixed night squads, where young members of the Haganah learn raiding techniques. Several future Israeli generals, such as Moshe Dayan or Yigal Allon, have their first experience of combat there."
+        },
+        {
+          "type": "p",
+          "texte": "In 1937, a British commission headed by Lord Peel concludes that the two peoples can no longer live together. It proposes, for the first time, to partition the country. The Jewish state would receive about a fifth of the territory. The Arabs refuse any partition. The Zionists are divided; Ben-Gurion accepts the principle, thinking that the borders may change. The plan is abandoned."
+        },
+        {
+          "type": "p",
+          "texte": "The commission also proposes an exchange of populations: more than 200,000 Arabs living in the area of the Jewish state would be transferred, if necessary by force, to the Arab state. This idea of a “transfer”, then presented as one solution among others, left a lasting mark on people’s minds."
+        },
+        {
+          "type": "h",
+          "texte": "The White Paper and the Shoah"
+        },
+        {
+          "type": "p",
+          "texte": "In May 1939, on the eve of a new world war, London changes its policy to win the support of the Arab world. The White Paper limits Jewish immigration to 75,000 people over five years; beyond that, it will depend on the agreement of the Arabs. It also restricts land purchases and announces an independent Palestinian state in ten years. For the Zionists, it is a betrayal, at the very moment when the Jews of Europe are desperately seeking refuge."
+        },
+        {
+          "type": "p",
+          "texte": "When war breaks out, Ben-Gurion sums up the dilemma in a phrase that became famous: “We shall fight the war alongside Britain as if there were no White Paper, and we shall fight the White Paper as if there were no war.” Tens of thousands of Jews of Palestine join the British army. Arabs of Palestine do too, but in smaller numbers. The mufti has taken refuge in Berlin, where he meets Hitler in November 1941 and calls for support for Germany."
+        },
+        {
+          "type": "p",
+          "texte": "Meanwhile, in Europe, the Nazis murder six million Jews. Refugee ships trying to reach Palestine are turned back. In February 1942, the *Struma*, an old vessel carrying nearly 800 Romanian Jews, turned away from Turkey, is sunk in the Black Sea by a Soviet submarine: there is only one survivor. After the war, the Shoah transforms the Jewish question. For the Zionist movement and for a large part of world opinion, a Jewish state now appears a vital necessity."
+        },
+        {
+          "type": "encadre",
+          "titre": "How many were they?",
+          "texte": "Figures count for a great deal in this history, because each side uses them.\n\nIn 1922, the British census counts about 750,000 inhabitants in Palestine, 11% of them Jews. In 1931, a little over a million, 17% of them Jews. At the end of 1946, British estimates give about 1.85 million inhabitants: 1.2 million Arabs, Muslims and Christians, and a little over 600,000 Jews, or one third.\n\nLand tells another story. In 1947, the Jews own only about 7% of the territory of Palestine. But these are often the best lands of the coastal plain and the valleys, and most of the country consists of rocky hills and the sparsely populated Negev desert."
+        }
+      ]
+    },
+    {
+      "titre": "III – The impossible mandate",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The survivors"
+        },
+        {
+          "type": "p",
+          "texte": "In 1945, in Germany, Austria and Italy, about 250,000 Jews who survived the camps and persecution live in displaced persons camps. Many cannot or will not return to countries where their families were exterminated, and where antisemitic violence continues: in July 1946, a pogrom leaves more than forty dead at Kielce, in Poland. The American president Harry Truman asks London to grant 100,000 visas for Palestine. The British minister Ernest Bevin refuses."
+        },
+        {
+          "type": "p",
+          "texte": "In April 1946, an Anglo-American committee in turn recommends the immediate admission of 100,000 refugees. The British prime minister, Clement Attlee, refuses as long as the Jewish armed organizations are not disarmed. The Arabs are worried: in March 1945, seven Arab states founded in Cairo the Arab League, which makes Palestine its common cause and refuses any new immigration."
+        },
+        {
+          "type": "p",
+          "texte": "The Zionist movement then organizes clandestine immigration, [[Aliyah Bet|fiche:aliyah-bet]]. Old ships, bought in Europe, carry thousands of refugees toward the coast of Palestine. Most are intercepted by the Royal Navy. The passengers are interned in camps in Cyprus. The most famous of these ships, the *Exodus 1947*, carries more than 4,500 people. Boarded off Haifa in July 1947, it is sent back to France, then to Hamburg, in Germany. The sight of Shoah survivors being taken back to Germany by force outrages the whole world."
+        },
+        {
+          "type": "p",
+          "texte": "Off Port-de-Bouc, near Marseille, the passengers of the *Exodus*, crammed on board three British prison ships, refuse to disembark for more than three weeks, in crushing heat. The French government offers them asylum, but will not force them to come ashore. Only a few dozen accept. Journalists from all over the world follow the affair day by day. For the British, it is a public relations disaster."
+        },
+        {
+          "type": "h",
+          "texte": "The war against the British"
+        },
+        {
+          "type": "p",
+          "texte": "In Palestine itself, the Jewish armed organizations turn against the British. Two clandestine groups from the Zionist right, Menachem Begin’s [[Irgun|fiche:irgoun]] and the even more radical [[Lehi|fiche:lehi]], step up their attacks. For a few months, the Haganah joins them. On July 22, 1946, the Irgun blows up a wing of the King David Hotel in Jerusalem, the seat of the British administration: 91 people are killed, Britons, Arabs and Jews. The Irgun states that it gave warning by telephone; the British dispute this."
+        },
+        {
+          "type": "p",
+          "texte": "The British strike back. On June 29, 1946, a Saturday the Jews would call “Black Saturday”, they arrest nearly 2,700 people, including several leaders of the Jewish Agency, and search dozens of kibbutzim for weapons. The hangings of Jewish fighters answer the attacks, and the attacks answer the hangings."
+        },
+        {
+          "type": "p",
+          "texte": "Great Britain is ruined by the war. It maintains in Palestine nearly 100,000 soldiers for a country smaller than Brittany, without managing to restore order there. In July 1947, the Irgun hangs two British sergeants in reprisal for the execution of three of its members. English opinion is sickened. In February 1947, London has already decided to hand the question over to the United Nations."
+        },
+        {
+          "type": "h",
+          "texte": "The vote of November 29"
+        },
+        {
+          "type": "p",
+          "texte": "The UN sends to the scene a special committee, [[UNSCOP|fiche:unscop]], made up of representatives of eleven countries. The Arab leaders of Palestine boycott it. By chance, its members witness the return of the *Exodus* to the port of Haifa. The majority of the committee proposes to partition the country into two states, with an economic union, and to place Jerusalem under an international regime. A minority proposes a single federal state."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/israel-1948/partage.svg",
+          "legende": "The partition plan voted by the UN on November 29, 1947: a Jewish state, an Arab state, each in three pieces, and Jerusalem under an international regime.",
+          "credit": "HistoriAxe diagram, after the UN maps"
+        },
+        {
+          "type": "p",
+          "texte": "The plan gives the Jewish state about 56% of the territory, including the Negev desert, for a population of about 500,000 Jews and more than 400,000 Arabs. The Arab state receives 43% of the territory, with about 700,000 Arabs and a few thousand Jews. For the Zionists, it is much less than the Land of Israel they dreamed of, but it is a state. For the Arabs, who make up two thirds of the population and own most of the land, it is an injustice: more than half of their country is given to a minority that has largely arrived within the past thirty years."
+        },
+        {
+          "type": "p",
+          "texte": "On November 29, 1947, at Lake Success, near New York, the United Nations General Assembly votes [[Resolution 181|evt:hjc_62]]. It is adopted by 33 votes to 13, with 10 abstentions. The United States and the Soviet Union, for once in agreement, vote in favor, as does France. The Arab and Muslim countries vote against. Great Britain abstains and announces that it will leave Palestine on May 15, 1948."
+        },
+        {
+          "type": "p",
+          "texte": "The vote was only narrowly obtained: a two-thirds majority was needed. Scheduled for November 26, it is postponed by a few days, giving the supporters of partition time to convince several hesitant countries, such as the Philippines, Haiti or Liberia, which end by voting in favor. The Arab countries denounce American pressure."
+        },
+        {
+          "type": "p",
+          "texte": "The role of the United States is decisive, but the American administration is divided. The State Department and the secretary of state, George Marshall, fear losing the friendship of the Arab countries and access to their oil. President Truman, sensitive to the fate of the Shoah survivors and to the weight of the American Jewish vote, leans toward partition. He receives Chaim Weizmann several times, introduced into the White House by an old friend of Truman’s, his former partner in a haberdashery in Missouri."
+        },
+        {
+          "type": "p",
+          "texte": "In the Jewish towns, people dance all night. Ben-Gurion does not dance. He would later say that he watched the dancers thinking that they were all going to war. By the very next morning, he is proved right."
+        }
+      ]
+    },
+    {
+      "titre": "IV – The civil war",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The roads of death"
+        },
+        {
+          "type": "p",
+          "texte": "On November 30, 1947, Arabs attack two Jewish buses near the town of Lod: seven passengers are killed. The Arab Higher Committee, led from exile by the mufti, proclaims a general strike. On December 2, in Jerusalem, rioters set fire to the Jewish commercial center. Then attacks and reprisals follow one another. On December 30, in Haifa, the Irgun throws a bomb into a crowd of Arab workers outside the refinery; in retaliation, Arab workers kill 39 of their Jewish colleagues inside. It is a civil war between two communities, under the eyes of a British army that now thinks only of leaving."
+        },
+        {
+          "type": "p",
+          "texte": "The Arab fighters are local militias, joined from January 1948 by the [[Arab Liberation Army|fiche:ala]], made up of volunteers from neighboring countries. Their strategy targets the roads. The Jewish towns and villages are scattered amid Arab areas; to supply them, convoys of armored trucks are needed, and these fall into ambushes. The most threatened is Jerusalem, where about 100,000 Jews live. The road linking it to Tel Aviv crosses hills held by the men of [[Abd al-Qadir al-Husseini|evt:pan_machrek_kaderhusseini]], a cousin of the mufti. In March 1948, the Jewish city is almost besieged. Water and food are rationed."
+        },
+        {
+          "type": "p",
+          "texte": "The attacks strike civilians on both sides. On January 5, 1948, the Haganah blows up the Semiramis Hotel, in an Arab neighborhood of Jerusalem, believing it to be used by fighters: more than twenty people are killed, almost all civilians. On February 22, truck bombs explode on Ben Yehuda Street, in the heart of Jewish Jerusalem: more than fifty dead. The perpetrators are Arab fighters, helped by British deserters."
+        },
+        {
+          "type": "p",
+          "texte": "It is the worst moment for the Yishuv. In Washington, the American government wonders whether partition should not be abandoned and Palestine placed under UN trusteeship. The Jewish leaders understand that they must go on the offensive before the British leave."
+        },
+        {
+          "type": "h",
+          "texte": "Plan Dalet"
+        },
+        {
+          "type": "p",
+          "texte": "On March 10, 1948, the Haganah adopts [[Plan Dalet|fiche:plan-daleth]], “Plan D”. Its aim is to take control of the territory allotted to the Jewish state and of the Jewish settlements lying beyond it, as well as the roads leading to them, in anticipation of the expected Arab invasion. It provides for occupying the Arab villages in these areas and, if they resist, destroying them and expelling their inhabitants. This document is at the heart of the debates among historians: a simple military plan for some, a plan of expulsion for others."
+        },
+        {
+          "type": "p",
+          "texte": "In April, the Haganah launches Operation Nachshon to open the road to Jerusalem. On April 8, Abd al-Qadir al-Husseini is killed in combat at the village of Al-Qastal, on a hill overlooking the road. His death demoralizes the Palestinian fighters. The next day, a tragedy would turn the war upside down."
+        },
+        {
+          "type": "p",
+          "texte": "The operation succeeds for a time: several large convoys reach Jerusalem with food. But the road would be cut again a few weeks later. Meanwhile, the Haganah seizes dozens of Arab villages along the road; most are destroyed, and their inhabitants flee or are driven out."
+        },
+        {
+          "type": "h",
+          "texte": "Deir Yassin"
+        },
+        {
+          "type": "p",
+          "texte": "On April 9, 1948, fighters of the Irgun and Lehi attack [[Deir Yassin|fiche:deir-yassin]], an Arab village west of Jerusalem. The village resists. When the attackers take control of it, about a hundred inhabitants, including women, children and old people, are killed, some during the fighting, others afterwards. At the time, the figure of 254 dead is announced, by the attackers as well as by the Arab leaders; later studies established a toll of about a hundred and ten dead."
+        },
+        {
+          "type": "p",
+          "texte": "The Haganah and the Jewish Agency condemn the massacre. But the news, amplified by Arab radio stations wishing to arouse indignation, spreads terror in the Palestinian villages. Four days later, on April 13, a Jewish convoy going up to Hadassah Hospital, on Mount Scopus, is attacked: 78 people, mostly doctors, nurses and patients, are killed. The war no longer gives any quarter."
+        },
+        {
+          "type": "h",
+          "texte": "The collapse"
+        },
+        {
+          "type": "p",
+          "texte": "In April and May, the Jewish forces seize the mixed towns. In Haifa, on April 21 and 22, the Haganah takes the Arab neighborhoods after violent fighting. The city’s Jewish mayor calls on the Arabs to stay; their leaders choose to leave and organize the evacuation. Of about 70,000 Arab inhabitants, only a few thousand remain. Tiberias, Safed and Jaffa fall in turn. In Jaffa, besieged by the Irgun, the Arab population goes from more than 60,000 inhabitants to about 4,000."
+        },
+        {
+          "type": "p",
+          "texte": "Palestinian society collapses. The notables and well-off families leave first, for Beirut, Cairo or Amman, thinking they will return after the war. Then the working classes follow, out of fear, because of the fighting and the rumors of massacres, or driven out by the Jewish forces. When the mandate ends, between 250,000 and 300,000 Palestinian Arabs have already left their homes."
+        },
+        {
+          "type": "p",
+          "texte": "Did the Arab leaders call on the Palestinians to leave? The question long divided opinion. In some places, such as Haifa, local leaders organized the evacuation; elsewhere, the Arab Higher Committee on the contrary tried to curb departures, which weakened resistance. No general call to leave, broadcast by Arab radio stations, has been found in the archives or in the recordings of broadcasts of the time."
+        },
+        {
+          "type": "p",
+          "texte": "On May 13, the day before the proclamation, the Jewish settlements of Gush Etzion, south of Jerusalem, fall to the [[Arab Legion|fiche:legion-arabe]] of Transjordan and local fighters. At [[Kfar Etzion|fiche:kfar-etzion]], more than a hundred and twenty defenders are killed, many after surrendering. The day before, the Jewish leaders had debated: should they proclaim the state, at the risk of an invasion, or accept a truce proposed by the Americans? By six votes to four, they chose to proclaim it. Golda Meir, disguised as an Arab woman, had secretly met King Abdullah of Transjordan to try to avoid war. In vain."
+        },
+        {
+          "type": "p",
+          "texte": "A name remained to be chosen. They hesitate between Judea, Zion and Israel; Israel wins. The text of the declaration also causes a debate: the religious want to mention God, the secular socialists refuse. A compromise is found with a biblical expression, the “Rock of Israel”, which each can understand in his own way. Thirty-seven members of the council sign the text, some of them later, because they are stuck in besieged Jerusalem."
+        }
+      ]
+    },
+    {
+      "titre": "V – The war of the states",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The invasion"
+        },
+        {
+          "type": "p",
+          "texte": "The [[Declaration of Independence|evt:hjc_63]] of May 14 does not set borders. It promises “complete equality of social and political rights to all its inhabitants irrespective of religion, race or sex”, and calls on the Arabs of the country “to preserve peace”. Eleven minutes after midnight, Palestine time, President Truman’s United States recognizes the new state. The Soviet Union does so three days later."
+        },
+        {
+          "type": "p",
+          "texte": "On May 15, the armies of Egypt, Transjordan, Syria and Iraq, with contingents from Lebanon and other countries, enter Palestine. The Arab League declares that it wants to restore order and protect the Arabs of the country. But these states each have their own aims. King Abdullah, above all, wants to enlarge his kingdom by annexing the Arab part of Palestine, and distrusts the mufti as much as the Egyptians. The Arab armies have no joint command."
+        },
+        {
+          "type": "encadre",
+          "titre": "David against Goliath?",
+          "texte": "Israeli memory long presented the war as the fight of a small people against millions of Arabs. On the map and on paper, that is true: six hundred thousand Jews facing several Arab states.\n\nOn the ground, historians have qualified this picture. In May 1948, the forces engaged on both sides are roughly equal, around 30,000 men each. Then the Yishuv mobilizes much faster: by the end of the year, the Israeli army has nearly 100,000 soldiers, more than all the Arab armies engaged in Palestine. The Arabs have the advantage in armor and artillery at the start; Israel has that of organization, a single command and a determination fed by the Shoah: its fighters know that they have nowhere else to go.\n\nThe first weeks nevertheless remain very dangerous for the new state, and the outcome was not decided in advance."
+        },
+        {
+          "type": "p",
+          "texte": "The first weeks are terrible. In the south, the Egyptian army moves up the coast to within about thirty kilometers of Tel Aviv. In the north, the Syrians attack the kibbutzim of the Jordan. In Jerusalem, the Arab Legion seizes the Old City: on May 28, the Jewish Quarter surrenders and its inhabitants are evacuated. The Jewish forces try several times to take the fortress of Latrun, which commands the road to Jerusalem. They fail with heavy losses, notably among young immigrants who have only just landed. To supply the city, the Israelis cut through the hills a bypass track, the “Burma Road”."
+        },
+        {
+          "type": "p",
+          "texte": "Several battles become symbols. On May 20, on the shore of the Sea of Galilee, the inhabitants of Kibbutz Degania stop the Syrian tanks with Molotov cocktails and a few guns. In the south, the kibbutzim of Yad Mordechai and Negba resist for days against the Egyptian army, which finally halts near Isdud, today’s Ashdod. The Iraqis settle in the north of Samaria, around Jenin."
+        },
+        {
+          "type": "h",
+          "texte": "The truces"
+        },
+        {
+          "type": "p",
+          "texte": "On May 26, Ben-Gurion creates the Israeli army, the Israel Defense Forces (IDF), which unites the Haganah and, soon, the armed groups of the right. On June 11, a first four-week truce is imposed by the UN. Israel takes advantage of it to rearm, notably with weapons bought in Czechoslovakia with Stalin’s agreement. During this truce, an Irgun ship, the *Altalena*, arrives loaded with arms. Ben-Gurion refuses to let an organization keep its own weapons and has the ship fired on, off Tel Aviv. Sixteen members of the Irgun and three soldiers are killed. The state will have only one army."
+        },
+        {
+          "type": "p",
+          "texte": "The fighting resumes in July for ten days. The Israelis take the Arab towns of [[Lydda and Ramle|fiche:lydda]], on the road to Jerusalem. After a revolt and fighting that leave several hundred dead among the inhabitants, about 50,000 to 70,000 Arabs are expelled and have to march toward the lines of the Arab Legion, in the height of summer. Many die on the way. The expulsion order is signed by a young officer, Yitzhak Rabin, a future prime minister."
+        },
+        {
+          "type": "p",
+          "texte": "During the second truce, the UN mediator, the Swedish count [[Folke Bernadotte|evt:pan_scandinavie_bernadotte2]], proposes a new plan, which would give the Negev to the Arabs. On September 17, 1948, he is assassinated in Jerusalem by members of Lehi. The Israeli government disbands the group, but the assassins would never be tried."
+        },
+        {
+          "type": "h",
+          "texte": "The armistices"
+        },
+        {
+          "type": "p",
+          "texte": "In the autumn, Israel goes on the offensive. In October, the army takes Beersheba, in the Negev, and Upper Galilee. These operations are accompanied by new expulsions and by several massacres of Arab civilians in villages of Galilee. An Egyptian brigade remains surrounded for months at Faluja; among its officers is a young major, Gamal Abdel Nasser. In March 1949, Israeli soldiers reach the Gulf of Aqaba and raise a flag drawn in ink, on the site of the future Eilat."
+        },
+        {
+          "type": "p",
+          "texte": "Not everyone leaves. Nazareth, the town of Jesus’s childhood, surrenders in July 1948; Ben-Gurion orders that its inhabitants not be touched, partly so as not to offend Christians throughout the world. It remains today the largest Arab city in Israel. In several villages of Galilee, the inhabitants, often Christians or Druze, also stay."
+        },
+        {
+          "type": "p",
+          "texte": "Under the aegis of the UN mediator, the American Ralph Bunche, Israel signs [[armistice agreements|evt:isr23]] with Egypt in February 1949, then with Lebanon, Transjordan and Syria. The ceasefire lines, drawn in green pencil on the maps, become the [[Green Line|fiche:ligne-verte]]. Israel now controls 78% of Mandatory Palestine. The West Bank and the eastern part of Jerusalem, with the Old City, remain in the hands of Transjordan, which annexes them in 1950. The Gaza Strip passes under Egyptian administration. The Arab state provided for by the partition plan has not seen the light of day."
+        },
+        {
+          "type": "p",
+          "texte": "The negotiations take place in a hotel on the Greek island of Rhodes. Bunche shows legendary patience there: he spends whole nights shuttling between the delegations, which often refuse to speak to each other directly. This work earns him in 1950 the [[Nobel Peace Prize|evt:nobpa_07]], the first awarded to an African American."
+        },
+        {
+          "type": "figure",
+          "src": "data/en/recits/israel-1948/armistice.svg",
+          "legende": "The armistice lines of 1949 and a few places of the war of 1947-1949.",
+          "credit": "HistoriAxe map"
+        },
+        {
+          "type": "p",
+          "texte": "The war cost the lives of about 6,000 Israelis, nearly 1% of the country’s Jewish population, soldiers and civilians. On the Arab side, there is no precise toll: several thousand soldiers of the Arab armies and, according to estimates, some ten thousand Palestinians or more."
+        }
+      ]
+    },
+    {
+      "titre": "Epilogue – Two memories",
+      "blocs": [
+        {
+          "type": "h",
+          "texte": "The refugees"
+        },
+        {
+          "type": "p",
+          "texte": "At the end of the war, between 700,000 and 750,000 Palestinian Arabs, more than half of the country’s Arab population, have become refugees. They live in camps in the West Bank, Gaza, Lebanon, Syria and Jordan. More than four hundred Arab villages have been emptied of their inhabitants, then most often destroyed or resettled by Jewish immigrants. In December 1948, UN Resolution 194 states that refugees who so wish should be able to return to their homes and live at peace with their neighbors. Israel refuses their return, which it considers dangerous for its security and for its Jewish character. In 1949 [[UNRWA|fiche:unrwa]] is created, the UN agency charged with helping them."
+        },
+        {
+          "type": "p",
+          "texte": "About 160,000 Arabs remained within the borders of Israel. They become Israeli citizens, vote and are elected to parliament, but live until 1966 under a military administration that limits their movements. As early as the summer of 1948, a Syrian intellectual, Constantine Zurayk, publishes a book entitled *The Meaning of the Disaster*: the word Nakba first refers to the defeat of the Arab states, then to the exile of the Palestinians."
+        },
+        {
+          "type": "h",
+          "texte": "The immigrants"
+        },
+        {
+          "type": "p",
+          "texte": "For Israel, the urgent task is to take people in. In January 1949, the first elections choose a parliament, the Knesset; Chaim Weizmann becomes the first president of the state. In May 1949, Israel is admitted to the UN. In 1950, the [[Law of Return|evt:isr24]] grants every Jew the right to immigrate to Israel and become a citizen. Between 1948 and 1951, nearly 700,000 immigrants arrive: survivors of the Shoah, and Jews from the Arab and Muslim countries, from Iraq, Yemen, then Morocco, driven to leave by the persecutions that follow the war. The Jewish population doubles in three years. Many first live in camps of tents and huts."
+        },
+        {
+          "type": "p",
+          "texte": "The Jewish communities of the Arab world, often present for more than two thousand years, are caught up in the turmoil. In Iraq, after years of discrimination, a law of 1950 allows Jews to leave on condition that they renounce their nationality; more than 120,000 are flown to Israel in two years, and their property is confiscated. In Yemen, nearly 50,000 Jews are evacuated by an airlift, [[Operation Magic Carpet|evt:isr25]]. In some twenty years, most of the Jews of the Arab and Muslim countries leave their countries, for Israel, France or America."
+        },
+        {
+          "type": "p",
+          "texte": "Jerusalem remains cut in two for nineteen years. The western part is Israeli, the Old City and the eastern part are Jordanian. Between the two, barbed wire, walls and a single crossing point, the Mandelbaum Gate, reserved for diplomats and pilgrims. Jews no longer have access to the Western Wall. In 1949, Herzl’s remains are transferred from Vienna to Jerusalem and buried on a hill that now bears his name."
+        },
+        {
+          "type": "p",
+          "texte": "The UN still wanted to make Jerusalem an international city. Israel disregards this: in December 1949, Ben-Gurion declares that Jerusalem is the capital of the country, and the Knesset moves there. Most countries of the world would long refuse to recognize this choice and would keep their embassies in Tel Aviv."
+        },
+        {
+          "type": "p",
+          "texte": "The conflict is not settled. No Arab country recognizes Israel. On July 20, 1951, [[King Abdullah is assassinated|evt:jo10]] in Jerusalem by a Palestinian who reproaches him for his contacts with the Israelis. The armistices of 1949 were supposed to lead to peace; in fact they open a long series of wars."
+        },
+        {
+          "type": "h",
+          "texte": "The historians’ battle"
+        },
+        {
+          "type": "p",
+          "texte": "For decades, two accounts stood opposed. According to the official Israeli account, the Arabs rejected partition and attacked the new state, and the refugees left of their own accord, often at the call of their own leaders, awaiting the victory of the Arab armies. According to the Palestinian account, the Palestinians were driven from their land in application of a long-prepared Zionist plan of expulsion."
+        },
+        {
+          "type": "encadre",
+          "titre": "The “New Historians”",
+          "texte": "At the end of the 1980s, the opening of the Israeli archives, thirty years after the events, changes the debate. Young Israeli historians, called the “New Historians”, study them. The best known, Benny Morris, publishes in 1988 a study on the birth of the Palestinian refugee problem.\n\nHis conclusion surprises both camps. He finds neither general calls by Arab leaders to leave, nor a plan of expulsion decided in advance. The departures have multiple causes: fear, fighting, the collapse of Palestinian society, but also, in many places, expulsions decided by Israeli commanders, and sometimes evacuations ordered by Arab leaders. The problem, he writes, was “born of war, not by design, Jewish or Arab”.\n\nOther historians, such as Ilan Pappé, go further and speak of planned “ethnic cleansing”. Others, on the contrary, defend the thesis of a largely spontaneous flight. The debate remains lively, but the facts established by the archives, from Deir Yassin to Lydda, are hardly disputed any longer."
+        },
+        {
+          "type": "p",
+          "texte": "To this day, every year, two commemorations follow almost one upon the other. Israelis celebrate their independence on the 5th of the Hebrew month of Iyar, the date of May 14, 1948, in the Jewish calendar. Palestinians commemorate the Nakba on May 15, the day the war became a war between states."
+        },
+        {
+          "type": "p",
+          "texte": "In 1897, Herzl had written that in fifty years, everyone would recognize the Jewish state. He was wrong by only a few months. But he had not imagined, or had not wanted to see, that another people lived on this land. That is the whole tragedy of 1948: the fulfillment of a dream for some was experienced as a catastrophe by others, and the two memories, each as legitimate as the other in the eyes of those who carry them, continue to clash."
+        }
+      ]
+    }
+  ],
+  "fiches": {
+    "musee": {
+      "titre": "The Tel Aviv Museum",
+      "texte": "The house of Meir Dizengoff, first mayor of Tel Aviv, built in 1910 on Rothschild Boulevard. Dizengoff bequeathed it to the city after his wife’s death to make it an art museum, inaugurated in 1932. It is in its great hall that independence is proclaimed on May 14, 1948. The building, today called “Independence Hall”, has become a museum devoted to that day."
+    },
+    "nakba": {
+      "titre": "The Nakba",
+      "texte": "An Arabic word meaning “catastrophe”. It was used as early as 1948 by the Syrian intellectual Constantine Zurayk to refer to the defeat of the Arabs in Palestine. Today it refers to the exodus of 700,000 to 750,000 Palestinians during the war of 1947-1949 and the loss of their lands. Palestinians commemorate it every year on May 15."
+    },
+    "kibboutz": {
+      "titre": "The kibbutz",
+      "texte": "A collective village founded by Jewish pioneers, most often socialists. The land, the tools and for a long time even the clothes belong to all; meals are taken in common, and the children are brought up together. The first, Degania, is founded in 1910 on the shore of the Sea of Galilee. The kibbutzim play a great role in agricultural settlement and in the defense of the Yishuv."
+    },
+    "yichouv": {
+      "titre": "The Yishuv",
+      "texte": "A Hebrew word meaning “settlement”. It refers to the Jewish community of Palestine before the creation of the State of Israel. A distinction is made between the “old Yishuv”, the pious Jews long established in the holy cities, and the “new Yishuv”, formed by the Zionist immigrants who arrived from 1881."
+    },
+    "agence-juive": {
+      "titre": "The Jewish Agency",
+      "texte": "The body provided for by the British mandate to represent the Jews to the administration and cooperate in the creation of the national home. It organizes immigration, buys land, runs schools and settlements. Headed from 1935 by David Ben-Gurion, it functions as a real government awaiting a state."
+    },
+    "aliyah-bet": {
+      "titre": "Aliyah Bet",
+      "texte": "The clandestine Jewish immigration to Palestine, organized despite British restrictions, mainly between 1939 and 1948. After the war, more than sixty ships leave ports in Italy, France or Romania with about 70,000 refugees. Most are intercepted; more than 50,000 passengers are interned in British camps in Cyprus, where some remain until 1949."
+    },
+    "irgoun": {
+      "titre": "The Irgun",
+      "texte": "The National Military Organization, a clandestine Jewish armed group from the Zionist right, close to Zeev Jabotinsky. Founded in the 1930s, it answers Arab violence with attacks, then fights the British from 1944 under the leadership of Menachem Begin. It is responsible for the King David Hotel bombing and the attack on Deir Yassin. Its members join the Israeli army in 1948."
+    },
+    "lehi": {
+      "titre": "Lehi",
+      "texte": "The “Fighters for the Freedom of Israel”, a small Jewish armed group born in 1940 from a split in the Irgun, around Avraham Stern. The British call it the “Stern Gang”. It assassinates the British minister Lord Moyne in Cairo in 1944, and the UN mediator Folke Bernadotte in 1948. Among its leaders is Yitzhak Shamir, a future prime minister."
+    },
+    "unscop": {
+      "titre": "UNSCOP",
+      "texte": "The United Nations Special Committee on Palestine, created in May 1947. It brings together representatives of eleven countries: Australia, Canada, Guatemala, India, Iran, the Netherlands, Peru, Sweden, Czechoslovakia, Uruguay and Yugoslavia. After a stay in Palestine during the summer of 1947, it delivers its report at the end of August: seven countries propose partition, three a federal state, and Australia abstains."
+    },
+    "ala": {
+      "titre": "The Arab Liberation Army",
+      "texte": "A force of volunteers from Syria, Iraq, Lebanon and other Arab countries, organized by the Arab League and commanded by Fawzi al-Qawuqji, an officer who had fought during the 1936 revolt. It enters Palestine from January 1948 and numbers a few thousand men. Poorly equipped and in rivalry with the mufti’s militias, it fights mainly in Galilee and in the center of the country."
+    },
+    "plan-daleth": {
+      "titre": "Plan Dalet",
+      "texte": "The fourth plan of the Haganah (dalet is the fourth letter of the Hebrew alphabet), adopted on March 10, 1948. It sets the military objectives before the expected invasion by the Arab armies: to control the territory of the Jewish state, the isolated settlements and the roads. It authorizes the destruction of Arab villages that resist and the expulsion of their inhabitants. Its interpretation remains one of the great debates in the history of 1948."
+    },
+    "deir-yassin": {
+      "titre": "Deir Yassin",
+      "texte": "An Arab village of about six hundred inhabitants, west of Jerusalem, which had concluded a non-aggression agreement with the neighboring Jewish districts. It is attacked on April 9, 1948, by the Irgun and Lehi. A Palestinian study by Birzeit University, published in 1987, counted 107 dead among the villagers. The massacre, condemned by the Jewish leaders, accelerated the flight of many Palestinians."
+    },
+    "legion-arabe": {
+      "titre": "The Arab Legion",
+      "texte": "The army of Transjordan, the best trained of the Arab armies of 1948. It is financed by Great Britain and commanded by a British officer, John Bagot Glubb, whom the Arabs call Glubb Pasha. Some 6,000 to 10,000 men strong, it seizes the Old City of Jerusalem and holds Latrun throughout the war."
+    },
+    "kfar-etzion": {
+      "titre": "Kfar Etzion",
+      "texte": "A religious kibbutz situated between Jerusalem and Hebron, at the center of a group of four Jewish settlements, Gush Etzion. Isolated in Arab territory, it is besieged for months. It falls on May 13, 1948; most of its defenders are killed, many after surrendering. The survivors of the neighboring settlements are taken into captivity in Transjordan."
+    },
+    "lydda": {
+      "titre": "Lydda and Ramle",
+      "texte": "Two neighboring Arab towns of the coastal plain, on the road from Tel Aviv to Jerusalem, allotted to the Arab state by the partition plan. They are taken by the Israeli army on July 11 and 12, 1948. Almost all their inhabitants and the refugees who were there, between 50,000 and 70,000 people, are then expelled. Lydda is today the Israeli city of Lod."
+    },
+    "ligne-verte": {
+      "titre": "The Green Line",
+      "texte": "The ceasefire lines fixed by the armistice agreements of 1949 between Israel and its neighbors, so called because they had been drawn in green pencil on the maps. They are not international borders, but they serve as de facto limits until the Six-Day War in 1967. They remain today a reference in negotiations."
+    },
+    "unrwa": {
+      "titre": "UNRWA",
+      "texte": "The United Nations Relief and Works Agency for Palestine Refugees, created in December 1949 and active since May 1950. It runs schools, health centers and social assistance for Palestinian refugees and their descendants, in Lebanon, Syria, Jordan, the West Bank and Gaza. It was meant to be temporary; it still exists."
+    }
+  },
+  "sources": [
+    "Henry Laurens, La Question de Palestine, vol. 2 (1922-1947) and vol. 3 (1947-1967), Fayard, 2002 and 2007.",
+    "Benny Morris, 1948. A History of the First Arab-Israeli War, Yale University Press, 2008.",
+    "Tom Segev, C’était la Palestine au temps des Anglais, Liana Levi, 2000 (in English: One Palestine, Complete).",
+    "Alain Gresh and Dominique Vidal, Les 100 clés du Proche-Orient, Fayard, 2011.",
+    "Declaration of Independence of the State of Israel (May 14, 1948) and Resolution 181 of the United Nations General Assembly (November 29, 1947), texts online on the websites of the Knesset and the UN."
+  ]
+}

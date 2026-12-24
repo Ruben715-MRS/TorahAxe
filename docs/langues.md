@@ -59,7 +59,12 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Le réveil de Chabbat d'Android : l'app donne au code Java le texte de la notification (`wake.native_title`, `wake.native_text`).
 - Les demandes d'autorisation d'iOS (calendrier, caméra, position) sont écrites par iOS dans la langue **du téléphone** : `ios/App/App/fr.lproj` et `en.lproj/InfoPlist.strings`. Ces fichiers ne sont pas encore déclarés dans le projet Xcode, car un iPhone en anglais les montrerait déjà au public. À l'ouverture de l'anglais (`ready: true`), lancer `node scripts/ios_langues.js` (`tests/iosLangues.test.js` le rappelle).
 - Android écrit lui-même ses demandes d'autorisation, et TorahAxe n'a pas de widget Android.
-- Récits : en français seulement, l'écran le dit en anglais.
+
+## Les récits
+
+- Le catalogue et les textes traduits sont dans `data/en/recits/`, sous les mêmes noms que dans `assets/recits/` ; `js/app/translations.js` les lit à la place du français.
+- Leurs cartes et schémas sont dans `data/en/recits/<récit>/` : le même dessin que le français, seuls les textes changent. Une carte corrigée en français doit l'être aussi là.
+- Un récit ajouté ou modifié sans son anglais fait échouer `tests/englishContents.test.js`.
 
 ## Les jeux
 
@@ -84,11 +89,11 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 
 ## Pas encore préparé
 
-- Les contenus propres à TorahAxe (`js/*Data.js`, les récits, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
+- Les contenus propres à TorahAxe (`js/*Data.js`, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
 
 ## Où en est l'anglais
 
-- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, tous les jeux, et les contenus ci-dessus.
-- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, les remarques du dictionnaire, l'onglet « Sages », les récits, les autres outils.
+- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, tous les jeux, les récits et leurs cartes, et les contenus ci-dessus.
+- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, les remarques du dictionnaire, l'onglet « Sages », les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).

@@ -8188,6 +8188,7 @@
   },
   "recits": {
     "title": "Récits",
+    "quote": "« {text} »",
     "subtitle": "De longs récits d’histoire, à lire comme un livre, puis à tester.",
     "group_read": "Lire",
     "tools_desc": "De longs récits d’histoire (25 à 35 minutes), avec cartes et fiches.",
