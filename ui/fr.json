@@ -10326,6 +10326,7 @@
     "unit_maamar": "maamar {n}",
     "unit_texte": "{n}",
     "unit_torah": "torah {n}",
+    "unit_seif": "seif {n}",
     "credits": "Texte hébreu : {source}. Crédit et licence de chaque version : voir sefaria.org.",
     "license_pd": "domaine public",
     "license_cc0": "CC0, domaine public",

@@ -85,6 +85,7 @@ const TANHOUMA_NAMES = Object.assign({ Bereshit: 'Béréchit', Noach: 'Noa’h',
     'Appendix to Vaetchanan': 'Ajout à Vaét’hanan', 'Appendix to Re\'eh': 'Ajout à Réé' });
 
 const buildYerushalmi = require('./yerushalmiBook.js');
+const buildHafets = require('./hafetsBook.js');
 const BOOKS = [
     // Le Talmud de Jérusalem, hébreu et français (scripts/yerushalmiBook.js).
     { id: 'yerouchalmi', yerushalmi: true, fr: 'Talmud de Jérusalem', he: 'תלמוד ירושלמי', author: 'Les amoraïm de Terre d’Israël, IVe siècle',
@@ -124,6 +125,9 @@ const BOOKS = [
     { id: 'hinoukh', title: 'Sefer HaChinukh', version: 'Sefaria Vocalized Edition', license: 'CC0', fr: 'Séfer Ha’Hinoukh', he: 'ספר החינוך',
       author: 'Attribué à Rabbi Aharon HaLévi de Barcelone, XIIIe siècle', desc: 'Les 613 commandements dans l’ordre des parachiot : leur source, leur raison, leurs lois.',
       names: { 'Author\'s Introduction': 'Introduction de l’auteur', 'Opening Letter by the Author': 'Lettre de l’auteur', default: 'Les commandements' } },
+    // Le 'Hafets 'Haïm intégral, avec les notes de l'auteur (scripts/hafetsBook.js). Le découpage du jour (data/chemirat/) reste à part.
+    { id: 'hafets-haim', hafets: true, fr: '’Hafets ’Haïm', he: 'חפץ חיים', author: 'Rabbi Israël Méïr HaCohen de Radin (le ’Hafets ’Haïm), 1873',
+      desc: 'Les lois de la médisance (lachon hara) et du colportage (rekhilout), le livre entier avec les notes de l’auteur, le Beér Mayim ’Haïm.' },
     { id: 'kitsour', title: 'Kitzur Shulchan Arukh', version: 'Torat Emet 357', license: 'CC-BY-NC', fr: 'Kitsour Choul’han Aroukh', he: 'קיצור שלחן ערוך',
       author: 'Rabbi Chlomo Ganzfried, 1864', desc: 'L’abrégé de la loi juive de tous les jours, en 221 simanim.', names: {} },
     { id: 'kouzari', title: 'Kuzari', version: 'Sefer haKuzari - Project Ben-Yehuda', license: 'CC-BY-SA', fr: 'Le Kouzari', he: 'הכוזרי',
@@ -407,7 +411,7 @@ async function main() {
             continue;
         }
         process.stdout.write(book.id + ' ');
-        const built = book.yerushalmi ? await buildYerushalmi(book, { DIR, API, getJson }) : book.mt ? await buildMishnehTorah(book) : book.series ? await buildSeries(book) : await buildBook(book);
+        const built = book.hafets ? await buildHafets(book, { DIR, API, getJson }) : book.yerushalmi ? await buildYerushalmi(book, { DIR, API, getJson }) : book.mt ? await buildMishnehTorah(book) : book.series ? await buildSeries(book) : await buildBook(book);
         const n = built.parts.reduce((s, p) => s + p.chapters.reduce((a, b) => a + b, 0), 0);
         console.log(built.parts.length + ' parties, ' + n + ' paragraphes');
         out.push(built);

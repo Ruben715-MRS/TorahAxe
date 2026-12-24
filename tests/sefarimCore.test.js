@@ -138,3 +138,16 @@ test('Le Zohar : toutes les parties (introduction, parachiot, Idra, ajouts), en 
     assert.strictEqual(book.parts.length, 55);
     assert.ok(book.parts.every(p => /[א-ת]/.test(p.he)), 'titres hébreux');
 });
+
+test('’Hafets ’Haïm : le livre entier et les notes de l\'auteur, dans « Halakha » ; les seifim sans note sont sautés à la lecture', () => {
+    const book = S.find(index, 'hafets-haim');
+    assert.ok(book);
+    assert.strictEqual(S.shelfOf('hafets-haim'), 'halakha');
+    const lois = book.parts.filter(p => p.unit === 'seif');
+    assert.strictEqual(lois.length, 38);   // 10 klalim de lachon hara et 9 de rekhilout, pour le texte puis pour les notes
+    // Chaque note renvoie au seif de même rang du texte : jamais plus de seifim dans les notes.
+    lois.slice(0, 19).forEach((p, i) => assert.ok(lois[19 + i].chapters.length <= p.chapters.length, p.fr));
+    for (let at = { part: 0, chapter: 0 }; at; at = S.step(book, at.part, at.chapter, 1)) assert.ok(book.parts[at.part].chapters[at.chapter] > 0, at.part + ':' + at.chapter);
+    // Les gloses de l'auteur sont gardées, entre crochets.
+    assert.ok(book.parts.some(p => JSON.stringify(require(path.join(dir, book.id, p.id + '.json'))).includes('[הגה')));
+});

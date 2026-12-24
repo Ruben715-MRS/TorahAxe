@@ -17,12 +17,12 @@ const sefState = { view: 'shelf', book: null, read: null, open: {}, token: 0, sh
 
 // Les couleurs des couvertures (le dos du livre sur l'étagère) ; « @… » : les textes qui ont leur propre écran.
 const SEF_COLORS = { tanya: '#2f6b4f', rambam: '#7a4a1e', hovot: '#3f3f8f', messilat: '#6b3a6b', 'chaare-techouva': '#2d5a7b', orhot: '#5a6b2f',
-    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a', 'tanhouma-buber': '#5a4a7a', yerouchalmi: '#8a6a2a',
+    hinoukh: '#8a3b2e', kitsour: '#35505f', kouzari: '#6b5a2f', nefesh: '#4b3a6b', tomer: '#2f6b6b', 'chemona-perakim': '#5f4b35', 'iggeret-haramban': '#4f5f2f', moharan: '#7a3550', zohar: '#3a2f6b', rabba: '#8a4b2e', tanhouma: '#2f5f7a', 'tanhouma-buber': '#5a4a7a', yerouchalmi: '#8a6a2a', 'hafets-haim': '#2f4a6b',
     '@tanakh': '#5a3590', '@michna': '#9b2c48', '@talmud': '#7d2038', '@avot': '#5f6b2f' };
 // Sous la couverture : l'auteur, en nom d'usage (la fiche du livre donne le nom complet).
 const SEF_BY = { tanya: tx('Admour Hazaken'), rambam: tx('Rambam'), hovot: tx('Rabbénou Ba’hya'), messilat: tx('Ram’hal'), 'chaare-techouva': tx('Rabbénou Yona'),
     orhot: tx('Anonyme, XVe siècle'), hinoukh: tx('Attribué à R. Aharon HaLévi'), kitsour: 'R. Chlomo Ganzfried', kouzari: tx('R. Yehouda HaLévi'),
-    nefesh: tx('R. ’Haïm de Volozhin'), tomer: tx('Ramak'), 'chemona-perakim': tx('Rambam'), 'iggeret-haramban': tx('Ramban'), moharan: tx('Rabbi Na’hman de Breslev'), zohar: tx('Rabbi Chimon bar Yo’haï'), rabba: tx('Anonymes, Terre d’Israël'), tanhouma: tx('École de Rabbi Tan’houma'), 'tanhouma-buber': tx('Éd. Salomon Buber, 1885'), yerouchalmi: tx('39 traités, avec le français') };
+    nefesh: tx('R. ’Haïm de Volozhin'), tomer: tx('Ramak'), 'chemona-perakim': tx('Rambam'), 'iggeret-haramban': tx('Ramban'), moharan: tx('Rabbi Na’hman de Breslev'), zohar: tx('Rabbi Chimon bar Yo’haï'), rabba: tx('Anonymes, Terre d’Israël'), tanhouma: tx('École de Rabbi Tan’houma'), 'tanhouma-buber': tx('Éd. Salomon Buber, 1885'), yerouchalmi: tx('39 traités, avec le français'), 'hafets-haim': tx('R. Israël Méïr de Radin') };
 // La traduction française d'un livre qui en a une (book.translation : data/sefarim/<livre>/fr-<partie>.json) : affichée sous chaque passage, si on le veut.
 const SEF_FR_KEY = 'sefarimFr';
 function sefWantsFr() { try { return localStorage.getItem(SEF_FR_KEY) !== '0'; } catch (e) { return true; } }

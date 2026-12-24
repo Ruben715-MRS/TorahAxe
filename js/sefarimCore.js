@@ -72,7 +72,11 @@
         var p = part;
         var c = chapter + dir;
         while (p >= 0 && p < book.parts.length) {
-            if (c >= 0 && c < book.parts[p].chapters.length) return { part: p, chapter: c };
+            if (c >= 0 && c < book.parts[p].chapters.length) {
+                if (book.parts[p].chapters[c]) return { part: p, chapter: c };
+                c += dir;   // un chapitre sans texte (un seif sans note) se saute
+                continue;
+            }
             p += dir;
             if (p < 0 || p >= book.parts.length) return null;
             c = dir > 0 ? 0 : book.parts[p].chapters.length - 1;
@@ -122,7 +126,7 @@
     // l'index sans rayon n'est pas perdu : il va dans « Autres livres » (shelves). Les noms français sont dans ui/fr.json (sefarim.shelf_*).
     var SHELVES = [
         { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@tanakh', '@michna', '@talmud', 'yerouchalmi'] },
-        { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh'] },
+        { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh', 'hafets-haim'] },
         { id: 'moussar', he: 'מוסר', items: ['messilat', 'hovot', 'orhot', 'chaare-techouva', 'tomer', 'iggeret-haramban', '@avot'] },
         { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'moharan', 'zohar', 'nefesh', 'kouzari', 'chemona-perakim'] },
         { id: 'midrash', he: 'מדרש', items: ['rabba', 'tanhouma', 'tanhouma-buber'] }
