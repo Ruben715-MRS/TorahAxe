@@ -2,6 +2,13 @@
 // Voir docs/langues.md et tests/englishContents.test.js.
 window.TORAHAXE_UI.games = {
  "catalog": {
+  "Roi, reine, royaume : retrouvez la racine commune": "King, queen, kingdom: find the shared root",
+  "Trois niveaux de questions, en classé ou en entraînement": "Three levels of questions, ranked or in practice",
+  "Un verset ou un résumé : retrouvez sa paracha": "A verse or a summary: find its parashah",
+  "Un verset ou un résumé : retrouvez le livre et le chapitre": "A verse or a summary: find the book and chapter",
+  "Un personnage ou un sage parle : devinez qui": "A figure or a sage is speaking: guess who",
+  "Quel était le métier de Hillel, de Rachi, de Ruth ?": "What did Hillel, Rashi or Ruth do for a living?",
+  "Que dit-on avant de manger ? Trouvez la bonne bénédiction": "What do you say before eating? Find the right blessing",
   "Le Chemin": "The Path",
   "Chaque jour": "Every day",
   "Hébreu et araméen": "Hebrew and Aramaic",
