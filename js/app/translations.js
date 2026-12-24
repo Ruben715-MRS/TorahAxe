@@ -45,7 +45,7 @@ function translationNames(value, names) {
 }
 // Les contenus rédigés pour TorahAxe (résumés de chapitre, hilloulot, lectures spéciales) : le même fichier, traduit en entier dans data/<langue>/. S'il manque
 // (hors connexion, pas encore traduit), c'est le fichier français qui est lu. tests/englishContents.test.js vérifie que les deux ont la même forme.
-const TRANSLATED_FILES = /^data\/((?:tanakh\/resume-[a-z]+|(?:michna|talmud)\/resume|hilloulot\/hilloulot|torah\/special-readings|torah\/quiz\/(?!index\.)[a-z-]+)\.json)$/;
+const TRANSLATED_FILES = /^data\/((?:tanakh\/resume-[a-z]+|(?:michna|talmud)\/resume|hilloulot\/hilloulot|torah\/special-readings|torah\/quiz\/(?!index\.)[a-z-]+|frises-themes)\.json)$/;
 if (UI_LANG !== LanguageCore.BASE) {
     const plainFetch = window.fetch.bind(window);
     const nativeFetch = (url, options) => {
