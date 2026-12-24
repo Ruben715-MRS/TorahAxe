@@ -47,7 +47,7 @@ const TANAKH_COMMENTATORS = [
     { id: 'malbim', name: 'Malbim', he: 'מלבי״ם', hasKey: 'malbim', file: 'malbim-', source: 'tools.tanakh_malbim_source', color: '#2a7d9c' },
     { id: 'netziv', name: 'Netziv', he: 'נצי״ב', hasKey: 'netziv', file: 'netziv-', source: 'tools.tanakh_netziv_source', color: '#4a5568' },
 ];
-const TANAKH_LAAZ_BOOKS = ['genesis'];   // les livres qui ont data/tanakh/laaz-<livre>.json
+const TANAKH_LAAZ_BOOKS = TANAKH_TORAH_IDS;   // les livres qui ont data/tanakh/laaz-<livre>.json
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
 const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
@@ -312,7 +312,7 @@ function tanakhLoadComm(list, id) {
         const get = (file) => fetch('data/tanakh/' + file + '.json').then(res => { if (!res.ok) throw new Error(comm.id + ' HTTP ' + res.status); return res.json(); });
         const withFr = comm.frKey && entry && entry[comm.frKey] && UI_LANG === LanguageCore.BASE;
         const other = comm.frKey && entry && entry.group === 'torah' ? translationFetch('tanakh/' + comm.file + id + '.json') : Promise.resolve(null);   // une autre langue : Rachi sur la Torah
-        // Les le'azim (Rachi sur la Genèse, à l'essai) : sans leur fichier, Rachi s'affiche comme d'habitude.
+        // Les le'azim (Rachi sur la Torah) : sans leur fichier, Rachi s'affiche comme d'habitude.
         const laaz = comm.id === 'rashi' && TANAKH_LAAZ_BOOKS.includes(id) && UI_LANG === LanguageCore.BASE ? get('laaz-' + id).catch(() => null) : null;
         tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : other, laaz])
             .then(([he, fr, words]) => {
