@@ -128,15 +128,22 @@ function talmudLoadResume() {
 // Sans le fichier ou hors des amoudim couverts, rien ne s'affiche.
 function talmudLoadSugyot() {
     if (talmudSugyot) return;
-    fetch('data/talmud/sugyot.json')
+    talmudSugyotData().then(() => talmudRender()).catch(() => { /* pas de titres */ });
+}
+// Le fichier des titres, lu une seule fois ; l'accueil (titres du daf du jour) et la recherche globale le lisent aussi, sans ouvrir l'écran du Talmud.
+let talmudSugyotPromise = null;
+function talmudSugyotData() {
+    if (talmudSugyotPromise) return talmudSugyotPromise;
+    talmudSugyotPromise = fetch('data/talmud/sugyot.json')
         .then(res => { if (!res.ok) throw new Error('sugyot HTTP ' + res.status); return res.json(); })
         // Dans une autre langue, chaque titre traduit prend la place du français ; un titre ou un traité absent reste en français.
         .then(data => translationFetch('talmud/sugyot.json').then(tr => {
             if (tr) Object.keys(tr.tractates).forEach(id => (data.tractates[id] || []).forEach(x => { x.title = tr.tractates[id][x.from] || x.title; }));
             return data;
         }))
-        .then(data => { talmudSugyot = data; talmudRender(); })
-        .catch(() => { /* pas de titres */ });
+        .then(data => { talmudSugyot = data; return data; })
+        .catch(e => { talmudSugyotPromise = null; throw e; });   // un prochain passage réessaie
+    return talmudSugyotPromise;
 }
 
 // Les michnayot citées : une ligne « Michna 1:2 » devant le segment qui ouvre la citation, qui mène à la michna dans l'écran de la Michna. Même case que les titres de sugya.
@@ -236,6 +243,31 @@ function talmudOpenAt(id, label) {
         const tr = TalmudCore.find(talmudIndex, id);
         const page = tr ? TalmudCore.pageOf(tr, label) : -1;
         if (page >= 0) { talmudOpen(id, page); toolEl('tool-talmud-msg').textContent = ''; }
+    }).catch(() => {});
+}
+
+// Un passage précis (accueil, recherche globale) : l'amoud, puis le segment `seg` (depuis 0), avec son titre, amené à l'écran. Rachi et les titres arrivent après le texte et le
+// repoussent : on y revient à chaque dessin pendant quelques secondes, sauf si le lecteur a touché l'écran entre-temps.
+let talmudPassage = null;   // { id, page, seg, until }
+['pointerdown', 'wheel', 'keydown'].forEach(type => document.addEventListener(type, () => { talmudPassage = null; }, { capture: true, passive: true }));
+function talmudShowPassage() {
+    const want = talmudPassage;
+    if (!want) return;
+    if (Date.now() > want.until || talmudState.id !== want.id || talmudState.page !== want.page) { talmudPassage = null; return; }
+    const block = talmudSegmentNode(want.page, want.seg);
+    if (!block) return;
+    const title = block.previousElementSibling;
+    (title && title.classList.contains('talmud-sugya') ? title : block).scrollIntoView({ block: 'center' });
+}
+function talmudOpenPassage(id, label, seg) {
+    openTool('talmud', 'screen-main');
+    talmudLoadIndex().then(() => {
+        const tr = TalmudCore.find(talmudIndex, id);
+        const page = tr ? TalmudCore.pageOf(tr, label) : -1;
+        if (page < 0) return;
+        talmudPassage = seg > 0 && talmudState.view !== 'daf' ? { id, page, seg, until: Date.now() + 8000 } : null;
+        talmudOpen(id, page);
+        toolEl('tool-talmud-msg').textContent = '';
     }).catch(() => {});
 }
 
@@ -670,6 +702,7 @@ function talmudRenderText(tr) {
             if (again) again.focus();
         }
         if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');   // marque-page doré, étoiles, arrivée à un passage (js/app/saved-texts.js)
+        talmudShowPassage();
         talmudRenderCommSheet();
     }).catch(e => { if (!stale()) packShowError(msg, e, t('tools.torah_error'), () => talmudRenderText(tr)); });
 }

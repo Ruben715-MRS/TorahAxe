@@ -18,7 +18,7 @@ test('packOf : Talmud, Michna et commentaires sortent du noyau', () => {
 
 test('packOf : le noyau reste embarqué (texte de base, Rachi, Onkelos, index, résumés, compteurs, siddour)', () => {
     ['tanakh/genesis.json', 'tanakh/psaumes.json', 'tanakh/rashi-genesis.json', 'tanakh/onkelos-exode.json', 'tanakh/index.json', 'tanakh/resume-genesis.json',
-        'tanakh/counts-genesis.json', 'talmud/index.json', 'talmud/resume.json', 'talmud/michna-ref.json', 'talmud/counts-shabbat.json', 'michna/index.json',
+        'tanakh/counts-genesis.json', 'talmud/index.json', 'talmud/resume.json', 'talmud/michna-ref.json', 'talmud/sugyot.json', 'talmud/counts-shabbat.json', 'michna/index.json',
         'michna/counts-avot.json', 'torah/torah.json', 'siddur/index.json', 'chronologie.json', 'packs.json'].forEach(rel => assert.strictEqual(P.packOf(rel), null, rel));
 });
 

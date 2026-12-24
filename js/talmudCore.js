@@ -149,6 +149,31 @@
         return out;
     }
 
+    // Les sugyot d'un daf entier (ses deux amoudim), sans l'index : l'accueil ne le charge pas. [ { title, label, seg } ] dans l'ordre : `label` et `seg` (depuis 0) disent
+    // où ouvrir ; une sugya venue d'un daf précédent (`carried`) s'ouvre au début de celui-ci.
+    function dafSugyot(data, id, daf) {
+        var out = [];
+        ((data && data.tractates && data.tractates[id]) || []).forEach(function (s) {
+            var a = /^(\d+)([ab]):(\d+)$/.exec(s.from), z = /^(\d+)[ab]:\d+$/.exec(s.to);
+            if (!a || !z || +a[1] > daf || +z[1] < daf) return;
+            var carried = +a[1] < daf;
+            out.push({ title: s.title, label: carried ? daf + 'a' : a[1] + a[2], seg: carried ? 0 : +a[3] - 1, carried: carried });
+        });
+        return out;
+    }
+
+    // Tous les titres à la suite, dans l'ordre des traités de l'index : [ { id, fr, title, label, seg } ] (la recherche globale).
+    function sugyotAll(data, index) {
+        var out = [];
+        tractates(index).forEach(function (tr) {
+            ((data && data.tractates && data.tractates[tr.id]) || []).forEach(function (s) {
+                var a = refOf(tr, s.from);
+                if (a) out.push({ id: tr.id, fr: tr.fr, title: s.title, label: a.label, seg: a.seg });
+            });
+        });
+        return out;
+    }
+
     // Les michnayot citées dans la Guémara (data/talmud/michna-ref.json, scripts/build_talmud_michna.js) :
     // { tractates: { <traité>: [ [amoud (indice), segment (depuis 0), chapitre (depuis 1), michna (depuis 1), début (1) ou reprise (0)] ] } }.
     // Les michnayot dont un segment de l'amoud `page` ouvre la citation : [ { seg, c, m, start } ] dans l'ordre du texte.
@@ -538,7 +563,7 @@
         vocalWord: vocalWord, countWords: countWords,
         dafTokens: dafTokens, dafLines: dafLines, dafHeight: dafHeight, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
-        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, DAF_YOMI: DAF_YOMI, wordAt: wordAt, readingsOf: readingsOf, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
+        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, dafSugyot: dafSugyot, sugyotAll: sugyotAll, DAF_YOMI: DAF_YOMI, wordAt: wordAt, readingsOf: readingsOf, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts
     };
 }));

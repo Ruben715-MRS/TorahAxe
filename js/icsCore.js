@@ -175,15 +175,17 @@
     //     un téléchargement par lien ne fonctionne pas dans la WebView de l'application ;
     //  2. un navigateur qui sait partager un fichier (téléphone) : sa feuille de partage ;
     //  3. sinon, un téléchargement.
+    // opts (facultatif, pour un autre fichier que le .ics) : { type (MIME), base64 (le contenu, pour l'application : le plugin n'écrit des octets que sous cette forme) }.
     // env : { capacitor, navigator, document, URL, Blob, File } (tout est injecté : testable sans appareil). Renvoie 'done', 'cancel' (feuille fermée) ou 'error'.
-    function deliver(env, name, text) {
+    function deliver(env, name, text, opts) {
+        var type = (opts && opts.type) || 'text/calendar';
         var cap = env.capacitor, plugins = cap && cap.Plugins;
         var native = false;
         try { native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()); } catch (e) { native = false; }
         if (native) {
             var FS = plugins && plugins.Filesystem, Sh = plugins && plugins.Share;
             if (!(FS && Sh)) return Promise.resolve('error');
-            return Promise.resolve(FS.writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' }))
+            return Promise.resolve(FS.writeFile(opts && opts.base64 ? { path: name, data: opts.base64, directory: 'CACHE' } : { path: name, data: text, directory: 'CACHE', encoding: 'utf8' }))
                 .then(function (r) { return Sh.share({ title: name, files: [r.uri] }); })
                 .then(function () { return 'done'; }, function (e) { return isCancel(e) ? 'cancel' : 'error'; })
                 .then(function (state) {
@@ -193,13 +195,13 @@
                 });
         }
         var nav = env.navigator, file = null;
-        try { file = new env.File([text], name, { type: 'text/calendar' }); } catch (e) { file = null; }
+        try { file = new env.File([text], name, { type: type }); } catch (e) { file = null; }
         if (file && nav && nav.canShare && nav.share && nav.canShare({ files: [file] })) {
             return Promise.resolve(nav.share({ files: [file], title: name })).then(function () { return 'done'; }, function (e) { return isCancel(e) ? 'cancel' : 'error'; });
         }
         try {
             var a = env.document.createElement('a');
-            a.href = env.URL.createObjectURL(new env.Blob([text], { type: 'text/calendar;charset=utf-8' }));
+            a.href = env.URL.createObjectURL(new env.Blob([text], { type: type === 'text/calendar' ? 'text/calendar;charset=utf-8' : type }));
             a.download = name;
             env.document.body.appendChild(a);
             a.click();
@@ -220,21 +222,31 @@
     }
 
     // La demande faite au plugin : { title, notes, start: 'AAAA-MM-JJ', end: 'AAAA-MM-JJ' (dernier jour, inclus) } par événement.
+    function iso(fixed) { var v = dateValue(fixed); return v.slice(0, 4) + '-' + v.slice(4, 6) + '-' + v.slice(6, 8); }
     function nativeEvents(list) {
-        function iso(fixed) { var v = dateValue(fixed); return v.slice(0, 4) + '-' + v.slice(4, 6) + '-' + v.slice(6, 8); }
         return list.map(function (e) { return { title: e.summary, notes: e.description || '', start: iso(e.start), end: iso(e.end) }; });
     }
 
     // Renvoie 'done' ({ added }), 'denied' (accès au calendrier refusé dans Réglages d'iOS), 'unavailable' (pas de plugin) ou 'error'.
-    function addToCalendar(env, list, calName) {
+    // group (facultatif) : { tag, from, to } (jours fixes). Les événements portent cette étiquette et ne remplacent que ceux qui l'ont déjà, entre `from` et `to` : un plan
+    // d'étude n'efface ni les fêtes ni un autre plan. Sans étiquette (les fêtes), les événements étiquetés sont laissés en place.
+    function groupRequest(group) { return group ? { tag: group.tag, from: iso(group.from), to: iso(group.to) } : {}; }
+    function addToCalendar(env, list, calName, group) {
         var plugin = calendarPlugin(env);
         if (!plugin) return Promise.resolve({ state: 'unavailable' });
         if (!list.length) return Promise.resolve({ state: 'error' });
-        return Promise.resolve(plugin.addEvents({ calendarName: calName, events: nativeEvents(list) })).then(
+        return Promise.resolve(plugin.addEvents(Object.assign({ calendarName: calName, events: nativeEvents(list) }, groupRequest(group)))).then(
             function (r) { return { state: 'done', added: r && typeof r.added === 'number' ? r.added : list.length, calendar: (r && r.calendar) || calName }; },
             function (e) { return { state: e && (e.code === 'denied' || /denied|refus/i.test(String(e.message || ''))) ? 'denied' : 'error' }; }
         );
     }
 
-    return { escapeText: escapeText, foldLine: foldLine, dateValue: dateValue, stampValue: stampValue, events: events, serialize: serialize, rangeOfYears: rangeOfYears, isCancel: isCancel, deliver: deliver, calendarPlugin: calendarPlugin, nativeEvents: nativeEvents, addToCalendar: addToCalendar };
+    // Retire du calendrier les événements d'une étiquette. Renvoie vrai si c'est fait.
+    function removeFromCalendar(env, calName, group) {
+        var plugin = calendarPlugin(env);
+        if (!plugin) return Promise.resolve(false);
+        return Promise.resolve(plugin.addEvents(Object.assign({ calendarName: calName, events: [] }, groupRequest(group)))).then(function () { return true; }, function () { return false; });
+    }
+
+    return { removeFromCalendar: removeFromCalendar, escapeText: escapeText, foldLine: foldLine, dateValue: dateValue, stampValue: stampValue, events: events, serialize: serialize, rangeOfYears: rangeOfYears, isCancel: isCancel, deliver: deliver, calendarPlugin: calendarPlugin, nativeEvents: nativeEvents, addToCalendar: addToCalendar };
 }));

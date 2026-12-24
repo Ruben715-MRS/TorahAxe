@@ -136,6 +136,11 @@ body > #screen-main {
 .gs-body > * { flex: none; }
 .gs-body .home-row { background: var(--surface); }
 .gs-body mark { background: rgba(214, 160, 40, 0.35); color: inherit; border-radius: 3px; padding: 0 1px; }
+.gs-ref { font-size: 12.5px; font-weight: 700; line-height: 1.25; text-align: center; color: var(--primary-blue); overflow-wrap: anywhere; }
+:root[data-theme="dark"] .gs-ref { color: var(--text-dark); }
+.gs-body .home-row:has(> .gs-ref) .fr { font-size: 14px; font-weight: 500; line-height: 1.35; }
+.gs-more { align-self: stretch; min-height: 44px; border: 0; background: transparent; color: var(--primary-blue); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+:root[data-theme="dark"] .gs-more { color: var(--text-dark); }
 .gs-note { margin: 12px 4px; font-size: 14px; color: var(--muted-text); }
 
 /* --- Titres de section --- */
@@ -282,6 +287,18 @@ div.home-card:active { background: var(--surface); }
 .home-card small { font-size: 11px; color: var(--muted-text); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 .home-card strong { font-size: 16px; line-height: 1.25; }
 .home-card em { font-style: normal; font-size: 12.5px; color: var(--muted-text); }
+/* Le Daf Yomi en clair : la référence, puis un sujet par ligne (amoud à gauche, chevron à droite). */
+.home-daf { padding: 0; gap: 0; overflow: hidden; }
+.home-daf-head { display: flex; flex-direction: column; gap: 1px; width: 100%; padding: 12px 14px 8px; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.home-daf-list:empty { display: none; }
+.home-daf-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 12px; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 7px 14px; border: 0; border-top: 1px solid var(--border-soft); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.home-daf-ref { font-size: 13px; font-weight: 700; color: var(--primary-blue); }
+:root[data-theme="dark"] .home-daf-ref { color: var(--text-dark); }
+.home-daf-title { font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.home-daf-row .chev { color: var(--muted-text); font-size: 18px; }
+.home-daf-more { width: 100%; min-height: 40px; border: 0; border-top: 1px solid var(--border-soft); background: transparent; color: var(--muted-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.home-daf button:active { background: var(--selected-tint); }
+.home-daf button:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: -3px; border-radius: 12px; }
 /* Case réduite (Michna Yomit, mitsva du jour) : deux par rangée, le texte est limité à quelques lignes. */
 .home-card-compact strong { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .home-card-compact em { font-size: 11.5px; }
@@ -386,8 +403,6 @@ div.home-card:active { background: var(--surface); }
 .study-check.is-done span { opacity: 1; color: #fff; background: #2ea043; border-color: #2ea043; }
 .study-check:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: -6px; border-radius: 12px; }
 /* Dans le volet « Les autres études », la coche prend la place de l'icône décorative du titre. */
-.home-study-item:has(.study-check) .home-study-column-heading .home-icon { display: none; }
-.home-study-list .study-check { top: -4px; inset-inline-end: 0; }
 
 .cmd-flash { animation: cmd-flash 2.5s ease-out; }
 @keyframes cmd-flash { 0%, 40% { background: rgba(255, 200, 0, .35); } 100% { background: transparent; } }
@@ -456,20 +471,6 @@ div.home-card:active { background: var(--surface); }
 .home-summary-title { display: block; font-size: 15px; font-weight: 600; }
 .home-summary-description { display: block; font-size: 12.5px; color: var(--muted-text); line-height: 1.35; }
 .home-disclosure .home-rows { border: 0; box-shadow: none; border-radius: 0 0 18px 18px; }
-.home-study-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 14px 14px; }
-.home-study-list .home-card { border: 0; box-shadow: none; border-radius: 0; padding: 4px 12px; gap: 8px; }
-.home-study-list > :first-child .home-card { padding-inline-start: 0; }
-.home-study-list > * + * .home-card { border-inline-start: 1px solid var(--border-soft); padding-inline-end: 0; }
-.home-study-list > :only-child { grid-column: 1 / -1; }
-.home-study-list > :only-child .home-card { padding-inline: 0; }
-.home-study-column-heading, .home-study-column-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.home-study-column-heading small { font-weight: 500; }
-.home-study-column-heading .home-icon { width: 16px; height: 16px; flex: none; }
-.home-study-column-bottom { margin-top: auto; }
-.home-study-list .home-card strong { font-size: 14px; }
-.home-study-list .home-card em { font-size: 11.5px; }
-.home-study-column-arrow { flex: none; font-size: 18px; line-height: 1; }
-.home-study-list .home-card-compact strong { display: block; overflow: visible; }
 .home-disclosure > summary:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 2px; }
 .home-tab { position: relative; }
 .home-tab[aria-selected="true"]::before {
@@ -535,7 +536,8 @@ div.home-card:active { background: var(--surface); }
 .home-schedule .home-times b { color: var(--text-dark); }
 .home-schedule .home-time.is-past b { color: var(--muted-text); }
 .home-schedule .home-time.is-next b { color: var(--primary-blue); }
-.home-schedule .home-time.is-next b::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-inline-start: 4px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.home-schedule .home-time.is-next[aria-pressed="false"] b::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-inline-start: 4px; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.home-schedule .home-time.is-next[aria-pressed="false"] b::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-inline-start: 4px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 :root[data-theme="dark"] .home-schedule .home-time.is-next b { color: var(--text-dark); }
 .home-schedule .home-times:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 3px; border-radius: 3px; }
 .home-card.home-action-card { gap: 0; padding: 12px 12px 8px; text-align: center; }
@@ -1059,7 +1061,10 @@ div.home-card:active { background: var(--surface); }
 .plan-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .plan-link { font: inherit; font-weight: 700; font-size: 13.5px; color: var(--home-gold); background: none; border: 0; padding: 2px 0; cursor: pointer; }
 .plan-link.muted { color: var(--text-dark); opacity: 0.6; font-weight: 600; }
-.plan-foot { display: flex; justify-content: flex-end; }
+.plan-foot { display: flex; align-items: center; justify-content: space-between; }
+.plan-foot .plan-del { margin-inline-start: auto; }
+.plan-export .plan-link { align-self: flex-start; text-align: start; }
+.plan-export [role="status"]:empty { display: none; }
 .plan-del { font: inherit; font-size: 13px; color: var(--text-dark); opacity: 0.55; background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline; }
 .plan-reader-actions { margin: 12px 0; }
 .plan-setup-label { margin: 6px 0 0; font-size: 14px; opacity: 0.85; }

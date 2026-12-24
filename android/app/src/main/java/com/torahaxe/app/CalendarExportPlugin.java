@@ -24,6 +24,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.TimeZone;
 import java.util.concurrent.ExecutorService;
@@ -32,6 +33,8 @@ import java.util.concurrent.Executors;
 // « Ajouter à mon calendrier » (js/app/ics-export.js, js/icsCore.js). Équivalent Android de ios/App/App/CalendarExportPlugin.swift.
 //  - addEvents { calendarName, events: [{ title, notes, start: "AAAA-MM-JJ", end: "AAAA-MM-JJ" (dernier jour, inclus) }] } : résout { added, removed, calendar } ;
 //    rejette avec le code « denied » si l'accès au calendrier est refusé, « empty » s'il n'y a rien à ajouter, « failed » sinon.
+//  - facultatif : { tag: "torahaxe://plan/…", from, to } (un plan d'étude, js/app/plans.js) : l'étiquette est gardée dans SYNC_DATA1 ; seuls les événements qui la portent
+//    déjà sont remplacés, entre from et to ; `events` vide les retire. Un ajout sans étiquette (les fêtes) laisse en place les événements des plans.
 // Les événements vont dans un calendrier à part, « TorahAxe » (calendrier local de l'appareil, créé au premier ajout) : on le masque ou on le supprime
 // d'un geste dans l'app Calendrier, et rien d'autre n'est touché. Un second ajout REMPLACE les événements de ce calendrier sur la période exportée.
 // Tous les événements sont des journées entières, « disponible », sans alerte.
@@ -75,13 +78,17 @@ public class CalendarExportPlugin extends Plugin {
     private void run(final PluginCall call) {
         final String calendarName = call.getString("calendarName", ACCOUNT_NAME);
         final List<Item> items = parse(call.getArray("events"));
-        if (items.isEmpty()) {
+        final String tag = call.getString("tag", "");
+        final Long from = day(call.getString("from", ""));
+        final Long to = day(call.getString("to", ""));
+        final boolean group = !tag.isEmpty() && from != null && to != null;
+        if (items.isEmpty() && !group) {
             call.reject("Aucun événement à ajouter.", "empty");
             return;
         }
         executor.execute(() -> {
             try {
-                JSObject result = write(items, calendarName);
+                JSObject result = write(items, calendarName, group ? tag : null, from, to);
                 call.resolve(result);
             } catch (SecurityException e) {
                 call.reject("Accès au calendrier refusé.", "denied");
@@ -139,7 +146,7 @@ public class CalendarExportPlugin extends Plugin {
             .build();
     }
 
-    private JSObject write(List<Item> items, String calendarName) {
+    private JSObject write(List<Item> items, String calendarName, String tag, Long from, Long to) {
         ContentResolver resolver = getContext().getContentResolver();
         long calendarId = ensureCalendar(resolver, calendarName);
 
@@ -150,11 +157,18 @@ public class CalendarExportPlugin extends Plugin {
             last = Math.max(last, item.end);
         }
 
-        // Remplacer : retirer les événements du calendrier « TorahAxe » sur la période exportée.
+        if (tag != null) {
+            first = from;
+            last = to + DAY_MS;
+        }
+
+        // Remplacer : retirer les événements du calendrier « TorahAxe » sur la période exportée. Un plan ne retire que les siens ; les fêtes ne retirent pas ceux des plans.
+        List<String> args = new ArrayList<>(Arrays.asList(String.valueOf(calendarId), String.valueOf(first), String.valueOf(last)));
+        if (tag != null) args.add(tag);
         int removed = resolver.delete(
             asSyncAdapter(Events.CONTENT_URI),
-            Events.CALENDAR_ID + " = ? AND " + Events.DTSTART + " >= ? AND " + Events.DTSTART + " < ?",
-            new String[] { String.valueOf(calendarId), String.valueOf(first), String.valueOf(last) }
+            Events.CALENDAR_ID + " = ? AND " + Events.DTSTART + " >= ? AND " + Events.DTSTART + " < ? AND " + Events.SYNC_DATA1 + (tag != null ? " = ?" : " IS NULL"),
+            args.toArray(new String[0])
         );
 
         int added = 0;
@@ -169,6 +183,7 @@ public class CalendarExportPlugin extends Plugin {
             v.put(Events.EVENT_TIMEZONE, "UTC");
             v.put(Events.AVAILABILITY, Events.AVAILABILITY_FREE);
             v.put(Events.HAS_ALARM, 0);
+            if (tag != null) v.put(Events.SYNC_DATA1, tag);
             if (resolver.insert(asSyncAdapter(Events.CONTENT_URI), v) != null) added++;
         }
 
