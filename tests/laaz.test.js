@@ -29,3 +29,12 @@ test('le découpage rend le texte entier et isole chaque mot', () => {
         }
     }
 });
+
+test("anglais : les mêmes entrées, rattachées aux mêmes mots ; seuls le sens et la note changent", () => {
+    for (const { id, laaz } of BOOKS) {
+        const en = require('../data/en/tanakh/laaz-' + id + '.json');
+        const same = list => list.map(({ sens, note, ...rest }) => ({ ...rest, hasNote: !!note }));
+        assert.deepStrictEqual(same(en.entries), same(laaz.entries), id);
+        assert.ok(en.entries.every(e => e.sens), id);
+    }
+});

@@ -313,7 +313,7 @@ function tanakhLoadComm(list, id) {
         const withFr = comm.frKey && entry && entry[comm.frKey] && UI_LANG === LanguageCore.BASE;
         const other = comm.frKey && entry && entry.group === 'torah' ? translationFetch('tanakh/' + comm.file + id + '.json') : Promise.resolve(null);   // une autre langue : Rachi sur la Torah
         // Les le'azim (Rachi sur la Torah) : sans leur fichier, Rachi s'affiche comme d'habitude.
-        const laaz = comm.id === 'rashi' && TANAKH_LAAZ_BOOKS.includes(id) && UI_LANG === LanguageCore.BASE ? get('laaz-' + id).catch(() => null) : null;
+        const laaz = comm.id === 'rashi' && TANAKH_LAAZ_BOOKS.includes(id) ? get('laaz-' + id).catch(() => null) : null;
         tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : other, laaz])
             .then(([he, fr, words]) => {
                 loaded[id] = { he, fr, laaz: words };
