@@ -37,6 +37,7 @@
         { id: 'ashkenaze', fr: 'Ashkénaze' },
         { id: 'hassidout', fr: 'Hassidout' }
     ];
+    var WORDS = { julian: 'julien' };   // traduit au démarrage avec les noms de mois
     var PRECISIONS = { site: 'le lieu même', ville: 'le centre de la ville', region: 'une zone approximative' };
     // Les mois de data/…json (ceux de js/hebrewCalendarCore.js) en français.
     var MONTH_FR = {
@@ -116,7 +117,7 @@
         if (civil.year < 1582) {
             var gap = Math.floor(civil.year / 100) - Math.floor(civil.year / 400) - 2;
             var j = new Date(Date.UTC(civil.year, civil.month - 1, civil.day) - gap * 86400000);
-            return j.getUTCDate() + ' ' + MONTHS_FR[j.getUTCMonth()] + ' ' + j.getUTCFullYear() + ' julien (' + hy + ')';
+            return j.getUTCDate() + ' ' + MONTHS_FR[j.getUTCMonth()] + ' ' + j.getUTCFullYear() + ' ' + WORDS.julian + ' (' + hy + ')';
         }
         return civil.day + ' ' + MONTHS_FR[civil.month - 1] + ' ' + g + ' (' + hy + ')';
     }
@@ -465,7 +466,7 @@
     }
 
     return {
-        STATUSES: STATUSES, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
+        STATUSES: STATUSES, MONTHS_FR: MONTHS_FR, WORDS: WORDS, ERAS: ERAS, RITES: RITES, PRECISIONS: PRECISIONS, MONTH_FR: MONTH_FR,
         statusOf: statusOf, statusRank: statusRank, normalize: normalize, byId: byId, forAuthor: forAuthor, hilloulaLabel: hilloulaLabel,
         filter: filter, sortBy: sortBy, SORTS: SORTS, deathYear: deathYear, hebKey: hebKey, civilDeathDate: civilDeathDate, alphaKey: alphaKey, sections: sections, MONTH_HE: MONTH_HE, deathLabel: deathLabel, count: count, groups: groups, mergeSamePoints: mergeSamePoints, geojson: geojson, hilloulot: hilloulot, precisionLabel: precisionLabel,
         placeLabel: placeLabel, cityLabels: cityLabels, COUNTRIES: COUNTRIES, SEAS: SEAS, CITY_HE: CITY_HE, COUNTRY_MAX_ZOOM: COUNTRY_MAX_ZOOM, CITY_TOP: CITY_TOP, CITY_MIN_ZOOM: CITY_MIN_ZOOM, layoutLabels: layoutLabels,

@@ -48,8 +48,14 @@ function kevLoad() {
     if (!kevPromise) {
         kevPromise = fetch('data/kevarim/kevarim.json')
             .then(r => { if (!r.ok) throw new Error('kevarim'); return r.json(); })
-            .then(json => translationFetch('kevarim/names.json').then(names => {   // dans une autre langue : { id: [nom, présentation] } ; le reste de la fiche est en français
-                if (names) (json.entries || []).forEach(e => { if (names[e.id]) [e.fr, e.bio] = names[e.id]; });
+            .then(json => Promise.all([translationFetch('kevarim/names.json'), translationFetch('kevarim/texts.json')]).then(([names, texts]) => {
+                // Dans une autre langue : names = { id: [nom, présentation] } ; texts = { texte français : traduction } pour les autres champs de la fiche.
+                const tx = v => (texts && v && texts[v]) || v;
+                (json.entries || []).forEach(e => {
+                    if (names && names[e.id]) [e.fr, e.bio] = names[e.id];
+                    ['born', 'tombText', 'statusText', 'groupText', 'dateText', 'works'].forEach(f => { if (e[f]) e[f] = tx(e[f]); });
+                    if (e.place && e.place.name) e.place.name = tx(e.place.name);
+                });
                 return json;
             }))
             .then(json => { kevEntries = Array.isArray(json.entries) ? KevarimCore.mergeSamePoints(json.entries) : null; return kevEntries; })

@@ -146,6 +146,14 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('tsaraat', TsaraatData, ['fr', 'q', 'action', 't', 'short', 'text', 'todo', 'subject', 'later', 'lead', 'note', 'skinNote', 'title', 'lines']);
         translateCites(TsaraatData, ['ref']);
     }
+    if (typeof KevarimCore !== 'undefined') {
+        translateGameData('kevarim', [].concat(KevarimCore.STATUSES, KevarimCore.ERAS, KevarimCore.RITES), ['fr']);
+        for (const m of Object.keys(KevarimCore.MONTH_FR)) KevarimCore.MONTH_FR[m] = translationGame('kevarim', KevarimCore.MONTH_FR[m]);
+        KevarimCore.MONTHS_FR.forEach((m, i) => { KevarimCore.MONTHS_FR[i] = translationGame('kevarim', m); });
+        KevarimCore.WORDS.julian = translationGame('kevarim', KevarimCore.WORDS.julian);
+        translateGameData('kevarim', [].concat(KevarimCore.COUNTRIES, KevarimCore.SEAS), ['name']);
+        for (const k of Object.keys(KevarimCore.PRECISIONS)) KevarimCore.PRECISIONS[k] = translationGame('kevarim', KevarimCore.PRECISIONS[k]);
+    }
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
