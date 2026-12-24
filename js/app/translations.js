@@ -150,6 +150,12 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('messiah', MessiahData, ['fr', 'text', 'principle', 'failure', 'perfect', 'who', 'rambam', 'note', 'traditionsNote', 'other', 'safe', 'object']);
         translateCites(MessiahData, ['ref', 'refs']);
     }
+    if (typeof KabbaleData !== 'undefined') {
+        translateGameData('kabbale', KabbaleData, ['fr', 'principle', 'meaning', 'text', 'when', 'midda', 'body', 'person', 'letter', 'note', 'intro', 'SEFIROT_NOTE', 'WORLDS_NOTE']);
+        // Les références qui contiennent des mots français sont traduites entières ; les autres, par leurs noms de livres.
+        translateGameData('kabbale', KabbaleData, ['ref', 'refs', 'PARDES_REF', 'SEFIROT_REF', 'WORLDS_REF', 'SOUL_REF']);
+        translateCites(KabbaleData, ['ref', 'refs', 'PARDES_REF', 'SEFIROT_REF', 'WORLDS_REF', 'SOUL_REF']);
+    }
 });
 
 // Les dictionnaires vus par les jeux : les mêmes entrées, avec leurs traductions dans la langue choisie (`words.lexicon[id]`, `words.gemara[clé]`). Les jeux y comparent les
