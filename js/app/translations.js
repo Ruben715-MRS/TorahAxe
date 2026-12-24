@@ -102,7 +102,7 @@ function translationCite(text) {
     if (UI_LANG === LanguageCore.BASE || !cites) return text;
     const names = Object.keys(cites).sort((a, b) => b.length - a.length);
     const found = new RegExp('(?<![A-Za-zÀ-ÿ])(' + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ÿ])', 'g');
-    return text.replace(found, name => cites[name]).replace(/[ \u00a0]+;/g, ';');
+    return text.replace(found, name => cites[name]).replace(/[ \u00a0\u202f]+;/g, ';');
 }
 function translateCites(data, fields) {
     return translationWalk(data, fields, translationCite);
@@ -145,6 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof TsaraatData !== 'undefined') {
         translateGameData('tsaraat', TsaraatData, ['fr', 'q', 'action', 't', 'short', 'text', 'todo', 'subject', 'later', 'lead', 'note', 'skinNote', 'title', 'lines']);
         translateCites(TsaraatData, ['ref']);
+    }
+    if (typeof FoodLawsData !== 'undefined') {
+        translateGameData('food', FoodLawsData, ['fr', 'text', 'title', 'hint', 'label', 'terre', 'eau', 'rampant', 'insecte', 'pur', 'impur', 'both', 'hoof', 'cud', 'none', 'note', 'short', 'plantes', 'tissus', 'animaux', 'viande', 'sources', 'excl', 'domestique', 'bovides', 'antilopes', 'caprins', 'cervides', 'giraffides', 'autre', 'courant', 'communautes', 'litigieux', 'sauvage', 'refuse', 'ref', 'lat']);
+        translateCites(FoodLawsData, ['ref']);
     }
     if (typeof MessiahData !== 'undefined') {
         translateGameData('messiah', MessiahData, ['fr', 'text', 'principle', 'failure', 'perfect', 'who', 'rambam', 'note', 'traditionsNote', 'other', 'safe', 'object']);
