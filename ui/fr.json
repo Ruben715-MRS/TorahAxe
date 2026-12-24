@@ -9974,6 +9974,7 @@
     "button_calendar": "Ajouter à mon calendrier",
     "button_file": "Autre agenda (Google, Outlook…) : fichier .ics",
     "added": "{n} événements ajoutés au calendrier « {calendar} » de votre app Calendrier. Un nouvel ajout remplace ceux de la période.",
+    "denied_android": "TorahAxe n'a pas accès à votre calendrier. Autorisez-le dans Paramètres › Applications › TorahAxe › Autorisations › Agenda, puis recommencez.",
     "denied": "TorahAxe n'a pas accès à votre calendrier. Autorisez-le dans Réglages › TorahAxe › Calendriers, puis recommencez.",
     "calname_native": "TorahAxe",
     "done": "Fichier prêt : {file} ({n} événements).",

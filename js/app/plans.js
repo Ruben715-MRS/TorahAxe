@@ -308,7 +308,7 @@ function plansExportBox(row, fixed) {
                 const now = plansGet(row.plan.id);
                 if (now) { now.inCalendar = true; plansPut(now); }
                 say(t('plans.export_added', { n: res.added, calendar: res.calendar }));
-            } else say(t(res.state === 'denied' ? 'ics.denied' : 'ics.error_calendar'));
+            } else say(res.state === 'denied' ? icsDeniedText() : t('ics.error_calendar'));
         });
     };
     box.appendChild(sefEl('span', 'plan-more-k', t('plans.export_label', { n: days.length })));
