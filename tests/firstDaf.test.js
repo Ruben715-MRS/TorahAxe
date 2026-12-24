@@ -62,7 +62,14 @@ test('Rachi est bien à droite sur 2a et à gauche sur 2b, comme le dit le guide
 });
 
 test('avancement : une valeur abîmée ramène au début', () => {
-    assert.deepStrictEqual(F.normalize(null), { step: 0, done: false });
-    assert.deepStrictEqual(F.normalize({ step: 999, done: true }), { step: F.STEPS.length - 1, done: true });
-    assert.deepStrictEqual(F.normalize({ step: 'x', done: 1 }), { step: 0, done: false });
+    assert.deepStrictEqual(F.normalize(null), { step: 0, done: false, seen: false });
+    assert.deepStrictEqual(F.normalize({ step: 999, done: true }), { step: F.STEPS.length - 1, done: true, seen: false });
+    assert.deepStrictEqual(F.normalize({ step: 'x', done: 1 }), { step: 0, done: false, seen: false });
+});
+
+test('le Talmud propose l\'initiation une seule fois, et pas à qui l\'a commencée', () => {
+    assert.strictEqual(F.invites(F.normalize(null)), true);
+    assert.strictEqual(F.invites(F.normalize({ seen: true })), false);
+    assert.strictEqual(F.invites(F.normalize({ step: 4 })), false);
+    assert.strictEqual(F.invites(F.normalize({ step: 0, done: true })), false);
 });

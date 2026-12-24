@@ -98,6 +98,7 @@ function toolTalmudInit() {
     if (typeof packOffer === 'function') packOffer('tool-talmud-msg', 'talmud');
     autoScrollClose('talmud');
     readerSheetCloseAll('screen-tool-talmud');
+    firstDafTalmudCard();      // l'initiation, en bas des réglages
     const msg = toolEl('tool-talmud-msg');
     if (talmudIndex) { talmudRender(); return; }
     msg.textContent = t('tools.torah_loading');

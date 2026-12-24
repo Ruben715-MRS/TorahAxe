@@ -1225,6 +1225,13 @@
     "share": "🧭 HistoriAxe — Expédition · {theme}\n{row}\n🏆 {score} points · ❤️ {lives}\n\nJoue sur HistoriAxe !"
   },
   "firstdaf": {
+    "settings_label": "Débuter",
+    "close": "Fermer",
+    "invite_text": "Apprenez en quelques minutes à vous repérer sur une vraie page : la Michna, la Guémara, Rachi et Tossafot.",
+    "invite_start": "Commencer l'initiation",
+    "invite_resume": "Reprendre l'initiation",
+    "invite_again": "Refaire l'initiation",
+    "invite_note": "Vous la retrouverez aussi en bas des réglages « Aa ».",
     "title": "Initiation au Talmud",
     "page_title": "Berakhot {page}",
     "card_kicker": "Pas à pas",

@@ -1159,6 +1159,16 @@
                 </details>
                 <button type="button" class="reader-row" onclick="readerSheetClose('tool-talmud-display'); autoScrollToggle('talmud')"><span class="reader-row-text"><span data-i18n="autoscroll.title">Défilement automatique</span><small data-i18n="tools.reader_auto_sub">Aussi accessible dans la barre du bas</small></span></button>
                 <div id="tool-talmud-sheet-pack" hidden><p class="reader-sheet-label">Textes hors-ligne</p><div id="tool-talmud-sheet-pack-card"></div></div>
+                <p class="reader-sheet-label" data-i18n="firstdaf.settings_label">Débuter</p>
+                <div id="tool-talmud-intro"></div>
+            </div>
+        </div>
+
+        <div class="reader-sheet" id="tool-talmud-invite" role="dialog" aria-modal="true" aria-label="Initiation au Talmud" data-i18n-attr="aria-label:firstdaf.title" hidden>
+            <div class="reader-sheet-backdrop" onclick="readerSheetClose('tool-talmud-invite')"></div>
+            <div class="reader-sheet-panel" tabindex="-1">
+                <button type="button" class="reader-sheet-close firstdaf-invite-close" onclick="readerSheetClose('tool-talmud-invite')" aria-label="Fermer" data-i18n-attr="aria-label:firstdaf.close">✕</button>
+                <div id="tool-talmud-invite-body"></div>
             </div>
         </div>
 

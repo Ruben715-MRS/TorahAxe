@@ -21175,6 +21175,24 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 /* « Initiation au Talmud » (js/app/first-daf.js) : la page en haut, le guide dessous ; côte à côte quand l'écran est large. L'écran ne défile pas : le guide, si besoin. */
 #screen-first-daf { overflow: hidden; padding-bottom: 0; }
 #screen-first-daf > .header-title { margin-bottom: 8px; }
+/* Le message « Initiation au Talmud » : panneau du bas à la première ouverture du Talmud, puis bas de ses réglages. */
+.firstdaf-invite { --daf-ink: #9c3450; --daf-tint: #f4e8ec; text-align: center; }
+:root[data-theme="dark"] .firstdaf-invite { --daf-ink: #e58aa3; --daf-tint: #3a2630; }
+.firstdaf-art { display: block; width: 100%; height: 150px; border-radius: 16px; background: var(--daf-tint); }
+.firstdaf-art .page { fill: var(--surface); stroke: var(--daf-ink); stroke-opacity: 0.35; }
+.firstdaf-art path { fill: none; stroke: var(--daf-ink); stroke-width: 2.6; stroke-linecap: round; }
+.firstdaf-art .rachi, .firstdaf-art .tossafot { stroke-opacity: 0.32; }
+.firstdaf-art .guemara { stroke-opacity: 0.6; }
+.firstdaf-art .word { fill: none; stroke: var(--daf-ink); stroke-width: 1.6; }
+.firstdaf-art .he { fill: var(--daf-ink); font: 700 14px 'Frank Ruhl Libre', 'SBL Hebrew', serif; }
+.firstdaf-art .lit { fill: rgba(212, 160, 23, 0.3); }
+.firstdaf-art .halo { fill: var(--primary-blue); fill-opacity: 0.18; }
+.firstdaf-art .dot { fill: var(--primary-blue); }
+:root[data-theme="dark"] .firstdaf-art .halo, :root[data-theme="dark"] .firstdaf-art .dot { fill: var(--accent-light); }
+.firstdaf-invite h3 { margin: 14px 0 6px; font-size: 20px; font-weight: 800; color: var(--text-dark); }
+.firstdaf-invite p { margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: var(--text-dark); }
+.firstdaf-invite .firstdaf-invite-note { margin: 8px 0 0; font-size: 13px; color: var(--muted-text); }
+.firstdaf-invite-close { position: absolute; z-index: 1; top: 40px; right: 28px; background: var(--surface); }
 .firstdaf-zoom { position: fixed; z-index: 60; top: calc(19px + var(--sat-fixed)); right: max(20px, calc((100vw - 760px) / 2)); display: flex; gap: 8px; }   /* en face de la flèche « Retour » */
 .firstdaf-zoom > button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: var(--surface); color: var(--accent); font: inherit; font-size: 24px; line-height: 1; cursor: pointer; touch-action: manipulation; }
 :root[data-theme="dark"] .firstdaf-zoom > button { color: var(--text-dark); }

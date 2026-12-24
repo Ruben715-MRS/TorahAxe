@@ -87,11 +87,14 @@
         return page === 0 && within(range(toks, MICHNA), s, rank) ? 'michna' : 'guemara';
     }
 
-    // L'avancement gardé sur l'appareil : { step (l'étape où l'on s'est arrêté), done (l'initiation a été finie une fois) }.
+    // L'avancement gardé sur l'appareil : { step (l'étape où l'on s'est arrêté), done (l'initiation a été finie une fois), seen (le Talmud l'a déjà proposée) }.
     function normalize(raw) {
         var n = raw && Number.isInteger(raw.step) ? raw.step : 0;
-        return { step: Math.min(STEPS.length - 1, Math.max(0, n)), done: !!(raw && raw.done === true) };
+        return { step: Math.min(STEPS.length - 1, Math.max(0, n)), done: !!(raw && raw.done === true), seen: !!(raw && raw.seen === true) };
     }
 
-    return { STEPS: STEPS, tokens: tokens, range: range, within: within, text: text, zone: zone, normalize: normalize };
+    // Proposer l'initiation à l'ouverture du Talmud : une seule fois, et pas à qui l'a déjà commencée (depuis Le Chemin ou la recherche).
+    function invites(p) { return !p.seen && !p.done && p.step === 0; }
+
+    return { STEPS: STEPS, invites: invites, tokens: tokens, range: range, within: within, text: text, zone: zone, normalize: normalize };
 }));

@@ -2171,6 +2171,13 @@ window.TORAHAXE_UI = {
    "bar_avot": "Pirkei Avot"
   },
   "firstdaf": {
+   "settings_label": "Getting started",
+   "close": "Close",
+   "invite_text": "Learn in a few minutes to find your way around a real page: the Mishnah, the Gemara, Rashi and Tosafot.",
+   "invite_start": "Start the introduction",
+   "invite_resume": "Resume the introduction",
+   "invite_again": "Do the introduction again",
+   "invite_note": "You will also find it at the bottom of the “Aa” settings.",
    "title": "Intro to the Talmud",
    "page_title": "Berakhot {page}",
    "card_kicker": "Step by step",

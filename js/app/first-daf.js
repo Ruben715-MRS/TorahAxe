@@ -57,6 +57,7 @@ function openFirstDaf(from) {
 function firstDafBack() {
     showScreen(firstDafReturn, 'back');
     if (firstDafReturn === 'screen-path') renderPath();
+    if (firstDafReturn === 'screen-tool-talmud') firstDafTalmudCard();
 }
 
 // La page `i`, dessinée une fois : ses mots par flux, dans l'ordre de FirstDafCore.tokens (le plan de 2a et de 2b montre toute la page, sans déborder sur une autre).
@@ -311,7 +312,50 @@ function firstDafEnd(guide, dock) {
     });
     guide.appendChild(list);
     dock.appendChild(firstDafButton('btn btn-secondary', t('firstdaf.again'), () => firstDafGo(0)));
-    dock.appendChild(firstDafButton('btn', t('firstdaf.open_talmud'), () => { openTool('talmud', 'screen-first-daf'); talmudOpenAt('berakhot', '2a'); }));
+    dock.appendChild(firstDafButton('btn', t('firstdaf.open_talmud'), () => {
+        if (firstDafReturn === 'screen-tool-talmud') firstDafBack();      // on en vient : on y retourne
+        else openTool('talmud', 'screen-first-daf');
+        talmudOpenAt('berakhot', '2a');
+    }));
+}
+
+// --- Dans le Talmud : un message illustré, à la première ouverture (panneau du bas), puis tout en bas des réglages « Aa ». ---
+// Le dessin : la page, son grand mot encadré, la Michna et la Guémara au milieu, Tossafot et Rachi autour, et un doigt qui touche.
+function firstDafArt() {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    e.setAttribute('viewBox', '0 0 320 150');
+    e.setAttribute('aria-hidden', 'true');
+    e.classList.add('firstdaf-art');
+    e.innerHTML = '<rect class="page" x="75" y="10" width="170" height="160" rx="8"/><path class="tossafot" d="M87 24h32M87 32h32M87 40h32M87 48h32M87 56h32M87 64h32M87 72h32M87 80h32M87 88h32M87 96h32M87 104h32M87 112h32M87 120h32M87 128h32M87 136h32M87 144h32"/><path class="rachi" d="M201 24h32M201 32h32M201 40h32M201 48h32M201 56h32M201 64h32M201 72h32M201 80h32M201 88h32M201 96h32M201 104h32M201 112h32M201 120h32M201 128h32M201 136h32M201 144h32"/><rect class="word" x="135" y="22" width="50" height="22" rx="2"/><text class="he" x="160" y="38" text-anchor="middle">מאימתי</text><rect class="lit" x="126" y="50" width="68" height="36" rx="4"/><path class="michna" d="M131 56h58M131 64h58M131 72h58M131 80h58"/><path class="guemara" d="M131 96h58M131 104h58M131 112h58M131 120h58M131 128h58M131 136h58M131 144h58"/><circle class="halo" cx="180" cy="76" r="15"/><circle class="dot" cx="180" cy="76" r="7"/>';
+    return e;
+}
+// Le message : le dessin, le titre, une phrase et le bouton. `sheet` : le panneau où il se trouve, fermé en partant.
+function firstDafMessage(box, sheet) {
+    const p = firstDafProgress();
+    toolClear(box);
+    box.className = 'firstdaf-invite';
+    box.appendChild(firstDafArt());
+    box.appendChild(firstDafEl('h3', '', t('firstdaf.title')));
+    box.appendChild(firstDafEl('p', '', t('firstdaf.invite_text')));
+    box.appendChild(firstDafButton('action-btn-wide', t(p.done ? 'firstdaf.invite_again' : p.step ? 'firstdaf.invite_resume' : 'firstdaf.invite_start'), () => {
+        readerSheetClose(sheet, true);
+        openFirstDaf('screen-tool-talmud');
+    }));
+}
+function firstDafTalmudCard() { firstDafMessage(document.getElementById('tool-talmud-intro'), 'tool-talmud-display'); }
+
+// La carte Talmud de l'accueil : la première fois, le message monte du bas de l'écran. Un passage précis (Daf du jour, recherche, texte sauvegardé) s'ouvre sans lui.
+function firstDafInvite() {
+    if (!FirstDafCore.invites(firstDafProgress())) return;
+    setTimeout(() => {      // l'écran du Talmud a fini d'arriver
+        const screen = document.getElementById('screen-tool-talmud');
+        if (screen.classList.contains('hidden') || screen.querySelector('.reader-sheet:not([hidden])')) return;
+        firstDafSave({ seen: true });
+        const box = document.getElementById('tool-talmud-invite-body');
+        firstDafMessage(box, 'tool-talmud-invite');
+        box.appendChild(firstDafEl('p', 'firstdaf-invite-note', t('firstdaf.invite_note')));
+        readerSheetOpen('tool-talmud-invite', document.getElementById('tool-talmud-head'));
+    }, 450);
 }
 
 // La carte du Chemin (js/app/path.js), dans « Les fondations ».
