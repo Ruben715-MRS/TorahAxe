@@ -24,13 +24,12 @@ Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le 
   - Tanakh : JPS 1917 (domaine public) ; Rachi sur la Torah : Rosenbaum et Silbermann (domaine public ; 20 commentaires absents, surtout des passages que les traducteurs ont omis : l'écran montre l'hébreu) ;
   - Michna : J. Kulp (CC-BY) ; Talmud : William Davidson (**CC-BY-NC : usage non commercial seulement**).
 - Lus par les écrans Tanakh, Téhilim, Michna, Talmud et « Textes sauvegardés » (`js/app/translations.js`). Hors connexion, sans le fichier anglais, l'écran s'affiche sans traduction (Tanakh : en français).
-- Pas encore branchés : les jeux, qui lisent le Tanakh de leur côté.
 
 ## Contenus de TorahAxe traduits
 
 Traductions faites pour TorahAxe à partir du français. **Un texte français modifié doit l'être aussi en anglais** (`tests/englishContents.test.js` signale un oubli, pas un sens qui a changé) :
 
-- fichiers entiers, lus à la place du français (`TRANSLATED_FILES` dans `js/app/translations.js` ; sans réseau ni copie, le français) : résumés de chapitre (`data/en/tanakh/resume-*.json`, `data/en/michna/resume.json`, `data/en/talmud/resume.json`), `data/en/hilloulot/hilloulot.json`, `data/en/torah/special-readings.json` (les références des haftarot restent en français dans le fichier : l'écran les traduit) ;
+- fichiers entiers, lus à la place du français (`TRANSLATED_FILES` dans `js/app/translations.js` ; sans réseau ni copie, le français) : résumés de chapitre (`data/en/tanakh/resume-*.json`, `data/en/michna/resume.json`, `data/en/talmud/resume.json`), `data/en/hilloulot/hilloulot.json`, `data/en/torah/special-readings.json` (les références des haftarot restent en français dans le fichier : l'écran les traduit), les 54 quiz de la paracha (`data/en/torah/quiz/`), les quatre frises (`data/en/frises-themes.json`) ;
 - `data/en/kevarim/names.json` : le nom et la présentation de chaque tombeau, par identifiant ;
 - `data/en/talmud/sugyot.json` : les repères du Talmud (titres de sugya), par traité et par `from` français ; chaque titre remplace le français, un repère sans anglais reste en français ; les 37 traités sont traduits (le test l'exige) ;
 - `data/en/citations.json` : les textes de chaque citation, par identifiant (`quoteTranslate` dans `js/app/quote.js`) ; l'hébreu et les liens restent dans `data/citations.json` ;
@@ -53,6 +52,17 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Un nouvel aliment ou un texte modifié sans anglais fait échouer `tests/englishContents.test.js`.
 - Halakha pratique retrouve une note du Siddour par son titre français ; `hlSame` (`js/app/halakha.js`) la reconnaît sous son titre traduit.
 
+## Les jeux
+
+- `ui/en-jeux.js`, lu seulement en anglais :
+  - `games[rayon][texte français]` : les textes des listes de chaque jeu (un rayon par jeu : un même mot français peut avoir deux sens) ; `translateGameData` et `translationGame` (`js/app/translations.js`) les remplacent au démarrage ;
+  - `lessons` : les leçons du Chemin, dont se sert aussi le défi du jour ;
+  - `words.lexicon[id]` et `words.gemara[key]` (abréviations : `a:key`) : les sens de chaque mot des jeux. Le premier sens est la réponse affichée ; s'il est commun à plusieurs mots du jeu, le deuxième s'y ajoute.
+- Un mot, une question ou un événement ajouté en français sans anglais fait échouer `tests/englishContents.test.js`.
+- Les notes de grammaire du dictionnaire ne sont pas traduites : elles ne s'affichent pas en anglais.
+- Les fiches des frises renvoient à Wikipédia en français (le bouton le dit).
+- **Avant d'ouvrir l'anglais au public : à faire relire par un anglophone compétent**, comme le Siddour.
+
 ## Les liens vers les sources
 
 - Les références (« Deuteronomy 15:7-8 », « Shulchan Arukh, Yoreh De'ah 249:1 ») se lisent avec les règles du français : `js/refAlignCore.js` remplace les noms par leur forme française, le lien se fait, puis le texte affiché est remis tel quel.
@@ -60,11 +70,11 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 
 ## Pas encore préparé
 
-- Les contenus propres à TorahAxe (`js/*Data.js`, le catalogue des jeux, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
+- Les contenus propres à TorahAxe (`js/*Data.js`, les récits, les noms de la Bibliothèque), les widgets et les textes natifs iOS et Android.
 
 ## Où en est l'anglais
 
-- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, et les contenus ci-dessus.
-- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le dictionnaire au toucher, les jeux, les autres outils.
+- Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, tous les jeux, et les contenus ci-dessus.
+- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, le dictionnaire au toucher, les récits, les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).

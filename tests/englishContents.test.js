@@ -188,3 +188,78 @@ test('Guide des bénédictions : la recherche se fait dans la langue de l\'inter
     assert.strictEqual(C.filterFoods({ query: 'banane' })[0].n, 'Banane');
     D.HALAKHA.sections.forEach(x => (x.examples || []).forEach(e => { if (e.q) assert.strictEqual(!!find(pack.phrases[e.q]).length, !!C.filterFoods({ query: e.q }).length, e.q); }));
 });
+
+// --- Les jeux ---
+// Un texte anglais correct : rien de vide, ni guillemets français, ni espace insécable, ni lettre accentuée hors des mots cités.
+const plain = s => typeof s === 'string' && s.trim() === s && s !== '' && !/[«»\u00a0\u202f]/.test(s);
+const hebrew = s => (s.match(/[\u05d0-\u05ea]+/g) || []).join(' ');
+
+test('quiz de la paracha : 54 fichiers, même forme, même hébreu, mêmes bonnes réponses', () => {
+    const list = d => fs.readdirSync(path.join(ROOT, 'data', d)).filter(f => f.endsWith('.json') && f !== 'index.json').sort();
+    const files = list('torah/quiz');
+    assert.strictEqual(files.length, 54);
+    assert.deepStrictEqual(list('en/torah/quiz'), files);
+    let changed = 0;
+    // `proof` (les mots-preuves, dans le verset français) et `parasha` (le nom, donné par l'index) ne servent qu'en français.
+    const strip = v => (Array.isArray(v) ? v.map(strip) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).filter(k => k !== 'proof' && k !== 'parasha').map(k => [k, strip(v[k])])) : v);
+    files.forEach(f => pairs(strip(read('torah/quiz/' + f)), read('en/torah/quiz/' + f), f, []).forEach(p => {
+        if (typeof p.fr !== 'string') { assert.deepStrictEqual(p.en, p.fr, p.where); return; }
+        assert.ok(plain(p.en) || p.en === p.fr, p.where + ' : ' + p.en);
+        assert.strictEqual(hebrew(p.en), hebrew(p.fr), p.where);
+        if (p.en !== p.fr) changed++;
+    }));
+    assert.ok(changed > 5000, String(changed));
+});
+
+test('frises : les mêmes événements, aux mêmes dates, tous traduits', () => {
+    const fr = read('frises-themes.json').themes, en = read('en/frises-themes.json').themes;
+    assert.strictEqual(en.length, fr.length);
+    fr.forEach((t, i) => {
+        const x = en[i];
+        assert.deepStrictEqual([x.id, x.essentiel, x.axeOrder.length], [t.id, t.essentiel, t.axeOrder.length]);
+        assert.deepStrictEqual(x.events.map(e => [e.id, e.date, e.dateFin, e.wikipedia]), t.events.map(e => [e.id, e.date, e.dateFin, e.wikipedia]));
+        x.events.forEach((e, k) => {
+            assert.strictEqual(x.axeOrder.indexOf(e.axe), t.axeOrder.indexOf(t.events[k].axe), e.id);
+            assert.ok(plain(e.titre) && plain(e.description) && e.titre !== t.events[k].titre && e.description !== t.events[k].description, e.id);
+            // Le jeu demande la date : le titre ne la donne pas.
+            assert.ok(!new RegExp('\\b' + Math.abs(e.date) + '\\b').test(e.titre), e.id + ' : ' + e.titre);
+        });
+        assert.strictEqual(new Set(x.events.map(e => e.titre)).size, x.events.length, t.id + ' : deux titres pareils');
+    });
+});
+
+test('jeux de mots : chaque mot du Tanakh et de la Guemara a son sens en anglais', () => {
+    const words = I.loadPack('en').words, L = require('../js/lexiconCore.js'), P = require('../js/lexiconGameCore.js'), G = require('../js/gemaraCore.js');
+    const good = list => Array.isArray(list) && list.length > 0 && list.every(plain) && new Set(list).size === list.length;
+    // Les mots des jeux seulement : les noms propres et quelques particules n'y sont pas.
+    assert.deepStrictEqual(L.ENTRIES.filter(e => P.isPlayable(e) && !good(words.lexicon[e.id])).map(e => e.id), []);
+    assert.deepStrictEqual(G.ENTRIES.filter(e => !good(words.gemara[e.key])).map(e => e.key), []);
+    assert.deepStrictEqual(G.ABBREVIATIONS.filter(a => !good(words.gemara['a:' + a.key])).map(a => a.key), []);
+});
+
+test('jeux : leçons du Chemin et listes de chaque jeu traduites', () => {
+    const pack = I.loadPack('en'), Lessons = require('../js/pathLessons.js'), missing = [];
+    Object.keys(Lessons.SETS).forEach(id => Lessons.SETS[id].questions.forEach(q => {
+        const x = pack.lessons.q[q.id];
+        if (!x || !plain(x[0]) || !x[1].every(plain) || x[1].length !== (q.steps || q.choices).length || (q.explain && !plain(x[2]))) missing.push(q.id);
+        else assert.strictEqual(new Set(x[1]).size, x[1].length, q.id + ' : deux choix pareils');
+    }));
+    Object.keys(Lessons.FICHES).forEach(id => { const x = pack.lessons.fiches[id]; if (!x || x.length !== Lessons.FICHES[id].points.length || !x.every(plain)) missing.push(id); });
+    // [rayon, données, champs], comme dans js/app/games-translation.js. Un nom sans accent peut être le même dans les deux langues.
+    const Who = require('../js/whoGameCore.js'), Lib = require('../js/libraryCore.js'), M = require('../js/metiersCore.js');
+    [['who', Who.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']],
+        ['library', [require('../js/authorGameCore.js').AUTHORS, Lib.WORKS], ['name', 'desc']],
+        ['trades', M.FICHES, ['fr', 'job', 'story']],
+        ['purity', require('../js/purityGameCore.js').ITEMS, ['fr', 'why']]].forEach(([section, data, fields]) => {
+        const has = s => (pack.games[section] || {})[s] || pack.phrases[s] || pack.names[s];
+        const walk = v => {
+            if (!v || typeof v !== 'object') return;
+            Object.keys(v).forEach(k => {
+                if (!Array.isArray(v) && fields.includes(k)) [].concat(v[k]).forEach(s => { if (typeof s === 'string' && (/[éèêëàâîïôûçœ]/.test(s) || s.split(' ').length > 5) && !has(s)) missing.push(section + ' : ' + s); });
+                else walk(v[k]);
+            });
+        };
+        walk(data);
+    });
+    assert.deepStrictEqual(missing, []);
+});
