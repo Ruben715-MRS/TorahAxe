@@ -31,7 +31,7 @@ const UI_LANG = (() => {
 if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG + '.js"><\/script><script src="ui/' + UI_LANG + '-jeux.js"><\/script>');
 // Le nom anglais de l'office du soir (Arvit ou Maariv), appliqué au fichier de langue à sa première lecture ; en changer recharge la page.
 const UI_EVENING = (() => {
-    try { return LanguageCore.eveningName(localStorage.getItem(LanguageCore.EVENING_KEY)); } catch (e) { return LanguageCore.EVENING_NAMES[0]; }
+    try { return LanguageCore.eveningName(localStorage.getItem(LanguageCore.EVENING_KEY)); } catch (e) { return LanguageCore.eveningName(null); }
 })();
 let uiPackRenamed = false;
 function uiPack() {

@@ -132,7 +132,9 @@ test('hors-ligne : un fichier de langue se range à la première lecture, pas ch
 
 test('office du soir : « Maariv » remplace « Arvit » dans les valeurs anglaises seulement', () => {
     const pack = { phrases: { 'Arvit': 'Arvit', 'Arvit du vendredi soir': 'Arvit for Friday Night' }, games: [['Shacharit, Mincha, Arvit']] };
-    assert.strictEqual(L.eveningName('nimporte'), 'Arvit');
+    assert.strictEqual(L.eveningName(null), 'Maariv');
+    assert.strictEqual(L.eveningName('nimporte'), 'Maariv');
+    assert.strictEqual(L.eveningName('Arvit'), 'Arvit');
     assert.deepStrictEqual(L.renameEvening(pack, L.eveningName('Maariv')),
         { phrases: { 'Arvit': 'Maariv', 'Arvit du vendredi soir': 'Maariv for Friday Night' }, games: [['Shacharit, Mincha, Maariv']] });
 });

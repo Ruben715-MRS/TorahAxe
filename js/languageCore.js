@@ -54,10 +54,11 @@
     // L'office du soir en anglais : « Arvit » (celui des fichiers ui/en*.js) ou « Maariv », au choix dans les Réglages.
     var EVENING_KEY = 'torahaxe_evening_name_v1';
     var EVENING_NAMES = ['Arvit', 'Maariv'];
-    function eveningName(stored) { return EVENING_NAMES.indexOf(stored) >= 0 ? stored : EVENING_NAMES[0]; }
+    var EVENING_DEFAULT = 'Maariv';
+    function eveningName(stored) { return EVENING_NAMES.indexOf(stored) >= 0 ? stored : EVENING_DEFAULT; }
     // Remplace « Arvit » dans toutes les valeurs d'un fichier de langue (jamais dans les clés, qui sont françaises).
     function renameEvening(node, name) {
-        if (typeof node === 'string') return name === EVENING_NAMES[0] ? node : node.replace(/\bArvit\b/g, name);
+        if (typeof node === 'string') return name === 'Arvit' ? node : node.replace(/\bArvit\b/g, name);
         if (node && typeof node === 'object') Object.keys(node).forEach(function (k) { node[k] = renameEvening(node[k], name); });
         return node;
     }
