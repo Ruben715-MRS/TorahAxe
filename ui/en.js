@@ -7950,6 +7950,7 @@ window.TORAHAXE_UI = {
    "expression": "expression"
  },
  "phrases": {
+  "Birkat haLévana": "Birkat HaLevanah",
   "À l'odorat": "Over a fragrance",
   "3 à 9": "3 to 9",
   "Masquer les noms des groupes": "Hide the group names",

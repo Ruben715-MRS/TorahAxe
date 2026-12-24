@@ -44,7 +44,7 @@ const SC_PATHS = {
 // --- La liste ----------------------------------------------------------------------------------------------------------------------------------
 // L'onglet et la section d'une rubrique (HOME_LAYOUT) : seules les rubriques qui ont une carte dans un onglet peuvent devenir des raccourcis.
 // Un nom à l'écran : pas de « ? » ni de « : » seul en début de ligne.
-function scName(text) { return String(text).replace(/ ([?!:;])/g, '\u00a0$1'); }
+function scName(text) { return tx(String(text)).replace(/ ([?!:;])/g, '\u00a0$1'); }
 
 function scWhere(id) {
     if (typeof HOME_LAYOUT === 'undefined') return null;
@@ -268,8 +268,8 @@ function scDrawPrayers(body) {
             ico.dir = 'rtl';
             ico.setAttribute('aria-hidden', 'true');
             b.appendChild(ico);
-            b.appendChild(scEl('span', 'fr', info.title.replace(/ \(.*\)$/, '')));
-            b.setAttribute('aria-label', info.title);
+            b.appendChild(scEl('span', 'fr', scName(info.title).replace(/ \(.*\)$/, '')));
+            b.setAttribute('aria-label', scName(info.title));
             grid.appendChild(b);
         });
         holder.appendChild(grid);
