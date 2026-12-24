@@ -47,6 +47,7 @@ const TANAKH_COMMENTATORS = [
     { id: 'malbim', name: 'Malbim', he: 'מלבי״ם', hasKey: 'malbim', file: 'malbim-', source: 'tools.tanakh_malbim_source', color: '#2a7d9c' },
     { id: 'netziv', name: 'Netziv', he: 'נצי״ב', hasKey: 'netziv', file: 'netziv-', source: 'tools.tanakh_netziv_source', color: '#4a5568' },
 ];
+const TANAKH_LAAZ_BOOKS = ['genesis'];   // les livres qui ont data/tanakh/laaz-<livre>.json
 let tanakhIndex = null;   // data/tanakh/index.json
 const tanakhLoaded = {};  // id -> livre chargé
 const tanakhCommLoaded = {};   // commentateur -> livre -> { he, fr } : commentaire chargé (fr : null sans traduction)
@@ -311,9 +312,11 @@ function tanakhLoadComm(list, id) {
         const get = (file) => fetch('data/tanakh/' + file + '.json').then(res => { if (!res.ok) throw new Error(comm.id + ' HTTP ' + res.status); return res.json(); });
         const withFr = comm.frKey && entry && entry[comm.frKey] && UI_LANG === LanguageCore.BASE;
         const other = comm.frKey && entry && entry.group === 'torah' ? translationFetch('tanakh/' + comm.file + id + '.json') : Promise.resolve(null);   // une autre langue : Rachi sur la Torah
-        tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : other])
-            .then(([he, fr]) => {
-                loaded[id] = { he, fr };
+        // Les le'azim (Rachi sur la Genèse, à l'essai) : sans leur fichier, Rachi s'affiche comme d'habitude.
+        const laaz = comm.id === 'rashi' && TANAKH_LAAZ_BOOKS.includes(id) && UI_LANG === LanguageCore.BASE ? get('laaz-' + id).catch(() => null) : null;
+        tanakhCommPending[key] = Promise.all([get(comm.file + id), withFr ? get(comm.frFile + id) : other, laaz])
+            .then(([he, fr, words]) => {
+                loaded[id] = { he, fr, laaz: words };
                 msg.textContent = '';
                 if (tanakhState.book === id) tanakhRender();
             })
@@ -478,7 +481,8 @@ function tanakhRenderSource() {
     const book = tanakhCurrent();
     if (!book) return;
     const source = t('tools.tanakh_source', { edition: book.edition });
-    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommSources().map(c => t(c.sourceNach && book.group !== 'torah' ? c.sourceNach : c.source))).join(' ');
+    toolEl('tool-tanakh-source').textContent = [source].concat(tanakhChneOn() ? [t('tools.tanakh_onkelos_source')] : [], tanakhCommSources().map(c => t(c.sourceNach && book.group !== 'torah' ? c.sourceNach : c.source)),
+        ((tanakhCommLoaded.rashi || {})[tanakhState.book] || {}).laaz && tanakhCommSources().some(c => c.id === 'rashi') ? [t('tools.laaz_source')] : []).join(' ');
 }
 
 // L'en-tête : ce qu'on lit (« Genèse 3 », « Vayéra · 2ᵉ aliyah », la haftara ouverte), et dessous le nom hébreu du livre. Le toucher ouvre « Choisir le passage ».
@@ -1110,7 +1114,7 @@ function tanakhCommBlock(comm, data, c, verse) {
     const out = [];
     he.forEach((raw, k) => {
         const french = fr[k];
-        if (tanakhState.show !== 'fr' || !french) out.push(tanakhCommComment(comm, raw, 'he'));
+        if (tanakhState.show !== 'fr' || !french) out.push(tanakhCommComment(comm, raw, 'he', LaazCore.forComment(data.laaz, c + 1, verse + 1, k)));
         if (french && tanakhState.show !== 'he') out.push(tanakhCommComment(comm, french, 'fr'));
     });
     return out;
@@ -1128,7 +1132,7 @@ function tanakhCommTag(comm, p) {
 
 // Un commentaire : le texte avec <b> (mot commenté), <i> (citation) et <small> (variante). Les balises deviennent des éléments créés ici ; le
 // reste passe par des nœuds texte, jamais par du HTML brut. « Sans voyelles » retire aussi les voyelles du commentaire.
-function tanakhCommComment(comm, raw, lang) {
+function tanakhCommComment(comm, raw, lang, laaz = []) {
     const p = document.createElement('p');
     p.className = 'tanakh-comm tanakh-comm-' + comm.id + (lang === 'fr' ? ' tanakh-comm-fr' : '');
     p.style.setProperty('--comm-color', comm.color);
@@ -1142,8 +1146,10 @@ function tanakhCommComment(comm, raw, lang) {
         if (!tag) {
             if (!part) return;
             const mode = tanakhState.vowels === 'full' || lang === 'fr' ? 'full' : 'consonants';
-            const text = script ? RashiScript.text(part, mode) : TorahCore.stripMarks(part, mode);
-            target.appendChild(document.createTextNode(text));
+            LaazCore.split(part, laaz).forEach(piece => {
+                const text = script ? RashiScript.text(piece.text, mode) : TorahCore.stripMarks(piece.text, mode);
+                target.appendChild(piece.entry ? laazButton(text, piece.entry) : document.createTextNode(text));
+            });
         } else if (tag[1]) {
             target = p;
         } else {
