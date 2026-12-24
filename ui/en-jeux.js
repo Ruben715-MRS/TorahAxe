@@ -2836,6 +2836,8 @@ window.TORAHAXE_UI.games = {
 };
 window.TORAHAXE_UI.words = {
  "glosses": {
+"à partir de quand ?":["from when?"],
+"quand ?":["when?"],
 "l'Éternel (le Nom divin, en abrégé)":["the LORD (the divine Name, abbreviated)"],
 "à moi / pour moi":["to me","for me"],
 "en lui / par lui / dans lequel":["in him","by him","in which"],

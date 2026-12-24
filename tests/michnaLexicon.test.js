@@ -124,3 +124,9 @@ test('Michna : règles de recherche (ordre, écriture défective, préfixes, plu
     // mot sans voyelles : on ne juge pas
     assert.strictEqual(M.sameVowels('קרינו', 'קֶרֶן'), true);
 });
+
+test('le premier mot de la Michna : « à partir de quand », pas אֵימָה (« terreur »)', () => {
+    assert.strictEqual(first('מֵאֵימָתַי').fr[0], 'à partir de quand ?');
+    assert.strictEqual(first('אֵימָתַי').fr[0], 'quand ?');
+    assert.ok(first('אֵימָה').fr[0].includes('terreur'));
+});

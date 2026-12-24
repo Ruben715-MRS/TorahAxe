@@ -5069,5 +5069,8 @@
 בְּצוּרַת|betsourat|expression|par la forme de|צוּרַת הַפֶּתַח : la « forme d’une porte ».
 כְּשׁוּתָא|kechouta|nom|houblon (selon Rachi) / cuscute (araméen)|Plante à bière.
 בָּלוּל|baloul|adjectif|mélangé, pétri (avec l’huile)
+# Sans cette ligne, אֵימָתַי se lisait אֵימָה (« terreur ») : le premier mot de la Michna.
+מֵאֵימָתַי מֵאֵימָתָי|méémataï|adverbe|à partir de quand ?|La première question de la Michna : depuis quel moment ?
+אֵימָתַי אֵימָתָי|éimataï|adverbe|quand ?
 ` };
 });
