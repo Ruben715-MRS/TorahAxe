@@ -27,8 +27,10 @@
     }
     function civilLabel(am) {
         var y = civilYear(am);
-        return y < 0 ? (-y) + ' av. J.-C.' : y + ' ap. J.-C.';
+        return y < 0 ? (-y) + ' ' + tr('av. J.-C.') : y + ' ' + tr('ap. J.-C.');
     }
+    var words = {};
+    function tr(s) { return words[s] || s; }
     function amLabel(am) { return 'AM ' + am; }
     // `mode` : 'am' (années hébraïques) ou 'civil'.
     function yearLabel(am, mode) { return mode === 'civil' ? civilLabel(am) : amLabel(am); }
@@ -47,7 +49,7 @@
     function durationLabel(item) {
         var d = duration(item);
         if (!d) return '';
-        return d + (d > 1 ? ' ans' : ' an');
+        return d + tr(d > 1 ? ' ans' : ' an');
     }
 
     // --- Les rois : depuis js/genealogyChronology.js -----------------------------------------------------------------------------
@@ -57,7 +59,7 @@
     }
     function kingNote(k, trad) {
         var parts = [k.length ? 'Durée du règne : ' + k.length + '.' : ''];
-        if (trad && trad.note) parts.push(trad.note);
+        if (trad && trad.note) parts.push(tr(trad.note));
         return parts.filter(Boolean).join(' ');
     }
     // Les rois de Juda : les dates de la tradition, telles quelles.
@@ -66,7 +68,7 @@
         return GC.JUDAH.map(function (k) {
             var t = GC.traditional(k);
             if (!t) return null;
-            var item = { id: 'k_' + k.id, voie: 'juda', fr: k.fr, from: t.start, approx: t.status === 'approx', note: kingNote(k, t) };
+            var item = { id: 'k_' + k.id, voie: 'juda', fr: tr(k.fr), from: t.start, approx: t.status === 'approx', note: kingNote(k, t) };
             if (t.end > t.start) item.to = t.end;
             if (k.id) item.gen = k.id;
             return item;
@@ -78,7 +80,7 @@
         var kings = GC.ISRAEL.map(function (k) { return { k: k, t: GC.traditional(k) }; }).filter(function (x) { return x.t && x.t.start !== undefined; });
         return kings.map(function (x, i) {
             var years = yearsOf(x.k.length);
-            var item = { id: 'k_' + x.k.id, voie: 'israel', fr: x.k.fr, from: x.t.start, approx: true, note: kingNote(x.k, null) };
+            var item = { id: 'k_' + x.k.id, voie: 'israel', fr: tr(x.k.fr), from: x.t.start, approx: true, note: kingNote(x.k, null) };
             var end = years ? x.t.start + years : 0;
             if (kings[i + 1] && (!end || kings[i + 1].t.start < end)) end = kings[i + 1].t.start;
             if (end > x.t.start) item.to = end;
@@ -89,7 +91,14 @@
 
     // --- Le modèle ------------------------------------------------------------------------------------------------------------------
     // `data` : le contenu de data/chronologie.json. Renvoie { plage, sources, voies: [{ id, fr, items }], items, byId, sauts }.
-    function build(data) {
+    // `texts` (facultatif) : { texte français : traduction } pour une autre langue que le français (data/<langue>/chronologie.json).
+    function build(data, texts) {
+        words = texts || {};
+        if (texts) {
+            data.sources = tr(data.sources);
+            data.voies.forEach(function (v) { v.fr = tr(v.fr); });
+            data.items.forEach(function (x) { x.fr = tr(x.fr); if (x.note) x.note = tr(x.note); });
+        }
         var all = data.items.concat(judahItems(), israelItems());
         var byId = {};
         all.forEach(function (x) { byId[x.id] = x; });

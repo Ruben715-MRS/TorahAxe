@@ -43,9 +43,8 @@ function toolChronologieInit() {
     if (chrModel) { chrRender(); return; }
     if (chrLoading) return;
     chrLoading = true;
-    fetch('data/chronologie.json')
-        .then(r => r.json())
-        .then(data => { chrModel = ChronologieCore.build(data); })
+    chrFetchModel()
+        .then(model => { chrModel = model; })
         .catch(() => { toolEl('tool-chr-view').textContent = t('tools.chronologie_error'); })
         .then(() => { chrLoading = false; if (chrModel) chrRender(); });
 }
@@ -106,7 +105,12 @@ function chrAddYearButton(container, year, from) {
 // Les cibles, calculées sur le modèle (chargé à la demande : on charge le fichier une fois, puis on répond sans attendre).
 function chrLoadModel() {
     if (chrModel) return Promise.resolve(chrModel);
-    return fetch('data/chronologie.json').then(r => r.json()).then(data => { chrModel = ChronologieCore.build(data); return chrModel; });
+    return chrFetchModel().then(model => { chrModel = model; return chrModel; });
+}
+// La frise, avec ses textes dans la langue de l'application quand il y en a une traduction.
+function chrFetchModel() {
+    return Promise.all([fetch('data/chronologie.json').then(r => r.json()), translationFetch('chronologie.json')])
+        .then(([data, texts]) => ChronologieCore.build(data, texts));
 }
 
 // --- Commandes -------------------------------------------------------------------------------------------------------------------------
