@@ -1047,7 +1047,7 @@ function homeCountdown(hero, day, state) {
     main.appendChild(hEl('span', 'home-countdown-label', upcoming ? tx('Commence dans') : late ? tx('Après-coup') : tx('Temps restant')));
     main.appendChild(hEl('strong', 'home-countdown-value', PrayerCountdownCore.duration(state.target - day.now)));
     const limit = hEl('div', 'home-countdown-limit');
-    const label = upcoming ? tx('Début') : late ? state.prayer.late.label : state.prayer.endLabel;
+    const label = upcoming ? tx('Début') : late ? tx(state.prayer.late.label) : tx(state.prayer.endLabel);
     limit.append(hEl('span', 'home-countdown-limit-label', label), hEl('strong', 'home-countdown-limit-time', homeTime(day, state.target)));
     row.append(main, limit);
     box.appendChild(row);
@@ -1065,7 +1065,7 @@ function homeNightNote(day) {
     const shkia = ZmanimCore.rounded(z, 'shkia'), tzeit = ZmanimCore.rounded(z, 'tzeit');
     const name = (fixed) => { const h = C.hebrewFromFixed(fixed); return h.day + ' ' + hcalMonthName(h.year, h.month); };
     if (day.ctx.fixed > day.fixed) return tx('☾ Nuit du {v}{v2}', { v: name(day.ctx.fixed), v2: tzeit !== null ? tx(' · depuis {v}', { v: homeTime(day, tzeit) }) : '' });
-    if (shkia !== null && day.now >= shkia && (tzeit === null || day.now < tzeit)) return tzeit !== null ? '☾ ' + name(day.ctx.fixed + 1) + ' dès ' + homeTime(day, tzeit) : tx('☾ Coucher passé · {v}', { v: name(day.ctx.fixed + 1) });
+    if (shkia !== null && day.now >= shkia && (tzeit === null || day.now < tzeit)) return tzeit !== null ? tx('☾ {date} dès {time}', { date: name(day.ctx.fixed + 1), time: homeTime(day, tzeit) }) : tx('☾ Coucher passé · {v}', { v: name(day.ctx.fixed + 1) });
     return '';
 }
 
