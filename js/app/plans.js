@@ -137,10 +137,11 @@ function plansTodayAll(fixed) {
 }
 
 // La légende d'une part : « Porte 4 · chapitre 3, § 5 → … · 8 paragraphes », ou l'état du plan (repos, siyoum…).
+function plansRange(src, from, to) {
+    return src.range ? src.range(from, to) : to - from === 1 ? src.where(from) : src.where(from) + ' → ' + src.where(to - 1);
+}
 function plansRangeText(src, from, to) {
-    const n = to - from;
-    const range = src.range ? src.range(from, to) : n === 1 ? src.where(from) : src.where(from) + ' → ' + src.where(to - 1);
-    return range + ' · ' + plansUnits(src.unit, n);
+    return plansRange(src, from, to) + ' · ' + plansUnits(src.unit, to - from);
 }
 function plansPortionText(row) {
     const td = row.today;
@@ -246,6 +247,85 @@ function plansDoneButton(body, planId, r) {
     body.insertBefore(box, credits || null);
 }
 
+// --- L'export du programme : l'agenda et le PDF ---------------------------------------------------------------------------
+// Le programme à venir (PlanCore.schedule), à partir d'aujourd'hui et de ce qui est déjà étudié. Tout est fabriqué sur l'appareil (js/icsCore.js, js/pdfCore.js).
+// Dans l'application, les jours vont dans le calendrier « TorahAxe » du téléphone avec l'étiquette du plan : un nouvel ajout ne remplace que les jours de ce plan.
+function plansFormat(fixed, options) {
+    const g = CalendarYearCore.fixedToGregorian(fixed);
+    return new Date(g.year, g.month - 1, g.day).toLocaleDateString(uiLocale(), options);
+}
+function plansFileName(plan, ext) {
+    const slug = plan.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return 'torahaxe-plan-' + (slug || 'etude') + '.' + ext;
+}
+function plansCalendarGroup(plan, from) {
+    // Jusqu'à six ans après : plus que le plus long des plans, pour retirer aussi les jours d'une ancienne date de fin.
+    return { tag: 'torahaxe://plan/' + plan.id, from: from, to: Math.max(plan.end, from + 6 * 366) };
+}
+function plansEvents(row, days) {
+    return days.map(x => ({
+        uid: 'plan-' + row.plan.id + '-' + x.d, start: x.d, end: x.d, summary: row.plan.title + ' · ' + plansRange(row.src, x.from, x.to),
+        description: plansUnits(row.src.unit, x.to - x.from) + '\n' + t('plans.export_event'), category: 'TorahAxe', priv: false
+    }));
+}
+function plansPdf(row, days) {
+    const long = { day: 'numeric', month: 'long', year: 'numeric' };
+    const sections = [];
+    days.forEach(x => {
+        const month = plansFormat(x.d, { month: 'long', year: 'numeric' });
+        const title = month.charAt(0).toUpperCase() + month.slice(1);
+        if (!sections.length || sections[sections.length - 1].title !== title) sections.push({ title: title, rows: [] });
+        sections[sections.length - 1].rows.push({ left: plansFormat(x.d, { weekday: 'short', day: 'numeric' }), text: plansRange(row.src, x.from, x.to) });
+    });
+    const last = days[days.length - 1];
+    return PdfCore.build({
+        title: row.plan.title, sections: sections,
+        lines: [t('plans.pdf_line', { units: plansUnits(row.src.unit, last.to - days[0].from), days: days.length, from: plansFormat(days[0].d, long), to: plansFormat(last.d, long) })],
+        page: (n, total) => t('plans.pdf_page', { title: row.plan.title, n: n, total: total })
+    });
+}
+// Les boutons de l'export, sous la carte du plan.
+function plansExportBox(row, fixed) {
+    const box = sefEl('div', 'plan-more');
+    const direct = !!icsDirect();
+    const status = sefEl('span', 'plan-more-t');
+    status.setAttribute('role', 'status');
+    const say = text => { status.textContent = text; };
+    const days = PlanCore.schedule(row.plan, fixed, plansIsYomTov);
+    const calendar = { capacitor: window.Capacitor };
+    const file = (ext, make) => {
+        const name = plansFileName(row.plan, ext);
+        let ready;
+        try { ready = make(name); } catch (e) { ready = Promise.resolve('error'); }
+        ready.then(state => say(state === 'done' ? t('plans.export_done', { file: name }) : state === 'cancel' ? '' : t('ics.error')));
+    };
+    const ics = () => file('ics', name => icsDeliver(name, IcsCore.serialize(plansEvents(row, days), { calName: row.plan.title, nowMs: Date.now() })));
+    const add = () => {
+        agenda.disabled = true;
+        IcsCore.addToCalendar(calendar, plansEvents(row, days), t('ics.calname_native'), plansCalendarGroup(row.plan, fixed)).then(res => {
+            agenda.disabled = false;
+            if (res.state === 'done') {
+                const now = plansGet(row.plan.id);
+                if (now) { now.inCalendar = true; plansPut(now); }
+                say(t('plans.export_added', { n: res.added, calendar: res.calendar }));
+            } else say(t(res.state === 'denied' ? 'ics.denied' : 'ics.error_calendar'));
+        });
+    };
+    box.appendChild(sefEl('span', 'plan-more-k', t('plans.export_label', { n: days.length })));
+    const buttons = sefEl('div', 'plan-row');
+    const agenda = sefButton('plan-b sm', t('plans.export_calendar'), direct ? add : ics);
+    buttons.appendChild(agenda);
+    buttons.appendChild(sefButton('plan-b sm', t('plans.export_pdf'), () => file('pdf', name => {
+        const bytes = plansPdf(row, days);
+        return icsDeliver(name, bytes, { type: 'application/pdf', base64: btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')) });
+    })));
+    box.appendChild(buttons);
+    if (direct) box.appendChild(sefButton('plan-link', t('ics.button_file'), ics));
+    box.appendChild(status);
+    box.appendChild(sefEl('span', 'plan-more-t', t(direct ? 'plans.export_note' : 'plans.export_note_file')));
+    return box;
+}
+
 // Une carte de plan (étagère) : le titre, la part du jour, la progression, et les boutons.
 function plansCard(row, fixed, redraw) {
     const td = row.today;
@@ -314,8 +394,28 @@ function plansCard(row, fixed, redraw) {
         card.appendChild(r3);
     }
     const foot = sefEl('div', 'plan-foot');
+    if (!td.finished) {
+        const toggle = sefButton('plan-link', t('plans.export'), () => {
+            const open = card.querySelector('.plan-export');
+            if (open) open.remove(); else {
+                const box = plansExportBox(row, fixed);
+                box.classList.add('plan-export');
+                card.insertBefore(box, foot);
+            }
+            toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+        toggle.setAttribute('aria-expanded', 'false');
+        foot.appendChild(toggle);
+    }
     foot.appendChild(sefButton('plan-del', t('plans.delete'), () => {
-        if (window.confirm(t('plans.delete_confirm', { title: row.plan.title }))) { plansRemove(row.plan.id); redraw(); if (typeof homeRefresh === 'function') homeRefresh(); }
+        const plan = plansGet(row.plan.id) || row.plan;
+        const inCalendar = plan.inCalendar && !!icsDirect();
+        if (window.confirm(t('plans.delete_confirm', { title: plan.title }) + (inCalendar ? ' ' + t('plans.delete_calendar') : ''))) {
+            if (inCalendar) IcsCore.removeFromCalendar({ capacitor: window.Capacitor }, t('ics.calname_native'), plansCalendarGroup(plan, plan.start));
+            plansRemove(plan.id);
+            redraw();
+            if (typeof homeRefresh === 'function') homeRefresh();
+        }
     }));
     card.appendChild(foot);
     return card;

@@ -9,6 +9,8 @@ import UIKit
 // et rien d'autre n'est touché. Un second ajout REMPLACE les événements de ce calendrier sur la période exportée : pas de doublons.
 //  - addEvents { calendarName, events: [{ title, notes, start: "AAAA-MM-JJ", end: "AAAA-MM-JJ" (dernier jour, inclus) }] } : résout { added, removed, calendar } ;
 //    rejette avec le code « denied » si l'accès au calendrier est refusé (réglage iOS : Réglages › TorahAxe › Calendriers) ;
+//  - facultatif : { tag: "torahaxe://plan/…", from, to } (un plan d'étude, js/app/plans.js) : l'étiquette est l'adresse (URL) des événements ; seuls ceux qui la portent déjà
+//    sont remplacés, entre from et to ; `events` vide les retire. Un ajout sans étiquette (les fêtes) laisse en place les événements des plans ;
 //  - tous les événements sont des journées entières, « disponible » (une fête ne rend pas l'agenda occupé), sans alerte.
 // L'accès demandé est l'accès complet : seul le calendrier « TorahAxe » est lu (pour retirer ses anciens événements) ; l'accès en écriture seule ne permet ni de créer ce calendrier ni d'éviter les doublons.
 @objc(CalendarExportPlugin)
@@ -30,11 +32,24 @@ public class CalendarExportPlugin: CAPPlugin, CAPBridgedPlugin {
         let end: Date
     }
 
+    // Les événements d'un plan d'étude : leur étiquette et la période où les anciens sont retirés.
+    private struct Group {
+        let tag: String
+        let from: Date
+        let to: Date
+        init?(tag: String, from: Date?, to: Date?) {
+            guard tag.hasPrefix(Group.prefix), let from = from, let to = to else { return nil }
+            self.tag = tag; self.from = from; self.to = to
+        }
+        static let prefix = "torahaxe://plan/"
+    }
+
     @objc func addEvents(_ call: CAPPluginCall) {
         let title = (call.getString("calendarName") ?? "TorahAxe")
         let raw = call.getArray("events", JSObject.self) ?? []
         let items = raw.compactMap { parse($0) }
-        if items.isEmpty {
+        let group = Group(tag: call.getString("tag") ?? "", from: day(call.getString("from") ?? ""), to: day(call.getString("to") ?? ""))
+        if items.isEmpty && group == nil {
             call.reject("Aucun événement à ajouter.", "empty")
             return
         }
@@ -45,7 +60,7 @@ public class CalendarExportPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             self.queue.async {
                 do {
-                    let result = try self.write(items, calendarName: title)
+                    let result = try self.write(items, calendarName: title, group: group)
                     call.resolve(["added": result.added, "removed": result.removed, "calendar": result.calendar])
                 } catch {
                     call.reject("Impossible d'écrire dans le calendrier : \(error.localizedDescription)", "failed")
@@ -86,12 +101,13 @@ public class CalendarExportPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     // --- Écriture ------------------------------------------------------------------------------------------------------------------------------
-    private func write(_ items: [Item], calendarName: String) throws -> (added: Int, removed: Int, calendar: String) {
+    private func write(_ items: [Item], calendarName: String, group: Group?) throws -> (added: Int, removed: Int, calendar: String) {
         let (calendar, dedicated) = try ensureCalendar(named: calendarName)
-        let first = items.map { $0.start }.min()!
-        let last = items.map { $0.end }.max()!
+        let first = group?.from ?? items.map { $0.start }.min()!
+        let last = group?.to ?? items.map { $0.end }.max()!
 
         // Remplacer : retirer les événements du calendrier « TorahAxe » sur la période (EventKit ne répond que sur 4 ans au plus : on avance par fenêtres de 3 ans).
+        // Un plan ne retire que ses propres événements ; les fêtes ne retirent pas ceux des plans.
         // Jamais dans le calendrier par défaut de l'utilisateur (dernier recours de ensureCalendar) : ce ne sont pas des événements à nous.
         var removed = 0
         var from = first
@@ -101,6 +117,8 @@ public class CalendarExportPlugin: CAPPlugin, CAPBridgedPlugin {
             let to = min(cal.date(byAdding: .year, value: 3, to: from) ?? stop, stop)
             let predicate = store.predicateForEvents(withStart: from, end: to, calendars: [calendar])
             for event in store.events(matching: predicate) {
+                let url = event.url?.absoluteString ?? ""
+                if let group = group { if url != group.tag { continue } } else if url.hasPrefix(Group.prefix) { continue }
                 try store.remove(event, span: .thisEvent, commit: false)
                 removed += 1
             }
@@ -112,6 +130,7 @@ public class CalendarExportPlugin: CAPPlugin, CAPBridgedPlugin {
             event.calendar = calendar
             event.title = item.title
             event.notes = item.notes.isEmpty ? nil : item.notes
+            event.url = group.flatMap { URL(string: $0.tag) }
             event.isAllDay = true
             event.startDate = item.start
             event.endDate = item.end                  // journée entière : le dernier jour, inclus

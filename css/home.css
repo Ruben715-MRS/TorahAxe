@@ -536,6 +536,7 @@ div.home-card:active { background: var(--surface); }
 .home-schedule .home-times b { color: var(--text-dark); }
 .home-schedule .home-time.is-past b { color: var(--muted-text); }
 .home-schedule .home-time.is-next b { color: var(--primary-blue); }
+.home-schedule .home-time.is-next[aria-pressed="false"] b::after { content: ''; display: inline-block; width: 4px; height: 4px; margin-inline-start: 4px; border-radius: 50%; background: currentColor; vertical-align: middle; }
 :root[data-theme="dark"] .home-schedule .home-time.is-next b { color: var(--text-dark); }
 .home-schedule .home-times:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 3px; border-radius: 3px; }
 .home-card.home-action-card { gap: 0; padding: 12px 12px 8px; text-align: center; }
@@ -1061,7 +1062,7 @@ div.home-card:active { background: var(--surface); }
 .plan-link.muted { color: var(--text-dark); opacity: 0.6; font-weight: 600; }
 .plan-foot { display: flex; align-items: center; justify-content: space-between; }
 .plan-foot .plan-del { margin-inline-start: auto; }
-.plan-export .plan-link { align-self: flex-start; }
+.plan-export .plan-link { align-self: flex-start; text-align: start; }
 .plan-export [role="status"]:empty { display: none; }
 .plan-del { font: inherit; font-size: 13px; color: var(--text-dark); opacity: 0.55; background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline; }
 .plan-reader-actions { margin: 12px 0; }

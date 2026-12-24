@@ -268,3 +268,23 @@ test('addToCalendar : accès refusé = « denied », autre échec = « error »,
     assert.strictEqual((await ICS.addToCalendar({ capacitor: r.cap }, [], 'T')).state, 'error', 'rien à ajouter');
     assert.strictEqual(r.calls.length, 0);
 });
+
+test('un plan d\'étude : son étiquette et sa période vont au plugin ; le retrait n\'envoie aucun événement', async () => {
+    const { cap, calls } = calendarCap(a => Promise.resolve({ added: a.events.length }));
+    const fixed = CY.gregorianToFixed(2027, 1, 4), group = { tag: 'torahaxe://plan/p1', from: fixed, to: fixed + 1 };
+    await ICS.addToCalendar({ capacitor: cap }, [{ summary: 'A', start: fixed, end: fixed }], 'T', group);
+    assert.strictEqual(await ICS.removeFromCalendar({ capacitor: cap }, 'T', group), true);
+    calls.forEach(c => assert.deepStrictEqual([c.tag, c.from, c.to], ['torahaxe://plan/p1', '2027-01-04', '2027-01-05']));
+    assert.deepStrictEqual(calls.map(c => c.events.length), [1, 0]);
+    assert.strictEqual(await ICS.removeFromCalendar({}, 'T', group), false);
+});
+
+test('un PDF : octets en base64 dans l\'application, type gardé dans le navigateur', async () => {
+    const native = fakeEnv(); native.env.capacitor = nativeCap(native.calls);
+    await ICS.deliver(native.env, 'a.pdf', new Uint8Array([37]), { type: 'application/pdf', base64: 'JQ==' });
+    assert.deepStrictEqual(native.calls.fs, [{ path: 'a.pdf', data: 'JQ==', directory: 'CACHE' }]);
+    const shared = [];
+    const web = fakeEnv({ navigator: { canShare: () => true, share: d => { shared.push(d); return Promise.resolve(); } } });
+    await ICS.deliver(web.env, 'a.pdf', new Uint8Array([37]), { type: 'application/pdf', base64: 'JQ==' });
+    assert.strictEqual(shared[0].files[0].type, 'application/pdf');
+});

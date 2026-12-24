@@ -56,8 +56,8 @@ function icsBuild(o) {
 function icsDirect() { return IcsCore.calendarPlugin({ capacitor: window.Capacitor }); }
 
 // Remet le fichier à l'appareil (feuille de partage d'iOS dans l'application, sinon celle du navigateur, sinon un téléchargement) : voir IcsCore.deliver.
-function icsDeliver(name, text) {
-    return IcsCore.deliver({ capacitor: window.Capacitor, navigator: navigator, document: document, URL: URL, Blob: Blob, File: typeof File === 'undefined' ? undefined : File }, name, text);
+function icsDeliver(name, text, opts) {
+    return IcsCore.deliver({ capacitor: window.Capacitor, navigator: navigator, document: document, URL: URL, Blob: Blob, File: typeof File === 'undefined' ? undefined : File }, name, text, opts);
 }
 
 function icsEl(tag, className, text) {

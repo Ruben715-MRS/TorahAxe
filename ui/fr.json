@@ -10509,7 +10509,19 @@
     "card_label": "Mon plan · {title}",
     "siyoum_in": "siyoum dans {n} jours ({date})",
     "siyoum_tomorrow": "siyoum demain ({date})",
-    "siyoum_today": "siyoum prévu aujourd'hui"
+    "siyoum_today": "siyoum prévu aujourd'hui",
+    "export": "Exporter",
+    "export_label": "Programme à venir · jours : {n}",
+    "export_calendar": "Agenda",
+    "export_pdf": "PDF à cocher",
+    "export_event": "Plan d'étude TorahAxe",
+    "export_added": "{n} jours ajoutés au calendrier « {calendar} » de votre téléphone.",
+    "export_done": "Fichier prêt : {file}",
+    "export_note": "Calculé à partir d'aujourd'hui. Si votre rythme change, exportez de nouveau : les jours à venir de ce plan seront remplacés dans votre calendrier.",
+    "export_note_file": "Calculé à partir d'aujourd'hui. L'agenda reçoit un fichier .ics (Apple Calendrier, Google Agenda, Outlook…), qui ne se met pas à jour tout seul.",
+    "delete_calendar": "Ses jours seront aussi retirés de votre calendrier.",
+    "pdf_line": "{units} en {days} jours d'étude, du {from} au {to}.",
+    "pdf_page": "TorahAxe · {title} · {n} / {total}"
   },
   "siyoum": {
     "title": "Siyoum",

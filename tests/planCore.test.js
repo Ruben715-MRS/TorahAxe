@@ -236,3 +236,25 @@ test('« non merci » : la suggestion de date de fin ne revient plus, et le choi
     assert.strictEqual(P.normalize(JSON.parse(JSON.stringify(plan))).noShorten, true);
     assert.strictEqual(P.markDone(plan, today + 1, plan.read, plan.read + 4).noShorten, true);
 });
+
+test('schedule : le programme est celui que `today` proposerait chaque jour, dans les deux modes, avec retard ou avance', () => {
+    const off = d => d % 17 === 0;
+    ['catchup', 'spread'].forEach(mode => [0, 13, 60].forEach(read => [40, 200].forEach(total => [false, true].forEach(marked => {
+        let sim = base({ end: day(2027, 3, 31), total: total, mode: mode, read: Math.min(read, total - 5) });
+        const from = sim.start + 20;
+        if (marked) sim = P.markDone(sim, from, sim.read, sim.read + 2);
+        const out = P.schedule(sim, from, off), expected = [];
+        for (let d = marked ? from + 1 : from; d <= sim.end; d++) {
+            const td = P.today(sim, d, off);
+            if (td.to > td.from) { expected.push({ d: d, from: td.from, to: td.to }); sim = P.markDone(sim, d, td.from, td.to); }
+        }
+        assert.deepStrictEqual(out, expected);
+        assert.strictEqual(out[out.length - 1].to, total);
+    }))));
+});
+
+test('schedule : date de fin dépassée = tout ce qui reste aujourd\'hui ; plan achevé = rien', () => {
+    const plan = base({ total: 50, read: 45 });
+    assert.deepStrictEqual(P.schedule(plan, plan.end + 3), [{ d: plan.end + 3, from: 45, to: 50 }]);
+    assert.deepStrictEqual(P.schedule(P.markDone(plan, plan.end, 45, 50), plan.end), []);
+});

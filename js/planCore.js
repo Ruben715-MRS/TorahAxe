@@ -7,7 +7,7 @@
 //
 // Un plan : { id, src: { kind, id }, title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
 //   Yom Tov), noShorten (vrai : « non merci » à la suggestion d'avancer la date de fin), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
-//   read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
+//   inCalendar (vrai : ajouté au calendrier du téléphone), read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
 // `isOff(fixed)` : vrai si ce jour est un Yom Tov (donné par l'écran, qui a le calendrier) ; ignoré quand plan.yomTov est vrai.
 
 (function (root, factory) {
@@ -34,6 +34,7 @@
             yomTov: raw.yomTov === true,
             mode: raw.mode === 'spread' ? 'spread' : 'catchup',
             noShorten: raw.noShorten === true,
+            inCalendar: raw.inCalendar === true,
             read: 0,
             log: []
         };
@@ -118,6 +119,25 @@
             var share = target(plan, fixed, isOff) - expectedBefore;
             out.to = Math.min(plan.total, Math.max(target(plan, fixed, isOff), before + share));
         }
+        return out;
+    }
+
+    // Le programme à venir, jour par jour, à partir de ce qui est étudié aujourd'hui : [{ d, from, to }]. C'est ce que `today` proposerait chaque jour si
+    // chaque part est faite (aujourd'hui compris, sauf s'il est déjà marqué). S'il reste quelque chose sans jour d'étude, tout va au premier jour après la fin.
+    function schedule(plan, fixed, isOff) {
+        var p = normalize(plan);
+        var first = Math.max(p.start, p.log.some(function (e) { return e.d === fixed; }) ? fixed + 1 : fixed);
+        var read = p.read, out = [], days = [];
+        for (var d = p.start; d <= p.end; d++) if (isStudyDay(p, d, isOff)) days.push(d);
+        days.forEach(function (day, i) {
+            if (day < first || read >= p.total) return;
+            var before = Math.round(p.total * i / days.length), after = Math.round(p.total * (i + 1) / days.length);
+            var to = p.mode === 'spread' ? read + Math.round((p.total - read) / (days.length - i)) : Math.max(after, read + after - before);
+            to = Math.min(p.total, to);
+            if (to > read) out.push({ d: day, from: read, to: to });
+            read = to;
+        });
+        if (read < p.total) out.push({ d: Math.max(first, p.end + 1), from: read, to: p.total });
         return out;
     }
 
@@ -232,5 +252,5 @@
     }
 
     return { weekday: weekday, normalize: normalize, isStudyDay: isStudyDay, countDays: countDays, target: target, perDay: perDay, siyoum: siyoum,
-        today: today, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, declineShorten: declineShorten, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
+        today: today, schedule: schedule, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, declineShorten: declineShorten, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
 }));
