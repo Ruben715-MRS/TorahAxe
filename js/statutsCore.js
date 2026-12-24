@@ -175,6 +175,19 @@
         });
     }
 
+    // Vrai si le mot « zona » apparaît dans ce résultat : l'écran précise alors qu'il n'a rien de péjoratif.
+    function mentionsZona(res) {
+        if (!res) return false;
+        var e = explain(res);
+        return res.mother === 'zonah' || e.union.concat(e.child, e.notes).some(function (x) { return /zona/i.test(x.fr); });
+    }
+
+    // Vrai si l'enfant, fille, serait permise à un cohen à la naissance : sa propre vie peut ensuite changer ce statut.
+    function statusAtBirthOnly(res) {
+        return !!(res && res.child) && has(['cohen', 'levi', 'israel'], res.child.status)
+            && !has(res.notes, 'fille-nochri') && !has(res.notes, 'convertis-fille');
+    }
+
     // Les raisons et notes d'un résultat, avec leur texte et leur source, prêtes à afficher.
     function explain(res) {
         var out = { union: [], child: [], notes: [] };
@@ -196,6 +209,6 @@
 
     return {
         BY_ID: BY_ID, FATHERS: FATHERS, MOTHERS: MOTHERS, JEWISH_MEN: JEWISH_MEN, JEWISH_WOMEN: JEWISH_WOMEN,
-        label: label, childLabel: childLabel, evaluate: evaluate, explain: explain, matrix: matrix
+        label: label, childLabel: childLabel, evaluate: evaluate, explain: explain, mentionsZona: mentionsZona, statusAtBirthOnly: statusAtBirthOnly, matrix: matrix
     };
 }));

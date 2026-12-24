@@ -52,3 +52,13 @@ test('toutes les raisons et notes citées existent, avec un texte', () => {
     });
     assert.ok(Object.values(Data.NOTES).every(n => n.fr));
 });
+
+test('la précision sur le mot zona et le statut à la naissance', () => {
+    assert.ok(Core.mentionsZona(Core.evaluate('israel', 'zonah')));
+    assert.ok(Core.mentionsZona(Core.evaluate('halal', 'israel')));
+    assert.ok(!Core.mentionsZona(Core.evaluate('israel', 'israel')));
+    assert.ok(Core.statusAtBirthOnly(Core.evaluate('israel', 'zonah')));
+    assert.ok(!Core.statusAtBirthOnly(Core.evaluate('nochri', 'israel')));
+    assert.ok(!Core.statusAtBirthOnly(Core.evaluate('ger', 'ger')));
+    assert.ok(!Core.statusAtBirthOnly(Core.evaluate('halal', 'israel')));
+});

@@ -5465,6 +5465,8 @@
     "statuts_kiddushin": "Kidouchin : {v}",
     "statuts_kiddushin_valides": "ils prennent effet",
     "statuts_kiddushin_sans-effet": "sans effet",
+    "statuts_birth": "C'est son statut à la naissance. Pour une fille, sa propre vie peut ensuite la rendre interdite à un cohen (divorce, 'halitsa, relation interdite).",
+    "statuts_zona_word": "« Zona » est ici un terme de halakha, sans aucun sens péjoratif : il désigne un statut vis-à-vis du cohen, y compris pour une femme qui a été forcée.",
     "statuts_rule_pere": "L'enfant suit son père.",
     "statuts_rule_pagoum": "L'enfant suit le côté diminué (le « pagoum »).",
     "statuts_rule_mere": "L'enfant suit sa mère.",

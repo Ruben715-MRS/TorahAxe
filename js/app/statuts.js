@@ -253,6 +253,8 @@ function staRenderResult() {
     child.appendChild(staNode('p', 'sta-child-name', StatutsCore.childLabel(res.child.status)));
     child.appendChild(staHebrew('p', staHebrewName(res.child.status), 'kor-he sta-child-he'));
     child.appendChild(staNode('p', 'tool-small', t('tools.statuts_rule_' + res.rule)));
+    if (StatutsCore.statusAtBirthOnly(res)) child.appendChild(staNode('p', 'tool-small sta-birth', t('tools.statuts_birth')));
+    if (StatutsCore.mentionsZona(res)) why.appendChild(staNode('p', 'tool-small sta-zona-word', t('tools.statuts_zona_word')));
 
     [staWhyBlock('tools.statuts_why_union', e.union), staWhyBlock('tools.statuts_why_child', e.child), staWhyBlock('tools.statuts_why_notes', e.notes, 'sta-notes')]
         .forEach(block => { if (block) why.appendChild(block); });
