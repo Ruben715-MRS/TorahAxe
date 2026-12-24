@@ -443,16 +443,10 @@ function trRenderInfo() {
     const masters = TransmissionCore.mastersOf(p.id);
     const students = TransmissionCore.studentsOf(p.id);
     if (p.hass) {
-        // Hassidout : prédécesseur et maîtres d'un côté, successeurs et élèves de l'autre ; le conjoint, le statut et les sources de la personne.
+        // Hassidout : prédécesseur et maîtres d'un côté, successeurs et élèves de l'autre. Les champs conjoint, statut et sources de
+        // js/hassidoutData.js sont des notes de recherche pour le développeur : ils ne s'affichent pas.
         if (masters.length) card.appendChild(trRelationRow(t('tools.hassidout_up'), masters, 'from'));
         if (students.length) card.appendChild(trRelationRow(t('tools.hassidout_down'), students, 'to'));
-        [['tools.hassidout_spouse', p.conjoint], ['tools.hassidout_status', p.statut], ['tools.transmission_sources', p.sources]].forEach(([key, val]) => {
-            if (!val) return;
-            const para = document.createElement('p');
-            para.className = 'tool-small';
-            para.textContent = t(key) + ' ' + val;
-            card.appendChild(para);
-        });
     } else if (masters.length) card.appendChild(trRelationRow(t('tools.transmission_masters'), masters, 'from'));
     else if (p.id !== 'moche') {
         const none = document.createElement('p');

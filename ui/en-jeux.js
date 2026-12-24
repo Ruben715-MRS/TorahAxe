@@ -7436,7 +7436,7 @@ window.TORAHAXE_UI.games = {
   "Les minuteurs réglés avant Chabbat et les appareils en veille sont des cas à voir avec un rav.": "Timers set before Shabbat and appliances on standby are cases to check with a rabbi.",
   "On peut garder ou réchauffer des plats déjà cuits selon des règles précises : voir un rav.": "One may keep or reheat already cooked dishes according to precise rules: ask a rabbi.",
   "Écrire, dessiner, effacer, taper sur un clavier ou un écran": "Writing, drawing, erasing, typing on a keyboard or screen",
-  "Michna Chabbat 7:2 ; application des mélakhot de l’écriture et du feu, à confirmer par un rav": "Mishnah Shabbat 7:2; application of the melachot of writing and fire, to be confirmed with a rabbi",
+  "Michna Chabbat 7:2 ; application des mélakhot de l’écriture et du feu, à confirmer par un rav": "Mishnah Shabbat 7:2; application of the melachot of writing and fire",
   "Porter un objet dans la rue ou dans un domaine public": "Carrying an object in the street or in a public domain",
   "Dans un érouv valide (enceinte symbolique), on peut porter : renseignez-vous sur celui de votre ville.": "Within a valid eruv (symbolic enclosure), one may carry: find out about the one in your town.",
   "Voyager en voiture ou prendre un véhicule": "Traveling by car or taking a vehicle",
