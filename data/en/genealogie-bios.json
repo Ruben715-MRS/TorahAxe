@@ -1,0 +1,1205 @@
+{
+ "v": 1,
+ "bios": {
+  "adam": {
+   "t": "The first man, formed from the dust of the earth; God breathes into him a breath of life and places him in the Garden of Eden. He eats the forbidden fruit and is driven out of the garden. He lives 930 years and fathers sons and daughters.",
+   "ref": "Gen 2:7 ; 3:23 ; 5:5"
+  },
+  "eve": {
+   "t": "The first woman, taken from Adam and named “Eve”, for she is “the mother of all the living”. She gives birth to Cain and Abel, then to Seth after Abel’s death.",
+   "ref": "Gen 2:22 ; 3:20 ; 4:1-2, 25"
+  },
+  "cain": {
+   "t": "The first son of Adam and Eve, he tills the soil. Jealous of Abel’s accepted offering, he kills him, is then condemned to wander and settles east of Eden, in the land of Nod. God puts a sign on him so that no one will strike him.",
+   "ref": "Gen 4:1-16"
+  },
+  "abel": {
+   "t": "The second son of Adam and Eve, he is a shepherd. His offering, the firstborn of his flock, is accepted by God; his brother Cain kills him.",
+   "ref": "Gen 4:2-8"
+  },
+  "seth": {
+   "t": "Eve receives him “in place of Abel”, whom Cain killed. He lives 912 years, and it is through him that the line passes down to Noah.",
+   "ref": "Gen 4:25 ; 5:3-8"
+  },
+  "henoch_cain": {
+   "t": "Cain builds a city, the first mentioned in the text, and gives it the name of his son Enoch.",
+   "ref": "Gen 4:17"
+  },
+  "lemec_cain": {
+   "t": "A descendant of Cain, he takes two wives, Adah and Zillah, and addresses to them a song declaring that he will be avenged “seventy-sevenfold”. According to the Midrash cited by Rashi, he killed Cain by mistake while hunting, being blind.",
+   "ref": "Gen 4:19-24"
+  },
+  "ada_lemec": {
+   "t": "The first wife of Lamech the Cainite, mother of Jabal and Jubal.",
+   "ref": "Gen 4:19-21"
+  },
+  "tsilla": {
+   "t": "The second wife of Lamech the Cainite, mother of Tubal-Cain and Naamah.",
+   "ref": "Gen 4:19, 22"
+  },
+  "jabal": {
+   "t": "The son of Lamech and Adah, he is the ancestor of those who dwell in tents and own herds.",
+   "ref": "Gen 4:20"
+  },
+  "jubal": {
+   "t": "The brother of Jabal, he is the ancestor of all who play the harp and the flute.",
+   "ref": "Gen 4:21"
+  },
+  "tubal_cain": {
+   "t": "The son of Lamech and Zillah, he is the first to forge every kind of instrument of copper and iron.",
+   "ref": "Gen 4:22"
+  },
+  "naama": {
+   "t": "The daughter of Lamech and Zillah, sister of Tubal-Cain. According to one opinion of the Midrash (Bereshit Rabbah), which is not Rashi’s on this verse, she was Noah’s wife.",
+   "ref": "Gen 4:22"
+  },
+  "enosh": {
+   "t": "The son of Seth, he lives 905 years. In his time, says the text, “people began to call upon the name of the Lord”; according to Rashi and the Midrash, one should rather understand that people began to profane this Name, by applying it to idols.",
+   "ref": "Gen 4:26 ; 5:11"
+  },
+  "henoch_seth": {
+   "t": "He “walks with God” for 300 years after the birth of Methuselah, then “he was no more, for God had taken him”, at 365. According to Rashi, God takes him before the usual term, because he was righteous but easily turned toward evil.",
+   "ref": "Gen 5:21-24"
+  },
+  "metuschelah": {
+   "t": "The oldest man in the biblical text: he lives 969 years. From the sum of the ages given in the text, he dies in the very year of the Flood (Seder Olam, cited by Rashi).",
+   "ref": "Gen 5:25-27"
+  },
+  "lemec_seth": {
+   "t": "The father of Noah, he lives 777 years. At his son’s birth, he says: “This one will comfort us for our work and the toil of our hands, on this earth which the Lord has cursed.”",
+   "ref": "Gen 5:28-31"
+  },
+  "noe": {
+   "t": "A man “righteous and blameless in his generation”, he builds the ark at God’s command and saves his family and the animals from the Flood. God then makes the covenant of the rainbow with him; he plants a vineyard, becomes drunk, and lives 950 years. According to Rashi, “in his generation” can be read as praise or as a reservation.",
+   "ref": "Gen 6:9 – 9:29"
+  },
+  "sem": {
+   "t": "The son of Noah and ancestor of Abraham. With Japheth, he covers their father’s nakedness without looking at it, and Noah blesses him: “Blessed be the Lord, the God of Shem.” According to the Talmud (Nedarim 32b), he is Melchizedek, king of Salem.",
+   "ref": "Gen 9:23, 26 ; 11:10"
+  },
+  "cham": {
+   "t": "The son of Noah and father of Canaan. He sees his father’s nakedness and goes to tell his brothers; Noah then curses Canaan. He is the ancestor of Cush, Mizraim, Put and Canaan.",
+   "ref": "Gen 9:22-25 ; 10:6"
+  },
+  "japhet": {
+   "t": "The son of Noah. With Shem, he covers their father’s nakedness, and Noah wishes him: “May God enlarge Japheth, and may he dwell in the tents of Shem.”",
+   "ref": "Gen 9:23, 27"
+  },
+  "canaan": {
+   "t": "The son of Ham. After the episode of Noah’s nakedness, Noah curses him: he will be “a slave of slaves to his brothers”. He is the ancestor of Sidon, of Heth and of several peoples of the land that will bear his name.",
+   "ref": "Gen 9:25 ; 10:15-18"
+  },
+  "mitsraim": {
+   "t": "The son of Ham, ancestor of the peoples of Egypt; his name is that of Egypt in Hebrew. The Psalms also call Egypt “the land of Ham”.",
+   "ref": "Gen 10:6, 13 ; Ps 105:23"
+  },
+  "nimrod": {
+   "t": "The son of Cush, the first “mighty one on the earth” and a “mighty hunter before the Lord”; his kingdom begins with Babel, Erech, Akkad and Calneh. According to Rashi, his power drove people to rebel against God.",
+   "ref": "Gen 10:8-12"
+  },
+  "het": {
+   "t": "The son of Canaan and father of the “sons of Heth”. Abraham buys from Ephron the Hittite the field and cave of Machpelah, where he buries Sarah. Esau will take two wives among the Hittites.",
+   "ref": "Gen 10:15 ; 23 ; 26:34"
+  },
+  "hayevoussi": {
+   "t": "The ancestor of the Jebusites, a people descended from Canaan. Their city is Jebus, which is Jerusalem; David captures it and makes it his capital.",
+   "ref": "Gen 10:16 ; Judg 19:10 ; 2 Sam 5:6-9"
+  },
+  "pelichtim": {
+   "t": "The Philistines, descended from the Casluhim. Abraham lives a long time in their land; later they are the great adversaries of Israel, in the days of the Judges, of Saul and of David.",
+   "ref": "Gen 10:14 ; 21:32-34"
+  },
+  "achour": {
+   "t": "The son of Shem. The text can be read thus: Nimrod goes to Assyria and builds Nineveh there; according to Rashi, on the contrary, Asshur leaves that land so as not to join Nimrod’s rebellion, then builds Nineveh.",
+   "ref": "Gen 10:11-12"
+  },
+  "arpakhchad": {
+   "t": "The son of Shem, born two years after the Flood. He lives 438 years and is the ancestor of Abraham, through Shelah, Eber and Peleg.",
+   "ref": "Gen 11:10-13"
+  },
+  "ever": {
+   "t": "“Father of all the children of Eber”: from him comes the name “Hebrews”. He lives 464 years, the longest life after the Flood. According to Rashi, he has, with Shem, a house of study where Rebecca will later go to inquire.",
+   "ref": "Gen 10:21 ; 11:14-17 ; Rachi sur Gen 25:22"
+  },
+  "peleg": {
+   "t": "The son of Eber. His name comes from the fact that “in his days the earth was divided”; according to Rashi, this is the time of the dispersion of humankind at Babel. He lives 239 years.",
+   "ref": "Gen 10:25 ; 11:16-19"
+  },
+  "terah": {
+   "t": "The father of Abram, Nahor and Haran. He leaves Ur of the Chaldees with Abram, Sarai and Lot to go to Canaan, stops at Haran and dies there at 205. According to the Midrash (Bereshit Rabbah), he made and sold idols.",
+   "ref": "Gen 11:24-32"
+  },
+  "haran": {
+   "t": "The son of Terah and father of Lot, Milcah and Iscah. He dies before his father, in his native land, at Ur of the Chaldees. According to Rashi, following the Midrash, he dies in the furnace into which Nimrod had thrown Abram.",
+   "ref": "Gen 11:27-29 ; Rachi sur Gen 11:28"
+  },
+  "abraham": {
+   "t": "Called Abram, then Abraham, he is commanded to leave his country for the land that God will show him, and makes with God the covenant of circumcision. He has Ishmael by Hagar, then Isaac by Sarah, and God tests him by asking him to offer Isaac on Mount Moriah. He dies at 175 and is buried at Machpelah.",
+   "ref": "Gen 12:1 ; 17 ; 22 ; 25:7-9"
+  },
+  "sara": {
+   "t": "Abraham’s wife, first called Sarai; she is barren until God promises her a son, and she laughs at the announcement. She gives birth to Isaac at 90, then dies at 127 in Hebron; Abraham buys Machpelah to bury her there. According to Rashi, “Iscah” is another name of Sarah, because she saw by the holy spirit.",
+   "ref": "Gen 11:29-30 ; 17:15-21 ; 21:1-7 ; 23 ; Rachi sur Gen 11:29"
+  },
+  "nahor": {
+   "t": "The brother of Abraham, he marries Milcah, daughter of his brother Haran. He stays in Aram Naharaim, where Eliezer will later find “the city of Nahor” and Rebecca. He has eight sons by Milcah and four others by his concubine Reumah.",
+   "ref": "Gen 11:29 ; 22:20-24 ; 24:10"
+  },
+  "milca": {
+   "t": "The daughter of Haran and wife of her uncle Nahor. She gives him eight sons, including Bethuel, father of Rebecca.",
+   "ref": "Gen 11:29 ; 22:20-23"
+  },
+  "loth": {
+   "t": "The son of Haran, orphaned of his father, he follows his uncle Abraham to Canaan, then separates from him and settles in the plain of the Jordan, near Sodom. He is taken prisoner in the war of the kings, then freed by Abraham. When Sodom is destroyed, he is saved by two angels, and his two daughters are the mothers of Moab and Ben-Ammi.",
+   "ref": "Gen 11:27-31 ; 13 ; 14:12-16 ; 19"
+  },
+  "moav": {
+   "t": "The son of Lot and his elder daughter, ancestor of the Moabites. The Torah forbids the Ammonite and the Moabite to enter the assembly of the Lord; yet Ruth the Moabite will be the ancestress of David.",
+   "ref": "Gen 19:37 ; Deut 23:4 ; Ruth 4:17"
+  },
+  "ben_ami": {
+   "t": "The son of Lot and his younger daughter, ancestor of the Ammonites. Like Moab, he is named in the prohibition barring the Ammonite from the assembly of the Lord.",
+   "ref": "Gen 19:38 ; Deut 23:4"
+  },
+  "hagar": {
+   "t": "Sarah’s Egyptian maidservant, whom she gives to Abraham so that she may bear him a child. Pregnant, she flees to the desert, where an angel announces the birth of Ishmael; she calls God “the One who sees me”. Sent away with her son after the birth of Isaac, she is saved from thirst by a well that God shows her.",
+   "ref": "Gen 16 ; 21:9-21"
+  },
+  "ichmael": {
+   "t": "The son of Abraham and Hagar, circumcised at thirteen. Sent away with his mother after the birth of Isaac, he grows up in the desert of Paran, becomes an archer and marries an Egyptian. He buries Abraham together with Isaac, which shows, according to Rashi, that he repented; he lives 137 years.",
+   "ref": "Gen 16:15 ; 17:25 ; 21:20-21 ; 25:9, 17"
+  },
+  "ketoura": {
+   "t": "A wife whom Abraham takes after Sarah’s death. She gives him six sons, including Midian. According to a Midrash cited by Rashi, she is Hagar.",
+   "ref": "Gen 25:1-4 ; Rachi sur Gen 25:1"
+  },
+  "isaac": {
+   "t": "The son of Abraham and Sarah, born when Abraham is 100, he is bound as an offering on Mount Moriah, but God stays his father’s hand. At 40, he marries Rebecca; having grown blind, he blesses Jacob instead of Esau. He dies at 180, buried by his two sons.",
+   "ref": "Gen 21:5 ; 22 ; 25:20 ; 27 ; 35:28-29"
+  },
+  "rebecca": {
+   "t": "The daughter of Bethuel, she gives Abraham’s servant and his camels to drink, then agrees to leave to marry Isaac. Long barren, she receives from God the oracle “two nations are in your womb”. She helps Jacob receive Isaac’s blessing.",
+   "ref": "Gen 24 ; 25:21-23 ; 27"
+  },
+  "bethouel": {
+   "t": "The son of Nahor and Milcah, father of Rebecca and Laban, called “the Aramean”. With Laban he gives his consent to Rebecca’s marriage. According to a Midrash cited by Rashi, he tried to poison Abraham’s servant and died that night.",
+   "ref": "Gen 22:22-23 ; 24:50 ; 25:20 ; Rachi sur Gen 24:33"
+  },
+  "laban": {
+   "t": "The brother of Rebecca, he welcomes Abraham’s servant and later Jacob, whom he makes serve seven years for Rachel but first gives Leah, before granting him Rachel for seven more years. He keeps Jacob twenty years, pursues him when he leaves, then makes a covenant with him at Gal-Ed. The Passover Haggadah reads “an Aramean sought to destroy my father” as referring to Laban.",
+   "ref": "Gen 24:29-31 ; 29-31 ; Deut 26:5"
+  },
+  "lea": {
+   "t": "Laban’s elder daughter, with “weak eyes”; her father gives her to Jacob in place of Rachel. She bears him six sons, Reuben, Simeon, Levi, Judah, Issachar and Zebulun, as well as Dinah. She is buried at Machpelah, where Jacob will also ask to rest.",
+   "ref": "Gen 29:16-35 ; 30:14-21 ; 49:31"
+  },
+  "rachel": {
+   "t": "Laban’s younger daughter, “beautiful of form and face”, loved by Jacob, who serves for her seven years and then seven more. Long barren, she is the mother of Joseph, then of Benjamin, at whose birth she dies. She is buried on the road to Ephrath, which is Bethlehem.",
+   "ref": "Gen 29:17-30 ; 30:22-24 ; 35:16-20"
+  },
+  "basmat": {
+   "t": "The daughter of Ishmael and sister of Nebaioth. Seeing that the daughters of Canaan displease Isaac, Esau marries her in addition to his first wives; the text calls her Mahalath in Genesis 28:9 and Basemath in Genesis 36:3.",
+   "ref": "Gen 28:8-9 ; 36:3"
+  },
+  "midian": {
+   "t": "The son of Abraham and Keturah. Abraham sends him with his brothers eastward with gifts. His descendants, the Midianites, are those whose merchants draw Joseph out of the pit, and it is to them that Moses flees.",
+   "ref": "Gen 25:2, 6 ; 37:28 ; Exod 2:15"
+  },
+  "jethro": {
+   "t": "Priest of Midian and father-in-law of Moses, to whom he gives his daughter Zipporah when Moses flees from Egypt. After the exodus, he joins Moses in the desert and advises him to appoint judges. According to tradition, he also bears the names Reuel and Hobab.",
+   "ref": "Exod 2:16-21 ; 18 ; Num 10:29"
+  },
+  "tsippora": {
+   "t": "The daughter of the priest of Midian, wife of Moses and mother of Gershom and Eliezer. On the way to Egypt, while God threatens Moses, she circumcises their son with a flint and saves him. She later rejoins her husband in the desert with her father Jethro.",
+   "ref": "Exod 2:21-22 ; 4:24-26 ; 18:2-6"
+  },
+  "esau": {
+   "t": "The elder son of Isaac and Rebecca, born red and hairy, a man of the field and a hunter. He sells his birthright to Jacob for a dish of lentils, then loses Isaac’s blessing, which Jacob receives. He is finally reconciled with him, settles on Mount Seir and becomes the father of Edom.",
+   "ref": "Gen 25:25-34 ; 27 ; 33 ; 36:8, 43"
+  },
+  "timna": {
+   "t": "Concubine of Eliphaz, son of Esau, to whom she bears Amalek. According to the Talmud (Sanhedrin 99b), she wished to join the family of Abraham but was rejected, and preferred to be a maidservant to Eliphaz rather than remain a stranger to that house.",
+   "ref": "Gen 36:12, 22 ; Sanhedrin 99b"
+  },
+  "amalek": {
+   "t": "The son of Eliphaz and Timna, ancestor of the Amalekites. They attack Israel at Rephidim, shortly after the exodus from Egypt, and the Torah commands not to forget what Amalek did.",
+   "ref": "Gen 36:12 ; Exod 17:8-16 ; Deut 25:17-19"
+  },
+  "jacob": {
+   "t": "The son of Isaac and Rebecca, born holding Esau’s heel, whence his name, he receives the birthright and then the paternal blessing, and flees to Laban. After wrestling with a man at the ford of the Jabbok, he is called Israel; he has twelve sons by four women. He goes down to Egypt at 130, dies at 147 and is buried at Machpelah.",
+   "ref": "Gen 25:26 ; 27-28 ; 32:25-29 ; 47:9, 28 ; 50:13"
+  },
+  "bilha": {
+   "t": "Rachel’s maidservant, whom she gives to Jacob. She is the mother of Dan and Naphtali. Reuben lies with her, for which Jacob will reproach him.",
+   "ref": "Gen 30:3-8 ; 35:22 ; 49:4"
+  },
+  "zilpa": {
+   "t": "Leah’s maidservant, whom she gives to Jacob. She is the mother of Gad and Asher.",
+   "ref": "Gen 30:9-13"
+  },
+  "ruben": {
+   "t": "The firstborn of Jacob and Leah. He tries to save Joseph from death, but later he lies with Bilhah, his father’s concubine, and Jacob tells him in his blessing: “Unstable as water, you have lost your preeminence.” He thus loses the prerogatives of the firstborn.",
+   "ref": "Gen 29:32 ; 35:22 ; 37:21-22 ; 49:3-4 ; 1 Chr 5:1"
+  },
+  "simeon": {
+   "t": "The second son of Jacob and Leah. With his brother Levi, he kills the men of Shechem to avenge Dinah, which Jacob condemns on his deathbed. Joseph keeps him hostage in Egypt when the brothers come to buy grain.",
+   "ref": "Gen 34:25-31 ; 42:24 ; 49:5-7"
+  },
+  "levi": {
+   "t": "The third son of Jacob and Leah. With Simeon, he avenges Dinah at Shechem, and Jacob foretells that he will be scattered in Israel; yet his tribe becomes the one that serves the Sanctuary, without a territory of its own. From him descend Moses, Aaron and Miriam.",
+   "ref": "Gen 34:25 ; 49:5-7 ; Num 18:20-24"
+  },
+  "juda": {
+   "t": "The fourth son of Jacob and Leah. He proposes selling Joseph, then, before Joseph in Egypt, offers himself as a slave in place of Benjamin. Jacob announces to him that “the sceptre shall not depart from Judah”; from him will descend David and the kings of Israel.",
+   "ref": "Gen 37:26-27 ; 38 ; 44:18-34 ; 49:8-12"
+  },
+  "tamar": {
+   "t": "Wife of Er, then of Onan, sons of Judah, who both die childless. Judah does not give her his son Shelah; she passes herself off as a prostitute and conceives by Judah himself, who acknowledges: “She is more righteous than I.” She is the mother of Perez and Zerah.",
+   "ref": "Gen 38"
+  },
+  "er": {
+   "t": "The firstborn of Judah and first husband of Tamar. He “displeased the Lord” and God puts him to death.",
+   "ref": "Gen 38:6-7"
+  },
+  "onan": {
+   "t": "The second son of Judah, who is to marry Tamar, the widow of his brother Er. He refuses to give offspring to his brother, which “displeased the Lord”, and God puts him to death in turn.",
+   "ref": "Gen 38:8-10"
+  },
+  "perets": {
+   "t": "The son of Judah and Tamar, born first although the hand of his brother Zerah had appeared before: the midwife exclaims “What a breach you have made”, whence his name. He is the ancestor of Boaz and David.",
+   "ref": "Gen 38:27-30 ; Ruth 4:12, 18-22"
+  },
+  "dan": {
+   "t": "The son of Jacob and Bilhah. Rachel says: “God has judged me”, whence his name, and Jacob announces that Dan “shall judge his people”. Samson will come from his tribe.",
+   "ref": "Gen 30:6 ; 49:16 ; Judg 13:2"
+  },
+  "naphtali": {
+   "t": "The son of Jacob and Bilhah. Rachel calls him so because she has waged “a struggle of God” against her sister. Jacob compares him to “a hind let loose” that brings “good tidings”.",
+   "ref": "Gen 30:8 ; 49:21"
+  },
+  "gad": {
+   "t": "The son of Jacob and Zilpah. Jacob announces that Gad “shall be raided by troops, but he shall raid at their heels”. His tribe will settle east of the Jordan.",
+   "ref": "Gen 30:11 ; 49:19 ; Num 32"
+  },
+  "acher": {
+   "t": "The son of Jacob and Zilpah. Leah says: “He is born for my happiness”, whence his name. Jacob announces that “his bread shall be rich” and that he “shall yield royal dainties”.",
+   "ref": "Gen 30:13 ; 49:20"
+  },
+  "issakhar": {
+   "t": "The fifth son of Leah and Jacob. Leah calls him so because God has “rewarded” her. Jacob compares him to “a strong-boned donkey”; according to tradition, Issachar devoted himself to study while his brother Zebulun engaged in trade (Rashi on Genesis 49:13).",
+   "ref": "Gen 30:18 ; 49:14-15"
+  },
+  "zebulon": {
+   "t": "The sixth son of Leah and Jacob. Jacob announces that he “shall dwell at the shore of the seas” and that his border “shall reach Sidon”. According to tradition, he supported Issachar by his trade, so as to share with him the reward of study (Rashi on Genesis 49:13).",
+   "ref": "Gen 30:20 ; 49:13"
+  },
+  "dina": {
+   "t": "The daughter of Jacob and Leah, the only daughter named among his children. Shechem, son of Hamor, takes her and violates her; her brothers Simeon and Levi then kill the men of the city.",
+   "ref": "Gen 30:21 ; 34"
+  },
+  "joseph": {
+   "t": "The first son of Jacob and Rachel, his father’s favorite, he is sold by his brothers as a slave into Egypt. Wrongly imprisoned, he interprets Pharaoh’s dreams, becomes viceroy and saves Egypt and his family from famine. He is reconciled with his brothers and dies at 110; Israel will carry his bones out at the exodus from Egypt.",
+   "ref": "Gen 37 ; 39-41 ; 45 ; 50:26 ; Exod 13:19"
+  },
+  "asenath": {
+   "t": "The daughter of Potiphera, priest of On, given to Joseph as a wife by Pharaoh. She is the mother of Manasseh and Ephraim. According to a Midrash (Pirkei de-Rabbi Eliezer), she was the daughter of Dinah and Shechem, taken into the house of Potiphera.",
+   "ref": "Gen 41:45, 50-52"
+  },
+  "manasse": {
+   "t": "The elder son of Joseph and Asenath. Joseph says he calls him so because “God has made me forget all my hardship”. Jacob adopts him with his brother as his own sons, but places Ephraim before him.",
+   "ref": "Gen 41:51 ; 48:5, 14-20"
+  },
+  "ephraim": {
+   "t": "The second son of Joseph and Asenath, so named because “God has made me fruitful in the land of my affliction”. Crossing his hands, Jacob places him before his elder brother Manasseh and says: “May God make you like Ephraim and Manasseh”; this is the formula with which boys are still blessed.",
+   "ref": "Gen 41:52 ; 48:13-20"
+  },
+  "benjamin": {
+   "t": "The last son of Jacob, born near Ephrath as his mother Rachel dies, who calls him Ben-Oni; his father calls him Benjamin. Joseph keeps him in Egypt by having his cup put in his sack, and Judah offers himself in his place. Jacob compares him to “a ravening wolf”.",
+   "ref": "Gen 35:16-19 ; 44 ; 49:27"
+  },
+  "kehat": {
+   "t": "The son of Levi and grandfather of Moses and Aaron. His descendants carry on their shoulders the most sacred objects of the Mishkan, such as the Ark and the table.",
+   "ref": "Gen 46:11 ; Num 4:4-15 ; 7:9"
+  },
+  "guerchon": {
+   "t": "The son of Levi. His descendants carry the curtains and veils of the Mishkan, under the direction of Ithamar.",
+   "ref": "Num 3:21-26 ; 4:24-28"
+  },
+  "merari": {
+   "t": "The son of Levi. His descendants carry the boards, bars and sockets of the Mishkan, under the direction of Ithamar.",
+   "ref": "Num 3:33-37 ; 4:29-33"
+  },
+  "yokheved": {
+   "t": "The daughter of Levi, born in Egypt, wife of Amram, her nephew, she is the mother of Miriam, Aaron and Moses. She hides her newborn for three months, then places him in a basket of bulrushes on the Nile. According to the Talmud (Sotah 11b), she is the midwife Shiphrah.",
+   "ref": "Exod 2:1-3 ; 6:20 ; Num 26:59"
+  },
+  "amram": {
+   "t": "Grandson of Levi, he marries his aunt Jochebed; they are the parents of Aaron, Moses and Miriam. He lives 137 years.",
+   "ref": "Exod 6:18-20"
+  },
+  "miriam": {
+   "t": "The elder sister of Moses and Aaron, she watches over her little brother on the Nile and offers Pharaoh’s daughter a nurse, their mother. A prophetess, she leads the women with their timbrels after the crossing of the sea. Struck with leprosy for speaking against Moses, she is shut out of the camp for seven days, then dies at Kadesh; according to the Talmud (Taanit 9a), the well that accompanied Israel is attributed to her.",
+   "ref": "Exod 2:4-8 ; 15:20-21 ; Num 12 ; 20:1"
+  },
+  "aaron": {
+   "t": "The elder brother of Moses by three years, he speaks to Pharaoh in his place and becomes the first High Priest. He is involved in the sin of the golden calf, but his staff blossoms and confirms the choice of his tribe for the priesthood. He dies at 123 on Mount Hor; according to the Mishnah (Avot 1:12), he loved peace and pursued it.",
+   "ref": "Exod 4:14-16 ; 7:7 ; 32 ; Num 17:23 ; 20:25-28 ; 33:39"
+  },
+  "elicheva": {
+   "t": "The daughter of Amminadab and sister of Nahshon, wife of Aaron. She is the mother of Nadab, Abihu, Eleazar and Ithamar.",
+   "ref": "Exod 6:23"
+  },
+  "nadav": {
+   "t": "The eldest son of Aaron, he goes up to Sinai with his father, his brother Abihu and seventy elders. Later, at the inauguration of the Mishkan, he and Abihu offer a strange fire before God and die. According to Rashi, two explanations are possible: they decided a point of law before their teacher Moses, or they were drunk.",
+   "ref": "Exod 24:1, 9-11 ; Lev 10:1-3 ; Rachi sur Lev 10:2"
+  },
+  "avihou": {
+   "t": "The second son of Aaron, who dies with his brother Nadab after offering a strange fire at the inauguration of the Mishkan. Aaron then remains silent.",
+   "ref": "Exod 24:1 ; Lev 10:1-3"
+  },
+  "elazar": {
+   "t": "The son of Aaron, he succeeds his father as High Priest, when Moses clothes him in the priestly garments on Mount Hor. He helps Moses and Joshua count the people and divide the Land among the tribes.",
+   "ref": "Num 20:25-28 ; 26:1-3 ; 34:17 ; Josh 14:1"
+  },
+  "itamar": {
+   "t": "The youngest son of Aaron, he directs the service of the sons of Gershon and Merari in transporting the Mishkan and oversees the accounting of the work of the Sanctuary. One of the two priestly families, including Ahimelech, descends from him; tradition also links the High Priest Eli to him.",
+   "ref": "Exod 38:21 ; Num 4:28, 33 ; 1 Chr 24:3"
+  },
+  "pinhas": {
+   "t": "The son of Eleazar and grandson of Aaron. At Baal Peor, he pierces an Israelite and the Midianite woman with whom he sinned, which puts an end to the plague; God grants him his “covenant of peace” and the priesthood for him and his descendants.",
+   "ref": "Num 25:7-13 ; 31:6"
+  },
+  "guerchom": {
+   "t": "The first son of Moses and Zipporah, born in Midian. Moses names him so, saying: “I have been a stranger in a foreign land.”",
+   "ref": "Exod 2:22 ; 18:3"
+  },
+  "eliezer": {
+   "t": "The second son of Moses and Zipporah, whom Moses names so, saying: “The God of my father came to my help and delivered me from the sword of Pharaoh.”",
+   "ref": "Exod 18:4"
+  },
+  "moise": {
+   "t": "Born in Egypt when Pharaoh orders the Hebrew boys thrown into the Nile, he is hidden and then taken in by Pharaoh’s daughter. He flees to Midian after striking an Egyptian, meets God there at the burning bush, then leads Israel out of Egypt and receives the Torah at Sinai. He dies at 120 on Mount Nebo, without entering the Promised Land; “no one knows his burial place” and no prophet like him has since arisen in Israel.",
+   "ref": "Exod 2-4 ; 12-20 ; Deut 34:5-10"
+  },
+  "korah_levi": {
+   "t": "Son of Izhar, grandson of Kohath. With Dathan, Abiram and two hundred and fifty leaders, he challenges the authority of Moses and Aaron; the earth opens and swallows him with his household. His sons do not perish.",
+   "ref": "Num 16 ; 26:11"
+  },
+  "eltsafan": {
+   "t": "Son of Uzziel, Aaron’s uncle, and head of the Kohathite family. With his brother Mishael, Moses asks him to carry the bodies of Nadab and Abihu out of the camp.",
+   "ref": "Lev 10:4 ; Num 3:30"
+  },
+  "nahchon": {
+   "t": "Son of Amminadab and brother-in-law of Aaron, head of the tribe of Judah in the desert. He is the first to present the great offering for the dedication of the altar. According to the Talmud (Sotah 37a), he is the first to enter the Sea of Reeds; he is the ancestor of David.",
+   "ref": "Exod 6:23 ; Num 1:7 ; 7:12 ; Ruth 4:20"
+  },
+  "hour": {
+   "t": "With Aaron he holds up Moses’ arms during the battle against Amalek; then, when Moses goes up to Sinai, he is left with Aaron to judge the people. According to the Talmud (Sotah 11b), he is the son of Miriam and Caleb. According to the Midrash cited by Rashi, he was killed for opposing the golden calf.",
+   "ref": "Exod 17:10-12 ; 24:14 ; Rachi sur Exod 32:5"
+  },
+  "betsalel": {
+   "t": "Grandson of Hur, of the tribe of Judah. God appoints him to build the Mishkan and gives him “the divine spirit, skill, understanding and knowledge”. He makes the Ark, the table, the candelabrum and the altar.",
+   "ref": "Exod 31:1-5 ; 35:30-36:1 ; 37"
+  },
+  "dathan": {
+   "t": "A descendant of Reuben, he joins Korah in challenging the authority of Moses, and refuses to come up when Moses calls him. The earth opens and swallows him with his family, like his brother Abiram.",
+   "ref": "Num 16:1-2, 12-14, 31-33"
+  },
+  "abiram": {
+   "t": "A descendant of Reuben, brother of Dathan, he joins Korah in challenging the authority of Moses. He is swallowed with his family when the earth opens beneath him.",
+   "ref": "Num 16:1-2, 12-14, 31-33"
+  },
+  "balak": {
+   "t": "King of Moab, he calls on Balaam to curse Israel, which he fears. Balaam blesses three times instead of cursing, and Balak sends him away.",
+   "ref": "Num 22-24"
+  },
+  "balaam": {
+   "t": "Son of Beor, a diviner from Pethor, whom Balak hires to curse Israel. Despite three attempts, he can only bless, and his words have remained in the liturgy (“How goodly are your tents, O Jacob”). The Israelites later kill him with the Midianites; according to the Mishnah (Avot 5:19), his disciples are the opposite of Abraham’s.",
+   "ref": "Num 22-24 ; 31:8 ; Avot 5:19"
+  },
+  "zelophehad": {
+   "t": "A descendant of Manasseh who died in the desert without sons. His five daughters claim and obtain their father’s inheritance, which establishes a law of succession. According to one opinion in the Talmud (Shabbat 96b), he is the man who gathered wood on Shabbat.",
+   "ref": "Num 26:33 ; 27:1-11 ; 36 ; Shabbat 96b"
+  },
+  "josue": {
+   "t": "Son of Nun, of the tribe of Ephraim, first called Hoshea; Moses calls him Joshua when he sends him to scout the land. He leads the battle against Amalek, is one of the two faithful spies, succeeds Moses, brings Israel across the Jordan, takes Jericho and divides the land. He dies at 110.",
+   "ref": "Exod 17:9-13 ; Num 13:16 ; 14:6-9 ; 27:18-23 ; Josh 24:29"
+  },
+  "calev": {
+   "t": "Son of Jephunneh, of the tribe of Judah, one of the twelve spies. With Joshua, he gives a favorable report on the land, and only these two of their generation will enter. At 85, he asks for Hebron and drives out the giants.",
+   "ref": "Num 13:30 ; 14:24 ; Josh 14:6-15"
+  },
+  "rahab": {
+   "t": "A prostitute of Jericho, she hides the two spies sent by Joshua and recognizes God’s action for Israel. Her family is spared when the city is taken. According to the Talmud (Megillah 14b), she converts and marries Joshua.",
+   "ref": "Josh 2 ; 6:22-25 ; Megillah 14b"
+  },
+  "achan": {
+   "t": "A descendant of Judah, he takes forbidden spoil at Jericho. Israel is beaten at Ai, and the drawing of lots singles him out; he is stoned with what he had stolen.",
+   "ref": "Josh 7"
+  },
+  "othniel": {
+   "t": "Son of Kenaz, younger brother of Caleb, he takes Kiriath-Sepher and receives Caleb’s daughter Achsah as a wife. The first judge of Israel, he delivers the people from King Cushan-Rishathaim, and the land has rest for forty years.",
+   "ref": "Judg 1:12-13 ; 3:7-11"
+  },
+  "eglon": {
+   "t": "King of Moab, he oppresses Israel for eighteen years. Ehud kills him by plunging a sword into his belly.",
+   "ref": "Judg 3:12-25"
+  },
+  "ehud": {
+   "t": "A left-handed Benjaminite, he brings the tribute to Eglon, king of Moab, and kills him with his hidden sword. He then gathers Israel to defeat Moab, and the land has peace for eighty years.",
+   "ref": "Judg 3:15-30"
+  },
+  "deborah": {
+   "t": "A prophetess, wife of Lappidoth, she judges Israel under a palm tree. She calls Barak to fight Sisera, commander of Jabin’s army, and sings with him after the victory.",
+   "ref": "Judg 4-5"
+  },
+  "barak": {
+   "t": "Son of Abinoam, from Kedesh in Naphtali. Deborah charges him to fight Sisera, and he will only go with her; he defeats Jabin’s army on Mount Tabor.",
+   "ref": "Judg 4:6-16 ; 5"
+  },
+  "sisera": {
+   "t": "Commander of the army of Jabin, king of Canaan, with nine hundred iron chariots. Defeated by Barak, he takes refuge with Heber the Kenite, where Jael kills him in his sleep.",
+   "ref": "Judg 4:2-21"
+  },
+  "jael": {
+   "t": "Wife of Heber the Kenite, she welcomes the fleeing Sisera, gives him drink, then kills him by driving a tent peg into his temple. The song of Deborah blesses her “above women”.",
+   "ref": "Judg 4:17-22 ; 5:24-27"
+  },
+  "gideon": {
+   "t": "Son of Joash the Abiezrite, of the tribe of Manasseh, he is threshing wheat in hiding when an angel comes to choose him. He destroys his father’s altar of Baal and, with three hundred men, defeats the army of Midian; he refuses kingship, saying: “The Lord shall rule over you.”",
+   "ref": "Judg 6-8"
+  },
+  "abimelech_gideon": {
+   "t": "Son of Gideon and a concubine from Shechem. He kills seventy of his brothers, becomes king of Shechem, then is killed at the siege of Thebez by a woman who drops a millstone on his head.",
+   "ref": "Judg 9"
+  },
+  "yotham_gideon": {
+   "t": "Gideon’s youngest son, the only one to escape the massacre. From Mount Gerizim he tells the fable of the trees seeking a king, a warning against Abimelech.",
+   "ref": "Judg 9:5, 7-21"
+  },
+  "jephte": {
+   "t": "A mighty warrior of Gilead, son of a prostitute, driven out by his half-brothers, then called back to fight the Ammonites. He makes a vow before the battle; on his return, his daughter is the first to come out to meet him, and he fulfills his vow. He judges Israel for six years.",
+   "ref": "Judg 11-12:7"
+  },
+  "manoah": {
+   "t": "Of the tribe of Dan, father of Samson. His wife, who was barren, is visited by an angel who announces a son who will be a nazirite; Manoah asks to see the angel in turn.",
+   "ref": "Judg 13"
+  },
+  "samson": {
+   "t": "A nazirite from his mother’s womb, gifted with extraordinary strength, he judges Israel twenty years against the Philistines. Betrayed by Delilah, he loses his hair, is blinded and taken to Gaza; he brings down the house of the god Dagon and dies with the Philistines.",
+   "ref": "Judg 13-16"
+  },
+  "elkana": {
+   "t": "An Ephraimite of Ramathaim, husband of Hannah and Peninnah, he goes up every year to Shiloh to offer a sacrifice. Father of Samuel.",
+   "ref": "1 Sam 1:1-8, 19-23"
+  },
+  "hannah": {
+   "t": "Wife of Elkanah, long barren and provoked by Peninnah, she prays silently at Shiloh; Eli at first takes her for a drunken woman. She promises to consecrate her son to God, gives birth to Samuel and entrusts him to Eli. According to the Talmud (Berachot 31a), her prayer is the model of silent prayer.",
+   "ref": "1 Sam 1-2 ; Berachot 31a"
+  },
+  "peninnah": {
+   "t": "The second wife of Elkanah, mother of several children, she provokes Hannah because of her barrenness.",
+   "ref": "1 Sam 1:2, 6-7"
+  },
+  "eli": {
+   "t": "Priest of Shiloh, he first takes Hannah for a drunken woman, then blesses her. He judges Israel forty years; his sons Hophni and Phinehas behave badly, and he rebukes them without stopping them. He dies at 98, on learning that the Ark has been taken.",
+   "ref": "1 Sam 1:9-17 ; 2:12-36 ; 4:18"
+  },
+  "hophni": {
+   "t": "Son of Eli, priest at Shiloh, who takes by force the part of the sacrifice destined for God. He dies with his brother Phinehas when the Philistines capture the Ark.",
+   "ref": "1 Sam 2:12-17 ; 4:11"
+  },
+  "phinees_eli": {
+   "t": "Son of Eli, priest at Shiloh. With his brother Hophni, he behaves badly with the sacrifices and dies the same day as he, when the Ark is taken.",
+   "ref": "1 Sam 2:12-17 ; 4:11"
+  },
+  "ichabod": {
+   "t": "Son of Phinehas, born when his mother learns of the capture of the Ark, the death of her husband and that of Eli; she calls him “Ichabod”, “the glory has departed from Israel”.",
+   "ref": "1 Sam 4:19-22"
+  },
+  "samuel": {
+   "t": "Son of Elkanah and Hannah, consecrated from childhood to the service of God at Shiloh. God calls him at night, and he becomes a prophet in Israel. He judges the people, gathers them at Mizpah against the Philistines, then anoints Saul and David.",
+   "ref": "1 Sam 1-3 ; 7 ; 10:1 ; 16:13"
+  },
+  "joel_samuel": {
+   "t": "Elder son of Samuel, appointed judge at Beersheba with his brother Abijah. The two sons turn aside from justice and take bribes, which leads the elders to ask for a king.",
+   "ref": "1 Sam 8:1-5"
+  },
+  "abiah_samuel": {
+   "t": "Second son of Samuel, appointed judge at Beersheba with his brother Joel. Like him, he takes bribes and perverts justice.",
+   "ref": "1 Sam 8:1-5"
+  },
+  "ahimelech": {
+   "t": "Priest of Nob, he gives David, fleeing Saul, the showbread and the sword of Goliath. Saul has him put to death with eighty-five priests, on the denunciation of Doeg the Edomite.",
+   "ref": "1 Sam 21:2-10 ; 22:9-19"
+  },
+  "abiathar": {
+   "t": "Son of Ahimelech, the only survivor of the massacre of Nob, he joins David and becomes his priest. He supports Adonijah against Solomon, who removes him and sends him to Anathoth, fulfilling the word spoken against the house of Eli.",
+   "ref": "1 Sam 22:20-23 ; 1 Kgs 2:26-27"
+  },
+  "elijah": {
+   "t": "A prophet from Gilead, he announces the drought to King Ahab, is fed by ravens, then revives the son of the widow of Zarephath. On Carmel, he confronts the prophets of Baal; at Horeb, God speaks to him in a “still small voice”. He goes up to heaven in a whirlwind, without dying; according to tradition, he will announce the redemption.",
+   "ref": "1 Kgs 17-19 ; 2 Kgs 2:11 ; Mal 3:23"
+  },
+  "elisha": {
+   "t": "Son of Shaphat, a ploughman of Abel-Meholah, Elijah chooses him as successor, and he receives “a double portion” of his spirit. He performs miracles, including the revival of the Shunammite’s son and the healing of Naaman, and has Jehu anointed king of Israel.",
+   "ref": "1 Kgs 19:16-21 ; 2 Kgs 2:9-15 ; 4-5 ; 9"
+  },
+  "naaman_aram": {
+   "t": "Commander of the army of Aram, struck with leprosy. On the advice of his wife’s Israelite maidservant, he goes to Elisha, who has him bathe seven times in the Jordan, and he is healed. He then acknowledges that “there is no God in all the earth but in Israel”.",
+   "ref": "2 Kgs 5"
+  },
+  "hazael": {
+   "t": "A servant of the king of Aram, he is sent to consult Elisha, who announces that he will be king. He kills Ben-Hadad, becomes king of Aram and oppresses Israel.",
+   "ref": "2 Kgs 8:7-15 ; 10:32-33"
+  },
+  "elimelech": {
+   "t": "A man of Ephrath, from Bethlehem, he leaves the town with his wife Naomi and his two sons for the land of Moab because of famine, and dies there. According to the Talmud (Bava Batra 91a), he was rich and should have stayed to help his people.",
+   "ref": "Ruth 1:1-3 ; Bava Batra 91a"
+  },
+  "naomi": {
+   "t": "Wife of Elimelech, widowed in Moab after the death of her husband and her two sons, she returns to Bethlehem with her daughter-in-law Ruth and says: “Call me not Naomi, call me Mara.” She guides Ruth toward Boaz and takes to her bosom Obed, the son born of their union.",
+   "ref": "Ruth 1:1-22 ; 3 ; 4:14-17"
+  },
+  "mahlon": {
+   "t": "Elder son of Elimelech and Naomi, he marries the Moabite Ruth and dies childless in Moab. Boaz redeems his inheritance and marries his widow to perpetuate his name.",
+   "ref": "Ruth 1:2-5 ; 4:9-10"
+  },
+  "orpah": {
+   "t": "A Moabite, wife of one of Naomi’s sons (Chilion, according to tradition). After her husband’s death, she kisses Naomi and returns to her people, while Ruth clings to her mother-in-law. According to the Talmud (Sotah 42b), Goliath is descended from her.",
+   "ref": "Ruth 1:4-15 ; Sotah 42b"
+  },
+  "ruth": {
+   "t": "A Moabite, wife of Mahlon, she follows Naomi to Bethlehem after her husband’s death, telling her: “Your people shall be my people, and your God my God.” She gleans in the field of Boaz, who marries her. She is the mother of Obed and the great-grandmother of David.",
+   "ref": "Ruth 1:16-17 ; 2-4"
+  },
+  "boaz": {
+   "t": "A rich landowner of Bethlehem, a relative of Elimelech. He lets Ruth glean in his field, protects her and, as redeemer, buys back Elimelech’s field and marries Ruth before the elders of the town. He is the great-grandfather of David.",
+   "ref": "Ruth 2-4"
+  },
+  "obed": {
+   "t": "Son of Boaz and Ruth, whom Naomi takes to her bosom and whom the neighbors name so. He is the father of Jesse and the grandfather of David.",
+   "ref": "Ruth 4:13-17, 21-22"
+  },
+  "jesse": {
+   "t": "A man of Ephrath, from Bethlehem, father of eight sons, of whom David is the youngest. Samuel comes to his house to anoint the future king there. Later, he sends David to take provisions to his brothers in Saul’s army.",
+   "ref": "1 Sam 16:1-13 ; 17:12-20"
+  },
+  "eliab": {
+   "t": "Eldest of Jesse’s sons. When Samuel comes to anoint the king, he thinks of him first, but God answers: “man looks on the outward appearance, but the Lord looks on the heart”. He flares up against David, the youngest, when the latter arrives at the camp facing Goliath.",
+   "ref": "1 Sam 16:6-7 ; 17:28"
+  },
+  "david": {
+   "t": "Youngest of Jesse’s sons, a shepherd of Bethlehem, anointed by Samuel. He kills the giant Goliath, enters Saul’s service, then flees his jealousy; king of Judah at Hebron, then of all Israel, he captures Jerusalem and makes it his capital. He sins with Bathsheba, repents, lives through the revolt of his son Absalom; the singer of Israel, he dies at 70.",
+   "ref": "1 Sam 16-17 ; 2 Sam 2-12 ; 15-18 ; 23:1 ; 1 Kgs 2:10-11"
+  },
+  "abishai": {
+   "t": "Son of Zeruiah, brother of Joab, a valiant leader of David’s army. He proposes to David to kill the sleeping Saul, which David refuses, and saves David from a Philistine giant.",
+   "ref": "1 Sam 26:6-12 ; 2 Sam 21:15-17"
+  },
+  "asahel": {
+   "t": "Son of Zeruiah, brother of Joab and Abishai, “as light of foot as a gazelle”. He pursues Abner after the battle of Gibeon, and Abner kills him.",
+   "ref": "2 Sam 2:18-23"
+  },
+  "joab": {
+   "t": "Son of Zeruiah, nephew of David and commander of his army, he takes Jerusalem. He kills Abner, Amasa and Absalom, despite David’s order to spare the last, and supports Adonijah against Solomon. Solomon has him executed by Benaiah, despite his refuge at the altar.",
+   "ref": "2 Sam 5:6-8 ; 3:27 ; 18:14 ; 20:10 ; 1 Kgs 2:28-34"
+  },
+  "amasa": {
+   "t": "Son of Abigail, sister of David, he commands Absalom’s army during the revolt, then David accepts him as army commander in place of Joab. Joab kills him while kissing him.",
+   "ref": "2 Sam 17:25 ; 19:14 ; 20:8-10"
+  },
+  "abigail_carmel": {
+   "t": "The intelligent and beautiful wife of Nabal, a rich inhabitant of Carmel. She appeases David, who is marching against her house, by bringing him provisions and warning him not to shed blood without cause. After Nabal’s death, she becomes David’s wife.",
+   "ref": "1 Sam 25"
+  },
+  "maaca": {
+   "t": "Daughter of Talmai, king of Geshur, wife of David, mother of Absalom and Tamar. After killing Amnon, Absalom flees to his grandfather in Geshur.",
+   "ref": "2 Sam 3:3 ; 13:37"
+  },
+  "bathsheba": {
+   "t": "Daughter of Eliam and wife of Uriah the Hittite. David takes her and has her husband killed; the prophet Nathan reproaches the king for this sin, and their first child dies. She becomes the mother of Solomon, and intercedes with David to secure the succession for him.",
+   "ref": "2 Sam 11-12 ; 1 Kgs 1:11-31"
+  },
+  "michal": {
+   "t": "Daughter of Saul, she loves David and is given to him as wife for the foreskins of Philistines, of which David brings two hundred. She saves him from Saul by letting him down through the window; Saul then gives her to another. Later, she despises David dancing before the Ark, and dies childless.",
+   "ref": "1 Sam 18:20-27 ; 19:11-17 ; 25:44 ; 2 Sam 3:13-16 ; 6:16-23"
+  },
+  "abishag": {
+   "t": "A young woman of Shunem chosen to keep the aged David warm. Adonijah asks to marry her after David’s death, and Solomon sees in it a threat to his throne.",
+   "ref": "1 Kgs 1:1-4 ; 2:13-25"
+  },
+  "amnon": {
+   "t": "Eldest son of David and Ahinoam. He rapes his half-sister Tamar, then drives her away. Absalom, her brother, has him killed at a sheep-shearing feast.",
+   "ref": "2 Sam 13"
+  },
+  "tamar_david": {
+   "t": "Daughter of David and Maacah, sister of Absalom. Her half-brother Amnon rapes her, then drives her away. She lives desolate in Absalom’s house.",
+   "ref": "2 Sam 13:1-20"
+  },
+  "absalom": {
+   "t": "Son of David and Maacah, of great beauty. He has his brother Amnon killed, flees and then is reconciled with David; later he raises Israel against him. He is defeated in the forest of Ephraim, where his hair catches in a tree, and Joab kills him; David weeps for him.",
+   "ref": "2 Sam 13-19"
+  },
+  "adonija": {
+   "t": "Son of David and Haggith, he proclaims himself king while David is old, with the support of Joab and Abiathar. Solomon, designated by David, at first spares him, then has him executed when he asks to marry Abishag.",
+   "ref": "1 Kgs 1-2:25"
+  },
+  "salomon": {
+   "t": "Son of David and Bathsheba, designated king by his father. At Gibeon, he asks God for a wise heart, and the judgment of the two women illustrates his wisdom. He builds the Temple in Jerusalem, but his many foreign wives lead him into idolatry; he reigns forty years.",
+   "ref": "1 Kgs 1-11"
+  },
+  "saul_roi": {
+   "t": "Son of Kish, of the tribe of Benjamin, taller than all the people, he is anointed by Samuel and becomes the first king of Israel. He wins victories, but disobeys the order to destroy Amalek, and Samuel announces that he will lose the kingship. Jealous of David, he pursues him and has the priests of Nob killed; he dies at Gilboa by falling on his sword.",
+   "ref": "1 Sam 9-15 ; 18-22 ; 31"
+  },
+  "rizpah": {
+   "t": "Concubine of Saul, mother of two of his sons, whom the Gibeonites hang to atone for Saul’s fault. She watches over their bodies for months, and David, moved, has the bones of Saul and his sons buried.",
+   "ref": "2 Sam 3:7 ; 21:8-14"
+  },
+  "abner": {
+   "t": "A relative of Saul and commander of his army. After Saul’s death, he has his son Ish-Bosheth proclaimed king, then quarrels with him and goes over to David. Joab kills him at Hebron to avenge Asahel, and David weeps for him.",
+   "ref": "1 Sam 14:50 ; 2 Sam 2-3"
+  },
+  "jonathan": {
+   "t": "Eldest son of Saul and friend of David, with whom he makes a covenant. He protects David against his father, at the cost of the latter’s anger, and recognizes in him the future king. He dies at Gilboa with Saul; David mourns him in an elegy.",
+   "ref": "1 Sam 14 ; 18:1-4 ; 20 ; 31:2 ; 2 Sam 1:17-27"
+  },
+  "mephibosheth": {
+   "t": "Son of Jonathan, lamed in both feet when his nurse drops him on hearing of Saul’s death. David, for Jonathan’s sake, brings him to his table and restores Saul’s lands to him.",
+   "ref": "2 Sam 4:4 ; 9"
+  },
+  "ishbosheth": {
+   "t": "Son of Saul, whom Abner has proclaimed king over Israel after Gilboa, while David reigns over Judah. He reigns two years, then two of his captains murder him in his sleep.",
+   "ref": "2 Sam 2:8-10 ; 4"
+  },
+  "nabal": {
+   "t": "A rich landowner of Carmel, husband of Abigail, “harsh and evil in his doings”. He scornfully refuses to reward David’s men, and dies about ten days later.",
+   "ref": "1 Sam 25:2-3, 10-11, 37-38"
+  },
+  "goliath": {
+   "t": "A Philistine warrior from Gath, six cubits and a span tall, who defies the army of Israel for forty days. David fells him with a stone from his sling, then cuts off his head with his own sword.",
+   "ref": "1 Sam 17"
+  },
+  "uriah": {
+   "t": "A Hittite, one of David’s mighty men and husband of Bathsheba. He refuses to go home while the Ark and the army are encamped. David, who wished to hide his sin, sends him to the front with a letter for Joab, and he is killed.",
+   "ref": "2 Sam 11 ; 23:39"
+  },
+  "hiram_tyr": {
+   "t": "King of Tyre, friend of David and then of Solomon. He sends David cedar wood and craftsmen for his palace, then to Solomon the wood and workers needed to build the Temple.",
+   "ref": "2 Sam 5:11 ; 1 Kgs 5:15-26"
+  },
+  "hiram_artisan": {
+   "t": "A craftsman of Tyre, son of a widow of the tribe of Naphtali, expert in bronze. Solomon brings him to make the two pillars, the great basin and the furnishings of the Temple.",
+   "ref": "1 Kgs 7:13-45"
+  },
+  "oholiab": {
+   "t": "A craftsman of the tribe of Dan, son of Ahisamach. God appoints him with Bezalel to build the Mishkan, and he teaches his art.",
+   "ref": "Exod 31:6 ; 35:34 ; 36:1"
+  },
+  "nathan_prophete": {
+   "t": "A prophet at David’s court. He announces that God will establish his house forever, but reproaches him with a parable for his sin with Bathsheba. He later helps Bathsheba obtain the throne for Solomon.",
+   "ref": "2 Sam 7 ; 12:1-15 ; 1 Kgs 1:11-45"
+  },
+  "benaiah": {
+   "t": "Son of Jehoiada, a brave fighter who struck down a lion in a pit, and head of the Cherethites and Pelethites, David’s guard. Solomon charges him with executing Adonijah, Joab and Shimei, and appoints him commander of the army.",
+   "ref": "2 Sam 8:18 ; 23:20-23 ; 1 Kgs 2:25-46"
+  },
+  "ahithophel": {
+   "t": "David’s counselor, whose advice was “like the word of God”. He joins Absalom’s revolt; his counsel is rejected in favor of Hushai’s contrary advice, and he hangs himself. According to the Talmud (Sanhedrin 69b), he is Bathsheba’s grandfather.",
+   "ref": "2 Sam 15:12 ; 16:23 ; 17:1-23 ; Sanhedrin 69b"
+  },
+  "hushai": {
+   "t": "Friend and counselor of David. When David flees from Absalom, he joins the prince, pretending to go over to him, and has Ahithophel’s advice rejected, which saves David.",
+   "ref": "2 Sam 15:32-37 ; 17:5-14"
+  },
+  "barzillai": {
+   "t": "A rich old man of Gilead, aged 80, who supplies David at Mahanaim during Absalom’s revolt. He declines to come and live at court and sends his son in his place; David commends him to Solomon on his deathbed.",
+   "ref": "2 Sam 17:27-29 ; 19:32-40 ; 1 Kgs 2:7"
+  },
+  "shimei_benjamin": {
+   "t": "A Benjaminite of Saul’s family, who curses and throws stones at David fleeing from Absalom. David forgives him on his return; Solomon forbids him to leave Jerusalem, and has him executed when he goes out to recover his slaves.",
+   "ref": "2 Sam 16:5-13 ; 19:17-24 ; 1 Kgs 2:36-46"
+  },
+  "agag": {
+   "t": "King of Amalek, whom Saul spares despite God’s order to destroy Amalek. Samuel executes him himself.",
+   "ref": "1 Sam 15:8-9, 32-33"
+  },
+  "rehoboam": {
+   "t": "Son of Solomon and Naamah the Ammonite. At Shechem, he rejects the advice of the elders and answers harshly the people who ask for a lighter burden; ten tribes then break away from him, and Jeroboam becomes king of Israel. He reigns seventeen years over Judah, and Pharaoh Shishak marches against Jerusalem in his time.",
+   "ref": "1 Kgs 12 ; 14:21-26"
+  },
+  "abijam": {
+   "t": "Son of Rehoboam, he reigns three years over Judah and follows his father’s sins. Chronicles attributes to him a speech to Jeroboam’s men, then a victory over them.",
+   "ref": "1 Kgs 15:1-8 ; 2 Chr 13"
+  },
+  "asa_roi": {
+   "t": "Son of Abijah, he reigns forty-one years over Judah and does what is right in the eyes of God. He drives the idols out of the land and removes his own grandmother from the position of queen mother. Threatened by Baasha, he allies himself with the king of Aram, paying with the treasures of the Temple.",
+   "ref": "1 Kgs 15:9-24"
+  },
+  "josaphat": {
+   "t": "Son of Asa, he reigns twenty-five years over Judah and follows his father’s way. He sends Levites to teach the Torah in the towns of Judah and appoints judges, but he allies himself with Ahab, king of Israel, through a marriage and a military campaign.",
+   "ref": "1 Kgs 22:41-51 ; 2 Chr 17 ; 19"
+  },
+  "joram_roi": {
+   "t": "Son of Jehoshaphat, he marries Athaliah, daughter of Ahab, and walks in the ways of the kings of Israel. According to Chronicles, he has his brothers killed; Edom revolts against him. He dies of a disease of the bowels after eight years of reign.",
+   "ref": "2 Kgs 8:16-24 ; 2 Chr 21"
+  },
+  "achazia": {
+   "t": "Son of Joram and Athaliah, he reigns one year over Judah. He follows the ways of the house of Ahab, and Jehu kills him during his uprising against that house.",
+   "ref": "2 Kgs 8:25-29 ; 9:27-28"
+  },
+  "athalie": {
+   "t": "Daughter of Ahab and Jezebel, wife of Joram. On the death of her son Ahaziah, she has the whole royal line of Judah exterminated, except Joash, whom his aunt hides in the Temple; she reigns six years. The priest Jehoiada has her killed.",
+   "ref": "2 Kgs 11"
+  },
+  "joas": {
+   "t": "Son of Ahaziah, hidden six years in the Temple, he is crowned at seven by the priest Jehoiada. He reigns forty years and has the Temple repaired. After Jehoiada’s death, he turns away from God, has the latter’s son, Zechariah, stoned, then his servants assassinate him.",
+   "ref": "2 Kgs 11-12 ; 2 Chr 24"
+  },
+  "amatsia": {
+   "t": "Son of Joash, he reigns twenty-nine years over Judah. He defeats Edom, then provokes Joash, king of Israel, who prevails and makes a breach in the wall of Jerusalem. A conspiracy forces him to flee to Lachish, where he is killed.",
+   "ref": "2 Kgs 14:1-20"
+  },
+  "azaria": {
+   "t": "Son of Amaziah, whom the text also calls Uzziah, he reigns fifty-two years over Judah and strengthens the kingdom. According to Chronicles, he wishes to burn incense in the Temple himself and is struck with leprosy; he lives apart and his son Jotham governs in his place. Isaiah receives his calling “in the year King Uzziah died”.",
+   "ref": "2 Kgs 15:1-7 ; 2 Chr 26 ; Isa 6:1"
+  },
+  "jotham_roi": {
+   "t": "Son of Uzziah, he reigns sixteen years over Judah and does what is right in the eyes of God. He builds the upper gate of the Temple.",
+   "ref": "2 Kgs 15:32-38 ; 2 Chr 27"
+  },
+  "achaz": {
+   "t": "Son of Jotham, he reigns sixteen years over Judah and gives himself up to idolatry, even passing his son through fire. Besieged by Aram and Israel, he appeals to the king of Assyria, despite Isaiah’s warning. He copies in Jerusalem an altar seen in Damascus.",
+   "ref": "2 Kgs 16 ; Isa 7"
+  },
+  "ezechias": {
+   "t": "Son of Ahaz, he reigns twenty-nine years over Judah. He removes the high places and breaks Moses’ bronze serpent; when Sennacherib besieges Jerusalem, he prays, and God destroys the Assyrian army. Struck with a grave illness, he is healed after Isaiah’s intervention.",
+   "ref": "2 Kgs 18-20 ; Isa 36-39"
+  },
+  "manasse_roi": {
+   "t": "Son of Hezekiah, he comes to the throne at twelve and reigns fifty-five years, the longest reign of Judah. He restores the high places, raises altars to the heavenly bodies in the Temple and sheds much innocent blood; according to Chronicles, he repents in Babylon. According to the Talmud (Yevamot 49b), he put Isaiah to death.",
+   "ref": "2 Kgs 21:1-18 ; 2 Chr 33:10-20 ; Yevamot 49b"
+  },
+  "amon_roi": {
+   "t": "Son of Manasseh, he reigns two years over Judah and follows his father’s idolatries. His servants kill him in his palace.",
+   "ref": "2 Kgs 21:19-26"
+  },
+  "josias": {
+   "t": "Son of Amon, king at eight, he reigns thirty-one years over Judah. A book of the Torah is found in the Temple; he has it read to the people, renews the covenant and removes the idols from the land. He is killed at Megiddo confronting Pharaoh Necho.",
+   "ref": "2 Kgs 22-23"
+  },
+  "shallum_josias": {
+   "t": "Son of Josiah, also called Jehoahaz, he is proclaimed king after his father’s death, but Pharaoh Necho deposes him after three months and takes him to Egypt, where he dies.",
+   "ref": "2 Kgs 23:30-34 ; Jer 22:10-12"
+  },
+  "jehoiakim": {
+   "t": "Son of Josiah, whom Pharaoh Necho places on the throne instead of his brother, he reigns eleven years over Judah. He first becomes a vassal of Nebuchadnezzar, then rebels; he has the scroll of Jeremiah’s prophecies burned.",
+   "ref": "2 Kgs 23:34-24:7 ; Jer 36"
+  },
+  "jeconiah": {
+   "t": "Son of Jehoiakim, he reigns three months over Judah. Nebuchadnezzar deports him to Babylon with the elite of the land; after thirty-seven years, Evil-Merodach frees him and has him eat at his table.",
+   "ref": "2 Kgs 24:8-17 ; 25:27-30"
+  },
+  "zedekiah": {
+   "t": "Son of Josiah, last king of Judah, whom Nebuchadnezzar installs in place of his nephew and who reigns eleven years. He revolts against Babylon and refuses to listen to Jeremiah; Jerusalem falls, his sons are killed before his eyes and his eyes are put out.",
+   "ref": "2 Kgs 24:17-25:7 ; Jer 37-39"
+  },
+  "jeroboam": {
+   "t": "Son of Nebat, of Ephraim, an officer of Solomon; the prophet Ahijah announces that he will reign over ten tribes. He flees to Egypt, then becomes king of Israel after the schism and reigns twenty-two years. He sets up golden calves at Bethel and Dan, and the text reproaches his successors for following “the sin of Jeroboam”.",
+   "ref": "1 Kgs 11:26-40 ; 12 ; 14:1-20"
+  },
+  "nadab_jer": {
+   "t": "Son of Jeroboam, he reigns two years over Israel and follows his father’s ways. Baasha kills him at the siege of Gibbethon and massacres the whole house of Jeroboam.",
+   "ref": "1 Kgs 15:25-30"
+  },
+  "baasha": {
+   "t": "Son of Ahijah, of the tribe of Issachar, he kills Nadab, becomes king of Israel and reigns twenty-four years. He makes war on Asa, king of Judah; God announces to him through Jehu son of Hanani that his house will share the fate of Jeroboam’s.",
+   "ref": "1 Kgs 15:27-16:7"
+  },
+  "elah_israel": {
+   "t": "Son of Baasha, he reigns two years over Israel. While he is getting drunk in the house of his steward, Zimri, commander of half the chariots, kills him.",
+   "ref": "1 Kgs 16:6-10"
+  },
+  "zimri": {
+   "t": "Commander of half the king’s chariots, he kills Elah, takes power and exterminates the house of Baasha. When the army proclaims Omri king, he sets fire to the palace and dies in it, after a reign of seven days.",
+   "ref": "1 Kgs 16:9-20"
+  },
+  "omri": {
+   "t": "Commander of the army, proclaimed king by the camp after the death of Elah, he reigns twelve years over Israel, six of them at Tirzah. He buys the hill of Samaria, builds the capital of the kingdom there and, according to the text, does worse than his predecessors.",
+   "ref": "1 Kgs 16:15-28"
+  },
+  "achab": {
+   "t": "Son of Omri, he reigns twenty-two years over Israel from Samaria. He marries Jezebel, daughter of the king of Sidon, favors the worship of Baal and confronts Elijah; he lets Naboth be killed to seize his vineyard. He dies at Ramoth-Gilead in battle, and the dogs lick his blood.",
+   "ref": "1 Kgs 16:29-22:40"
+  },
+  "ethbaal": {
+   "t": "King of the Sidonians, father of Jezebel, who marries Ahab, king of Israel.",
+   "ref": "1 Kgs 16:31"
+  },
+  "jezebel": {
+   "t": "Daughter of the king of Sidon and wife of Ahab, she brings the worship of Baal into Israel and kills the prophets of the Lord. She has Naboth condemned by false witnesses so that her husband may take his vineyard. Jehu has her thrown from the window, and the dogs devour her.",
+   "ref": "1 Kgs 16:31-33 ; 18:4 ; 21 ; 2 Kgs 9:30-37"
+  },
+  "achazia_israel": {
+   "t": "Son of Ahab and Jezebel, he reigns two years over Israel. He falls from an upper window and sends to consult Baal-Zebub, the god of Ekron; Elijah announces that he will not get up again.",
+   "ref": "1 Kgs 22:52-54 ; 2 Kgs 1"
+  },
+  "joram_israel": {
+   "t": "Son of Ahab, he reigns twelve years over Israel. He removes the pillar of Baal that his father had set up, but continues in the sin of Jeroboam; he makes war on Moab with Jehoshaphat. Jehu kills him near Jezreel.",
+   "ref": "2 Kgs 3 ; 9:14-26"
+  },
+  "jehu": {
+   "t": "Son of Nimshi, anointed king of Israel by a disciple of Elisha with the order to exterminate the house of Ahab. He kills Joram, Ahaziah of Judah and Jezebel, wipes out Ahab’s descendants and the priests of Baal. He reigns twenty-eight years, but remains attached to the golden calves.",
+   "ref": "2 Kgs 9-10"
+  },
+  "jehoachaz_israel": {
+   "t": "Son of Jehu, he reigns seventeen years over Israel. The kingdom is oppressed by Hazael, king of Aram; Jehoahaz prays, and God gives Israel a savior.",
+   "ref": "2 Kgs 13:1-9"
+  },
+  "joas_israel": {
+   "t": "Son of Jehoahaz, he reigns sixteen years over Israel. He weeps at the bedside of the dying Elisha, who has him strike the ground three times with arrows, a symbol of three victories over Aram. He also defeats Amaziah, king of Judah.",
+   "ref": "2 Kgs 13:10-25 ; 14:8-16"
+  },
+  "jeroboam_ii": {
+   "t": "Son of Joash, he reigns forty-one years over Israel, the longest reign of the northern kingdom. He restores the borders, from Lebo-Hamath to the sea of the Arabah, according to the word of Jonah son of Amittai. Amos and Hosea prophesy in his time.",
+   "ref": "2 Kgs 14:23-29 ; Hos 1:1 ; Amos 1:1"
+  },
+  "jehoiada": {
+   "t": "Priest under Athaliah and Joash. He hides the young Joash, organizes his proclamation by the guards and has Athaliah put to death; he renews the covenant between God, the king and the people. He dies at 130 and is buried in the City of David, among the kings.",
+   "ref": "2 Kgs 11-12 ; 2 Chr 23-24"
+  },
+  "melchisedek": {
+   "t": "King of Salem and priest of God Most High, he brings bread and wine to Abraham after his victory over the kings and blesses him; Abraham gives him a tithe of everything. The Psalms speak of a priesthood “after the order of Melchizedek”; according to the Talmud (Nedarim 32b), he is Shem.",
+   "ref": "Gen 14:18-20 ; Ps 110:4 ; Nedarim 32b"
+  },
+  "abimelech_gerar": {
+   "t": "King of Gerar, he takes Sarah for himself, believing her to be Abraham’s sister; God warns him in a dream, and he returns her with gifts. Later, he makes a covenant with Abraham at Beersheba, following a dispute over a well.",
+   "ref": "Gen 20 ; 21:22-34"
+  },
+  "ephron": {
+   "t": "A Hittite of Hebron, from whom Abraham wishes to buy a burial place for Sarah. He first offers to give it, then sets the price at four hundred shekels of silver, which Abraham pays.",
+   "ref": "Gen 23"
+  },
+  "eliezer_abraham": {
+   "t": "Abraham’s servant, a native of Damascus, whom Abraham for a time believes to be his heir. According to Rashi, it is he who is sent to seek a wife for Isaac; he prays for a sign and finds Rebecca.",
+   "ref": "Gen 15:2 ; 24 ; Rachi sur Gen 24:2"
+  },
+  "potiphar": {
+   "t": "An officer of Pharaoh and captain of the guard, he buys Joseph and entrusts him with his whole house. When his wife falsely accuses Joseph, he has him thrown into prison.",
+   "ref": "Gen 37:36 ; 39"
+  },
+  "tsadok": {
+   "t": "A priest of the house of Eleazar, faithful to David during Absalom’s revolt. With Nathan, he anoints Solomon king; Solomon makes him High Priest in place of Abiathar.",
+   "ref": "2 Sam 15:24-29 ; 1 Kgs 1:32-45 ; 2:35"
+  },
+  "jonah": {
+   "t": "Son of Amittai, whom God sends to Nineveh; he flees toward Tarshish, is thrown into the sea and swallowed by a great fish, from which he prays after three days. Nineveh repents at his preaching, and Jonah is angered by God’s mercy, which God teaches him through a gourd. His book is read at Mincha on Yom Kippur.",
+   "ref": "Jonah 1-4 ; 2 Kgs 14:25"
+  },
+  "hosea": {
+   "t": "A prophet in Israel under Jeroboam II, he receives God’s command to marry Gomer; the names of their children announce judgment and then forgiveness. He calls Israel to return to God: “Return, O Israel, to the Lord your God”. This text is read on Shabbat Shuvah.",
+   "ref": "Hos 1-3 ; 14:2-3"
+  },
+  "gomer_hosee": {
+   "t": "Daughter of Diblaim, wife of Hosea at God’s command, who presents her as “a wife of harlotry”. She gives Hosea three children, Jezreel, Lo-Ruhamah and Lo-Ammi.",
+   "ref": "Hos 1:2-9 ; 3"
+  },
+  "jezreel_hosee": {
+   "t": "First child of Hosea and Gomer. God commands that he be called Jezreel to announce the end of the house of Jehu; the name then becomes a sign of restoration: “God sows”.",
+   "ref": "Hos 1:3-5 ; 2:24-25"
+  },
+  "lo_ruhama": {
+   "t": "Daughter of Hosea and Gomer. Her name means “Not loved”, a sign that God will no longer show mercy to Israel; the promise of return will later turn it into “Loved”.",
+   "ref": "Hos 1:6-7 ; 2:3, 25"
+  },
+  "lo_ammi": {
+   "t": "Son of Hosea and Gomer. His name means “Not my people”, a sign of the break with Israel; the promise of return will later turn it into “My people”.",
+   "ref": "Hos 1:8-9 ; 2:1, 25"
+  },
+  "amoz": {
+   "t": "Father of Isaiah. According to the Talmud (Megillah 10b), he was the brother of King Amaziah.",
+   "ref": "Isa 1:1 ; Megillah 10b"
+  },
+  "isaiah": {
+   "t": "Son of Amoz, a prophet in Jerusalem under Uzziah, Jotham, Ahaz and Hezekiah. He receives his calling in the Temple on seeing the seraphim (“Holy, holy, holy”), announces to Ahaz the sign of Immanuel and encourages Hezekiah in the face of Sennacherib. The chapters of consolation (40-66), read after 9 Av, announce the return and the redemption.",
+   "ref": "Isa 1:1 ; 6-7 ; 36-39 ; 40-66"
+  },
+  "prophetesse_isaie": {
+   "t": "Wife of Isaiah, whom the text calls “the prophetess”; she conceives and gives birth to Maher-Shalal-Hash-Baz.",
+   "ref": "Isa 8:3"
+  },
+  "shear_jashub": {
+   "t": "Son of Isaiah, whose name means “a remnant shall return”. Isaiah takes him along to meet King Ahaz, as a sign.",
+   "ref": "Isa 7:3"
+  },
+  "maher_shalal": {
+   "t": "Son of Isaiah and the prophetess. His name means “the spoil speeds, the prey hastens”: before he can say “father” and “mother”, Damascus and Samaria will be plundered by Assyria.",
+   "ref": "Isa 8:1-4"
+  },
+  "jeremiah": {
+   "t": "Son of Hilkiah, of the family of priests of Anathoth, called by God as a prophet in his youth. He prophesies forty years, warns Judah of the fall of Jerusalem, is imprisoned and thrown into a cistern. He writes to the exiles in Babylon to seek the good of the city; according to the Talmud (Bava Batra 15a), he is the author of Lamentations.",
+   "ref": "Jer 1 ; 29 ; 37-38 ; Bava Batra 15a"
+  },
+  "ezekiel": {
+   "t": "A priest deported to Babylon with Jeconiah, he receives by the river Chebar the vision of the divine chariot (“Maaseh Merkavah”), read on Shavuot. God appoints him as watchman of Israel. He sees the valley of dry bones come back to life, then a future Temple.",
+   "ref": "Ezek 1-3 ; 37 ; 40-48"
+  },
+  "daniel_prophete": {
+   "t": "A young noble of Judah taken to Babylon, he refuses the king’s food, interprets Nebuchadnezzar’s dreams and stays faithful in the lions’ den. He also receives visions of the empires to come. In Jewish tradition, his book is placed among the Writings.",
+   "ref": "Dan 1-2 ; 6-7"
+  },
+  "amos": {
+   "t": "A shepherd and dresser of sycamore figs from Tekoa, in Judah, sent to prophesy in Israel under Jeroboam II, “two years before the earthquake”. He denounces social injustice; the priest Amaziah of Bethel drives him away.",
+   "ref": "Amos 1:1 ; 7:10-15"
+  },
+  "micah": {
+   "t": "A native of Moresheth, he prophesies under Jotham, Ahaz and Hezekiah. He announces the ruin of Jerusalem, and his oracle is later cited in defense of Jeremiah. He sums up what God asks: “to do justly, to love mercy and to walk humbly with your God”.",
+   "ref": "Mic 1:1 ; 3:12 ; 6:8 ; Jer 26:17-19"
+  },
+  "nahum": {
+   "t": "A native of Elkosh, he pronounces an oracle against Nineveh, the capital of Assyria, whose fall he announces.",
+   "ref": "Nah 1:1 ; 2-3"
+  },
+  "habakkuk": {
+   "t": "A prophet who questions God about the injustice reigning in Judah and about the choice of the Chaldeans to punish it. God answers him: “the righteous shall live by his faith”. His book ends with a prayer read on the second day of Shavuot.",
+   "ref": "Hab 1-3"
+  },
+  "zephaniah": {
+   "t": "A prophet under Josiah, son of Cushi, who announces the day of the Lord against Judah and the nations, then the restoration of a humble remnant.",
+   "ref": "Zeph 1:1 ; 3:12-20"
+  },
+  "haggai": {
+   "t": "A prophet of the return from Babylon. In the second year of Darius, he urges Zerubbabel and the High Priest Joshua to resume the rebuilding of the Temple, which had been abandoned.",
+   "ref": "Hag 1-2"
+  },
+  "zechariah": {
+   "t": "A prophet of the return from Babylon, a contemporary of Haggai, he receives eight night visions about the restoration of Jerusalem. He says to Zerubbabel: “Not by might, nor by power, but by My spirit”; this passage is read on the Shabbat of Chanukah.",
+   "ref": "Zech 1-8 ; 4:6"
+  },
+  "joel_prophete": {
+   "t": "Son of Pethuel, who prophesies starting from an invasion of locusts. He calls the people to fasting and repentance, then announces that God will pour out His spirit on all flesh.",
+   "ref": "Joel 1-3"
+  },
+  "mordechai": {
+   "t": "A Benjaminite of Susa, who brings up his orphaned cousin Esther. He reveals a plot against the king; later, he refuses to bow down to Haman, who then decides to exterminate the Jews. He persuades Esther to intervene and afterwards receives Haman’s rank.",
+   "ref": "Esth 2-3 ; 4:13-14 ; 8:2 ; 10:3"
+  },
+  "esther": {
+   "t": "A Jewish orphan, also called Hadassah, brought up by her cousin Mordecai, she is chosen queen in place of Vashti, without revealing her origin. She fasts and then comes before the king unsummoned, saying: “If I perish, I perish”. She denounces Haman, and the Jews obtain the right to defend themselves: this is Purim.",
+   "ref": "Esth 2 ; 4:16 ; 7-9"
+  },
+  "vashti": {
+   "t": "Queen of Persia, who refuses to appear before the guests of King Ahasuerus during his great banquet. She is deposed, and Esther takes her place.",
+   "ref": "Esth 1"
+  },
+  "ahasuerus": {
+   "t": "King of Persia who reigns from India to Cush over a hundred and twenty-seven provinces. After dismissing Vashti, he marries Esther; he grants Haman a decree against the Jews, then has him hanged when Esther reveals the plot.",
+   "ref": "Esth 1-2 ; 3:10-11 ; 7"
+  },
+  "haman": {
+   "t": "An Agagite, vizier of Ahasuerus, he demands that all bow down before him and, when Mordecai refuses, obtains from the king the extermination of the Jews, whose date he draws by lot, the “pur”. Esther unmasks him, and he is hanged on the gallows he had prepared for Mordecai.",
+   "ref": "Esth 3 ; 5-7"
+  },
+  "nehemiah": {
+   "t": "Cupbearer of the king of Persia at Susa. On hearing that the walls of Jerusalem are in ruins, he obtains leave to go there as governor of Judah. Despite the opposition of Sanballat and his allies, he rebuilds the walls in fifty-two days.",
+   "ref": "Neh 1-2 ; 4 ; 6:15"
+  },
+  "ezra": {
+   "t": "Priest and scribe, a descendant of Aaron, he goes up from Babylon to Jerusalem with a group of exiles. He reads the Torah before all the people on the festival of Rosh Hashanah, and acts to put an end to marriages with foreign women.",
+   "ref": "Ezra 7-10 ; Neh 8"
+  },
+  "zerubbabel": {
+   "t": "A descendant of David, governor of Judah after the exile. He leads the first return from Babylon, restores the altar and then lays the foundations of the Temple; Haggai and Zechariah encourage him.",
+   "ref": "Ezra 3-5 ; Hag 1-2 ; Zech 4"
+  },
+  "job": {
+   "t": "A man of Uz, “blameless and upright, fearing God and turning away from evil”. He loses his possessions, his children and his health; his friends maintain that he must have sinned, but he upholds his innocence, until God answers him out of the whirlwind and restores to him double his possessions. According to the Talmud (Bava Batra 15a), some say he never existed, others that he lived in the days of the patriarchs.",
+   "ref": "Job 1-2 ; 38-42 ; Bava Batra 15a"
+  },
+  "eliphaz_temanite": {
+   "t": "A friend of Job, whom the text calls the Temanite. He maintains that God punishes only the guilty and urges Job to acknowledge his fault; God reproaches him at the end for not having spoken of Him rightly.",
+   "ref": "Job 4-5 ; 15 ; 22 ; 42:7-9"
+  },
+  "bildad": {
+   "t": "A friend of Job, whom the text calls the Shuhite. He affirms that God does not pervert justice and invites Job to repent. God reproaches him at the end, like his friends, for not having spoken of Him rightly.",
+   "ref": "Job 8 ; 18 ; 25 ; 42:7-9"
+  },
+  "tsophar": {
+   "t": "A friend of Job, whom the text calls the Naamathite, who advises him to give up his iniquity, convinced that Job must have sinned. God reproaches him at the end, like his friends, for not having spoken of Him rightly.",
+   "ref": "Job 11 ; 20 ; 42:7-9"
+  },
+  "elihu_job": {
+   "t": "A young man of the family of Buz, he listens to the three friends, then speaks, angry with Job and his friends. He maintains that God teaches humankind through suffering. God addresses no reproach to him.",
+   "ref": "Job 32-37"
+  },
+  "jair_juge": {
+   "t": "A Gileadite, he judges Israel twenty-two years after Tola. His thirty sons ride thirty donkeys and own thirty towns, called “the villages of Jair”; he is buried at Kamon.",
+   "ref": "Judg 10:3-5"
+  },
+  "ada_esau": {
+   "t": "Wife of Esau, daughter of Elon the Hittite; Genesis 36 calls her Adah, and Genesis 26 Basemath. She is the mother of Eliphaz. These Canaanite marriages are “a bitterness of spirit” to Isaac and Rebecca.",
+   "ref": "Gen 26:34-35 ; 36:2-4"
+  },
+  "aholibama": {
+   "t": "Wife of Esau, daughter of Anah and granddaughter of Zibeon the Hivite; Genesis 26:34 calls her Judith, daughter of Beeri the Hittite. She is the mother of Jeush, Jalam and Korah.",
+   "ref": "Gen 26:34 ; 36:2, 5, 14"
+  },
+  "eliphaz": {
+   "t": "Eldest son of Esau and Adah, father of Teman, Omar, Zepho, Gatam and Kenaz, and of Amalek by his concubine Timna. According to a Midrash cited by Rashi, Esau sends him to kill Jacob, but he lets himself be swayed and takes only his goods.",
+   "ref": "Gen 36:4, 10-12 ; Rachi sur Gen 29:11"
+  },
+  "seir": {
+   "t": "The Horite, the eponymous ancestor who gives his name to the hill country of Seir, whose “first inhabitants” are his descendants. Organized in clans in the days of the patriarchs, they first ally themselves by marriage with Esau and his son Eliphaz. The sons of Esau nevertheless end up dispossessing the descendants of Seir and settling in their place.",
+   "ref": "Gen 14:6 ; 36:20-30 ; Deut 2:12, 22"
+  },
+  "ana_seir": {
+   "t": "Son of Seir, brother of Zibeon, and head of a Horite clan. According to Rashi, he should not be confused with Anah, son of Zibeon, who bears the same name.",
+   "ref": "Gen 36:20, 29 ; Rachi sur Gen 36:24"
+  },
+  "ana": {
+   "t": "Son of Zibeon, of the Horite family of Seir. He finds the yemim in the desert while pasturing his father’s donkeys; according to Rashi, these are mules, according to others, hot springs.",
+   "ref": "Gen 36:24 ; Rachi sur Gen 36:24"
+  },
+  "kedar": {
+   "t": "Second son of Ishmael, ancestor of a nomadic tribe of the desert. The Prophets and Psalms speak of the “tents of Kedar” and of its flocks.",
+   "ref": "Gen 25:13 ; Song 1:5 ; Isa 21:16-17 ; Ps 120:5"
+  },
+  "on": {
+   "t": "Son of Peleth, of the tribe of Reuben. He at first joins Korah, then is no longer mentioned in the account of the rebellion; according to the Talmud (Sanhedrin 109b), his wife saved him by keeping him in his tent.",
+   "ref": "Num 16:1 ; Sanhedrin 109b"
+  },
+  "saul": {
+   "t": "Son of Simeon and of a Canaanite woman, counted among the seventy souls of the house of Jacob. According to Rashi, his mother is Dinah, whom Simeon marries after the affair of Shechem.",
+   "ref": "Gen 46:10 ; Rachi sur Gen 46:10"
+  },
+  "hilkiah": {
+   "t": "High Priest under Josiah. During the restoration of the Temple, he finds the book of the Torah and gives it to the scribe Shaphan, which brings about the king’s great reform.",
+   "ref": "2 Kgs 22:3-13"
+  },
+  "seraiah": {
+   "t": "High Priest at the fall of Jerusalem. The captain of the Babylonian guard arrests him, and the king of Babylon has him put to death at Riblah.",
+   "ref": "2 Kgs 25:18-21"
+  },
+  "chela": {
+   "t": "Third son of Judah, born at Chezib. Judah does not give him in marriage to Tamar, for fear that he will die like his brothers, which leads to the episode of Judah and Tamar.",
+   "ref": "Gen 38:5, 11, 14, 26"
+  },
+  "zerah_juda": {
+   "t": "Twin son of Judah and Tamar. During the birth, he puts out his hand; the midwife ties a scarlet thread to it, but he draws it back, and his brother Perez is born first. He is the ancestor of Achan.",
+   "ref": "Gen 38:27-30 ; Josh 7:1"
+  },
+  "houchim": {
+   "t": "Son of Dan, the only son named in Genesis 46. According to the Talmud (Sotah 13a), he was deaf, and it is he who kills Esau during Jacob’s burial.",
+   "ref": "Gen 46:23 ; Sotah 13a"
+  },
+  "serah": {
+   "t": "Daughter of Asher, the only daughter named with her brothers among Asher’s descendants in Egypt. According to the Midrash, it is she who announces to Jacob, in song, that Joseph is alive.",
+   "ref": "Gen 46:17 ; Num 26:46"
+  },
+  "beria_ephraim": {
+   "t": "Son of Ephraim, born after sons of Ephraim were killed by the people of Gath, who came to raid their herds. Ephraim, in mourning, names him Beriah, “because evil had come upon his house”.",
+   "ref": "1 Chr 7:20-23"
+  },
+  "ezer_eph": {
+   "t": "Son of Ephraim, killed with his brother Elead by the people of Gath, when they go down to raid their herds. Ephraim mourns many days.",
+   "ref": "1 Chr 7:21-22"
+  },
+  "elead_eph": {
+   "t": "Son of Ephraim, killed with his brother Ezer by the people of Gath, when they go down to raid their herds. Ephraim mourns many days.",
+   "ref": "1 Chr 7:21-22"
+  },
+  "machir": {
+   "t": "Firstborn of Manasseh, father of Gilead. A warrior, he receives as his share the land of Gilead and Bashan, east of the Jordan.",
+   "ref": "Num 32:39-40 ; Josh 17:1"
+  },
+  "yoash_gideon": {
+   "t": "Father of Gideon, of the family of Abiezer at Ophrah. When his neighbors want to kill his son for having destroyed the altar of Baal, he answers them: “If Baal is a god, let him plead his own cause”.",
+   "ref": "Judg 6:11, 25-32"
+  },
+  "heber_kenite": {
+   "t": "A Kenite, descendant of Moses’ father-in-law, who has separated from his tribe and pitches his tent near Kedesh. He is at peace with Jabin, king of Hazor; it is his wife Jael who receives and kills Sisera.",
+   "ref": "Judg 4:11, 17-21"
+  },
+  "jabin": {
+   "t": "A Canaanite king who reigns at Hazor, he harshly oppresses Israel for twenty years with nine hundred iron chariots, under the command of his general Sisera. After Barak’s victory, the hand of Israel weighs heavily on him until his destruction.",
+   "ref": "Judg 4:2-3, 23-24"
+  },
+  "kish": {
+   "t": "A Benjaminite, father of Saul. His she-donkeys stray, and he sends his son to look for them; that is how Saul meets Samuel.",
+   "ref": "1 Sam 9:1-3"
+  },
+  "merab": {
+   "t": "Eldest daughter of Saul. He promises her to David, then gives her to Adriel of Meholah.",
+   "ref": "1 Sam 18:17-19"
+  },
+  "ibzan": {
+   "t": "A judge from Bethlehem, he governs Israel seven years. He has thirty sons and thirty daughters, marries the daughters outside and brings in thirty daughters-in-law. According to the Talmud (Bava Batra 91a), he is Boaz.",
+   "ref": "Judg 12:8-10 ; Bava Batra 91a"
+  },
+  "abdon": {
+   "t": "Son of Hillel, from Pirathon in Ephraim, judge of Israel eight years. His forty sons and thirty grandsons ride seventy donkeys.",
+   "ref": "Judg 12:13-15"
+  },
+  "tola_juge": {
+   "t": "Son of Puah, son of Dodo, of the tribe of Issachar. He judges Israel twenty-three years after Abimelech, from Shamir, in the hill country of Ephraim, where he is buried.",
+   "ref": "Judg 10:1-2"
+  },
+  "elon_juge": {
+   "t": "A Zebulunite, judge of Israel ten years. He is buried at Aijalon, in the territory of Zebulun.",
+   "ref": "Judg 12:11-12"
+  },
+  "mahlah": {
+   "t": "First named of the five daughters of Zelophehad, of the tribe of Manasseh, who had no sons. With her sisters, she comes before Moses, Eleazar and the leaders to claim an inheritance, and obtains it. She marries a son of her uncle, so that the inheritance remains in the tribe.",
+   "ref": "Num 26:33 ; 27:1-8 ; 36:10-11 ; Josh 17:3-4"
+  },
+  "noa": {
+   "t": "Second of the five daughters of Zelophehad, of the tribe of Manasseh, who had no sons. With her sisters, she comes before Moses, Eleazar and the leaders to claim an inheritance, and obtains it. She marries a son of her uncle, so that the inheritance remains in the tribe.",
+   "ref": "Num 26:33 ; 27:1-8 ; 36:10-11 ; Josh 17:3-4"
+  },
+  "hoglah": {
+   "t": "Third of the five daughters of Zelophehad, of the tribe of Manasseh, who had no sons. With her sisters, she comes before Moses, Eleazar and the leaders to claim an inheritance, and obtains it. She marries a son of her uncle, so that the inheritance remains in the tribe.",
+   "ref": "Num 26:33 ; 27:1-8 ; 36:10-11 ; Josh 17:3-4"
+  },
+  "milcah_zel": {
+   "t": "Fourth of the five daughters of Zelophehad, of the tribe of Manasseh, who had no sons. With her sisters, she comes before Moses, Eleazar and the leaders to claim an inheritance, and obtains it. She marries a son of her uncle, so that the inheritance remains in the tribe.",
+   "ref": "Num 26:33 ; 27:1-8 ; 36:10-11 ; Josh 17:3-4"
+  },
+  "tirtsa": {
+   "t": "Last named of the five daughters of Zelophehad, of the tribe of Manasseh, who had no sons. With her sisters, she comes before Moses, Eleazar and the leaders to claim an inheritance, and obtains it. She marries a son of her uncle, so that the inheritance remains in the tribe.",
+   "ref": "Num 26:33 ; 27:1-8 ; 36:10-11 ; Josh 17:3-4"
+  },
+  "abinadab": {
+   "t": "Second son of Jesse. Samuel has him pass before him without choosing him as king, and he follows Saul to war against the Philistines with his elder brothers.",
+   "ref": "1 Sam 16:8 ; 17:13"
+  },
+  "shamma": {
+   "t": "Third son of Jesse. Samuel has him pass before him without choosing him as king, and he follows Saul to war against the Philistines with his elder brothers.",
+   "ref": "1 Sam 16:9 ; 17:13"
+  },
+  "tserouya": {
+   "t": "Sister of David, mother of Joab, Abishai and Asahel. David complains that her sons, the sons of Zeruiah, are stronger than he and too hard to restrain.",
+   "ref": "1 Chr 2:16 ; 2 Sam 3:39 ; 16:10"
+  },
+  "achinoam": {
+   "t": "A woman of Jezreel, wife of David and mother of Amnon, his eldest. The Amalekites carry her off at Ziklag, and David brings her back.",
+   "ref": "1 Sam 25:43 ; 30:5, 18 ; 2 Sam 3:2"
+  },
+  "naama_ammonite": {
+   "t": "An Ammonite, wife of Solomon, mother of Rehoboam, who succeeds him on the throne of Judah.",
+   "ref": "1 Kgs 14:21"
+  },
+  "kilion": {
+   "t": "Younger son of Elimelech and Naomi, he dies childless in Moab. Boaz acquires the inheritance of Chilion and Mahlon along with Ruth.",
+   "ref": "Ruth 1:2-5 ; 4:9-10"
+  },
+  "haemori": {
+   "t": "One of the peoples descended from Canaan, settled in the hill country. God tells Abraham that the iniquity of the Amorites is not yet complete; later, Israel defeats their kings Sihon and Og, east of the Jordan.",
+   "ref": "Gen 15:16 ; Num 21:21-35"
+  },
+  "hahivi": {
+   "t": "One of the peoples descended from Canaan. Shechem, who violates Dinah, is “son of Hamor the Hivite”; the Gibeonites, who deceive Joshua to obtain a covenant, are also Hivites.",
+   "ref": "Gen 34:2 ; Josh 9:7 ; 11:19"
+  }
+ }
+}

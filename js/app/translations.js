@@ -146,6 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('tsaraat', TsaraatData, ['fr', 'q', 'action', 't', 'short', 'text', 'todo', 'subject', 'later', 'lead', 'note', 'skinNote', 'title', 'lines']);
         translateCites(TsaraatData, ['ref']);
     }
+    // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
+    if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
         translateGameData('food', FoodLawsData, ['fr', 'text', 'title', 'hint', 'label', 'terre', 'eau', 'rampant', 'insecte', 'pur', 'impur', 'both', 'hoof', 'cud', 'none', 'note', 'short', 'plantes', 'tissus', 'animaux', 'viande', 'sources', 'excl', 'domestique', 'bovides', 'antilopes', 'caprins', 'cervides', 'giraffides', 'autre', 'courant', 'communautes', 'litigieux', 'sauvage', 'refuse', 'ref', 'lat']);
         translateCites(FoodLawsData, ['ref']);

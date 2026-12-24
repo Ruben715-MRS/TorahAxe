@@ -636,7 +636,9 @@ function genFamilySection(title, count) {
 // Les notices, lues une seule fois (data/genealogie-bios.json).
 let genBiosPromise = null;
 function genLoadBios() {
-    if (!genBiosPromise) genBiosPromise = fetch('data/genealogie-bios.json').then(r => r.json()).catch(() => { genBiosPromise = null; return null; });
+    // Dans une autre langue, les notices traduites (data/<langue>/genealogie-bios.json) ; à défaut, les françaises ne s'affichent pas à leur place.
+    if (!genBiosPromise) genBiosPromise = (UI_LANG === LanguageCore.BASE ? fetch('data/genealogie-bios.json').then(r => r.json()) : translationFetch('genealogie-bios.json'))
+        .catch(() => null).then(d => { if (!d) genBiosPromise = null; return d; });
     return genBiosPromise;
 }
 
