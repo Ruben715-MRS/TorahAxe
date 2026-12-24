@@ -154,6 +154,11 @@ document.addEventListener('DOMContentLoaded', () => {
         translateGameData('kevarim', [].concat(KevarimCore.COUNTRIES, KevarimCore.SEAS), ['name']);
         for (const k of Object.keys(KevarimCore.PRECISIONS)) KevarimCore.PRECISIONS[k] = translationGame('kevarim', KevarimCore.PRECISIONS[k]);
     }
+    if (typeof BiblicalMapsCore !== 'undefined') {
+        const maps = [BiblicalMapsCore.MAPS, BiblicalMapsCore.PLACES, BiblicalMapsCore.HYDRO];
+        translateGameData('bible_maps', maps, ['name', 'summary', 'label', 'text', 'note', 'n', 'title', 't']);
+        translateCites(maps, ['ref']);
+    }
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {
