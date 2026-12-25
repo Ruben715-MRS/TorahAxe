@@ -168,3 +168,18 @@ test('upcoming : hors cycle, le prochain départ (1er Nissan, puis 1er Tishri)',
     assert.strictEqual(m.start, heb(5788, 'Tishri', 1));
     assert.strictEqual(C.upcoming(NaN, plan, cal), null);
 });
+
+test('la version anglaise suit la française : mêmes règles, seifim, paragraphes et jours', () => {
+    const en = id => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'en', 'chemirat', id + '.json'), 'utf8'));
+    const shape = seifim => seifim.map(s => [].concat(s).length);
+    Object.keys(plan.klalim).forEach(id => {
+        const fr = read('fr/' + id + '.json');
+        const tr = en(id);
+        assert.ok(tr.intro && tr.intro.trim(), id);
+        assert.deepStrictEqual(shape(tr.seifim), shape(fr.seifim), id);
+        tr.seifim.forEach((s, i) => assert.ok([].concat(s).every(p => p.trim()), id + ' § ' + (i + 1)));
+        assert.deepStrictEqual(Object.keys(tr.jours), Object.keys(fr.jours), id);
+        Object.values(tr.jours).forEach(j => assert.ok(j.titre.trim() && j.retenir.trim(), id));
+        assert.ok(!/[א-ת]/.test(JSON.stringify(tr)) && !('relire' in tr), id);
+    });
+});
