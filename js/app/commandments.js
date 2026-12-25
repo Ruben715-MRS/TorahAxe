@@ -41,7 +41,7 @@ function cmdTractate(src) {
     if (UI_LANG === LanguageCore.BASE) return src;
     const map = ((uiPack() || {}).lists || {}).tractates || {};
     return src.replace(/^(Michna )?(.+?)( \d.*)$/, (all, michna, name, rest) =>
-        (michna ? 'Mishnah ' : '') + (map[name] || translationRef(name + rest).slice(0, -rest.length)) + rest);
+        (michna ? (UI_SOURCES ? 'משנה ' : 'Mishnah ') : '') + (map[name] || translationRef(name + rest).slice(0, -rest.length)) + rest);
 }
 
 // Un texte en lettres hébraïques : lu de droite à gauche, avec la langue déclarée pour les lecteurs d'écran.
@@ -277,6 +277,10 @@ function render613(body, set) {
     count.setAttribute('role', 'status');
     intro.append(kinds, lead, theme, sanction, search, count, sanctionLegend());
     body.appendChild(intro);
+
+    // Une langue dont les énoncés viennent d'un texte sous licence (lists.mitsvotCredit) le cite ici.
+    const credit = ((uiPack() || {}).lists || {}).mitsvotCredit;
+    if (UI_LANG !== LanguageCore.BASE && credit) intro.appendChild(Object.assign(document.createElement('p'), { className: 'tool-small', textContent: credit }));
 
     const host = document.createElement('div');
     host.id = 'tool-commandments-613';

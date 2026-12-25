@@ -276,7 +276,7 @@ function translateGlossary() {
 // « Genèse 1:7 » avec le nom du livre dans la langue choisie ; la référence française reste celle des données (liens).
 function translationRef(ref) {
     const names = (uiPack() || {}).names || {};
-    return UI_LANG === LanguageCore.BASE ? ref : ref.replace(/^(.+?)(\s+\d+(?::\d+)?)$/, (all, book, place) => (names[book] || book) + place);
+    return UI_LANG === LanguageCore.BASE ? ref : ref.replace(/^(.+?)(\s+\d+(?::\d+)?(?:[-–,]\d+(?::\d+)?)*)$/, (all, book, place) => (names[book] || book) + place);
 }
 // La nature d'un mot (« nom f. ») dans la langue choisie : section `pos` de ui/<langue>.js. Les données restent en français (les jeux les lisent).
 function translationPos(pos) {

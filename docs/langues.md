@@ -106,7 +106,7 @@ Commencé le 25 décembre 2026, pour les hébréophones ; fermé au public (`rea
 
 Outils d'Explorer traduits (25/12/2026) : calendrier hébraïque et fêtes, dates et siècles, périodes, cartes historiques et bibliques, pays, chronologie, généalogie, sages, tombeaux. Les noms y sont en hébreu (`UI_SOURCES`, js/i18n.js). Restent en français les **données** de la frise, des périodes, des cartes, des fiches et du « sage à découvrir ».
 
-Outils d'Étude traduits (25/12/2026) : mesures, Temple, offrandes, Torah, cacherout, statuts, tsaraat, mitsvot et principes (avec le calculateur de hallah). Restent en français leurs **données** : les 613 mitsvot (`js/commandments613Data.js`) et la liste des parties du plan du Temple.
+Outils d'Étude traduits (25/12/2026) : mesures, Temple, offrandes, Torah, cacherout, statuts, tsaraat, mitsvot et principes (avec le calculateur de hallah). Les 613 mitsvot sont traduites dans `ui/he.js` (`lists.mitsvot*`, `lists.tractates`) : les énoncés sont ceux du Rambam en tête du Michné Torah (Wikisource via Sefaria, CC-BY-SA, cité à l'écran par `lists.mitsvotCredit`), les « en bref » et les notes sont traduits du français. Reste en français la liste des parties du plan du Temple (données).
 
 ## Écran de lancement d'iOS
 
