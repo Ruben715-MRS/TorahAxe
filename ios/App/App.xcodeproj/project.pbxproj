@@ -7,30 +7,37 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A4C001000000000000000001 /* PrayerActivityAttributes.swift in App Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000001 /* PrayerActivityAttributes.swift */; };
-		A4C001000000000000000002 /* PrayerActivityAttributes.swift in Widget Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000001 /* PrayerActivityAttributes.swift */; };
-		A4C001000000000000000003 /* PrayerActivityCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000002 /* PrayerActivityCoordinator.swift */; };
-		A4C001000000000000000004 /* PrayerActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000003 /* PrayerActivityWidget.swift */; };
-		A4C001000000000000000005 /* CalendarIcons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000004 /* CalendarIcons.xcassets */; };
+		07B73836975A5BF2962F3C2A /* ShabbatWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C073B0390D25DBE5070AD0 /* ShabbatWidget.swift */; };
+		0FD8EFF9CAAFE5C098C33CAE /* ZmanimWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */; };
+		1621BFC4551E3A6657B4F81A /* DatesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80281B96C3C33FEF14254D6 /* DatesWidget.swift */; };
+		241ECE5E5A155A614B0011BE /* TorahAxeWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7698D6DC5C002E9FE32F0C93 /* TorahAxeWidgetsBundle.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */; };
+		3C561F10F1D6E52E14EC5167 /* OmerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 979AFC5E9941F503BF596125 /* OmerWidget.swift */; };
+		3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */; };
+		41AA70DF1E88B3875EBA7090 /* TefilaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
 		504EC30D1FED79650016851F /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30B1FED79650016851F /* Main.storyboard */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
-		A4C004000000000000000002 /* LaunchScreenFr.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A4C004000000000000000001 /* LaunchScreenFr.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
-		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
-		241ECE5E5A155A614B0011BE /* TorahAxeWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7698D6DC5C002E9FE32F0C93 /* TorahAxeWidgetsBundle.swift */; };
-		E7ED5242E3CD9B3578329FAD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF54ECD0F39FD8E9EBAE1B9 /* Theme.swift */; };
-		C3B8DBE64F094E26941C1F6B /* TodayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CED096FC8E76C494B15B91B /* TodayData.swift */; };
-		E13FD5BE3D04273EF16E41B1 /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5392073D3273E3942285E66 /* TodayWidget.swift */; };
-		41AA70DF1E88B3875EBA7090 /* TefilaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */; };
+		5A1C2E0D7B3F4A6980D1E2F3 /* QuoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */; };
+		66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */; };
+		844F44F2478BA2F355CF293C /* TorahAxeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A8DD99332D7C6E731DF26CE5 /* TorahAxeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		85005DD28B011BE86570DD35 /* NextZmanWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A3D4E36DCD7FADDA645741 /* NextZmanWidget.swift */; };
+		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
+		A2F81B99DC9D56A45F820B95 /* StudyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */; };
+		A4C001000000000000000001 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000001 /* PrayerActivityAttributes.swift */; };
+		A4C001000000000000000002 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000001 /* PrayerActivityAttributes.swift */; };
+		A4C001000000000000000003 /* PrayerActivityCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000002 /* PrayerActivityCoordinator.swift */; };
+		A4C001000000000000000004 /* PrayerActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000003 /* PrayerActivityWidget.swift */; };
+		A4C001000000000000000005 /* CalendarIcons.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A4C002000000000000000004 /* CalendarIcons.xcassets */; };
+		A4C004000000000000000002 /* LaunchScreenFr.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A4C004000000000000000001 /* LaunchScreenFr.storyboard */; };
 		BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8179D18D201F2AB6534139 /* MainViewController.swift */; };
-		3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */; };
 		C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */; };
+		C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */; };
 		C0A55B13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */; };
 		C0A55B15D0E1F2A3B4C5D6E7 /* reveil.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */; };
 		C0A55B20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav */; };
@@ -49,17 +56,10 @@
 		C0A55B2DD0E1F2A3B4C5D6E7 /* reveil_lekha.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F2DD0E1F2A3B4C5D6E7 /* reveil_lekha.wav */; };
 		C0A55B2ED0E1F2A3B4C5D6E7 /* reveil_yigdal2.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F2ED0E1F2A3B4C5D6E7 /* reveil_yigdal2.wav */; };
 		C0A55B2FD0E1F2A3B4C5D6E7 /* reveil_baryohai.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F2FD0E1F2A3B4C5D6E7 /* reveil_baryohai.wav */; };
-		C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */; };
-		844F44F2478BA2F355CF293C /* TorahAxeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A8DD99332D7C6E731DF26CE5 /* TorahAxeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		0FD8EFF9CAAFE5C098C33CAE /* ZmanimWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */; };
-		07B73836975A5BF2962F3C2A /* ShabbatWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C073B0390D25DBE5070AD0 /* ShabbatWidget.swift */; };
-		A2F81B99DC9D56A45F820B95 /* StudyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */; };
+		C3B8DBE64F094E26941C1F6B /* TodayData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CED096FC8E76C494B15B91B /* TodayData.swift */; };
+		E13FD5BE3D04273EF16E41B1 /* TodayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5392073D3273E3942285E66 /* TodayWidget.swift */; };
 		E57FC0921D521FFD7A279A64 /* Lot3Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14C382CBF55626F82E5B0571 /* Lot3Sample.swift */; };
-		3C561F10F1D6E52E14EC5167 /* OmerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 979AFC5E9941F503BF596125 /* OmerWidget.swift */; };
-		5A1C2E0D7B3F4A6980D1E2F3 /* QuoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */; };
-		1621BFC4551E3A6657B4F81A /* DatesWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80281B96C3C33FEF14254D6 /* DatesWidget.swift */; };
-		66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */; };
-		3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */; };
+		E7ED5242E3CD9B3578329FAD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FF54ECD0F39FD8E9EBAE1B9 /* Theme.swift */; };
 		A4C0030000000000000000F1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A4C0030000000000000000F0 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
@@ -88,34 +88,36 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		A4C002000000000000000001 /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
-		A4C002000000000000000002 /* PrayerActivityCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityCoordinator.swift; sourceTree = "<group>"; };
-		A4C002000000000000000003 /* PrayerActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityWidget.swift; sourceTree = "<group>"; };
-		A4C002000000000000000004 /* CalendarIcons.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = CalendarIcons.xcassets; sourceTree = "<group>"; };
+		06C073B0390D25DBE5070AD0 /* ShabbatWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShabbatWidget.swift; sourceTree = "<group>"; };
+		14C382CBF55626F82E5B0571 /* Lot3Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lot3Sample.swift; sourceTree = "<group>"; };
+		19333D074BE64B4E04CFB0EE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		3CED096FC8E76C494B15B91B /* TodayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayData.swift; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		504EC3071FED79650016851F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		504EC30C1FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		504EC30E1FED79650016851F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		A4C004000000000000000001 /* LaunchScreenFr.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreenFr.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		52A3D4E36DCD7FADDA645741 /* NextZmanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextZmanWidget.swift; sourceTree = "<group>"; };
+		5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingWidget.swift; sourceTree = "<group>"; };
+		5FF54ECD0F39FD8E9EBAE1B9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteWidget.swift; sourceTree = "<group>"; };
+		7698D6DC5C002E9FE32F0C93 /* TorahAxeWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorahAxeWidgetsBundle.swift; sourceTree = "<group>"; };
+		894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZmanimWidget.swift; sourceTree = "<group>"; };
 		9582B6822FE993A50072D4E8 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		979AFC5E9941F503BF596125 /* OmerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmerWidget.swift; sourceTree = "<group>"; };
+		A4C002000000000000000001 /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
+		A4C002000000000000000002 /* PrayerActivityCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityCoordinator.swift; sourceTree = "<group>"; };
+		A4C002000000000000000003 /* PrayerActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityWidget.swift; sourceTree = "<group>"; };
+		A4C002000000000000000004 /* CalendarIcons.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = CalendarIcons.xcassets; sourceTree = "<group>"; };
+		A4C004000000000000000001 /* LaunchScreenFr.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreenFr.storyboard; sourceTree = "<group>"; };
 		A8DD99332D7C6E731DF26CE5 /* TorahAxeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TorahAxeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		7698D6DC5C002E9FE32F0C93 /* TorahAxeWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TorahAxeWidgetsBundle.swift; sourceTree = "<group>"; };
-		5FF54ECD0F39FD8E9EBAE1B9 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
-		3CED096FC8E76C494B15B91B /* TodayData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayData.swift; sourceTree = "<group>"; };
-		F5392073D3273E3942285E66 /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
-		F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TefilaWidget.swift; sourceTree = "<group>"; };
-		52A3D4E36DCD7FADDA645741 /* NextZmanWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextZmanWidget.swift; sourceTree = "<group>"; };
-		19333D074BE64B4E04CFB0EE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		FE43CAA94C294D331C80CDFF /* TorahAxeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TorahAxeWidgets.entitlements; sourceTree = "<group>"; };
-		CA8179D18D201F2AB6534139 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
-		E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
 		C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassPlugin.swift; sourceTree = "<group>"; };
+		C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarExportPlugin.swift; sourceTree = "<group>"; };
 		C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudBackupPlugin.swift; sourceTree = "<group>"; };
 		C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = reveil.wav; sourceTree = "<group>"; };
 		C0A55F20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_yigdal.wav; path = Sonneries/reveil_yigdal.wav; sourceTree = "<group>"; };
@@ -134,17 +136,15 @@
 		C0A55F2DD0E1F2A3B4C5D6E7 /* reveil_lekha.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_lekha.wav; path = Sonneries/reveil_lekha.wav; sourceTree = "<group>"; };
 		C0A55F2ED0E1F2A3B4C5D6E7 /* reveil_yigdal2.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_yigdal2.wav; path = Sonneries/reveil_yigdal2.wav; sourceTree = "<group>"; };
 		C0A55F2FD0E1F2A3B4C5D6E7 /* reveil_baryohai.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = reveil_baryohai.wav; path = Sonneries/reveil_baryohai.wav; sourceTree = "<group>"; };
-		C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarExportPlugin.swift; sourceTree = "<group>"; };
-		D7C447E2D18FDC9FFCDAA1C6 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
-		894D187EEB1C24EA48FD6DC5 /* ZmanimWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZmanimWidget.swift; sourceTree = "<group>"; };
-		06C073B0390D25DBE5070AD0 /* ShabbatWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShabbatWidget.swift; sourceTree = "<group>"; };
-		F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyWidget.swift; sourceTree = "<group>"; };
-		14C382CBF55626F82E5B0571 /* Lot3Sample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lot3Sample.swift; sourceTree = "<group>"; };
-		979AFC5E9941F503BF596125 /* OmerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OmerWidget.swift; sourceTree = "<group>"; };
-		6B2D3F1E8C4A5B7091E2F304 /* QuoteWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteWidget.swift; sourceTree = "<group>"; };
 		C80281B96C3C33FEF14254D6 /* DatesWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatesWidget.swift; sourceTree = "<group>"; };
+		CA8179D18D201F2AB6534139 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		D7C447E2D18FDC9FFCDAA1C6 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		DB96B9DED1B4CA6D3F88236D /* HilloulotWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HilloulotWidget.swift; sourceTree = "<group>"; };
-		5E718C66030C5B1C91FB207A /* UpcomingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingWidget.swift; sourceTree = "<group>"; };
+		E35257AC3086D00FE0E9817F /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
+		F5392073D3273E3942285E66 /* TodayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayWidget.swift; sourceTree = "<group>"; };
+		F5AA65B6E6D7F36EDBB52AD5 /* StudyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyWidget.swift; sourceTree = "<group>"; };
+		F6480E93AF8084B2B7C3E1F4 /* TefilaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TefilaWidget.swift; sourceTree = "<group>"; };
+		FE43CAA94C294D331C80CDFF /* TorahAxeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TorahAxeWidgets.entitlements; sourceTree = "<group>"; };
 		A4C003000000000000006672 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A4C00300000000000000656E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -307,13 +307,13 @@
 				LastSwiftUpdateCheck = 0920;
 				LastUpgradeCheck = 0920;
 				TargetAttributes = {
-					97B98ADB44D2F8FD68FA3E64 = {
-						CreatedOnToolsVersion = 15.0;
-					};
 					504EC3031FED79650016851F = {
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					97B98ADB44D2F8FD68FA3E64 = {
+						CreatedOnToolsVersion = 15.0;
 					};
 				};
 			};
@@ -384,22 +384,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		504EC3001FED79650016851F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
-				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
-				BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */,
-				3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */,
-				A4C001000000000000000001 /* PrayerActivityAttributes.swift in App Sources */,
-				A4C001000000000000000003 /* PrayerActivityCoordinator.swift in Sources */,
-				C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */,
-				C0A55B13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift in Sources */,
-				C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		13237BCD68893C9B33F553D1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -419,8 +403,24 @@
 				66176212AB2A30C02FC8E76A /* HilloulotWidget.swift in Sources */,
 				3F81A218664B1747A5840953 /* UpcomingWidget.swift in Sources */,
 				41AA70DF1E88B3875EBA7090 /* TefilaWidget.swift in Sources */,
-				A4C001000000000000000002 /* PrayerActivityAttributes.swift in Widget Sources */,
+				A4C001000000000000000002 /* PrayerActivityAttributes.swift in Sources */,
 				A4C001000000000000000004 /* PrayerActivityWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		504EC3001FED79650016851F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
+				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
+				BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */,
+				3A0BB1A734782BA3A6E75875 /* WidgetBridgePlugin.swift in Sources */,
+				A4C001000000000000000001 /* PrayerActivityAttributes.swift in Sources */,
+				A4C001000000000000000003 /* PrayerActivityCoordinator.swift in Sources */,
+				C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */,
+				C0A55B13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift in Sources */,
+				C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -576,10 +576,11 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = M66ZW93F2K;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TorahAxe;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
@@ -588,7 +589,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.4;
+				MARKETING_VERSION = 5.0;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.torahaxe.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -601,10 +602,11 @@
 		504EC3181FED79650016851F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = M66ZW93F2K;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TorahAxe;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
@@ -613,7 +615,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.4;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.torahaxe.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
@@ -627,7 +629,8 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TorahAxeWidgets/TorahAxeWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = M66ZW93F2K;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TorahAxeWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TorahAxe;
@@ -638,7 +641,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 4.4;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.torahaxe.app.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -654,7 +657,8 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = TorahAxeWidgets/TorahAxeWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
+				DEVELOPMENT_TEAM = M66ZW93F2K;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TorahAxeWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = TorahAxe;
@@ -665,7 +669,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 4.4;
+				MARKETING_VERSION = 5.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.torahaxe.app.widgets;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

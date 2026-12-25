@@ -12,11 +12,11 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : les quatre mondes à Cha'harit, la Torah de Chabbat en un bouton, la page du Talmud en plein écran et les téfilines redessinées étape par étape.
+TorahAxe parle anglais ! Et aussi : tous les Téhilim sur une page, les téfilines du jour, votre première page de Guémara et le 'Hafets 'Haïm intégral.
 
 ## Description (4 000)
 
-TorahAxe réunit dans une seule application le Siddour, les horaires de votre lieu, les textes et leurs commentaires, une bibliothèque, le calendrier, des outils et des jeux.
+TorahAxe réunit dans une seule application le Siddour, les horaires de votre lieu, les textes et leurs commentaires, une bibliothèque, le calendrier, des outils et des jeux. En français et en anglais.
 
 AUJOURD'HUI
 • La prière du moment : l'application sait quel office dire, et s'il y a Tahanoun, Hallel ou un ajout du jour.
@@ -40,7 +40,7 @@ LES TEXTES
 LA BIBLIOTHÈQUE
 • Le Choul'han Aroukh avec le Rema et la Michna Broura.
 • Le Talmud de Jérusalem, Midrach Rabba, Tan'houma.
-• Michné Torah, Zohar, Tanya, 'Hinoukh, Messilat Yécharim, Kouzari, Néfech Ha'Haïm, Likouté Moharan…
+• Michné Torah, Zohar, Tanya, 'Hinoukh, Messilat Yécharim, Kouzari, Néfech Ha'Haïm, 'Hafets 'Haïm, Likouté Moharan…
 
 COMPRENDRE ET EXPLORER
 • Les 613 commandements avec leurs sources, les bénédictions de 605 aliments, la cacherout, les périodes de l'année (ce qui est permis ou interdit, selon votre rite).
@@ -68,6 +68,162 @@ VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : vos réglages et vos dates restent sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 5.0 (build 12)
+
+- Version : 5.0
+- Build : 12
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+- Langues : français et anglais
+
+## Quoi de neuf dans la version 5.0 (4 000)
+
+Nouveautés de la version 5.0
+
+TorahAxe parle anglais
+• Pour la première fois, l'application existe dans une autre langue : accueil, horaires, calendrier, Siddour, Téhilim, jeux, récits, cartes et outils.
+• Traductions anglaises du Tanakh, de Rachi sur la Torah, de la Michna et du Talmud, dictionnaire au toucher et phonétique à l'anglaise.
+• Heure sur 12 h (AM/PM), « Maariv » et dollar par défaut en anglais.
+• La langue suit votre téléphone : français s'il est en français, anglais sinon (sous le nom TorahAxis). Vous pouvez la choisir dans Réglages › Apparence.
+
+Téhilim
+• « Tous les Téhilim » : les 150 psaumes à la suite, ou par intention.
+• Affichage « Tout sur une page », désormais par défaut.
+• Le numéro en lettres hébraïques à côté de chaque psaume.
+
+Téfilines du jour
+• Cochez « C'est fait » et suivez votre compteur.
+• Un rappel avant le coucher du soleil si ce n'est pas fait.
+
+Talmud
+• « Ma première page de Guémara » : une initiation guidée sur Berakhot 2a et 2b, avec zoom sur la page.
+• Les sujets du Daf Yomi sur l'accueil : touchez-en un pour ouvrir le passage.
+• La recherche trouve les sujets et les sages du Talmud.
+
+Étude
+• Le 'Hafets 'Haïm intégral dans la Bibliothèque, avec le Beér Mayim 'Haïm.
+• Plans d'étude : export vers votre agenda, ou en PDF à cocher.
+• Rachi sur la Torah : touchez un mot d'ancien français (la'az) pour lire son sens.
+• Les 613 commandements : de vraies explications « En bref ».
+
+Confort et corrections
+• Cacherout réorganisée en trois onglets : Principes, Animaux, Mélanges.
+• Cartes de l'accueil et de l'Étude plus lisibles.
+• Français des jeux et des frises relu, et de nombreuses corrections.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Anglais (English, U.S.) — à coller dans la langue « English (U.S.) »
+
+### Name (30)
+
+TorahAxis
+
+### Subtitle (30)
+
+Siddur, Zmanim, study & games
+
+### Promotional Text (170)
+
+TorahAxis now speaks English! Siddur, Zmanim, Tanakh, Mishnah and Talmud, Tehillim, tefillin reminder, games and your first page of Gemara.
+
+### What's New in This Version (4,000)
+
+What's new in version 5.0
+
+TorahAxis now speaks English
+• For the first time, the app is available in another language: home screen, Zmanim, calendar, Siddur, Tehillim, games, stories, maps and tools.
+• English translations of Tanakh, Rashi on the Torah, Mishnah and Talmud, tap-a-word dictionary and English-style transliteration.
+• 12-hour clock (AM/PM), "Maariv" and US dollar by default.
+• The app follows your phone's language: French if your phone is in French, English otherwise. You can change it in Settings › Appearance.
+
+Tehillim
+• "All of Tehillim": all 150 psalms in a row, or by intention.
+• "All on one page" view, now the default.
+• Each psalm number also shown in Hebrew letters.
+
+Today's tefillin
+• Tap "Done" and keep your count.
+• A reminder before sunset if you haven't yet.
+
+Talmud
+• "My first page of Gemara": a guided introduction on Berakhot 2a and 2b, with page zoom.
+• Daf Yomi topics on the home screen: tap one to open the passage.
+• Search now finds Talmud topics and sages.
+
+Study
+• The complete Chofetz Chaim in the Library, with Be'er Mayim Chaim.
+• Study plans: export to your calendar or to a printable PDF checklist.
+• Rashi on the Torah: tap an Old French word (la'az) to see its meaning.
+• The 613 commandments: clearer short explanations.
+
+Comfort and fixes
+• Kashrut reorganized into three tabs.
+• Clearer cards on the home and study screens, and many fixes.
+
+Some advanced texts and commentaries remain in Hebrew or French.
+
+TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
+
+### Description (4,000)
+
+TorahAxis brings together in one app the Siddur, the zmanim for your location, the texts and their commentaries, a library, the calendar, tools and games. In English and French.
+
+TODAY
+• The prayer of the moment: the app knows which service to say, and whether there is Tachanun, Hallel or an addition for the day.
+• Today's times for any place: dawn, Shema, Mincha, sunset, nightfall, candle lighting and the end of Shabbat. Calculation opinions are adjustable.
+• The exact Hebrew date, which changes at nightfall, the weekly parashah and the daily study: Daf Yomi, Mishnah Yomit, Tehillim, Mitzvah of the day.
+• Reminders: Shabbat candles, Omer count, Rosh Chodesh, Birkat HaLevanah and your own times. A Shabbat and Yom Tov alarm that stops by itself.
+
+THE SIDDUR
+• Sephardi (Edot HaMizrach), Ashkenaz or Chabad, according to your custom.
+• Shacharit, Mincha, Maariv, Shabbat and festivals, Birkat HaMazon, blessings, Omer count, with English translation.
+• Vowels and special sounds highlighted, choice of font, auto-scroll.
+
+THE TEXTS
+• The Tikkun: the Torah scroll, parashah by parashah.
+• Tanakh in Hebrew and English, with Rashi and other commentators.
+• Mishnah: all 63 tractates, in Hebrew and English, with classic commentaries.
+• Talmud: all 37 tractates of the Gemara with Rashi and Tosafot, English translation, and the page as printed for part of Berakhot, Shabbat and Eruvin.
+• Tap a word for its meaning and analysis.
+• Readings for festivals, fasts and special Shabbatot.
+
+THE LIBRARY
+• Shulchan Aruch with the Rema and the Mishnah Berurah.
+• Jerusalem Talmud, Midrash Rabbah, Tanchuma.
+• Mishneh Torah, Zohar, Tanya, Chinuch, Mesillat Yesharim, Kuzari, the complete Chofetz Chaim and more.
+• Some library texts and commentaries are in Hebrew or French.
+
+LEARN AND EXPLORE
+• The 613 commandments with their sources, the blessings for 605 foods, kashrut, the periods of the year.
+• Tzedakah: virtual box, maaser calculator, record of your gifts.
+• The Hebrew calendar: convert a date, the festivals of the year.
+• The Sages from Moses to today, Chassidut, biblical genealogy, timeline, maps of the biblical Levant, the Mishkan and the Temple.
+• The graves and hillulot of 250 great masters, on a world map.
+• The direction of Jerusalem, with the compass.
+• Learn to read Hebrew step by step, dictionaries of biblical Hebrew and Gemara Aramaic, gematria, a glossary of Jewish life.
+
+THE PATH AND THE GAMES
+• The Path: a guided journey through Jewish life, each answer explained with its source.
+• 19 games, alone or with others.
+• A daily challenge, spaced review, streaks and badges.
+• Timelines and long historical stories.
+
+WIDGETS
+On the Home and Lock screens: Hebrew date and parashah, next time, today's zmanim, Shabbat and festivals, daily study, Omer count, your personal dates, hillulot, upcoming festivals and quote of the day.
+
+PERSONAL DATES
+Yahrzeits, Hebrew birthdays, bar and bat mitzvah: the app calculates the date every year and reminds you.
+
+YOUR DATA
+No account, no ads, no tracking: your settings and dates stay on your device (optional iCloud backup). The essentials work offline; large texts are downloaded on demand.
+
+TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
+
+### Keywords (100)
+
+judaism,torah,siddur,zmanim,shabbat,halacha,talmud,mishnah,tanakh,hebrew,parsha,daf yomi,omer
 
 ## Version 4.4 (build 11)
 
