@@ -1,5 +1,6 @@
 /* Demandes d'autorisation d'iOS, dans la langue du téléphone. Mises en service par scripts/ios_langues.js (docs/langues.md). */
 "CFBundleDisplayName" = "TorahAxis";
+"UILaunchStoryboardName" = "LaunchScreen";
 "CFBundleName" = "TorahAxis";
 "NSCalendarsFullAccessUsageDescription" = "TorahAxis adds the festivals, fasts, Shabbat and dates you choose to its own calendar in your Calendar app. Only that calendar is read or changed; nothing is sent from your device.";
 "NSCalendarsUsageDescription" = "TorahAxis adds the festivals, fasts, Shabbat and dates you choose to its own calendar in your Calendar app. Only that calendar is read or changed; nothing is sent from your device.";

@@ -99,3 +99,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, les remarques du dictionnaire, les autres outils.
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).
+
+## Écran de lancement d'iOS
+
+iOS ne choisit pas l'image de l'écran de lancement d'après la langue : il montrait « TorahAxis » à un téléphone en français avant que l'application n'affiche « TorahAxe ». Le français a donc son storyboard, `LaunchScreenFr.storyboard` (images `SplashFr`), désigné par `UILaunchStoryboardName` dans `fr.lproj/InfoPlist.strings` ; `en.lproj` redit `LaunchScreen`, sans quoi un téléphone passé du français à l'anglais garde l'écran français. Une image française modifiée se recopie dans les deux jeux (`Splash` et `SplashFr`) : `tests/iosLangues.test.js` le vérifie.

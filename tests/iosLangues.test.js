@@ -9,6 +9,10 @@ test('autorisations iOS : un fichier par langue, les mêmes clés qu\'Info.plist
     base.CFBundleDisplayName = base.CFBundleName = 'TorahAxe';
     L.LANGUAGES.forEach(l => {
         const own = Object.fromEntries([...read(`ios/App/App/${l.id}.lproj/InfoPlist.strings`).matchAll(/^"(\w+)" = "(.*)";$/gm)].map(m => [m[1], m[2]]));
+        // Le français seul a son écran de lancement (iOS ignore la langue d'une image sur cet écran).
+        // L'anglais le redit : sans cela, un téléphone passé du français à l'anglais peut garder l'écran français.
+        assert.strictEqual(own.UILaunchStoryboardName, l.id === L.BASE ? 'LaunchScreenFr' : l.id === 'en' ? 'LaunchScreen' : undefined);
+        delete own.UILaunchStoryboardName;
         assert.deepStrictEqual(Object.keys(own).sort(), Object.keys(base).sort(), l.id);
         if (l.id === L.BASE) assert.deepStrictEqual(own, base);
     });
@@ -71,4 +75,12 @@ test('image hébreu : pas encore dans les applications (docs/langues.md)', () =>
     const he = fs.readFileSync(path.join(ROOT, 'marketing/splash/splash-he.jpg'));
     ['ios/App/App/Assets.xcassets/Splash.imageset/splash-iphone-portrait-en.jpg', 'android/app/src/main/res/drawable-nodpi/splash.jpg']
         .forEach(f => assert.ok(!he.equals(fs.readFileSync(path.join(ROOT, f))), f));
+});
+
+test('écran de lancement d\'iOS en français : son storyboard, avec les mêmes images que dans l\'application', () => {
+    const x = 'ios/App/App/Assets.xcassets/', bytes = f => fs.readFileSync(path.join(ROOT, x + f));
+    assert.ok(read('ios/App/App/LaunchScreenFr.storyboard').includes('image="SplashFr"'));
+    assert.ok(read('ios/App/App.xcodeproj/project.pbxproj').includes('LaunchScreenFr.storyboard in Resources'));
+    assert.ok(bytes('SplashFr.imageset/splash-fr.jpg').equals(bytes('Splash.imageset/splash-iphone-portrait.jpg')));
+    assert.ok(bytes('SplashFr.imageset/splash-fr-dark.jpg').equals(bytes('Splash.imageset/splash-iphone-portrait-ardoise-dark.jpg')));
 });

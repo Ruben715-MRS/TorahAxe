@@ -1,5 +1,6 @@
 /* Demandes d'autorisation d'iOS, dans la langue du téléphone. Mises en service par scripts/ios_langues.js (docs/langues.md). */
 "CFBundleDisplayName" = "TorahAxe";
+"UILaunchStoryboardName" = "LaunchScreenFr";
 "CFBundleName" = "TorahAxe";
 "NSCalendarsFullAccessUsageDescription" = "TorahAxe ajoute les fêtes, jeûnes, Chabbat et dates que vous choisissez dans un calendrier « TorahAxe » de votre app Calendrier. Seul ce calendrier est lu ou modifié ; rien n'est envoyé hors de votre appareil.";
 "NSCalendarsUsageDescription" = "TorahAxe ajoute les fêtes, jeûnes, Chabbat et dates que vous choisissez dans un calendrier « TorahAxe » de votre app Calendrier. Seul ce calendrier est lu ou modifié ; rien n'est envoyé hors de votre appareil.";
