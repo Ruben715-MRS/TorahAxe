@@ -1071,7 +1071,7 @@ function homeNightNote(day) {
     return '';
 }
 
-// La pastille des Tahanoun, entre les deux noms, tient sur deux lignes au plus. Si la place manque (petit écran, grands caractères, long nom),
+// La pastille des Tahanoun, entre les deux noms, tient sur deux lignes au plus, comme les noms. Si la place manque (petit écran, grands caractères, long nom),
 // elle passe dans la rangée des pastilles, sous les noms. Recalculé quand la largeur de la carte change et une fois les polices chargées.
 function homeFitTachanun(hero, row, pill) {
     const he = row.lastChild;
@@ -1081,9 +1081,11 @@ function homeFitTachanun(hero, row, pill) {
         row.insertBefore(pill, he);
         row.classList.add('has-tachanun');
         if (chips && !chips.childElementCount) chips.remove();
-        const css = getComputedStyle(pill);
-        const text = pill.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
-        if (Math.round(text / parseFloat(css.lineHeight)) <= 2 && row.scrollWidth <= row.clientWidth) return;
+        const lineCount = (el) => {
+            const css = getComputedStyle(el);
+            return Math.round((el.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom)) / parseFloat(css.lineHeight));
+        };
+        if ([row.firstChild, pill, he].every(el => lineCount(el) <= 2) && row.scrollWidth <= row.clientWidth) return;
         chips = hero.querySelector('.home-chips') || chips || hEl('div', 'home-chips');
         if (!chips.isConnected) row.after(chips);
         chips.prepend(pill);

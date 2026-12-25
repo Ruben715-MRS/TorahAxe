@@ -504,8 +504,8 @@ div.home-card:active { background: var(--surface); }
 .home-hero-compass:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 .home-study > .home-section-title { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; text-align: center; }
 .home-study > .home-section-title::before, .home-study > .home-section-title::after { content: ''; flex: 1; height: 1px; background: var(--border-soft); }
-/* Deux lignes au plus (homeFitTachanun) : marges étroites et lignes équilibrées. */
-.home-hero-row .home-hero-tachanun { flex: 0 1 auto; min-width: 0; padding: 4px 7px; border-radius: 14px; line-height: 1.3; text-align: center; text-wrap: balance; }
+/* Deux lignes au plus (homeFitTachanun) : marges étroites et lignes équilibrées. Jamais plus étroite que son mot le plus long, qui sortirait du cadre. */
+.home-hero-row .home-hero-tachanun { flex: 0 1 auto; min-width: min-content; padding: 4px 7px; border-radius: 14px; line-height: 1.3; text-align: center; text-wrap: balance; }
 .home-countdown {
     display: flex;
     flex-direction: column;
