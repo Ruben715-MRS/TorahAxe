@@ -106,6 +106,8 @@ Commencé le 25 décembre 2026, pour les hébréophones ; fermé au public (`rea
 
 Outils d'Explorer traduits (25/12/2026) : calendrier hébraïque et fêtes, dates et siècles, périodes, cartes historiques et bibliques, pays, chronologie, généalogie, sages, tombeaux. Les noms y sont en hébreu (`UI_SOURCES`, js/i18n.js). Restent en français les **données** de la frise, des périodes, des cartes, des fiches et du « sage à découvrir ».
 
+Outils d'Étude traduits (25/12/2026) : mesures, Temple, offrandes, Torah, cacherout, statuts, tsaraat, mitsvot et principes (avec le calculateur de hallah). Restent en français leurs **données** : les 613 mitsvot (`js/commandments613Data.js`) et la liste des parties du plan du Temple.
+
 ## Écran de lancement d'iOS
 
 iOS ne choisit pas l'image de l'écran de lancement d'après la langue : il montrait « TorahAxis » à un téléphone en français avant que l'application n'affiche « TorahAxe ». Le français a donc son storyboard, `LaunchScreenFr.storyboard` (images `SplashFr`), désigné par `UILaunchStoryboardName` dans `fr.lproj/InfoPlist.strings` ; `en.lproj` redit `LaunchScreen`, sans quoi un téléphone passé du français à l'anglais garde l'écran français. Une image française modifiée se recopie dans les deux jeux (`Splash` et `SplashFr`) : `tests/iosLangues.test.js` le vérifie.

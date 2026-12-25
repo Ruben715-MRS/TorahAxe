@@ -21379,7 +21379,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
     #tool-tanakh-summary, #tool-michna-summary, #tool-talmud-summary, #tool-tanakh-summary-label, #tool-talmud-tr-label, #tool-tanakh-show,
     label:has(#tool-michna-summary-on), label:has(#tool-talmud-summary-on), label:has(#tool-michna-fr-on), label:has([id$="-lookup-on"]),
     :has(> #sd-fr), :has(> #sd-phon), .gen-fam-alt,
-    .gen-lang:not(.tr-scope):has([id$="-lang-he"]), .kev-lang) { display: none !important; }
+    .gen-lang:not(.tr-scope):has([id$="-lang-he"]), .kev-lang, .cmd-hallah-tr, .cmd-hallah-fr) { display: none !important; }
 /* Les volets et les titres du lecteur sont forcés de gauche à droite pour le français : en hébreu, ils suivent la page (flèche des listes comprise). */
 [dir="rtl"] :is(.reader-sheet-panel, .talmud-chapter-heading, .talmud-chapter-reminder, .talmud-sugya, .talmud-michna-ref, .torah-aliyah, .spr-aliyah-head) { direction: rtl; text-align: start; }
 /* Les arbres (généalogie, sages) sont dessinés en coordonnées de gauche à droite : en hébreu aussi, sinon le dessin sort de l'écran. */
