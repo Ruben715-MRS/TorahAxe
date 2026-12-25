@@ -126,6 +126,9 @@ TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre r
 
 ## Anglais (English, U.S.) — à coller dans la langue « English (U.S.) »
 
+- Support URL : https://torahaxe.vercel.app/support-en.html
+- Privacy Policy URL : https://torahaxe.vercel.app/privacy-en.html
+
 ### Name (30)
 
 TorahAxis

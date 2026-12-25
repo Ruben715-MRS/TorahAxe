@@ -55,7 +55,7 @@ const itemsToCopy = [
 
 // Site web (Vercel publie www/, jamais la racine du dépôt) : ajouter les pages du site.
 if (!NATIVE) {
-    itemsToCopy.push('privacy.html', 'support.html');
+    itemsToCopy.push('privacy.html', 'support.html', 'privacy-en.html', 'support-en.html');
 }
 
 itemsToCopy.forEach(item => {

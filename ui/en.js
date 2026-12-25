@@ -8958,6 +8958,7 @@ window.TORAHAXE_UI = {
   "Textes français, résumés, titres et outils : TorahAxe.": "French texts, summaries, titles and tools: TorahAxis.",
   "TorahAxe, version {AB_VERSION}": "TorahAxis, version {AB_VERSION}",
   "Règles de confidentialité ›": "Privacy policy ›",
+  "https://torahaxe.vercel.app/privacy.html": "https://torahaxe.vercel.app/privacy-en.html",
   "Vous avez envie de m'adresser un message ? Compliment, remarque, question ou autre : vous pouvez m'écrire à ": "Would you like to send me a message? A compliment, comment, question or anything else: you can write to me at ",
   "Réduire ▴": "Collapse ▴",
   "Lire la suite ▾": "Read more ▾",

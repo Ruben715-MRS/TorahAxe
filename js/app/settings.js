@@ -923,7 +923,7 @@ function abRender(body) {
     // Les règles de confidentialité (privacy.html, publiée avec le site) : elles s'ouvrent dans le navigateur.
     const pv = document.createElement('a');
     pv.className = 'modal-desc';
-    pv.href = 'https://torahaxe.vercel.app/privacy.html';
+    pv.href = tx('https://torahaxe.vercel.app/privacy.html');
     pv.target = '_blank';
     pv.rel = 'noopener';
     pv.textContent = tx('Règles de confidentialité ›');
