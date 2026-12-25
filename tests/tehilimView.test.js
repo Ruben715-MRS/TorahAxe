@@ -35,3 +35,8 @@ test('Téhilim : téamim affichés par défaut ; masqués, les voyelles, le maqa
     assert.strictEqual(shown(true)(verse), verse);
     assert.strictEqual(shown(false)(verse), 'טָבַעְתִּי בִּיוֵן עַל\u05BEשׁוֹשַׁנִּים לְדָוִד\u05C3');
 });
+
+test('Téhilim : tout sur une page par défaut ; « un par un » reste si on l\'a choisi', () => {
+    [null, '{"num":false}', '{"page":true}'].forEach(x => assert.strictEqual(view(x).page, true));
+    assert.strictEqual(view('{"page":false}').page, false);
+});

@@ -199,7 +199,7 @@ function tehilimBack() {
 }
 
 // --- Réglages d'affichage (propres à cet écran) ------------------------------------------------------------------
-// Par défaut : hébreu seul (Phonétique et Traduction éteintes), avec les téamim (`taam`), texte continu, versets numérotés (`num`), ouverture sur la lecture (`start`).
+// Par défaut : tous les psaumes sur une page (`page`), hébreu seul (Phonétique et Traduction éteintes), avec les téamim (`taam`), texte continu, versets numérotés (`num`), ouverture sur la lecture (`start`).
 const TEHILIM_VIEW_KEY = 'tehilimView';
 // La taille de l'hébreu, en px (le reste du texte suit) ; 21 par défaut.
 const TEHILIM_SIZES = [18, 21, 24, 28, 32, 37];
@@ -208,10 +208,10 @@ function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { page: v.page === true, tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, taam: v.taam !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
+            return { page: v.page !== false, tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, taam: v.taam !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { page: false, tr: false, fr: false, int: false, num: true, taam: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
+    return { page: true, tr: false, fr: false, int: false, num: true, taam: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
