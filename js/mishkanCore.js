@@ -202,7 +202,7 @@
     var TEMPLE_COLUMNS = ['mishkan', 'first', 'second', 'herod'];
     var TEMPLE_ROWS = [
         { id: 'builder',
-            mishkan: "Betsalel et Oholiav, sur l'ordre de Moïse (Exode 31:1-6 ; 35:30-35)",
+            mishkan: "Betsalel et Oholiav, sur l'ordre de Moïse\u00a0(Exode\u00a031:1-6 ; 35:30-35)",
             first: "Salomon, avec des artisans de Tyr (1 Rois 5-7)",
             second: "Zorobabel et le grand prêtre Josué, après l'édit de Cyrus (Esdras 1:1-4 ; 3:2, 8)",
             herod: "Hérode le Grand, qui agrandit le mont du Temple et reconstruit le sanctuaire (d'après Flavius Josèphe)" },
