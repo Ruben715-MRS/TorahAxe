@@ -101,6 +101,7 @@ function toolKevarimInit() {
     try { kevBorders = localStorage.getItem(KEV_BORDERS_KEY) === '1'; } catch (e) { kevBorders = false; }
     try { const saved = localStorage.getItem(KEV_SORT_KEY); if (saved && KevarimCore.SORTS.some(x => x.id === saved)) kevSort = saved; } catch (e) { /* réglage non gardé */ }
     try { kevLabelLang = localStorage.getItem(KEV_LANG_KEY) === 'he' ? 'he' : 'fr'; } catch (e) { kevLabelLang = 'fr'; }
+    if (typeof UI_SOURCES !== 'undefined' && UI_SOURCES) kevLabelLang = 'he';
     kevRenderBordersButton();
     kevRenderLangButtons();
     kevCloseSheet(false);

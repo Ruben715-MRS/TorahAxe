@@ -19,7 +19,7 @@ const MEASURES_TABS = [
 function measuresLang() { return (typeof i18n !== 'undefined' && i18n.currentLang) || 'fr'; }
 // Le bouton « A / א » : noms d'unités et avis en hébreu (choix mémorisé, comme sur la généalogie).
 let measuresHe = false;
-try { measuresHe = localStorage.getItem('measuresHebrew') === '1'; } catch (e) { /* stockage indisponible : transcription */ }
+try { measuresHe = (typeof UI_SOURCES !== 'undefined' && UI_SOURCES) || localStorage.getItem('measuresHebrew') === '1'; } catch (e) { /* stockage indisponible : transcription */ }
 function measuresSetLang(lang) {
     measuresHe = lang === 'he';
     try { localStorage.setItem('measuresHebrew', measuresHe ? '1' : '0'); } catch (e) { /* stockage indisponible */ }

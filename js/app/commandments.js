@@ -13,7 +13,7 @@ let commandments613Query = '';
 let commandments613Sanction = 'all';
 // Le bouton « A / א » (comme sur la généalogie) : les noms hébreux en transcription (« A », par défaut) ou en lettres hébraïques (« א »).
 let commandmentsLang = 'fr';
-try { if (localStorage.getItem('commandmentsLang') === 'he') commandmentsLang = 'he'; } catch (e) { /* stockage indisponible : « A » */ }
+try { if ((typeof UI_SOURCES !== 'undefined' && UI_SOURCES) || localStorage.getItem('commandmentsLang') === 'he') commandmentsLang = 'he'; } catch (e) { /* stockage indisponible : « A » */ }
 
 function cmdText(key) { return t(key.indexOf('tools.') === 0 ? key : 'tools.' + key); }
 // « Source : … » prend une espace avant les deux-points en français, pas dans les autres langues.

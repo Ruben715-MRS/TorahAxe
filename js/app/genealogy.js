@@ -40,7 +40,7 @@ let genChronoScholar = 'thiele';
 // dans sa mise en page compacte, et la présentation est la fiche.
 let genDirChosen = false;
 try {
-    if (localStorage.getItem('genealogyLang') === 'he') genLang = 'he';
+    if ((typeof UI_SOURCES !== 'undefined' && UI_SOURCES) || localStorage.getItem('genealogyLang') === 'he') genLang = 'he';
     const savedDir = localStorage.getItem('genealogyDir');
     if (savedDir === 'h' || savedDir === 'v') { genDir = savedDir; genDirChosen = true; }
     const savedView = localStorage.getItem('genealogyView');

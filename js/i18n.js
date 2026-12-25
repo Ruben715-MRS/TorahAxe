@@ -27,6 +27,8 @@ const UI_LANG = (() => {
     const preferred = typeof navigator === 'undefined' ? [] : navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
     return LanguageCore.choose(stored, typeof location !== 'undefined' ? location.search : '', dev, preferred);
 })();
+// Une langue qui lit les sources telles quelles (l'hébreu) : noms en hébreu, ni traduction ni phonétique.
+const UI_SOURCES = !!(LanguageCore.get(UI_LANG) || {}).sources;
 // document.write, volontairement : le fichier de langue est lu avant les scripts suivants, y compris dans les applications iOS et Android. Jamais en français.
 // Deux fichiers par langue : l'interface (ui/<langue>.js), puis les données des jeux (ui/<langue>-jeux.js).
 if (UI_LANG !== LanguageCore.BASE) document.write('<script src="ui/' + UI_LANG + '.js"><\/script><script src="ui/' + UI_LANG + '-jeux.js"><\/script>');
@@ -65,7 +67,7 @@ class I18nManager {
         const lang = LanguageCore.get(this.currentLang);
         if (lang && lang.dir === 'rtl') document.documentElement.dir = 'rtl';
         // Une langue qui lit les sources telles quelles (l'hébreu) : ni traduction ni résumé sous les textes (css/style.css, .ui-source).
-        if (lang && lang.sources) document.documentElement.classList.add('ui-source');
+        if (UI_SOURCES) document.documentElement.classList.add('ui-source');
         this.applyTranslations();
         try {
             const appTitle = this.t('app.title');

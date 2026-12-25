@@ -12,7 +12,7 @@ if (UI_LANG !== LanguageCore.BASE) SpecialReadingsCore.translate((uiPack() || {}
 let sprData = null;          // data/torah/special-readings.json, une fois chargé
 let sprGroup = 'all';        // la période choisie dans les boutons du haut
 let sprSheetEl = null;       // la feuille ouverte
-let sprLang = (() => { try { return localStorage.getItem('torahaxe_readings_lang') === 'he' ? 'he' : 'fr'; } catch (e) { return 'fr'; } })();   // « A » (français) ou « א » (mots et références en hébreu)
+let sprLang = (() => { try { return (typeof UI_SOURCES !== 'undefined' && UI_SOURCES) || localStorage.getItem('torahaxe_readings_lang') === 'he' ? 'he' : 'fr'; } catch (e) { return 'fr'; } })();   // « A » (français) ou « א » (mots et références en hébreu)
 const SPR_HE_LABELS = { torah: 'תורה', maftir: 'מפטיר', haftara: 'הפטרה', weekTorah: 'פרשת השבוע', weekMaftir: 'מפטיר הפרשה' };
 
 function sprSetLang(lang) {

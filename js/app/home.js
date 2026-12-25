@@ -950,9 +950,11 @@ function homeSeasonFill(holder, model) {
     const pick = homeSeasonPick(model);
     if (!pick) return;
     const x = pick.item;
+    // Pour un hébréophone : le nom hébreu seul (le nom, la note et les dates de la frise sont en français).
+    const src = typeof UI_SOURCES !== 'undefined' && UI_SOURCES;
     const dates = ChronologieCore.dating(x, 'am') + ' · ' + ChronologieCore.dating(x, 'civil');
     const note = x.note ? String(x.note).replace(/\.\s*$/, '') : '';
-    holder.appendChild(homeBannerLabel(homeBlueBanner(pick.he, x.fr, note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })), pick.title));
+    holder.appendChild(homeBannerLabel(homeBlueBanner(pick.he, src ? '' : x.fr, src ? '' : note ? note + ' · ' + dates : dates, tx('Voir la frise'), () => openChronologie('screen-main', { item: { id: x.id } })), pick.title));
 }
 
 function homeSeasonBanner(content) {

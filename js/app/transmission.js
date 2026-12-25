@@ -28,7 +28,7 @@ let trLegend = null;   // noms des groupes affichés (œil ouvert) ; null : pas 
 const TR_MAX_PER_LINE = 7;
 
 try {
-    if (localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
+    if ((typeof UI_SOURCES !== 'undefined' && UI_SOURCES) || localStorage.getItem('transmissionLang') === 'he') trLang = 'he';
     const savedScope = localStorage.getItem('transmissionScope');
     if (TR_SCOPES.includes(savedScope)) trScope = savedScope;
     trHintSeen = localStorage.getItem('transmissionHintSeen') === '1';
