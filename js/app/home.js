@@ -1185,8 +1185,10 @@ function homeHolyEve(content, day, service) {
     if (!service || !day.place) return null;
     const light = WidgetDataCore.lightingOn(day.fixed, day.israel, day.now, i => homeZmanimOf(day, i));
     if (!light) return null;
+    // La veille de Kippour, la carte du jeûne donne déjà l'heure : pas de seconde carte (ni de carte de période à venir quand c’est Chabbat).
+    if (light.feast === 'kippour') return 'kippour';
     const feasts = {
-        roshhachana: tx('Roch Hachana'), kippour: tx('Yom Kippour'), pessah: tx('Pessah'), chavouot: tx('Chavouot'), souccot: tx('Souccot'),
+        roshhachana: tx('Roch Hachana'), pessah: tx('Pessah'), chavouot: tx('Chavouot'), souccot: tx('Souccot'),
         chemini: tx('Chémini Atséret'), simhat: tx('Sim\'hat Torah')
     };
     let period = light.feast === 'chemini' || light.feast === 'simhat' ? 'souccot' : light.feast || 'chabbat';
