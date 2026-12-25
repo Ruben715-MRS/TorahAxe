@@ -580,3 +580,13 @@ test('chaque dossier de traductions du siddour : fr/index.json liste exactement 
         assert.deepStrictEqual(listed, files, (rite || 'séfarade/') + 'fr');
     });
 });
+
+test('Havdala de l\'accueil : samedi soir seulement, ni à l\'entrée d\'une fête ni le soir du 9 Av', () => {
+    // La date civile donnée est celle du jour hébraïque en cours ; `samedi` : le jour de l'horloge.
+    const on = (y, m, d, civil) => S.havdalaTonight(S.contextFor(CY.gregorianToFixed(y, m, d), false), civil);
+    assert.strictEqual(on(2026, 12, 27, 6), true);      // samedi soir ordinaire, après la sortie des étoiles
+    assert.strictEqual(on(2026, 12, 26, 6), false);     // samedi avant la sortie des étoiles : encore Chabbat
+    assert.strictEqual(on(2026, 12, 27, 0), false);     // dimanche, après minuit
+    assert.strictEqual(on(2027, 10, 3, 6), false);      // 2e jour de Roch Hachana qui commence le samedi soir : Havdala dans le Kiddouch
+    assert.strictEqual(on(2029, 7, 22, 6), false);      // 9 Av repoussé au dimanche : Havdala le dimanche soir
+});
