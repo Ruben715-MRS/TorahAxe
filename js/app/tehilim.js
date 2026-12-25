@@ -208,10 +208,10 @@ function tehilimView() {
     try {
         const v = JSON.parse(localStorage.getItem(TEHILIM_VIEW_KEY) || 'null');
         if (v && typeof v === 'object') {
-            return { tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, taam: v.taam !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
+            return { page: v.page === true, tr: v.tr === true, fr: v.fr === true, int: v.int === true, num: v.num !== false, taam: v.taam !== false, start: v.start === 'intro' ? 'intro' : 'read', layout: v.layout === 'verses' ? 'verses' : 'text', size: TEHILIM_SIZES[v.size] ? v.size : TEHILIM_SIZE_DEFAULT };
         }
     } catch (e) { /* valeurs par défaut */ }
-    return { tr: false, fr: false, int: false, num: true, taam: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
+    return { page: false, tr: false, fr: false, int: false, num: true, taam: true, start: 'read', layout: 'text', size: TEHILIM_SIZE_DEFAULT };
 }
 function tehilimSaveView(v) {
     try { localStorage.setItem(TEHILIM_VIEW_KEY, JSON.stringify(v)); } catch (e) { /* valable pour cette visite */ }
@@ -231,6 +231,13 @@ function tehilimSetLayout(layout) {
     tehilimRenderReading();
 }
 // L'onglet montré à la prochaine ouverture ; l'écran en cours ne bouge pas.
+// « Tout sur une page » : les psaumes se suivent, sans « Suivant ». La lecture reste au psaume où l'on était.
+function tehilimSetPage(mode) {
+    const v = tehilimView();
+    v.page = mode === 'all';
+    tehilimSaveView(v);
+    tehilimRenderReading();
+}
 function tehilimSetStart(start) {
     const v = tehilimView();
     v.start = start;
@@ -301,6 +308,7 @@ function tehilimFillDisplay(box) {
         box.appendChild(seg);
     };
     const v = tehilimView();
+    segment('tehilim.page_label', [['one', 'tehilim.page_one'], ['all', 'tehilim.page_all']], v.page ? 'all' : 'one', tehilimSetPage);
     box.appendChild(tehilimEl('p', 'sd-sheet-sub', t('tehilim.sheet_text')));
     const size = tehilimEl('div', 'sd-opt');
     size.appendChild(tehilimEl('span', '', t('tehilim.size')));
@@ -468,7 +476,7 @@ function tehilimRender() {
     openBtn.onclick = () => {
         if (typeof tanakhOpenAt === 'function') {
             toolReturns.tanakh = 'screen-tehilim';
-            tanakhOpenAt('psaumes', tehilimState.psalms[tehilimState.plan === 'all' ? tehilimState.idx : 0].n - 1, 'both');
+            tanakhOpenAt('psaumes', tehilimState.psalms[tehilimState.plan === 'all' || tehilimView().page ? tehilimState.idx : 0].n - 1, 'both');
         }
     };
     secEnd.appendChild(openBtn);
@@ -482,6 +490,7 @@ function tehilimRender() {
         prevBtn: prevBtn, nextBtn: nextBtn, doneBtn: doneBtn, conclBox: conclBox
     };
     tehilimApplyView();
+    document.getElementById('screen-tehilim').onscroll = tehilimTrack;
     tehilimShow(st.section);
     verses.appendChild(tehilimEl('p', 'omer-note', t('tools.torah_loading')));
     tehilimLoadBook().then(book => {
@@ -540,38 +549,12 @@ function tehilimQere(verse) {
     return TorahCore.ketivText(verse).replace(/[{}]/g, '');
 }
 
-function tehilimRenderReading() {
-    if (!tehilimEls || !tehilimBook || !tehilimState) return;
-    const st = tehilimState;
-    const v = tehilimView();
-    const total = st.psalms.length;
-    const cur = st.psalms[st.idx];
+// Le texte d'un psaume (ou de la part du 119) dans `box`, selon les réglages.
+function tehilimPsalmText(box, cur, v) {
     const he = (tehilimBook.chapters[cur.n - 1] || []).map(tehilimQere);
     const fr = (tehilimBook.french || [])[cur.n - 1] || [];
     const from = cur.from || 1;
     const to = cur.to || he.length;
-
-    tehilimEls.ptitle.textContent = t('tehilim.psalm_n', { n: cur.n });
-    tehilimEls.intents.textContent = TehilimIntentions.of(cur.n).map(x => x.replace(/ (?=\S+$)/, '\u00a0')).join(' · ');
-    tehilimEls.chips.textContent = '';
-    if (st.plan === 'all') {      // 150 numéros : pas de rangée, la page de choix est à un « ‹ » ; l'étiquette dit le livre
-        tehilimEls.badge.textContent = t('tehilim.book', { n: TEHILIM_ROMAN[tehilimBookIndex(cur.n)] });
-        tehilimSaveResume(cur.n);
-        tehilimRenderSub();
-    }
-    tehilimEls.chips.hidden = st.plan === 'all';
-    (st.plan === 'all' ? [] : st.psalms).forEach((p, i) => {
-        const b = tehilimEl('button', 'teh-chip' + (i === st.idx ? ' active' : ''), String(p.n));
-        b.type = 'button';
-        b.setAttribute('aria-label', t('tehilim.psalm_n', { n: p.n }));
-        b.onclick = () => { st.idx = i; tehilimRenderReading(); };
-        tehilimEls.chips.appendChild(b);
-    });
-    tehilimEls.prevBtn.disabled = st.idx === 0;
-    tehilimEls.nextBtn.textContent = st.idx === total - 1 ? t('tehilim.next_end') : t('tehilim.next');
-
-    const box = tehilimEls.verses;
-    box.textContent = '';
     const verses = he.slice(from - 1, to);
     const frs = fr.slice(from - 1, to);
     if (v.layout === 'text') {
@@ -585,7 +568,8 @@ function tehilimRenderReading() {
             hp.appendChild(document.createTextNode(tehilimShownHe(txt)));
         });
         box.appendChild(hp);
-        if (typeof TranslitCore !== 'undefined') {
+        // Masquée, la phonétique n'est pas calculée : sur les 150 psaumes d'une page, cela compte.
+        if (v.tr && typeof TranslitCore !== 'undefined') {
             const tp = tehilimEl('p', 'teh-tr teh-flow', verses.map(txt => TranslitCore.transliterate(txt)).join(' '));
             tp.lang = tehilimBook.trLang || 'fr';
             box.appendChild(tp);
@@ -595,6 +579,79 @@ function tehilimRenderReading() {
     } else {
         verses.forEach((txt, i) => tehilimVerseBlock(box, txt, frs[i] || '', v.num ? from + i : 0));
     }
+}
+
+function tehilimIntentText(n) { return TehilimIntentions.of(n).map(x => x.replace(/ (?=\S+$)/, '\u00a0')).join(' · '); }
+function tehilimBookName(n) { return t('tehilim.book', { n: TEHILIM_ROMAN[tehilimBookIndex(n)] }); }
+
+function tehilimRenderReading() {
+    if (!tehilimEls || !tehilimBook || !tehilimState) return;
+    const st = tehilimState;
+    const v = tehilimView();
+    const total = st.psalms.length;
+    const cur = st.psalms[st.idx];
+    const page = v.page;      // tout sur une page : chaque psaume a son titre dans la suite du texte
+
+    tehilimEls.ptitle.textContent = t('tehilim.psalm_n', { n: cur.n });
+    tehilimEls.intents.textContent = tehilimIntentText(cur.n);
+    tehilimEls.ptitle.hidden = tehilimEls.intents.hidden = page;
+    tehilimEls.chips.textContent = '';
+    if (st.plan === 'all') {      // 150 numéros : pas de rangée, la page de choix est à un « ‹ » ; l'étiquette dit le livre
+        tehilimEls.badge.textContent = tehilimBookName(cur.n);
+        tehilimSaveResume(cur.n);
+        tehilimRenderSub();
+    }
+    tehilimEls.badge.hidden = page && st.plan === 'all';
+    tehilimEls.chips.hidden = st.plan === 'all';
+    (st.plan === 'all' ? [] : st.psalms).forEach((p, i) => {
+        const b = tehilimEl('button', 'teh-chip' + (!page && i === st.idx ? ' active' : ''), String(p.n));
+        b.type = 'button';
+        b.setAttribute('aria-label', t('tehilim.psalm_n', { n: p.n }));
+        b.onclick = () => {
+            st.idx = i;
+            if (page) tehilimScrollToPsalm(i); else tehilimRenderReading();
+        };
+        tehilimEls.chips.appendChild(b);
+    });
+    tehilimEls.prevBtn.hidden = page;
+    tehilimEls.prevBtn.disabled = st.idx === 0;
+    tehilimEls.nextBtn.textContent = page || st.idx === total - 1 ? t('tehilim.next_end') : t('tehilim.next');
+
+    const box = tehilimEls.verses;
+    box.textContent = '';
+    if (!page) { tehilimPsalmText(box, cur, v); return; }
+    st.psalms.forEach((p, i) => {
+        const block = tehilimEl('section', 'teh-block');
+        if (st.plan === 'all' && (i === 0 || tehilimBookIndex(p.n) !== tehilimBookIndex(st.psalms[i - 1].n))) {
+            block.appendChild(tehilimEl('p', 'teh-book-title teh-book-mark', tehilimBookName(p.n)));
+        }
+        block.appendChild(tehilimEl('h3', 'teh-psalm-title', t('tehilim.psalm_n', { n: p.n })));
+        block.appendChild(tehilimEl('p', 'teh-int', tehilimIntentText(p.n)));
+        tehilimPsalmText(block, p, v);
+        box.appendChild(block);
+    });
+    if (st.idx) tehilimScrollToPsalm(st.idx);
+}
+
+// Tout sur une page : amener le psaume `i` en haut de l'écran, puis suivre le défilement.
+function tehilimScrollToPsalm(i) {
+    const block = tehilimEls && tehilimEls.verses.children[i];
+    if (!block || tehilimState.section !== 'read') return;
+    const screen = document.getElementById('screen-tehilim');
+    screen.scrollTop += block.getBoundingClientRect().top - screen.getBoundingClientRect().top - 12;
+}
+// Le psaume sous les yeux : c'est lui que disent le sous-titre, « Reprendre » et le lien vers le Tanakh.
+function tehilimTrack() {
+    const st = tehilimState;
+    if (!st || !tehilimEls || st.section !== 'read' || !tehilimView().page) return;
+    const blocks = tehilimEls.verses.querySelectorAll('.teh-block');
+    if (!blocks.length) return;
+    const line = document.getElementById('screen-tehilim').getBoundingClientRect().top + 120;
+    let i = 0;
+    while (i < blocks.length - 1 && blocks[i + 1].getBoundingClientRect().top <= line) i++;
+    if (i === st.idx) return;
+    st.idx = i;
+    if (st.plan === 'all') { tehilimSaveResume(st.psalms[i].n); tehilimRenderSub(); }
 }
 
 function tehilimRenderDone(btn) {
@@ -622,7 +679,7 @@ function tehilimShow(which) {
 
 function tehilimMove(d) {
     if (!tehilimState) return;
-    if (tehilimState.idx === tehilimState.psalms.length - 1 && d === 1) { tehilimShow('end'); return; }
+    if (d === 1 && (tehilimView().page || tehilimState.idx === tehilimState.psalms.length - 1)) { tehilimShow('end'); tehilimToTop(); return; }
     tehilimState.idx = Math.min(tehilimState.psalms.length - 1, Math.max(0, tehilimState.idx + d));
     tehilimRenderReading();
     tehilimToTop();   // le psaume suivant se lit depuis son début

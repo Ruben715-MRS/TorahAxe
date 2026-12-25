@@ -21297,6 +21297,8 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 :root[data-theme="dark"] .home-teh-all { color: var(--text-dark); }
 #tehilim-body { width: 100%; box-sizing: border-box; align-self: stretch; }
 #tehilim-body > .teh-tabs, #tehilim-body > .teh-book, #tehilim-body > .ui-list { width: 100%; box-sizing: border-box; }
+.teh-block + .teh-block { margin-top: 28px; }
+.teh-book-mark { text-align: center; }
 .teh-card.teh-book { padding: 12px; }
 .teh-book-title { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-text); font-weight: 800; }
 .teh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
