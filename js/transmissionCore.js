@@ -440,6 +440,7 @@
 
     return {
         fullName: fullName,
+        TITLES: TITLES,   // exposés pour être traduits (translateExact, js/app/translations.js)
         HASS_COURANTS: HASS_COURANTS,
         SAGES: SAGES, EDGES: EDGES, byId: byId, mastersOf: mastersOf, studentsOf: studentsOf,
         ancestorsOf: ancestorsOf, descendantsOf: descendantsOf, chainTo: chainTo, search: search, layout: layout

@@ -3494,7 +3494,7 @@ window.TORAHAXE_UI = {
    "gemara_tab_words": "Words",
    "gemara_tab_abbr": "Abbreviations",
    "gemara_tab_sages": "Sages",
-   "gemara_sage_label": "A sage: name (French spelling or Hebrew) or siglum",
+   "gemara_sage_label": "A sage: name (English or Hebrew) or siglum",
    "gemara_sage_placeholder": "Akiva, עקיבא, ר״ע…",
    "gemara_sage_all": "The {n} sages of the dictionary, from the earliest to the latest.",
    "gemara_sage_count": "{n} sages found.",
