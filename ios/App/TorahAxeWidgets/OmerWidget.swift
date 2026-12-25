@@ -35,7 +35,7 @@ struct OmerView: View {
     }
 
     private var waitText: String {
-        guard let d = daysToStart, let start = entry.file?.omerStart else { return axe("Ouvrez TorahAxe", "Open TorahAxe") }
+        guard let d = daysToStart, let start = entry.file?.omerStart else { return axe("Ouvrez TorahAxe", "Open TorahAxis") }
         if d <= 0 { return axe("Premier compte ce soir", "First count tonight") }
         return d == 1 ? axe("Premier compte demain soir", "First count tomorrow night") : axe("Premier compte le \(start.label) au soir", "First count on the evening of \(start.label)")
     }

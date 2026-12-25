@@ -120,8 +120,8 @@ private struct ZmanRowStyle: ViewModifier {
 struct PlaceNeededView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("TorahAxe").font(.caption.weight(.semibold)).axeGold()
-            Text(axe("Choisissez votre lieu dans les Zmanim de TorahAxe pour afficher les horaires.", "Choose your location in TorahAxe's Zmanim to show the times."))
+            Text(axe("TorahAxe", "TorahAxis")).font(.caption.weight(.semibold)).axeGold()
+            Text(axe("Choisissez votre lieu dans les Zmanim de TorahAxe pour afficher les horaires.", "Choose your location in TorahAxis's Zmanim to show the times."))
                 .font(.footnote)
                 .foregroundStyle(Color.axeInk)
         }

@@ -15,10 +15,31 @@
           "value" : "dark"
         }
       ]
+    },
+    {
+      "idiom" : "universal",
+      "filename" : "splash-iphone-portrait-en.jpg",
+      "scale" : "1x",
+      "locale" : "en"
+    },
+    {
+      "idiom" : "universal",
+      "filename" : "splash-iphone-portrait-en.jpg",
+      "scale" : "1x",
+      "locale" : "en",
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ]
     }
   ],
   "info" : {
     "version" : 1,
     "author" : "xcode"
+  },
+  "properties" : {
+    "localizable" : true
   }
 }

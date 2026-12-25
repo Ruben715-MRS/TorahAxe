@@ -54,7 +54,7 @@ struct DatesView: View {
             } else {
                 VStack(alignment: .leading, spacing: 4) {
                     title
-                    Text(axe("Ajoutez vos Hazkarot et anniversaires hébraïques dans TorahAxe : ils s'afficheront ici.", "Add your yahrzeits and Hebrew birthdays in TorahAxe: they will appear here."))
+                    Text(axe("Ajoutez vos Hazkarot et anniversaires hébraïques dans TorahAxe : ils s'afficheront ici.", "Add your yahrzeits and Hebrew birthdays in TorahAxis: they will appear here."))
                         .font(.caption)
                         .foregroundStyle(Color.axeInk)
                 }

@@ -62,7 +62,7 @@ private struct PrayerActivityCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("TorahAxe").font(.caption.weight(.semibold))
+                Text(axe("TorahAxe", "TorahAxis")).font(.caption.weight(.semibold))
                 Spacer()
                 if context.isStale {
                     Text(axe("Horaire dépassé", "Time passed")).font(.caption2)

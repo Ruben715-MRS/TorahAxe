@@ -116,7 +116,7 @@ function quoteShareText(c) {
     lines.push(quoteQuoted(c.fr));
     lines.push('— ' + c.auteur + ' (' + c.sources[0].ref + ')');
     if (c.fidelite === 'resume') lines.push(t('quote.resume_short'));
-    lines.push('TorahAxe');
+    lines.push(t('app_name'));
     return lines.join('\n');
 }
 

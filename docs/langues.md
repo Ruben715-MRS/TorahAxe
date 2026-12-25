@@ -58,6 +58,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Les noms des widgets dans la galerie de l'iPhone suivent aussi cette langue, mais iOS peut garder les anciens un moment après un changement.
 - Le réveil de Chabbat d'Android : l'app donne au code Java le texte de la notification (`wake.native_title`, `wake.native_text`).
 - Les demandes d'autorisation d'iOS (calendrier, caméra, position) sont écrites par iOS dans la langue **du téléphone** : `ios/App/App/fr.lproj` et `en.lproj/InfoPlist.strings`. Ils sont déclarés dans le projet Xcode pour les seules langues ouvertes au public : à l'ouverture d'une langue (`ready: true`), lancer `node scripts/ios_langues.js` (`tests/iosLangues.test.js` le rappelle).
+- **Nom et image de présentation** suivent aussi la langue **du téléphone** : « TorahAxis » en anglais (`en.lproj/InfoPlist.strings`, `values-en/strings.xml`), avec son image (`locale: en` dans `Splash.imageset`, `drawable-en-nodpi/splash.jpg`). Dans les textes anglais de l'application, le nom est aussi TorahAxis (`app_name` pour un texte écrit dans le code). Les identifiants, les fichiers de sauvegarde et le nom du calendrier créé restent « TorahAxe ».
 - Android écrit lui-même ses demandes d'autorisation, et TorahAxe n'a pas de widget Android.
 
 ## Les récits

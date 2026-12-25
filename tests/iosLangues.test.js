@@ -6,6 +6,7 @@ const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(R
 test('autorisations iOS : un fichier par langue, les mêmes clés qu\'Info.plist, le français identique', () => {
     const plist = read('ios/App/App/Info.plist');
     const base = Object.fromEntries([...plist.matchAll(/<key>(NS\w+UsageDescription)<\/key>\s*<string>([^<]*)<\/string>/g)].map(m => [m[1], m[2]]));
+    base.CFBundleDisplayName = base.CFBundleName = 'TorahAxe';
     L.LANGUAGES.forEach(l => {
         const own = Object.fromEntries([...read(`ios/App/App/${l.id}.lproj/InfoPlist.strings`).matchAll(/^"(\w+)" = "(.*)";$/gm)].map(m => [m[1], m[2]]));
         assert.deepStrictEqual(Object.keys(own).sort(), Object.keys(base).sort(), l.id);
@@ -49,4 +50,14 @@ test('réveil Android : la notification est donnée par l\'app, dans sa langue',
     const java = 'android/app/src/main/java/com/torahaxe/app/', store = read(java + 'WakeAlarmStore.java'), fr = JSON.parse(read('ui/fr.json')).wake;
     assert.ok(store.includes('"' + fr.native_title + '"') && store.includes('"' + fr.native_text + '"'), 'mêmes textes par défaut que ui/fr.json');
     assert.ok(!/[à-ÿ]/.test([...read(java + 'WakeAlarmService.java').replace(/\/\/.*$/gm, '').matchAll(/"([^"]*)"/g)].join('')));
+});
+
+test('téléphone en anglais : l\'application s\'appelle TorahAxis et s\'ouvre sur son image', () => {
+    assert.ok(read('ios/App/App/en.lproj/InfoPlist.strings').includes('"CFBundleDisplayName" = "TorahAxis";'));
+    assert.ok(read('android/app/src/main/res/values-en/strings.xml').includes('<string name="app_name">TorahAxis</string>'));
+    const set = 'ios/App/App/Assets.xcassets/Splash.imageset/';
+    const en = JSON.parse(read(set + 'Contents.json')).images.filter(i => i.locale === 'en');
+    assert.strictEqual(en.length, 2, 'clair et sombre');
+    en.forEach(i => assert.ok(fs.existsSync(path.join(ROOT, set + i.filename)), i.filename));
+    assert.ok(fs.existsSync(path.join(ROOT, 'android/app/src/main/res/drawable-en-nodpi/splash.jpg')));
 });

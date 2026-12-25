@@ -99,7 +99,7 @@ struct HilloulotView: View {
                             .lineLimit(2)
                     }
                 } else {
-                    Text(axe("Ouvrez TorahAxe pour mettre à jour.", "Open TorahAxe to update.")).font(.footnote)
+                    Text(axe("Ouvrez TorahAxe pour mettre à jour.", "Open TorahAxis to update.")).font(.footnote)
                 }
                 Spacer(minLength: 0)
             }

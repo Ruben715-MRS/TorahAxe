@@ -1,6 +1,7 @@
 {
   "version": "4.0",
   "lang": "fr",
+  "app_name": "TorahAxe",
   "app": {
     "title": "TorahAxe",
     "subtitle": "La vie juive au quotidien",

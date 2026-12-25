@@ -72,7 +72,7 @@ struct StudyWidgetView: View {
                         .lineLimit(1)
                 }
                 if lines.isEmpty {
-                    Text(axe("Toutes les cartes d'étude sont masquées dans les réglages de TorahAxe.", "All study cards are hidden in TorahAxe's settings."))
+                    Text(axe("Toutes les cartes d'étude sont masquées dans les réglages de TorahAxe.", "All study cards are hidden in TorahAxis's settings."))
                         .font(.footnote)
                 }
                 ForEach(lines) { line in

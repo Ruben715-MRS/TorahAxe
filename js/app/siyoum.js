@@ -202,7 +202,7 @@ function siyoumRender() {
     frame.appendChild(syEl('p', 'siyoum-detail', (units ? units + ' · ' : '') + siyoumSpan(entry)));
     frame.appendChild(syEl('p', 'siyoum-detail', t('siyoum.duration', { duration: siyoumDuration(entry) })));
     frame.appendChild(siyoumMedalSvg('or', 64, true));
-    frame.appendChild(syEl('p', 'siyoum-foot', 'TorahAxe · ' + siyoumHebrewDate(entry.done) + ' · ' + plansDate(entry.done)));
+    frame.appendChild(syEl('p', 'siyoum-foot', t('app_name') + ' · ' + siyoumHebrewDate(entry.done) + ' · ' + plansDate(entry.done)));
     paper.appendChild(frame);
     body.appendChild(paper);
 
@@ -439,7 +439,7 @@ function siyoumDrawImage(entry) {
     ctx.beginPath(); ctx.moveTo(W / 2 - 30, cy + 2); ctx.lineTo(W / 2 - 8, cy + 24); ctx.lineTo(W / 2 + 34, cy - 20); ctx.stroke();
     ctx.fillStyle = '#66717D';
     ctx.font = '28px ' + serif;
-    ctx.fillText('TorahAxe · ' + siyoumHebrewDate(entry.done), W / 2, H - 150);
+    ctx.fillText(t('app_name') + ' · ' + siyoumHebrewDate(entry.done), W / 2, H - 150);
     return canvas;
 }
 

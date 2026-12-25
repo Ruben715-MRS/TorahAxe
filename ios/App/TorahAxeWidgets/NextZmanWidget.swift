@@ -42,7 +42,7 @@ struct NextZmanView: View {
                     Image(systemName: "location.slash")
                 }
             } else {
-                Text(axe("Choisissez un lieu dans les Zmanim de TorahAxe.", "Choose a location in TorahAxe's Zmanim.")).font(.caption).lineLimit(3)
+                Text(axe("Choisissez un lieu dans les Zmanim de TorahAxe.", "Choose a location in TorahAxis's Zmanim.")).font(.caption).lineLimit(3)
             }
         } else {
             TodayMessageView(state: entry.state == .ready ? .stale : entry.state, family: family)

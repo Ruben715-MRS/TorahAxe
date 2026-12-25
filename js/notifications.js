@@ -220,7 +220,7 @@
         if (!p) return Promise.resolve(false);
         return p.requestPermissions().then(function (r) {
             if (r.display !== 'granted') return false;
-            return p.schedule({ notifications: [{ id: ID_BASE + ID_SPAN - 1, title: 'TorahAxe', body: deps.tr('tools.zm_rem_test_body'), schedule: { at: new Date(deps.now() + (seconds || 5) * 1000) } }] }).then(function () { return true; });
+            return p.schedule({ notifications: [{ id: ID_BASE + ID_SPAN - 1, title: deps.tr('app_name'), body: deps.tr('tools.zm_rem_test_body'), schedule: { at: new Date(deps.now() + (seconds || 5) * 1000) } }] }).then(function () { return true; });
         }).catch(function () { return false; });
     }
 

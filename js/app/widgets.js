@@ -112,7 +112,7 @@ function prayerActivityPreview() {
     const card = uiNode('div', 'pa-card');
     card.setAttribute('aria-hidden', 'true');
     const top = uiNode('div', 'pa-line');
-    top.append(uiNode('span', 'pa-app', 'TorahAxe'), uiNode('span', 'pa-done', '✓ ' + t('widgets.prayer_activity_done')));
+    top.append(uiNode('span', 'pa-app', t('app_name')), uiNode('span', 'pa-done', '✓ ' + t('widgets.prayer_activity_done')));
     const main = uiNode('div', 'pa-line');
     const text = uiNode('span', 'pa-text');
     text.append(uiNode('strong', '', t('widgets.prayer_activity_sample_name')), uiNode('span', '', t('widgets.prayer_activity_sample_end')));

@@ -96,11 +96,11 @@ struct QuoteView: View {
             // Les citations ne sont pas encore chargées par l'app (première ouverture) : on le dit au lieu d'un cadre vide.
             switch family {
             case .accessoryRectangular:
-                Text(axe("Ouvrez TorahAxe pour afficher la citation du jour.", "Open TorahAxe to show the quote of the day.")).font(.caption).lineLimit(3)
+                Text(axe("Ouvrez TorahAxe pour afficher la citation du jour.", "Open TorahAxis to show the quote of the day.")).font(.caption).lineLimit(3)
             default:
                 VStack(alignment: .leading, spacing: 4) {
                     Text(axe("Citation du jour", "Quote of the day")).font(.caption2.weight(.semibold)).textCase(.uppercase).axeGold()
-                    Text(axe("Ouvrez TorahAxe pour afficher la citation du jour.", "Open TorahAxe to show the quote of the day.")).font(.footnote).foregroundStyle(Color.axeInk)
+                    Text(axe("Ouvrez TorahAxe pour afficher la citation du jour.", "Open TorahAxis to show the quote of the day.")).font(.footnote).foregroundStyle(Color.axeInk)
                     Spacer(minLength: 0)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

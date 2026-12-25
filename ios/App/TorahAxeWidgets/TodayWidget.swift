@@ -144,7 +144,7 @@ struct TodayMediumView: View {
                             .lineLimit(1)
                     }
                     if entry.next.isEmpty {
-                        Text(entry.hasPlace ? axe("Plus d'horaire préparé : ouvrez TorahAxe.", "No more times prepared: open TorahAxe.") : axe("Choisissez un lieu dans les Zmanim pour les horaires.", "Choose a location in Zmanim to see the times."))
+                        Text(entry.hasPlace ? axe("Plus d'horaire préparé : ouvrez TorahAxe.", "No more times prepared: open TorahAxis.") : axe("Choisissez un lieu dans les Zmanim pour les horaires.", "Choose a location in Zmanim to see the times."))
                             .font(.caption2)
                             .foregroundStyle(Color.axeInk.opacity(0.75))
                     }
@@ -211,18 +211,18 @@ struct TodayMessageView: View {
     let family: WidgetFamily
 
     private var text: String {
-        state == .stale ? axe("Ouvrez TorahAxe pour mettre à jour.", "Open TorahAxe to update.") : axe("Ouvrez TorahAxe une fois pour afficher le jour.", "Open TorahAxe once to show the day.")
+        state == .stale ? axe("Ouvrez TorahAxe pour mettre à jour.", "Open TorahAxis to update.") : axe("Ouvrez TorahAxe une fois pour afficher le jour.", "Open TorahAxis once to show the day.")
     }
 
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text(axe("TorahAxe : ouvrez l'app", "TorahAxe: open the app"))
+            Text(axe("TorahAxe : ouvrez l'app", "TorahAxis: open the app"))
         case .accessoryRectangular, .accessoryCircular:
             Text(text).font(.caption).lineLimit(3)
         default:
             VStack(alignment: .leading, spacing: 4) {
-                Text("TorahAxe").font(.caption.weight(.semibold)).axeGold()
+                Text(axe("TorahAxe", "TorahAxis")).font(.caption.weight(.semibold)).axeGold()
                 Text(text).font(.footnote).foregroundStyle(Color.axeInk)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
