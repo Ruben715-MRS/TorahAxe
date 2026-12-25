@@ -36,16 +36,16 @@ function souccotToday() {
 
 function souccotTime(s, ms) { return ms === null || ms === undefined || !s.tz ? '—' : ZmanimCore.formatTime(ms, s.tz, uiLocale()); }
 
-// La jauge : les jours de la fête, de Souccot à Sim'hat Torah ; la veille, vide (la fête commence ce soir).
+// La jauge : les sept jours de Souccot, puis, à part, ceux de Chemini Atséret ; la veille, vide (la fête commence ce soir).
 function souccotRing(s, forCard) {
-    const n = s.phase === 'eve' ? 0 : s.day;
-    return checkRing({ n: n, total: s.total, ratio: n / s.total }, t(s.phase === 'eve' ? 'souccot.center_eve' : 'souccot.center'), 'souccot-ring', forCard);
+    return checkRing({ n: s.ringDay, total: s.ringTotal, ratio: s.ringDay / s.ringTotal }, t(s.phase === 'eve' ? 'souccot.center_eve' : 'souccot.center'), 'souccot-ring', forCard);
 }
 
 // « Souccot · jour 1 », « 'Hol haMoed · jour 4 », « Hocha'ana Rabba », « Chemini Atséret », « Sim'hat Torah », « Souccot · ce soir ».
 function souccotCardLabel(s) {
     if (s.phase === 'eve') return t('souccot.card_eve');
-    if (s.kind === 'chemini' || s.kind === 'simhat' || s.kind === 'hr') return t('souccot.card_day_n', { n: s.day });
+    if (s.kind === 'chemini' || s.kind === 'simhat') return t('souccot.card_chemini');
+    if (s.kind === 'hr') return t('souccot.card_day_n', { n: s.day });
     return t(s.kind === 'hm' ? 'souccot.card_hm' : 'souccot.card_yt', { n: s.day });
 }
 function souccotCardValue(s) {
@@ -71,7 +71,7 @@ function souccotBar(s) {
     bar.textContent = '';
     const btn = (key, fn) => { const b = pourimEl('button', '', t(key)); b.type = 'button'; b.onclick = fn; bar.appendChild(b); };
     btn('souccot.bar_laws', souccotOpenLaws);
-    if (s && s.loulav) btn('souccot.bar_loulav', () => souccotOpenSection('loulav'));
+    if (s && s.loulav) btn('souccot.bar_loulav', () => openLoulav('screen-souccot'));
     else btn('souccot.bar_soucca', () => souccotOpenSection('soucca'));
     btn('souccot.bar_siddur', souccotOpenSiddur);
 }
@@ -80,6 +80,13 @@ function souccotLink(id) {
     const b = pourimEl('button', 'chavouot-link souccot-link', t('souccot.open', { what: t('souccot.s_' + id) }));
     b.type = 'button';
     b.onclick = () => souccotOpenSection(id);
+    return b;
+}
+
+function souccotGuideLink() {
+    const b = pourimEl('button', 'chavouot-link souccot-link', t('loulav.open'));
+    b.type = 'button';
+    b.onclick = () => openLoulav('screen-souccot');
     return b;
 }
 
@@ -94,7 +101,8 @@ function souccotRender() {
     }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     const note = (key, params, cls) => body.appendChild(linkedEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params), 'screen-souccot'));
-    const label = s.phase === 'eve' ? t('souccot.label_eve') : t('souccot.label_day', { n: s.day, total: s.total, name: souccotCardValue(s) });
+    const label = s.phase === 'eve' ? t('souccot.label_eve')
+        : s.day > 7 ? souccotCardValue(s) : t('souccot.label_day', { n: s.day, total: 7, name: souccotCardValue(s) });
     body.appendChild(pourimEl('p', 'fast-phase', label));
     body.appendChild(souccotRing(s, false));
 
@@ -119,7 +127,7 @@ function souccotRender() {
         note('souccot.soucca_meals');
         if (s.loulav) {
             note(s.day === 1 || (s.day === 2 && s.shabbatFirst) ? 'souccot.loulav_first' : 'souccot.loulav');
-            body.appendChild(souccotLink('loulav'));
+            body.appendChild(souccotGuideLink());
         } else note('souccot.loulav_shabbat', {}, 'han-warn');
         note(s.shabbat ? 'souccot.hallel_shabbat' : s.kind === 'hr' ? 'souccot.hallel_hr' : 'souccot.hallel');
         if (s.kind === 'hm' || s.kind === 'hr') note('souccot.tefillin_' + rite);

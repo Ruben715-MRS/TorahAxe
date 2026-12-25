@@ -44,3 +44,13 @@ test('Pas de loulav le Chabbat ; Érouv tavchilin quand la fête précède un Ch
         assert.strictEqual(S.state({ fixed: first - 1, israel: true }).eruv, false);
     }
 });
+
+test('Souccot dure sept jours ; Chemini Atséret a sa propre jauge', () => {
+    const first = Y.hebrewToFixed(5787, 'Tishri', 15);
+    const hm = S.state({ fixed: first + 2 });
+    assert.deepStrictEqual([hm.ringDay, hm.ringTotal, hm.last], [3, 7, first + 6]);
+    assert.deepStrictEqual([S.state({ fixed: first + 7 }).ringDay, S.state({ fixed: first + 7 }).ringTotal], [1, 2]);
+    assert.deepStrictEqual([S.state({ fixed: first + 8 }).ringDay, S.state({ fixed: first + 8 }).last], [2, first + 8]);
+    assert.strictEqual(S.state({ fixed: first + 7, israel: true }).ringTotal, 1);
+    assert.strictEqual(S.state({ fixed: first - 1 }).last, first + 6);
+});

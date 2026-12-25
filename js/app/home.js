@@ -1752,10 +1752,11 @@ function homeRenderToday(content) {
     // De même la veille et le jour d'un jeûne : la carte du jeûne ouvre ses lois, et la carte large montre ce qui vient après lui.
     const hanoukaNow = !fast && !showPourim && !tbv && !pessah && !lag && !chavouot && !rh && !td && !bhm && !souccot && !omerRight && (!!lighting.night || !!(feast && feast.ongoing && feast.id === 'hanouka'));
     // Pourim : après lui, sans Chouchan Pourim (le lendemain).
-    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : lag ? homeNextFeast(day, true, lag.fixed) : chavouot ? homeNextFeast(day, true, chavouot.first + chavouot.total - 1) : rh ? homeNextFeast(day, true, rh.first + 1) : td ? homeNextFeast(day, true) : bhm ? homeNextFeast(day, true) : souccot ? homeNextFeast(day, true, souccot.first + souccot.total - 1) : omerRight ? homeNextFeast(day, true, 0, ['pessahcheni']) : pessah ? homeNextFeast(day, true, pessah.first + pessah.total - 1) : tbv ? homeNextFeast(day, true, tbv.fixed) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
+    const after = showPourim ? homeNextFeast(day, true, pourim.fixed + 1) : lag ? homeNextFeast(day, true, lag.fixed) : chavouot ? homeNextFeast(day, true, chavouot.first + chavouot.total - 1) : rh ? homeNextFeast(day, true, rh.first + 1) : td ? homeNextFeast(day, true) : bhm ? homeNextFeast(day, true) : souccot ? homeNextFeast(day, true, souccot.last) : omerRight ? homeNextFeast(day, true, 0, ['pessahcheni']) : pessah ? homeNextFeast(day, true, pessah.first + pessah.total - 1) : tbv ? homeNextFeast(day, true, tbv.fixed) : hanoukaNow ? homeNextFeast(day, true) : fast ? homeNextFeast(day, true, fast.fixed) : null;
     if (after) {
         const nrow = hEl('div', 'home-cards');
-        const nname = t('tools.hcal_f_' + after.id + '_name');
+        // Après Souccot vient une autre fête, Chemini Atséret, avec Sim'hat Torah (le même jour en Israël, le lendemain en diaspora) : on nomme les deux.
+        const nname = after.id === 'chemini' ? t('souccot.name_chemini_simhat') : t('tools.hcal_f_' + after.id + '_name');
         const ncard = homeInfoCard(t('tools.home_next_feasts'), nname, after.days === 1 ? t('tools.home_next_feasts_tomorrow') : t('tools.home_next_feasts_in', { n: after.days }),
             () => hcalOpenFeast(after.id, after.year, after.israel));
         ncard.classList.add('home-card-wide');

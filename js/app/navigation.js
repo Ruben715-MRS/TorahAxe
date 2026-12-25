@@ -53,6 +53,7 @@ function showScreen(screenId, direction) {
         target = document.getElementById(screenId);
     } else navForward(screenId);
     navCurrent = screenId;
+    if (screenId !== 'screen-loulav' && typeof loulavStop === 'function') loulavStop();
     if (screenId !== 'screen-tool-kotel' && typeof kotelStopSensor === 'function') {
         const compass = document.getElementById('screen-tool-kotel');
         if (compass && !compass.classList.contains('hidden')) kotelStopSensor();

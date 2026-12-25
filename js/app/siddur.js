@@ -5067,9 +5067,24 @@ function sdRenderSection(section) {
         wrap.appendChild(frEl);
         return wrap;
     };
+    // Souccot, les jours où l'on prend le loulav : sous les versets du Hallel où on l'agite, chaque mot avec sa direction (js/app/loulav.js).
+    // Deux segments de suite avec le même verset (« Ana » répété) : une seule carte, après le second.
+    const loulavCtx = sdDayCtx || sdCtx;
+    const loulavDay = /(^|-)hallel$/.test(SiddurCore.parseRangeId(section.id).base) && !!loulavCtx && loulavCtx.flags.sukkot && !loulavCtx.flags.shabbat && typeof loulavSiddurCard === 'function';
+    const loulavAt = i => (i < bares.length ? LoulavCore.versesIn(bares[i]) : []);
+    const seg1 = (i) => {
+        const r = seg0(i);
+        if (!loulavDay || prof.hidden.has(i)) return r;
+        const verses = loulavAt(i);
+        if (!verses.length || verses.join() === loulavAt(i + 1).join()) return r;
+        const wrap = document.createDocumentFragment();
+        wrap.appendChild(r);
+        wrap.appendChild(loulavSiddurCard(verses));
+        return wrap;
+    };
     // Le psaume « Lamnatséa'h binguinot », partout où il figure, est suivi de son image en forme de ménora (assets/images/menora-psaume.svg).
     const seg = (i) => {
-        const r = seg0(i);
+        const r = seg1(i);
         if (!SD_MENORA_PSALM.test(bares[i]) || bares[i].length > 400) return r;
         if (r.nodeType === 11 && !r.childNodes.length) return r;      // le segment est masqué (« masquer les passages pas aujourd'hui »)
         const wrap = document.createDocumentFragment();

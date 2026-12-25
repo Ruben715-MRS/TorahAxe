@@ -4,7 +4,9 @@
 // Pour la carte de l'accueil et l'écran de Souccot (js/app/souccot.js). Pur : testable sous `npm test`.
 //  - 'eve' : la veille (14 Tichri), la fête commence ce soir ;
 //  - 'day' : du 15 Tichri à Sim'hat Torah (22 Tichri en Israël, où il se confond avec Chemini Atséret ; 23 Tichri en diaspora).
-// `day` va de 1 à `total` (8 en Israël, 9 en diaspora) ; `kind` dit ce qu'est le jour :
+// Souccot dure SEPT jours ; Chemini Atséret (un jour en Israël, deux avec Sim'hat Torah en diaspora) est une autre fête. `ringDay` / `ringTotal` sont la jauge de la
+// fête en cours : jour N / 7 pendant Souccot, puis 1 / 1 (Israël) ou N / 2 pour Chemini Atséret. `last` : le dernier jour (fixe) de la fête en cours ou qui vient.
+// `day` va de 1 à 8 (Israël) ou 9 (diaspora), compté depuis le 15 Tichri ; `kind` dit ce qu'est le jour :
 //  'yt' (jour de fête de Souccot : le 15, et le 16 en diaspora), 'hm' ('Hol haMoed), 'hr' (Hocha'ana Rabba, le 21), 'chemini' (le 22), 'simhat' (le 23, diaspora).
 // En Israël, le 22 est 'chemini' avec `simhat` vrai. `loulav` : on prend les quatre espèces (du 1er au 7e jour, sauf Chabbat).
 // `oushpiz` : l'invité du jour (0 = Avraham … 6 = David), du 1er au 7e jour. `eruv` : l'Érouv tavchilin se fait ce jour-là (veille d'un jour de fête suivi
@@ -27,18 +29,21 @@
         var year = C.hebrewFromFixed(o.fixed).year;
         var first = CY.hebrewToFixed(year, 'Tishri', 15);
         var n = o.israel ? 1 : 2;
-        var total = 7 + n;
-        var out = { first: first, year: year, total: total, shabbat: C.weekdayOf(o.fixed) === 6, shabbatFirst: C.weekdayOf(first) === 6,
+        var end = 7 + n;
+        var out = { first: first, year: year, ringDay: 0, ringTotal: 7, last: first + 6, shabbat: C.weekdayOf(o.fixed) === 6, shabbatFirst: C.weekdayOf(first) === 6,
             simhat: false, loulav: false, oushpiz: null, eruv: false, tonight: null };
         if (o.fixed === first - 1) {
             out.phase = 'eve';
             out.eruv = needsEruv(first, n);
             return out;
         }
-        if (o.fixed < first || o.fixed >= first + total) return null;
+        if (o.fixed < first || o.fixed >= first + end) return null;
         var day = o.fixed - first + 1;
         out.phase = 'day';
         out.day = day;
+        out.ringDay = day <= 7 ? day : day - 7;
+        out.ringTotal = day <= 7 ? 7 : n;
+        out.last = day <= 7 ? first + 6 : first + end - 1;
         out.kind = day <= n ? 'yt' : day < 7 ? 'hm' : day === 7 ? 'hr' : day === 8 ? 'chemini' : 'simhat';
         out.simhat = day === 9 || (o.israel && day === 8);
         out.loulav = day <= 7 && !out.shabbat;

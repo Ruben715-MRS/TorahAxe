@@ -19469,7 +19469,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pessah-steps li.pourim-item { cursor: default; }
 
 /* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
-#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah, #screen-omer, #screen-lagbaomer, #screen-chavouot, #screen-rochhachana, #screen-techouva, #screen-troissemaines, #screen-souccot { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
+#screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah, #screen-omer, #screen-lagbaomer, #screen-chavouot, #screen-rochhachana, #screen-techouva, #screen-troissemaines, #screen-souccot, #screen-loulav { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
 .han-bar button:active { opacity: .7; }
@@ -21305,3 +21305,35 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .teh-num { min-height: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-2); color: var(--accent); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 .teh-num.active { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); border-color: var(--text-dark); }
 :root[data-theme="dark"] .teh-num:not(.active) { color: var(--text-dark); }
+
+/* Le guide du loulav (js/app/loulav.js) et ses repères dans le Hallel du Siddour. */
+.lv-title { margin: 14px 0 0; font-size: 1.05rem; }
+.lv-steps { list-style: decimal; margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; font-size: .95rem; text-align: start; }
+.lv-facing { align-self: stretch; }
+.lv-stage { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lv-step-name { margin: 0; font-weight: 700; font-size: 1.15rem; }
+.lv-dial { max-width: 240px; }
+.lv-ring { fill: var(--surface); stroke: var(--border-soft); stroke-width: 3; }
+.lv-letter { fill: var(--text-dark); }
+.lv-arrow { fill: #b8912a; }
+.lv-updown { fill: #b8912a; font-size: 190px; font-weight: 700; }
+.lv-stage.is-good .lv-arrow { fill: #4c7a1d; }
+.lv-stage.is-good .lv-ring { stroke: #4c7a1d; stroke-width: 8; }
+#loulav-rose { transform-origin: 160px 160px; }
+.lv-status { margin: 0; min-height: 1.4em; text-align: center; font-weight: 600; }
+.lv-nav { display: flex; gap: 8px; align-self: stretch; }
+.lv-btn { flex: 1 1 0; min-height: 44px; border-radius: 12px; border: 1.5px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font: inherit; font-weight: 600; }
+.lv-sensor { flex: none; align-self: stretch; }
+.lv-list { align-self: stretch; border: 1px solid var(--border-soft); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.lv-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--border-soft); background: transparent; color: var(--text-dark); font: inherit; text-align: start; }
+.lv-row:last-child { border-bottom: 0; }
+.lv-row span { flex: 1; }
+.lv-row.is-on { background: rgba(111, 138, 46, .18); font-weight: 700; }
+.lv-strip { display: flex; align-self: stretch; gap: 4px; }
+.lv-cell { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; background: rgba(111, 138, 46, .14); }
+.lv-word { font-family: 'Frank Ruhl Libre', serif; font-size: 1.15rem; line-height: 1.4; }
+.lv-dir { display: flex; flex-direction: column; align-items: center; font-size: .68rem; line-height: 1.2; }
+.lv-dir b { font-size: 1.15rem; }
+.lv-card { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 14px; padding: 10px; border: 1.5px solid #6f8a2e; border-radius: 14px; color: var(--text-dark); }
+.lv-card-title { margin: 0; font-size: .85rem; font-weight: 700; text-align: center; }
+.lv-card-open { align-self: center; min-height: 36px; padding: 4px 14px; border: 0; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 700; text-decoration: underline; }
