@@ -21336,4 +21336,19 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .lv-dir b { font-size: 1.15rem; }
 .lv-card { display: flex; flex-direction: column; gap: 6px; margin: 8px 0 14px; padding: 10px; border: 1.5px solid #6f8a2e; border-radius: 14px; color: var(--text-dark); }
 .lv-card-title { margin: 0; font-size: .85rem; font-weight: 700; text-align: center; }
-.lv-card-open { align-self: center; min-height: 36px; padding: 4px 14px; border: 0; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 700; text-decoration: underline; }
+.lv-guide { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.lv-tap { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 8px 4px; border: 0; border-radius: 12px; background: rgba(111, 138, 46, .14); color: var(--text-dark); font: inherit; }
+.lv-verse { font-family: 'Frank Ruhl Libre', serif; font-size: 1.6rem; line-height: 1.7; text-align: center; }
+.lv-tok.is-todo { opacity: .28; }
+.lv-tok.is-now { opacity: .5; border-bottom: 3px solid #b8912a; }
+.lv-cue { display: flex; flex-direction: column; align-items: center; min-height: 1.4em; }
+.lv-guide.is-running .lv-cue { min-height: 92px; justify-content: center; }
+.lv-big { font-size: 3.6rem; line-height: 1.1; color: #8a6c17; }
+:root[data-theme="dark"] .lv-big { color: #e0bd58; }
+.lv-cue-name { font-weight: 700; }
+.lv-hint { font-size: .8rem; opacity: .75; }
+.lv-auto, .lv-find { min-height: 36px; padding: 4px 14px; border: 0; background: transparent; color: inherit; font: inherit; font-size: .85rem; font-weight: 700; }
+.lv-find { align-self: center; }
+.lv-needle { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font-size: .85rem; }
+.lv-needle[hidden], .lv-needle b[hidden] { display: none; }
+.lv-needle b { display: inline-block; font-size: 2rem; line-height: 1; }

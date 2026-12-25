@@ -68,17 +68,116 @@ function loulavStrip(verse) {
     return strip;
 }
 
+// --- Le verset guidé, dans le Hallel du Siddour ----------------------------------------------------------------------------------------------
+// On touche le verset : ses mots passent en gris et la flèche du premier geste apparaît. Chaque toucher (ou le défilement) fonce le mot et passe
+// à la direction suivante. Sans capteur : la boussole ne sert, à la demande, qu'à trouver de quel côté se placer.
+const LOULAV_AUTO_MS = 2500;          // le temps des trois allers-retours d'une direction
+
+function loulavGuide(verse) {
+    const rite = loulavRite();
+    const moves = LoulavCore.moves(verse, rite);
+    const root = pourimEl('div', 'lv-guide');
+    const tap = root.appendChild(pourimEl('button', 'lv-tap'));
+    tap.type = 'button';
+    const line = tap.appendChild(pourimEl('span', 'lv-verse'));
+    line.lang = 'he';
+    line.dir = 'rtl';
+    let last = -1;      // le Nom fonce avec le mot qui le précède
+    const tokens = LoulavCore.verseTokens(verse, rite).map(tk => {
+        const el = pourimEl('span', 'lv-tok', tk.he);
+        line.appendChild(el);
+        line.appendChild(document.createTextNode(' '));
+        if (tk.word !== null) last = tk.word;
+        return { el: el, word: last, name: tk.word === null };
+    });
+    const cue = tap.appendChild(pourimEl('span', 'lv-cue'));
+    cue.setAttribute('aria-live', 'polite');
+    const auto = root.appendChild(pourimEl('button', 'lv-auto'));
+    auto.type = 'button';
+
+    let pos = -1;       // -1 : au repos ; 0 à 5 : le geste à faire ; 6 : la phrase est finie
+    let timer = 0;
+    const stopAuto = () => { clearInterval(timer); timer = 0; };
+    const draw = () => {
+        const move = pos >= 0 && pos < moves.length ? moves[pos] : null;
+        root.classList.toggle('is-running', pos >= 0);
+        tokens.forEach(tk => {
+            // Un mot fonce quand son dernier geste est fait.
+            const done = pos >= 0 && !moves.slice(pos).some(m => m.word === tk.word);
+            tk.el.classList.toggle('is-todo', pos >= 0 && !done);
+            tk.el.classList.toggle('is-now', !!move && !tk.name && move.word === tk.word);
+        });
+        cue.textContent = '';
+        if (move) {
+            cue.appendChild(pourimEl('b', 'lv-big', LOULAV_ARROWS[move.dir]));
+            const wind = loulavWind(move.dir);
+            cue.appendChild(pourimEl('span', 'lv-cue-name', loulavDirName(move.dir) + (wind ? ' · ' + wind : '')));
+        } else cue.appendChild(pourimEl('span', 'lv-hint', t(pos < 0 ? 'loulav.tap_start' : 'loulav.tap_done')));
+        auto.textContent = t(timer ? 'loulav.auto_stop' : 'loulav.auto');
+    };
+    const next = () => {
+        pos = pos >= moves.length ? 0 : pos + 1;
+        if (pos >= moves.length) stopAuto();
+        draw();
+    };
+    tap.onclick = () => { stopAuto(); next(); };
+    auto.onclick = () => {
+        if (timer) { stopAuto(); draw(); return; }
+        if (pos < 0 || pos >= moves.length) pos = 0;
+        timer = setInterval(() => {
+            // La page a changé ou le Siddour a été redessiné : on s'arrête.
+            if (!root.isConnected || !root.offsetParent) { stopAuto(); draw(); return; }
+            next();
+        }, LOULAV_AUTO_MS);
+        draw();
+    };
+    draw();
+    return root;
+}
+
 // La carte posée dans le Hallel du Siddour, sous le verset (verses : ['hodu'], ['ana'] ou les deux).
 function loulavSiddurCard(verses) {
     const card = pourimEl('aside', 'lv-card');
     card.lang = UI_LANG;
     card.appendChild(pourimEl('p', 'lv-card-title', t('loulav.card_title')));
-    verses.forEach(v => card.appendChild(loulavStrip(v)));
-    const open = pourimEl('button', 'lv-card-open', t('loulav.card_open'));
-    open.type = 'button';
-    open.onclick = () => openLoulav('screen-tool-siddur');
-    card.appendChild(open);
+    verses.forEach(v => card.appendChild(loulavGuide(v)));
+    // Trouver l'est (ou Jérusalem) : la seule fois où la boussole sert, pour se placer.
+    const find = card.appendChild(pourimEl('button', 'lv-find', '🧭 ' + t('loulav.find_' + loulavFacingMode())));
+    find.type = 'button';
+    const needle = card.appendChild(pourimEl('p', 'lv-needle'));
+    needle.hidden = true;
+    needle.appendChild(pourimEl('b', '', '↑'));
+    needle.appendChild(pourimEl('span', ''));
+    find.onclick = () => {
+        const show = needle.hidden;
+        document.querySelectorAll('.lv-needle').forEach(n => { n.hidden = true; });
+        loulavStop();
+        if (!show) return;
+        needle.hidden = false;
+        loulavStartSensor(false);
+        loulavUpdateNeedle();
+    };
     return card;
+}
+
+// La petite flèche qui montre le côté : relative au haut du téléphone.
+function loulavUpdateNeedle() {
+    const needle = Array.prototype.find.call(document.querySelectorAll('.lv-needle'), n => !n.hidden);
+    if (!needle) return;
+    if (!needle.offsetParent) { needle.hidden = true; loulavStop(); return; }
+    const facing = loulavFacing(), arrow = needle.firstChild;
+    const live = loulavHeading !== null;
+    arrow.hidden = !live;
+    arrow.style.transform = live ? 'rotate(' + (facing - loulavHeading).toFixed(0) + 'deg)' : '';
+    needle.lastChild.textContent = t(live ? 'loulav.there_' + loulavFacingMode() : loulavSensor === 'on' ? 'loulav.waiting' : 'loulav.no_sensor',
+        { deg: Math.round(facing), wind: t('tools.kotel_wind_' + CompassCore.wind(facing)) });
+}
+
+// Le capteur a changé d'état : on redessine ce qui est à l'écran (le guide, ou la flèche du Hallel).
+function loulavRefresh() {
+    const screen = document.getElementById('screen-loulav');
+    if (screen && !screen.classList.contains('hidden')) loulavRender();
+    else loulavUpdateNeedle();
 }
 
 function openLoulav(fromScreen) {
@@ -91,9 +190,7 @@ function openLoulav(fromScreen) {
 
 function loulavBack() {
     loulavStop();
-    // Depuis le Siddour : on revient à la page du Hallel, telle quelle (sans la reconstruire).
-    if (loulavReturn === 'screen-tool-siddur') showScreen(loulavReturn, 'back');
-    else gamesBackTo(loulavReturn);
+    gamesBackTo(loulavReturn);
 }
 
 // --- Le capteur ------------------------------------------------------------------------------------------------------------------------------
@@ -106,6 +203,7 @@ function loulavOnOrientation(e) {
     loulavRaw = CompassCore.smooth(loulavRaw, reading.degrees, 0.25);
     loulavHeading = CompassCore.trueHeading(loulavRaw, reading.magnetic ? loulavDecl : 0);
     loulavUpdate();
+    loulavUpdateNeedle();
 }
 
 function loulavStartSensor(auto) {
@@ -120,32 +218,32 @@ function loulavStartSensor(auto) {
             if (session === loulavSession && data) loulavOnOrientation({ webkitCompassHeading: data.magneticHeading, webkitCompassAccuracy: data.accuracy });
         })).then(h => { if (session === loulavSession) loulavHandle = h; else if (h && h.remove) h.remove(); }).catch(() => {});
         Promise.resolve(native.start()).then(r => {
-            if (session === loulavSession && r && r.available === false) { loulavStop(); loulavSensor = 'none'; loulavRender(); }
+            if (session === loulavSession && r && r.available === false) { loulavStop(); loulavSensor = 'none'; loulavRefresh(); }
         }).catch(() => {});
         return;
     }
     const DOE = window.DeviceOrientationEvent;
-    if (!DOE) { loulavSensor = 'none'; loulavRender(); return; }
+    if (!DOE) { loulavSensor = 'none'; loulavRefresh(); return; }
     const start = () => {
         if (session !== loulavSession) return;
         window.addEventListener('deviceorientationabsolute', loulavOnOrientation, true);
         window.addEventListener('deviceorientation', loulavOnOrientation, true);
         loulavSensor = 'on';
-        loulavRender();
+        loulavRefresh();
         // Un appareil sans capteur (ordinateur) n'envoie jamais de cap.
         loulavTimer = setTimeout(() => {
             if (session !== loulavSession || loulavHeading !== null) return;
             loulavStop();
             loulavSensor = typeof DOE.requestPermission === 'function' && auto === true ? 'off' : 'none';
-            loulavRender();
+            loulavRefresh();
         }, 5000);
     };
     // iOS n'affiche sa demande d'autorisation que sur un toucher.
     if (typeof DOE.requestPermission === 'function' && auto !== true) {
         Promise.resolve(DOE.requestPermission(true)).then(r => {
             if (session !== loulavSession) return;
-            if (r === 'granted') start(); else { loulavSensor = 'denied'; loulavRender(); }
-        }).catch(() => { if (session === loulavSession) { loulavSensor = 'denied'; loulavRender(); } });
+            if (r === 'granted') start(); else { loulavSensor = 'denied'; loulavRefresh(); }
+        }).catch(() => { if (session === loulavSession) { loulavSensor = 'denied'; loulavRefresh(); } });
     } else start();
 }
 

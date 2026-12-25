@@ -6523,10 +6523,18 @@ window.TORAHAXE_UI = {
    "hallel_ashkenaze": "One waves at “Hodu” at the beginning (the congregation at each “Hodu” refrain; the leader at “Hodu” and “Yomar na”), at both “Ana Hashem hoshia na”, then at “Hodu” at the end.",
    "name_note": "There is no movement on the Name of God. At “Ana”, each word takes two directions.",
    "note": "Customs differ between communities: follow yours, and if in doubt ask your rabbi.",
-   "card_title": "Lulav: one word, one direction (none on the Name)",
-   "card_open": "See the compass ›",
    "bar_blessing": "The blessing",
-   "bar_hallel": "Hallel"
+   "bar_hallel": "Hallel",
+   "card_title": "Lulav: one word, one direction",
+   "tap_start": "Tap the verse to be guided",
+   "tap_done": "The whole verse is said ✓ · tap to start again",
+   "auto": "▶ Advance automatically",
+   "auto_stop": "❚❚ Stop advancing",
+   "find_east": "Where is east?",
+   "find_prayer": "Where is Jerusalem?",
+   "there_east": "East is that way (hold the phone flat).",
+   "there_prayer": "Jerusalem is that way (hold the phone flat).",
+   "no_sensor": "No compass here: bearing {deg}° ({wind})."
   },
   "souccot": {
    "card_chemini": "Festival",

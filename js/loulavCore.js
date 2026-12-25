@@ -22,6 +22,22 @@
         ana: ['אָנָּא', 'הוֹשִׁיעָה', 'נָּא']
     };
 
+    // Le verset entier, mot à mot : `word` est le rang du mot balancé dans WORDS, null pour le Nom (on le dit sans mouvement).
+    var NAMES = { habad: ['לַייָ', 'יְיָ'], other: ['לַיהֹוָה', 'יְהֹוָה'] };
+    function verseTokens(verse, rite) {
+        var name = NAMES[rite === 'habad' ? 'habad' : 'other'], w = WORDS[verse];
+        var at = function (i) { return { he: w[i], word: i }; };
+        if (verse === 'hodu') return [at(0), { he: name[0], word: null }].concat([1, 2, 3, 4, 5].map(at));
+        return [at(0), { he: name[1], word: null }, at(1), at(2)];
+    }
+
+    // Les gestes d'un verset, dans l'ordre : [{ word, dir }] (six dans les deux versets).
+    function moves(verse, rite) {
+        var out = [];
+        steps(verse, rite).forEach(function (s, i) { s.dirs.forEach(function (d) { out.push({ word: i, dir: d }); }); });
+        return out;
+    }
+
     function order(rite) { return (ORDER[rite] || ARI).slice(); }
 
     // Les mots d'un verset avec leurs directions : [{ he, dirs }].
@@ -41,5 +57,5 @@
         return out;
     }
 
-    return { order: order, steps: steps, bearing: bearing, versesIn: versesIn };
+    return { order: order, steps: steps, verseTokens: verseTokens, moves: moves, bearing: bearing, versesIn: versesIn };
 }));

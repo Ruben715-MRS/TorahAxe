@@ -9456,10 +9456,18 @@
    "hallel_ashkenaze": "On agite à « Hodou » au début (l'assemblée à chaque reprise de « Hodou » ; l'officiant à « Hodou » et à « Yomar na »), aux deux « Ana Hachem hochia na », puis à « Hodou » à la fin.",
    "name_note": "On ne fait aucun mouvement sur le Nom de Dieu. À « Ana », chaque mot prend deux directions.",
    "note": "Les usages varient d'une communauté à l'autre : suivez le vôtre, et en cas de doute demandez à votre rabbin.",
-   "card_title": "Loulav : un mot, une direction (rien sur le Nom)",
-   "card_open": "Voir la boussole ›",
    "bar_blessing": "La bénédiction",
-   "bar_hallel": "Le Hallel"
+   "bar_hallel": "Le Hallel",
+   "card_title": "Loulav : un mot, une direction",
+   "tap_start": "Touchez le verset pour être guidé",
+   "tap_done": "Toute la phrase est dite ✓ · toucher pour recommencer",
+   "auto": "▶ Défilement automatique",
+   "auto_stop": "❚❚ Arrêter le défilement",
+   "find_east": "Où est l'est ?",
+   "find_prayer": "Où est Jérusalem ?",
+   "there_east": "L'est est par là (posez le téléphone à plat).",
+   "there_prayer": "Jérusalem est par là (posez le téléphone à plat).",
+   "no_sensor": "Sans boussole ici : cap {deg}° ({wind})."
   },
   "souccot": {
    "card_chemini": "Jour de fête",

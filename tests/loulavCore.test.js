@@ -35,3 +35,14 @@ test('Les versets reconnus dans les trois Siddourim', () => {
     }
     assert.deepStrictEqual(L.versesIn('יאמר נא ישראל כי לעולם חסדו'), []);
 });
+
+test('Verset guidé : six gestes, et le Nom ne porte aucun mouvement', () => {
+    for (const rite of ['ashkenaze', 'sefarade', 'habad']) {
+        for (const verse of ['hodu', 'ana']) {
+            assert.deepStrictEqual(L.moves(verse, rite).map(m => m.dir), L.order(rite), verse);
+            const tokens = L.verseTokens(verse, rite);
+            assert.strictEqual(tokens.filter(t => t.word === null).length, 1);
+            assert.deepStrictEqual(tokens.filter(t => t.word !== null).map(t => t.he), L.steps(verse, rite).map(s => s.he));
+        }
+    }
+});
