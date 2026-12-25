@@ -107,6 +107,12 @@ Talmud
 • Rachi sur la Torah : touchez un mot d'ancien français (la'az) pour lire son sens.
 • Les 613 commandements : de vraies explications « En bref ».
 
+Chabbat et fêtes
+• Souccot : « Construire ma soucca », avec vérification et cas fréquents, et un guide du loulav avec boussole.
+• Hallel : touchez le verset à balancer, ses mots foncent un à un avec la flèche.
+• Havdala : une carte sur l'accueil le samedi soir, et le texte séfarade revu.
+• Une carte de Chabbat et de fête plus complète (allumage, sortie, lecture de la fête).
+
 Confort et corrections
 • Cacherout réorganisée en trois onglets : Principes, Animaux, Mélanges.
 • Cartes de l'accueil et de l'Étude plus lisibles.
@@ -157,6 +163,12 @@ Study
 • Study plans: export to your calendar or to a printable PDF checklist.
 • Rashi on the Torah: tap an Old French word (la'az) to see its meaning.
 • The 613 commandments: clearer short explanations.
+
+Shabbat and festivals
+• Sukkot: "Build my sukkah", with a check and common cases, and a lulav guide with compass.
+• Hallel: tap the verse for the waving, and its words darken one by one with the arrow.
+• Havdalah: a card on the home screen on Saturday night, and a revised Sephardi text.
+• A fuller Shabbat and festival card (candle lighting, end time, festival reading).
 
 Comfort and fixes
 • Kashrut reorganized into three tabs.
