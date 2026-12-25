@@ -17,7 +17,9 @@ const chemState = { fixed: null, cycle: null, day: null, token: 0 };
 
 function chemFetch(rel) {
     if (!chemFiles[rel]) {
-        chemFiles[rel] = fetch('data/chemirat/' + rel + '.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
+        // La traduction d'une règle suit la langue de l'interface (data/en/chemirat/) ; le plan et l'hébreu sont communs.
+        const path = rel.indexOf('fr/') === 0 && UI_LANG !== LanguageCore.BASE ? LanguageCore.textPath(UI_LANG, 'chemirat/' + rel.slice(3) + '.json') : 'data/chemirat/' + rel + '.json';
+        chemFiles[rel] = fetch(path).then(r => (r.ok ? r.json() : null)).catch(() => null).then(json => {
             if (!json) delete chemFiles[rel];   // échec : on pourra réessayer
             return json;
         });

@@ -113,6 +113,17 @@ function translateExact(section, data) {
     walk(data);
     return data;
 }
+// Les prononciations du lexique de la Guémara sont écrites à la française (kégon, maï chéna) ; en anglais : kegon, mai shena.
+// Les signes ḥ et ʿ (ḥet et ‘ayin) restent.
+function translationSoundEnglish(text) {
+    return String(text || '')
+        .replace(/gu(?=[eéèiy])/g, 'g').replace(/Gu(?=[eéèiy])/g, 'G')
+        .replace(/qu/g, 'q').replace(/Qu/g, 'Q')
+        .replace(/ch/g, 'sh').replace(/Ch/g, 'Sh')
+        .replace(/ou/g, 'u').replace(/Ou/g, 'U')
+        .replace(/ss/g, 's').replace(/ç/g, 's')
+        .replace(/[éèê]/g, 'e').replace(/É/g, 'E').replace(/ï/g, 'i');
+}
 // Les références aux sources (« Lévitique 1 ; 6:1-6 », « Michna Para 1:4 ») : les noms des livres et des traités sont remplacés, les chiffres restent.
 // Table `lists.cites` de ui/<langue>.js, les noms les plus longs d'abord.
 function translationCite(text) {
@@ -195,6 +206,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // L'encens, les œuvres des sages et la chaîne : tout texte qui figure tel quel dans la section chain_bio, à toute profondeur.
     translateExact('chain_bio', [typeof KetoretCore !== 'undefined' && KetoretCore, typeof LibraryCore !== 'undefined' && LibraryCore.WORKS,
         typeof TransmissionCore !== 'undefined' && TransmissionCore]);
+    if (UI_LANG === 'en' && typeof GemaraCore !== 'undefined') {
+        [GemaraCore.ENTRIES, GemaraCore.ABBREVIATIONS, GemaraCore.SAGES].forEach(list => list.forEach(x => { if (x.tr) x.tr = translationSoundEnglish(x.tr); }));
+    }
     // Les noms de l'arbre : la recherche se fait alors sur les noms anglais.
     if (typeof GenealogyCore !== 'undefined') translateGameData('genealogy', GenealogyCore.PEOPLE, ['fr']);
     if (typeof FoodLawsData !== 'undefined') {

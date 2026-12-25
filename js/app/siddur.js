@@ -2461,7 +2461,7 @@ function sdAddNav(wrap) {
     const go = (s, dir, cls) => {
         const b = sdEl('button', 'sd-nav-btn ' + cls);
         b.type = 'button';
-        const parts = uiSplitParen(s.fr);
+        const parts = uiSplitParen(sdT(s.fr));
         b.appendChild(sdEl('span', 'sd-nav-dir', dir));
         b.appendChild(sdEl('span', 'sd-nav-name', parts.title));
         if (parts.sub) b.appendChild(sdEl('span', 'sd-nav-sub', parts.sub));
