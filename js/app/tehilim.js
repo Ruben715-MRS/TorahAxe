@@ -115,7 +115,7 @@ function openTehilimAll(fromScreen, psalm) {
 function tehilimRead(n) {
     const psalms = [];
     for (let i = 1; i <= 150; i++) psalms.push({ n: i, from: 1, to: 0 });
-    tehilimOpenReading({ plan: 'all', psalms: psalms, idx: n - 1 });
+    tehilimOpenReading({ plan: 'all', psalms: psalms, idx: n - 1, section: 'read' });   // un psaume choisi s'ouvre sur son texte, pas sur l'introduction
 }
 // Les psaumes d'une intention (js/tehilimIntentionsData.js).
 function tehilimGoIntent(id) {
