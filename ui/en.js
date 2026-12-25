@@ -10252,6 +10252,7 @@ window.TORAHAXE_UI = {
   "Pour le vin —": "For wine —",
   "Pour les fruits des sept espèces —": "For fruits of the seven species —",
   "De la terre d'Israël": "From the Land of Israel",
+  "Vin d'Israël": "Wine from Israel",
   "À Hanouka, on dit": "On Chanukah, say",
   "À Pourim, on dit": "On Purim, say",
   "À Roch 'Hodech": "On Rosh Chodesh",

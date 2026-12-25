@@ -2614,6 +2614,17 @@ function sdRenderNodes(nodes, parent, skipMark) {
             const ownLine = inlineFr && (inlineFr.length > 90 || /^האומרים קדיש פוסעים שלוש פסיעות לאחור$/.test(SiddurCore.plain(node).replace(/\s+/g, ' ').trim()));
             if (inlineFr) { const r = sdEl('span', 'sd-small sd-small-rub' + (ownLine ? ' sd-rub-line' : '') + (inlineFr.length > 90 ? ' sd-rub-long' : '') + (m ? ' ' + sdVariantClass(m) : ''), inlineFr); r.lang = UI_LANG; r.dir = 'ltr'; parent.appendChild(r); return; }
             const split = node.n === 'small' && !m && !sdPrefs.heRub ? sdSplitRubricFr(SiddurCore.plain(node)) : null;
+            // של ארץ ישראל: גַפְנָהּ, le mot qui remplace הַגֶּפֶן pour un vin d'Israël. Il reste dans la ligne, entre parenthèses, juste après
+            // le mot qu'il remplace (sur sa propre ligne, la consigne se détachait de son mot et semblait répétée).
+            if (split && split.rest && /^של ארץ ישראל:/.test(SiddurCore.plain(node).trim())) {
+                const r = sdEl('span', 'sd-small sd-small-rub', '(' + split.fr); r.lang = UI_LANG; r.dir = 'ltr';
+                const h = sdEl('strong', 'sd-small sd-small-text'); h.lang = 'he'; h.dir = 'rtl'; h.appendChild(sdTextNode(split.rest.replace(/:$/, '')));
+                const end = sdEl('span', 'sd-small sd-small-rub', ')');
+                const alt = sdEl('span', 'sd-wine-alt'); alt.dir = 'ltr';   // un seul bloc isolé : sinon les parenthèses s'affichent de travers dans l'hébreu
+                alt.append(r, ' ', h, end);
+                parent.append(' ', alt, /:$/.test(split.rest) ? ':' : '');
+                return;
+            }
             if (split) {
                 // split.fr finit déjà par deux-points quand la consigne le portait : on ne le double pas. Avec du texte hébreu derrière, la consigne a sa propre ligne, alignée à gauche.
                 const r = sdEl('span', 'sd-small sd-small-rub' + (split.rest || split.fr.length > 90 ? ' sd-rub-line' : '') + (split.fr.length > 90 ? ' sd-rub-long' : ''), split.fr + (split.rest && !/:\s*\)?$/.test(split.fr) ? SD_COLON : '')); r.lang = UI_LANG; r.dir = 'ltr'; parent.appendChild(r);
@@ -2672,7 +2683,7 @@ const SD_INLINE_RUBRICS = {
     'נותן יין באצבעו בפי התינוק, וכן בפעם השניה כשחוזר לומר "ואומר לך"': 'On met du vin avec le doigt dans la bouche de l\'enfant, et de même la seconde fois quand on répète « et je te dis »',
     // Consignes courtes au milieu des textes (tous rites) : leur traduction française
     'וממשיך הושיענו ...': 'Et l\'on continue : « Hochiénou… »', 'ואחר כך יאמר את התפלה לעלוי הנשמות': 'Ensuite on dit la prière pour l\'élévation des âmes', 'על חמשת מיני דגן—': 'Pour les cinq espèces de céréales —',
-    'על היין—': 'Pour le vin —', 'על פירות משבעת המינים—': 'Pour les fruits des sept espèces —', 'של ארץ ישראל': 'De la terre d\'Israël',
+    'על היין—': 'Pour le vin —', 'על פירות משבעת המינים—': 'Pour les fruits des sept espèces —', 'של ארץ ישראל': 'Vin d\'Israël',
     'בחנוכה אומרים': 'À Hanouka, on dit', 'בפורים אומרים': 'À Pourim, on dit', 'בראש חדש': 'À Roch \'Hodech', 'בחוה"מ פסח': 'À \'Hol haMoèd Pessah',
     'בחוה"מ סוכות': 'À \'Hol haMoèd Souccot', 'בעשרה': 'À dix', 'האומרים קדיש – אומרים': 'Ceux qui disent le Kaddich disent',
     'פלוני בן פלוני': 'un tel fils d\'un tel', 'לפלוני בן פלוני': 'pour un tel fils d\'un tel', 'פלוני בן פלונית': 'un tel fils d\'une telle',
