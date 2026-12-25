@@ -1209,7 +1209,6 @@ div.home-card:active { background: var(--surface); }
 
 /* --- Le fil de citations plein écran (js/app/quote-feed.js) --- */
 #modal-quote { z-index: 120; }   /* la fiche s'ouvre au-dessus du fil */
-.home-quote-feed { margin-top: 8px; padding: 14px 18px; font-weight: 600; text-align: center; justify-content: center; }
 .quote-feed {
     position: fixed; inset: 0; z-index: 101; display: flex; flex-direction: column; color: #fff;
     background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);

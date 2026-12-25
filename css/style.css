@@ -21290,11 +21290,11 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .tfd-gauge i { display: block; height: 100%; background: var(--primary-blue); }
 :root[data-theme="dark"] .tfd-gauge i { background: var(--accent-soft); }
 
-/* « Tous les Téhilim » : la ligne sous la carte du jour, et la page de choix (js/app/tehilim.js). */
-.home-teh { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.home-teh-all { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 10px 17px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--primary-blue); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
-.home-teh-all .chev { font-size: 18px; line-height: 1; }
-:root[data-theme="dark"] .home-teh-all { color: var(--text-dark); }
+/* « Tous les Téhilim » : la ligne sous la carte du jour (aussi « Plus de citations »), et la page de choix (js/app/tehilim.js). */
+.home-pair { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.home-pair-more { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 10px 17px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--primary-blue); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+.home-pair-more .chev { font-size: 18px; line-height: 1; }
+:root[data-theme="dark"] .home-pair-more { color: var(--text-dark); }
 #tehilim-body { width: 100%; box-sizing: border-box; align-self: stretch; }
 #tehilim-body > .teh-tabs, #tehilim-body > .teh-book, #tehilim-body > .ui-list { width: 100%; box-sizing: border-box; }
 .teh-block + .teh-block { margin-top: 28px; }

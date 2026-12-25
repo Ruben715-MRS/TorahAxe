@@ -14,8 +14,10 @@ let quoteFeedOpener = null;
 let quoteFeedObserver = null;
 
 function quoteFeedButton() {
-    const b = hButton('home-card home-quote-feed', () => quoteFeedOpen(b));
-    b.textContent = t('quote.feed_open', { n: QuoteFeedCore.DEFAULT_SIZE });
+    const b = hButton('home-pair-more', () => quoteFeedOpen(b));
+    const chev = hEl('span', 'chev', '›');
+    chev.setAttribute('aria-hidden', 'true');
+    b.append(hEl('span', '', t('quote.feed_open', { n: QuoteFeedCore.DEFAULT_SIZE })), chev);
     b.setAttribute('aria-haspopup', 'dialog');
     return b;
 }

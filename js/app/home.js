@@ -1926,8 +1926,8 @@ function homeRenderToday(content) {
         }
         const item = homeStudyItem(featured, day.fixed);
         if (tehilim) {      // sous la carte du jour, l'accès discret à tout le livre
-            const block = hEl('div', 'home-teh');
-            const all = hButton('home-teh-all', () => openTehilimAll('screen-main'));
+            const block = hEl('div', 'home-pair');
+            const all = hButton('home-pair-more', () => openTehilimAll('screen-main'));
             const chev = hEl('span', 'chev', '›');
             chev.setAttribute('aria-hidden', 'true');
             all.append(hEl('span', '', t('tehilim.all_title')), chev);
@@ -1976,8 +1976,10 @@ function homeRenderToday(content) {
     // La citation du jour (js/app/quote.js) : en conclusion de l'onglet, comme la perle qui clôt un magazine. Réglages › Cartes d'étude du jour pour la masquer.
     const quote = cardOn('quote') && typeof quoteToday === 'function' ? quoteToday(day.fixed, HebrewCalendarCore.hebrewFromFixed(day.fixed)) : null;
     if (quote) {
-        content.appendChild(quoteCard(quote));
-        if (typeof quoteFeedButton === 'function') content.appendChild(quoteFeedButton());   // le fil de citations plein écran (js/app/quote-feed.js)
+        const block = hEl('div', 'home-pair');
+        block.appendChild(quoteCard(quote));
+        if (typeof quoteFeedButton === 'function') block.appendChild(quoteFeedButton());   // le fil de citations plein écran (js/app/quote-feed.js)
+        content.appendChild(block);
     }
 }
 
