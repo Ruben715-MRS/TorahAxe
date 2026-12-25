@@ -1107,7 +1107,17 @@ function homeHero(content, day, countdown) {
     compass.setAttribute('aria-label', tx('Boussole vers le Kotel'));
     compass.title = tx('Boussole vers le Kotel');
     compass.appendChild(homeIcon('explorer'));
-    top.appendChild(compass);
+    if (havdala) {
+        // Les deux boutons sont pris par la Havdala et Arvit : tout le Siddour s'ouvre par un livre, à côté de la boussole.
+        const book = hButton('home-hero-compass', () => openTool('siddur', 'screen-main'));
+        book.id = 'home-hero-siddur';
+        book.setAttribute('aria-label', tx('Tout le Siddour'));
+        book.title = tx('Tout le Siddour');
+        book.appendChild(homeIcon('etude'));
+        const icons = hEl('div', 'home-hero-icons');
+        icons.append(book, compass);
+        top.appendChild(icons);
+    } else top.appendChild(compass);
     hero.appendChild(top);
     if (!service) {
         hero.appendChild(hEl('div', 'home-hero-name', tx('Vos horaires, ici')));
@@ -1146,10 +1156,6 @@ function homeHero(content, day, countdown) {
     } else {
         const chips = hEl('div', 'home-chips');
         if (service.shabbat && !service.titleLines) chips.appendChild(hEl('span', 'home-chip', tx('Chabbat')));     // le titre d'un Chabbat d'occasion le dit déjà
-        if (havdala) {
-            chips.appendChild(hEl('span', 'home-chip', tx('Chavoua tov')));
-            if (!(typeof profileGender === 'function' && profileGender() === 'f')) chips.appendChild(hEl('span', 'home-chip', tx('Après Arvit')));
-        }
         notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)
     }
@@ -1158,7 +1164,7 @@ function homeHero(content, day, countdown) {
     const btns = hEl('div', 'home-hero-btns');
     if (havdala) {
         const say = hButton('home-hero-btn', () => openSiddurSections(['chabbat-havdala'], tx('Havdala')));
-        say.textContent = tx('Dire la Havdala');
+        say.textContent = tx('Commencer');
         const arvit = hButton('home-hero-btn secondary', () => openSiddurPrayer(service.group));
         arvit.textContent = t('tools.sd_p_arvit');
         btns.append(say, arvit);
@@ -1168,17 +1174,18 @@ function homeHero(content, day, countdown) {
         b.disabled = !!(countdown && countdown.phase === 'upcoming');
         btns.appendChild(b);
     }
-    // Le soir de la Havdala, les deux boutons sont pris : « Tout le Siddour » devient un petit lien dessous.
-    const all = hButton(havdala ? 'home-hero-link' : 'home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));
-    all.textContent = btns.childElementCount ? tx('Tout le Siddour') : tx('Ouvrir le Siddour');
-    if (!havdala) btns.appendChild(all);
+    if (!havdala) {
+        const all = hButton('home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));
+        all.textContent = btns.childElementCount ? tx('Tout le Siddour') : tx('Ouvrir le Siddour');
+        btns.appendChild(all);
+    }
     hero.appendChild(btns);
-    if (havdala) hero.appendChild(all);
     // Profil « Femme », le soir : le Chéma du coucher, à côté d'Arvit (qu'elle peut dire aussi).
     if (service.base === 'arvit' && typeof profileGender === 'function' && profileGender() === 'f') {
         const bed = hButton('home-hero-btn secondary home-hero-bed', () => openSiddurSections(['chema-coucher'], t('welcome.bedtime')));
-        bed.textContent = t('welcome.bedtime');
-        hero.appendChild(bed);
+        bed.textContent = havdala ? tx('Chéma') : t('welcome.bedtime');
+        if (havdala) bed.setAttribute('aria-label', t('welcome.bedtime'));
+        (havdala ? btns : hero).appendChild(bed);     // le soir de la Havdala, sur la même rangée : la carte garde sa hauteur
     }
     // De 'Hatsot laïla à l'aube : le Tikoun 'Hatsot, avec ce qui s'en dit cette nuit.
     const hz = service.base === 'arvit' ? sdHatsotNow() : null;
