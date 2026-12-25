@@ -12,11 +12,48 @@
         <scene sceneID="EHf-IW-A2E">
             <objects>
                 <viewController id="01J-lp-oVM" sceneMemberID="viewController">
-                    <imageView key="view" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SplashFr" id="snD-IY-ifK">
+                    <!-- L'image en largeur (iPad couché) n'a de largeur que si l'écran est plus large que haut :
+                         « dif » mesure largeur - hauteur, et vaut 0 en portrait, où seule l'image en hauteur se voit. -->
+                    <view key="view" userInteractionEnabled="NO" contentMode="scaleToFill" id="root-01">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view hidden="YES" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sqr-01">
+                                <rect key="frame" x="0.0" y="0.0" width="0.0" height="0.0"/>
+                            </view>
+                            <view hidden="YES" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dif-01">
+                                <rect key="frame" x="0.0" y="0.0" width="0.0" height="0.0"/>
+                            </view>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" clipsSubviews="YES" image="SplashFr" translatesAutoresizingMaskIntoConstraints="NO" id="por-01">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                            </imageView>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="1" verticalHuggingPriority="1" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" clipsSubviews="YES" image="SplashLandscapeFr" translatesAutoresizingMaskIntoConstraints="NO" id="lan-01">
+                                <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="saf-01"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                    </imageView>
+                        <constraints>
+                            <constraint firstItem="por-01" firstAttribute="leading" secondItem="root-01" secondAttribute="leading" id="pt-L"/>
+                            <constraint firstItem="por-01" firstAttribute="trailing" secondItem="root-01" secondAttribute="trailing" id="pt-R"/>
+                            <constraint firstItem="por-01" firstAttribute="top" secondItem="root-01" secondAttribute="top" id="pt-T"/>
+                            <constraint firstItem="por-01" firstAttribute="bottom" secondItem="root-01" secondAttribute="bottom" id="pt-B"/>
+                            <constraint firstItem="sqr-01" firstAttribute="leading" secondItem="root-01" secondAttribute="leading" id="sq-L"/>
+                            <constraint firstItem="sqr-01" firstAttribute="top" secondItem="root-01" secondAttribute="top" id="sq-T"/>
+                            <constraint firstItem="sqr-01" firstAttribute="bottom" secondItem="root-01" secondAttribute="bottom" id="sq-B"/>
+                            <constraint firstItem="sqr-01" firstAttribute="width" secondItem="sqr-01" secondAttribute="height" priority="999" id="sq-W"/>
+                            <constraint firstItem="dif-01" firstAttribute="leading" secondItem="sqr-01" secondAttribute="trailing" id="df-L"/>
+                            <constraint firstItem="dif-01" firstAttribute="trailing" secondItem="root-01" secondAttribute="trailing" id="df-R"/>
+                            <constraint firstItem="dif-01" firstAttribute="top" secondItem="root-01" secondAttribute="top" id="df-T"/>
+                            <constraint firstItem="dif-01" firstAttribute="bottom" secondItem="root-01" secondAttribute="bottom" id="df-B"/>
+                            <constraint firstItem="dif-01" firstAttribute="width" relation="greaterThanOrEqual" constant="0.0" id="df-0"/>
+                            <constraint firstItem="lan-01" firstAttribute="leading" secondItem="root-01" secondAttribute="leading" id="ls-L"/>
+                            <constraint firstItem="lan-01" firstAttribute="top" secondItem="root-01" secondAttribute="top" id="ls-T"/>
+                            <constraint firstItem="lan-01" firstAttribute="bottom" secondItem="root-01" secondAttribute="bottom" id="ls-B"/>
+                            <constraint firstItem="lan-01" firstAttribute="width" secondItem="root-01" secondAttribute="width" relation="lessThanOrEqual" id="ls-M"/>
+                            <constraint firstItem="lan-01" firstAttribute="width" secondItem="dif-01" secondAttribute="width" multiplier="100" priority="750" id="ls-W"/>
+                        </constraints>
+                    </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
@@ -24,6 +61,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="SplashLandscapeFr" width="2400" height="1792"/>
         <image name="SplashFr" width="704" height="1520"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

@@ -84,3 +84,14 @@ test('écran de lancement d\'iOS en français : son storyboard, avec les mêmes 
     assert.ok(bytes('SplashFr.imageset/splash-fr.jpg').equals(bytes('Splash.imageset/splash-iphone-portrait.jpg')));
     assert.ok(bytes('SplashFr.imageset/splash-fr-dark.jpg').equals(bytes('Splash.imageset/splash-iphone-portrait-ardoise-dark.jpg')));
 });
+
+test('écran de lancement d\'iOS en largeur (iPad couché) : son image, dans la langue, comme en hauteur', () => {
+    const x = 'ios/App/App/Assets.xcassets/', bytes = f => fs.readFileSync(path.join(ROOT, x + f));
+    assert.ok(read('ios/App/App/Base.lproj/LaunchScreen.storyboard').includes('image="SplashLandscape"'));
+    assert.ok(read('ios/App/App/LaunchScreenFr.storyboard').includes('image="SplashLandscapeFr"'));
+    const images = JSON.parse(read(x + 'SplashLandscape.imageset/Contents.json')).images;
+    const file = (locale, dark) => images.find(i => i.locale === locale && !!i.appearances === dark).filename;
+    ['en', 'fr', undefined].forEach(l => [false, true].forEach(d => assert.ok(fs.existsSync(path.join(ROOT, x + 'SplashLandscape.imageset/' + file(l, d))), l + ' ' + d)));
+    assert.ok(bytes('SplashLandscape.imageset/splash-landscape-fr.jpg').equals(bytes('SplashLandscapeFr.imageset/splash-landscape-fr.jpg')));
+    assert.ok(!bytes('SplashLandscape.imageset/splash-landscape-en.jpg').equals(bytes('SplashLandscape.imageset/splash-landscape-fr.jpg')));
+});
