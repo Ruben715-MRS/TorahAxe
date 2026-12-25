@@ -581,6 +581,19 @@ function tehilimPsalmText(box, cur, v) {
     }
 }
 
+// « Psaume 23 · כ״ג » : le titre d'un psaume et son numéro en lettres (géresh après une lettre seule, guershayim avant la dernière).
+function tehilimHebrewNumber(n) {
+    const s = TorahCore.hebrewNumeral(n);
+    return s.length === 1 ? s + '\u05F3' : s.slice(0, -1) + '\u05F4' + s.slice(-1);
+}
+function tehilimPsalmTitle(el, n) {
+    const he = tehilimEl('span', '', tehilimHebrewNumber(n));
+    he.lang = 'he';
+    he.dir = 'rtl';
+    el.textContent = t('tehilim.psalm_n', { n: n }) + '\u00a0· ';
+    el.appendChild(he);
+    return el;
+}
 function tehilimIntentText(n) { return TehilimIntentions.of(n).map(x => x.replace(/ (?=\S+$)/, '\u00a0')).join(' · '); }
 function tehilimBookName(n) { return t('tehilim.book', { n: TEHILIM_ROMAN[tehilimBookIndex(n)] }); }
 
@@ -592,7 +605,7 @@ function tehilimRenderReading() {
     const cur = st.psalms[st.idx];
     const page = v.page;      // tout sur une page : chaque psaume a son titre dans la suite du texte
 
-    tehilimEls.ptitle.textContent = t('tehilim.psalm_n', { n: cur.n });
+    tehilimPsalmTitle(tehilimEls.ptitle, cur.n);
     tehilimEls.intents.textContent = tehilimIntentText(cur.n);
     tehilimEls.ptitle.hidden = tehilimEls.intents.hidden = page;
     tehilimEls.chips.textContent = '';
@@ -625,7 +638,7 @@ function tehilimRenderReading() {
         if (st.plan === 'all' && (i === 0 || tehilimBookIndex(p.n) !== tehilimBookIndex(st.psalms[i - 1].n))) {
             block.appendChild(tehilimEl('p', 'teh-book-title teh-book-mark', tehilimBookName(p.n)));
         }
-        block.appendChild(tehilimEl('h3', 'teh-psalm-title', t('tehilim.psalm_n', { n: p.n })));
+        block.appendChild(tehilimPsalmTitle(tehilimEl('h3', 'teh-psalm-title'), p.n));
         block.appendChild(tehilimEl('p', 'teh-int', tehilimIntentText(p.n)));
         tehilimPsalmText(block, p, v);
         box.appendChild(block);

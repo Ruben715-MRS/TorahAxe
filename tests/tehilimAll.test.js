@@ -22,3 +22,10 @@ test('les cinq livres couvrent les 150 psaumes, sans trou ni doublon', () => {
     const all = books.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i));
     assert.deepStrictEqual(all, Array.from({ length: 150 }, (_, i) => i + 1));
 });
+
+test('le numéro en lettres à côté du titre : géresh ou guershayim', () => {
+    const from = src.indexOf('function tehilimHebrewNumber');
+    const fn = src.slice(from, src.indexOf('\n}', from) + 2);
+    const he = new Function('TorahCore', fn + 'return tehilimHebrewNumber;')(require('../js/torahCore.js'));
+    assert.deepStrictEqual([1, 15, 23, 100, 119, 150].map(he), ['א׳', 'ט״ו', 'כ״ג', 'ק׳', 'קי״ט', 'ק״נ']);
+});
