@@ -1,0 +1,7 @@
+/* Demandes d'autorisation d'iOS, dans la langue du téléphone. Mises en service par scripts/ios_langues.js (docs/langues.md). */
+"CFBundleDisplayName" = "ציר התורה";
+"CFBundleName" = "ציר התורה";
+"NSCalendarsFullAccessUsageDescription" = "ציר התורה מוסיף את החגים, הצומות, השבתות והתאריכים שתבחרו ליומן משלו באפליקציית היומן. רק היומן הזה נקרא ומשתנה; שום דבר לא נשלח מהמכשיר.";
+"NSCalendarsUsageDescription" = "ציר התורה מוסיף את החגים, הצומות, השבתות והתאריכים שתבחרו ליומן משלו באפליקציית היומן. רק היומן הזה נקרא ומשתנה; שום דבר לא נשלח מהמכשיר.";
+"NSCameraUsageDescription" = "המצלמה משמשת כמראה להנחת התפילין במקומן ולקריאת קוד ה־QR של גיבוי. התמונה נשארת בטלפון: שום דבר לא נשמר ולא נשלח.";
+"NSLocationWhenInUseUsageDescription" = "המיקום משמש לחישוב זמני היום במקום שבו אתם נמצאים ואת הכיוון לירושלים. הוא נשאר במכשיר.";

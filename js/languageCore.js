@@ -13,7 +13,8 @@
     var BASE = 'fr';
     var LANGUAGES = [
         { id: 'fr', flag: '🇫🇷', name: 'Français', locale: 'fr-FR', dir: 'ltr', ready: true },
-        { id: 'en', flag: '🇬🇧', name: 'English', locale: 'en-US', dir: 'ltr', ready: true }
+        { id: 'en', flag: '🇬🇧', name: 'English', locale: 'en-US', dir: 'ltr', ready: true },
+        { id: 'he', flag: '🇮🇱', name: 'עברית', locale: 'he-IL', dir: 'rtl', ready: false }
     ];
     var STORE_KEY = 'torahaxe_lang';
 

@@ -101,6 +101,9 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).
 
+## Où en est l'hébreu
+Commencé le 25 décembre 2026, pour les hébréophones ; fermé au public (`ready: false`), essai en local avec `?lang=he`. Traduits : l'accueil et les quatre onglets, l'écran de bienvenue, les réglages principaux, les noms des livres, les mois et les fêtes, les périodes, les textes des cartes de jeux. Le reste s'affiche en français (`node scripts/i18n_textes.js he`). Pas encore fait : l'intérieur des écrans, les données des jeux autres que le catalogue, les aides propres à la version (araméen, Rachi), la relecture par un hébréophone. Les textes hébreux s'écrivent directement dans `ui/he.js` et `ui/he-jeux.js`.
+
 ## Écran de lancement d'iOS
 
 iOS ne choisit pas l'image de l'écran de lancement d'après la langue : il montrait « TorahAxis » à un téléphone en français avant que l'application n'affiche « TorahAxe ». Le français a donc son storyboard, `LaunchScreenFr.storyboard` (images `SplashFr`), désigné par `UILaunchStoryboardName` dans `fr.lproj/InfoPlist.strings` ; `en.lproj` redit `LaunchScreen`, sans quoi un téléphone passé du français à l'anglais garde l'écran français. Une image française modifiée se recopie dans les deux jeux (`Splash` et `SplashFr`) : `tests/iosLangues.test.js` le vérifie.
