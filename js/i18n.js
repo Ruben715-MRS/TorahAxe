@@ -18,13 +18,14 @@ const DEFAULT_FR_FALLBACK_UI = {
 // Changer de langue recharge donc la page.
 const UI_LANG = (() => {
     let stored = null;
-    try { stored = localStorage.getItem(LanguageCore.STORE_KEY); } catch (e) { /* stockage indisponible : français */ }
+    try { stored = localStorage.getItem(LanguageCore.STORE_KEY); } catch (e) { /* stockage indisponible : la langue du téléphone */ }
     let dev = false;
     try {
         const c = window.Capacitor;
         dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !(c && c.isNativePlatform && c.isNativePlatform());
     } catch (e) { /* pas d'adresse */ }
-    return LanguageCore.choose(stored, typeof location !== 'undefined' ? location.search : '', dev);
+    const preferred = typeof navigator === 'undefined' ? [] : navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    return LanguageCore.choose(stored, typeof location !== 'undefined' ? location.search : '', dev, preferred);
 })();
 // document.write, volontairement : le fichier de langue est lu avant les scripts suivants, y compris dans les applications iOS et Android. Jamais en français.
 // Deux fichiers par langue : l'interface (ui/<langue>.js), puis les données des jeux (ui/<langue>-jeux.js).

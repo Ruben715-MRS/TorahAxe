@@ -1,7 +1,7 @@
 # Langues de l'interface
 
 Le français est la langue de base : il est écrit dans `ui/fr.json` et dans le code, et s'affiche partout où une autre langue n'a pas encore de traduction.
-**L'anglais est ouvert au public depuis le 24 décembre 2026** (`ready: true` dans `js/languageCore.js`) : on le choisit dans les Réglages ; le français reste la langue par défaut, même sur un téléphone en anglais.
+**L'anglais est ouvert au public depuis le 24 décembre 2026** (`ready: true` dans `js/languageCore.js`) : **depuis le 25, il est automatique sur un téléphone (ou un navigateur) en anglais** : la première langue préférée de l'appareil entre le français et l'anglais, le français sinon (`deviceLanguage`). Un choix fait dans les Réglages l'emporte.
 
 ## Écrire un texte d'interface
 

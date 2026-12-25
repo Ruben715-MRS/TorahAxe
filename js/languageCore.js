@@ -23,13 +23,23 @@
     }
     function ready() { return LANGUAGES.filter(function (l) { return l.ready; }); }
 
-    // La langue à employer. `stored` : le choix gardé sur l'appareil ; `search` : la partie « ?… » de l'adresse ; `dev` : poste de développement.
-    // Une langue inconnue, ou pas encore ouverte au public, donne le français.
-    function choose(stored, search, dev) {
+    // La langue du téléphone : la première de ses langues préférées (« en-GB », « fr-FR »…) que l'application propose au public, sinon le français.
+    // La même règle qu'iOS et Android pour le nom et l'image de présentation (TorahAxis sur un téléphone en anglais).
+    function deviceLanguage(preferred) {
+        for (var i = 0; preferred && i < preferred.length; i++) {
+            var l = get(String(preferred[i]).slice(0, 2).toLowerCase());
+            if (l && l.ready) return l.id;
+        }
+        return BASE;
+    }
+
+    // La langue à employer. `stored` : le choix fait dans les Réglages ; `search` : la partie « ?… » de l'adresse ; `dev` : poste de développement ;
+    // `preferred` : les langues du téléphone, suivies tant qu'aucun choix n'est fait (ou que le choix n'est pas ouvert au public).
+    function choose(stored, search, dev, preferred) {
         var m = dev && /[?&]lang=([a-z]{2})\b/.exec(search || '');
         if (m && get(m[1])) return m[1];
         var l = get(stored);
-        return l && l.ready ? l.id : BASE;
+        return l && l.ready ? l.id : deviceLanguage(preferred);
     }
 
     // « Bonjour {nom} » : chaque {nom} connu est remplacé, en une seule passe (une valeur qui contient elle-même des accolades reste intacte).
