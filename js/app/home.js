@@ -1192,12 +1192,21 @@ function homeHolyEve(content, day, service) {
         chemini: tx('Chémini Atséret'), simhat: tx('Sim\'hat Torah')
     };
     let period = light.feast === 'chemini' || light.feast === 'simhat' ? 'souccot' : light.feast || 'chabbat';
-    const special = !light.feast && typeof periodsTodayCards === 'function' ? periodsTodayCards(day).filter(c => c.id === 'chabbatot')[0] : null;
-    if (special) period = special.id;
-    const title = special ? special.value : [feasts[light.feast], light.shabbat ? tx('Chabbat') : null].filter(Boolean).join(' · ');
+    // Un Chabbat particulier donne son nom et sa fiche à la carte.
+    const tomorrow = day.fixed + 1;
+    const own = light.feast ? null : PeriodsCore.specialSabbaths(HebrewCalendarCore.hebrewFromFixed(tomorrow).year).find(x => x.day === tomorrow && HCAL_SPECIAL_ART[x.type]);
+    if (own) period = 'chabbatot';
+    const title = own ? tx(PeriodsCore.periodById('chabbatot').phases.find(x => x.id === own.type).fr) : light.feast ? feasts[light.feast] : tx('Chabbat');
     const card = hButton('home-card home-shabbat', () => openPeriod(period, 'screen-main'));
+    // L'illustration du calendrier, à gauche : celle de la fête, sinon celle du Chabbat particulier, sinon celle du Chabbat.
+    const art = { roshhachana: 'rosh', simhat: 'simhat-torah' };
+    let artId = art[light.feast] || light.feast;
+    if (!artId) artId = own ? HCAL_SPECIAL_ART[own.type] : (SedraCore.parashaOfShabbat(tomorrow, day.israel) || []).includes(15) ? 'chira' : 'chabbat';   // 15 : Béchala'h
+    const icon = hcalIcon(artId);
+    if (icon) card.appendChild(icon);
     const name = hEl('span', 'home-shabbat-name');
-    name.append(hEl('small', '', tx('Ce soir')), hEl('strong', '', title));
+    // Une fête qui tombe Chabbat le dit au-dessus de son nom, qui reste ainsi court.
+    name.append(hEl('small', '', light.feast && light.shabbat ? tx('Ce soir') + ' · ' + tx('Chabbat') : tx('Ce soir')), hEl('strong', '', title));
     card.appendChild(name);
     const time = (label, ms) => {
         const box = hEl('span', 'home-shabbat-time');
