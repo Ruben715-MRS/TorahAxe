@@ -120,7 +120,7 @@ function translationSoundEnglish(text) {
         .replace(/gu(?=[eéèiy])/g, 'g').replace(/Gu(?=[eéèiy])/g, 'G')
         .replace(/qu/g, 'q').replace(/Qu/g, 'Q')
         .replace(/ch/g, 'sh').replace(/Ch/g, 'Sh')
-        .replace(/oou/g, 'o\'u')          // « boou » (בּוֹאוּ) : bo'u, et non « bou »
+        .replace(/oou/g, 'o\'u')          // « boou » (בּוֹאוּ) : bo'u, et non « bou »
         .replace(/ou/g, 'u').replace(/Ou/g, 'U')
         .replace(/ss/g, 's').replace(/ç/g, 's')
         .replace(/[éèê]/g, 'e').replace(/É/g, 'E').replace(/ï/g, 'i');
