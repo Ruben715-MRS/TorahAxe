@@ -325,8 +325,10 @@ function tehilimFillDisplay(box) {
     size.appendChild(sizes);
     box.appendChild(size);
     box.appendChild(sdSwitch(t('tehilim.view_taam'), v.taam, () => tehilimToggle('taam')));
-    box.appendChild(sdSwitch(t('hanouka.view_tr'), v.tr, () => tehilimToggle('tr')));
-    box.appendChild(sdSwitch(t('hanouka.view_fr'), v.fr, () => tehilimToggle('fr')));
+    if (!(LanguageCore.get(UI_LANG) || {}).sources) {      // ni phonétique ni traduction pour les hébréophones
+        box.appendChild(sdSwitch(t('hanouka.view_tr'), v.tr, () => tehilimToggle('tr')));
+        box.appendChild(sdSwitch(t('hanouka.view_fr'), v.fr, () => tehilimToggle('fr')));
+    }
     box.appendChild(sdSwitch(t('tehilim.view_int'), v.int, () => { tehilimToggle('int'); note.hidden = !tehilimView().int; }));
     const note = uiListFoot(t('tehilim.int_note'));
     note.classList.add('teh-int-note');

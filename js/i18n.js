@@ -64,6 +64,8 @@ class I18nManager {
         document.documentElement.lang = this.currentLang;
         const lang = LanguageCore.get(this.currentLang);
         if (lang && lang.dir === 'rtl') document.documentElement.dir = 'rtl';
+        // Une langue qui lit les sources telles quelles (l'hébreu) : ni traduction ni résumé sous les textes (css/style.css, .ui-source).
+        if (lang && lang.sources) document.documentElement.classList.add('ui-source');
         this.applyTranslations();
         try {
             const appTitle = this.t('app.title');

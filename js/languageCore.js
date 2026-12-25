@@ -14,7 +14,7 @@
     var LANGUAGES = [
         { id: 'fr', flag: '🇫🇷', name: 'Français', locale: 'fr-FR', dir: 'ltr', ready: true },
         { id: 'en', flag: '🇬🇧', name: 'English', locale: 'en-US', dir: 'ltr', ready: true },
-        { id: 'he', flag: '🇮🇱', name: 'עברית', locale: 'he-IL', dir: 'rtl', ready: false }
+        { id: 'he', flag: '🇮🇱', name: 'עברית', locale: 'he-IL', dir: 'rtl', ready: false, sources: true }
     ];
     var STORE_KEY = 'torahaxe_lang';
 

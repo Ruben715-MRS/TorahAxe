@@ -524,7 +524,7 @@ function tanakhRenderBooks() {
             const opt = document.createElement('option');
             opt.value = entry.id;
             opt.lang = 'fr';
-            opt.textContent = `${entry.fr} · ${entry.he}`;
+            opt.textContent = entry.fr === entry.he ? entry.he : `${entry.fr} · ${entry.he}`;      // en hébreu, le nom est le même
             opt.disabled = !entry.available;
             opt.selected = entry.id === tanakhState.book;
             og.appendChild(opt);

@@ -21372,3 +21372,12 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .sk-reset { align-self: center; }
 .sk-case p { margin: 8px 0 0; font-size: .95rem; }
 .sk-case summary { min-height: 28px; cursor: pointer; }
+
+/* --- Hébreu : les sources seules (classe posée par js/i18n.js) ------------------------------------------------------------------------------
+   Ni traduction, ni phonétique, ni résumé en français sous les textes, et pas de dictionnaire au toucher tant que ses sens sont en français. */
+.ui-source :is(.tanakh-fr, .michna-fr-none, .tanakh-chapter-summary, .teh-fr, .teh-tr, .sd-fr, .sd-fr-seg, .sd-fr-note, .sd-fr-missing, .sd-about-fr, .sd-bk-fr, .sd-banner-fr, .talmud-lookup,
+    #tool-tanakh-summary, #tool-michna-summary, #tool-talmud-summary, #tool-tanakh-summary-label, #tool-talmud-tr-label, #tool-tanakh-show,
+    label:has(#tool-michna-summary-on), label:has(#tool-talmud-summary-on), label:has(#tool-michna-fr-on), label:has([id$="-lookup-on"]),
+    :has(> #sd-fr), :has(> #sd-phon)) { display: none !important; }
+/* Les volets et les titres du lecteur sont forcés de gauche à droite pour le français : en hébreu, ils suivent la page (flèche des listes comprise). */
+[dir="rtl"] :is(.reader-sheet-panel, .talmud-chapter-heading, .talmud-chapter-reminder, .talmud-sugya, .talmud-michna-ref, .torah-aliyah, .spr-aliyah-head) { direction: rtl; text-align: start; }
