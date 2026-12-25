@@ -1212,7 +1212,8 @@ function homeHolyEve(content, day, service) {
         roshhachana: tx('Roch Hachana'), pessah: tx('Pessah'), chavouot: tx('Chavouot'), souccot: tx('Souccot'),
         chemini: tx('Chémini Atséret'), simhat: tx('Sim\'hat Torah')
     };
-    let period = light.feast === 'chemini' || light.feast === 'simhat' ? 'souccot' : light.feast || 'chabbat';
+    // Chemini Atséret et Sim'hat Torah ont leur propre fiche, à part de Souccot.
+    let period = light.feast === 'chemini' || light.feast === 'simhat' ? 'cheminiatseret' : light.feast || 'chabbat';
     // Un Chabbat particulier donne son nom et sa fiche à la carte.
     const tomorrow = day.fixed + 1;
     const own = light.feast ? null : PeriodsCore.specialSabbaths(HebrewCalendarCore.hebrewFromFixed(tomorrow).year).find(x => x.day === tomorrow && HCAL_SPECIAL_ART[x.type]);
@@ -1285,7 +1286,7 @@ function homeSchedule(content, day, service, countdown) {
         const passed = entry.at <= day.now;
         const label = HOME_ZMAN_NAMES[entry.key] + (entry.tomorrow ? tx(' du lendemain') : '');
         const cell = hEl('div', 'home-time' + (passed ? ' is-past' : '') + (i === next ? ' is-next' : ''));
-        const status = passed ? tx(', passé') : i === next ? ', prochain horaire' : tx(', à venir');
+        const status = passed ? tx(', passé') : i === next ? tx(', prochain horaire') : tx(', à venir');
         const value = hEl('b');
         // `entry.at` est arrondi ; l'instant exact est dans les horaires du même jour civil.
         const exact = (entry.tomorrow ? homeZmanimOf(day, offset + 1) : z)[entry.key];

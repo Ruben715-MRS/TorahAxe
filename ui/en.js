@@ -8807,6 +8807,7 @@ window.TORAHAXE_UI = {
   " du lendemain": " the next day",
   ", passé": ", passed",
   ", à venir": ", upcoming",
+  ", prochain horaire": ", next time",
   "Tou Bichvat": "Tu BiShvat",
   "Lag BaOmer": "Lag BaOmer",
   "Chavouot": "Shavuot",
