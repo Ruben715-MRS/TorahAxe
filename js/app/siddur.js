@@ -39,7 +39,7 @@ let sdDirectBack = false;    // ouvert depuis l'écran Bénédictions d'Explorer
 const sdOrigText = new WeakMap();   // le texte d'origine (avec voyelles) de chaque nœud de texte du lecteur
 let sdSheetEl = null;               // la feuille ouverte (sommaire, affichage, rayon…), s'il y en a une
 let sdRestoreTop = null;
-let sdShabbatNote = '';             // « Variantes du Chabbat du … » quand on lit un texte de Chabbat un autre jour            // la position de lecture à retrouver après un nouveau rendu
+let sdShabbatNote = '';             // « Chabbat du … : Roch 'Hodech » quand on lit un autre jour un texte d'un Chabbat particulier            // la position de lecture à retrouver après un nouveau rendu
 const SD_LAST_KEY = 'siddurLast';
 
 const SD_SIZES = [18, 20, 23, 27, 32];
@@ -1067,6 +1067,26 @@ function sdHatsotFold(sec, id, hz) {
     sec.appendChild(fold);
 }
 
+// Le Chabbat dont on montre les variantes, quand on lit un texte de Chabbat un autre jour : seulement s'il a quelque chose de particulier, et en le nommant.
+// Rien pour la Havdala et les textes du samedi soir (ses ajouts suivent le jour qui commence), ni pour les chants, qui n'ont pas de variantes.
+function sdShabbatNames(c) {
+    if (c.flags.yomTov) {
+        const y = SiddurCore.yomTovName(c);
+        return [y ? sdT(y.fr) : c.flags.roshHashana ? tx('Roch Hachana') : tx('Yom Kippour')];
+    }
+    const names = sdOccasionNames(SiddurCore.shabbatOccasionsOf(c));
+    if (c.flags.shabbatShuva) names.push(tx('Chabbat Chouva'));
+    if (c.flags.shabbatZachor) names.push(tx('Chabbat Zakhor'));
+    if (c.flags.mevarchim) names.push(tx('Chabbat Mévarkhim'));
+    return names.map(n => n.replace(/^(Chabbat|Shabbat) /, ''));      // « Chabbat du … » le dit déjà
+}
+function sdShabbatNoteText(c, id) {
+    const found = sdFindSection(id);
+    if (found && /^(motsei|zemirot)-chabbat$/.test(found.group.id)) return '';
+    const names = sdShabbatNames(c);
+    return names.length ? tx('Chabbat du {date} : {occasion}', { date: hcalGregorianText(c.fixed, { weekday: undefined }), occasion: names.join(' ' + t('tools.sd_occ_and') + ' ') }) : '';
+}
+
 function sdRender() {
     sdLookupClose();
     sdEnforceGender();
@@ -1086,7 +1106,7 @@ function sdRender() {
     }
     if (!ytView && sdView.mode === 'reader' && sdView.ids.length && sdIsShabbatSection(sdView.ids[0])) {
         const c = sdShabbatContext(sdCtx);
-        if (c !== sdCtx) sdShabbatNote = tx('Variantes du Chabbat du {date}.', { date: hcalGregorianText(c.fixed, { weekday: undefined }) });
+        if (c !== sdCtx) sdShabbatNote = sdShabbatNoteText(c, sdView.ids[0]);
         sdCtx = c;
     }
     // Le Tikoun 'Hatsot se lit avec le jour hébraïque de sa nuit (celle qui vient, si on l'ouvre dans la journée).
