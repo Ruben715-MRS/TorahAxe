@@ -359,7 +359,8 @@
             { h: 'Avant la Havdala', items: [
                 ['Ne pas manger ni boire', 'Dès la nuit, on ne mange ni ne boit rien avant la Havdala, sauf de l\'eau. Si l\'on était déjà en plein repas avant la nuit, on peut le finir (299, 1).'],
                 ['Si l\'on a mangé par erreur', 'On fait quand même la Havdala le soir même (299, 5).'],
-                ['Reprendre les travaux', 'Avant tout travail interdit le Chabbat, il faut avoir dit Ata \'honantanou dans la Amida d\'Arvit, ou simplement « Baroukh hamavdil bein kodech lé\'hol » (299, 10).']
+                ['Reprendre les travaux', 'Avant tout travail interdit le Chabbat, il faut avoir dit Ata \'honantanou dans la Amida d\'Arvit, ou simplement « Baroukh hamavdil bein kodech lé\'hol » (299, 10).'],
+                ['L\'heure de Rabénou Tam', { sefarade: 'Il est bon d\'attendre l\'heure de Rabénou Tam pour les travaux interdits par la Torah : 72 minutes en heures variables après le coucher du soleil. L\'écran Zmanim donne l\'heure.' }]
             ] },
             { h: 'Si l\'on a oublié le samedi soir', items: [
                 ['Jusqu\'à quand', { sefarade: 'Le Choul\'han Aroukh permet jusqu\'à la fin du mardi et cite un avis qui s\'arrête au dimanche (299, 6). Le Rav Ovadia Yossef retient le plus strict : jusqu\'au dimanche avant le coucher du soleil, et seulement si l\'on n\'a encore rien mangé (\'Hazon Ovadia, Chabbat). Il faut donc la faire dès qu\'on s\'en souvient, avant de manger.', ashkenaze: 'Jusqu\'au mardi avant le coucher du soleil, même si l\'on a déjà mangé (Rema 299, 6). Mais on la fait dès qu\'on s\'en souvient, avant de manger.', habad: 'Jusqu\'au mardi avant le coucher du soleil (299, 6). Mais on la fait dès qu\'on s\'en souvient, avant de manger.' }],
@@ -367,6 +368,7 @@
             ] },
             { h: 'La boisson et les personnes', items: [
                 ['Sur quoi', 'Du vin, dans une coupe pleine. À défaut, une boisson appréciée dans le pays (la bière, par exemple), mais ni eau ni pain (296, 2).'],
+                ['Ce qui ne convient pas', { sefarade: 'Une boisson qui n\'enivre pas : bière noire sucrée, lait, café, thé ou jus de fruits.' }],
                 ['Les femmes', { sefarade: 'Elles y sont tenues comme au Kiddouch (296, 8). Le mieux est de l\'écouter ; une femme seule la fait elle-même.', ashkenaze: 'Elles l\'écoutent d\'un homme (Rema 296, 8). Une femme qui n\'a personne pour la faire peut la dire elle-même.', habad: 'Elles l\'écoutent en général d\'un homme. Une femme qui n\'a personne pour la faire peut la dire elle-même.' }]
             ] }
         ],

@@ -983,7 +983,14 @@
         return SHABBAT_WORLDS[id];
     }
 
+    // La Havdala de la sortie de Chabbat se dit-elle ce soir ? `ctx` : le jour hébraïque en cours (déjà dimanche après la sortie des étoiles) ;
+    // `civilWeekday` : le jour de l'horloge (6 : samedi). Si une fête commence, elle se dit dans le Kiddouch ; le soir du 9 Av, on la remet au lendemain.
+    function havdalaTonight(ctx, civilWeekday) {
+        return civilWeekday === 6 && ctx.weekday === 0 && !ctx.flags.yomTov && !ctx.flags.tishaBav;
+    }
+
     return {
+        havdalaTonight: havdalaTonight,
         splitMinhaTorah: splitMinhaTorah,
         WORLDS: WORLDS, SHABBAT_WORLDS: SHABBAT_WORLDS, worldFor: worldFor,
         DREAM: DREAM, dreamAnchor: dreamAnchor,

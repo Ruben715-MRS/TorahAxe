@@ -39,7 +39,7 @@ let sdDirectBack = false;    // ouvert depuis l'écran Bénédictions d'Explorer
 const sdOrigText = new WeakMap();   // le texte d'origine (avec voyelles) de chaque nœud de texte du lecteur
 let sdSheetEl = null;               // la feuille ouverte (sommaire, affichage, rayon…), s'il y en a une
 let sdRestoreTop = null;
-let sdShabbatNote = '';             // « Variantes du Chabbat du … » quand on lit un texte de Chabbat un autre jour            // la position de lecture à retrouver après un nouveau rendu
+let sdShabbatNote = '';             // « Chabbat du … : Roch 'Hodech » quand on lit un autre jour un texte d'un Chabbat particulier            // la position de lecture à retrouver après un nouveau rendu
 const SD_LAST_KEY = 'siddurLast';
 
 const SD_SIZES = [18, 20, 23, 27, 32];
@@ -1067,6 +1067,26 @@ function sdHatsotFold(sec, id, hz) {
     sec.appendChild(fold);
 }
 
+// Le Chabbat dont on montre les variantes, quand on lit un texte de Chabbat un autre jour : seulement s'il a quelque chose de particulier, et en le nommant.
+// Rien pour la Havdala et les textes du samedi soir (ses ajouts suivent le jour qui commence), ni pour les chants, qui n'ont pas de variantes.
+function sdShabbatNames(c) {
+    if (c.flags.yomTov) {
+        const y = SiddurCore.yomTovName(c);
+        return [y ? sdT(y.fr) : c.flags.roshHashana ? tx('Roch Hachana') : tx('Yom Kippour')];
+    }
+    const names = sdOccasionNames(SiddurCore.shabbatOccasionsOf(c));
+    if (c.flags.shabbatShuva) names.push(tx('Chabbat Chouva'));
+    if (c.flags.shabbatZachor) names.push(tx('Chabbat Zakhor'));
+    if (c.flags.mevarchim) names.push(tx('Chabbat Mévarkhim'));
+    return names.map(n => n.replace(/^(Chabbat|Shabbat) /, ''));      // « Chabbat du … » le dit déjà
+}
+function sdShabbatNoteText(c, id) {
+    const found = sdFindSection(id);
+    if (found && /^(motsei|zemirot)-chabbat$/.test(found.group.id)) return '';
+    const names = sdShabbatNames(c);
+    return names.length ? tx('Chabbat du {date} : {occasion}', { date: hcalGregorianText(c.fixed, { weekday: undefined }), occasion: names.join(' ' + t('tools.sd_occ_and') + ' ') }) : '';
+}
+
 function sdRender() {
     sdLookupClose();
     sdEnforceGender();
@@ -1086,7 +1106,7 @@ function sdRender() {
     }
     if (!ytView && sdView.mode === 'reader' && sdView.ids.length && sdIsShabbatSection(sdView.ids[0])) {
         const c = sdShabbatContext(sdCtx);
-        if (c !== sdCtx) sdShabbatNote = tx('Variantes du Chabbat du {date}.', { date: hcalGregorianText(c.fixed, { weekday: undefined }) });
+        if (c !== sdCtx) sdShabbatNote = sdShabbatNoteText(c, sdView.ids[0]);
         sdCtx = c;
     }
     // Le Tikoun 'Hatsot se lit avec le jour hébraïque de sa nuit (celle qui vient, si on l'ouvre dans la journée).
@@ -2391,7 +2411,9 @@ function sdRenderReader(body) {
     wrap.appendChild(content);
     body.appendChild(wrap);
     content.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
-    Promise.all(sdView.ids.map(id => Promise.all([sdLoadSection(id), sdLoadFr(id)]).then(r => { r[0].fr_t = r[1]; return r[0]; }))).then(sections => sdLoadMourning().then(() => sections)).then(sections => {
+    const extras = sdHavdalaExtras();
+    let extraParts = [];
+    Promise.all(sdView.ids.map(sdLoadFull)).then(sections => sdLoadMourning().then(() => sections)).then(sections => Promise.all(extras.map(x => Promise.all(x.ids.map(sdLoadFull)).catch(() => null))).then(parts => { extraParts = parts; return sections; })).then(sections => {
         if (sdView.mode !== 'reader') return;
         toolClear(content);
         if (sdShabbatNote) content.appendChild(sdEl('p', 'sd-fr-note', sdShabbatNote));
@@ -2402,6 +2424,7 @@ function sdRenderReader(body) {
             sdFoldRubrics(sec, section.id);
             sdVowelTitles(sec);
             if (sdHatsotView && sections.length > 1) sdHatsotFold(sec, section.id, sdHatsotView);
+            if (extras.length) sdAddHavdalaExtras(sec, extras, extraParts);
             content.appendChild(sec);
         });
         sdAddPhonetics(content);
@@ -4514,6 +4537,77 @@ const SD_MC_DAYS = [
     { re: /^בשמיני עצרת /, atoms: ['shemini'], label: 'Chémini Atséret' }
 ];
 
+// La Havdala : les ajouts de la bénédiction finale (« Al haguéfen ») les jours de Roch 'Hodech et de 'Hol haMoed.
+const SD_HAVDALA_DAYS = [
+    { re: /^בראש.?חודש /, atoms: ['rc'], label: tx('Roch \'Hodech') }, { re: /^חוה.?מ פסח /, atoms: ['pesach'], label: tx('\'Hol haMoed Pessah') },
+    { re: /^חוה.?מ סוכות /, atoms: ['sukkot'], label: tx('\'Hol haMoed Souccot') }
+];
+// Le jour qui compte pour ces ajouts : celui où l'on boit, donc le dimanche hébraïque (samedi soir compris), et non le Chabbat qui finit (sdCtx).
+function sdHavdalaDay() {
+    if (sdDayCtx && sdDayCtx.weekday === 0) return sdDayCtx;
+    return SiddurCore.contextFor(sdShabbatContext(sdCtx).fixed + 1, sdCtx.israel, { jerusalem: sdCtx.jerusalem });
+}
+// Les trois mots de la bénédiction des aromates : on ne dit que celui qui correspond à ce que l'on sent. **À relire par un rav.**
+const SD_BESAMIM = [
+    ['עֲצֵי', tx('Arbres et arbustes'), tx('clous de girofle, cannelle, romarin, jasmin, rose, basilic')],
+    ['עִשְׂבֵּי', tx('Plantes et herbes'), tx('menthe, géranium')],
+    ['מִינֵי', tx('Ni l\'un ni l\'autre, ou en cas de doute'), tx('musc, rue, parfum en flacon')]
+];
+function sdBesamimGuide() {
+    const box = sdEl('div', 'sd-besamim');
+    box.lang = UI_LANG;
+    box.appendChild(sdEl('p', 'sd-besamim-head', tx('On dit un seul des trois mots, puis on respire la senteur :')));
+    SD_BESAMIM.forEach(([he, name, ex]) => {
+        const row = sdEl('p', 'sd-besamim-row');
+        const w = sdEl('span', 'sd-besamim-he');
+        w.lang = 'he'; w.dir = 'rtl';
+        w.appendChild(sdTextNode(he));
+        const txt = sdEl('span', '');
+        txt.appendChild(sdEl('strong', '', name));
+        txt.appendChild(document.createTextNode(' · ' + ex));
+        row.append(w, txt);
+        box.appendChild(row);
+    });
+    return box;
+}
+// Ce que certains disent avant et après la Havdala, comme dans le siddour séfarade : des sections du livre, repliées dans la page de la Havdala (lue seule ;
+// « Tout lire d'un trait » a déjà ces sections à la suite). `at` : avant la première consigne de la Havdala, ou à la fin.
+const SD_HAVDALA_EXTRAS = [
+    { at: 'before', label: tx('Avant la Havdala, certains disent'), ids: ['chabbat-avant-havdala@2-'] },
+    { at: 'after', label: tx('Après la Havdala, certains ajoutent'), ids: ['chabbat-veyiten-lekha@2-6'], end: tx('Puis certains disent Péti\'hat Eliyahou.') },
+    { at: 'after', label: tx('Cantiques du samedi soir'), ids: ['zem-hamavdil', 'zem-amar-adonai-leyaakov'] }
+];
+function sdHavdalaExtras() {
+    return sdView.ids.length === 1 && sdView.ids[0] === 'chabbat-havdala' && sdRite() !== 'ashkenaze' ? SD_HAVDALA_EXTRAS : [];
+}
+function sdLoadFull(id) { return Promise.all([sdLoadSection(id), sdLoadFr(id)]).then(r => { r[0].fr_t = r[1]; return r[0]; }); }
+// `parts` : pour chaque bloc, ses sections chargées (null si elles manquent : la Havdala s'affiche quand même).
+function sdAddHavdalaExtras(box, extras, parts) {
+    let title = box.querySelector('h4.sd-title, .sd-big');
+    while (title && title.parentElement !== box) title = title.parentElement;
+    extras.forEach((x, k) => {
+        if (!parts[k]) return;
+        const fold = sdEl('details', 'sd-fold sd-havdala-extra');
+        const sum = sdEl('summary');
+        sum.appendChild(sdEl('span', 'sd-fold-lab', x.label));
+        const he = sdEl('span', 'sd-fold-he');
+        he.lang = 'he'; he.dir = 'rtl';
+        he.appendChild(sdTextNode(sdFirstWords(SiddurCore.plain(SiddurCore.parse(parts[k][0].segments[0])))));
+        sum.appendChild(he);
+        fold.appendChild(sum);
+        parts[k].forEach(section => {
+            const sec = sdRenderSection(section);
+            sdFoldRubrics(sec, section.id);
+            sdVowelTitles(sec);
+            sec.className = 'sd-havdala-part';       // pas une section de la page : la barre du haut garde « Havdala »
+            sec.removeAttribute('id');
+            fold.appendChild(sec);
+        });
+        if (x.end) { const end = sdEl('p', 'sd-var-note', x.end); end.lang = UI_LANG; fold.appendChild(end); }
+        if (x.at === 'before' && title) title.after(fold); else box.appendChild(fold);
+    });
+}
+
 // Le bandeau d'une section (voir SD_BANNERS).
 // Le bouton de la boussole du Kotel, sous le titre de la Amida. La boussole s'ouvre en plein écran ; « retour » ramène à la prière, à la même place.
 function sdKotelPill() {
@@ -5183,14 +5277,18 @@ function sdRenderSection(section) {
                 if (j > i) { if (SD_BH_SRC_NOTE.test(bares[j - 1])) j--; i = j; continue; }
             }
         }
-        const mcDay = section.id === 'al-hamihya' ? SD_MC_DAYS.find(d => d.re.test(bares[i])) : null;
+        const havDay = section.id === 'chabbat-havdala' ? SD_HAVDALA_DAYS.find(d => d.re.test(bares[i])) : null;
+        const mcDay = havDay || (section.id === 'al-hamihya' ? SD_MC_DAYS.find(d => d.re.test(bares[i])) : null);
         if (mcDay) {
-            const smalls = trees[i].c.filter(k => k.t === 'tag' && k.n === 'small').slice(1);
+            const inner = trees[i].c.filter(k => !sdBlank(k));
+            const from = inner.length === 1 && inner[0].n === 'b' ? inner[0].c : trees[i].c;      // Havdala : tout le segment est en gras
+            const smalls = from.filter(k => k.t === 'tag' && k.n === 'small').slice(1);
             out.appendChild(sdVarBlock(mcDay.atoms, mcDay.label, SiddurCore.plain(smalls), host => {
                 const p = sdEl('p', 'sd-seg'); p.lang = 'he'; p.dir = 'rtl';
                 smalls.forEach((sm, n) => { if (n) p.appendChild(document.createTextNode(' ')); sdRenderNodes(sm.c, p); });
                 host.appendChild(p);
-            }));
+                if (havDay && sdPrefs.fr && frOf(i)) { const f = sdEl('p', 'sd-fr-seg', frOf(i).replace(/^[^:]*:\s*/, '')); f.lang = UI_LANG; host.appendChild(f); }
+            }, havDay ? SiddurCore.evaluate(havDay.atoms, sdHavdalaDay()) : undefined));
             i++;
             continue;
         }
@@ -5349,6 +5447,7 @@ function sdRenderSection(section) {
             if (/^נוהגים לומר כאן פסוק/.test(bares[i])) out.appendChild(sdNameVerseBlock());      // « On a l'usage de dire ici un verset… » : le verset du prénom, juste dessous
             // Amida séfarade : la note juste après le passage de l'astérisque.
             if (i === persoStarAt && !persoDone) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
+            if (section.id === 'chabbat-havdala' && /בורא עצי/.test(bares[i])) out.appendChild(sdBesamimGuide());
             if (section.id === 'rh-ouva-letsion' && /כל המיחלים ליהוה$/.test(bares[i])) out.appendChild(sdSkipButton());
             if (isHallel && sdRite() !== 'sefarade' && /מלך מהלל בתשבחות$/.test(bares[i])) out.appendChild(sdHallelFinalNote(sdRite()));
             const sh = sdPrefs.fr ? null : sdShortHat(section.id, bares[i]);

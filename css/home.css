@@ -208,6 +208,9 @@ body > #screen-main {
 .home-hero-btns .home-hero-btn { flex: 1; min-width: 0; padding-inline: 8px; text-align: center; line-height: 1.2; text-wrap: balance; }
 @media (max-width: 380px) { .home-hero-btns .home-hero-btn { font-size: 14px; padding-inline: 8px; } }
 .home-hero-btn.secondary { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
+/* Trois boutons sur la rangée (Havdala, profil « Femme ») : chacun prend la place de son texte, pour que « Commencer » ne soit pas coupé. */
+.home-hero-btns:has(> :nth-child(3)) .home-hero-btn { flex: 1 1 auto; }
+.home-hero-icons { display: flex; gap: 16px; }
 
 .home-times {
     display: grid;

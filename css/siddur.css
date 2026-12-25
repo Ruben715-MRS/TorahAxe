@@ -271,6 +271,14 @@
 .sd-fold[open] > summary .sd-fold-he { visibility: hidden; }
 .sd-fold > .sd-seg, .sd-fold > .sd-segbox, .sd-fold > .sd-rub { padding: 0 12px; opacity: 0.72; }
 .sd-fold > .sd-var-note { padding: 0 12px 10px; }
+/* La page de la Havdala : ce qui se dit avant et après, replié, et les trois mots de la bénédiction des aromates. */
+.sd-havdala-part { display: flex; flex-direction: column; gap: 2px; padding: 0 12px 10px; }
+.sd-besamim { margin: 0 0 12px; font-family: var(--font-main); font-size: 13px; line-height: 1.4; color: var(--muted-text); }
+.sd-besamim p { margin: 0; }
+.sd-besamim-row { display: grid; grid-template-columns: 1fr 58px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--border-soft); }
+.sd-besamim-head { padding-bottom: 6px; }
+.sd-besamim-row > :first-child { order: 2; text-align: right; }
+.sd-besamim-he { font-family: var(--sd-font, 'HX Frank', 'HX Torah', serif); font-size: 19px; color: var(--text-dark); }
 .sd-fold > .sd-fr-seg { margin: 0 12px 10px; }
 .sd-fold > summary:focus-visible { outline: 2px solid var(--home-gold, #96621a); outline-offset: 2px; border-radius: 12px; }
 /* L'étiquette française d'une variante courte restée dans la ligne (« Dix jours de pénitence : » devant « הַמֶּלֶךְ הַקָּדוֹשׁ »). */

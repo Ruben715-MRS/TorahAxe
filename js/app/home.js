@@ -1099,13 +1099,25 @@ function homeHero(content, day, countdown) {
     const service = day.place ? sdCurrentService(countdown ? HOME_PRAYER_BASE[countdown.prayer.key] : undefined) : null;
     // Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessah, Chavouot, Souccot (SiddurCore.yomTovOffice) et Roch Hachana (groupes rch-*) ont le leur.
     const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx) && !(service && service.rh);
+    // Samedi soir, Chabbat sorti : la carte annonce la Havdala ; Arvit, qui se dit avant, reste à côté.
+    const havdala = !!service && !special && SiddurCore.havdalaTonight(ctx, HebrewCalendarCore.weekdayOf(sdCivilFixed()));
     const top = hEl('div', 'home-hero-top');
-    top.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
+    top.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : havdala ? tx('Chabbat est sorti') : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
     const compass = hButton('home-hero-compass', homeTool('kotel'));
     compass.setAttribute('aria-label', tx('Boussole vers le Kotel'));
     compass.title = tx('Boussole vers le Kotel');
     compass.appendChild(homeIcon('explorer'));
-    top.appendChild(compass);
+    if (havdala) {
+        // Les deux boutons sont pris par la Havdala et Arvit : tout le Siddour s'ouvre par un livre, à côté de la boussole.
+        const book = hButton('home-hero-compass', () => openTool('siddur', 'screen-main'));
+        book.id = 'home-hero-siddur';
+        book.setAttribute('aria-label', tx('Tout le Siddour'));
+        book.title = tx('Tout le Siddour');
+        book.appendChild(homeIcon('etude'));
+        const icons = hEl('div', 'home-hero-icons');
+        icons.append(book, compass);
+        top.appendChild(icons);
+    } else top.appendChild(compass);
     hero.appendChild(top);
     if (!service) {
         hero.appendChild(hEl('div', 'home-hero-name', tx('Vos horaires, ici')));
@@ -1123,19 +1135,19 @@ function homeHero(content, day, countdown) {
     const row = hEl('div', 'home-hero-row');
     // Le nom, sur une ligne, ou sur deux quand il y a un complément (Roch 'Hodech), en français comme en hébreu.
     const lines = (el, parts) => { parts.forEach((l, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(l)); }); return el; };
-    const nameEl = service.titleLines ? lines(hEl('div', 'home-hero-name is-two'), service.titleLines) : hEl('div', 'home-hero-name' + (service.title.length > 14 ? ' is-long' : ''), service.title);
+    const nameEl = havdala ? hEl('div', 'home-hero-name', tx('Havdala')) : service.titleLines ? lines(hEl('div', 'home-hero-name is-two'), service.titleLines) : hEl('div', 'home-hero-name' + (service.title.length > 14 ? ' is-long' : ''), service.title);
     row.appendChild(nameEl);
     const notes = special ? [] : sdDayNoteLabels(ctx, service.base);
     const tahanounLabels = ['tachanun', 'tachanunMorning', 'noTachanun'].map(id => t('tools.sd_note_' + id));
     // Garder les longs noms d'offices sur leurs lignes ; dans la présentation
     // simple, le statut se lit entre les noms français et hébreu.
-    const inlineNote = !service.titleLines && !service.heLines ? notes.find(label => tahanounLabels.includes(label)) : null;
+    const inlineNote = !havdala && !service.titleLines && !service.heLines ? notes.find(label => tahanounLabels.includes(label)) : null;
     const pill = inlineNote ? hEl('span', 'home-chip home-hero-tachanun', inlineNote) : null;
     if (pill) {
         row.classList.add('has-tachanun');
         row.appendChild(pill);
     }
-    const he = service.heLines ? lines(hEl('span', 'home-hero-he is-two'), service.heLines) : hEl('span', 'home-hero-he', service.he);
+    const he = havdala ? hEl('span', 'home-hero-he', 'הבדלה') : service.heLines ? lines(hEl('span', 'home-hero-he is-two'), service.heLines) : hEl('span', 'home-hero-he', service.he);
     he.lang = 'he'; he.dir = 'rtl';
     row.appendChild(he);
     hero.appendChild(row);
@@ -1150,21 +1162,30 @@ function homeHero(content, day, countdown) {
     homeCountdown(hero, day, countdown);
     // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Roch Hachana et Yom Kippour : un seul bouton, qui ouvre tout le Siddour.
     const btns = hEl('div', 'home-hero-btns');
-    if (!special) {
+    if (havdala) {
+        const say = hButton('home-hero-btn', () => openSiddurSections(['chabbat-havdala'], tx('Havdala')));
+        say.textContent = tx('Commencer');
+        const arvit = hButton('home-hero-btn secondary', () => openSiddurPrayer(service.group));
+        arvit.textContent = t('tools.sd_p_arvit');
+        btns.append(say, arvit);
+    } else if (!special) {
         const b = hButton('home-hero-btn', () => openSiddurPrayer(service.group));
         b.textContent = countdown && countdown.phase === 'upcoming' ? tx('Pas encore l’heure') : tx('Commencer');
         b.disabled = !!(countdown && countdown.phase === 'upcoming');
         btns.appendChild(b);
     }
-    const all = hButton('home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));
-    all.textContent = btns.childElementCount ? tx('Tout le Siddour') : tx('Ouvrir le Siddour');
-    btns.appendChild(all);
+    if (!havdala) {
+        const all = hButton('home-hero-btn' + (btns.childElementCount ? ' secondary' : ''), () => openTool('siddur', 'screen-main'));
+        all.textContent = btns.childElementCount ? tx('Tout le Siddour') : tx('Ouvrir le Siddour');
+        btns.appendChild(all);
+    }
     hero.appendChild(btns);
     // Profil « Femme », le soir : le Chéma du coucher, à côté d'Arvit (qu'elle peut dire aussi).
     if (service.base === 'arvit' && typeof profileGender === 'function' && profileGender() === 'f') {
         const bed = hButton('home-hero-btn secondary home-hero-bed', () => openSiddurSections(['chema-coucher'], t('welcome.bedtime')));
-        bed.textContent = t('welcome.bedtime');
-        hero.appendChild(bed);
+        bed.textContent = havdala ? tx('Chéma') : t('welcome.bedtime');
+        if (havdala) bed.setAttribute('aria-label', t('welcome.bedtime'));
+        (havdala ? btns : hero).appendChild(bed);     // le soir de la Havdala, sur la même rangée : la carte garde sa hauteur
     }
     // De 'Hatsot laïla à l'aube : le Tikoun 'Hatsot, avec ce qui s'en dit cette nuit.
     const hz = service.base === 'arvit' ? sdHatsotNow() : null;
