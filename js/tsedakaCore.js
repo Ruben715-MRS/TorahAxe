@@ -78,7 +78,10 @@
         var cents = Number(whole) * 100 + Math.round(Number('0.' + (dec || '0')) * 100);
         return isFinite(cents) && cents > 0 ? Math.min(cents, MAX_CENTS) : 0;
     }
-    function currency(code) { return CURRENCIES.some(function (c) { return c[0] === code; }) ? code : 'EUR'; }
+    function currency(code, fallback) { return CURRENCIES.some(function (c) { return c[0] === code; }) ? code : fallback || 'EUR'; }
+    // La monnaie proposée tant qu'aucune n'est enregistrée : le dollar sur un téléphone en anglais, l'euro sinon.
+    // `preferred` : les langues du téléphone ; seule la première compte (un téléphone en hébreu ou en espagnol, qui voit l'application en anglais, garde l'euro).
+    function defaultCurrency(preferred) { return /^en\b/i.test((preferred && preferred[0]) || '') ? 'USD' : 'EUR'; }
     // `locale` : celle de l'interface (js/i18n.js) ; en français sans elle.
     function format(cents, code, locale) {
         var whole = cents % 100 === 0;
@@ -126,10 +129,12 @@
             })
         };
     }
-    function normalize(raw) {
+    // `fallback` : la monnaie d'un carnet qui n'en a pas encore (defaultCurrency) ; celle qui est enregistrée est toujours gardée.
+    function normalize(raw, fallback) {
         var r = raw && typeof raw === 'object' ? raw : {}, months = {};
         Object.keys(r.months && typeof r.months === 'object' ? r.months : {}).forEach(function (k) { if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k)) months[k] = normalizeMonth(r.months[k]); });
-        return { v: 1, currency: currency(r.currency), rate: r.rate === 20 ? 20 : 10, months: months, box: normalizeBox(r.box), boxes: normalizeBoxes(r.boxes, currency(r.currency)) };
+        var cur = currency(r.currency, fallback);
+        return { v: 1, currency: cur, rate: r.rate === 20 ? 20 : 10, months: months, box: normalizeBox(r.box), boxes: normalizeBoxes(r.boxes, cur) };
     }
     function isEmpty(m) { return !m || (!Object.keys(m.in).length && !Object.keys(m.out).length && !m.gifts.length); }
     function monthOf(book, key) { return book.months[key] || normalizeMonth({ rate: book.rate }); }
@@ -308,6 +313,6 @@
         fr: fr, CURRENCIES: CURRENCIES, RATES: RATES, INCOME: INCOME, COSTS: COSTS, HOME: HOME, parseAmount: parseAmount, format: format, inputValue: inputValue, compute: compute,
         monthKey: monthKey, shiftMonth: shiftMonth, monthLabel: monthLabel, normalize: normalize, normalizeMonth: normalizeMonth, isEmpty: isEmpty, monthOf: monthOf,
         previousFilled: previousFilled, copyFrom: copyFrom, summary: summary,
-        BOX_SHOWN: BOX_SHOWN, BOX_NOTE: BOX_NOTE, setCurrency: setCurrency, coins: coins, quickCoins: quickCoins, normalizeBox: normalizeBox, addCoin: addCoin, takeCoin: takeCoin, change: change, giveBox: giveBox, QUESTIONS: QUESTIONS, INTRO: INTRO, DEGREES: DEGREES, CARDS: CARDS, TEXTS: TEXTS
+        BOX_SHOWN: BOX_SHOWN, BOX_NOTE: BOX_NOTE, setCurrency: setCurrency, defaultCurrency: defaultCurrency, coins: coins, quickCoins: quickCoins, normalizeBox: normalizeBox, addCoin: addCoin, takeCoin: takeCoin, change: change, giveBox: giveBox, QUESTIONS: QUESTIONS, INTRO: INTRO, DEGREES: DEGREES, CARDS: CARDS, TEXTS: TEXTS
     };
 }));

@@ -15,7 +15,8 @@ let tsBook = null;
 function tsLoad() {
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(TS_KEY) || 'null'); } catch (e) { /* stockage indisponible ou illisible : carnet vide */ }
-    tsBook = TsedakaCore.normalize(raw);
+    const preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    tsBook = TsedakaCore.normalize(raw, TsedakaCore.defaultCurrency(preferred));
 }
 function tsSave() {
     try { localStorage.setItem(TS_KEY, JSON.stringify(tsBook)); }

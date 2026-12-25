@@ -58,6 +58,15 @@ test('un carnet abîmé ne casse rien', () => {
     assert.equal(m.gifts.length, 1);
 });
 
+test('la monnaie par défaut : le dollar sur un téléphone en anglais, sans toucher à une monnaie enregistrée', () => {
+    ['en', 'en-US', 'en-GB'].forEach(l => assert.equal(T.defaultCurrency([l, 'fr-FR']), 'USD', l));
+    [['fr-FR', 'en-US'], ['he-IL'], ['es-ES'], [], undefined, [undefined]].forEach(x => assert.equal(T.defaultCurrency(x), 'EUR', String(x)));
+    assert.equal(T.normalize(null, 'USD').currency, 'USD');
+    assert.equal(T.normalize({ currency: 'ZZZ' }, 'USD').currency, 'USD');
+    assert.equal(T.normalize({ currency: 'EUR' }, 'USD').currency, 'EUR');
+    assert.deepEqual(T.normalize({ boxes: { USD: { total: 5 } } }, 'USD').boxes, {}, 'pas de seconde boîte dans la monnaie choisie');
+});
+
 test('les textes : questions complètes, typographie, huit degrés, marqués pour le développeur', () => {
     assert.ok(all.length >= 25);
     all.forEach(x => { assert.ok(x.q && x.a.length && x.a.every(a => a.length > 20), x.q); assert.equal(x.review, true); });
