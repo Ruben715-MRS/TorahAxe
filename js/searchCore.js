@@ -94,6 +94,17 @@
         });
     }
 
+    // La saisie vise-t-elle les Téhilim ? Dès « teh », « psa » ou « תהל » ; `n` : le psaume nommé (« psaume 121 »), sinon 0. Null : non.
+    var PSALM_WORDS = ['tehilim', 'tehillim', 'thilim', 'tilim', 'psaumes', 'psalms', 'psautier', 'תהילים', 'תהלים'];
+    function psalmQuery(query) {
+        var w = words(query), n = 0, named = false;
+        w.forEach(function (x) {
+            if (/^\d+$/.test(x)) n = Number(x);
+            else if (x.length >= 3 && PSALM_WORDS.some(function (p) { return p.indexOf(x) === 0; })) named = true;
+        });
+        return named ? { n: n >= 1 && n <= 150 ? n : 0 } : null;
+    }
+
     // Découpe `text` en morceaux { text, hit } : hit = vrai pour ce qui correspond à un mot tapé (sans tenir compte des accents ni des majuscules).
     function highlight(text, query) {
         text = String(text == null ? '' : text);
@@ -155,5 +166,5 @@
         });
     }
 
-    return { normalize: normalize, words: words, variants: variants, aliasesOf: aliasesOf, searchAll: searchAll, matchEntries: matchEntries, titleKey: titleKey, matchTitles: matchTitles, highlight: highlight, groups: groups };
+    return { psalmQuery: psalmQuery, normalize: normalize, words: words, variants: variants, aliasesOf: aliasesOf, searchAll: searchAll, matchEntries: matchEntries, titleKey: titleKey, matchTitles: matchTitles, highlight: highlight, groups: groups };
 }));

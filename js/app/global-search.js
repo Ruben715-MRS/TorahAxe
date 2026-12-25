@@ -1,11 +1,12 @@
 // === La recherche globale : la loupe de l'en-tête ouvre une feuille plein écran ===
+// En tête, quand on cherche les Téhilim : « Tous les Téhilim » et ceux du jour (ou le psaume nommé, « psaume 121 »).
 // Sources : les prières du siddour (titres), les outils de l'accueil, la chronologie, le glossaire, les sujets du Talmud (titres de sugya) et ses sages. Les calculs sont dans js/searchCore.js (testé).
 // Vide, la feuille propose la dernière prière lue et les prières épinglées du siddour (les rubriques préférées sont sous l'étoile, js/app/shortcuts.js).
 let gsEl = null;
 let gsToken = 0;
 const GS_MAX = 6;          // résultats montrés par type
 const GS_LIST = 40;         // résultats demandés à chaque source (pour dire combien on en laisse de côté)
-const GS_TITLES = { prieres: tx('Prières'), outils: tx('Outils'), halakha: tx('Halakha pratique'), chrono: tx('Chronologie'), glossaire: tx('Glossaire'), motjuste: tx('Mot juste'), talmud: tx('Sujets du Talmud'), sages: tx('Sages du Talmud'), recent: tx('Reprendre'), pins: tx('Prières épinglées') };
+const GS_TITLES = { tehilim: tx('Téhilim'), prieres: tx('Prières'), outils: tx('Outils'), halakha: tx('Halakha pratique'), chrono: tx('Chronologie'), glossaire: tx('Glossaire'), motjuste: tx('Mot juste'), talmud: tx('Sujets du Talmud'), sages: tx('Sages du Talmud'), recent: tx('Reprendre'), pins: tx('Prières épinglées') };
 
 function gsNode(tag, cls, text) {
     const el = document.createElement(tag);
@@ -64,6 +65,15 @@ function gsPaint(parts, query, note) {
 // --- Les sources ---------------------------------------------------------------------------------------------------------------------------------
 function gsTools(query) {
     return SearchCore.matchEntries(HOME_ENTRIES, query).map(e => ({ he: e.he, fr: e.fr, desc: e.desc, run: e.run }));
+}
+function gsTehilim(query) {
+    const q = SearchCore.psalmQuery(query);
+    if (!q || typeof openTehilimAll !== 'function') return [];
+    const items = [];
+    if (q.n) items.push({ he: 'תהילים', fr: t('tehilim.psalm_n', { n: q.n }), desc: t('tehilim.all_title'), run: () => openTehilimAll('screen-main', q.n) });
+    items.push({ he: 'תהילים', fr: t('tehilim.all_title'), desc: t('tehilim.all_sub'), run: () => openTehilimAll('screen-main') });
+    items.push({ he: 'תהילים', fr: t('tehilim.title'), desc: t('tehilim.day_desc'), run: () => openTehilim('screen-main') });
+    return items;
 }
 function gsShort(s) { s = String(s || ''); return s.length > 90 ? s.slice(0, 88).replace(/\s+\S*$/, '') + '…' : s; }
 function gsGlossary(query) {
@@ -152,6 +162,7 @@ function gsSearch(raw) {
     const token = ++gsToken;
     const query = raw.trim();
     if (!SearchCore.words(query).length) { gsIdle(token); return; }
+    const tehilim = { id: 'tehilim', title: GS_TITLES.tehilim, items: gsTehilim(query) };
     const sync = [
         { id: 'outils', title: GS_TITLES.outils, items: gsTools(query) },
         { id: 'halakha', title: GS_TITLES.halakha, items: gsHalakha(query) },
@@ -161,10 +172,11 @@ function gsSearch(raw) {
     ];
     // les résultats immédiats d'abord, puis tout dans l'ordre : Prières, Outils, Halakha pratique, Chronologie, Glossaire, Mot juste, Sages, Sujets du Talmud
     // (les sujets en dernier : leur fichier est gros, ils peuvent arriver après les autres sans rien déplacer)
-    gsPaint(sync, query, '');
+    gsPaint([tehilim].concat(sync), query, '');
     Promise.all([gsPrayers(query), gsChrono(query)]).then(([prayers, chrono]) => {
         if (token !== gsToken) return;
         const parts = [
+            tehilim,
             { id: 'prieres', title: GS_TITLES.prieres, items: prayers },
             sync[0],
             sync[1],

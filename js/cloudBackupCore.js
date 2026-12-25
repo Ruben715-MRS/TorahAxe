@@ -19,7 +19,7 @@
         // Lieu, horaires et rappels
         'zmanimPlace', 'zmanimPlaceGps', 'zmanimAutoPos', 'zmanimFollow', 'zmanimFavs', 'zmanimOpts', 'zmanimReminders', 'zmanimHebrew', 'zmanimExplain', 'torahaxe_quote_reminder_v1', 'torahaxe_wake_alarm_v1',
         // Plans, études et siyoumim
-        'torahaxe_plans_v1', 'torahaxe_tehilim_plan_v1', 'torahaxe_cycles_order_v1', 'torahaxe_siyoumim_v1', 'torahaxe_siyoum_name_v1', 'torahaxe_siyoum_phonetics_v1', 'torahaxe_study_v1', 'torahaxe_last_study', 'torahaxe_study_by_tool', 'torahaxe_chemirat_v1', 'torahaxe_pessah_v1', 'torahaxe_pourim_v1', 'torahaxe_toubichvat_v1', 'torahaxe_barmitsva_v1', 'torahaxe_recits_v1', 'torahaxe_recits_prefs_v1',
+        'torahaxe_plans_v1', 'torahaxe_tehilim_plan_v1', 'torahaxe_tehilim_resume_v1', 'torahaxe_cycles_order_v1', 'torahaxe_siyoumim_v1', 'torahaxe_siyoum_name_v1', 'torahaxe_siyoum_phonetics_v1', 'torahaxe_study_v1', 'torahaxe_last_study', 'torahaxe_study_by_tool', 'torahaxe_chemirat_v1', 'torahaxe_pessah_v1', 'torahaxe_pourim_v1', 'torahaxe_toubichvat_v1', 'torahaxe_barmitsva_v1', 'torahaxe_recits_v1', 'torahaxe_recits_prefs_v1',
         // Textes gardés
         'torahaxe_saved_texts', 'torahaxe_halakha_kept_v1', 'torahaxe_bookmarks', 'torahaxe_quote_favorites', 'torahaxe_torah_reader_annotations', 'torahaxe_torah_reader_position',
         // Dates personnelles

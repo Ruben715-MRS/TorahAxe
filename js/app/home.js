@@ -1803,7 +1803,16 @@ function homeRenderToday(content) {
         } else {
             featured.prepend(homeIcon('etude'));
         }
-        study.appendChild(homeStudyItem(featured, day.fixed));
+        const item = homeStudyItem(featured, day.fixed);
+        if (tehilim) {      // sous la carte du jour, l'accès discret à tout le livre
+            const block = hEl('div', 'home-teh');
+            const all = hButton('home-teh-all', () => openTehilimAll('screen-main'));
+            const chev = hEl('span', 'chev', '›');
+            chev.setAttribute('aria-hidden', 'true');
+            all.append(hEl('span', '', t('tehilim.all_title')), chev);
+            block.append(item, all);
+            study.appendChild(block);
+        } else study.appendChild(item);
     }
     if (mitsvaCard) {
         study.appendChild(homeStudyItem(mitsvaCard, day.fixed));
