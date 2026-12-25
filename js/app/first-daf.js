@@ -71,6 +71,8 @@ function firstDafPage(i) {
     page.sheet.setAttribute('aria-hidden', 'true');       // le guide dit et montre tout ; « Montrez-moi » remplace le toucher
     page.ratio = src.layout.w / TalmudCore.dafHeight(src.layout);
     firstDafPages[i] = page;
+    // Comme dans le lecteur : les lignes sont resserrées et les mots remesurés une fois les polices de la page arrivées.
+    talmudDafFonts(() => { page.width = 0; firstDafCamera(false); });
     return page;
 }
 
@@ -385,6 +387,4 @@ function firstDafInit() {
     frame.addEventListener('wheel', ev => { if (ev.ctrlKey) { ev.preventDefault(); firstDafZoomBy(Math.exp(-ev.deltaY / 100), firstDafPoint(ev)); } }, { passive: false });
     document.getElementById('firstdaf-guide').addEventListener('scroll', firstDafMore, { passive: true });
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => { firstDafCamera(false); firstDafMore(); }).observe(frame);
-    // Les polices de la page arrivent à la demande : les lignes sont resserrées et les mots remesurés une fois qu'elles sont là.
-    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { firstDafPages.forEach(p => { p.width = 0; }); firstDafCamera(false); });
 }

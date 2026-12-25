@@ -788,6 +788,13 @@ function talmudDafPlanLines(tr, book, page, layout) {
     return lines;
 }
 
+// Les polices de la page (Guémara, écriture Rachi, gras) se chargent à la demande : les lignes resserrées avant leur arrivée l'ont été sur la police de
+// remplacement, plus large, et s'arrêtent avant la marge. `then` les resserre de nouveau, une fois les polices là.
+function talmudDafFonts(then) {
+    if (!document.fonts || !document.fonts.load) return;
+    Promise.all(['15px "HX Frank"', 'bold 15px "HX Frank"', '15px "HX Rashi"'].map(f => document.fonts.load(f, 'אבגדהוזחטיכלמנסעפצקרשת'))).then(then).catch(() => {});
+}
+
 // La feuille d'un plan, ligne par ligne : { sheet, fit (resserre les lignes à la largeur affichée), words (les mots de chaque flux, dans l'ordre du plan) }.
 // Sert aussi à « Initiation au Talmud » (js/app/first-daf.js).
 function talmudDafSheet(layout, lines) {
@@ -895,10 +902,7 @@ function talmudDafExactNode(tr, book, page, layout) {
         if (!wrap.isConnected) return;
         apply();
         anchorCenter();
-        // Les polices de la page (Guémara, écriture Rachi, gras) se chargent à la demande : on resserre les lignes une fois qu'elles sont là, pas avant.
-        if (document.fonts && document.fonts.load) {
-            Promise.all(['15px "HX Frank"', 'bold 15px "HX Frank"', '15px "HX Rashi"'].map(f => document.fonts.load(f, 'אבגדהוזחטיכלמנסעפצקרשת'))).then(() => { if (wrap.isConnected) fit(); }).catch(() => {});
-        }
+        talmudDafFonts(() => { if (wrap.isConnected) fit(); });
     });
     return wrap;
 }
