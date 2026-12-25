@@ -21390,3 +21390,5 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
     [dir="rtl"].ui-source .gen-bar #gen-search { align-self: flex-start; }
     .ui-source #screen-tool-genealogy[data-view="tree"] .gen-bar #gen-search { margin-right: 50px; width: calc(100% - 100px); }
 }
+/* Les schémas dessinés placent leurs étiquettes de gauche à droite (text-anchor) : en hébreu aussi, sinon elles sortent du dessin. */
+[dir="rtl"] svg { direction: ltr; }
