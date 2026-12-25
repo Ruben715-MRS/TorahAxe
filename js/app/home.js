@@ -1147,14 +1147,6 @@ function homeHero(content, day, countdown) {
         notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)
     }
-    // Le vendredi, jusqu'à l'allumage : l'heure des bougies (pour tous les profils).
-    if (HebrewCalendarCore.weekdayOf(day.fixed) === 5 && !special) {
-        const candles = ZmanimCore.rounded(homeZmanimOf(day, 0), 'candles');
-        if (candles !== null && candles > day.now) {
-            hero.appendChild(hEl('p', 'home-hero-candles', t('welcome.candles') + ' · ' + homeTime(day, candles)));
-            if (service.occasions && service.occasions.indexOf('hanouka') >= 0) hero.appendChild(hEl('p', 'home-hero-candles', t('welcome.hanouka_friday')));
-        }
-    }
     homeCountdown(hero, day, countdown);
     // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Roch Hachana et Yom Kippour : un seul bouton, qui ouvre tout le Siddour.
     const btns = hEl('div', 'home-hero-btns');
@@ -1185,6 +1177,33 @@ function homeHero(content, day, countdown) {
     content.appendChild(hero);
     if (pill) homeFitTachanun(hero, row, pill);
     return service;
+}
+
+// Le vendredi, jusqu'à l'allumage (pour tous les profils) : une seule carte Chabbat, sous les horaires, avec l'entrée et la sortie. Elle remplace
+// la carte Chabbat des périodes à venir : un Chabbat particulier lui donne son nom et sa fiche. Rend vrai si elle est affichée.
+function homeShabbatEve(content, day, service) {
+    if (!service || !day.place || HebrewCalendarCore.weekdayOf(day.fixed) !== 5) return false;
+    if (day.ctx.flags.yomTov && !SiddurCore.yomTovFestival(day.ctx) && !service.rh) return false;
+    const candles = ZmanimCore.rounded(homeZmanimOf(day, 0), 'candles');
+    if (candles === null || candles <= day.now) return false;
+    const special = typeof periodsTodayCards === 'function' ? periodsTodayCards(day).filter(c => c.id === 'chabbatot')[0] : null;
+    const card = hButton('home-card home-shabbat', () => openPeriod(special ? special.id : 'chabbat', 'screen-main'));
+    const name = hEl('span', 'home-shabbat-name');
+    name.append(hEl('small', '', tx('Ce soir')), hEl('strong', '', special ? special.value : tx('Chabbat')));
+    card.appendChild(name);
+    const time = (label, ms) => {
+        const box = hEl('span', 'home-shabbat-time');
+        box.append(hEl('small', '', label), hEl('b', '', homeTime(day, ms)));
+        card.appendChild(box);
+    };
+    time(tx('Bougies'), candles);
+    time(tx('Sortie'), ZmanimCore.rounded(homeZmanimOf(day, 1), 'havdalah'));
+    const arrow = hEl('span', 'home-shabbat-arrow', '›');
+    arrow.setAttribute('aria-hidden', 'true');
+    card.appendChild(arrow);
+    if (service.occasions && service.occasions.indexOf('hanouka') >= 0) card.appendChild(hEl('em', '', t('welcome.hanouka_friday')));
+    content.appendChild(card);
+    return true;
 }
 
 function homeScheduleEdges(times) {
@@ -1620,6 +1639,7 @@ function homeRenderToday(content) {
     homeCountdownState = homePrayerCountdown(day);
     const service = homeHero(content, day, homeCountdownState);
     homeSchedule(content, day, service, homeCountdownState);
+    const shabbatEve = homeShabbatEve(content, day, service);
     homeCountdownTick();
     const tefilin = typeof tfdHomeCard === 'function' ? tfdHomeCard(day) : null;
     if (tefilin) content.appendChild(tefilin);
@@ -1725,7 +1745,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines') && !(souccot && c.id === 'souccot'));
+        const per = periodsTodayCards(day).filter(c => !(shabbatEve && (c.id === 'chabbat' || c.id === 'chabbatot')) && !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines') && !(souccot && c.id === 'souccot'));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {
