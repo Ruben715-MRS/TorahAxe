@@ -66,3 +66,9 @@ test('téléphone qui n\'est pas en français : l\'application s\'appelle TorahA
     // Sans image « fr » déclarée, un téléphone en français prendrait celle du repli, l'anglais.
     assert.strictEqual(JSON.parse(read(set + 'Contents.json')).images.filter(i => i.locale === 'fr').length, 2);
 });
+
+test('image hébreu : pas encore dans les applications (docs/langues.md)', () => {
+    const he = fs.readFileSync(path.join(ROOT, 'marketing/splash/splash-he.jpg'));
+    ['ios/App/App/Assets.xcassets/Splash.imageset/splash-iphone-portrait-en.jpg', 'android/app/src/main/res/drawable-nodpi/splash.jpg']
+        .forEach(f => assert.ok(!he.equals(fs.readFileSync(path.join(ROOT, f))), f));
+});
