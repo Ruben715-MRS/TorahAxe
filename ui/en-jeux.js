@@ -1000,6 +1000,7 @@ window.TORAHAXE_UI.games = {
   "La quasi-totalité des oiseaux sans tradition, y compris les oiseaux du Nouveau Monde (sauf la dinde).": "Almost all birds without a tradition, including New World birds (except turkey)."
  },
  "kabbale": {
+  "Rabbi Haïm Vital, introduction au Chaar HaHakdamot ; Tanya": "Rabbi Chaim Vital, introduction to Shaar HaHakdamot; Tanya",
   "Haguiga 14b (les quatre qui sont entrés au Pardès) ; Rabbénou Bé’hayé et le Zohar (les quatre niveaux, XIIIe siècle)": "Chagigah 14b (the four who entered the Pardes); Rabbeinu Bachya and the Zohar (the four levels, 13th century)",
   "Choulhan Aroukh, Yoré Déa 246 (Rema, Chakh)": "Shulchan Aruch, Yoreh De’ah 246 (Rema, Shach)",
   "Hékhalot Rabbati, Hékhalot Zoutarti": "Heichalot Rabbati, Heichalot Zutarti",
@@ -1799,7 +1800,7 @@ window.TORAHAXE_UI.games = {
   "Le Tabernacle (Saint) et son entrée": "The Tabernacle (the Holy) and its entrance",
   "Un cohen n'y entre qu'après l'ablution de ses mains et de ses pieds.": "A kohen enters it only after washing his hands and feet.",
   "Seul le grand prêtre y pénètre, le jour de Yom Kippour, au cours du service.": "Only the High Priest enters it, on Yom Kippur, during the service.",
-  "Betsalel et Oholiav, sur l'ordre de Moïse (Exode 31:1-6 ; 35:30-35)": "Betzalel and Oholiav, at Moses’ command (Exodus 31:1-6; 35:30-35)",
+  "Betsalel et Oholiav, sur l'ordre de Moïse (Exode 31:1-6 ; 35:30-35)": "Betzalel and Oholiav, at Moses’ command (Exodus 31:1-6; 35:30-35)",
   "Salomon, avec des artisans de Tyr (1 Rois 5-7)": "Solomon, with craftsmen from Tyre (1 Kings 5-7)",
   "Zorobabel et le grand prêtre Josué, après l'édit de Cyrus (Esdras 1:1-4 ; 3:2, 8)": "Zerubbabel and the High Priest Joshua, after the edict of Cyrus (Ezra 1:1-4; 3:2, 8)",
   "Hérode le Grand, qui agrandit le mont du Temple et reconstruit le sanctuaire (d'après Flavius Josèphe)": "Herod the Great, who enlarged the Temple Mount and rebuilt the sanctuary (according to Flavius Josephus)",

@@ -43,7 +43,7 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 - Titres, consignes, règles et notes de halakha : `phrases` de `ui/en.js`, cherchés par leur texte français avec `sdT` (`sdEl` le fait seul). Un texte français modifié, même d'une virgule, perd sa traduction jusqu'à ce que sa clé soit mise à jour.
 - Versets des prénoms : `data/en/siddur/versets-prenoms.json`.
 - **À faire relire par un anglophone compétent**, surtout les piyoutim des jeûnes ashkénazes, les Hochaanot, les seli'hot de Yom Kippour Katan et les zemirot, dont le français est parfois un résumé.
-- Encore en français : la phonétique. Les mots propres au glossaire du dictionnaire au toucher sont traduits (voir « Les jeux », `words.glosses`).
+- Les mots propres au glossaire du dictionnaire au toucher sont traduits (voir « Les jeux », `words.glosses`).
 
 ## Les écrans de pratique
 
@@ -96,7 +96,8 @@ Traductions faites pour TorahAxe à partir du français. **Un texte français mo
 ## Où en est l'anglais
 
 - Traduits : accueil, réglages, horaires, Kotel, calendrier et fêtes, dates personnelles, Omer, cycles et plans d'étude, siyoum, textes sauvegardés, Tanakh, Téhilim, Michna, Talmud, Siddour, bénédictions, téfilines, mezouza, tsédaka, Halakha pratique, rouleau de la Torah, tous les jeux, les récits et leurs cartes, et les contenus ci-dessus.
-- Encore en français : la phonétique des prières et des Téhilim, le détail des mitsvot et des lois et coutumes, les lieux et sources des tombeaux, les remarques du dictionnaire, les autres outils.
+- La phonétique (Siddour, Téhilim, Hanouka) a sa version anglaise : `TranslitCore.transliterate(texte, UI_LANG)`.
+- Encore en français : les remarques du dictionnaire (masquées en anglais).
 - `names` dans `ui/en.js` : les noms des livres, des traités et des parachiot. `{n:ord}` : un nombre ordinal (1st, 2nd…).
 - Pour trouver ce qui manque sur un écran : comparer ses textes en français et avec `?lang=en` ; un texte identique dans les deux n'est pas traduit (la recherche des accents en laisse passer).
 

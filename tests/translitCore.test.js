@@ -29,3 +29,11 @@ test('phonétique : le Nom vocalisé avec un \'hiriq se lit Élohim, à côté d
     assert.strictEqual(T.transliterate('יְהֹוָה'), 'Adonaï');
     assert.strictEqual(T.transliterate('יִהִוִהִ'), 'Adonaï');
 });
+
+test('phonétique anglaise : orthographe des siddourim anglais', () => {
+    assert.strictEqual(T.transliterate(a.segments[3], 'en'), 'Baruch atah Adonai, eloheinu melech haolam, asher kideshanu bemitzvotav, vetzivanu lehadlik ner chanukah:');
+    assert.strictEqual(T.transliterate('אֲדֹנָי יְהוִה', 'en'), 'Adonai Elohim');
+    assert.strictEqual(T.transliterate('נִסִּים', 'en'), 'Nisim');
+    assert.strictEqual(T.transliterate('שְׁמַע יִשְׂרָאֵל', 'en'), 'Shema yisrael');
+    assert.strictEqual(T.transliterate('שַׁבָּת', 'fr'), T.transliterate('שַׁבָּת'));
+});

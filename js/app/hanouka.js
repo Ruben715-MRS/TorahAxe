@@ -50,7 +50,7 @@ function hanoukaPlain(html) {
 function hanoukaVerse(parent, he, fr, cls) {
     const box = hanoukaEl('div', 'han-verse' + (cls ? ' ' + cls : ''));
     if (he) { const h = hanoukaEl('p', 'han-he', he); h.lang = 'he'; h.dir = 'rtl'; box.appendChild(h); }
-    if (he && typeof TranslitCore !== 'undefined') { const tr = hanoukaEl('p', 'han-tr', TranslitCore.transliterate(he)); tr.lang = 'fr'; box.appendChild(tr); }
+    if (he && typeof TranslitCore !== 'undefined') { const tr = hanoukaEl('p', 'han-tr', TranslitCore.transliterate(he, UI_LANG)); tr.lang = UI_LANG; box.appendChild(tr); }
     if (fr) box.appendChild(hanoukaEl('p', 'han-fr', fr));
     parent.appendChild(box);
 }

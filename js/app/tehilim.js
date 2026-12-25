@@ -523,8 +523,8 @@ function tehilimVerseBlock(parent, he, fr, num) {
         box.appendChild(h);
     }
     if (he && typeof TranslitCore !== 'undefined') {
-        const tr = tehilimEl('p', 'teh-tr', TranslitCore.transliterate(he));
-        tr.lang = (tehilimBook && tehilimBook.trLang) || 'fr';
+        const tr = tehilimEl('p', 'teh-tr', TranslitCore.transliterate(he, UI_LANG));
+        tr.lang = UI_LANG;
         box.appendChild(tr);
     }
     if (fr) box.appendChild(tehilimEl('p', 'teh-fr', fr));
@@ -570,8 +570,8 @@ function tehilimPsalmText(box, cur, v) {
         box.appendChild(hp);
         // Masquée, la phonétique n'est pas calculée : sur les 150 psaumes d'une page, cela compte.
         if (v.tr && typeof TranslitCore !== 'undefined') {
-            const tp = tehilimEl('p', 'teh-tr teh-flow', verses.map(txt => TranslitCore.transliterate(txt)).join(' '));
-            tp.lang = tehilimBook.trLang || 'fr';
+            const tp = tehilimEl('p', 'teh-tr teh-flow', verses.map(txt => TranslitCore.transliterate(txt, UI_LANG)).join(' '));
+            tp.lang = UI_LANG;
             box.appendChild(tp);
         }
         const fp = tehilimEl('p', 'teh-fr teh-flow', frs.join(' '));

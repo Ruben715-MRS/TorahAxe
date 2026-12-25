@@ -2056,7 +2056,7 @@ function sdWeekdayMarks(el, segment, spec, raw) {
     }
 }
 
-// La phonétique française (js/translitCore.js) : sous chaque paragraphe hébreu vocalisé, calculée à l'affichage à partir du texte d'origine (avec voyelles, même si
+// La phonétique, française ou anglaise (js/translitCore.js) : sous chaque paragraphe hébreu vocalisé, calculée à l'affichage à partir du texte d'origine (avec voyelles, même si
 // l'affichage les masque). Rien n'est stocké dans les données. Faite avant sdMarkSounds (qui découpe les nœuds de texte). Le français suit le paragraphe phonétique.
 const SD_PHON_SKIP = '.sd-jx-f, .sd-v-lab, .sd-fr-seg, .sd-rub, .sd-small-rub, summary';
 function sdAddPhonetics(root) {
@@ -2072,7 +2072,7 @@ function sdAddPhonetics(root) {
         }
         if ((text.match(/[ְ-ׇ]/g) || []).length < 3) return;      // non vocalisé (consigne, titre) : pas de phonétique fiable
         // Un mot sans voyelle au milieu d'un texte vocalisé est une indication (« שבת שובה מוסיפים ») : on ne le lit pas.
-        const ph = TranslitCore.transliterate(text.split(/\s+/).filter(w => !/[א-ת]/.test(w) || /[ְ-ׇ]/.test(w)).join(' '));
+        const ph = TranslitCore.transliterate(text.split(/\s+/).filter(w => !/[א-ת]/.test(w) || /[ְ-ׇ]/.test(w)).join(' '), UI_LANG);
         if (!ph || /[א-ת]/.test(ph)) return;
         const el = sdEl('p', 'sd-ph', ph);
         el.lang = UI_LANG;
