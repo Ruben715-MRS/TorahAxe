@@ -29,7 +29,15 @@
         rite: function () { try { return root.localStorage.getItem('torahaxe_rite_v1') === 'ashkenaze' ? 'ashkenaze' : 'sefarade'; } catch (e) { return 'sefarade'; } },
         // Les téfilines du jour (js/tefilinDayCore.js) : rien pour le profil « Femme ».
         tefilinCore: function () { return root.TefilinDayCore; },
-        tefilin: function () { try { if (root.localStorage.getItem('torahaxe_gender_v1') === 'f') return null; return JSON.parse(root.localStorage.getItem('torahaxe_tefilin_v1') || 'null'); } catch (e) { return null; } },
+        // Le rite (ashkénaze, 'Habad ou séfarade) règle si l'on met les téfilines à 'Hol haMoed : pour le séfarade, jamais.
+        tefilin: function () {
+            try {
+                if (root.localStorage.getItem('torahaxe_gender_v1') === 'f') return null;
+                var rite = root.localStorage.getItem('torahaxe_rite_v1') || 'sefarade';
+                var raw = JSON.parse(root.localStorage.getItem('torahaxe_tefilin_v1') || 'null');
+                return root.TefilinDayCore && root.TefilinDayCore.forRite ? root.TefilinDayCore.forRite(raw, rite) : raw;
+            } catch (e) { return null; }
+        },
         // Les rappels de citation (js/quoteReminderCore.js) : la liste [{ at, id, title, body }] à programmer, sans dépendre des Zmanim ni du lieu.
         quoteItems: function (now) {
             var core = root.QuoteReminderCore;

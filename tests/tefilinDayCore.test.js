@@ -56,3 +56,25 @@ test('téfilines : rappel avant la chkia, sauf les jours cochés et le Chabbat',
     const first = T.plan(on, paris, {}, from, 0, false)[0];
     assert.equal(first.time - first.at, 3600000);
 });
+
+test('téfilines : le choix \'Hol haMoed n\'existe que pour ashkénaze et \'Habad', () => {
+    assert.equal(T.allowsChol('ashkenaze'), true);
+    assert.equal(T.allowsChol('habad'), true);
+    assert.equal(T.allowsChol('sefarade'), false);
+    assert.equal(T.allowsChol(undefined), false);
+});
+
+test('téfilines : le séfarade ne met jamais à \'Hol haMoed, même si un choix « oui » était gardé', () => {
+    const ch = hebrew('Nisan', 18);
+    const raw = { on: true, before: 60, chol: 'yes', done: [] };
+    assert.equal(T.forRite(raw, 'sefarade').chol, 'no');
+    // 25 avril 2027 : 18 Nisan, 'Hol haMoed. Le séfarade n'a pas de téfilines ce jour-là ; l'ashkénaze, oui.
+    const noon = Date.UTC(2027, 3, 25, 10);
+    assert.equal(T.view(T.forRite(raw, 'sefarade'), paris, {}, noon, false), null);
+    assert.notEqual(T.view(T.forRite(raw, 'ashkenaze'), paris, {}, noon, false), null);
+    assert.equal(T.forRite(raw, 'ashkenaze').chol, 'yes');
+    assert.equal(T.forRite(raw, 'habad').chol, 'yes');
+    assert.equal(T.isTefilinDay(ch, false, T.forRite(raw, 'sefarade').chol), false);
+    assert.equal(T.plan(T.forRite(raw, 'sefarade'), paris, {}, Date.UTC(2027, 3, 24, 6), 3, false).some(x => x.at >= Date.UTC(2027, 3, 25) && x.at < Date.UTC(2027, 3, 26)), false);
+    assert.equal(T.plan(T.forRite(raw, 'ashkenaze'), paris, {}, Date.UTC(2027, 3, 24, 6), 3, false).some(x => x.at >= Date.UTC(2027, 3, 25) && x.at < Date.UTC(2027, 3, 26)), true);
+});

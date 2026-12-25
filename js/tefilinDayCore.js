@@ -31,6 +31,17 @@
         return out;
     }
 
+    // Seuls les rites ashkénaze et 'Habad peuvent choisir de mettre les téfilines à 'Hol haMoed.
+    // Le séfarade ne les met jamais à 'Hol haMoed : le choix n'existe pas pour lui.
+    function allowsChol(rite) { return rite === 'ashkenaze' || rite === 'habad'; }
+
+    // L'état tel qu'il s'applique au rite choisi : pour le séfarade, « Hol haMoed » est forcé à « non ».
+    function forRite(raw, rite) {
+        var s = normalize(raw);
+        if (!allowsChol(rite)) s.chol = 'no';
+        return s;
+    }
+
     function iso(date) {
         return date.year + '-' + (date.month < 10 ? '0' : '') + date.month + '-' + (date.day < 10 ? '0' : '') + date.day;
     }
@@ -106,5 +117,5 @@
         return { title: tr('tools.tfd_title'), body: tr('tools.tfd_notif_body', { time: Z.formatTime(item.time, place.tz, locale) }) };
     }
 
-    return { BEFORE: BEFORE, CHOL: CHOL, defaults: defaults, normalize: normalize, iso: iso, isTefilinDay: isTefilinDay, toggle: toggle, counts: counts, view: view, plan: plan, describe: describe };
+    return { BEFORE: BEFORE, CHOL: CHOL, defaults: defaults, normalize: normalize, allowsChol: allowsChol, forRite: forRite, iso: iso, isTefilinDay: isTefilinDay, toggle: toggle, counts: counts, view: view, plan: plan, describe: describe };
 }));

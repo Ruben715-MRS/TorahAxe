@@ -5,8 +5,10 @@
 
 const TFD_KEY = 'torahaxe_tefilin_v1';
 
+// Le rite choisi (séfarade par défaut) : il décide si l'on peut choisir pour 'Hol haMoed.
+function tfdRite() { return typeof riteFull === 'function' ? riteFull() : 'sefarade'; }
 function tfdLoad() {
-    try { return TefilinDayCore.normalize(JSON.parse(localStorage.getItem(TFD_KEY) || 'null')); }
+    try { return TefilinDayCore.forRite(JSON.parse(localStorage.getItem(TFD_KEY) || 'null'), tfdRite()); }
     catch (e) { return TefilinDayCore.defaults(); }
 }
 // Enregistre puis reprogramme les rappels : un jour coché n'en a plus.
@@ -105,11 +107,14 @@ function tfdRenderTab(body, redraw) {
             options: TefilinDayCore.BEFORE.map(n => [n, n === 0 ? t('tools.zm_rem_off') : n < 60 ? t('tools.tfd_min', { m: n }) : t('tools.tfd_hours', { h: n / 60 })]),
             onChange: v => { change({ before: Number(v) }); if (Number(v)) askPermission(); }
         }));
-        list.appendChild(uiSelectRow({
-            id: 'tfd-chol', title: t('tools.tfd_chol'), value: state.chol,
-            options: TefilinDayCore.CHOL.map(v => [v, t('tools.tfd_chol_' + v)]),
-            onChange: v => change({ chol: v })
-        }));
+        // Réservé aux rites ashkénaze et 'Habad : le séfarade ne voit pas ce choix.
+        if (TefilinDayCore.allowsChol(tfdRite())) {
+            list.appendChild(uiSelectRow({
+                id: 'tfd-chol', title: t('tools.tfd_chol'), value: state.chol,
+                options: TefilinDayCore.CHOL.map(v => [v, t('tools.tfd_chol_' + v)]),
+                onChange: v => change({ chol: v })
+            }));
+        }
     }
     // Après le coucher du soleil, l'accueil ne les propose plus : qui les a mises sans le cocher le fait ici.
     const today = state.on ? tfdView(state, place, now) : null;
