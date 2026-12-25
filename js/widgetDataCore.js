@@ -299,6 +299,31 @@
         return out;
     }
 
+    // La carte Chabbat et fêtes de l'accueil : ce qu'on allume le jour civil `fixed`, si demain est un Chabbat ou une fête. `zOf(i)` : les horaires du
+    // jour fixed + i ; `now` : l'instant présent. Rend null s'il n'y a rien à allumer (ou que c'est passé), sinon :
+    // { at, after, end, days, shabbat, feast } : `after` = à partir d'une flamme existante, après la nuit (deuxième soir d'une fête, fête à la sortie
+    // de Chabbat) ; `end` = la sortie du dernier jour saint qui s'enchaîne, `days` jours après `fixed`.
+    function lightingOn(fixed, israel, now, zOf) {
+        var holy = function (ctx) { return ctx.flags.shabbat || ctx.flags.yomTov; };
+        var today = S.contextFor(fixed, israel), next = S.contextFor(fixed + 1, israel);
+        if (!holy(next)) return null;
+        var after = holy(today) && !next.flags.shabbat;
+        var at = Z.rounded(zOf(0), after ? 'havdalah' : 'candles');
+        if (at === null || at <= now) return null;
+        var days = 1;
+        while (days < 4 && holy(S.contextFor(fixed + days + 1, israel))) days++;
+        var feast = null;
+        if (next.flags.yomTov) {
+            if (next.flags.roshHashana) feast = 'roshhachana';
+            else if (next.hebrew.month === 'Tishri' && next.hebrew.day === 10) feast = 'kippour';
+            else {
+                feast = S.yomTovFestival(next);
+                if (feast === 'chemini' && next.hebrew.day === 23) feast = 'simhat';
+            }
+        }
+        return { at: at, after: after, end: Z.rounded(zOf(days), 'havdalah'), days: days, shabbat: next.flags.shabbat, feast: feast };
+    }
+
     // --- La fin de la téfila ----------------------------------------------------------------------------------------------------------------
     // Les fenêtres de prière du widget « Fin de la téfila » : [{ key, name, start, startTime, end, endLabel, endTime, late }], triées par début.
     //  - Chaharit : de l'aube à la fin de la Téfila (4 heures zmaniot, Gra) ; après-coup (`late`) jusqu'à midi solaire ;
@@ -507,7 +532,7 @@
     }
 
     return {
-        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, nextInCalendar: nextInCalendar, parashaOf: parashaOf, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
+        VERSION: VERSION, ZMANIM: ZMANIM, build: build, nextFeast: nextFeast, nextInCalendar: nextInCalendar, parashaOf: parashaOf, lightingOn: lightingOn, studyOf: studyOf, quoteItem: quoteItem, appearanceOf: appearanceOf, tefilotOf: tefilotOf,
         omerStart: omerStart, upcomingFeasts: upcomingFeasts, levanaOf: levanaOf, upcomingHilloulot: upcomingHilloulot, upcomingDates: upcomingDates
     };
 }));

@@ -333,3 +333,32 @@ test('Widget : les Téhilim suivent le découpage choisi (par semaine)', () => {
     const out = W.studyOf(HC.fixedOfGregorian(2026, 12, 22), { tehilimPlan: 'week' }, text);
     assert.deepStrictEqual(out.tehilim, { text: '51–72', sub: 'jour 2' });
 });
+
+test('lightingOn : la carte de l’accueil, les veilles de Chabbat et de fête', () => {
+    const HC = require('../js/hebrewCalendarCore.js');
+    const CY = require('../js/calendarYearCore.js');
+    const on = (year, month, day, israel, now) => {
+        const fixed = HC.hebrewToGregorian(year, month, day).fixed;
+        return W.lightingOn(fixed, israel, now || 0, i => {
+            const g = CY.fixedToGregorian(fixed + i);
+            return Z.zmanim(MARSEILLE, g.year, g.month, g.day);
+        });
+    };
+    const pick = r => r && [r.feast, r.shabbat, r.after, r.days];
+    // Pessah 5787, un jeudi : deux jours de fête puis Chabbat, une seule sortie ; en Israël, un jour.
+    assert.deepStrictEqual(pick(on(5787, 'Nisan', 14, false)), ['pessah', false, false, 3]);
+    assert.deepStrictEqual(pick(on(5787, 'Nisan', 14, true)), ['pessah', false, false, 1]);
+    // Deuxième soir : on allume après la nuit, d'une flamme existante ; le vendredi d'une fête, avant Chabbat.
+    assert.deepStrictEqual(pick(on(5787, 'Nisan', 15, false)), ['pessah', false, true, 2]);
+    assert.deepStrictEqual(pick(on(5787, 'Nisan', 16, false)), [null, true, false, 1]);
+    // Roch Hachana 5788 tombe Chabbat.
+    assert.deepStrictEqual(pick(on(5787, 'Elul', 29, false)), ['roshhachana', true, false, 2]);
+    assert.deepStrictEqual(pick(on(5788, 'Tishri', 9, false)), ['kippour', false, false, 1]);
+    assert.strictEqual(on(5788, 'Tishri', 14, false).feast, 'souccot');
+    assert.strictEqual(on(5788, 'Tishri', 21, false).feast, 'chemini');
+    assert.strictEqual(on(5788, 'Tishri', 22, false).feast, 'simhat');
+    assert.strictEqual(on(5787, 'Sivan', 5, false).feast, 'chavouot');
+    // Un jour ordinaire, ou l'allumage passé : pas de carte.
+    assert.strictEqual(on(5787, 'Heshvan', 3, false), null);
+    assert.strictEqual(on(5787, 'Nisan', 14, false, Date.UTC(2030, 0, 1)), null);
+});

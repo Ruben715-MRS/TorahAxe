@@ -8637,6 +8637,8 @@ window.TORAHAXE_UI = {
   "Ce soir": "Tonight",
   "Bougies": "Candles",
   "Sortie": "Ends",
+  "Bougies après": "Candles after",
+  "Sortie {day}": "Ends {day}",
   "Daf Yomi": "Daf Yomi",
   "Téhilim du jour": "Tehillim of the day",
   "Mon étude du jour": "My study today",

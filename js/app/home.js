@@ -1179,31 +1179,40 @@ function homeHero(content, day, countdown) {
     return service;
 }
 
-// Le vendredi, jusqu'à l'allumage (pour tous les profils) : une seule carte Chabbat, sous les horaires, avec l'entrée et la sortie. Elle remplace
-// la carte Chabbat des périodes à venir : un Chabbat particulier lui donne son nom et sa fiche. Rend vrai si elle est affichée.
-function homeShabbatEve(content, day, service) {
-    if (!service || !day.place || HebrewCalendarCore.weekdayOf(day.fixed) !== 5) return false;
-    if (day.ctx.flags.yomTov && !SiddurCore.yomTovFestival(day.ctx) && !service.rh) return false;
-    const candles = ZmanimCore.rounded(homeZmanimOf(day, 0), 'candles');
-    if (candles === null || candles <= day.now) return false;
-    const special = typeof periodsTodayCards === 'function' ? periodsTodayCards(day).filter(c => c.id === 'chabbatot')[0] : null;
-    const card = hButton('home-card home-shabbat', () => openPeriod(special ? special.id : 'chabbat', 'screen-main'));
+// La veille d'un Chabbat ou d'une fête, jusqu'à l'allumage (pour tous les profils) : une seule carte, sous les horaires, avec l'entrée et la sortie.
+// Elle remplace la carte de la période à venir (un Chabbat particulier lui donne son nom et sa fiche) et rend l'identifiant de cette période, sinon null.
+function homeHolyEve(content, day, service) {
+    if (!service || !day.place) return null;
+    const light = WidgetDataCore.lightingOn(day.fixed, day.israel, day.now, i => homeZmanimOf(day, i));
+    if (!light) return null;
+    const feasts = {
+        roshhachana: tx('Roch Hachana'), kippour: tx('Yom Kippour'), pessah: tx('Pessah'), chavouot: tx('Chavouot'), souccot: tx('Souccot'),
+        chemini: tx('Chémini Atséret'), simhat: tx('Sim\'hat Torah')
+    };
+    let period = light.feast === 'chemini' || light.feast === 'simhat' ? 'souccot' : light.feast || 'chabbat';
+    const special = !light.feast && typeof periodsTodayCards === 'function' ? periodsTodayCards(day).filter(c => c.id === 'chabbatot')[0] : null;
+    if (special) period = special.id;
+    const title = special ? special.value : [feasts[light.feast], light.shabbat ? tx('Chabbat') : null].filter(Boolean).join(' · ');
+    const card = hButton('home-card home-shabbat', () => openPeriod(period, 'screen-main'));
     const name = hEl('span', 'home-shabbat-name');
-    name.append(hEl('small', '', tx('Ce soir')), hEl('strong', '', special ? special.value : tx('Chabbat')));
+    name.append(hEl('small', '', tx('Ce soir')), hEl('strong', '', title));
     card.appendChild(name);
     const time = (label, ms) => {
         const box = hEl('span', 'home-shabbat-time');
         box.append(hEl('small', '', label), hEl('b', '', homeTime(day, ms)));
         card.appendChild(box);
     };
-    time(tx('Bougies'), candles);
-    time(tx('Sortie'), ZmanimCore.rounded(homeZmanimOf(day, 1), 'havdalah'));
+    time(light.after ? tx('Bougies après') : tx('Bougies'), light.at);
+    // Une sortie plus loin que demain (fête de deux jours, fête et Chabbat qui se suivent), ou un allumage après la nuit, dit son jour.
+    const c = homeShiftCivil(day.civil, light.days);
+    const weekday = new Intl.DateTimeFormat(uiLocale(), { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(c.year, c.month - 1, c.day)));
+    time(light.days > 1 || light.after ? tx('Sortie {day}', { day: weekday }) : tx('Sortie'), light.end);
     const arrow = hEl('span', 'home-shabbat-arrow', '›');
     arrow.setAttribute('aria-hidden', 'true');
     card.appendChild(arrow);
-    if (service.occasions && service.occasions.indexOf('hanouka') >= 0) card.appendChild(hEl('em', '', t('welcome.hanouka_friday')));
+    if (light.shabbat && service.occasions && service.occasions.indexOf('hanouka') >= 0) card.appendChild(hEl('em', '', t('welcome.hanouka_friday')));
     content.appendChild(card);
-    return true;
+    return period;
 }
 
 function homeScheduleEdges(times) {
@@ -1639,7 +1648,7 @@ function homeRenderToday(content) {
     homeCountdownState = homePrayerCountdown(day);
     const service = homeHero(content, day, homeCountdownState);
     homeSchedule(content, day, service, homeCountdownState);
-    const shabbatEve = homeShabbatEve(content, day, service);
+    const holyEve = homeHolyEve(content, day, service);
     homeCountdownTick();
     const tefilin = typeof tfdHomeCard === 'function' ? tfdHomeCard(day) : null;
     if (tefilin) content.appendChild(tefilin);
@@ -1745,7 +1754,7 @@ function homeRenderToday(content) {
 
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
-        const per = periodsTodayCards(day).filter(c => !(shabbatEve && (c.id === 'chabbat' || c.id === 'chabbatot')) && !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines') && !(souccot && c.id === 'souccot'));
+        const per = periodsTodayCards(day).filter(c => !(holyEve && (c.id === holyEve || c.id === 'chabbat' || c.id === 'chabbatot')) && !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines') && !(souccot && c.id === 'souccot'));
         if (per.length) {
             const prow = hEl('div', 'home-cards');
             per.forEach(c => {
