@@ -1069,6 +1069,29 @@ function homeNightNote(day) {
     return '';
 }
 
+// La pastille des Tahanoun, entre les deux noms, tient sur deux lignes au plus. Si la place manque (petit écran, grands caractères, long nom),
+// elle passe dans la rangée des pastilles, sous les noms. Recalculé quand la largeur de la carte change et une fois les polices chargées.
+function homeFitTachanun(hero, row, pill) {
+    const he = row.lastChild;
+    let chips = null, width = -1;
+    const fit = () => {
+        if (!row.clientWidth) return;
+        row.insertBefore(pill, he);
+        row.classList.add('has-tachanun');
+        if (chips && !chips.childElementCount) chips.remove();
+        const css = getComputedStyle(pill);
+        const text = pill.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+        if (Math.round(text / parseFloat(css.lineHeight)) <= 2 && row.scrollWidth <= row.clientWidth) return;
+        chips = hero.querySelector('.home-chips') || chips || hEl('div', 'home-chips');
+        if (!chips.isConnected) row.after(chips);
+        chips.prepend(pill);
+        row.classList.remove('has-tachanun');
+    };
+    if (typeof ResizeObserver !== 'function') return;
+    new ResizeObserver(() => { if (row.clientWidth !== width) { width = row.clientWidth; fit(); } }).observe(row);
+    if (document.fonts) document.fonts.ready.then(fit);
+}
+
 function homeHero(content, day, countdown) {
     const hero = hEl('section', 'home-hero');
     hero.setAttribute('aria-label', tx('À cette heure'));
@@ -1107,9 +1130,10 @@ function homeHero(content, day, countdown) {
     // Garder les longs noms d'offices sur leurs lignes ; dans la présentation
     // simple, le statut se lit entre les noms français et hébreu.
     const inlineNote = !service.titleLines && !service.heLines ? notes.find(label => tahanounLabels.includes(label)) : null;
-    if (inlineNote) {
+    const pill = inlineNote ? hEl('span', 'home-chip home-hero-tachanun', inlineNote) : null;
+    if (pill) {
         row.classList.add('has-tachanun');
-        row.appendChild(hEl('span', 'home-chip home-hero-tachanun', inlineNote));
+        row.appendChild(pill);
     }
     const he = service.heLines ? lines(hEl('span', 'home-hero-he is-two'), service.heLines) : hEl('span', 'home-hero-he', service.he);
     he.lang = 'he'; he.dir = 'rtl';
@@ -1159,6 +1183,7 @@ function homeHero(content, day, countdown) {
         hero.appendChild(b);
     }
     content.appendChild(hero);
+    if (pill) homeFitTachanun(hero, row, pill);
     return service;
 }
 
