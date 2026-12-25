@@ -1559,7 +1559,7 @@ const SD_MAGUEN_NEW_DIRECT_MARKS = {
     'zem-amar-adonai-leyaakov': {
         1: { fingerprint: '2b850419', marks: [[2,0]] },
         2: { fingerprint: 'f6ad5074', marks: [[2,0]] },
-        3: { fingerprint: '39c46160', marks: [[1,1],[3,0],[5,0]] },
+        3: { fingerprint: '9291fe07', marks: [[1,1],[3,0],[5,0]] },
         4: { fingerprint: '84c572b3', marks: [[1,0],[8,0]] },
         5: { fingerprint: '488ce1ff', marks: [[3,0],[7,0]] },
         6: { fingerprint: '6fa14567', marks: [[2,0],[3,0],[9,0]] },
@@ -1639,14 +1639,14 @@ const SD_MAGUEN_NEW_DIRECT_MARKS = {
     // Maguen Avot 4.24, Havdala-0005–0007 : signes distinctifs vérifiés.
     // L’ordre des extraits d’entrée et la vocalisation de « la’amim » diffèrent.
     'chabbat-havdala': {
-        2: { fingerprint: 'fa974683', marks: [[5,1],[12,0],[15,0],[16,0],[19,1]] },
         9: { fingerprint: 'c73e94f2', marks: [[7,0]] },
         11: { fingerprint: '2407709c', marks: [[10,0]] },
         13: { fingerprint: 'a7d5a846', marks: [[7,0]] },
         14: { fingerprint: 'd8ee8ab7', marks: [[9,0],[12,0],[19,0],[20,0],[28,0]] },
-        1: { fingerprint: 'f45fe973', marks: [[1,0],[5,0],[23,0],[24,0]] },
         4: { fingerprint: 'd4ab24cc', marks: [[3,1]] },
-        7: { fingerprint: '1a01e6b6', marks: [[5,1],[6,0],[7,0],[8,0],[9,0],[12,0],[14,0],[17,1],[26,1],[29,0],[30,0]] },
+        2: { fingerprint: '27c3f8ec', marks: [[1,0],[4,0],[5,0]] },
+        3: { fingerprint: 'a6c551a6', marks: [[0,1],[1,1],[3,0],[4,0]] },
+        7: { fingerprint: '46594342', marks: [[2,0],[8,0],[11,0],[12,0],[16,0],[17,0],[18,0],[19,0],[19,1],[24,0],[33,0],[33,1],[34,0],[50,0],[54,0],[57,0],[58,0],[64,0],[66,0]] },
     },
 
     // Maguen Avot 4.24, Havdala-0001–0002 : piyout avant la Havdala.
@@ -1666,9 +1666,12 @@ const SD_MAGUEN_NEW_DIRECT_MARKS = {
         // Havdala-0003–0004 : Cha’aré et les versets qui suivent.
         16: { fingerprint: '301b4941', marks: [[3,0],[12,0],[31,0],[43,0],[47,0],[51,0],[56,0],[62,0],[63,0],[71,0],[73,0],[75,0]] },
         17: { fingerprint: 'a5e0969f', marks: [[0,0],[5,0],[10,0],[10,2],[11,1],[12,0],[16,0],[20,0],[22,0],[25,0],[30,0],[32,0],[38,0],[41,0],[43,0],[46,0],[57,0],[60,0],[63,0],[65,0]] },
-        // Havdala-0004 : lecture partielle de la ségoula, qui diffère par endroits.
-        19: { fingerprint: '45e8b60c', marks: [[6,0],[7,0],[9,1],[30,0],[33,0],[39,0],[43,1],[44,2],[45,0]] },
         15: { fingerprint: '8b072b3c', marks: [[3,0],[5,1],[11,0],[15,0],[20,1],[23,0],[25,1],[26,0],[35,0],[38,0],[39,0],[45,0],[54,0],[55,0],[56,0],[57,0],[60,0],[63,0],[82,0],[85,0],[86,0],[90,0],[91,0],[94,0],[97,0],[122,0],[125,0],[128,0],[133,1],[137,0],[139,1],[141,0]] },
+        19: { fingerprint: '4b5366d5', marks: [[6,0],[7,0],[9,1],[12,1],[14,0],[22,0],[26,0],[29,0],[35,0],[40,2],[41,0],[43,0]] },
+        20: { fingerprint: 'f3ab0114', marks: [[4,1],[11,1],[14,0],[15,0],[16,0],[17,0],[19,0],[20,0],[25,0],[31,0],[38,0],[39,0],[42,2]] },
+        22: { fingerprint: 'f3ba0be0', marks: [[5,0],[7,0]] },
+        23: { fingerprint: '67be2c61', marks: [[1,0],[4,1],[5,0],[7,0],[8,0],[20,0],[25,0]] },
+        24: { fingerprint: 'fa974683', marks: [[12,0],[15,0],[16,0]] },
     },
 
     'hanouka-allumage': {

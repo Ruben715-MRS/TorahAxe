@@ -67,8 +67,8 @@ test('la reprise n’annote pas le texte non concordant des fêtes ou des prièr
 test('Avant Havdala : le piyout relu conserve les divergences et chaque repère est dans son bloc', () => {
     const id = 'chabbat-avant-havdala';
     const piyyut = verifiedDirect[id];
-    assert.deepEqual(Object.keys(piyyut).map(Number), [3,4,5,6,7,8,9,10,11,12,13,15,16,17,19]);
-    assert.equal(Object.values(piyyut).reduce((sum, spec) => sum + spec.marks.length, 0), 107);
+    assert.deepEqual(Object.keys(piyyut).map(Number), [3,4,5,6,7,8,9,10,11,12,13,15,16,17,19,20,22,23,24]);
+    assert.equal(Object.values(piyyut).reduce((sum, spec) => sum + spec.marks.length, 0), 135);
     for (const index of Object.keys(piyyut)) {
         for (const table of [morning, direct, shared, aligned, repeats]) {
             assert.equal(table[id]?.[index], undefined);
@@ -82,24 +82,25 @@ test('Avant Havdala : le piyout relu conserve les divergences et chaque repère 
     assert.ok(!piyyut[15].marks.some(([word]) => [19, 24, 34].includes(word)));
     assert.equal(piyyut[16].marks.length, 12);
     assert.equal(piyyut[17].marks.length, 20);
-    assert.equal(piyyut[19].marks.length, 9);
-    assert.equal(piyyut[20], undefined);
+    assert.equal(piyyut[19].marks.length, 12);
+    assert.equal(piyyut[20].marks.length, 13);
     const verses = sounds.pointedWords(raw(id, 17));
     assert.equal(verses[35], 'נָשׂאוּ');
     assert.ok(!piyyut[17].marks.some(([word]) => word === 35));
 });
 
-test('Havdala : les cinq chévas visibles de Koumi ori suivent l’ordre des mots', () => {
-    const index = 2;
-    const words = sounds.pointedWords(raw('chabbat-havdala', index));
-    const marks = verifiedDirect['chabbat-havdala'][index].marks;
+test('Havdala : Koumi ori est passé avec le piyout d’avant la Havdala, et l’entrée est celle du siddour de référence', () => {
+    const words = sounds.pointedWords(raw('chabbat-avant-havdala', 24));
+    const marks = verifiedDirect['chabbat-avant-havdala'][24].marks;
     assert.deepEqual(Array.from(marks, ([word, letter]) => [words[word], letter]), [
-        ['וּכְבוֹד', 1], ['יְכַסֶּה', 0], ['לְאֻמִּים', 0], ['וְעָלַיִךְ', 0], ['וּכְבוֹדוֹ', 1],
+        ['יְכַסֶּה', 0], ['לְאֻמִּים', 0], ['וְעָלַיִךְ', 0],
     ]);
     for (const table of [morning, direct, shared, aligned, repeats]) {
-        assert.equal(table['chabbat-havdala']?.[index], undefined);
+        for (const index of [1, 2, 3, 7]) assert.equal(table['chabbat-havdala']?.[index], undefined);
     }
-    assert.equal(JSON.stringify(verifiedDirect['chabbat-havdala'][1].marks), '[[1,0],[5,0],[23,0],[24,0]]');
+    assert.equal(verifiedDirect['chabbat-havdala'][1], undefined);      // la consigne de la coupe
+    assert.equal(JSON.stringify(verifiedDirect['chabbat-havdala'][2].marks), '[[1,0],[4,0],[5,0]]');
+    assert.equal(verifiedDirect['chabbat-havdala'][7].marks.length, 19);
     assert.equal(JSON.stringify(verifiedDirect['chabbat-havdala'][4].marks), '[[3,1]]');
 });
 
@@ -186,7 +187,9 @@ test('les chévas et kamats observés à Hanouka et à Roch Hodech pointent aux 
                 const katanHallel = new Set(["5.24.0","9.41.0","11.71.1","11.72.0","12.3.0","12.17.1","12.47.1","18.31.0","18.59.0","13.3.0","13.6.0","24.3.0"]);
                 const confirmedHallelKamats = (id === 'rh-hallel' || id === 'hm-hallel') && katanHallel.has([index, word, letter].join('.'));
                 const confirmedMoussafKamats = id === 'rh-moussaf' && ["10.6.1","11.16.0","13.34.1","13.43.1","8.44.0","9.5.1","20.82.0","21.10.1","35.11.0","40.9.0","43.16.0","43.27.1"].includes([index, word, letter].join('.'));
-                assert.match(sign, confirmedHallelKamats || confirmedMoussafKamats ? /ָ/u : /ְ/u);
+                const confirmedHavdalaKamats = (id === 'chabbat-havdala' && ['7.19.1', '7.33.1'].includes([index, word, letter].join('.')))
+                    || (id === 'chabbat-avant-havdala' && ['19.12.1', '20.42.2'].includes([index, word, letter].join('.')));      // bekhol, lekhol, mikol, oulkhol
+                assert.match(sign, confirmedHavdalaKamats || confirmedHallelKamats || confirmedMoussafKamats ? /ָ/u : /ְ/u);
             }
         }
     }

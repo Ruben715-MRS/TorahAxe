@@ -80,7 +80,8 @@ const GROUPS = [
         ['chabbat-seouda-3', 'Troisième repas de Chabbat', ['Third Meal']]
     ] },
     { id: 'motsei-chabbat', fr: 'Havdala et samedi soir', sections: [
-        ['chabbat-avant-havdala', 'Psaumes avant la Havdala', ['Havdalah', 'Before Havdalah']],
+        // Ces deux sections sont ensuite mises au texte du siddour de référence : scripts/havdala_sefarade.js
+        ['chabbat-avant-havdala', 'Avant la Havdala', ['Havdalah', 'Before Havdalah']],
         ['chabbat-havdala', 'Havdala', ['Havdalah', 'Havdala']],
         ['chabbat-veyiten-lekha', 'Véyitén lékha', ['Havdalah', 'Veyiten Lecha']],
         ['chabbat-seouda-4', 'Quatrième repas', ['Havdalah', 'Fourth Meal']]
