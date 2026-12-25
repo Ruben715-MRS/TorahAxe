@@ -7803,6 +7803,9 @@ window.TORAHAXE_UI.games = {
   "Michna Meguila 3:4 ; Meguila 29a-b ; Choulhan Aroukh, Ora’h ’Haïm 425, 428, 670-684 et 685": "Mishnah Megillah 3:4 ; Megillah 29a-b ; Shulchan Aruch, Orach Chaim 425, 428, 670-684 and 685"
  },
  "chain_bio": {
+  "Nombres 17:11-13 ; Chabbat 89a": "Numbers 17:11-13; Shabbat 89a",
+  "Kiloufa": "Kilufa",
+  "Chabbat 89a": "Shabbat 89a",
   "Bagdad": "Baghdad",
   "Moché Rabbénou": "Moshe Rabbeinu",
   "Menahem Mendel Schneerson (le Rabbi de Loubavitch)": "Menachem Mendel Schneerson (the Lubavitcher Rebbe)",

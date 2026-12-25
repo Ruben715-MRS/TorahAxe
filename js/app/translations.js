@@ -113,13 +113,14 @@ function translateExact(section, data) {
     walk(data);
     return data;
 }
-// Les prononciations du lexique de la Guémara sont écrites à la française (kégon, maï chéna) ; en anglais : kegon, mai shena.
+// Les prononciations des dictionnaires sont écrites à la française (kégon, maï chéna) ; en anglais : kegon, mai shena.
 // Les signes ḥ et ʿ (ḥet et ‘ayin) restent.
 function translationSoundEnglish(text) {
     return String(text || '')
         .replace(/gu(?=[eéèiy])/g, 'g').replace(/Gu(?=[eéèiy])/g, 'G')
         .replace(/qu/g, 'q').replace(/Qu/g, 'Q')
         .replace(/ch/g, 'sh').replace(/Ch/g, 'Sh')
+        .replace(/oou/g, 'o\'u')          // « boou » (בּוֹאוּ) : bo'u, et non « bou »
         .replace(/ou/g, 'u').replace(/Ou/g, 'U')
         .replace(/ss/g, 's').replace(/ç/g, 's')
         .replace(/[éèê]/g, 'e').replace(/É/g, 'E').replace(/ï/g, 'i');
@@ -240,6 +241,8 @@ function translateDictionaries() {
         e.note = null;
         if (fr) { e.fr = fr; e.frKeys = fr.map(LexiconCore.normalizeFrench); }
     });
+    if (UI_LANG === 'en') [LexiconCore.ENTRIES, SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, CommonWords.ENTRIES, TalmudFallback.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]]
+        .forEach(list => list.forEach(e => { if (e.tr) e.tr = translationSoundEnglish(e.tr); }));
     put(LexiconCore.ENTRIES, words.lexicon || {}, e => e.id);
     put(GemaraCore.ENTRIES, words.gemara || {}, e => e.key);
     put(GemaraCore.ABBREVIATIONS, words.gemara || {}, a => 'a:' + a.key);
@@ -273,7 +276,7 @@ function translateGlossary() {
 // « Genèse 1:7 » avec le nom du livre dans la langue choisie ; la référence française reste celle des données (liens).
 function translationRef(ref) {
     const names = (uiPack() || {}).names || {};
-    return UI_LANG === LanguageCore.BASE ? ref : ref.replace(/^(.+?)(\s+\d+:\d+)$/, (all, book, place) => (names[book] || book) + place);
+    return UI_LANG === LanguageCore.BASE ? ref : ref.replace(/^(.+?)(\s+\d+(?::\d+)?)$/, (all, book, place) => (names[book] || book) + place);
 }
 // La nature d'un mot (« nom f. ») dans la langue choisie : section `pos` de ui/<langue>.js. Les données restent en français (les jeux les lisent).
 function translationPos(pos) {
@@ -299,7 +302,7 @@ function translationForm(form) {
     });
     const text = object ? words(object[1]) + FORM_OBJECTS[object[2]] + ' (direct object)' : words(form.fr);
     // Le commentaire grammatical (`label`) est en français : il ne s'affiche pas.
-    return unknown ? null : Object.assign({}, form, { fr: text, label: null, pos: form.pos ? translationPos(form.pos) : form.pos });
+    return unknown ? null : Object.assign({}, form, { fr: text, label: null, tr: form.tr && UI_LANG === 'en' ? translationSoundEnglish(form.tr) : form.tr, pos: form.pos ? translationPos(form.pos) : form.pos });
 }
 function translationLexicon(core) {
     const words = (translationWords() || {}).lexicon;

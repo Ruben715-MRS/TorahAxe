@@ -39,7 +39,8 @@ function scrollTopInit() {
     button.id = 'scroll-top';
     button.className = 'scroll-top-btn hidden';
     const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>';
-    button.innerHTML = icon + "<span>Haut de l'écran</span>";
+    button.innerHTML = icon + '<span></span>';
+    button.lastChild.textContent = t('nav.scroll_top');
     button.onclick = scrollTopGo;
     document.body.appendChild(button);
     scrollTopButton = button;
