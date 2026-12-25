@@ -1139,7 +1139,7 @@ function homeHero(content, day, countdown) {
     const row = hEl('div', 'home-hero-row');
     // Le nom, sur une ligne, ou sur deux quand il y a un complément (Roch 'Hodech), en français comme en hébreu.
     const lines = (el, parts) => { parts.forEach((l, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(l)); }); return el; };
-    // « Minha de / Chavouot » : quand le nom passe à la ligne, « de » reste avec l'office, comme pour « Chaharit de / Roch 'Hodech ».
+    // « Minha de / Chavouot » : quand le nom passe à la ligne, « de » reste avec l'office, comme pour « Chaharit de / Roch 'Hodech ».
     const nameEl = havdala ? hEl('div', 'home-hero-name', tx('Havdala')) : service.titleLines ? lines(hEl('div', 'home-hero-name is-two'), service.titleLines) : hEl('div', 'home-hero-name' + (service.title.length > 14 ? ' is-long' : ''), service.title.replace(/[ \u00a0](de|of)[ \u00a0]/, '\u00a0$1 '));
     row.appendChild(nameEl);
     const notes = special ? [] : sdDayNoteLabels(ctx, service.base);
