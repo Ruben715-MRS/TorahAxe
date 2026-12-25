@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Téléphone en français : TorahAxe (et drawable-fr-nodpi/splash.jpg). Toute autre langue : TorahAxis, les ressources par défaut. -->
+    <string name="app_name">TorahAxe</string>
+    <string name="title_activity_main">TorahAxe</string>
+</resources>

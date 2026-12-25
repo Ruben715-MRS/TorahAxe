@@ -23,14 +23,12 @@
     }
     function ready() { return LANGUAGES.filter(function (l) { return l.ready; }); }
 
-    // La langue du téléphone : la première de ses langues préférées (« en-GB », « fr-FR »…) que l'application propose au public, sinon le français.
-    // La même règle qu'iOS et Android pour le nom et l'image de présentation (TorahAxis sur un téléphone en anglais).
+    // La langue du téléphone, c'est-à-dire la première de ses langues préférées : le français s'il est en français, l'anglais pour toute autre langue.
+    // Langue inconnue (aucune liste) : le français. Le nom et l'image de présentation suivent la même idée (TorahAxis hors téléphone en français).
     function deviceLanguage(preferred) {
-        for (var i = 0; preferred && i < preferred.length; i++) {
-            var l = get(String(preferred[i]).slice(0, 2).toLowerCase());
-            if (l && l.ready) return l.id;
-        }
-        return BASE;
+        var first = preferred && preferred[0];
+        if (!first) return BASE;
+        return String(first).slice(0, 2).toLowerCase() === BASE ? BASE : 'en';
     }
 
     // La langue à employer. `stored` : le choix fait dans les Réglages ; `search` : la partie « ?… » de l'adresse ; `dev` : poste de développement ;

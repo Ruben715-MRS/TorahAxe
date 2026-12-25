@@ -52,12 +52,17 @@ test('réveil Android : la notification est donnée par l\'app, dans sa langue',
     assert.ok(!/[à-ÿ]/.test([...read(java + 'WakeAlarmService.java').replace(/\/\/.*$/gm, '').matchAll(/"([^"]*)"/g)].join('')));
 });
 
-test('téléphone en anglais : l\'application s\'appelle TorahAxis et s\'ouvre sur son image', () => {
+test('téléphone qui n\'est pas en français : l\'application s\'appelle TorahAxis et s\'ouvre sur son image', () => {
+    assert.ok(read('ios/App/App/Info.plist').includes('<key>CFBundleDevelopmentRegion</key>\n\t<string>en</string>'), 'repli des autres langues');
     assert.ok(read('ios/App/App/en.lproj/InfoPlist.strings').includes('"CFBundleDisplayName" = "TorahAxis";'));
-    assert.ok(read('android/app/src/main/res/values-en/strings.xml').includes('<string name="app_name">TorahAxis</string>'));
+    const res = 'android/app/src/main/res/';
+    assert.ok(read(res + 'values/strings.xml').includes('<string name="app_name">TorahAxis</string>'));
+    assert.ok(read(res + 'values-fr/strings.xml').includes('<string name="app_name">TorahAxe</string>'));
+    ['drawable-nodpi', 'drawable-fr-nodpi'].forEach(d => assert.ok(fs.existsSync(path.join(ROOT, res + d + '/splash.jpg')), d));
     const set = 'ios/App/App/Assets.xcassets/Splash.imageset/';
     const en = JSON.parse(read(set + 'Contents.json')).images.filter(i => i.locale === 'en');
     assert.strictEqual(en.length, 2, 'clair et sombre');
     en.forEach(i => assert.ok(fs.existsSync(path.join(ROOT, set + i.filename)), i.filename));
-    assert.ok(fs.existsSync(path.join(ROOT, 'android/app/src/main/res/drawable-en-nodpi/splash.jpg')));
+    // Sans image « fr » déclarée, un téléphone en français prendrait celle du repli, l'anglais.
+    assert.strictEqual(JSON.parse(read(set + 'Contents.json')).images.filter(i => i.locale === 'fr').length, 2);
 });

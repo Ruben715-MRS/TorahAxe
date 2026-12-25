@@ -154,9 +154,11 @@ test('heure : AM/PM par défaut en anglais, « 24 » garde les 24 h', () => {
 
 test('sans choix dans les Réglages, la langue suit celle du téléphone', () => {
     assert.strictEqual(L.choose(null, '', false, ['en-US']), 'en');
-    assert.strictEqual(L.choose(null, '', false, ['he-IL', 'en-GB', 'fr-FR']), 'en');
+    assert.strictEqual(L.choose(null, '', false, ['he-IL', 'fr-FR']), 'en', 'la langue du téléphone est la première');
     assert.strictEqual(L.choose(null, '', false, ['fr-FR', 'en-US']), 'fr');
-    assert.strictEqual(L.choose(null, '', false, ['he-IL']), 'fr');
+    assert.strictEqual(L.choose(null, '', false, ['he-IL']), 'en');
+    assert.strictEqual(L.choose(null, '', false, ['fr-CA']), 'fr');
+    assert.strictEqual(L.choose(null, '', false, []), 'fr');
     assert.strictEqual(L.choose('fr', '', false, ['en-US']), 'fr', 'le choix l\'emporte');
     assert.strictEqual(L.choose('en', '', false, ['fr-FR']), 'en');
 });

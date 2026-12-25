@@ -33,6 +33,24 @@
           "value" : "dark"
         }
       ]
+    },
+    {
+      "idiom" : "universal",
+      "filename" : "splash-iphone-portrait.jpg",
+      "scale" : "1x",
+      "locale" : "fr"
+    },
+    {
+      "idiom" : "universal",
+      "filename" : "splash-iphone-portrait-ardoise-dark.jpg",
+      "scale" : "1x",
+      "locale" : "fr",
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ]
     }
   ],
   "info" : {

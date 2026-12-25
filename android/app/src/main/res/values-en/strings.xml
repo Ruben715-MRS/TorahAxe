@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <!-- Téléphone en anglais : l'application s'appelle TorahAxis (et drawable-en-nodpi/splash.jpg la présente sous ce nom). -->
+    <!-- Téléphone en anglais : TorahAxis, comme les ressources par défaut. -->
     <string name="app_name">TorahAxis</string>
     <string name="title_activity_main">TorahAxis</string>
 </resources>
