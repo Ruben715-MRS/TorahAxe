@@ -216,6 +216,13 @@ function perRenderDetail(body) {
         link.onclick = () => { openTool('commandments', 'screen-tool-periods'); if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('shabbat'); };
         body.appendChild(link);
     }
+    // Souccot : le guide de construction de la soucca, toute l'année.
+    if (view.id === 'souccot' && typeof openSoucca === 'function') {
+        const link = perNode('button', 'action-btn-wide per-soucca-link', t('soucca.title'));
+        link.type = 'button';
+        link.onclick = () => openSoucca('screen-tool-periods');
+        body.appendChild(link);
+    }
     if (state) {
         const occ = perOccName(state.range);
         if (occ) body.appendChild(perNode('p', 'per-occ', occ));

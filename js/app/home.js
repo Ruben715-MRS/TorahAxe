@@ -1788,6 +1788,15 @@ function homeRenderToday(content) {
         content.appendChild(nrow);
     }
 
+    // Après Kippour et jusqu'à la veille de Souccot : « Construire ma soucca ».
+    if (typeof openSoucca === 'function' && SouccaCore.season(day.ctx.hebrew.month, day.ctx.hebrew.day)) {
+        const krow = hEl('div', 'home-cards');
+        const kcard = homeInfoCard(t('soucca.home_label'), t('soucca.title'), t('soucca.home_sub'), () => openSoucca('screen-main'));
+        kcard.classList.add('home-card-wide', 'home-soucca-card');
+        krow.appendChild(kcard);
+        content.appendChild(krow);
+    }
+
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
         const per = periodsTodayCards(day).filter(c => !(holyEve && (c.id === holyEve || c.id === 'chabbat' || c.id === 'chabbatot')) && !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines') && !(souccot && c.id === 'souccot'));

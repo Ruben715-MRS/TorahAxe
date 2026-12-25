@@ -21352,3 +21352,23 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .lv-needle { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font-size: .85rem; }
 .lv-needle[hidden], .lv-needle b[hidden] { display: none; }
 .lv-needle b { display: inline-block; font-size: 2rem; line-height: 1; }
+
+/* Construire ma soucca (js/app/soucca.js). */
+.sk-card { padding: 12px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--text-dark); text-align: start; }
+.sk-title { margin: 0; font-size: 1rem; font-weight: 700; }
+.sk-art { display: block; height: 110px; margin: 8px 0; background: currentColor; -webkit-mask: var(--sk-image) center / contain no-repeat; mask: var(--sk-image) center / contain no-repeat; }
+.sk-points { list-style: disc; margin: 8px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .95rem; }
+.sk-answers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sk-answer { flex: 1 1 0; min-width: 30%; min-height: 44px; padding: 6px 8px; border: 1.5px solid var(--border-soft); border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: .9rem; line-height: 1.2; }
+.sk-answer[aria-pressed="true"] { border-color: #6f8a2e; background: rgba(111, 138, 46, .2); font-weight: 700; }
+.sk-result { margin: 8px 0 0; padding-inline-start: 10px; border-inline-start: 4px solid #4c7a1d; font-size: .92rem; }
+.sk-result.is-fix { border-color: #b3362b; }
+.sk-result.is-ask { border-color: #b8912a; }
+.sk-summary p { margin: 6px 0 0; font-size: .92rem; }
+.sk-summary.is-ok { border: 2px solid #4c7a1d; }
+.sk-summary.is-fix { border: 2px solid #b3362b; }
+.sk-summary.is-ask { border: 2px solid #b8912a; }
+.sk-goto { display: block; min-height: 36px; padding: 4px 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: .9rem; font-weight: 700; text-align: start; }
+.sk-reset { align-self: center; }
+.sk-case p { margin: 8px 0 0; font-size: .95rem; }
+.sk-case summary { min-height: 28px; cursor: pointer; }

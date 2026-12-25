@@ -90,6 +90,13 @@ function souccotGuideLink() {
     return b;
 }
 
+function souccotBuildLink() {
+    const b = pourimEl('button', 'chavouot-link souccot-link', t('soucca.open'));
+    b.type = 'button';
+    b.onclick = () => openSoucca('screen-souccot');
+    return b;
+}
+
 function souccotRender() {
     const body = document.getElementById('souccot-body');
     body.textContent = '';
@@ -97,6 +104,7 @@ function souccotRender() {
     souccotBar(s);
     if (!s) {
         body.appendChild(pourimEl('p', 'han-note', t('souccot.none')));
+        body.appendChild(souccotBuildLink());
         return;
     }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
@@ -112,6 +120,7 @@ function souccotRender() {
         if (s.eruv) note('souccot.eruv', {}, 'han-warn');
         note(s.shabbatFirst ? 'souccot.candles_shabbat' : 'souccot.candles', { time: souccotTime(s, s.times.candles) });
         note('souccot.first_night');
+        body.appendChild(souccotBuildLink());
         body.appendChild(souccotLink('soucca'));
     } else if (s.kind === 'chemini' || s.kind === 'simhat') {
         if (s.kind === 'chemini') {
@@ -125,6 +134,7 @@ function souccotRender() {
     } else {
         note(s.kind === 'hm' ? 'souccot.hm' : s.kind === 'hr' ? 'souccot.hr' : 'souccot.intro');
         note('souccot.soucca_meals');
+        body.appendChild(souccotBuildLink());
         if (s.loulav) {
             note(s.day === 1 || (s.day === 2 && s.shabbatFirst) ? 'souccot.loulav_first' : 'souccot.loulav');
             body.appendChild(souccotGuideLink());
