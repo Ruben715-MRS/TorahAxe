@@ -1324,6 +1324,28 @@ function homeNextFeast(day, after, skipUntil, skipIds) {
     return { id: f.id, year: f.year, israel: day.israel, ongoing: f.fixed <= day.ctx.fixed, days: f.fixed - day.ctx.fixed };
 }
 
+// Un Chabbat de fête n'a pas de paracha : la carte annonce la lecture de la fête et l'ouvre dans le Tanakh.
+// Roch Hachana et Yom Kippour (leur lecture n'est pas dans l'application) : la carte ouvre les règles de la fête.
+const HOME_FESTIVAL_NAMES = {
+    pessah: tx('Pessah'), chavouot: tx('Chavouot'), souccot: tx('Souccot'), chemini: tx('Chémini Atséret'), simhat: tx('Sim\'hat Torah'),
+    roshhachana: tx('Roch Hachana'), kippour: tx('Yom Kippour')
+};
+function homeFestivalReadingCard(festal) {
+    const chm = festal.reading.kind === 'cholHamoed';
+    const readable = chm || festal.reading.kind === 'yomTov';
+    const name = HOME_FESTIVAL_NAMES[festal.feast];
+    const icon = (typeof hcalIcon === 'function' && hcalIcon(chm ? festal.feast + '_ch' : festal.feast === 'simhat' ? 'simhat-torah' : festal.feast)) || 'etude';
+    return homeActionCard(tx('Lecture de Chabbat'), name, readable ? tx('Lire la lecture') : tx('Voir la fête'), icon,
+        () => readable ? homeOpenFestivalReading(festal.reading, name) : openPeriod(festal.feast, 'screen-main'));
+}
+function homeOpenFestivalReading(reading, title) {
+    const chm = reading.kind === 'cholHamoed';
+    fetch(chm ? 'data/torah/chol-hamoed.json' : 'data/torah/yom-tov.json').then(r => (r.ok ? r.json() : null)).then(json => {
+        const list = json && TorahReadingCore.aliyot(reading, null, chm ? { cholHamoed: json } : { yomTov: json });
+        if (list) tanakhOpenHaftaraFrom({ refs: SpecialReadingsCore.tanakhRefs(TorahReadingCore.passages(list)), title: title, kind: 'reading' }, 'screen-main');
+    }).catch(() => { /* lecture indisponible : rien ne s'ouvre */ });
+}
+
 function homeParashaName(day) {
     if (!homeParasha) return null;
     const indices = TorahCore.parashaForDate(homeParasha.calendar, new Date(day.civil.year, day.civil.month - 1, day.civil.day), day.israel);
@@ -1668,7 +1690,9 @@ function homeRenderToday(content) {
     const par = homeParashaName(day);
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
-    cards.appendChild(homeActionCard(tx('Paracha'), par ? par.name : '…', tx('Lire la paracha'), 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
+    const festal = typeof TorahReadingCore !== 'undefined' ? TorahReadingCore.festivalShabbat(day.ctx.fixed, day.israel) : null;
+    cards.appendChild(festal ? homeFestivalReadingCard(festal)
+        : homeActionCard(tx('Paracha'), par ? par.name : '…', tx('Lire la paracha'), 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
     const lighting = hanoukaTonight();
     const feast = homeNextFeast(day);
     // La veille et le jour d'un jeûne : la carte du jeûne (une jauge jusqu'à la fin) ; elle passe avant les bougies (le 10 Tévet n'est jamais pendant Hanouka).

@@ -82,6 +82,32 @@
         return p === null ? { kind: 'none' } : { kind: 'shabbatMinha', parasha: p };
     }
 
+    // Le Chabbat qui vient à partir de `fixed` (inclus) n'a pas de paracha quand c'est une fête : ce qu'on y lit à la place. null si ce Chabbat a sa paracha, sinon
+    // { fixed, feast: 'pessah' | 'chavouot' | 'souccot' | 'chemini' | 'simhat' | 'roshhachana' | 'kippour', reading } ; reading.kind : 'yomTov', 'cholHamoed',
+    // ou 'none' (Roch Hachana et Yom Kippour : leur lecture n'est pas dans l'application).
+    function festivalShabbat(fixed, israel, opts) {
+        var sat = fixed + ((6 - S.contextFor(fixed, israel, opts).weekday + 7) % 7);
+        var list = Sedra.parashaOfShabbat(sat, israel);
+        if (list && list.length) return null;
+        var h = S.contextFor(sat, israel, opts).hebrew, m = h.month, d = h.day, feast = null;
+        if (m === 'Nisan' && d >= 15 && d <= 22) feast = 'pessah';
+        else if (m === 'Sivan' && (d === 6 || d === 7)) feast = 'chavouot';
+        else if (m === 'Tishri') feast = d <= 2 ? 'roshhachana' : d === 10 ? 'kippour' : d >= 15 && d <= 21 ? 'souccot' : d === 22 ? 'chemini' : d === 23 ? 'simhat' : null;
+        return feast ? { fixed: sat, feast: feast, reading: readingFor(sat, israel, opts) } : null;
+    }
+
+    // Les passages d'une liste de montées, les montées qui se suivent réunies : [[livre, c1, v1, c2, v2]].
+    function passages(list) {
+        var out = [];
+        list.forEach(function (a) {
+            var p = out[out.length - 1];
+            if (p && p[0] === a.book && ((a.c1 === p[3] && a.v1 <= p[4] + 1 && a.v1 >= p[2] * (p[1] === p[3] ? 1 : 0)) || (a.c1 === p[3] + 1 && a.v1 === 1))) {
+                if (a.c2 > p[3] || a.v2 > p[4]) { p[3] = a.c2; p[4] = a.v2; }
+            } else out.push([a.book, a.c1, a.v1, a.c2, a.v2]);
+        });
+        return out;
+    }
+
     // La prochaine lecture à partir du jour `fixed` (inclus) : { fixed, reading }, dans les sept jours.
     function nextReading(fixed, israel, opts) {
         for (var d = 0; d < 8; d++) { var r = readingFor(fixed + d, israel, opts); if (r.kind !== 'none') return { fixed: fixed + d, reading: r }; }
@@ -148,5 +174,5 @@
         return out;
     }
 
-    return { shabbatReading: shabbatReading, minhaReading: minhaReading, readingFor: readingFor, nextReading: nextReading, nextParasha: nextParasha, aliyot: aliyot, hanukkahItemId: hanukkahItemId };
+    return { shabbatReading: shabbatReading, minhaReading: minhaReading, readingFor: readingFor, festivalShabbat: festivalShabbat, passages: passages, nextReading: nextReading, nextParasha: nextParasha, aliyot: aliyot, hanukkahItemId: hanukkahItemId };
 }));

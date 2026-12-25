@@ -8678,6 +8678,8 @@ window.TORAHAXE_UI = {
   "Pessah": "Pesach",
   "Paracha": "Parashah",
   "Lire la paracha": "Read the parashah",
+  "Lecture de Chabbat": "Shabbat reading",
+  "Lire la lecture": "Read the portion",
   "Fête en cours": "Holiday now",
   "Demain": "Tomorrow",
   "Dans {days} jours": "In {days} days",

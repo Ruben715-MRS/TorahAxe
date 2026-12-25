@@ -216,3 +216,23 @@ test('Yom Tov : chaque jour de fête de 46 ans (Israël et diaspora) a sa lectur
     }
     assert.ok(n > 500, 'jours vérifiés : ' + n);
 });
+
+test('Chabbat de fête : pas de paracha, mais la lecture de la fête ; aucun Chabbat sans carte', () => {
+    const Sedra = require('../js/sedraCore.js');
+    const data = { cholHamoed: require('../data/torah/chol-hamoed.json'), yomTov: require('../data/torah/yom-tov.json') };
+    const R = require('../js/torahReadingCore.js');
+    const start = require('../js/calendarYearCore.js').gregorianToFixed(2024, 1, 6);
+    for (const israel of [false, true]) {
+        for (let sat = start; sat < start + 365 * 30; sat += 7) {
+            const f = R.festivalShabbat(sat - 3, israel);
+            const parasha = Sedra.parashaOfShabbat(sat, israel);
+            if (parasha && parasha.length) { assert.strictEqual(f, null); continue; }
+            assert.ok(f, 'Chabbat sans paracha ni fête : ' + sat);
+            assert.strictEqual(f.fixed, sat);
+            if (f.feast === 'roshhachana' || f.feast === 'kippour') continue;
+            const list = R.aliyot(f.reading, null, data);
+            assert.ok(list && list.length, f.feast + ' ' + f.reading.kind);
+            assert.ok(R.passages(list).length <= 4, JSON.stringify(R.passages(list)));
+        }
+    }
+});
