@@ -1,6 +1,6 @@
 // Tsitsit : le grand et le petit talit, la confection et les nœuds, le fil abîmé, les halakhot. Pur : testable sous `npm test`. L'écran est js/app/tsitsit.js.
 // Sources vérifiées en ligne (26 décembre 2026) : Choulhan Aroukh et Rema, Ora'h 'Haïm 8 à 18, 21 et 24 ; Kitsour Choulhan Aroukh 9 ; Michna Beroura 16:4 et 17:10
-// (textes hébreux sur sefaria.org) ; chabad.org « Some Basic Laws of Tzitzith » (mesures en cm, fils coupés) ; jewishlink.news (les nouages selon les usages).
+// (textes hébreux sur sefaria.org) ; chabad.org « Some Basic Laws of Tzitzith » (mesures en cm, fils coupés) ; torah-box.com (question 22282) et jewishlink.news (les nouages selon les usages).
 // À RELIRE PAR UN RAV : tout ce qui porte `review: true` (champ caché, jamais affiché), en particulier le verdict du fil abîmé et les usages de nouage.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -52,7 +52,7 @@
         { id: 'ari', label: '7-8-11-13', windings: [7, 8, 11, 13],
             note: 'L\'usage le plus répandu (Ashkénazes et beaucoup de Séfarades). En tout 39 tours, la valeur de « Hachem é\'had » (l\'Éternel est Un).' },
         { id: 'sefarade', label: '10-5-6-5', windings: [10, 5, 6, 5],
-            note: 'Usage répandu chez des Séfarades, surtout pour le petit talit : les nombres sont les lettres du Nom de Dieu (youd, hé, vav, hé).' },
+            note: 'Dans des communautés séfarades (Maroc, Tunisie), 26 tours sur le petit talit et 39 sur le grand : les nombres sont les lettres du Nom de Dieu (youd, hé, vav, hé).' },
         { id: 'habad', label: '\'Habad', windings: [7, 8, 11, 13], groups: [[3, 3, 1], [2, 3, 3], [3, 3, 3, 2], [1, 3, 3, 3, 3]],
             note: 'Les mêmes 7-8-11-13 tours, resserrés par groupes de trois (les « houlyot ») tout au long du tsitsit.' }
     ];

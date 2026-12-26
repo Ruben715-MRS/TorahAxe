@@ -126,7 +126,7 @@ function tzRenderMake(body) {
         v => { tzCustom = v; tzRender(); }, 'tz-custom'));
     card.appendChild(tzKnotArt(current));
     card.appendChild(tzEl('p', 'tf-intro', current.note));
-    card.appendChild(tzEl('p', 'tf-src', 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:14 ; jewishlink.news'));
+    card.appendChild(tzEl('p', 'tf-src', 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:14 ; torah-box.com'));
     body.appendChild(card);
     TsitsitCore.MAKE.forEach(x => body.appendChild(tzCard(x)));
 }
