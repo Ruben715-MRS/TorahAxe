@@ -111,3 +111,5 @@ Outils d'Étude traduits (25/12/2026) : mesures, Temple, offrandes, Torah, cache
 ## Écran de lancement d'iOS
 
 iOS ne choisit pas l'image de l'écran de lancement d'après la langue : il montrait « TorahAxis » à un téléphone en français avant que l'application n'affiche « TorahAxe ». Le français a donc son storyboard, `LaunchScreenFr.storyboard` (images `SplashFr`), désigné par `UILaunchStoryboardName` dans `fr.lproj/InfoPlist.strings` ; `en.lproj` redit `LaunchScreen`, sans quoi un téléphone passé du français à l'anglais garde l'écran français. Une image française modifiée se recopie dans les deux jeux (`Splash` et `SplashFr`) : `tests/iosLangues.test.js` le vérifie.
+
+L’écran en largeur (`SplashLandscape`, `SplashLandscapeFr`) n’a pas encore d’image ardoise : l’image claire sert aussi en mode sombre. Ne pas mettre d’image vide pour le mode sombre : l’image d’iPhone réapparaît, zoomée.
