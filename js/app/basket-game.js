@@ -63,11 +63,18 @@ function basketgamePickDraw() {
     const missing = basketgameLevel === 'easy' && !basketgameRandom ? 3 - basketgamePicked.length : 0;
     if (start) start.disabled = missing > 0;
     if (basketgameLevel !== 'easy') return;
-    const add = (cls, label, pressed, onClick) => {
+    const add = (cls, label, pressed, onClick, hebrew) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = cls;
         btn.textContent = label;
+        if (hebrew) {
+            const he = document.createElement('span');
+            he.lang = 'he';
+            he.dir = 'rtl';
+            he.textContent = hebrew;
+            btn.appendChild(he);
+        }
         btn.setAttribute('aria-pressed', String(pressed));
         btn.onclick = () => { onClick(); basketgameSave(); basketgamePickDraw(); };
         box.appendChild(btn);
@@ -79,7 +86,7 @@ function basketgamePickDraw() {
         const at = basketgamePicked.indexOf(b);
         if (at >= 0) basketgamePicked = basketgamePicked.filter(x => x !== b);
         else basketgamePicked = basketgamePicked.concat(b).slice(-3);
-    }));
+    }, BenedictionsData.BLESSINGS[b].he));
     const note = document.createElement('p');
     note.className = 'tool-small basketgame-pick-note';
     note.setAttribute('role', 'status');

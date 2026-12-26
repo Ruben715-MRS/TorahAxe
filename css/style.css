@@ -21512,3 +21512,4 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .basketgame-recap b { font-size: 18px; text-align: center; }
 .basketgame-recap li.is-right b { color: var(--progress-green); }
 .basketgame-recap li.is-wrong b { color: var(--danger-red-text); }
+.basketgame-choice span { display: block; font-weight: 400; font-size: 15px; opacity: .75; }
