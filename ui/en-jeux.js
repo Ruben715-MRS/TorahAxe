@@ -2080,6 +2080,8 @@ window.TORAHAXE_UI.games = {
   "Le pèlerin reprend la corbeille et récite le passage « Un Araméen a voulu anéantir mon ancêtre… », jusqu'à « …et maintenant, voici que j'apporte les prémices des fruits de la terre que Tu m'as donnée ». Il la dépose à l'angle de l'autel, se prosterne, puis s'en va.": "The pilgrim takes up the basket and recites the passage “An Aramean sought to destroy my father…”, up to “…and now, behold, I bring the first fruits of the soil that You have given me”. He places it at the corner of the altar, bows down, then leaves."
  },
  "catalog": {
+  "Ruben": "Reuben",
+  "Siméon": "Simeon",
   "Roi, reine, royaume : retrouvez la racine commune": "King, queen, kingdom: find the shared root",
   "Trois niveaux de questions, en classé ou en entraînement": "Three levels of questions, ranked or in practice",
   "Un verset ou un résumé : retrouvez sa paracha": "A verse or a summary: find its parashah",
