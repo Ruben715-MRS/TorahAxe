@@ -8832,6 +8832,7 @@ window.TORAHAXE_UI = {
   "En partant, on dit": "On leaving, one says",
   "Le jour de la Azkara": "The day of the Azkarah",
   "Les étapes, les gestes et les dates, de l'enterrement à la Azkara": "The stages, customs and dates, from the burial to the Azkarah",
+  "Les étapes, les gestes et les dates, de l'enterrement à la Azkara.": "The stages, customs and dates, from the burial to the Azkarah.",
   "deuil endeuillé décès enterrement chiva shiva chelochim chlochim kaddich azkara hazkara condoléances consoler avélout": "mourning mourner death funeral burial shiva shloshim kaddish azkarah yahrzeit condolences comfort aveilut",
   "Chiv'a, Chlochim": "Shiva, Shloshim",
   "Parcours": "Timeline",
