@@ -2,7 +2,7 @@
 // === TORAHAXE — « SORTIE D'ÉGYPTE » : LA COURSE ET SES RÈGLES (pur, sans DOM, testé) ===
 // =========================================================================
 // L'enfant court tout seul et saute. Il attrape, dans l'ordre, les dix plaies (Exode 7 à 12, dans l'ordre de la Haggada), puis la sortie. La mer ne s'attrape pas : elle se vit,
-// en scènes (les Égyptiens au loin, la prière, les pas dans l'eau comme Nahchon ben Aminadav, l'ouverture, la traversée, le chant). Ensuite, le mont Sinaï.
+// en scènes (les Égyptiens au loin, la prière, les pas dans l'eau comme Nahchon ben Aminadav, l'ouverture, la traversée, le chant). Ensuite, le mont Sinaï : l'attraper ouvre le don de la Torah.
 // Un médaillon pris hors de son tour coûte une vie. Les rochers : on trébuche (au niveau avec l'aide), ou l'on perd une vie (au niveau de mémoire).
 // Le monde fait 360 × 300 : le sol est à GROUND, le personnage reste à HERO_X et les objets viennent à lui. `h` est la hauteur de ses pieds au-dessus du sol.
 // À RELIRE PAR UN RAV.
@@ -34,6 +34,8 @@
     var WADE_STEPS = 4;
     var WAIT = 0.8, STEP = 0.5, LAST_STEP = 1.4;
     var MOVING = { leave: true, cross: true, climb: true };   // le sol défile
+    // Au Sinaï (scène 'torah') : les Tables descendent à `tablets` secondes, et l'on peut passer au résultat à partir de `ready`.
+    var TORAH = { tablets: 4, ready: 8.5 };
 
     // options : { level, rng }.
     function createGame(options) {
@@ -85,11 +87,18 @@
         else if (g.scene === 'command' && g.t >= WAIT) { g.wade = 1; enter(g, 'wade', events); }
         else if (g.scene === 'wade' && g.wade < WADE_STEPS && g.t >= STEP) { g.wade += 1; g.t = 0; events.push({ type: 'step', id: '' }); }
         else if (g.scene === 'song' && g.t >= WAIT) { g.since = 2; g.toNext = GAP; enter(g, null, events); }
+        else if (g.scene === 'torah' && g.t >= TORAH.ready) finish(g, events);
         return events;
     }
 
     function play(g, dt, events) {
+        var before = g.t;
         g.t += dt;
+        if (g.scene === 'torah') {
+            if (before < TORAH.tablets && g.t >= TORAH.tablets) events.push({ type: 'tablets', id: '' });
+            if (before < TORAH.ready && g.t >= TORAH.ready) events.push({ type: 'ready', id: '' });
+            return;
+        }
         if (g.scene === 'wade' && g.wade >= WADE_STEPS && g.t >= LAST_STEP) enter(g, 'split', events);
         else if (TIMES[g.scene] && g.t >= TIMES[g.scene]) {
             if (NEXT[g.scene]) enter(g, NEXT[g.scene], events);
@@ -124,7 +133,7 @@
             g.toNext = GAP + g.rng() * GAP_MORE;
         }
         g.objects.slice().forEach(function (o) {
-            if (g.over || g.objects.indexOf(o) < 0) return;
+            if (g.over || g.scene === 'torah' || g.objects.indexOf(o) < 0) return;
             var dx = Math.abs(o.x - HERO_X);
             if (o.kind === 'rock') {
                 if (o.hit || dx >= ROCK_REACH || g.h >= ROCK_H || g.safe > 0) return;
@@ -152,12 +161,14 @@
                     events.push({ type: 'wrong', id: o.id });
                 }
             }
-            if (g.step >= STEPS.length || g.lives <= 0) finish(g, events);
+            // Le mont Sinaï attrapé : la partie se termine après le don de la Torah.
+            if (g.step >= STEPS.length) { g.objects = []; enter(g, 'torah', events); }
+            else if (g.lives <= 0) finish(g, events);
         });
         g.objects = g.objects.filter(function (o) { return o.x > -40; });
         return events;
     }
 
     return { STEPS: STEPS, PLAGUES: PLAGUES, LIVES: LIVES, LEVELS: LEVELS, SPEEDS: SPEEDS, W: W, H: H, GROUND: GROUND, HERO_X: HERO_X, ITEM_Y: ITEM_Y, ITEM_R: ITEM_R,
-        TIMES: TIMES, WADE_STEPS: WADE_STEPS, createGame: createGame, current: current, jump: jump, advance: advance, tick: tick };
+        TIMES: TIMES, TORAH: TORAH, WADE_STEPS: WADE_STEPS, createGame: createGame, current: current, jump: jump, advance: advance, tick: tick };
 }));

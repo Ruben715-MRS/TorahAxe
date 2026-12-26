@@ -113,6 +113,61 @@ function playTambourineSound() {
     } catch (e) {}
 }
 
+// Le tonnerre du mont Sinaï (« Sortie d'Égypte ») : un grondement grave qui roule et s'éteint.
+function playThunderSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+        const now = ctx.currentTime + 0.01;
+        const noise = ctx.createBufferSource();
+        noise.buffer = getNoiseBuffer(ctx);
+        noise.loop = true;
+        const low = ctx.createBiquadFilter();
+        low.type = 'lowpass';
+        low.frequency.setValueAtTime(420, now);
+        low.frequency.exponentialRampToValueAtTime(90, now + 1.3);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.9, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+        noise.connect(low);
+        low.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + 1.45);
+    } catch (e) {}
+}
+
+// Le son du chofar : une note tenue qui monte, au timbre de corne.
+function playShofarSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+        const now = ctx.currentTime + 0.01;
+        const horn = ctx.createBiquadFilter();
+        horn.type = 'bandpass';
+        horn.frequency.value = 900;
+        horn.Q.value = 1.1;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.32, now + 0.12);
+        gain.gain.setValueAtTime(0.32, now + 1.7);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+        horn.connect(gain);
+        gain.connect(ctx.destination);
+        [1, 1.006].forEach(detune => {
+            const osc = ctx.createOscillator();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(233 * detune, now);
+            osc.frequency.linearRampToValueAtTime(247 * detune, now + 0.6);
+            osc.frequency.exponentialRampToValueAtTime(370 * detune, now + 0.8);
+            osc.connect(horn);
+            osc.start(now);
+            osc.stop(now + 2.15);
+        });
+    } catch (e) {}
+}
+
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.
 function playCoinSound() {
     const ctx = getAudioCtx();

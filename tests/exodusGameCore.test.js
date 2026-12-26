@@ -40,7 +40,8 @@ test('sortie : en sautant à bon escient, on arrive au Sinaï sans rien perdre, 
             // La mer ne s'attrape pas : elle se traverse, en scènes.
             assert.deepStrictEqual(events.filter(e => e.type === 'got').map(e => e.id), K.STEPS.map(s => s.id).filter(id => id !== 'sea'));
             assert.deepStrictEqual(g.results.map(r => r.id), K.STEPS.map(s => s.id));
-            assert.deepStrictEqual(events.filter(e => e.type === 'scene').map(e => e.id), ['leave', 'shore', 'pray', 'command', 'wade', 'split', 'cross', 'climb', 'song', '']);
+            assert.deepStrictEqual(events.filter(e => e.type === 'scene').map(e => e.id), ['leave', 'shore', 'pray', 'command', 'wade', 'split', 'cross', 'climb', 'song', '', 'torah']);
+            assert.deepStrictEqual(events.filter(e => ['tablets', 'ready', 'over'].includes(e.type)).map(e => e.type), ['tablets', 'ready', 'over']);
             assert.strictEqual(events.filter(e => e.type === 'step').length, K.WADE_STEPS - 1);
         }
     }
@@ -69,4 +70,16 @@ test('sortie : devant la mer, rien ne presse et un doigt trop rapide ne saute pa
     for (let i = 0; i < 60 / DT; i++) K.tick(g, DT);
     assert.deepStrictEqual([g.scene, g.lives, g.dist, g.objects.length], ['shore', K.LIVES, 0, 0]);
     assert.strictEqual(K.advance(g)[0].id, 'pray');
+});
+
+test('sortie : au Sinaï, on ne passe au résultat qu\'après les Tables', () => {
+    const g = K.createGame({ rng: seeded() });
+    g.step = K.STEPS.length;
+    g.scene = 'torah';
+    K.tick(g, 1);
+    assert.deepStrictEqual([K.advance(g), g.over], [[], false]);
+    for (let i = 0; i < 60 / DT; i++) K.tick(g, DT);
+    assert.strictEqual(g.over, false);
+    assert.strictEqual(K.advance(g)[0].type, 'over');
+    assert.ok(g.won);
 });

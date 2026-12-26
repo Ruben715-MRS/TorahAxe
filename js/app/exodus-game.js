@@ -20,6 +20,7 @@ let exodusgameMountFrom = 0;      // la distance parcourue quand le mont Sinaï 
 let exodusgameBeat = 0;           // le moment du dernier coup de tambourin (ou de chant)
 let exodusgameNotes = [];         // les notes de musique qui montent
 let exodusgameEffect = null;      // la plaie qu'on vient d'attraper, à l'image : { id, start }
+let exodusgameCue = 0;            // au Sinaï, le prochain son à jouer (tonnerre, chofar)
 const exodusgameImages = {};
 
 const EXODUSGAME_PREFS_KEY = 'torahaxe_exodusgame_prefs_v1';
@@ -32,6 +33,9 @@ const EXODUSGAME_SLOPE = [[0, 0], [12, 16], [40, 28], [68, 46], [96, 63]];
 const EXODUSGAME_DEPTH = 63;
 const EXODUSGAME_CAM = 40;                                // devant la mer, l'image monte d'autant pour montrer le fond
 const EXODUSGAME_STRIDE = 28;
+// Les Dix Paroles, par leurs premiers mots (Exode 20) : la Table de droite, puis celle de gauche.
+const EXODUSGAME_TABLETS = [['אָנֹכִי', 'לֹא יִהְיֶה', 'לֹא תִשָּׂא', 'זָכוֹר', 'כַּבֵּד'], ['לֹא תִרְצָח', 'לֹא תִנְאָף', 'לֹא תִגְנֹב', 'לֹא תַעֲנֶה', 'לֹא תַחְמֹד']];
+const EXODUSGAME_CUES = [[0.5, 'thunder'], [1.7, 'thunder'], [2.6, 'shofar']];
 const EXODUSGAME_EFFECT = 2.6;                            // secondes que dure l'animation d'une plaie
 const EXODUSGAME_BEASTS = ['lion', 'bear', 'wolf', 'tiger', 'leopard', 'hyena', 'snake', 'elephant'];   // dessins de l'arche (js/arkGameArt.js)
 const EXODUSGAME_SONG = { boy: 'אָשִׁירָה לַה׳ כִּי גָאֹה גָּאָה', girl: 'שִׁירוּ לַה׳ כִּי גָאֹה גָּאָה' };   // Exode 15:1 et 15:21
@@ -99,6 +103,7 @@ function exodusgameStart() {
     exodusgameBeat = 0;
     exodusgameNotes = [];
     exodusgameEffect = null;
+    exodusgameCue = 0;
     QuizUI.phase('exodusgame', 'play');
     exodusgameImage('chariot', ExodusGameArt.iconSrc('chariot'));
     EXODUSGAME_BEASTS.concat('frog', 'cow').forEach(id => exodusgameImage('ark_' + id, ArkGameArt.src(id)));
@@ -144,6 +149,8 @@ function exodusgameHud() {
 function exodusgameButton() {
     const g = exodusgame;
     const labels = { shore: 'btn_pray', command: 'btn_walk', wade: 'btn_walk', song: 'btn_continue' };
+    // Au Sinaï, on regarde d'abord : « Continuer » vient après les Tables.
+    if (g.scene === 'torah' && g.t >= ExodusGameCore.TORAH.ready) labels.torah = 'btn_continue';
     const btn = document.getElementById('exodusgame-jump');
     btn.textContent = t('exodusgame.' + (labels[g.scene] || (g.scene ? 'btn_watch' : 'jump')));
     btn.disabled = !!g.scene && !labels[g.scene] && exodusgameState !== 'paused';
@@ -202,6 +209,13 @@ function exodusgameLoop(now) {
     exodusgameLast = now;
     exodusgameClock += dt;
     ExodusGameCore.tick(g, dt).forEach(exodusgameEvent);
+    // Les sons du Sinaï suivent l'image (une pause les retient).
+    while (g.scene === 'torah' && exodusgameCue < EXODUSGAME_CUES.length && g.t >= EXODUSGAME_CUES[exodusgameCue][0]) {
+        const sound = EXODUSGAME_CUES[exodusgameCue][1] === 'shofar' ? window.playShofarSound : window.playThunderSound;
+        if (typeof sound === 'function') sound();
+        if (typeof triggerHaptic === 'function') triggerHaptic('place');
+        exodusgameCue += 1;
+    }
     // Pendant le chant, une note monte toutes les deux mesures, même sans toucher.
     if (g.scene === 'song' && exodusgameClock - (exodusgameNotes.length ? exodusgameNotes[exodusgameNotes.length - 1].born : 0) > 0.9) {
         exodusgameNotes.push({ x: 110 + Math.random() * 140, born: exodusgameClock, double: Math.random() < 0.5 });
@@ -215,6 +229,7 @@ function exodusgameSceneNote() {
     const g = exodusgame;
     if (g.scene === 'wade') return t('exodusgame.note_wade' + g.wade);
     if (g.scene === 'song') return t('exodusgame.note_song_' + exodusgameHero);
+    if (g.scene === 'torah' && g.t >= ExodusGameCore.TORAH.tablets) return t('exodusgame.note_tablets');
     return t('exodusgame.note_' + g.scene);
 }
 
@@ -223,7 +238,7 @@ function exodusgameEvent(e) {
     if (e.type === 'over') {
         exodusgameState = 'done';
         exodusgameNote(t(g.won ? 'exodusgame.won' : 'exodusgame.lost'));
-        exodusgameTimer = setTimeout(exodusgameFinish, 1600);
+        exodusgameTimer = setTimeout(exodusgameFinish, g.won ? 400 : 1600);
     } else if (e.type === 'got') {
         arcadeSound('good');
         // Une plaie attrapée : elle s'abat à l'image pendant que la course continue.
@@ -239,6 +254,11 @@ function exodusgameEvent(e) {
         if (e.id === 'wade' && typeof triggerHaptic === 'function') triggerHaptic('light');
         if (!e.id) { exodusgameMountFrom = g.dist; exodusgameNotes = []; }
         exodusgameNote(e.id ? exodusgameSceneNote() : t('exodusgame.act_sinai'));
+    } else if (e.type === 'tablets') {
+        arcadeSound('good');
+        exodusgameNote(exodusgameSceneNote());
+    } else if (e.type === 'ready') {
+        exodusgameButton();
     } else if (e.type === 'step') {
         if (typeof triggerHaptic === 'function') triggerHaptic('light');
         exodusgameNote(exodusgameSceneNote());
@@ -353,7 +373,7 @@ function exodusgameBank(g) { return exodusgameMix(ExodusGameCore.W + 10, 40, exo
 
 // La hauteur du sol sous `x`.
 function exodusgameFloor(g, x) {
-    if (!g.scene) return ExodusGameCore.GROUND;
+    if (!g.scene || g.scene === 'torah') return ExodusGameCore.GROUND;
     const bed = exodusgameBed(g);
     for (let i = 1; i < bed.length; i++) {
         const a = bed[i - 1], b = bed[i];
@@ -363,7 +383,7 @@ function exodusgameFloor(g, x) {
 }
 
 function exodusgameCam(g) {
-    if (!g.scene) return 0;
+    if (!g.scene || g.scene === 'torah') return 0;
     return g.scene === 'leave' ? EXODUSGAME_CAM * exodusgameEase((g.t - 0.8) / 2.4) : EXODUSGAME_CAM;
 }
 
@@ -559,7 +579,7 @@ function exodusgamePlague(ctx, g) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, fade);
     if (id === 'blood') {
-        // Le Nil coule au pied des pyramides et devient rouge ; des gouttes montent.
+        // Le Nil coule au pied des pyramides et devient rouge ; des gouttes tombent.
         const red = exodusgameEase((age - 0.2) / 0.9);
         const color = 'rgb(' + Math.round(exodusgameMix(47, 178, red)) + ',' + Math.round(exodusgameMix(127, 40, red)) + ',' + Math.round(exodusgameMix(196, 34, red)) + ')';
         let river = 'M0 222';
@@ -569,7 +589,7 @@ function exodusgamePlague(ctx, g) {
         ctx.lineWidth = 2;
         for (let k = 0; k < 12; k++) ctx.stroke(new Path2D('M' + ((k * 67 + age * 70) % (W + 40) - 20) + ' ' + (232 + (k % 3) * 6) + 'q7-4 14 0'));
         for (let k = 0; k < 22; k++) {
-            const x = R(k) * W, y = 214 - ((age * 60 + R(k + 40) * 150) % 170);
+            const x = R(k) * W, y = 40 + ((age * 130 + R(k + 40) * 180) % 180);
             exodusgameShape(ctx, 'M' + x + ' ' + (y - 9) + 'q7 10 6 13a6 6 0 0 1-12 0q-1-3 6-13Z', 'rgba(192,57,43,' + red * 0.9 + ')');
         }
     } else if (id === 'frogs') {
@@ -663,8 +683,149 @@ function exodusgamePlague(ctx, g) {
     ctx.restore();
 }
 
+// Le don de la Torah (Exode 19 et 20) : la nuit sur la montagne, la nuée, les éclairs, la fumée et le feu ; puis la lumière, et les deux Tables qui descendent.
+function exodusgameTorah(ctx, g) {
+    const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND, t = g.t, R = exodusgameRandom;
+    const T = ExodusGameCore.TORAH.tablets;
+    const dark = exodusgameEase(t / 1.4), light = exodusgameEase((t - T + 0.6) / 1.6);
+    const tone = (from, storm, glory) => Math.round(exodusgameMix(exodusgameMix(from, storm, dark), glory, light));
+    ctx.fillStyle = 'rgb(' + tone(247, 34, 70) + ',' + tone(207, 30, 52) + ',' + tone(154, 70, 120) + ')';
+    ctx.fillRect(0, 0, W, ExodusGameCore.H);
+    // La montagne tremble tant que gronde le tonnerre.
+    const shake = t > 0.5 && t < T ? Math.sin(t * 47) * 2.2 : 0;
+    ctx.save();
+    ctx.translate(shake, 0);
+    // Des rayons d'or tournent autour du sommet.
+    if (light > 0) {
+        ctx.save();
+        ctx.translate(180, 122);
+        ctx.rotate(exodusgameClock * 0.25);
+        for (let k = 0; k < 16; k++) {
+            ctx.rotate(Math.PI / 8);
+            exodusgameShape(ctx, 'M0 0L-18 -320H18Z', 'rgba(255,221,130,' + (k % 2 ? 0.2 : 0.4) * light + ')');
+        }
+        ctx.restore();
+    }
+    exodusgameShape(ctx, 'M10 250L148 138Q180 112 212 138L350 250Z', '#8a6c52');
+    exodusgameShape(ctx, 'M180 122Q202 124 212 138L350 250H236Z', '#6d533e');
+    // Le feu au sommet (Exode 19:18).
+    const burn = exodusgameEase((t - 1) / 1);
+    if (burn > 0) {
+        for (let k = 0; k < 11; k++) {
+            const x = 156 + k * 5, h = (14 + R(k) * 22 + Math.sin(exodusgameClock * 11 + k * 2) * 7) * burn;
+            exodusgameShape(ctx, 'M' + (x - 7) + ' 136Q' + (x - 8) + ' ' + (136 - h / 2) + ' ' + x + ' ' + (136 - h) + 'Q' + (x + 8) + ' ' + (136 - h / 2) + ' ' + (x + 7) + ' 136Z', k % 2 ? 'rgba(255,196,60,0.95)' : 'rgba(245,110,40,0.9)');
+        }
+    }
+    // La fumée monte « comme la fumée d'une fournaise ».
+    for (let k = 0; k < 14; k++) {
+        const rise = (exodusgameClock * 26 + R(k) * 90) % 90;
+        exodusgameDisc(ctx, 180 + (R(k + 3) - 0.5) * 60 + Math.sin(exodusgameClock + k) * 6, 130 - rise, 8 + rise * 0.18, 'rgba(120,116,140,' + Math.max(0, (0.5 - rise / 200) * burn * (1 - light * 0.8)) + ')');
+    }
+    // La nuée épaisse descend, puis s'écarte pour laisser passer la lumière (Exode 19:16).
+    const down = exodusgameEase(t / 1.6), part = exodusgameEase((t - T + 0.3) / 1.2);
+    for (let k = 0; k < 16; k++) {
+        const side = k % 2 ? 1 : -1;
+        const x = 180 + side * (14 + (k >> 1) * 24 + part * 150), y = -40 + down * (78 + R(k) * 34) + Math.sin(exodusgameClock * 1.3 + k) * 3;
+        exodusgameDisc(ctx, x, y, 26 + R(k + 7) * 14, k % 3 ? '#565274' : '#6a6688');
+    }
+    // Les éclairs.
+    [0.5, 1.15, 1.7, 2.4, 3.1].forEach((at, i) => {
+        if (t < at || t > at + 0.22) return;
+        const x = [78, 282, 130, 244, 60][i];
+        ctx.strokeStyle = '#fff6a8';
+        ctx.lineWidth = 4;
+        ctx.stroke(new Path2D('M' + x + ' 40l14 40l-12 6l20 46l-10 4l14 42'));
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.fillRect(-10, 0, W + 20, floor);
+    });
+    // Le son du chofar : des ondes qui s'élargissent.
+    for (let k = 0; k < 4; k++) {
+        const age = t - 2.6 - k * 0.35;
+        if (age < 0 || age > 1.4) continue;
+        ctx.strokeStyle = 'rgba(255,231,160,' + (1 - age / 1.4) + ')';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(180, 122, 20 + age * 160, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+    exodusgameGround(ctx, g, '#c9a063');
+    ctx.restore();
+}
+
+// Les deux Tables, carrées (Bava Batra 14a) et de saphir (Tan'houma), leurs mots qui s'allument un à un.
+function exodusgameTablets(ctx, g) {
+    const W = ExodusGameCore.W, t = g.t, T = ExodusGameCore.TORAH.tablets, R = exodusgameRandom;
+    if (t < T) return;
+    // Une pluie d'étincelles.
+    const spark = exodusgameEase((t - T - 1) / 1);
+    for (let k = 0; k < 46; k++) {
+        const x = R(k) * W, y = (exodusgameClock * (24 + R(k + 2) * 40) + R(k + 5) * 250) % 250, r = (1.5 + R(k + 9) * 3) * spark;
+        if (r <= 0) continue;
+        exodusgameShape(ctx, 'M' + x + ' ' + (y - r * 2) + 'L' + (x + r / 2) + ' ' + (y - r / 2) + 'L' + (x + r * 2) + ' ' + y + 'L' + (x + r / 2) + ' ' + (y + r / 2) + 'L' + x + ' ' + (y + r * 2) + 'L' + (x - r / 2) + ' ' + (y + r / 2) + 'L' + (x - r * 2) + ' ' + y + 'L' + (x - r / 2) + ' ' + (y - r / 2) + 'Z', k % 3 ? '#ffe58a' : '#ffffff');
+    }
+    const come = exodusgameEase((t - T) / 1.4), size = 100;
+    ctx.save();
+    ctx.translate(180, exodusgameMix(-80, 72, come) + Math.sin(exodusgameClock * 2) * 2);
+    ctx.scale(exodusgameMix(0.35, 1, come), exodusgameMix(0.35, 1, come));
+    const halo = ctx.createRadialGradient(0, 0, 20, 0, 0, 150);
+    halo.addColorStop(0, 'rgba(255,238,170,0.9)');
+    halo.addColorStop(1, 'rgba(255,238,170,0)');
+    ctx.fillStyle = halo;
+    ctx.fillRect(-150, -150, 300, 300);
+    [1, 0].forEach(side => {
+        // La première Table est à droite : on lit de droite à gauche.
+        const left = side ? -size - 4 : 4;
+        const stone = ctx.createLinearGradient(left, -size / 2, left + size, size / 2);
+        stone.addColorStop(0, '#5b8fe8');
+        stone.addColorStop(1, '#1c3a86');
+        ctx.fillStyle = stone;
+        ctx.fillRect(left, -size / 2, size, size);
+        ctx.strokeStyle = '#ffd45e';
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(left, -size / 2, size, size);
+        ctx.fillStyle = '#fff3c4';
+        ctx.font = '700 15px "HX Frank", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.direction = 'rtl';
+        EXODUSGAME_TABLETS[side].forEach((word, i) => {
+            const born = T + 1.5 + (side * 5 + i) * 0.2;
+            if (t < born) return;
+            ctx.globalAlpha = exodusgameEase((t - born) / 0.3);
+            ctx.fillText(word, left + size / 2, -size / 2 + 14 + i * 18);
+            ctx.globalAlpha = 1;
+        });
+        ctx.direction = 'ltr';
+    });
+    ctx.restore();
+}
+
+// La réponse du peuple (Exode 24:7), en bas de l'image.
+function exodusgameAnswer(ctx, g) {
+    const alpha = exodusgameEase((g.t - ExodusGameCore.TORAH.tablets - 3.6) / 0.6);
+    if (alpha <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(96, 232, 252, 58, 14);
+    else ctx.rect(96, 232, 252, 58);
+    ctx.fill();
+    ctx.fillStyle = '#26303f';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.direction = 'rtl';
+    ctx.font = '700 21px "HX Frank", serif';
+    ctx.fillText('נַעֲשֶׂה וְנִשְׁמָע', 222, 252);
+    ctx.direction = 'ltr';
+    ctx.font = '600 11.5px system-ui, sans-serif';
+    ctx.fillText(t('exodusgame.answer'), 222, 276);
+    ctx.restore();
+}
+
 function exodusgameScene(ctx, g) {
     const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND;
+    if (g.scene === 'torah') { exodusgameTorah(ctx, g); return; }
     if (g.scene) { exodusgameSeaScene(ctx, g); return; }
     const act = exodusgameAct(g);
     ctx.fillStyle = act === 'sinai' ? '#f7cf9a' : '#bfe0f5';
@@ -708,10 +869,12 @@ function exodusgameHeroNow(g) {
     else if (scene === 'cross') x = exodusgameMix(far, x, exodusgameEase(g.t / 1.4));
     else if (scene === 'climb') { x = exodusgameMix(x, 220, exodusgameEase((g.t - 1.6) / 2)); if (g.t > 3.6) pose = 'front'; }
     else if (scene === 'song') { x = 220; pose = 'sing'; }
+    else if (scene === 'torah') { x = 48; pose = g.t < 2.4 ? 'worried' : g.t < ExodusGameCore.TORAH.tablets + 1.6 ? 'pray' : 'sing'; }
     else if (exodusgameState === 'ready' || g.won) pose = 'front';
     else if (g.h > 0) pose = 'run1';
     let feet = exodusgameFloor(g, x) - g.h;
     // Il danse en chantant : un petit rebond, plus haut après un toucher.
+    if (scene === 'torah' && pose === 'sing') feet -= Math.abs(Math.sin(exodusgameClock * 4)) * 5;
     if (scene === 'song') feet -= Math.abs(Math.sin(exodusgameClock * 4)) * 5 + Math.max(0, 0.3 - (exodusgameClock - exodusgameBeat)) * 40;
     return { x: x, pose: pose, feet: feet };
 }
@@ -750,7 +913,7 @@ function exodusgameDraw() {
     if (!g || !canvas.width) return;
     const ctx = canvas.getContext('2d');
     // Le décor change (Égypte, désert, mer, chant, Sinaï) : la dernière image reste par-dessus et s'efface.
-    const key = g.scene === 'song' ? 'song' : g.scene ? 'sea' : exodusgameAct(g);
+    const key = g.scene === 'song' || g.scene === 'torah' ? g.scene : g.scene ? 'sea' : exodusgameAct(g);
     if (exodusgameActKey && key !== exodusgameActKey) {
         const old = document.createElement('canvas');
         old.width = canvas.width;
@@ -805,8 +968,9 @@ function exodusgameDraw() {
         ctx.drawImage(img, hero.x + box.x * k, hero.feet + box.y * k - (hero.pose === 'run2' && g.h === 0 ? 2 : 0), box.w * k, box.h * k);
         ctx.globalAlpha = 1;
     }
-    if (g.scene) exodusgameWater(ctx, g, true);
+    if (g.scene && g.scene !== 'torah') exodusgameWater(ctx, g, true);
     ctx.restore();
+    if (g.scene === 'torah') { exodusgameTablets(ctx, g); exodusgameAnswer(ctx, g); }
     if (g.scene === 'song') exodusgameSongOverlay(ctx);
     if (exodusgameFade) {
         const left = 1 - (exodusgameClock - exodusgameFade.start) / 0.9;
