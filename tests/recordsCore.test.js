@@ -77,3 +77,9 @@ test('le branchement : l\'écran, les scripts, l\'outil et la carte de l\'Explor
     assert.match(read('js/app/home.js'), /ids: \['records'\]/);
     assert.doesNotMatch(read('js/app/records.js') + read('js/recordsCore.js'), /innerHTML/);
 });
+
+test('records : les dix plus longues vies sont toutes là, dans l\'ordre', () => {
+    const R2 = require('../js/recordsCore.js');
+    const ages = R2.tab('people').groups.find(g => g.id === 'age').rows.map(r => parseInt(r.value, 10));
+    assert.deepStrictEqual(ages, [969, 962, 950, 930, 912, 910, 905, 895, 777, 600]);
+});

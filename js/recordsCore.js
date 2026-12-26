@@ -63,8 +63,12 @@
                 row('yered', 'Yéred', '962 ans', '', at('genesis', 5, 20, 'Genèse 5:20')),
                 row('noah', 'Noa\'h', '950 ans', '', at('genesis', 9, 29, 'Genèse 9:29')),
                 row('adam-age', 'Adam', '930 ans', '', at('genesis', 5, 5, 'Genèse 5:5')),
-                row('chem', 'Chem', '600 ans', 'Cent ans à la naissance d\'Arpakhchad, puis cinq cents.', at('genesis', 11, 11, 'Genèse 11:11')),
-                row('yehoyada', 'Yehoyada, le Cohen', '130 ans', 'Dix ans de plus que Moché (120 ans).', at('chroniques', 53, 15, '2 Chroniques 24:15'))
+                row('chet', 'Chet', '912 ans', '', at('genesis', 5, 8, 'Genèse 5:8')),
+                row('kenan', 'Kénan', '910 ans', '', at('genesis', 5, 14, 'Genèse 5:14')),
+                row('enosh', 'Énosh', '905 ans', '', at('genesis', 5, 11, 'Genèse 5:11')),
+                row('mahalalel', 'Mahalalel', '895 ans', '', at('genesis', 5, 17, 'Genèse 5:17')),
+                row('lemekh', 'Lémekh', '777 ans', '', at('genesis', 5, 31, 'Genèse 5:31')),
+                row('chem', 'Chem', '600 ans', 'Cent ans à la naissance d\'Arpakhchad, puis cinq cents.', at('genesis', 11, 11, 'Genèse 11:11'))
             ] },
             { id: 'family', title: 'De très grandes familles', rows: [
                 row('rehavam', 'Ré\'havam', '88 enfants', '28 fils et 60 filles.', at('chroniques', 40, 21, '2 Chroniques 11:21')),
