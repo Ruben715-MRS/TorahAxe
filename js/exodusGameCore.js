@@ -29,7 +29,7 @@
 
     // Les scènes de la mer, dans l'ordre : leave, shore, pray, command, wade, split, cross, climb, song. Celles qui ont une durée passent seules ; les autres
     // attendent un toucher (`advance`). WAIT empêche un doigt qui tapait « Sauter » de les traverser sans les voir ; STEP sépare deux pas dans l'eau.
-    var TIMES = { leave: 3.5, pray: 4, split: 4.5, cross: 6, climb: 3 };
+    var TIMES = { leave: 3.5, pray: 4, split: 4.5, cross: 6, climb: 4 };
     var NEXT = { leave: 'shore', pray: 'command', split: 'cross', cross: 'climb' };
     var WADE_STEPS = 4;
     var WAIT = 0.8, STEP = 0.5, LAST_STEP = 1.4;

@@ -19,13 +19,21 @@ let exodusgameFade = null;        // { canvas, start }
 let exodusgameMountFrom = 0;      // la distance parcourue quand le mont Sinaï commence à approcher
 let exodusgameBeat = 0;           // le moment du dernier coup de tambourin (ou de chant)
 let exodusgameNotes = [];         // les notes de musique qui montent
+let exodusgameEffect = null;      // la plaie qu'on vient d'attraper, à l'image : { id, start }
 const exodusgameImages = {};
 
 const EXODUSGAME_PREFS_KEY = 'torahaxe_exodusgame_prefs_v1';
 const EXODUSGAME_HERO_SCALE = 0.48;
-const EXODUSGAME_SHORE = 96;                              // où commence l'eau
-const EXODUSGAME_LEVELS = [8, 10, 22, 40, 57];            // la hauteur de l'eau avant le premier pas, puis aux chevilles, aux genoux, à la taille, au menton
+// La mer est vue en coupe : une rive, puis le fond qui descend sous une seule surface. L'enfant s'y enfonce pas après pas et en ressort par la pente d'en face.
+const EXODUSGAME_SHORE = 96;                              // où la plage commence à descendre
+const EXODUSGAME_SURFACE = 6;                             // la surface de l'eau, sous la plage
+// Le fond à partir de la plage : sous la surface, il y a 10 (chevilles), 22 (genoux), 40 (taille) puis 57 (menton) à chacun des quatre pas.
+const EXODUSGAME_SLOPE = [[0, 0], [12, 16], [40, 28], [68, 46], [96, 63]];
+const EXODUSGAME_DEPTH = 63;
+const EXODUSGAME_CAM = 40;                                // devant la mer, l'image monte d'autant pour montrer le fond
 const EXODUSGAME_STRIDE = 28;
+const EXODUSGAME_EFFECT = 2.6;                            // secondes que dure l'animation d'une plaie
+const EXODUSGAME_BEASTS = ['lion', 'bear', 'wolf', 'tiger', 'leopard', 'hyena', 'snake', 'elephant'];   // dessins de l'arche (js/arkGameArt.js)
 const EXODUSGAME_SONG = { boy: 'אָשִׁירָה לַה׳ כִּי גָאֹה גָּאָה', girl: 'שִׁירוּ לַה׳ כִּי גָאֹה גָּאָה' };   // Exode 15:1 et 15:21
 
 function openExodusGame(fromScreen) {
@@ -90,8 +98,10 @@ function exodusgameStart() {
     exodusgameMountFrom = 0;
     exodusgameBeat = 0;
     exodusgameNotes = [];
+    exodusgameEffect = null;
     QuizUI.phase('exodusgame', 'play');
     exodusgameImage('chariot', ExodusGameArt.iconSrc('chariot'));
+    EXODUSGAME_BEASTS.concat('frog', 'cow').forEach(id => exodusgameImage('ark_' + id, ArkGameArt.src(id)));
     ExodusGameArt.POSES.forEach(pose => exodusgameImage(exodusgameHero + pose, ExodusGameArt.heroSrc(exodusgameHero, pose)));
     ExodusGameCore.STEPS.forEach(s => exodusgameImage(s.id, ExodusGameArt.iconSrc(s.id)));
     exodusgameNote(t('exodusgame.tap_start'));
@@ -152,6 +162,7 @@ function exodusgameTap(fromScene) {
 function exodusgamePlayNote() {
     exodusgameBeat = exodusgameClock;
     exodusgameNotes.push({ x: 120 + Math.random() * 120, born: exodusgameClock, double: Math.random() < 0.5 });
+    if (exodusgameHero === 'girl' && typeof playTambourineSound === 'function') playTambourineSound();
     if (typeof triggerHaptic === 'function') triggerHaptic('light');
 }
 
@@ -215,7 +226,10 @@ function exodusgameEvent(e) {
         exodusgameTimer = setTimeout(exodusgameFinish, 1600);
     } else if (e.type === 'got') {
         arcadeSound('good');
-        exodusgameNote(g.step === ExodusGameCore.PLAGUES ? t('exodusgame.act_exodus') : t('exodusgame.got', { name: exodusgameName(e.id) }));
+        // Une plaie attrapée : elle s'abat à l'image pendant que la course continue.
+        const n = ExodusGameCore.STEPS.findIndex(step => step.id === e.id);
+        if (n < ExodusGameCore.PLAGUES) exodusgameEffect = { id: e.id, start: exodusgameClock };
+        exodusgameNote(g.step === ExodusGameCore.PLAGUES ? t('exodusgame.act_exodus') : e.id === 'darkness' ? t('exodusgame.note_darkness') : t('exodusgame.got', { name: exodusgameName(e.id) }));
     } else if (e.type === 'wrong') {
         arcadeSound('bad');
         const hint = g.level === 'hard' ? ' ' + t('exodusgame.wrong_hint', { name: exodusgameName(ExodusGameCore.current(g).id) }) : '';
@@ -319,43 +333,119 @@ function exodusgameDesert(ctx, g) {
     });
 }
 
-// La mer vue de la rive, à partir de `from` : son horizon, et des vagues qui avancent.
-function exodusgameOpenSea(ctx, from, top) {
-    const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND;
-    ctx.fillStyle = '#2f7fc4';
-    ctx.fillRect(from, top, W - from, floor - top);
-    ctx.strokeStyle = 'rgba(233,246,255,0.65)';
-    ctx.lineWidth = 2.5;
-    for (let row = 0; row < 4; row++) {
-        const y = top + 8 + row * 17;
-        for (let x = from + ((row * 37 + exodusgameClock * (10 + row * 5)) % 62); x < W; x += 62) ctx.stroke(new Path2D('M' + x + ' ' + y + 'q9-6 18 0'));
+// Le sol des scènes de la mer, de gauche à droite : des points [x, y]. Tout ce qui est plus bas que la surface est sous l'eau.
+function exodusgameBed(g) {
+    const W = ExodusGameCore.W, G = ExodusGameCore.GROUND, deep = G + EXODUSGAME_DEPTH;
+    if (g.scene === 'song') return [[-400, deep], [40, deep], [140, G], [W + 400, G]];
+    if (g.scene === 'climb') {
+        const foot = exodusgameBank(g);
+        return [[-400, deep], [foot, deep], [foot + 100, G], [W + 400, G]];
+    }
+    let shore = EXODUSGAME_SHORE;
+    if (g.scene === 'leave') shore = exodusgameMix(W + 40, EXODUSGAME_SHORE, exodusgameEase(g.t / 3.2));
+    // Pendant la traversée, la plage s'éloigne derrière.
+    if (g.scene === 'cross') shore -= 240 * exodusgameEase(g.t / 1.4);
+    return [[-400, G]].concat(EXODUSGAME_SLOPE.map(p => [shore + p[0], G + p[1]]), [[W + 400, deep]]);
+}
+
+// Le pied de la pente d'en face, qui arrive par la droite.
+function exodusgameBank(g) { return exodusgameMix(ExodusGameCore.W + 10, 40, exodusgameEase(g.t / 2.6)); }
+
+// La hauteur du sol sous `x`.
+function exodusgameFloor(g, x) {
+    if (!g.scene) return ExodusGameCore.GROUND;
+    const bed = exodusgameBed(g);
+    for (let i = 1; i < bed.length; i++) {
+        const a = bed[i - 1], b = bed[i];
+        if (x <= b[0]) return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]);
+    }
+    return bed[bed.length - 1][1];
+}
+
+function exodusgameCam(g) {
+    if (!g.scene) return 0;
+    return g.scene === 'leave' ? EXODUSGAME_CAM * exodusgameEase((g.t - 0.8) / 2.4) : EXODUSGAME_CAM;
+}
+
+function exodusgamePath(ctx, points) {
+    ctx.beginPath();
+    points.forEach((p, i) => { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+}
+
+// Le sable des scènes de la mer, avec ses cailloux qui défilent quand on avance.
+function exodusgameSand(ctx, g) {
+    const bed = exodusgameBed(g), W = ExodusGameCore.W;
+    exodusgamePath(ctx, bed.concat([[W + 400, 420], [-400, 420]]));
+    ctx.fillStyle = '#e9c98a';
+    ctx.fill();
+    exodusgamePath(ctx, bed);
+    ctx.strokeStyle = '#c2934c';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    for (let x = -((g.dist) % 90); x < W + 90; x += 90) {
+        exodusgameDisc(ctx, x + 20, exodusgameFloor(g, x + 20) + 18, 3, '#c2934c');
+        exodusgameDisc(ctx, x + 62, exodusgameFloor(g, x + 62) + 34, 2, '#c2934c');
     }
 }
 
-// La muraille d'eau, de la crête `top` jusqu'au chemin, et à gauche de `until`.
-function exodusgameWall(ctx, g, top, until) {
-    const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND;
+// L'eau, entre la surface et le fond. `front` : la couche transparente, passée devant l'enfant, avec la ligne de la surface.
+function exodusgameWater(ctx, g, front) {
+    const W = ExodusGameCore.W, G = ExodusGameCore.GROUND;
+    let surface = G + EXODUSGAME_SURFACE;
+    // Le vent d'est chasse l'eau : la surface s'enfonce jusqu'à découvrir le fond.
+    if (g.scene === 'split') surface = exodusgameMix(surface, G + EXODUSGAME_DEPTH + 9, exodusgameEase((g.t - 0.4) / 2));
+    if (g.scene === 'cross' || g.scene === 'climb' || surface >= G + EXODUSGAME_DEPTH + 8) return;
+    ctx.save();
+    exodusgamePath(ctx, [[-400, -100]].concat(exodusgameBed(g), [[W + 400, -100]]));
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = front ? 'rgba(47,127,196,0.55)' : '#2f7fc4';
+    ctx.fillRect(-400, surface, W + 800, 200);
+    if (front) {
+        const wave = Math.sin(exodusgameClock * 3) * 2;
+        let line = 'M-40 ' + surface;
+        for (let x = -40; x < W + 40; x += 40) line += 'q10 ' + (-4 - wave) + ' 20 0t20 0';
+        ctx.strokeStyle = '#e9f6ff';
+        ctx.lineWidth = 3;
+        ctx.stroke(new Path2D(line));
+    } else {
+        ctx.strokeStyle = 'rgba(233,246,255,0.45)';
+        ctx.lineWidth = 2;
+        for (let row = 0; row < 2; row++) {
+            for (let x = ((row * 41 + exodusgameClock * (9 + row * 6)) % 78) - 40; x < W + 40; x += 78) ctx.stroke(new Path2D('M' + x + ' ' + (surface + 16 + row * 22) + 'q9-5 18 0'));
+        }
+    }
+    ctx.restore();
+}
+
+// La muraille d'eau de la traversée : de la crête `top` au fond de la mer, entre `from` et `until`.
+function exodusgameWall(ctx, g, top, from, until) {
+    const W = ExodusGameCore.W, G = ExodusGameCore.GROUND, foot = G + EXODUSGAME_DEPTH;
+    const surface = G + EXODUSGAME_SURFACE;
+    const swell = Math.max(0, Math.min(1, (surface - top) / 60));
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, until, floor);
+    ctx.rect(from, -100, Math.max(0, until - from), 500);
     ctx.clip();
-    const crest = 'M0 ' + (top + 12) + 'Q45 ' + (top - 16) + ' 90 ' + (top + 10) + 'T180 ' + (top + 4) + 'T270 ' + (top + 12) + 'T' + W + ' ' + top;
-    exodusgameShape(ctx, crest + 'V' + floor + 'H0Z', '#2f7fc4');
+    const crest = 'M-40 ' + (top + 12 * swell) + 'Q5 ' + (top - 16 * swell) + ' 50 ' + (top + 10 * swell) + 'T140 ' + (top + 4 * swell) + 'T230 ' + (top + 12 * swell) + 'T320 ' + top + 'T' + (W + 60) + ' ' + (top + 8 * swell);
+    exodusgameShape(ctx, crest + 'V' + (foot + 8) + 'H-40Z', '#2f7fc4');
     ctx.strokeStyle = '#e9f6ff';
     ctx.lineWidth = 4;
     ctx.stroke(new Path2D(crest));
-    // La muraille est debout : des coulures claires, des poissons, et l'écume au pied, là où elle s'arrête au bord du chemin sec.
-    exodusgameRepeat(ctx, g.dist, 0.55, 70, () => {
-        ctx.strokeStyle = 'rgba(233,246,255,0.3)';
-        ctx.lineWidth = 3;
-        ctx.stroke(new Path2D('M20 ' + (top + 22) + 'q-6 30 0 55t-2 ' + Math.max(8, floor - top - 80) + 'M52 ' + (top + 34) + 'q5 24 0 44'));
-        [[8, 246, 9], [24, 249, 7], [40, 245, 10], [58, 249, 8]].forEach(c => exodusgameDisc(ctx, c[0], c[1], c[2], '#e9f6ff'));
-    });
-    if (floor - top > 100) exodusgameRepeat(ctx, g.dist, 0.55, 190, () => {
-        exodusgameShape(ctx, 'M40 170q14-12 30 0q-16 12-30 0l-10-8v16Z', '#f0a43a');
-        exodusgameShape(ctx, 'M130 212q10-9 22 0q-12 9-22 0l-8-6v12Z', '#8fd0f5');
-        exodusgameDisc(ctx, 64, 168, 1.8, '#1c1c1c');
-    });
+    // La muraille est debout : des coulures claires, des poissons, et l'écume au pied.
+    if (foot - top > 100) {
+        exodusgameRepeat(ctx, g.dist, 0.55, 70, () => {
+            ctx.strokeStyle = 'rgba(233,246,255,0.3)';
+            ctx.lineWidth = 3;
+            ctx.stroke(new Path2D('M20 ' + (top + 22) + 'q-6 30 0 55t-2 ' + Math.max(8, foot - top - 90) + 'M52 ' + (top + 34) + 'q5 24 0 44'));
+            [[8, -3, 9], [24, 0, 7], [40, -4, 10], [58, 0, 8]].forEach(c => exodusgameDisc(ctx, c[0], foot + c[1], c[2], '#e9f6ff'));
+        });
+        exodusgameRepeat(ctx, g.dist, 0.55, 190, () => {
+            exodusgameShape(ctx, 'M40 ' + (top + 70) + 'q14-12 30 0q-16 12-30 0l-10-8v16Z', '#f0a43a');
+            exodusgameShape(ctx, 'M130 ' + (top + 122) + 'q10-9 22 0q-12 9-22 0l-8-6v12Z', '#8fd0f5');
+            exodusgameDisc(ctx, 64, top + 68, 1.8, '#1c1c1c');
+        });
+    }
     ctx.restore();
 }
 
@@ -385,74 +475,198 @@ function exodusgameCloudPillar(ctx, alpha) {
     ctx.restore();
 }
 
-// Le décor des scènes de la mer (tout sauf le chant), derrière l'enfant.
+// Le décor des scènes de la mer, derrière l'enfant : le ciel, puis, l'image relevée, les Égyptiens, la nuée, les murailles, l'eau et le sable.
 function exodusgameSeaScene(ctx, g) {
-    const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND, scene = g.scene, t = g.t;
+    const W = ExodusGameCore.W, G = ExodusGameCore.GROUND, scene = g.scene, t = g.t;
+    const surface = G + EXODUSGAME_SURFACE, high = G - 142;
     // La nuit du vent d'est : le ciel s'assombrit quand la mer s'ouvre, et s'éclaircit pendant la traversée.
     const night = scene === 'split' ? exodusgameEase(t / 1.5) : scene === 'cross' ? 1 - exodusgameEase(t / 3) : 0;
     ctx.fillStyle = 'rgb(' + Math.round(exodusgameMix(191, 74, night)) + ',' + Math.round(exodusgameMix(224, 90, night)) + ',' + Math.round(exodusgameMix(245, 134, night)) + ')';
-    ctx.fillRect(0, 0, W, floor);
-    if (night < 0.5) exodusgameDisc(ctx, 310, 70, 20, '#ffd25a');
+    ctx.fillRect(0, 0, W, ExodusGameCore.H);
+    if (scene === 'song') exodusgameDisc(ctx, 318, 110, 20, '#ffd25a');
+    else if (night < 0.5) exodusgameDisc(ctx, 310, 70, 20, '#ffd25a');
     else exodusgameDisc(ctx, 310, 70, 16, '#f4f1de');
-    const before = scene === 'leave' || scene === 'shore' || scene === 'pray' || scene === 'command' || scene === 'wade';
-    if (before) {
-        // La mer arrive par la droite pendant qu'on court vers elle.
-        const shore = scene === 'leave' ? exodusgameMix(W + 30, EXODUSGAME_SHORE, exodusgameEase(t / 3.2)) : EXODUSGAME_SHORE;
-        if (scene === 'leave') exodusgameDesert(ctx, g);
-        exodusgameOpenSea(ctx, shore, 186);
+    ctx.translate(0, -exodusgameCam(g));
+    if (scene === 'leave') {
+        // Le désert s'arrête où la mer commence.
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, exodusgameBed(g)[1][0], G);
+        ctx.clip();
+        exodusgameDesert(ctx, g);
+        ctx.restore();
+    }
+    if (scene === 'leave' || scene === 'shore' || scene === 'pray' || scene === 'command' || scene === 'wade') {
         const seen = scene === 'leave' ? exodusgameEase((t - 1.8) / 1.5) : 1;
         if (seen > 0) exodusgameEgyptians(ctx, seen, scene === 'shore' ? exodusgameEase(t / 6) * 8 : scene === 'leave' ? 0 : 8);
         if (scene === 'command') exodusgameCloudPillar(ctx, exodusgameEase(t));
         if (scene === 'wade') exodusgameCloudPillar(ctx, 1);
     } else if (scene === 'split') {
         const open = exodusgameEase((t - 0.4) / 2.6);
-        exodusgameOpenSea(ctx, exodusgameMix(EXODUSGAME_SHORE, 0, open), 186);
         exodusgameEgyptians(ctx, 1 - open, 8);
-        if (open > 0) exodusgameWall(ctx, g, exodusgameMix(186, 108, open), W);
+        // L'eau se dresse : la muraille monte de la surface pendant que le fond se découvre.
+        if (open > 0) exodusgameWall(ctx, g, exodusgameMix(surface, high, open), EXODUSGAME_SHORE - 6, W);
         exodusgameCloudPillar(ctx, 1 - exodusgameEase((t - 3) / 1.5));
+    } else if (scene === 'cross') {
+        exodusgameWall(ctx, g, high, EXODUSGAME_SHORE - 6 - 240 * exodusgameEase(t / 1.4), W);
+    } else if (scene === 'climb') {
+        // Une fois l'enfant sur l'autre rive, la mer se referme derrière et redevient plate.
+        exodusgameWall(ctx, g, exodusgameMix(high, surface, exodusgameEase((t - 2.4) / 1.4)), -40, exodusgameBank(g) + 90);
+    }
+    exodusgameWater(ctx, g, false);
+    exodusgameSand(ctx, g);
+    if (scene === 'split') {
         // Le vent d'est souffle de droite à gauche.
         ctx.strokeStyle = 'rgba(255,255,255,0.7)';
         ctx.lineWidth = 2.5;
         for (let k = 0; k < 7; k++) {
-            const x = W - ((exodusgameClock * 210 + k * 83) % (W + 80)), y = 40 + k * 27;
+            const x = W - ((exodusgameClock * 210 + k * 83) % (W + 80)), y = 80 + k * 24;
             ctx.stroke(new Path2D('M' + x + ' ' + y + 'q22-8 44 0t26-2'));
         }
-    } else {
-        // Traversée, puis montée sur l'autre rive : la muraille reste derrière.
-        const slope = scene === 'climb' ? exodusgameMix(W, -20, exodusgameEase(t / 2.7)) : W;
-        exodusgameWall(ctx, g, 108, scene === 'climb' ? slope + 80 : W);
     }
 }
 
-// La hauteur du sol sous `x` : la rive qui remonte, pendant la montée.
-function exodusgameFloor(g, x) {
-    const floor = ExodusGameCore.GROUND;
-    if (g.scene !== 'climb') return floor;
-    const slope = exodusgameMix(ExodusGameCore.W, -20, exodusgameEase(g.t / 2.7));
-    return floor - 34 * Math.max(0, Math.min(1, (x - slope) / 95));
+// L'Égypte reste à l'image le temps que la dixième plaie soit passée.
+function exodusgameAct(g) {
+    if (g.step < ExodusGameCore.PLAGUES || (exodusgameEffect && exodusgameEffect.id === 'firstborn')) return 'egypt';
+    return g.step < 12 ? 'desert' : 'sinai';
+}
+
+// Un nombre « au hasard » mais toujours le même pour `k` : les grenouilles ne sautent pas de place d'une image à l'autre.
+function exodusgameRandom(k) {
+    const v = Math.sin(k * 12.9898 + 4.1) * 43758.5453;
+    return v - Math.floor(v);
+}
+
+function exodusgamePicture(ctx, key, x, y, w, h, angle, flip) {
+    const img = exodusgameImages[key];
+    if (!img || !img.complete) return;
+    ctx.save();
+    ctx.translate(x, y);
+    if (angle) ctx.rotate(angle);
+    if (flip) ctx.scale(-1, 1);
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    ctx.restore();
+}
+
+// L'animation de la plaie, sur le décor et derrière les médaillons et l'enfant.
+function exodusgamePlague(ctx, g) {
+    if (!exodusgameEffect || g.scene) return;
+    const age = exodusgameClock - exodusgameEffect.start;
+    if (age >= EXODUSGAME_EFFECT) { exodusgameEffect = null; return; }
+    const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND, id = exodusgameEffect.id, R = exodusgameRandom;
+    const fade = Math.min(1, age / 0.25, (EXODUSGAME_EFFECT - age) / 0.5);
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, fade);
+    if (id === 'blood') {
+        // Le Nil coule au pied des pyramides et devient rouge ; des gouttes montent.
+        const red = exodusgameEase((age - 0.2) / 0.9);
+        const color = 'rgb(' + Math.round(exodusgameMix(47, 178, red)) + ',' + Math.round(exodusgameMix(127, 40, red)) + ',' + Math.round(exodusgameMix(196, 34, red)) + ')';
+        let river = 'M0 222';
+        for (let x = 0; x < W; x += 40) river += 'q10 -6 20 0t20 0';
+        exodusgameShape(ctx, river + 'V250H0Z', color);
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 2;
+        for (let k = 0; k < 12; k++) ctx.stroke(new Path2D('M' + ((k * 67 + age * 70) % (W + 40) - 20) + ' ' + (232 + (k % 3) * 6) + 'q7-4 14 0'));
+        for (let k = 0; k < 22; k++) {
+            const x = R(k) * W, y = 214 - ((age * 60 + R(k + 40) * 150) % 170);
+            exodusgameShape(ctx, 'M' + x + ' ' + (y - 9) + 'q7 10 6 13a6 6 0 0 1-12 0q-1-3 6-13Z', 'rgba(192,57,43,' + red * 0.9 + ')');
+        }
+    } else if (id === 'frogs') {
+        for (let k = 0; k < 34; k++) {
+            const x = ((R(k) * (W + 120) - age * (30 + R(k + 7) * 60)) % (W + 120) + W + 120) % (W + 120) - 60;
+            const hop = Math.abs(Math.sin(age * (4 + R(k + 3) * 3) + R(k + 5) * 6)) * (14 + R(k + 9) * 70);
+            const size = 18 + R(k + 2) * 14;
+            exodusgamePicture(ctx, 'ark_frog', x, floor - size / 2 + 6 - hop + R(k + 4) * 22, size, size * 0.88, 0, k % 2 === 0);
+        }
+    } else if (id === 'lice') {
+        // La poussière du sol devient vermine (Exode 8:13) : elle monte et grouille partout.
+        const rise = exodusgameEase(age / 1.3);
+        ctx.strokeStyle = '#3a2a20';
+        ctx.lineWidth = 1;
+        for (let k = 0; k < 150; k++) {
+            const x = R(k) * W + Math.sin(age * 9 + k) * 4, y = floor + 6 - rise * R(k + 11) * 190 + Math.cos(age * 11 + k) * 3;
+            ctx.stroke(new Path2D('M' + (x - 4) + ' ' + (y - 3) + 'l8 6M' + (x + 4) + ' ' + (y - 3) + 'l-8 6M' + (x - 5) + ' ' + y + 'h10'));
+            exodusgameDisc(ctx, x, y, 2.4, '#7a4a28');
+        }
+    } else if (id === 'beasts') {
+        // Deux rangées de bêtes traversent le pays.
+        for (let k = 0; k < 14; k++) {
+            const back = k % 2 === 1, size = back ? 34 : 52;
+            const x = W + 30 + k * 40 - age * (back ? 250 : 300);
+            const y = (back ? 190 : floor - 20) - Math.abs(Math.sin(age * 10 + k)) * 7;
+            exodusgamePicture(ctx, 'ark_' + EXODUSGAME_BEASTS[k % EXODUSGAME_BEASTS.length], x, y, size, size * 0.88, 0, true);
+        }
+    } else if (id === 'pestilence') {
+        // Le bétail tombe malade et se couche ; un air verdâtre passe.
+        const down = exodusgameEase((age - 0.4) / 1);
+        for (let k = 0; k < 14; k++) {
+            exodusgameDisc(ctx, ((k * 53 + age * 45) % (W + 60)) - 30, 190 + Math.sin(age * 2 + k) * 14 + (k % 3) * 14, 13 + (k % 4) * 4, 'rgba(140,170,70,0.3)');
+        }
+        for (let k = 0; k < 6; k++) exodusgamePicture(ctx, 'ark_cow', 40 + k * 62, floor - 22 + down * 10 - (k % 2) * 8, 54, 47, down * (k % 2 ? 0.55 : -0.55), k % 2 === 0);
+    } else if (id === 'boils') {
+        // La suie lancée vers le ciel retombe en poussière, et les boutons apparaissent (Exode 9:8-10).
+        for (let k = 0; k < 90; k++) {
+            const t = Math.max(0, age - R(k + 2) * 0.4);
+            const x = 70 + (R(k) - 0.2) * 320 * t, y = 210 - (150 + R(k + 8) * 120) * t + 110 * t * t;
+            if (y < floor) exodusgameDisc(ctx, x, y, 2 + R(k + 5) * 4, 'rgba(70,60,60,0.75)');
+        }
+        for (let k = 0; k < 40; k++) {
+            const born = 0.8 + R(k + 20) * 0.9;
+            if (age < born) continue;
+            const x = R(k + 30) * W, y = 80 + R(k + 31) * 160, r = 3 + R(k + 32) * 4 + Math.sin((age - born) * 8) * 1;
+            exodusgameDisc(ctx, x, y, r + 2, 'rgba(242,196,154,0.95)');
+            exodusgameDisc(ctx, x, y, r * 0.65, '#d9443a');
+        }
+    } else if (id === 'hail') {
+        ctx.fillStyle = 'rgba(70,90,120,0.4)';
+        ctx.fillRect(0, 0, W, floor);
+        // Des grêlons, certains avec du feu au cœur (Exode 9:24).
+        for (let k = 0; k < 80; k++) {
+            const y = ((age * (260 + R(k + 3) * 160) + R(k + 1) * 300) % 300) - 20, x = (R(k) * (W + 90) - y * 0.3) % W;
+            const r = 3 + R(k + 2) * 4;
+            if (y > floor) continue;
+            exodusgameDisc(ctx, x, y, r + 1.5, '#6f8cb4');
+            exodusgameDisc(ctx, x, y, r, '#ffffff');
+            if (k % 4 === 0) exodusgameDisc(ctx, x, y, r * 0.55, '#f5861f');
+        }
+        if (age < 0.18 || (age > 1.1 && age < 1.24)) { ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fillRect(0, 0, W, floor); }
+    } else if (id === 'locusts') {
+        ctx.fillStyle = 'rgba(70,90,30,0.25)';
+        ctx.fillRect(0, 0, W, floor);
+        for (let k = 0; k < 90; k++) {
+            const x = W + R(k) * 330 - age * (230 + R(k + 6) * 130), y = 24 + R(k + 1) * 220 + Math.sin(age * 12 + k) * 5;
+            const size = 18 + R(k + 2) * 14;
+            exodusgamePicture(ctx, 'locusts', x, y, size, size, Math.sin(age * 8 + k) * 0.15, true);
+        }
+    } else if (id === 'darkness') {
+        // Les ténèbres sur l'Égypte, mais de la lumière autour des enfants d'Israël (Exode 10:23).
+        const light = ctx.createRadialGradient(ExodusGameCore.HERO_X, floor - 45, 46, ExodusGameCore.HERO_X, floor - 45, 128);
+        light.addColorStop(0, 'rgba(255,226,150,0.18)');
+        light.addColorStop(0.45, 'rgba(10,12,30,0.55)');
+        light.addColorStop(1, 'rgba(6,8,22,0.96)');
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, W, ExodusGameCore.H);
+    } else {
+        // La dernière nuit : la porte marquée protège la maison (Exode 12:13).
+        ctx.fillStyle = 'rgba(18,24,58,0.72)';
+        ctx.fillRect(0, 0, W, floor);
+        for (let k = 0; k < 40; k++) exodusgameDisc(ctx, R(k) * W, R(k + 1) * 150, 1 + Math.abs(Math.sin(age * 4 + k)) * 1.4, '#fff7d0');
+        exodusgameDisc(ctx, 312, 52, 18, '#f4f1de');
+        const glow = ctx.createRadialGradient(224, 190, 10, 224, 190, 110);
+        glow.addColorStop(0, 'rgba(255,220,130,0.85)');
+        glow.addColorStop(1, 'rgba(255,220,130,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(110, 76, 228, 228);
+        exodusgamePicture(ctx, 'firstborn', 224, floor - 55, 136, 136, 0, false);
+    }
+    ctx.restore();
 }
 
 function exodusgameScene(ctx, g) {
     const W = ExodusGameCore.W, floor = ExodusGameCore.GROUND;
-    if (g.scene === 'song') {
-        // L'autre rive : la mer s'est refermée, au loin.
-        ctx.fillStyle = '#bfe0f5';
-        ctx.fillRect(0, 0, W, floor);
-        exodusgameDisc(ctx, 318, 120, 20, '#ffd25a');
-        exodusgameOpenSea(ctx, 0, 176);
-        exodusgameGround(ctx, g, '#e9c98a');
-        return;
-    }
-    if (g.scene) {
-        exodusgameSeaScene(ctx, g);
-        exodusgameGround(ctx, g, '#e9c98a');
-        if (g.scene === 'climb') {
-            const slope = exodusgameMix(W, -20, exodusgameEase(g.t / 2.7));
-            exodusgameShape(ctx, 'M' + slope + ' ' + floor + 'L' + (slope + 95) + ' ' + (floor - 34) + 'H' + (W + 120) + 'V' + floor + 'Z', '#d9ae66');
-        }
-        return;
-    }
-    const act = g.step < ExodusGameCore.PLAGUES ? 'egypt' : g.step < 12 ? 'desert' : 'sinai';
+    if (g.scene) { exodusgameSeaScene(ctx, g); return; }
+    const act = exodusgameAct(g);
     ctx.fillStyle = act === 'sinai' ? '#f7cf9a' : '#bfe0f5';
     ctx.fillRect(0, 0, W, floor);
     if (act !== 'sinai') exodusgameDisc(ctx, 310, 70, 20, '#ffd25a');
@@ -492,31 +706,14 @@ function exodusgameHeroNow(g) {
     else if (scene === 'wade') { x += EXODUSGAME_STRIDE * (g.wade - 1 + exodusgameEase(g.t / 0.4)); pose = g.wade % 2 ? 'run1' : 'run2'; }
     else if (scene === 'split') { x = far; pose = g.t > 1.5 ? 'front' : 'worried'; }
     else if (scene === 'cross') x = exodusgameMix(far, x, exodusgameEase(g.t / 1.4));
-    else if (scene === 'song') { x = ExodusGameCore.W / 2; pose = 'sing'; }
+    else if (scene === 'climb') { x = exodusgameMix(x, 220, exodusgameEase((g.t - 1.6) / 2)); if (g.t > 3.6) pose = 'front'; }
+    else if (scene === 'song') { x = 220; pose = 'sing'; }
     else if (exodusgameState === 'ready' || g.won) pose = 'front';
     else if (g.h > 0) pose = 'run1';
     let feet = exodusgameFloor(g, x) - g.h;
     // Il danse en chantant : un petit rebond, plus haut après un toucher.
     if (scene === 'song') feet -= Math.abs(Math.sin(exodusgameClock * 4)) * 5 + Math.max(0, 0.3 - (exodusgameClock - exodusgameBeat)) * 40;
     return { x: x, pose: pose, feet: feet };
-}
-
-// L'eau devant l'enfant : elle monte à chaque pas, puis se retire quand la mer s'ouvre.
-function exodusgameFrontWater(ctx, g) {
-    const W = ExodusGameCore.W, H = ExodusGameCore.H, floor = ExodusGameCore.GROUND, L = EXODUSGAME_LEVELS;
-    let level = 0, shore = EXODUSGAME_SHORE;
-    if (g.scene === 'leave') { level = L[0]; shore = exodusgameMix(W + 30, EXODUSGAME_SHORE, exodusgameEase(g.t / 3.2)); }
-    else if (g.scene === 'shore' || g.scene === 'pray' || g.scene === 'command') level = L[0];
-    else if (g.scene === 'wade') level = exodusgameMix(L[g.wade - 1], L[g.wade], exodusgameEase(g.t / 0.4));
-    else if (g.scene === 'split') level = L[L.length - 1] * (1 - exodusgameEase((g.t - 0.4) / 2));
-    if (level <= 0.5 || shore >= W) return;
-    const top = floor - level, wave = Math.sin(exodusgameClock * 3) * 2;
-    let crest = 'M' + shore + ' ' + floor + 'Q' + (shore + 6) + ' ' + top + ' ' + (shore + 22) + ' ' + top;
-    for (let x = shore + 22; x < W; x += 40) crest += 'q10 ' + (-4 - wave) + ' 20 0t20 0';
-    exodusgameShape(ctx, crest + 'V' + H + 'H' + (shore + 12) + 'Z', 'rgba(47,127,196,0.74)');
-    ctx.strokeStyle = '#e9f6ff';
-    ctx.lineWidth = 3;
-    ctx.stroke(new Path2D(crest));
 }
 
 // Le chant : le verset en haut, et les notes qui montent.
@@ -553,7 +750,7 @@ function exodusgameDraw() {
     if (!g || !canvas.width) return;
     const ctx = canvas.getContext('2d');
     // Le décor change (Égypte, désert, mer, chant, Sinaï) : la dernière image reste par-dessus et s'efface.
-    const key = g.scene === 'song' ? 'song' : g.scene ? 'sea' : g.step < ExodusGameCore.PLAGUES ? 'egypt' : g.step < 12 ? 'desert' : 'sinai';
+    const key = g.scene === 'song' ? 'song' : g.scene ? 'sea' : exodusgameAct(g);
     if (exodusgameActKey && key !== exodusgameActKey) {
         const old = document.createElement('canvas');
         old.width = canvas.width;
@@ -563,8 +760,10 @@ function exodusgameDraw() {
     }
     exodusgameActKey = key;
     ctx.setTransform(canvas.width / ExodusGameCore.W, 0, 0, canvas.width / ExodusGameCore.W, 0, 0);
+    ctx.save();
     exodusgameScene(ctx, g);
     const floor = ExodusGameCore.GROUND;
+    exodusgamePlague(ctx, g);
     g.objects.forEach(o => {
         if (o.kind === 'rock') {
             exodusgameShape(ctx, 'M' + (o.x - 18) + ' ' + floor + 'q3-24 18-22q17-4 19 22Z', '#8b765c');
@@ -592,20 +791,22 @@ function exodusgameDraw() {
     // L'enfant : debout avant le départ, deux pas qui alternent en courant, et une attitude pour chaque scène de la mer.
     const hero = exodusgameHeroNow(g);
     const img = exodusgameImages[exodusgameHero + hero.pose];
-    if (g.scene !== 'wade' && g.scene !== 'split') {
+    // Une ombre au sec seulement.
+    if (!g.scene || exodusgameFloor(g, hero.x) <= floor + 2) {
         ctx.fillStyle = 'rgba(0,0,0,0.14)';
         ctx.beginPath();
         ctx.ellipse(hero.x, exodusgameFloor(g, hero.x) + 2, (g.scene === 'song' ? 42 : 28) - Math.min(12, g.h / 8), 5, 0, 0, Math.PI * 2);
         ctx.fill();
     }
     if (img && img.complete) {
-        const box = ExodusGameArt.BOX, k = g.scene === 'song' ? 0.68 : EXODUSGAME_HERO_SCALE;
+        const box = ExodusGameArt.BOX, k = g.scene === 'song' ? 0.64 : EXODUSGAME_HERO_SCALE;
         // Après un choc, il clignote.
         ctx.globalAlpha = g.safe > 0 && !g.scene && Math.floor(g.safe * 10) % 2 === 0 ? 0.45 : 1;
         ctx.drawImage(img, hero.x + box.x * k, hero.feet + box.y * k - (hero.pose === 'run2' && g.h === 0 ? 2 : 0), box.w * k, box.h * k);
         ctx.globalAlpha = 1;
     }
-    if (g.scene && g.scene !== 'song') exodusgameFrontWater(ctx, g);
+    if (g.scene) exodusgameWater(ctx, g, true);
+    ctx.restore();
     if (g.scene === 'song') exodusgameSongOverlay(ctx);
     if (exodusgameFade) {
         const left = 1 - (exodusgameClock - exodusgameFade.start) / 0.9;

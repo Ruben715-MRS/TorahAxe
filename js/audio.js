@@ -86,6 +86,33 @@ function playNote(ctx, freq, startTime, duration, opts = {}) {
     osc.stop(startTime + duration + 0.04);
 }
 
+// Un coup de tambourin (« Sortie d'Égypte ») : la peau qui résonne, puis les cymbalettes qui frémissent.
+function playTambourineSound() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+        const now = ctx.currentTime + 0.01;
+        playNote(ctx, 190, now, 0.16, { type: 'sine', glideTo: 95, volume: 0.22, attack: 0.004 });
+        // Les cymbalettes : du bruit aigu en trois petites secousses, et des tintements métalliques.
+        const high = ctx.createBiquadFilter();
+        high.type = 'highpass';
+        high.frequency.value = 6500;
+        high.connect(ctx.destination);
+        [[0, 0.5], [0.055, 0.3], [0.11, 0.2]].forEach(([at, volume]) => {
+            const noise = ctx.createBufferSource();
+            noise.buffer = getNoiseBuffer(ctx);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(volume, now + at);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + at + 0.11);
+            noise.connect(gain);
+            gain.connect(high);
+            noise.start(now + at);
+            noise.stop(now + at + 0.13);
+        });
+        [5274, 6272, 7459].forEach((freq, i) => playNote(ctx, freq, now + i * 0.012, 0.22, { type: 'triangle', volume: 0.03, attack: 0.002 }));
+    } catch (e) {}
+}
+
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.
 function playCoinSound() {
     const ctx = getAudioCtx();

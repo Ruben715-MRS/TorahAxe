@@ -7613,6 +7613,7 @@ window.TORAHAXE_UI = {
     "goal_cross": "Cross on dry land",
     "goal_climb": "On the other shore",
     "goal_song": "Az Yashir!",
+    "note_darkness": "Darkness! But the children of Israel had light.",
     "note_leave": "You leave Egypt with your matzot.",
     "note_shore": "The sea ahead, the Egyptians behind. You are afraid… What can you do?",
     "note_pray": "“The children of Israel cried out to Hashem.” (Exodus 14:10)",
