@@ -4,6 +4,17 @@
       "idiom": "universal",
       "filename": "splash-landscape-fr.jpg",
       "scale": "1x"
+    },
+    {
+      "idiom": "universal",
+      "filename": "splash-landscape-fr-dark.jpg",
+      "scale": "1x",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
     }
   ],
   "info": {

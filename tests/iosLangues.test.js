@@ -91,7 +91,8 @@ test('écran de lancement d\'iOS en largeur (iPad couché) : son image, dans la 
     assert.ok(read('ios/App/App/LaunchScreenFr.storyboard').includes('image="SplashLandscapeFr"'));
     const images = JSON.parse(read(x + 'SplashLandscape.imageset/Contents.json')).images;
     const file = (locale, dark) => images.find(i => i.locale === locale && !!i.appearances === dark).filename;
-    ['en', 'fr', undefined].forEach(l => assert.ok(fs.existsSync(path.join(ROOT, x + 'SplashLandscape.imageset/' + file(l, false))), String(l)));
+    ['en', 'fr', undefined].forEach(l => [false, true].forEach(d => assert.ok(fs.existsSync(path.join(ROOT, x + 'SplashLandscape.imageset/' + file(l, d))), l + ' ' + d)));
+    assert.ok(bytes('SplashLandscape.imageset/splash-landscape-fr-dark.jpg').equals(bytes('SplashLandscapeFr.imageset/splash-landscape-fr-dark.jpg')));
     // En mode sombre aussi : une entrée « sombre » vide faisait réapparaître l'image d'iPhone, zoomée.
     ['SplashLandscape', 'SplashLandscapeFr'].forEach(n => JSON.parse(read(x + n + '.imageset/Contents.json')).images
         .forEach(i => { if (i.appearances) assert.ok(/\.jpg$/.test(i.filename), n + ' ' + i.filename); }));
