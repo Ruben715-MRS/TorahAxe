@@ -97,3 +97,19 @@ test('muraille : « Tout » tire douze éléments, gardés dans leur ordre', (
         }
     });
 });
+
+test('muraille : d’Adam à Abraham, vingt générations', () => {
+    const list = K.listFor('generations', data, 'abraham').items;
+    assert.deepStrictEqual([list.length, list[0].label, list[9].label, list[19].label], [20, 'Adam', 'Noé', 'Abraham']);
+});
+
+test('muraille : les étapes du désert, celles de la carte', () => {
+    const desert = require('../js/biblicalMapsCore.js').mapById('desert');
+    const get = part => K.listFor('desert', { desert }, part, seeded()).items;
+    assert.deepStrictEqual([get('first').length, get('first')[0].label], [14, 'Ramsès']);
+    assert.deepStrictEqual([get('last').length, get('last')[7].label], [8, 'Plaines de Moab']);
+    assert.strictEqual(get('all').length, K.SAMPLE);
+    const places = get('all').map(x => Number(x.id.slice(2)));
+    assert.ok(places.every((n, i) => !i || n > places[i - 1]));
+    assert.strictEqual(desert.sections.reduce((n, s) => n + s.items.length, 0), 42);
+});

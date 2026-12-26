@@ -1,14 +1,15 @@
 // =========================================================================
 // === TORAHAXE — « LA MURAILLE » : LES RÈGLES DU JEU D'ADRESSE (pur, sans DOM, testé) ===
 // =========================================================================
-// Une muraille à bâtir, pierre après pierre, dans l'ordre d'une liste : les fils de Jacob, les générations d'Adam à Noé, les parachiot, les livres du Tanakh.
+// Une muraille à bâtir, pierre après pierre, dans l'ordre d'une liste : les fils de Jacob, les générations d'Adam à Noé, les parachiot, les livres du Tanakh,
+// les étapes du désert.
 // Pour chaque pierre : on choisit son nom parmi trois (sans limite de temps), puis on la lâche pendant qu'elle va et vient. Ce qui dépasse de la pierre du
 // dessous est coupé ; bien posée, elle reste entière (et regagne un peu de largeur). Une mauvaise réponse ou une pierre tombée à côté coûte une vie.
 // Les largeurs et les positions sont des fractions de la largeur de la zone de jeu (0 à 1).
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./orderGameCore.js'));
-    else root.WallGameCore = factory(root.QuizCore, root.OrderGameCore);
-}(typeof self !== 'undefined' ? self : this, function (Quiz, Order) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./orderGameCore.js'), require('./genealogyCore.js'));
+    else root.WallGameCore = factory(root.QuizCore, root.OrderGameCore, root.GenealogyCore);
+}(typeof self !== 'undefined' ? self : this, function (Quiz, Order, Genealogy) {
     'use strict';
 
     var LIVES = 3;
@@ -18,18 +19,40 @@
     var MIN = 0.26;              // en dessous, le nom ne se lirait plus
     var PERFECT = 0.025;         // écart toléré pour « parfaitement posée »
     var MISS = 0.05;             // recouvrement en dessous duquel la pierre tombe
-    var LISTS = ['fils', 'generations', 'parachiot', 'tanakh'];
+    var LISTS = ['fils', 'generations', 'parachiot', 'tanakh', 'desert'];
     var SAMPLE = 12;             // nombre d'éléments tirés au hasard avec « Tout »
 
+    // Les vingt générations d'Adam à Abraham : la lignée paternelle de l'arbre généalogique.
+    function toAbraham() {
+        var out = [];
+        for (var p = Genealogy.byId('abraham'); p; p = p.father && Genealogy.byId(p.father)) out.unshift({ id: 'g:' + p.id, label: p.fr, he: p.he });
+        return out;
+    }
+
+    // Les étapes du désert (Nombres 33), telles que la carte les énumère (js/biblicalMapsCore.js) : `part` 'first' (la première année, 1 à 14),
+    // 'last' (les huit dernières, la quarantième année) ou 'all' (les quarante-deux).
+    function stages(map, part) {
+        var sections = (map && map.sections) || [];
+        var chosen = part === 'all' ? sections : sections.slice(part === 'last' ? -1 : 0).slice(0, 1);
+        var out = [];
+        chosen.forEach(function (s) {
+            s.items.forEach(function (x) { var m = /^(\d+)\.\s*(.*)$/.exec(x.t); if (m) out.push({ id: 'd:' + m[1], label: m[2].replace(/^Sur les rives/, 'Rives'), he: x.he }); });   // un nom plus court tient dans une pierre
+        });
+        return out;
+    }
+
     // La liste à bâtir, tirée de celles de « Le bon ordre ». `data` : { parashot (data/torah/parashot.json), tanakh (data/tanakh/index.json) }.
-    // `part` : pour les parachiot, un livre (1 à 5) ou 'all' ; pour le Tanakh, 'nevi', 'ketouvim' ou 'all'. Avec 'all', douze éléments tirés au hasard,
+    // `data.desert` : la carte « desert » de js/biblicalMapsCore.js. `part` : pour les générations, 'noe' ou 'abraham' ; pour le désert, 'first', 'last' ou 'all' ;
+    // pour les parachiot, un livre (1 à 5) ou 'all' ; pour le Tanakh, 'nevi', 'ketouvim' ou 'all'. Avec 'all', douze éléments tirés au hasard,
     // rendus dans leur ordre : `sampled` le dit, car « celle qui vient après » n'est alors pas la suivante immédiate.
     function listFor(list, data, part, rng) {
         var d = data || {}, empty = { sedarim: [] };
         var all = Order.categories({ parashot: d.parashot || { parashot: [] }, tanakh: d.tanakh || { books: [] }, michna: empty, talmud: empty });
         var id = list === 'parachiot' ? 'parachiot_livre' : LISTS.indexOf(list) >= 0 ? list : 'fils';
         var category = all.filter(function (c) { return c.id === id; })[0];
-        var items = category.items, sampled = false;
+        var items = category ? category.items : [], sampled = false;   // le désert n'est pas une liste de « Le bon ordre »
+        if (list === 'generations' && part === 'abraham') items = toAbraham();
+        if (list === 'desert') items = stages(d.desert, part);
         if (list === 'parachiot' && part !== 'all') items = category.parts[(part || 1) - 1];
         if (list === 'tanakh') {
             var group = part === 'ketouvim' || part === 'all' ? part : 'nevi';
@@ -38,7 +61,7 @@
                 items = items.filter(function (x) { return ids.indexOf(x.id) >= 0; });
             }
         }
-        if (part === 'all' && (list === 'parachiot' || list === 'tanakh')) {
+        if (part === 'all' && (list === 'parachiot' || list === 'tanakh' || list === 'desert')) {
             var keep = Quiz.shuffle(items, rng).slice(0, SAMPLE);
             items = items.filter(function (x) { return keep.indexOf(x) >= 0; });
             sampled = true;

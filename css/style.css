@@ -21520,8 +21520,9 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .wallgame-note { min-height: 20px; margin: 2px 0 6px; text-align: center; font-size: 14px; color: var(--muted-text); }
 .wallgame-arena { position: relative; height: min(48vh, 420px); overflow: hidden; border: 2px solid var(--border-soft); border-radius: 14px; background: var(--surface); touch-action: none; user-select: none; -webkit-user-select: none; }
 .wallgame-wall { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-.wallgame-stone { position: absolute; height: 34px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #8a7345; border-radius: 6px; background: #d9bf82; color: #001a4b; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.wallgame-stone { position: absolute; height: 34px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #8a7345; border-radius: 6px; background: #d9bf82; color: #001a4b; font-size: 13px; font-weight: 700; line-height: 1.1; text-align: center; }
 .wallgame-stone:nth-child(even) { background: #e6d09a; }
+.wallgame-stone.is-long { font-size: 11px; }
 .wallgame-stone.is-moving { background: #fff3c4; border: 2px solid #d4a017; }
 .wallgame-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .wallgame-choices.hidden { display: none; }
@@ -21536,5 +21537,3 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .wallgame-recap b { text-align: center; }
 .wallgame-recap li.is-right b { color: var(--progress-green); }
 .wallgame-recap li.is-wrong b { color: var(--danger-red-text); }
-/* Quatre listes : deux par rangée, pour que chaque nom tienne sur une ligne. */
-#wallgame-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

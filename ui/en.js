@@ -7513,6 +7513,17 @@ window.TORAHAXE_UI = {
    "found": "{found} correct answers out of {total}: {score} points."
   },
   "wallgame": {
+    "section_desert": "Desert",
+    "gen_noe": "To Noah",
+    "gen_abraham": "To Abraham",
+    "desert_first": "1st year",
+    "desert_last": "40th year",
+    "desert_all": "All",
+    "desert_note": "The forty-two stages, in the order of Numbers 33.",
+    "first_desert": "Which stage comes first?",
+    "next_desert": "Which stage comes after {name}?",
+    "first_sample_desert": "Which of these stages comes first?",
+    "next_sample_desert": "Which one comes next, after {name}?",
     "section_tanakh": "Tanakh",
     "book_all": "All",
     "part_nevi": "Prophets",

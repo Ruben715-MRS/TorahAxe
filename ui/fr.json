@@ -8385,6 +8385,17 @@
     "row_none": "Rien à revoir aujourd'hui"
   },
   "wallgame": {
+    "section_desert": "Désert",
+    "gen_noe": "Jusqu'à Noé",
+    "gen_abraham": "Jusqu'à Abraham",
+    "desert_first": "1ʳᵉ année",
+    "desert_last": "40ᵉ année",
+    "desert_all": "Tout",
+    "desert_note": "Les quarante-deux étapes, dans l'ordre de Nombres 33.",
+    "first_desert": "Quelle étape vient en premier ?",
+    "next_desert": "Quelle étape vient après {name} ?",
+    "first_sample_desert": "Laquelle de ces étapes vient en premier ?",
+    "next_sample_desert": "Laquelle vient ensuite, après {name} ?",
     "section_tanakh": "Tanakh",
     "book_all": "Tout",
     "part_nevi": "Prophètes",
