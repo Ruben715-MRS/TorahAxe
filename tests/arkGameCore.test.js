@@ -14,6 +14,12 @@ test('arche : chaque animal a son dessin, son nom et sa raison', () => {
     });
 });
 
+test('arche : une centaine d\'animaux, purs et impurs, sans doublon', () => {
+    assert.ok(K.ANIMALS.length >= 100);
+    assert.strictEqual(new Set(K.ANIMALS.map(a => a.id)).size, K.ANIMALS.length);
+    assert.ok(K.ANIMALS.filter(a => a.pure).length >= 30);
+});
+
 test('arche : douze animaux, autant de purs que d\'impurs', () => {
     const g = K.createGame({ rng: seeded() });
     assert.strictEqual(new Set(g.queue).size, 12);
