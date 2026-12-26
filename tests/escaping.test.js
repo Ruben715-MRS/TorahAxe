@@ -17,7 +17,7 @@ const RELUES = {
     'js/app/date-input.js': ["esc"],   // échappé sur place pour le SVG
     'js/app/frise.js': ["pips", "color.name", "t('game.axes_legend_label')", "badges", "toggleLabel", "pinned", "AXES_EYE_OPEN_SVG", "AXES_EYE_CLOSED_SVG", "yearClass", "dateText", "axeHtml", "t('game.missed_tag')"],
     'js/app/hanouka.js': ["html"],   // textes de data/, vérifiés par le dernier test
-    'js/app/home.js': ["HOME_ICONS[name]", "HOME_ICONS[tab.id]", "markup.paths", "HOME_ART[name] || ''", "HOME_PICTOS[entry.ico] || ''"],
+    'js/app/home.js': ["HOME_ICONS[name]", "HOME_ICONS[tab.id]", "markup.paths", "HOME_ART[name] || ''", "ExodusGameArt.card()", "HOME_PICTOS[entry.ico] || ''"],
     'js/app/omer.js': ["html"],   // textes de data/, vérifiés par le dernier test
     'js/app/scroll-top.js': ["icon"],
     'js/app/settings.js': ["dtTransfer.svg"],
@@ -27,6 +27,7 @@ const RELUES = {
     'js/arkGameArt.js': ["EYES", "ART[id]", "d", "c", "more || ''", "w", "x", "y", "r", "rx", "ry", "s", "dy", "h"],   // dessins constants écrits dans le fichier
     'js/basketGameArt.js': ["d", "fill", "S", "x", "y", "r", "rx", "ry", "turn", "w", "h", "w / 2", "h / 2", "color || K", "width || 3.5", "p[0]", "p[1]", "14", "2", "6", "7", "a", "18", "8", "L(d, K, 19)", "ART[name]()", "L(d, '#f5c63d', 12)", "P('M' + (x - 22) + ' ' + (y - 13) + ' L' + x + ' ' + (y - 4) + ' L' + (x + 22) + ' ' + (y - 13) + ' V' + (y + 13) + ' L' + x + ' ' + (y + 4) + ' L' + (x - 22) + ' ' + (y + 13) + 'Z', '#f5c63d')", "R(x - 5, y - 8, 10, 16, 3, '#e8b12a')", "t", "P('M' + x + ' 108 L' + (x - 4) + ' 78 L' + (x - 18) + ' 72 L' + (x - 5) + ' 62 L' + (x - 16) + ' 46 L' + (x - 4) + ' 42 L' + x + ' 14 L' + (x + 6) + ' 42 L' + (x + 17) + ' 48 L' + (x + 6) + ' 62 L' + (x + 16) + ' 74 L' + (x + 4) + ' 78Z', '#4c9a3f')", "P('M60 70 C40 56 40 22 60 16 C80 22 80 56 60 70Z', '#5aa84a')", "L('M60 66 V32', '#cde8a8', 3)"],   // dessins SVG : des nombres, des couleurs et des tracés écrits dans le fichier, aucune saisie
     'js/commandmentsCore.js': ["SA_NAME_RE", "SA_PART_RE"],   // expressions régulières, pas du HTML
+    'js/exodusGameArt.js': ["d", "fill", "more || ''", "c", "w", "x", "y", "r", "rx", "ry", "h", "rx || 0", "R(-17, -38, 32, 30, '#e9c789', 3, ' stroke=\"#c49a55\" stroke-width=\"2\"')", "P('M-24 -4 Q-30 26 0 28 Q30 26 24 -6 Q0 -18 -24 -4 Z', '#d9534a')", "P('M-6 -12 L-14 -24 L0 -16 L12 -25 L8 -11 Z', '#b93d36')", "s", "deg", "L(thread, '#8f8a78', 4.4)", "L(thread, '#ffffff', 2.4)", "p[0]", "p[1]", "L('M-11-6l6 4M-12 1h7M-11 8l6-4M11-6l-6 4M12 1h-7M11 8l-6-4', '#3a2a20', 2)", "E(0, 1, 6, 8, '#7a4a28')", "C(0, -8, 3.5, '#3a2a20')", "BOX.x", "BOX.y", "BOX.w", "BOX.h", "BOX.w * 2", "BOX.h * 2", "HEROES[kind][pose]", "ICONS[id]", "HEROES.boy.run1", "HEROES.girl.run1"],   // dessins SVG constants écrits dans le fichier, aucune saisie
     'js/i18n.js': ["UI_LANG"],
     'js/qrCore.js': ["dim", "label || 'QR code'", "d"],   // nombres, tracé calculé et libellé de l'application
 };

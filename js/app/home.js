@@ -647,7 +647,7 @@ function homeArt(name) {
     e.setAttribute('viewBox', '0 0 120 70');
     e.setAttribute('aria-hidden', 'true');
     e.classList.add('home-art');
-    e.innerHTML = HOME_ART[name] || '';   // constantes de ce fichier : aucun texte extérieur
+    e.innerHTML = name === 'exodus' ? ExodusGameArt.card() : HOME_ART[name] || '';   // constantes de ce fichier et de js/exodusGameArt.js : aucun texte extérieur
     return e;
 }
 
