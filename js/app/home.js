@@ -1207,7 +1207,6 @@ function homeHero(content, day, countdown) {
         // Pas de Havdala à part ce soir : la carte dit où elle se trouve.
         if (tonight === 'kiddouch') chips.appendChild(hEl('span', 'home-chip', tx('Havdala dans le Kiddouch')));
         if (tonight === 'ner') chips.appendChild(hEl('span', 'home-chip', tx('Flamme seule, sans vin ni aromates')));
-        if (service.shabbat && !service.titleLines) chips.appendChild(hEl('span', 'home-chip', tx('Chabbat')));     // le titre d'un Chabbat d'occasion le dit déjà
         notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)
     }

@@ -439,8 +439,9 @@ function sdShabbatContext(ctx) {
 // { base (chacharit | minha | arvit : pour les horaires), group (le groupe du siddour), title, he, shabbat }, ou null sans lieu.
 // Le service de Chabbat. Un Chabbat d'occasion (Roch 'Hodech, Hanouka, 'Hol haMoed), le nom sur plusieurs lignes : « Chaharit de » / « Chabbat » / « Hanouka ».
 function sdShabbatService(base, group, fr, he) {
-    // « ערבית של » / « שבת » : sur deux lignes, pour tenir à côté du nom français.
+    // Le nom sur deux lignes, en français (« Arvit de » / « Chabbat ») comme en hébreu (« ערבית של » / « שבת »).
     const svc = { base: base, group: group, title: sdOf(sdT(fr), 'Chabbat'), he: he + ' של שבת', heLines: [he + ' של', 'שבת'], shabbat: true };
+    svc.titleLines = sdOfLines(base, [t('tools.sd_shabbat')]);
     const occ = SiddurCore.shabbatOccasionsOf(sdShabbatContext(sdCtx));
     if (occ.length) {
         const lines = sdOccasionLines(base, occ, true);
@@ -1220,7 +1221,6 @@ function sdRenderHome(body) {
         if (special) hero.appendChild(sdEl('p', 'home-hero-text', t('tools.sd_warn_yomtov')));
         else {
             const chips = sdEl('div', 'home-chips');
-            if (service.shabbat && !service.titleLines) chips.appendChild(sdEl('span', 'home-chip', 'Chabbat'));
             sdDayNoteLabels(ctx, service.base).forEach(label => chips.appendChild(sdEl('span', 'home-chip', label)));
             if (chips.childElementCount) hero.appendChild(chips);
         }
