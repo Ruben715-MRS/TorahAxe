@@ -20852,6 +20852,11 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .mo-formula-label, .mo-formula-fr { color: var(--muted-text); font-size: 13px; }
 .mo-formula-he { font-family: 'HX Frank', 'Times New Roman', serif; font-size: 24px; line-height: 1.6; color: var(--text-dark); }
 .mo-link { cursor: pointer; }
+.mo-tahara .mo-t-he { margin: 6px 0 10px; font-family: 'HX Frank', 'Times New Roman', serif; font-size: 22px; line-height: 1.9; text-align: right; }
+.mo-tahara .mo-t-tl { margin: 0 0 10px; font-style: italic; color: var(--muted-text); }
+.mo-tahara .mo-t-list { margin: 0 0 10px; padding-inline-start: 22px; }
+.mo-tahara ol.mo-t-list { list-style: decimal; }
+.mo-tahara ul.mo-t-list { list-style: disc; }
 .rc-body { margin-top: 12px; }
 #rc-tabs { grid-template-columns: repeat(4, auto); }   /* « Personnages » est plus large qu'un quart */
 .rc-row { cursor: pointer; }

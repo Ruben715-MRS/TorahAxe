@@ -24,12 +24,17 @@ function moRender() {
     const tabs = uiNode('div');
     tabs.id = 'mo-tabs';
     tabs.setAttribute('aria-label', tx('Rubriques du deuil'));
-    toolTabs(tabs, DeuilCore.TABS.map(x => ({ id: x.id, label: tx(x.label), btnId: 'mo-tab-' + x.id })), moTab, id => { moTab = id; moRender(); });
+    // La Tahara (livret réservé aux femmes) n'a son onglet que pour le profil « Femme ».
+    const woman = typeof profileGender === 'function' && profileGender() === 'f';
+    if (moTab === 'tahara' && !woman) moTab = 'parcours';
+    const rubrics = woman ? DeuilCore.TABS.concat([{ id: 'tahara', label: tx('Tahara') }]) : DeuilCore.TABS;
+    toolTabs(tabs, rubrics.map(x => ({ id: x.id, label: tx(x.label), btnId: 'mo-tab-' + x.id })), moTab, id => { moTab = id; moRender(); });
     body.appendChild(tabs);
     if (moTab === 'visite') moRenderVisit(body);
     else if (moTab === 'souvenir') moRenderRemember(body);
+    else if (moTab === 'tahara') moRenderTahara(body);
     else moRenderPath(body);
-    body.appendChild(uiListFoot(tx(DeuilCore.SOURCE)));
+    body.appendChild(uiListFoot(tx(moTab === 'tahara' ? TaharaData.SOURCE : DeuilCore.SOURCE)));
 }
 
 // Les blocs de la note « deuil » qui portent ces titres, au rite choisi, puis les gestes propres à cet écran.
@@ -141,4 +146,36 @@ function moRenderVisit(body) {
 
 function moRenderRemember(body) {
     body.appendChild(moFold('mo-remember', tx('Le jour de la Azkara'), moBlocks([], DeuilCore.REMEMBER), true));
+}
+
+// --- La Tahara : les consignes puis les étapes du livret, un dépliant chacune ---------------------------------------------------------------------
+function moTaharaFold(id, title, parts) {
+    const fold = dEl('details', 'sd-about mo-tahara');
+    fold.id = 'mo-t-' + id;
+    fold.appendChild(dEl('summary', '', title));
+    parts.forEach(p => {
+        if (p.t) fold.appendChild(dEl('p', 'sd-about-row', tx(p.t)));
+        if (p.h) fold.appendChild(dEl('h5', 'sd-halakha-h', tx(p.h)));
+        if (p.list) {
+            const list = dEl(p.num ? 'ol' : 'ul', 'mo-t-list');
+            p.list.forEach(x => list.appendChild(dEl('li', '', tx(x))));
+            fold.appendChild(list);
+        }
+        if (p.he) {
+            const he = dEl('p', 'mo-t-he', p.he);
+            he.lang = 'he';
+            he.dir = 'rtl';
+            fold.appendChild(he);
+        }
+        if (p.tl) fold.appendChild(dEl('p', 'mo-t-tl', p.tl));
+        if (p.fr) fold.appendChild(dEl('p', 'sd-about-row', tx(p.fr)));
+    });
+    return fold;
+}
+
+function moRenderTahara(body) {
+    body.appendChild(uiListHead(tx('Avant de commencer')));
+    TaharaData.INTRO.forEach(x => body.appendChild(moTaharaFold(x.id, tx(x.title), x.parts)));
+    body.appendChild(uiListHead(tx('Les étapes')));
+    TaharaData.STEPS.forEach(s => body.appendChild(moTaharaFold(s.id, s.n + '. ' + tx(s.title), s.parts)));
 }

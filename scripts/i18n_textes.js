@@ -28,9 +28,9 @@ function widgetTexts() {
     return seen;
 }
 // Les textes des écrans de pratique : ceux de leurs données (js/*Data.js, js/*Core.js) et ceux écrits dans l'écran (js/app/). Pas les aliments, traduits par numéro.
-const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', mezouza: 'mezouzaCore.js', tsitsit: 'tsitsitCore.js', records: 'recordsCore.js', deuil: 'deuilCore.js', tsedaka: 'tsedakaCore.js' };
+const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', mezouza: 'mezouzaCore.js', tsitsit: 'tsitsitCore.js', records: 'recordsCore.js', deuil: 'deuilCore.js', tahara: 'taharaData.js', tsedaka: 'tsedakaCore.js' };
 function practice() {
-    const set = new Set(), skip = /^(id|b|art|url|ids|panel|book|bless|rule|tanakh|talmud|he|symbol|zmanim|passages|calculator|status)$/;
+    const set = new Set(), skip = /^(id|b|art|url|ids|panel|book|bless|rule|tanakh|talmud|he|symbol|zmanim|passages|calculator|status|tl|n)$/;
     const collect = (v, key) => {
         if (typeof v === 'string') { if (/[a-zà-ÿœ]{2}/i.test(v)) set.add(v); }
         else if (Array.isArray(v)) v.forEach(x => collect(x, key));
@@ -48,7 +48,9 @@ function practice() {
             [M.RITE_OVERRIDES, M.FINAL_NOTES].forEach(o => Object.values(o).forEach(v => collect(v, '')));
         }
         if (name === 'tsedaka') { M.CURRENCIES.forEach(c => { set.add(c[2]); if (/ /.test(c[1])) set.add(c[1]); }); set.add('centimes'); }
-        const code = fs.readFileSync(path.join(ROOT, 'js', 'app', name + '.js'), 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
+        const screen = path.join(ROOT, 'js', 'app', name + '.js');       // la Tahara est dans l'écran « deuil »
+        if (!fs.existsSync(screen)) return;
+        const code = fs.readFileSync(screen, 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\s\/\/ .*$/gm, '');
         for (const m of code.matchAll(/(\}, )?('(?:[^'\\\n]|\\.)*')(\])?/g)) {
             const text = vm.runInNewContext(m[2]);
             // Une phrase, un mot en capitale, un mot accentué ou le texte d'un schéma ; pas une classe, une clé, un tracé ni un nom d'évènement.

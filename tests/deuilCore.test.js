@@ -33,3 +33,12 @@ test('deuil : la formule suit le rite, et l\'écran est branché', () => {
     assert.match(read('js/app/tools.js'), /deuil: 'screen-tool-deuil'/);
     assert.match(read('js/app/home.js'), /'deuil', 'personalDates'/);
 });
+
+test('tahara : vingt étapes, l\'hébreu sans mots collés, et un onglet réservé au profil femme', () => {
+    const T = require('../js/taharaData.js');
+    assert.deepStrictEqual(T.STEPS.map(s => s.n), Array.from({ length: 20 }, (_, i) => String(i + 1)));
+    const hebrew = T.STEPS.concat(T.INTRO).flatMap(s => s.parts).filter(p => p.he).map(p => p.he);
+    assert.strictEqual(hebrew.length, 24);
+    hebrew.forEach(h => h.split(' ').forEach(w => assert.ok(w.replace(/[^\u05d0-\u05ea]/g, '').length <= 11, w)));
+    assert.match(read('js/app/deuil.js'), /profileGender\(\) === 'f'/);
+});
