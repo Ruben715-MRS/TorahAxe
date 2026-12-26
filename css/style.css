@@ -21570,7 +21570,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .arkgame-animal.is-arriving { animation: arkgame-arrive .5s ease-out; }
 .arkgame-animal.is-boarding { animation: arkgame-board 1.6s ease-in forwards; }
 @keyframes arkgame-arrive { from { left: -32%; } to { left: 14%; } }
-@keyframes arkgame-board { 0% { left: 14%; bottom: 3%; transform: scale(1); opacity: 1; } 85% { opacity: 1; } 100% { left: 66%; bottom: 47%; transform: scale(.4); opacity: 0; } }
+@keyframes arkgame-board { 0% { left: 14%; bottom: 3%; transform: scale(1); opacity: 1; } 85% { opacity: 1; } 100% { left: 57%; bottom: 42%; transform: scale(.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .arkgame-animal.is-arriving, .arkgame-animal.is-boarding { animation: none; } }
 .arkgame-aboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 28px; margin-top: 4px; }
 .arkgame-aboard img { width: 30px; height: 26px; }
