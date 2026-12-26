@@ -21456,3 +21456,27 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 }
 /* Les schémas dessinés placent leurs étiquettes de gauche à droite (text-anchor) : en hébreu aussi, sinon elles sortent du dessin. */
 [dir="rtl"] svg { direction: ltr; }
+
+/* « Serpent des lettres » (js/app/snake-game.js) : la consigne, la grille, les quatre flèches. Les gestes sur la grille et les flèches ne font pas défiler la page. */
+.snakegame-goal { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.snakegame-letter { min-width: 52px; font-size: 40px; font-weight: 700; line-height: 1.2; text-align: center; border-radius: 12px; border: 2px solid #d4a017; color: var(--text-dark); background: var(--surface); }
+.snakegame-goal-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; color: var(--text-dark); }
+.snakegame-goal-text span { font-size: 13px; color: var(--muted-text); }
+.snakegame-slots { display: flex; gap: 3px; font-size: 24px; font-weight: 700; color: var(--text-dark); }
+.snakegame-slots span { min-width: 24px; text-align: center; opacity: 0.3; border-bottom: 2px solid var(--border-soft); }
+.snakegame-slots span.is-next { opacity: 0.65; border-color: #d4a017; }
+.snakegame-slots span.is-done { opacity: 1; border-color: var(--progress-green); }
+.game-play > .btn.snakegame-pause, .snakegame-pause { width: 44px; min-height: 44px; margin: 0; padding: 0; flex: none; }
+.snakegame-note { min-height: 20px; margin: 6px 0; text-align: center; font-weight: 600; }
+.snakegame-board { display: flex; justify-content: center; }
+.snakegame-canvas { border: 2px solid var(--border-soft); border-radius: 12px; background: var(--surface); touch-action: none; }
+.snakegame-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); grid-template-areas: ". up ." "left down right"; justify-content: center; gap: 6px; margin-top: 10px; }
+.game-screen .snakegame-arrow { width: 100%; min-height: 48px; margin: 0; padding: 0; font-size: 20px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.snakegame-arrow::before { content: '▲'; display: inline-block; }
+.snakegame-up { grid-area: up; }
+.snakegame-left { grid-area: left; }
+.snakegame-left::before { transform: rotate(-90deg); }
+.snakegame-down { grid-area: down; }
+.snakegame-down::before { transform: rotate(180deg); }
+.snakegame-right { grid-area: right; }
+.snakegame-right::before { transform: rotate(90deg); }
