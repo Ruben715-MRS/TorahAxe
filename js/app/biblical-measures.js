@@ -35,6 +35,7 @@ function measuresLabel(key) { return (measuresHe && measuresHebrew('measures_he_
 function measuresName(id) { return (measuresHe && measuresHebrew('measures_he_u_' + id)) || t('tools.measures_u_' + id); }
 // Le nom sans son équivalent entre parenthèses : « Coudée (amah) » → « Coudée ».
 function measuresShort(id) { return measuresName(id).split(/ \(| \/ /)[0]; }
+const measuresSystem = () => (typeof UI_US === 'boolean' && UI_US ? 'us' : 'metric');
 function measuresFmt(value) { return MeasuresCore.formatNumber(value, measuresLang()); }
 
 function toolMeasuresInit() {
@@ -129,7 +130,7 @@ function measuresConverter(cat) {
     ['biblical', 'modern'].forEach(group => {
         const og = document.createElement('optgroup');
         og.label = measuresLabel('group_' + group);
-        MeasuresCore.unitsOf(cat).filter(u => u.group === group).forEach(u => {
+        MeasuresCore.unitsOf(cat, measuresSystem()).filter(u => u.group === group).forEach(u => {
             const opt = document.createElement('option');
             opt.value = u.id;
             opt.textContent = measuresName(u.id);
@@ -221,19 +222,30 @@ function measuresFold(group, open) {
     return box;
 }
 
-// Une longueur lisible : en centimètres sous le mètre, en kilomètres au-delà de mille mètres.
+// Une longueur lisible : en centimètres sous le mètre, en kilomètres au-delà de mille mètres ; en américain, pouces, pieds puis miles.
 function measuresLength(metres) {
+    if (measuresSystem() === 'us') {
+        if (metres < 0.9144) return measuresFmt(metres / 0.0254) + ' in';
+        if (metres < 402.336) return measuresFmt(metres / 0.3048) + ' ft';   // sous le quart de mile
+        return measuresFmt(metres / 1609.344) + ' mi';
+    }
     if (metres < 1) return measuresFmt(metres * 100) + ' cm';
     if (metres < 1000) return measuresFmt(metres) + ' m';
     return measuresFmt(metres / 1000) + ' km';
 }
 
 function measuresWeight(grams) {
+    if (measuresSystem() === 'us') return grams < 453.59237 ? measuresFmt(grams / 28.349523125) + ' oz' : measuresFmt(grams / 453.59237) + ' lb';
     return grams < 1000 ? measuresFmt(grams) + ' g' : measuresFmt(grams / 1000) + ' kg';
 }
 
 function measuresVolume(litres) {
+    if (measuresSystem() === 'us') return litres < 3.785411784 ? measuresFmt(litres / 0.0295735295625) + ' fl oz' : measuresFmt(litres / 3.785411784) + ' gal';
     return litres < 1 ? measuresFmt(litres * 1000) + ' mL' : measuresFmt(litres) + ' L';
+}
+
+function measuresArea(m2) {
+    return measuresSystem() === 'us' ? measuresFmt(m2 / 0.09290304) + ' sq ft' : measuresFmt(m2) + ' m²';
 }
 
 function toolMeasuresUpdate() {
@@ -251,9 +263,9 @@ function toolMeasuresUpdate() {
     if (!raw) { msg.textContent = t('tools.measures_empty'); return; }
     const n = Number(raw);
     if (!isFinite(n) || n < 0) { msg.textContent = t('tools.measures_invalid'); return; }
-    const result = MeasuresCore.convert(cat, n, measuresInputs[cat].unit, measuresOpinion);
+    const result = MeasuresCore.convert(cat, n, measuresInputs[cat].unit, measuresOpinion, measuresSystem());
     if (!result) { msg.textContent = t('tools.measures_invalid'); return; }
-    const groupOf = id => { const u = MeasuresCore.unitsOf(cat).find(x => x.id === id); return u && u.group === 'biblical' ? 'biblical' : 'modern'; };
+    const groupOf = id => { const u = MeasuresCore.findUnit(cat, id); return u && u.group === 'biblical' ? 'biblical' : 'modern'; };
     result.filter(r => !r.isSource).forEach(r => {
         place(groupOf(r.id), {
             name: measuresName(r.id),
@@ -387,13 +399,14 @@ function measuresLessonSurfaces(box) {
     const ops = ['nae', 'feinstein', 'hazon'];
     const units = ['beitrova', 'beitseah', 'beitletech', 'beitkor'];
     measuresTable(box, [t('tools.measures_col_unit')].concat(ops.map(op => t('tools.measures_surf_col_' + op))),
-        units.map(id => [measuresName(id)].concat(ops.map(op => measuresFmt(MeasuresCore.factor('surfaces', id, op)) + ' m²'))),
+        units.map(id => [measuresName(id)].concat(ops.map(op => measuresArea(MeasuresCore.factor('surfaces', id, op))))),
         { matrix: true, caption: t('tools.measures_surf_table') });
     measuresPara(box, 'tools.measures_surf_3');
 }
 
 function measuresLessonMoney(box) {
-    const sela = op => measuresFmt(MeasuresCore.factor('money', 'shekel', op));
+    // La phrase écrit elle-même l'unité (g, ou oz dans le texte américain).
+    const sela = op => measuresFmt(MeasuresCore.factor('money', 'shekel', op) / (measuresSystem() === 'us' ? 28.349523125 : 1));
     measuresPara(box, 'tools.measures_money_1', { nae: sela('nae'), gueonim: sela('gueonim'), rashi: sela('rashi') });
     const ids = ['proutah', 'maah', 'dinar', 'beka', 'shekel', 'mane', 'mane_sacre', 'talent', 'talent_sacre'];
     measuresTable(box, [t('tools.measures_col_unit'), t('tools.measures_col_proutot'), t('tools.measures_col_weight')],

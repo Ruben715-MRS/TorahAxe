@@ -8796,6 +8796,7 @@ window.TORAHAXE_UI = {
   "Jérusalem : {passage}": "Jerusalem: {passage}",
   "Talmud de Jérusalem, {passage}": "Jerusalem Talmud, {passage}",
   "Format de l'heure": "Time format",
+  "Poids et mesures": "Weights and measures",
   "Choisissez un jour et une heure.": "Choose a day and a time.",
   "{day}/{month}/{year}": "{month}/{day}/{year}",
   "dim": "Sun",
@@ -16065,5 +16066,57 @@ window.TORAHAXE_UI = {
   "Laws of Blessings": "Lois des bénédictions",
   "Laws of Mourning": "Lois du deuil",
   "Sefer HaChinukh": "Séfer haHinoukh"
+ }
+};
+
+// Unités américaines (réglage « Weights and measures ») : ces textes remplacent ceux du même nom ci-dessus (js/i18n.js).
+window.TORAHAXE_UI.us = {
+ "tools": {
+  "measures_desc": "Distances, volumes and coins of the Bible: a converter to feet, gallons and pounds, and a lesson.",
+  "measures_opinion_nae": "Rav Naeh: 18.9 in",
+  "measures_opinion_feinstein": "Rav Moshe Feinstein: 21.25 inches",
+  "measures_opinion_hazon": "Chazon Ish: 22.7 in",
+  "measures_opinion_vol_nae": "Rav Naeh: ephah ≈ 6.6 gal",
+  "measures_opinion_vol_hazon": "Chazon Ish: ephah ≈ 11.4 gal",
+  "measures_opinion_money_nae": "Rav Naeh: sela ≈ 0.68 oz",
+  "measures_opinion_money_gueonim": "Geonim: sela ≈ 0.60 oz",
+  "measures_opinion_money_rashi": "Rashi: sela ≈ 0.50 oz",
+  "measures_opinion_surf_nae": "Rav Naeh: cubit 18.9 in",
+  "measures_opinion_surf_feinstein": "Rav Moshe Feinstein: cubit 21.25 in",
+  "measures_opinion_surf_hazon": "Chazon Ish: cubit 22.7 in",
+  "measures_dist_2": "Three opinions give three sets of values. Rav Avraham Chaim Naeh holds a cubit of 18.9 inches (48 cm, the “short” opinion); Rav Moshe Feinstein a cubit of 21.25 inches (Igrot Moshe, Orach Chaim 1:136); the Chazon Ish a cubit of 22.7 inches (57.6 cm, the “long” opinion, 20% more than Rav Naeh). Depending on the context, communities follow one or another, some being stricter for the Shabbat limit (techum Shabbat).",
+  "measures_dist_4": "Still today: the techum Shabbat (the limit of movement on Shabbat) is 2,000 cubits outside the town, about 0.6 mile; the traveler’s prayer (Tefilat HaDerech) is said when setting out for a distance of a parsah.",
+  "measures_vol_3": "The modern values follow the most widespread opinion, that of Rav Naeh: an egg of 1.95 fl oz, hence an ephah of 6.6 gallons, a log of 11.7 fl oz and a hin of 1.1 gallons. The opinion of the Chazon Ish gives an egg of about 3.4 fl oz, and an ephah of 11.4 gallons, about 1.7 times more.",
+  "measures_vol_4": "Note: the ephah and the bath are the same capacity (≈ 6.6 gal), one for dry goods, the other for liquids; the chomer and the kor are the same volume (≈ 66 gal).",
+  "measures_money_1": "Biblical coins are first of all weights of silver: their most telling modern equivalent is therefore a weight, in ounces and pounds. The sela (the shekel) weighs {nae} oz of silver according to Rav Naeh, {gueonim} oz according to the Geonim, {rashi} oz according to Rashi. All the other coins derive from it.",
+  "measures_money_2": "The same coin exists in two sizes: the ordinary one and that of “sacred use” (the sanctuary), which is worth double. With Rav Naeh, the talent of the sanctuary (3,000 sela) weighs about 127 lb of silver, and is worth two ordinary talents (1,500 sela, about 63.5 lb); the mina of the sanctuary (50 sela, about 2.1 lb) is worth two minas (25 sela, about 1.06 lb).",
+  "measures_money_3": "Note: the Roman denarius (≈ 0.11 to 0.14 oz of silver) is not the dinar (zuz) of the Talmud, which weighs between 0.12 oz (Rashi) and 0.17 oz (Rav Naeh) depending on the opinion. These weights give the order of magnitude of the silver contained, not the price of things.",
+  "measures_surf_table": "Area of each unit, in sq ft",
+  "measures_surf_2": "Everything depends on the cubit: the area varies with the square of its length. With 18.9 inches, the beit seah is about 6,200 sq ft; with 21.25 inches, about 7,840 sq ft; with 22.7 inches, about 8,930 sq ft.",
+  "measures_surf_3": "An acre is 43,560 sq ft. The beit seah is the unit most used in the laws of kilayim and peah.",
+  "measures_u_ft": "Foot (ft)",
+  "measures_u_yd": "Yard (yd)",
+  "measures_u_mi": "Mile (mi)",
+  "measures_u_floz": "Fluid ounce (fl oz)",
+  "measures_u_cup": "Cup",
+  "measures_u_pt": "Pint (pt)",
+  "measures_u_qt": "Quart (qt)",
+  "measures_u_gal": "Gallon (gal)",
+  "measures_u_oz": "Ounce (oz)",
+  "measures_u_ozt": "Troy ounce (silver)",
+  "measures_u_lb": "Pound (lb)",
+  "measures_u_sqft": "Square foot (sq ft)",
+  "measures_u_sqyd": "Square yard (sq yd)",
+  "measures_u_acre": "Acre",
+  "cmd_femmes_hallah_text": "When one kneads a sufficient quantity of dough (about 3.7 lb of flour, according to the most widespread opinion), one separates a portion while reciting a blessing. Formerly it was given to the priest; today it is burned. The blessing is said before separating, and the woman customarily adds a prayer."
+ },
+ "hallah": {
+  "unit_lb": "lb",
+  "unit_oz": "oz",
+  "r_none": "Less than 2.65 lb: challah is not separated.",
+  "r_noBless": "From 2.65 lb to 3.68 lb: challah is separated, without a blessing.",
+  "r_bless": "From 3.68 lb to 4.96 lb: challah is separated with the blessing, according to the most common custom. Those who follow the Chazon Ish (who requires 4.96 lb) separate it without a blessing.",
+  "r_blessAll": "4.96 lb or more: challah is separated with the blessing, according to all opinions.",
+  "note": "The thresholds vary according to opinion (2.65 lb, 3.68 lb, 4.96 lb) and some Sephardi and local customs differ: check with your rabbi."
  }
 };

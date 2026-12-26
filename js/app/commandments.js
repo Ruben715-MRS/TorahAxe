@@ -778,7 +778,8 @@ function hallahCalculator() {
     input.className = 'cmd-hallah-input';
     input.setAttribute('aria-label', t('hallah.weight'));
     input.placeholder = t('hallah.weight');
-    let unit = 'kg';
+    const us = typeof UI_US === 'boolean' && UI_US;
+    let unit = us ? 'lb' : 'kg';
     const seg = document.createElement('div');
     seg.className = 'segmented cmd-hallah-unit';
     seg.setAttribute('role', 'group');
@@ -807,7 +808,7 @@ function hallahCalculator() {
         if (level !== 'noBless') out.appendChild(block(t('hallah.bless_title'), t('hallah.bless_he'), t('hallah.bless_tr'), t('hallah.bless_fr')));
         out.appendChild(block(t('hallah.say_title'), t('hallah.say_he'), t('hallah.say_tr'), t('hallah.say_fr')));
     };
-    [['kg', 'hallah.unit_kg'], ['g', 'hallah.unit_g']].forEach(([id, key]) => {
+    (us ? [['lb', 'hallah.unit_lb'], ['oz', 'hallah.unit_oz']] : [['kg', 'hallah.unit_kg'], ['g', 'hallah.unit_g']]).forEach(([id, key]) => {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = t(key);

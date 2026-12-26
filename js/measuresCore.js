@@ -34,9 +34,12 @@
         { id: 'parsa', group: 'biblical', size: 192000 },   // 4 mil
         { id: 'yom', group: 'biblical', size: 1920000 },    // journée de marche : 10 parsa
         { id: 'inch', group: 'modern', metres: 0.0254 },
-        { id: 'cm', group: 'modern', metres: 0.01 },
-        { id: 'm', group: 'modern', metres: 1 },
-        { id: 'km', group: 'modern', metres: 1000 }
+        { id: 'cm', group: 'modern', system: 'metric', metres: 0.01 },
+        { id: 'm', group: 'modern', system: 'metric', metres: 1 },
+        { id: 'km', group: 'modern', system: 'metric', metres: 1000 },
+        { id: 'ft', group: 'modern', system: 'us', metres: 0.3048 },
+        { id: 'yd', group: 'modern', system: 'us', metres: 0.9144 },
+        { id: 'mi', group: 'modern', system: 'us', metres: 1609.344 }
     ];
 
     // --- Volumes : l'unité de base est l'œuf (bétsa). 1 épha = 432 œufs. ----------------------------------------------------------
@@ -58,8 +61,14 @@
         { id: 'bath', group: 'biblical', size: 432, liquid: true },  // l'épha des liquides
         { id: 'lethech', group: 'biblical', size: 2160 },            // 5 épha
         { id: 'homer', group: 'biblical', size: 4320 },              // 10 épha (cor)
-        { id: 'ml', group: 'modern', litres: 0.001 },
-        { id: 'l', group: 'modern', litres: 1 }
+        { id: 'ml', group: 'modern', system: 'metric', litres: 0.001 },
+        { id: 'l', group: 'modern', system: 'metric', litres: 1 },
+        // Mesures américaines des liquides (1 gallon = 3,785411784 L).
+        { id: 'floz', group: 'modern', system: 'us', litres: 0.0295735295625 },
+        { id: 'cup', group: 'modern', system: 'us', litres: 0.2365882365 },
+        { id: 'pt', group: 'modern', system: 'us', litres: 0.473176473 },
+        { id: 'qt', group: 'modern', system: 'us', litres: 0.946352946 },
+        { id: 'gal', group: 'modern', system: 'us', litres: 3.785411784 }
     ];
 
     // --- Monnaies : l'unité de base est la proutah (un poids d'argent). Chaîne fixe, commune aux trois traditions :
@@ -88,8 +97,11 @@
         { id: 'mane_sacre', group: 'biblical', size: 50 * PROUTOT.shekel }, // mine des usages sacrés : 50 sela
         { id: 'talent', group: 'biblical', size: 1500 * PROUTOT.shekel },   // talent : 60 mines, soit 1 500 sela
         { id: 'talent_sacre', group: 'biblical', size: 3000 * PROUTOT.shekel }, // talent des usages sacrés : 3 000 sela
-        { id: 'kg', group: 'modern', grams: 1000 },
-        { id: 'g', group: 'modern', grams: 1 }
+        { id: 'kg', group: 'modern', system: 'metric', grams: 1000 },
+        { id: 'g', group: 'modern', system: 'metric', grams: 1 },
+        { id: 'oz', group: 'modern', system: 'us', grams: 28.349523125 },
+        { id: 'ozt', group: 'modern', system: 'us', grams: 31.1034768 },   // once troy : celle des métaux précieux
+        { id: 'lb', group: 'modern', system: 'us', grams: 453.59237 }
     ];
 
     // --- Superficies : l'unité de base est la coudée carrée. Le beit seah (surface semée avec un séa de grain) vaut 50 × 50 coudées.
@@ -104,9 +116,12 @@
         { id: 'beitseah', group: 'biblical', size: 2500 },     // 50 × 50 coudées
         { id: 'beitletech', group: 'biblical', size: 37500 },  // 15 beit seah
         { id: 'beitkor', group: 'biblical', size: 75000 },     // 30 beit seah
-        { id: 'm2', group: 'modern', m2: 1 },
-        { id: 'are', group: 'modern', m2: 100 },
-        { id: 'ha', group: 'modern', m2: 10000 }
+        { id: 'm2', group: 'modern', system: 'metric', m2: 1 },
+        { id: 'are', group: 'modern', system: 'metric', m2: 100 },
+        { id: 'ha', group: 'modern', system: 'metric', m2: 10000 },
+        { id: 'sqft', group: 'modern', system: 'us', m2: 0.09290304 },
+        { id: 'sqyd', group: 'modern', system: 'us', m2: 0.83612736 },
+        { id: 'acre', group: 'modern', system: 'us', m2: 4046.8564224 }
     ];
 
     var CATEGORIES = {
@@ -116,10 +131,14 @@
         surfaces: { units: SURFACE_UNITS, opinions: ['nae', 'feinstein', 'hazon'], defaultUnit: 'beitseah' }
     };
 
-    function unitsOf(category) { return CATEGORIES[category].units; }
+    // Les unités d'une famille dans un système : 'metric' (par défaut) ou 'us'. Une unité sans `system` (biblique, pouce) sert aux deux.
+    function unitsOf(category, system) {
+        var s = system === 'us' ? 'us' : 'metric';
+        return CATEGORIES[category].units.filter(function (u) { return !u.system || u.system === s; });
+    }
 
     function findUnit(category, id) {
-        var list = unitsOf(category);
+        var list = CATEGORIES[category].units;
         for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
         return null;
     }
@@ -149,12 +168,12 @@
 
     // Convertit `value` (dans l'unité `fromId`) vers toutes les unités de la famille. `approx` : la ligne mêle une unité biblique et
     // une unité moderne, donc la valeur est approchée ; entre deux unités bibliques, le rapport est exact.
-    function convert(category, value, fromId, opinion) {
+    function convert(category, value, fromId, opinion, system) {
         var from = findUnit(category, fromId);
         var n = Number(value);
         if (!from || !isFinite(n)) return null;
         var base = n * factor(category, fromId, opinion);
-        return unitsOf(category).map(function (u) {
+        return unitsOf(category, system).map(function (u) {
             return { id: u.id, group: u.group, value: base / factor(category, u.id, opinion), approx: u.group !== from.group, isSource: u.id === fromId };
         });
     }

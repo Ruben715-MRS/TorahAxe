@@ -76,9 +76,22 @@
     var HOUR_KEY = 'torahaxe_hour_format_v1';
     function hourFormat(stored) { return stored === '24' ? '24' : '12'; }
 
+    // Poids et mesures en anglais : américains (lb, ft, gal ; par défaut) ou métriques, au choix dans les Réglages. En français, toujours métriques.
+    var UNITS_KEY = 'torahaxe_units_v1';
+    function unitSystem(stored) { return stored === 'metric' ? 'metric' : 'us'; }
+    // Pose les textes propres à un réglage (`over`) par-dessus ceux du fichier de langue.
+    function overlay(node, over) {
+        Object.keys(over || {}).forEach(function (k) {
+            var v = over[k];
+            if (v && typeof v === 'object') node[k] = overlay(node[k] || {}, v);
+            else node[k] = v;
+        });
+        return node;
+    }
+
     // Les textes traduits (Tanakh, Michna, Talmud…) d'une langue ont leur propre dossier, data/<langue>/, avec la même arborescence que data/ :
     // l'hébreu n'est jamais dupliqué (packs de l'application native : scripts/dataPacks.js). `path` est relatif à data/.
     function textPath(lang, path) { return 'data/' + (lang === BASE ? '' : lang + '/') + path; }
 
-    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath, EVENING_KEY: EVENING_KEY, EVENING_NAMES: EVENING_NAMES, eveningName: eveningName, HOUR_KEY: HOUR_KEY, hourFormat: hourFormat, renameEvening: renameEvening };
+    return { BASE: BASE, LANGUAGES: LANGUAGES, STORE_KEY: STORE_KEY, get: get, ready: ready, choose: choose, format: format, phrase: phrase, textPath: textPath, EVENING_KEY: EVENING_KEY, EVENING_NAMES: EVENING_NAMES, eveningName: eveningName, HOUR_KEY: HOUR_KEY, hourFormat: hourFormat, renameEvening: renameEvening, UNITS_KEY: UNITS_KEY, unitSystem: unitSystem, overlay: overlay };
 }));

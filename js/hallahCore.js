@@ -9,11 +9,13 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     var MIN = 1200, COMMON = 1666, STRICT = 2250;
 
-    // Le poids saisi (nombre, ou texte avec virgule) et son unité ('g' ou 'kg') en grammes ; null si ce n'est pas un nombre positif.
+    var GRAMS = { g: 1, kg: 1000, lb: 453.59237, oz: 28.349523125 };
+
+    // Le poids saisi (nombre, ou texte avec virgule) et son unité ('g', 'kg', 'lb' ou 'oz') en grammes ; null si ce n'est pas un nombre positif.
     function toGrams(value, unit) {
         var n = typeof value === 'number' ? value : parseFloat(String(value).replace(',', '.'));
         if (!isFinite(n) || n <= 0) return null;
-        return Math.round(unit === 'kg' ? n * 1000 : n);
+        return Math.round(n * (GRAMS[unit] || 1));
     }
 
     // Le palier : 'none' | 'noBless' | 'bless' | 'blessAll' (ou null sans poids valide).

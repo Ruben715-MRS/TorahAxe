@@ -41,10 +41,15 @@ const UI_HOUR12 = (() => {
     if (UI_LANG !== 'en') return false;
     try { return LanguageCore.hourFormat(localStorage.getItem(LanguageCore.HOUR_KEY)) === '12'; } catch (e) { return true; }
 })();
+// Unités américaines : en anglais seulement, sauf si « Metric » est choisi ; en changer recharge la page.
+const UI_US = (() => {
+    if (UI_LANG !== 'en') return false;
+    try { return LanguageCore.unitSystem(localStorage.getItem(LanguageCore.UNITS_KEY)) === 'us'; } catch (e) { return true; }
+})();
 let uiPackRenamed = false;
 function uiPack() {
     const pack = UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null;
-    if (pack && !uiPackRenamed) { uiPackRenamed = true; LanguageCore.renameEvening(pack, UI_EVENING); }
+    if (pack && !uiPackRenamed) { uiPackRenamed = true; if (UI_US) LanguageCore.overlay(pack.strings, pack.us); LanguageCore.renameEvening(pack, UI_EVENING); }
     return pack;
 }
 
