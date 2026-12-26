@@ -1,9 +1,14 @@
 import UIKit
 import Capacitor
+import WebKit
 
 // Le contrôleur de la WebView de Capacitor, avec les plugins propres à l'app (ceux qui n'ont pas de paquet npm).
 class MainViewController: CAPBridgeViewController {
+    private let storageCopy = StorageCopy()
+
     override open func capacitorDidLoad() {
+        // Avant le chargement de la page : js/storageMirror.js y trouve la copie des réglages.
+        if let content = webView?.configuration.userContentController { storageCopy.attach(to: content) }
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(CompassPlugin())
         bridge?.registerPluginInstance(CalendarExportPlugin())
@@ -45,5 +50,32 @@ class MainViewController: CAPBridgeViewController {
         }
         bridge?.webView?.evaluateJavaScript("window.__axeSystemTheme='\(theme)';window.dispatchEvent(new Event('axesystemtheme'))", completionHandler: nil)
         setNeedsStatusBarAppearanceUpdate()
+    }
+}
+
+// La copie des réglages (localStorage) dans un fichier de l'application : les mises à jour de l'App Store le conservent, et la sauvegarde de l'iPhone l'emporte.
+// Elle ne quitte pas l'appareil par ailleurs. Les règles (quand la remettre, quand la vider) sont dans js/storageMirror.js.
+private final class StorageCopy: NSObject, WKScriptMessageHandler {
+    private let queue = DispatchQueue(label: "com.torahaxe.app.storage-copy")
+    private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("storage-copy.json")
+
+    func attach(to content: WKUserContentController) {
+        if let data = try? Data(contentsOf: file),
+           (try? JSONSerialization.jsonObject(with: data)) is [String: String],
+           let json = String(data: data, encoding: .utf8) {
+            content.addUserScript(WKUserScript(source: "window.__axeStorageCopy = \(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        content.add(self, name: "axeStorage")
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.frameInfo.isMainFrame, let entries = message.body as? [String: String] else { return }
+        let file = self.file
+        queue.async {
+            guard let data = try? JSONSerialization.data(withJSONObject: entries) else { return }
+            try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try? data.write(to: file, options: .atomic)
+        }
     }
 }

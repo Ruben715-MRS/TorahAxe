@@ -47,6 +47,8 @@
     <script src="js/transferCore.js"></script>
     <script src="js/cloudBackupCore.js"></script>
     <script src="js/qrCore.js"></script>
+    <!-- En premier : remet le stockage de l'iPhone s'il a été perdu, avant que quoi que ce soit ne le lise. -->
+    <script src="js/storageMirror.js"></script>
     <script>
         /* Anciennes clés historiaxe_* copiées vers torahaxe_* avant que quoi que ce soit ne lise le stockage. */
         try { DataCore.migrateStorage(localStorage); } catch (e) { }
