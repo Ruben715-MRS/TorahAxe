@@ -16108,7 +16108,16 @@ window.TORAHAXE_UI.us = {
   "measures_u_sqft": "Square foot (sq ft)",
   "measures_u_sqyd": "Square yard (sq yd)",
   "measures_u_acre": "Acre",
-  "cmd_femmes_hallah_text": "When one kneads a sufficient quantity of dough (about 3.7 lb of flour, according to the most widespread opinion), one separates a portion while reciting a blessing. Formerly it was given to the priest; today it is burned. The blessing is said before separating, and the woman customarily adds a prayer."
+  "cmd_femmes_hallah_text": "When one kneads a sufficient quantity of dough (about 3.7 lb of flour, according to the most widespread opinion), one separates a portion while reciting a blessing. Formerly it was given to the priest; today it is burned. The blessing is said before separating, and the woman customarily adds a prayer.",
+  "mkn_opinion_nae": "{cm} in (Rav Naeh)",
+  "mkn_opinion_feinstein": "{cm} in (Rav Feinstein)",
+  "mkn_opinion_hazon": "{cm} in (Chazon Ish)",
+  "kotel_distance_value": "{km} mi",
+  "kotel_distance": "{km} mi away",
+  "zm_follow_point_km": "Updates beyond {km} mi",
+  "zm_follow_short": "Changes location by itself beyond {km} mi",
+  "zm_f_elevation": "Elevation (feet)",
+  "mkn_intro": "The Tabernacle is built on the command given to Moses (Exodus 25-31; 35-40), with measures in cubits. Touch an item to read its card, and choose the opinion on the length of the cubit to see feet."
  },
  "hallah": {
   "unit_lb": "lb",
@@ -16118,5 +16127,14 @@ window.TORAHAXE_UI.us = {
   "r_bless": "From 3.68 lb to 4.96 lb: challah is separated with the blessing, according to the most common custom. Those who follow the Chazon Ish (who requires 4.96 lb) separate it without a blessing.",
   "r_blessAll": "4.96 lb or more: challah is separated with the blessing, according to all opinions.",
   "note": "The thresholds vary according to opinion (2.65 lb, 3.68 lb, 4.96 lb) and some Sephardi and local customs differ: check with your rabbi."
+ },
+ "mapgame": {
+  "near": "{km} mi away: {points} points",
+  "near_zone": "{km} mi from the outline: {points} points",
+  "far": "{km} mi away: 0 points",
+  "far_zone": "{km} mi from the outline: 0 points"
  }
+};
+window.TORAHAXE_UI.usPhrases = {
+ "Fixez le bas de la mezouza juste au-dessus de {from} cm du sol, et gardez son haut sous {top} cm (un téfa'h sous le linteau).": "Fix the bottom of the mezuzah just above {from} in from the floor, and keep its top below {top} in (one tefach below the lintel)."
 };

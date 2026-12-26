@@ -610,7 +610,7 @@ function zmFollowSheet(body) {
     sheet.appendChild(head);
     sheet.appendChild(zmEl('p', 'zm-sheet-text', t('tools.zm_follow_ask_text')));
     const list = zmEl('ul', 'zm-sheet-list');
-    [t('tools.zm_follow_point_km', { km: ZM_MOVE_KM }), t('tools.zm_follow_point_open'), t('tools.zm_follow_point_private')].forEach(text => {
+    [t('tools.zm_follow_point_km', { km: typeof uiDistance === 'function' ? uiDistance(ZM_MOVE_KM) : ZM_MOVE_KM }), t('tools.zm_follow_point_open'), t('tools.zm_follow_point_private')].forEach(text => {
         const li = zmEl('li', '', text);
         li.prepend(zmLineIcon('check'));
         list.appendChild(li);
@@ -692,7 +692,7 @@ function zmPlaceEditor(body) {
         follow.onclick = zmToggleFollow;
         const ftext = zmEl('span', 'zm-gps-text');
         ftext.appendChild(zmEl('strong', '', t('tools.zm_follow')));
-        ftext.appendChild(zmEl('small', '', t('tools.zm_follow_short', { km: ZM_MOVE_KM })));
+        ftext.appendChild(zmEl('small', '', t('tools.zm_follow_short', { km: typeof uiDistance === 'function' ? uiDistance(ZM_MOVE_KM) : ZM_MOVE_KM })));
         follow.appendChild(ftext);
         follow.appendChild(zmEl('span', 'zm-switch'));
         card.appendChild(follow);
@@ -823,7 +823,8 @@ function zmPlaceEditor(body) {
     use.type = 'button';
     use.onclick = () => {
         if (!fields.lat.value || !fields.lon.value) { showToast(t('tools.zm_place_invalid')); return; }
-        zmUsePlace({ name: fields.name.value.trim(), lat: fields.lat.value, lon: fields.lon.value, elevation: fields.elevation.value || 0, tz: tz.value.trim() });
+        // L'altitude se saisit en pieds avec les unités américaines.
+        zmUsePlace({ name: fields.name.value.trim(), lat: fields.lat.value, lon: fields.lon.value, elevation: (fields.elevation.value || 0) * (typeof UI_US === 'boolean' && UI_US ? 0.3048 : 1), tz: tz.value.trim() });
     };
     details.appendChild(use);
     panel.appendChild(details);

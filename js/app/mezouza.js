@@ -131,23 +131,24 @@ function mzCalculator() {
     input.id = 'mz-opening';
     input.type = 'number';
     input.inputMode = 'numeric';
-    input.min = '50'; input.max = '400'; input.step = '1';
-    input.placeholder = '210';
-    try { input.value = localStorage.getItem(MZ_HEIGHT_KEY) || ''; } catch (e) { /* stockage indisponible */ }
+    const us = typeof UI_US === 'boolean' && UI_US, unit = us ? 2.54 : 1;   // centimètres par unité saisie
+    input.min = us ? '20' : '50'; input.max = us ? '160' : '400'; input.step = us ? 'any' : '1';
+    input.placeholder = us ? '83' : '210';
+    try { const cm = localStorage.getItem(MZ_HEIGHT_KEY); input.value = cm ? String(Math.round(cm / unit)) : ''; } catch (e) { /* stockage indisponible */ }
     row.appendChild(input);
-    row.appendChild(mzEl('span', 'mz-calc-unit', 'cm'));
+    row.appendChild(mzEl('span', 'mz-calc-unit', us ? 'in' : 'cm'));
     box.appendChild(row);
     const out = mzEl('p', 'mz-calc-result');
     out.id = 'mz-calc-result';
     out.setAttribute('aria-live', 'polite');
     box.appendChild(out);
     const update = () => {
-        const r = MezouzaCore.height(input.value);
+        const r = MezouzaCore.height(input.value ? parseFloat(input.value.replace(',', '.')) * unit : '');
         if (!r) { out.textContent = tx('Mesurez la hauteur de l\'ouverture pour connaître la hauteur de pose.'); return; }
         try { localStorage.setItem(MZ_HEIGHT_KEY, String(r.opening)); } catch (e) { /* valable pour cette séance */ }
         out.textContent = r.small
             ? tx('Moins de 80\u00a0cm : une ouverture si basse n\'oblige pas à la mezouza (il faut au moins 10 téfa\'him de haut).')
-            : tx('Fixez le bas de la mezouza juste au-dessus de {from}\u00a0cm du sol, et gardez son haut sous {top}\u00a0cm (un téfa\'h sous le linteau).', { from: r.from, top: r.top });
+            : tx('Fixez le bas de la mezouza juste au-dessus de {from}\u00a0cm du sol, et gardez son haut sous {top}\u00a0cm (un téfa\'h sous le linteau).', us ? { from: Math.round(input.value.replace(',', '.') * 2 / 3), top: Math.round(input.value.replace(',', '.') - 10 / unit) } : { from: r.from, top: r.top });
     };
     input.addEventListener('input', update);
     update();

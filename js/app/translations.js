@@ -5,8 +5,11 @@
 // (hors connexion) : l'écran s'affiche alors sans lui.
 function translationFetch(path) {
     if (UI_LANG === LanguageCore.BASE) return Promise.resolve(null);
-    return fetch(LanguageCore.textPath(UI_LANG, path)).then(res => (res.ok ? res.json() : null)).catch(() => null);
+    return fetch(LanguageCore.textPath(UI_LANG, path)).then(res => (res.ok ? res.json() : null)).then(translationUnits).catch(() => null);
 }
+
+// Unités américaines (js/usUnitsCore.js) : les textes traduits qui donnent des mesures métriques.
+function translationUnits(json) { return typeof UI_US === 'boolean' && UI_US && json ? UsUnitsCore.deep(json) : json; }
 
 // Un livre du Tanakh (data/tanakh/<livre>.json) avec la traduction de la langue de l'interface à la place du français. `french` garde son nom : c'est « la traduction »
 // pour tous les écrans ; `trLang` dit sa langue. Sans traduction, le livre garde son français.
@@ -53,7 +56,11 @@ if (UI_LANG !== LanguageCore.BASE) {
     const nativeFetch = (url, options) => {
         const m = typeof url === 'string' && (TRANSLATED_FILES.exec(url) || TRANSLATED_STORIES.exec(url));
         if (!m) return plainFetch(url, options);
-        return plainFetch(LanguageCore.textPath(UI_LANG, m[1]), options).then(res => (res.ok ? res : plainFetch(url, options)), () => plainFetch(url, options));
+        return plainFetch(LanguageCore.textPath(UI_LANG, m[1]), options).then(res => {
+            if (!res.ok) return plainFetch(url, options);
+            if (typeof UI_US !== 'boolean' || !UI_US) return res;
+            return res.json().then(json => new Response(JSON.stringify(translationUnits(json)), { headers: { 'Content-Type': 'application/json' } }));
+        }, () => plainFetch(url, options));
     };
     window.fetch = (url, options) => nativeFetch(url, options).then(res => {
         const pack = uiPack();

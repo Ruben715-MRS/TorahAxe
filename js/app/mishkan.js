@@ -118,6 +118,7 @@ function mknMetresText(sizeId) {
     const sizes = sizeId && MishkanCore.SIZES[sizeId];
     if (!sizes) return '';
     const parts = sizes.map(c => mknNum(MishkanCore.metres(c, mknOpinion)));
+    if (typeof UI_US === 'boolean' && UI_US) return ' (≈ ' + sizes.map(c => mknNum(MishkanCore.metres(c, mknOpinion) / 0.3048)).join(' × ') + ' ft)';
     return ' (≈ ' + parts.join(' × ') + ' m)';
 }
 
@@ -131,7 +132,7 @@ function mknOpinionControl(parent, onChange) {
     MishkanCore.CUBIT_OPINIONS.forEach(op => {
         const opt = document.createElement('option');
         opt.value = op;
-        opt.textContent = t('tools.mkn_opinion_' + op, { cm: mknNum(MishkanCore.cubitMetres(op) * 100) });
+        opt.textContent = t('tools.mkn_opinion_' + op, { cm: mknNum(MishkanCore.cubitMetres(op) * 100 / (typeof UI_US === 'boolean' && UI_US ? 2.54 : 1)) });
         select.appendChild(opt);
     });
     select.value = mknOpinion;

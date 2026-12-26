@@ -431,7 +431,7 @@ function kotelRender() {
     destinationName.appendChild(kotelEl('strong', '', t('tools.kotel_destination_name')));
     destination.appendChild(destinationName);
     const distance = kotelEl('div', 'kt-destination-distance');
-    distance.appendChild(kotelEl('strong', '', t('tools.kotel_distance_value', { km: Math.round(c.dir.distanceKm).toLocaleString(zmLocale()) })));
+    distance.appendChild(kotelEl('strong', '', t('tools.kotel_distance_value', { km: (typeof uiDistance === 'function' ? uiDistance(c.dir.distanceKm) : Math.round(c.dir.distanceKm)).toLocaleString(zmLocale()) })));
     distance.appendChild(kotelEl('span', '', t('tools.kotel_distance_note')));
     destination.appendChild(distance);
     body.appendChild(destination);

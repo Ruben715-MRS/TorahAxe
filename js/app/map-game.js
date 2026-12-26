@@ -255,7 +255,7 @@ function mapgameCheck() {
     }
     svg.querySelectorAll('.mapgame-pin').forEach(n => n.remove());
     mapgameMark(svg, last.touched, 'mapgame-pin');
-    const km = Math.round(last.distanceKm);
+    const km = uiDistance(last.distanceKm);
     const key = last.points === 100 ? (q.ring ? 'inside' : 'perfect') : last.points > 0 ? (q.ring ? 'near_zone' : 'near') : (q.ring ? 'far_zone' : 'far');
     const feedback = document.getElementById('mapgame-feedback');
     feedback.classList.toggle('is-wrong', last.points < 100);

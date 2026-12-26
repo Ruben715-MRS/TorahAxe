@@ -46,10 +46,17 @@ const UI_US = (() => {
     if (UI_LANG !== 'en') return false;
     try { return LanguageCore.unitSystem(localStorage.getItem(LanguageCore.UNITS_KEY)) === 'us'; } catch (e) { return true; }
 })();
+// Une distance en kilomètres dans l'unité du réglage, arrondie : les textes qui la citent écrivent « km », ou « mi » dans leur version américaine.
+function uiDistance(km) { return Math.round(UI_US ? km / 1.609344 : km); }
 let uiPackRenamed = false;
 function uiPack() {
     const pack = UI_LANG !== LanguageCore.BASE && typeof window !== 'undefined' && window.TORAHAXE_UI ? window.TORAHAXE_UI : null;
-    if (pack && !uiPackRenamed) { uiPackRenamed = true; if (UI_US) LanguageCore.overlay(pack.strings, pack.us); LanguageCore.renameEvening(pack, UI_EVENING); }
+    if (pack && !uiPackRenamed) { uiPackRenamed = true; if (UI_US) {
+        // Les textes métriques sont convertis ; ceux qui ont leur propre version américaine (ui/en.js, blocs `us` et `usPhrases`) la prennent ensuite.
+        if (typeof UsUnitsCore !== 'undefined') UsUnitsCore.deep(pack, ['us', 'usPhrases']);
+        LanguageCore.overlay(pack.strings, pack.us);
+        LanguageCore.overlay(pack.phrases, pack.usPhrases);
+    } LanguageCore.renameEvening(pack, UI_EVENING); }
     return pack;
 }
 
