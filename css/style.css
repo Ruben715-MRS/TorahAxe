@@ -21568,9 +21568,10 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .arkgame-scene { display: block; width: 100%; height: 100%; }
 .arkgame-animal { position: absolute; left: 14%; bottom: 3%; width: 30%; transform-origin: center bottom; }
 .arkgame-animal.is-arriving { animation: arkgame-arrive .5s ease-out; }
-.arkgame-animal.is-boarding { animation: arkgame-board 1.6s ease-in forwards; }
+.arkgame-animal.is-boarding { animation: arkgame-board 1.9s linear forwards; }
 @keyframes arkgame-arrive { from { left: -32%; } to { left: 14%; } }
-@keyframes arkgame-board { 0% { left: 14%; bottom: 3%; transform: scale(1); opacity: 1; } 85% { opacity: 1; } 100% { left: 57%; bottom: 42%; transform: scale(.4); opacity: 0; } }
+/* Il marche jusqu'au pied de la passerelle (au premier tiers), puis la monte jusqu'à la porte : son milieu est à 15 % de `left`. */
+@keyframes arkgame-board { 0% { left: 14%; bottom: 3%; transform: scale(1); opacity: 1; } 35% { left: 35%; bottom: 7%; transform: scale(.85); } 90% { opacity: 1; } 100% { left: 57%; bottom: 43%; transform: scale(.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .arkgame-animal.is-arriving, .arkgame-animal.is-boarding { animation: none; } }
 .arkgame-aboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 28px; margin-top: 4px; }
 .arkgame-aboard img { width: 30px; height: 26px; }
