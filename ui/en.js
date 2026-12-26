@@ -7512,6 +7512,28 @@ window.TORAHAXE_UI = {
    "finish": "See the score",
    "found": "{found} correct answers out of {total}: {score} points."
   },
+  "basketgame": {
+    "title": "The Baskets",
+    "desc": "Put each food in the basket of its blessing.",
+    "section_aria": "Level",
+    "section_easy": "3 baskets",
+    "section_all": "6 baskets",
+    "how": "Fifteen foods to sort, each into the basket of the blessing said before eating it.",
+    "how_move_head": "Sorting.",
+    "how_move": "Tap a basket, or drag the food onto it.",
+    "how_levels_head": "Two levels.",
+    "how_levels": "With three baskets, the food waits. With six, it falls, faster and faster, and you have three lives.",
+    "how_errors_head": "Mistakes.",
+    "how_errors": "The rule appears and the food comes back a little later. One hundred points if it is sorted right the first time.",
+    "status": "{n} of {total} sorted · {lives}",
+    "status_easy": "{n} of {total} sorted",
+    "wrong": "{food}: {name}.",
+    "late": "Too late! {food}: {name}.",
+    "continue": "Continue",
+    "pause": "Pause",
+    "resume": "Resume",
+    "found": "{found} of {total} sorted first time: {score} points."
+  },
   "snakegame": {
     "script_aria": "Script",
     "script_square": "Square",

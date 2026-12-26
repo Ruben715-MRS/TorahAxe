@@ -8384,6 +8384,28 @@
     "row_due": "{total} à revoir aujourd'hui, en une seule séance",
     "row_none": "Rien à revoir aujourd'hui"
   },
+  "basketgame": {
+    "title": "Les paniers",
+    "desc": "Rangez chaque aliment dans le panier de sa bénédiction.",
+    "section_aria": "Niveau",
+    "section_easy": "3 paniers",
+    "section_all": "6 paniers",
+    "how": "Quinze aliments à ranger, chacun dans le panier de sa bénédiction initiale.",
+    "how_move_head": "Ranger.",
+    "how_move": "Touchez un panier, ou faites glisser l'aliment dessus.",
+    "how_levels_head": "Deux niveaux.",
+    "how_levels": "À trois paniers, l'aliment attend. À six, il descend, de plus en plus vite, et l'on a trois vies.",
+    "how_errors_head": "En cas d'erreur.",
+    "how_errors": "La règle s'affiche et l'aliment revient un peu plus tard. Cent points s'il est bien rangé du premier coup.",
+    "status": "{n} sur {total} rangés · {lives}",
+    "status_easy": "{n} sur {total} rangés",
+    "wrong": "{food} : {name}.",
+    "late": "Trop tard ! {food} : {name}.",
+    "continue": "Continuer",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "found": "{found} sur {total} rangés du premier coup : {score} points."
+  },
   "snakegame": {
     "script_aria": "Écriture",
     "script_square": "Carrée",

@@ -21480,3 +21480,19 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .snakegame-down::before { transform: rotate(180deg); }
 .snakegame-right { grid-area: right; }
 .snakegame-right::before { transform: rotate(90deg); }
+
+/* Les paniers (js/app/basket-game.js) : la zone où l'aliment descend, puis les paniers en bas. */
+.basketgame-arena { position: relative; min-height: 240px; border: 2px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
+.basketgame-food { position: absolute; left: 50%; width: 180px; margin-left: -90px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border: 2px solid #d4a017; border-radius: 16px; background: #fff; color: #001a4b; text-align: center; font-size: 17px; line-height: 1.2; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 2; }
+.basketgame-icon { font-size: 44px; line-height: 1.15; }
+.basketgame-food.is-paused { opacity: .5; }
+.game-screen .basketgame-pause { position: absolute; top: 8px; right: 8px; width: 40px; min-height: 40px; margin: 0; padding: 0; }
+.basketgame-card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px; text-align: center; color: var(--text-dark); z-index: 3; }
+.basketgame-card strong { font-size: 20px; }
+.basketgame-card p { margin: 0; color: var(--muted-text); line-height: 1.45; }
+.basketgame-baskets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.basketgame-basket { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 8px 4px; border: 2px solid var(--border-soft); border-top-width: 6px; border-radius: 6px 6px 18px 18px; background: var(--surface-2); color: var(--text-dark); font: inherit; cursor: pointer; }
+.basketgame-basket strong { font-size: 14px; }
+.basketgame-basket span { font-size: 15px; color: var(--muted-text); }
+.basketgame-basket.is-right { border-color: var(--progress-green); background: var(--selected-tint); }
+.basketgame-basket.is-wrong { border-color: var(--danger-red-text); }
