@@ -226,8 +226,8 @@ function homeCountdownSettingsRender(body) {
         }
     }));
     list.appendChild(uiSwitchRow({
-        title: tx('Liste «\u00A0Avant Chabbat\u00A0»'),
-        sub: tx('Les préparatifs à cocher, le vendredi'),
+        title: tx('Liste des préparatifs'),
+        sub: tx('À cocher la veille de Chabbat et des fêtes'),
         checked: shabbatPrepShown,
         onChange: on => {
             shabbatPrepSetShown(on);

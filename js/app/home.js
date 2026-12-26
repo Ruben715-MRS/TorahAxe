@@ -1259,7 +1259,10 @@ function homeHolyEve(content, day, service) {
     const light = WidgetDataCore.lightingOn(day.fixed, day.israel, day.now, i => homeZmanimOf(day, i));
     if (!light) return null;
     // La veille de Kippour, la carte du jeûne donne déjà l'heure : pas de seconde carte (ni de carte de période à venir quand c’est Chabbat).
-    if (light.feast === 'kippour') return 'kippour';
+    if (light.feast === 'kippour') {
+        homePrep(content, day, light);
+        return 'kippour';
+    }
     const feasts = {
         roshhachana: tx('Roch Hachana'), pessah: tx('Pessah'), chavouot: tx('Chavouot'), souccot: tx('Souccot'),
         chemini: tx('Chémini Atséret'), simhat: tx('Sim\'hat Torah')
@@ -1297,14 +1300,32 @@ function homeHolyEve(content, day, service) {
     card.appendChild(arrow);
     if (light.shabbat && service.occasions && service.occasions.indexOf('hanouka') >= 0) card.appendChild(hEl('em', '', t('welcome.hanouka_friday')));
     content.appendChild(card);
-    // Sous la carte d'un Chabbat : les préparatifs à cocher, jusqu'à l'allumage.
-    if (light.shabbat) {
-        const par = homeParashaName(day);
-        const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
-        const prep = shabbatPrepCard({ week: day.fixed + 1, readParasha: par && !light.feast ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null });
-        if (prep) content.appendChild(prep);
-    }
+    homePrep(content, day, light);
     return period;
+}
+
+// Les préparatifs à cocher, la veille d'un Chabbat ou d'une fête, jusqu'à l'allumage.
+function homePrep(content, day, light) {
+    const flags = fixed => SiddurCore.contextFor(fixed, day.israel).flags;
+    // Le soir d'un second jour (ou Chabbat après une fête) : on ne touche pas au téléphone, pas de liste.
+    if (flags(day.fixed).shabbat || flags(day.fixed).yomTov) return;
+    const ahead = [];
+    for (let k = 1; k <= light.days; k++) ahead.push(SiddurCore.contextFor(day.fixed + k, day.israel));
+    // La fête qui commence à la sortie de ce Chabbat.
+    const next = light.shabbat && !light.feast && ahead[1] && ahead[1].flags.yomTov ? ahead[1] : null;
+    const then = !next ? null : next.flags.roshHashana ? 'roshhachana' : next.hebrew.month === 'Tishri' && next.hebrew.day === 10 ? 'kippour' : SiddurCore.yomTovFestival(next);
+    // La fête qui commence avant le Chabbat et le touche : Érouv tavchiline.
+    const erouv = !!light.feast && light.feast !== 'kippour' && !light.shabbat && ahead.slice(1).some(c => c.flags.shabbat);
+    const open = { roshhachana: openRochHachana, pessah: openPessah, chavouot: openChavouot, souccot: openSouccot, chemini: openSouccot, simhat: openSouccot }[light.feast];
+    const par = homeParashaName(day);
+    const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
+    const prep = shabbatPrepCard({
+        week: day.fixed + 1, feast: light.feast, shabbat: light.shabbat, then: then, erouv: erouv,
+        last: light.feast === 'pessah' && ahead[0].hebrew.day >= 21,
+        readParasha: par && !light.feast ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null,
+        showErouv: erouv && open ? () => open('screen-main') : null
+    });
+    if (prep) content.appendChild(prep);
 }
 
 function homeScheduleEdges(times) {

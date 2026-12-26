@@ -2,8 +2,9 @@
 // === « AVANT CHABBAT » : L'ÉTAT DE LA LISTE DES PRÉPARATIFS ===
 // =========================================================================
 // La liste affichée sous la carte du vendredi sur l'accueil (js/app/shabbat-prep.js). Pur : testable sous `npm test`.
-// État : { week (jour fixe du Chabbat préparé), checked: [ids], custom: [{ id, text }], removed: [ids des lignes de départ retirées] }.
-// Les coches repartent de zéro chaque semaine ; les lignes ajoutées et retirées restent.
+// Elle sert aussi la veille des fêtes (itemsFor dit quelles lignes).
+// État : { week (jour fixe du Chabbat ou de la fête préparés), checked: [ids], custom: [{ id, text }], removed: [ids des lignes de départ retirées] }.
+// Les coches repartent de zéro à chaque veille ; les lignes ajoutées et retirées restent.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.ShabbatPrepCore = factory();
@@ -54,5 +55,27 @@
         return { done: visible.filter(function (id) { return s.checked.indexOf(id) >= 0; }).length, total: visible.length };
     }
 
-    return { MAX_TEXT: MAX_TEXT, normalize: normalize, forWeek: forWeek, toggle: toggle, add: add, remove: remove, restore: restore, count: count };
+    // Les lignes de départ qui valent pour cette veille. o : { feast (la fête qui commence : 'roshhachana' | 'kippour' | 'pessah' | 'chavouot' | 'souccot' |
+    // 'chemini' | 'simhat', ou null), shabbat (demain est Chabbat), then (la fête qui commence à la sortie de ce Chabbat, ou null), last (7e jour de Pessah),
+    // erouv (la fête touche au Chabbat qui la suit) }. Une veille de Chabbat suivie d'une fête prépare les deux.
+    function itemsFor(o) {
+        var feast = o.feast || o.then || null, kippour = o.feast === 'kippour', out = {};
+        function put(list) { list.forEach(function (id) { out[id] = true; }); }
+        put(['lumieres', 'plata', 'frigo', 'douche', 'habits', 'telephone', 'tsedaka', 'bougies']);
+        if (!kippour) put(['plats', 'vin', 'table', feast === 'pessah' && o.feast ? 'matsot' : 'hallot']);
+        if (o.shabbat) put(['poches']);
+        if (!o.feast) put(['paracha']);
+        if (o.erouv) put(['erouv']);
+        if (feast) put(['flamme']);
+        if (feast === 'roshhachana') put(['simanim', 'fruit', 'hatarat']);
+        if (kippour) put(['mafseket', 'pardon', 'mikve', 'blanc', 'chaussures', 'yizkor']);
+        if (feast === 'pessah' && !o.last) put(['hamets', 'seder', 'haggada', 'matsot']);
+        if (feast === 'pessah' && o.last) put(['yizkor']);
+        if (feast === 'chavouot') put(['lait', 'tikoun', 'yizkor']);
+        if (feast === 'souccot') put(['soucca', 'loulav']);
+        if (feast === 'chemini') put(['yizkor']);
+        return Object.keys(out);
+    }
+
+    return { itemsFor: itemsFor, MAX_TEXT: MAX_TEXT, normalize: normalize, forWeek: forWeek, toggle: toggle, add: add, remove: remove, restore: restore, count: count };
 }));

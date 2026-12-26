@@ -32,3 +32,20 @@ test('ajouter et retirer : ids libres, texte borné, rétablir les lignes de dé
     assert.strictEqual(P.add(s, '   '), s);
     assert.deepStrictEqual(P.restore(P.remove(s, 'plats')).removed, []);
 });
+
+test('les lignes suivent la veille : Chabbat, fêtes, Kippour, Chabbat suivi d\'une fête', () => {
+    const has = o => new Set(P.itemsFor(o));
+    const chabbat = has({ shabbat: true });
+    assert.ok(chabbat.has('hallot') && chabbat.has('paracha') && chabbat.has('poches') && !chabbat.has('flamme'));
+    const seder = has({ feast: 'pessah' });
+    assert.ok(seder.has('matsot') && seder.has('seder') && seder.has('hamets') && seder.has('flamme'));
+    assert.ok(!seder.has('hallot') && !seder.has('paracha') && !seder.has('poches'));
+    const last = has({ feast: 'pessah', last: true });
+    assert.ok(last.has('matsot') && last.has('yizkor') && !last.has('seder'));
+    const kippour = has({ feast: 'kippour' });
+    assert.ok(kippour.has('mafseket') && kippour.has('chaussures') && !kippour.has('vin') && !kippour.has('hallot'));
+    assert.ok(has({ feast: 'roshhachana', erouv: true }).has('erouv'));
+    assert.ok(has({ feast: 'chavouot', shabbat: true }).has('poches'));
+    const veille = has({ shabbat: true, then: 'pessah' });
+    assert.ok(veille.has('hallot') && veille.has('seder') && veille.has('flamme') && veille.has('paracha'));
+});

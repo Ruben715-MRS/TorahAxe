@@ -3,7 +3,7 @@
 // =========================================================================
 // Une ligne sous « Ce soir · Chabbat » (js/app/home.js, homeHolyEve), repliée par défaut ; dépliée, on coche, et « Personnaliser » ajoute ou retire des lignes.
 // L'état est dans js/shabbatPrepCore.js. Réglage d'affichage : Réglages › Accueil et étude.
-// À RELIRE PAR UN RAV : le contenu et les formules de la liste de départ (shabbatPrepSections).
+// À RELIRE PAR UN RAV : le contenu des listes de départ (shabbatPrepSections et ShabbatPrepCore.itemsFor).
 
 const SHABBAT_PREP_KEY = 'torahaxe_shabbat_prep_v1';
 const SHABBAT_PREP_SHOW_KEY = 'torahaxe_home_shabbat_prep_v1';
@@ -20,33 +20,54 @@ function shabbatPrepSetShown(on) {
     try { localStorage.setItem(SHABBAT_PREP_SHOW_KEY, String(on)); } catch (e) { /* valable pour cette séance */ }
 }
 
-function shabbatPrepSections() {
+// Toutes les lignes de départ ; ShabbatPrepCore.itemsFor choisit celles de cette veille.
+function shabbatPrepSections(o) {
+    const wanted = ShabbatPrepCore.itemsFor(o);
     return [
         { title: tx('Maison'), items: [
             ['lumieres', tx('Lumières et minuteries réglées')],
             ['plata', tx('Plata et bouilloire branchées')],
-            ['frigo', tx('Lampe du réfrigérateur neutralisée')]
+            ['frigo', tx('Lampe du réfrigérateur neutralisée')],
+            ['flamme', tx('Bougie de 24\u00A0h ou veilleuse allumée')],
+            ['soucca', tx('Soucca prête')],
+            ['hamets', tx('\'Hamets cherché, brûlé et vendu')]
         ] },
         { title: tx('Table et repas'), items: [
+            ['mafseket', tx('Repas avant le jeûne')],
             ['plats', tx('Plats cuits')],
             ['vin', tx('Vin ou jus pour le Kiddouch')],
             ['hallot', tx('Deux \'hallot')],
+            ['matsot', tx('Matsot')],
+            ['seder', tx('Plateau du Séder préparé')],
+            ['simanim', tx('Simanim (pomme, miel, grenade…)')],
+            ['fruit', tx('Fruit nouveau pour le second soir')],
+            ['lait', tx('Mets lactés')],
             ['table', tx('Table dressée')]
         ] },
         { title: tx('Pour soi'), items: [
             ['douche', tx('Douche')],
-            ['habits', tx('Habits de Chabbat')],
+            ['mikve', tx('Mikvé')],
+            ['habits', o.feast ? tx('Habits de fête') : tx('Habits de Chabbat')],
+            ['blanc', tx('Vêtements blancs')],
+            ['chaussures', tx('Chaussures sans cuir')],
+            ['pardon', tx('Demander pardon à ses proches')],
             ['telephone', tx('Téléphone et réveils coupés')]
         ] },
         { title: tx('Avant l\'allumage'), items: [
+            ['erouv', tx('Érouv tavchiline')],
             ['tsedaka', tx('Tsédaka')],
             ['poches', tx('Poches vidées')],
+            ['yizkor', tx('Bougie du souvenir (Yizkor)')],
             ['bougies', tx('Bougies prêtes')]
         ] },
-        { title: tx('Étude'), items: [
-            ['paracha', tx('La paracha : deux fois le texte, une fois le Targoum')]
+        { title: tx('Étude et prières'), items: [
+            ['paracha', tx('La paracha : deux fois le texte, une fois le Targoum')],
+            ['hatarat', tx('Hatarat nedarim')],
+            ['haggada', tx('Haggadot sorties')],
+            ['loulav', tx('Loulav et étrog prêts')],
+            ['tikoun', tx('Livre d\'étude pour la nuit (Tikoun)')]
         ] }
-    ];
+    ].map(s => ({ title: s.title, items: s.items.filter(([id]) => wanted.indexOf(id) >= 0) }));
 }
 
 function shabbatPrepLoad(week) {
@@ -69,7 +90,8 @@ function shabbatPrepTyping() {
     return !!a && a.isConnected && a.classList.contains('shabbat-prep-input');
 }
 
-// o : { week (jour fixe du Chabbat), readParasha (ouvre la paracha, ou null) }.
+// o : { week (jour fixe du premier jour préparé), feast, shabbat, then, last, erouv (voir ShabbatPrepCore.itemsFor),
+//       readParasha, showErouv (ouvrent la paracha, la fiche de l'Érouv ; ou null) }.
 function shabbatPrepCard(o) {
     if (!shabbatPrepShown) return null;
     shabbatPrepLoad(o.week);
@@ -85,7 +107,7 @@ function shabbatPrepCard(o) {
 
 function shabbatPrepDraw(root, o, draw) {
     const state = shabbatPrepState;
-    const sections = shabbatPrepSections().map(s => ({ title: s.title, items: s.items.filter(([id]) => state.removed.indexOf(id) < 0) }));
+    const sections = shabbatPrepSections(o).map(s => ({ title: s.title, items: s.items.filter(([id]) => state.removed.indexOf(id) < 0) }));
     if (state.custom.length) sections.push({ title: tx('Mes ajouts'), items: state.custom.map(c => [c.id, c.text]) });
     const visible = [].concat(...sections.map(s => s.items.map(([id]) => id)));
     const { done, total } = ShabbatPrepCore.count(state, visible);
@@ -100,7 +122,10 @@ function shabbatPrepDraw(root, o, draw) {
     });
     head.dataset.focus = 'head';
     head.setAttribute('aria-expanded', String(shabbatPrepOpen));
-    head.append(hEl('span', 'shabbat-prep-title', ready ? tx('✓ Tout est prêt · Chabbat chalom') : tx('Avant Chabbat')),
+    const title = o.feast === 'kippour' ? tx('Avant Kippour') : o.feast ? tx('Avant la fête') : tx('Avant Chabbat');
+    const wish = o.feast === 'kippour' ? tx('✓ Tout est prêt · Gmar \'hatima tova') : o.feast === 'roshhachana' ? tx('✓ Tout est prêt · Chana tova')
+        : o.feast ? tx('✓ Tout est prêt · \'Hag saméa\'h') : tx('✓ Tout est prêt · Chabbat chalom');
+    head.append(hEl('span', 'shabbat-prep-title', ready ? wish : title),
         hEl('span', 'shabbat-prep-count', ready ? '' : done + ' / ' + total));
     const arrow = hEl('span', 'shabbat-prep-arrow', '›');
     arrow.setAttribute('aria-hidden', 'true');
@@ -145,6 +170,12 @@ function shabbatPrepDraw(root, o, draw) {
                     read.textContent = tx('Lire ›');
                     read.setAttribute('aria-label', tx('Lire la paracha'));
                     li.appendChild(read);
+                }
+                if (id === 'erouv' && o.showErouv) {
+                    const see = hButton('shabbat-prep-link', o.showErouv);
+                    see.textContent = tx('Voir ›');
+                    see.setAttribute('aria-label', tx('Voir l\'Érouv tavchiline'));
+                    li.appendChild(see);
                 }
             }
             list.appendChild(li);
