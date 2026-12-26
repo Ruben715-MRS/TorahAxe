@@ -12165,6 +12165,7 @@ window.TORAHAXE_UI = {
   "Kiddouch du {date} au soir : {festival}.": "Kiddush for the evening of {date}: {festival}.",
   "Kiddouch de ce soir": "Tonight’s Kiddush",
   "Kiddouch du soir de fête": "Festival evening Kiddush",
+  "Ce soir-là": "That evening",
   "Si l'on a oublié le samedi soir": "If it was forgotten on Saturday night",
   "Le Choul'han Aroukh permet jusqu'à la fin du mardi et cite un avis qui s'arrête au dimanche (299, 6). Le Rav Ovadia Yossef retient le plus strict : jusqu'au dimanche avant le coucher du soleil, et seulement si l'on n'a encore rien mangé ('Hazon Ovadia, Chabbat). Il faut donc la faire dès qu'on s'en souvient, avant de manger.": "The Shulchan Arukh permits it until the end of Tuesday and cites an opinion that stops at Sunday (299:6). Rav Ovadia Yosef follows the stricter view: until Sunday before sunset, and only if nothing has yet been eaten (Chazon Ovadia, Shabbat). It must therefore be made as soon as one remembers, before eating.",
   "Jusqu'au mardi avant le coucher du soleil, même si l'on a déjà mangé (Rema 299, 6). Mais on la fait dès qu'on s'en souvient, avant de manger.": "Until Tuesday before sunset, even if one has already eaten (Rema 299:6). But it is made as soon as one remembers, before eating.",

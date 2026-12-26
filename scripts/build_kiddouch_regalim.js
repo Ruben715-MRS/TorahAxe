@@ -13,6 +13,10 @@ const bare = s => S.stripNiqqud(S.plain(S.parse(s))).replace(/\s+/g, ' ').trim()
 const find = (segments, re) => { const x = segments.find(s => re.test(bare(s))); if (!x) throw new Error('introuvable : ' + re); return x; };
 // Un motif qui trouve des mots dans un texte vocalisé, quel que soit l'ordre des signes.
 const pointed = words => new RegExp(words.split('').join('[\\u0591-\\u05C7]*'));
+// Les mots du Chabbat au milieu d'une phrase, sous la forme que le lecteur reconnaît (« בשבת: … ») : en évidence le Chabbat, masqués les autres jours.
+const inlineShabbat = s => s
+    .replace(/<small>\(בשבת ([^)<]*)\)<\/small>/g, '<small>בשבת: $1</small>')
+    .replace(/\(\s*<small>\s*לשבת:\s*<\/small>\s*([^)<]*)\)/g, '<small>בשבת: $1</small>');
 // Coupe la bénédiction « Acher ba'har banou » autour du nom de la fête.
 function cut(blessing) {
     const a = blessing.search(pointed('חג המצות')), m = new RegExp(pointed('חרותנו').source + '[\\u0591-\\u05C7]*[.,:]?\\s*').exec(blessing);
@@ -38,6 +42,7 @@ for (const rite of ['', 'ashkenaz', 'habad']) {
     else rows.push(['motsch', find(hag, /^ברוך אתה.*מאורי האש/)], ['motsch', find(hag, /^ברוך אתה.{0,40}המבדיל בין קדש לקדש/)]);
     rows.push(['sukkot', rite ? sukka.replace(/יְהֹוָה/g, 'יְיָ') : sukka], ['zman', find(hag, /^ברוך אתה.*(שהחינו|שהחיינו)/)]);
 
+    rows.forEach(r => { r[1] = inlineShabbat(r[1]); });
     const id = 'regalim-kiddouch', he = 'קידוש ליל יום טוב', fr = 'Kiddouch du soir de fête';
     const file = { v: 1, id, he, fr, ref: 'Kadech de la Haggada du rite\u00a0; noms des fêtes\u00a0: Amida des fêtes', segments: rows.map(r => r[1]), when: rows.map(r => r[0]) };
     fs.writeFileSync(path.join(ROOT, dir + id + '.json'), JSON.stringify(file) + '\n');

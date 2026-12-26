@@ -5328,6 +5328,7 @@ window.TORAHAXE_UI = {
   "Kiddouch du {date} au soir : {festival}.": "קידוש ליל {date}: {festival}.",
   "Kiddouch de ce soir": "הקידוש של הערב",
   "Kiddouch du soir de fête": "קידוש ליל יום טוב",
+  "Ce soir-là": "באותו ערב",
   "Chabbat est sorti": "יצאה השבת",
   "La prochaine prière": "התפילה הבאה",
   "Boussole vers le Kotel": "מצפן לכותל",

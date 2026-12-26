@@ -5323,12 +5323,21 @@ function sdRenderSection(section) {
     if (outline.length) sdOutlineOpen = { id: section.id, parts: [] };       // rempli à mesure que les titres sont posés
     const world = sefarade ? SiddurCore.worldFor(section.id, sdView.ids) : null;      // les quatre mondes (Cha'harit séfarade)
     const kiddouch = section.when ? sdKiddouchNight() : null;
+    const viewCtx = sdCtx;
+    if (kiddouch) sdCtx = kiddouch;          // les mots du Chabbat au milieu d'une phrase suivent le soir du Kiddouch
     while (i < trees.length) {
-        // Le Kiddouch de fête : les passages des autres soirs sont repliés (« pas aujourd'hui »).
+        // Le Kiddouch de fête : les passages du soir sont encadrés, ceux des autres soirs repliés (« pas aujourd'hui »).
         const when = kiddouch && SD_KIDDOUCH_WHEN[section.when[i]];
-        if (when && !when[1](kiddouch)) {
-            out.appendChild(sdVarBlock([], when[0], SiddurCore.plain([trees[i]]), host => { host.appendChild(seg(i)); }, 'off'));
-            i++;
+        if (when) {
+            const from = i;
+            while (i < trees.length && section.when[i] === section.when[from]) i++;
+            const to = i;
+            const on = !!when[1](kiddouch);
+            const fill = host => { for (let k = from; k < to; k++) host.appendChild(seg(k)); };
+            if (on && section.when[from] === 'zman') { fill(out); continue; }      // Chéhé'héyanou se dit presque toujours : pas d'encadré
+            const block = sdVarBlock([], when[0], SiddurCore.plain([trees[from]]), fill, on ? 'on' : 'off');
+            if (on && kiddouch.fixed - 1 !== sdCivilFixed()) block.querySelector('.sd-chip').textContent = sdT('Ce soir-là');   // lu à l'avance
+            out.appendChild(block);
             continue;
         }
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
@@ -5582,6 +5591,7 @@ function sdRenderSection(section) {
         hatAfter(g.from, g.to, !!(nextG && sdBerakhaStart(bares[nextG.from], bkList) && open && sdBerakhaStart(bares[nextG.from], bkList).id === open.id));
         i = g.to + 1;
     }
+    sdCtx = viewCtx;
     if (section.id === 'birkat-hamazon' && sdPrefs.zimWed && sdPrefs.zim !== 1) {
         const note = sdEl('div', 'sd-chevaberakhot');
         const tx = sdEl('p', 'sd-origin', 'Repas de mariage : on récite maintenant les sept bénédictions nuptiales sur une coupe de vin (voir le texte).');
