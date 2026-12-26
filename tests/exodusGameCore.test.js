@@ -12,7 +12,7 @@ function play(g, wants, seconds = 240) {
     for (let i = 0; i < seconds / DT && !g.over; i++) {
         const next = g.objects.find(o => o.x > K.HERO_X - 10);
         if (next && next.x - K.HERO_X < K.SPEEDS[g.level] * 0.3 && wants(g, next)) K.jump(g);
-        all.push(...K.tick(g, DT));
+        all.push(...K.advance(g), ...K.tick(g, DT));
     }
     return all;
 }
@@ -37,7 +37,11 @@ test('sortie : en sautant à bon escient, on arrive au Sinaï sans rien perdre, 
             const events = play(g, careful);
             assert.ok(g.won, level + ' ' + seed);
             assert.deepStrictEqual([g.lives, g.found, g.score], [K.LIVES, 13, 1300], level + ' ' + seed);
-            assert.deepStrictEqual(events.filter(e => e.type === 'got').map(e => e.id), K.STEPS.map(s => s.id));
+            // La mer ne s'attrape pas : elle se traverse, en scènes.
+            assert.deepStrictEqual(events.filter(e => e.type === 'got').map(e => e.id), K.STEPS.map(s => s.id).filter(id => id !== 'sea'));
+            assert.deepStrictEqual(g.results.map(r => r.id), K.STEPS.map(s => s.id));
+            assert.deepStrictEqual(events.filter(e => e.type === 'scene').map(e => e.id), ['leave', 'shore', 'pray', 'command', 'wade', 'split', 'cross', 'climb', 'song', '']);
+            assert.strictEqual(events.filter(e => e.type === 'step').length, K.WADE_STEPS - 1);
         }
     }
 });
@@ -56,4 +60,13 @@ test('sortie : sans sauter, rien n\'est pris ; les rochers ne coûtent une vie q
     const hard = K.createGame({ level: 'hard', rng: seeded() });
     play(hard, () => false, 120);
     assert.deepStrictEqual([hard.step, hard.lives, hard.over], [0, 0, true]);
+});
+
+test('sortie : devant la mer, rien ne presse et un doigt trop rapide ne saute pas les scènes', () => {
+    const g = K.createGame({ rng: seeded() });
+    g.scene = 'shore';
+    assert.deepStrictEqual([K.advance(g), K.jump(g)], [[], false]);
+    for (let i = 0; i < 60 / DT; i++) K.tick(g, DT);
+    assert.deepStrictEqual([g.scene, g.lives, g.dist, g.objects.length], ['shore', K.LIVES, 0, 0]);
+    assert.strictEqual(K.advance(g)[0].id, 'pray');
 });

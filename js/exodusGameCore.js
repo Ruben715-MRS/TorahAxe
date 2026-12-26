@@ -1,7 +1,8 @@
 // =========================================================================
 // === TORAHAXE — « SORTIE D'ÉGYPTE » : LA COURSE ET SES RÈGLES (pur, sans DOM, testé) ===
 // =========================================================================
-// L'enfant court tout seul et saute. Il attrape, dans l'ordre, les dix plaies (Exode 7 à 12, dans l'ordre de la Haggada), puis la sortie, la mer et le mont Sinaï.
+// L'enfant court tout seul et saute. Il attrape, dans l'ordre, les dix plaies (Exode 7 à 12, dans l'ordre de la Haggada), puis la sortie. La mer ne s'attrape pas : elle se vit,
+// en scènes (les Égyptiens au loin, la prière, les pas dans l'eau comme Nahchon ben Aminadav, l'ouverture, la traversée, le chant). Ensuite, le mont Sinaï.
 // Un médaillon pris hors de son tour coûte une vie. Les rochers : on trébuche (au niveau avec l'aide), ou l'on perd une vie (au niveau de mémoire).
 // Le monde fait 360 × 300 : le sol est à GROUND, le personnage reste à HERO_X et les objets viennent à lui. `h` est la hauteur de ses pieds au-dessus du sol.
 // À RELIRE PAR UN RAV.
@@ -26,17 +27,25 @@
     var ITEM_REACH = 36, ROCK_REACH = 22, ROCK_H = 20;
     var GAP = 240, GAP_MORE = 60;                       // l'écart entre deux objets : plus long qu'un saut, un seul à la fois
 
+    // Les scènes de la mer, dans l'ordre : leave, shore, pray, command, wade, split, cross, climb, song. Celles qui ont une durée passent seules ; les autres
+    // attendent un toucher (`advance`). WAIT empêche un doigt qui tapait « Sauter » de les traverser sans les voir ; STEP sépare deux pas dans l'eau.
+    var TIMES = { leave: 3.5, pray: 4, split: 4.5, cross: 6, climb: 3 };
+    var NEXT = { leave: 'shore', pray: 'command', split: 'cross', cross: 'climb' };
+    var WADE_STEPS = 4;
+    var WAIT = 0.8, STEP = 0.5, LAST_STEP = 1.4;
+    var MOVING = { leave: true, cross: true, climb: true };   // le sol défile
+
     // options : { level, rng }.
     function createGame(options) {
         var o = options || {};
         return { level: LEVELS.indexOf(o.level) >= 0 ? o.level : 'easy', rng: o.rng || Math.random, step: 0, lives: LIVES, h: 0, vy: 0, dist: 0, toNext: 60,
-            since: 2, objects: [], safe: 0, mistake: false, score: 0, found: 0, results: [], over: false, won: false };
+            since: 2, objects: [], safe: 0, scene: null, t: 0, wade: 0, mistake: false, score: 0, found: 0, results: [], over: false, won: false };
     }
 
     function current(g) { return STEPS[g.step] || null; }
 
     function jump(g) {
-        if (g.over || g.h > 0) return false;
+        if (g.over || g.scene || g.h > 0) return false;
         g.vy = JUMP;
         g.h = 0.01;
         return true;
@@ -62,11 +71,44 @@
         events.push({ type: 'over' });
     }
 
-    // Avance de `dt` secondes ; renvoie ce qui s'est passé : { type: 'got' | 'wrong' | 'trip' | 'over', id }.
+    function enter(g, scene, events) {
+        g.scene = scene;
+        g.t = 0;
+        events.push({ type: 'scene', id: scene || '' });
+    }
+
+    // Le toucher d'une scène qui attend : prier, faire un pas dans l'eau, quitter le chant. Renvoie les événements (vide : le toucher n'a rien fait).
+    function advance(g) {
+        var events = [];
+        if (g.over || !g.scene) return events;
+        if (g.scene === 'shore' && g.t >= WAIT) enter(g, 'pray', events);
+        else if (g.scene === 'command' && g.t >= WAIT) { g.wade = 1; enter(g, 'wade', events); }
+        else if (g.scene === 'wade' && g.wade < WADE_STEPS && g.t >= STEP) { g.wade += 1; g.t = 0; events.push({ type: 'step', id: '' }); }
+        else if (g.scene === 'song' && g.t >= WAIT) { g.since = 2; g.toNext = GAP; enter(g, null, events); }
+        return events;
+    }
+
+    function play(g, dt, events) {
+        g.t += dt;
+        if (g.scene === 'wade' && g.wade >= WADE_STEPS && g.t >= LAST_STEP) enter(g, 'split', events);
+        else if (TIMES[g.scene] && g.t >= TIMES[g.scene]) {
+            if (NEXT[g.scene]) enter(g, NEXT[g.scene], events);
+            else {
+                // Sur l'autre rive : la mer est traversée, l'étape est acquise (sans vie à perdre ici).
+                g.score += 100;
+                g.found += 1;
+                g.results.push({ id: 'sea', right: true });
+                g.step += 1;
+                enter(g, 'song', events);
+            }
+        }
+    }
+
+    // Avance de `dt` secondes ; renvoie ce qui s'est passé : { type: 'got' | 'wrong' | 'trip' | 'scene' | 'over', id }.
     function tick(g, dt) {
         var events = [];
         if (g.over) return events;
-        var move = SPEEDS[g.level] * dt;
+        var move = g.scene && !MOVING[g.scene] ? 0 : SPEEDS[g.level] * dt;
         if (g.h > 0) {
             g.h += g.vy * dt;
             g.vy -= GRAVITY * dt;
@@ -74,6 +116,7 @@
         }
         g.dist += move;
         g.safe = Math.max(0, g.safe - dt);
+        if (g.scene) { play(g, dt, events); return events; }
         g.objects.forEach(function (o) { o.x -= move; });
         g.toNext -= move;
         if (g.toNext <= 0) {
@@ -101,6 +144,7 @@
                     g.since = 0;
                     g.objects = g.objects.filter(function (other) { return other.id !== o.id; });
                     events.push({ type: 'got', id: o.id });
+                    if (STEPS[g.step] && STEPS[g.step].id === 'sea') { g.objects = []; enter(g, 'leave', events); }
                 } else {
                     g.mistake = true;
                     g.lives -= 1;
@@ -115,5 +159,5 @@
     }
 
     return { STEPS: STEPS, PLAGUES: PLAGUES, LIVES: LIVES, LEVELS: LEVELS, SPEEDS: SPEEDS, W: W, H: H, GROUND: GROUND, HERO_X: HERO_X, ITEM_Y: ITEM_Y, ITEM_R: ITEM_R,
-        createGame: createGame, current: current, jump: jump, tick: tick };
+        TIMES: TIMES, WADE_STEPS: WADE_STEPS, createGame: createGame, current: current, jump: jump, advance: advance, tick: tick };
 }));

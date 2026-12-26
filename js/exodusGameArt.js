@@ -1,4 +1,4 @@
-// Les dessins de « Sortie d'Égypte » : le garçon et la fille (debout, puis deux pas de course) et les treize médaillons. Des SVG écrits ici, aucune image à charger.
+// Les dessins de « Sortie d'Égypte » : le garçon et la fille (debout, deux pas de course, inquiet, en prière, en chantant), les treize médaillons et les chars. Des SVG écrits ici, aucune image à charger.
 // La tenue a été validée par Ruben : kippa, péot et tsitsit pour le garçon ; robe jusqu'aux chevilles et manches longues pour la fille (tsniout).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -25,9 +25,14 @@
         [[-10, 4], [6, 12], [12, -1], [-4, 18]].forEach(function (p) { s += C(p[0], p[1], 3, '#f6dcb8'); });
         return s + '</g>';
     }
-    function face() {
-        return C(-12, -157, 4.2, '#2a1c14') + C(12, -157, 4.2, '#2a1c14') + C(-10.6, -158.4, 1.4, '#fff') + C(13.4, -158.4, 1.4, '#fff')
-            + E(-20, -147, 6, 4, '#ee9d8f') + E(20, -147, 6, 4, '#ee9d8f') + L('M-10 -144 Q0 -134 10 -144', '#8a3f30', 3);
+    // `mood` : 'worried' (devant la mer), 'pray', 'sing' ; sinon, content.
+    function face(mood) {
+        var cheeks = E(-20, -147, 6, 4, '#ee9d8f') + E(20, -147, 6, 4, '#ee9d8f');
+        if (mood === 'pray') return L('M-17 -157 q5 5 10 0', '#2a1c14', 3) + L('M7 -157 q5 5 10 0', '#2a1c14', 3) + cheeks + L('M-6 -142 Q0 -139 6 -142', '#8a3f30', 3);
+        if (mood === 'sing') return L('M-17 -155 q5 -7 10 0', '#2a1c14', 3) + L('M7 -155 q5 -7 10 0', '#2a1c14', 3) + cheeks + P('M-10 -146 Q0 -127 10 -146 Q0 -142 -10 -146 Z', '#8a3f30');
+        if (mood === 'worried') return C(-12, -157, 6, '#fff') + C(12, -157, 6, '#fff') + C(-12, -156, 3.6, '#2a1c14') + C(12, -156, 3.6, '#2a1c14')
+            + L('M-19 -166 L-7 -171', '#3a2416', 3) + L('M19 -166 L7 -171', '#3a2416', 3) + E(0, -141, 4.5, 5.5, '#8a3f30');
+        return C(-12, -157, 4.2, '#2a1c14') + C(12, -157, 4.2, '#2a1c14') + C(-10.6, -158.4, 1.4, '#fff') + C(13.4, -158.4, 1.4, '#fff') + cheeks + L('M-10 -144 Q0 -134 10 -144', '#8a3f30', 3);
     }
     function peah(x, y) { return L('M' + x + ' ' + y + ' q-9 6 0 12 q9 6 0 12 q-9 6 0 12 q8 5 0 11', HAIR, 6.5); }
     // Un bras plié : le trait sombre dessous fait le contour de la manche.
@@ -41,28 +46,49 @@
         return s + '</g>';
     }
 
-    function boyFront() {
-        var s = L('M28 -96 L62 -156', '#8a5a2c', 6) + bundle(66, -164);
+    // Les deux bras levés, coudes vers le bas : les mains ouvertes à hauteur d'épaule (la prière) ou au-dessus (le chant).
+    function raised(mood, c, edge) {
+        var pray = mood === 'pray';
+        return [-1, 1].map(function (side) {
+            var x = function (v) { return side * v; };
+            var d = pray ? 'M' + x(27) + ' -115 L' + x(48) + ' -92 L' + x(44) + ' -118' : 'M' + x(27) + ' -115 L' + x(52) + ' -108 L' + x(58) + ' -135';
+            return sleeve(d, c, edge) + C(x(pray ? 43 : 59), pray ? -126 : -143, 8.5, SKIN);
+        }).join('');
+    }
+    // Le tambourin de Myriam : la peau tendue et ses cymbalettes.
+    function tambourine(x, y) {
+        var s = C(x, y, 21, '#f7e3b5', ' stroke="#a9763a" stroke-width="5"');
+        [[-21, 0], [-11, -18], [11, -18], [21, 0], [11, 18], [-11, 18]].forEach(function (p) { s += C(x + p[0], y + p[1], 4.4, '#e0ac2b', ' stroke="#a9763a" stroke-width="1.5"'); });
+        return s;
+    }
+
+    function boyFront(mood) {
+        var hands = mood === 'pray' || mood === 'sing';
+        var s = hands ? bundle(70, -30) : L('M28 -96 L62 -156', '#8a5a2c', 6) + bundle(66, -164);
         s += R(-24, -66, 20, 58, '#34466b', 6) + R(4, -66, 20, 58, '#34466b', 6) + E(-15, -6, 17, 8, SHOE) + E(15, -6, 17, 8, SHOE);
         s += P('M-31 -122 Q0 -134 31 -122 L38 -54 Q0 -45 -38 -54 Z', '#f6f2e6', ' stroke="#d3cbb4" stroke-width="2"') + R(-35, -82, 70, 9, '#b5803a', 3) + tsitsit(-30, -53, 5) + tsitsit(30, -53, -5);
-        s += L('M-28 -116 L-46 -72', '#e9e3d2', 18) + C(-49, -63, 8.5, SKIN) + L('M28 -116 L47 -92 L33 -96', '#e9e3d2', 17) + C(29, -97, 8.5, SKIN);
+        if (hands) s += raised(mood, '#f6f2e6', '#c3bb9f');
+        else s += L('M-28 -116 L-46 -72', '#e9e3d2', 18) + C(-49, -63, 8.5, SKIN) + L('M28 -116 L47 -92 L33 -96', '#e9e3d2', 17) + C(29, -97, 8.5, SKIN);
         s += R(-9, -134, 18, 14, SKIN) + C(-33, -154, 7, SKIN) + C(33, -154, 7, SKIN) + C(0, -158, 33, SKIN);
         s += P('M-34 -158 Q-37 -196 0 -194 Q37 -196 34 -158 Q27 -178 12 -180 Q0 -171 -12 -180 Q-27 -178 -34 -158 Z', HAIR);
         s += P('M-24 -183 Q0 -214 24 -183 Q0 -193 -24 -183 Z', '#2b4aa6', ' stroke="#e0ac2b" stroke-width="3"') + L('M-12 -196 Q0 -201 12 -196', '#e0ac2b', 2);
-        return s + face() + peah(-31, -164) + peah(31, -164);
+        return s + face(mood) + peah(-31, -164) + peah(31, -164);
     }
 
-    function girlFront() {
-        var s = L('M28 -96 L62 -156', '#8a5a2c', 6) + bundle(66, -164) + E(0, -152, 40, 43, HAIR) + E(-15, -4, 15, 7, SHOE) + E(15, -4, 15, 7, SHOE);
+    function girlFront(mood) {
+        var hands = mood === 'pray' || mood === 'sing';
+        var s = (hands ? bundle(70, -30) : L('M28 -96 L62 -156', '#8a5a2c', 6) + bundle(66, -164)) + E(0, -152, 40, 43, HAIR) + E(-15, -4, 15, 7, SHOE) + E(15, -4, 15, 7, SHOE);
         s += P('M-29 -122 Q0 -134 29 -122 L33 -90 L54 -11 Q0 3 -54 -11 L-33 -90 Z', '#8d3f8e') + L('M-48 -24 Q0 -10 48 -24', '#f2b134', 4) + R(-33, -95, 66, 8, '#f2b134', 3);
-        s += L('M-27 -115 L-46 -72', '#a14da2', 17) + C(-49, -63, 8, SKIN) + L('M27 -115 L47 -92 L33 -96', '#a14da2', 16) + C(29, -97, 8, SKIN);
+        if (!hands) s += L('M-27 -115 L-46 -72', '#a14da2', 17) + C(-49, -63, 8, SKIN) + L('M27 -115 L47 -92 L33 -96', '#a14da2', 16) + C(29, -97, 8, SKIN);
         s += R(-9, -134, 18, 13, SKIN) + L('M-14 -125 Q0 -114 14 -125', '#fff6e8', 5) + C(0, -158, 33, SKIN);
         s += P('M-34 -156 Q-37 -197 0 -194 Q37 -197 34 -156 Q22 -184 -4 -180 Q-22 -176 -34 -156 Z', HAIR) + L('M-31 -176 Q0 -200 31 -176', '#f2b134', 5);
         [-1, 1].forEach(function (side) {
             [[36, -142], [39, -129], [40, -116]].forEach(function (p, k) { s += E(side * p[0], p[1], 8.5 - k * 0.6, 9, HAIR); });
             s += E(side * 40, -105, 8, 4, '#f2b134') + L('M' + (side * 40) + ' -102 l' + (side * 3) + ' 10', HAIR, 7);
         });
-        return s + face();
+        // Les mains après les tresses et le visage, pour passer devant ; le tambourin sous la main qui le tient.
+        if (hands) s += (mood === 'sing' ? tambourine(-64, -163) : '') + raised(mood, '#a14da2', '#6d2e6e');
+        return s + face(mood);
     }
 
     // De profil, vers la droite. La patte de cheveux descend devant l'oreille : la péa en part.
@@ -112,8 +138,8 @@
     }
 
     var HEROES = {
-        boy: { front: boyFront(), run1: boyRun(0), run2: boyRun(1) },
-        girl: { front: girlFront(), run1: girlRun(0), run2: girlRun(1) }
+        boy: { front: boyFront(), run1: boyRun(0), run2: boyRun(1), worried: boyFront('worried'), pray: boyFront('pray'), sing: boyFront('sing') },
+        girl: { front: girlFront(), run1: girlRun(0), run2: girlRun(1), worried: girlFront('worried'), pray: girlFront('pray'), sing: girlFront('sing') }
     };
 
     // Les treize médaillons, sur une case de 64.
@@ -128,6 +154,7 @@
         locusts: L('M24 40l-10 16M34 42l-2 14M42 40l8 14M22 34l-14-16l18 12', '#3f7a2c', 3.5) + E(31, 36, 19, 9, '#6fae3c') + P('M18 32q14-18 30-2q-14 2-30 2z', '#a6cf6a') + C(48, 30, 9, '#6fae3c') + C(50, 28, 2.6, '#1c1c1c') + L('M50 22q2-12 10-14M53 23q6-8 10-6', '#3f7a2c', 2),
         darkness: C(32, 32, 27, '#1b2036', ' stroke="#7a84ad" stroke-width="2.5"') + C(24, 24, 1.6, '#4a5378') + C(44, 40, 1.6, '#4a5378') + C(20, 42, 1.2, '#4a5378') + C(42, 20, 1.2, '#4a5378') + P('M38 20a14 14 0 1 0 6 20a11 11 0 0 1-6-20z', '#2f3760'),
         firstborn: R(10, 8, 44, 50, '#c9a46a', 3) + R(19, 18, 26, 40, '#5a3a24', 2) + R(10, 8, 44, 8, '#b23b32', 2) + R(12, 16, 5, 30, '#b23b32', 2) + R(47, 16, 5, 30, '#b23b32', 2) + C(39, 39, 2, '#e0ac2b'),
+        chariot: L('M26 45L48 38', '#6b4428', 3) + C(17, 47, 11, 'none', ' stroke="#6b4428" stroke-width="4"') + L('M17 36v22M6 47h22', '#6b4428', 2.4) + P('M6 42V27q13-6 24 6v9Z', '#8a5a2c') + C(17, 16, 6, '#6b4428') + L('M17 22v10M17 25l12 5', '#6b4428', 5) + E(45, 37, 13, 8, '#7a5230') + L('M52 35L57 22', '#7a5230', 8) + E(59, 21, 6, 4, '#7a5230') + L('M38 42l-5 14M43 43l1 14M50 42l8 11M55 40l8 5M32 33q-6 0-6 9', '#7a5230', 3.5),
         exodus: R(10, 12, 44, 40, '#e9c789', 5, ' stroke="#c49a55" stroke-width="3"') + [20, 32, 44].map(function (x) { return [22, 32, 42].map(function (y) { return C(x, y, 2.4, '#a9763a'); }).join(''); }).join(''),
         sea: P('M4 56V18q10-12 18 0q6 10 2 38z', '#2f7fc4') + P('M60 56V18q-10-12-18 0q-6 10-2 38z', '#2f7fc4') + P('M27 30h10l7 26H20z', '#e9c98a') + L('M7 20q8-8 14 2M57 20q-8-8-14 2', '#e9f6ff', 3),
         sinai: P('M4 56L26 24q6-7 12 0l22 32z', '#97745a') + E(24, 24, 11, 6, '#fbfbfd') + E(35, 18, 13, 8, '#fbfbfd') + E(45, 25, 10, 6, '#fbfbfd') + L('M32 8V3M18 12l-4-4M46 12l4-4', '#e0ac2b', 3)
@@ -140,7 +167,7 @@
     function icon(id) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128">' + ICONS[id] + '</svg>'; }
 
     return {
-        BOX: BOX, KINDS: ['boy', 'girl'], POSES: ['front', 'run1', 'run2'], hero: hero, icon: icon,
+        BOX: BOX, KINDS: ['boy', 'girl'], POSES: ['front', 'run1', 'run2', 'worried', 'pray', 'sing'], hero: hero, icon: icon,
         heroSrc: function (kind, pose) { return url(hero(kind, pose)); },
         iconSrc: function (id) { return url(icon(id)); },
         // La vignette de l'onglet « Jouer » (cadre 120 × 70) : les deux enfants courent devant une pyramide.
