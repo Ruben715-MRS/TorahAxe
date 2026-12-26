@@ -2,7 +2,7 @@
 // === TORAHAXE — « LA MURAILLE » : LES RÈGLES DU JEU D'ADRESSE (pur, sans DOM, testé) ===
 // =========================================================================
 // Une muraille à bâtir, pierre après pierre, dans l'ordre d'une liste : les fils de Jacob, les générations d'Adam à Noé, les parachiot, les livres du Tanakh,
-// les étapes du désert.
+// les étapes du désert, les Dix Paroles.
 // Pour chaque pierre : on choisit son nom parmi trois (sans limite de temps), puis on la lâche pendant qu'elle va et vient. Ce qui dépasse de la pierre du
 // dessous est coupé ; bien posée, elle reste entière (et regagne un peu de largeur). Une mauvaise réponse ou une pierre tombée à côté coûte une vie.
 // Les largeurs et les positions sont des fractions de la largeur de la zone de jeu (0 à 1).
@@ -19,7 +19,9 @@
     var MIN = 0.26;              // en dessous, le nom ne se lirait plus
     var PERFECT = 0.025;         // écart toléré pour « parfaitement posée »
     var MISS = 0.05;             // recouvrement en dessous duquel la pierre tombe
-    var LISTS = ['fils', 'generations', 'parachiot', 'tanakh', 'desert'];
+    var LISTS = ['fils', 'generations', 'parachiot', 'tanakh', 'desert', 'decalogue'];
+    // Les Dix Paroles : leurs premiers mots ; l'intitulé court, dans la langue de l'application, est posé par l'écran (clés wallgame.d1 à d10).
+    var DECALOGUE = ['אנכי', 'לא יהיה לך', 'לא תשא', 'זכור', 'כבד', 'לא תרצח', 'לא תנאף', 'לא תגנב', 'לא תענה', 'לא תחמד'];
     var SAMPLE = 12;             // nombre d'éléments tirés au hasard avec « Tout »
 
     // Les vingt générations d'Adam à Abraham : la lignée paternelle de l'arbre généalogique.
@@ -53,6 +55,7 @@
         var items = category ? category.items : [], sampled = false;   // le désert n'est pas une liste de « Le bon ordre »
         if (list === 'generations' && part === 'abraham') items = toAbraham();
         if (list === 'desert') items = stages(d.desert, part);
+        if (list === 'decalogue') items = DECALOGUE.map(function (he, i) { return { id: 'c:' + (i + 1), label: 'd' + (i + 1), he: he }; });
         if (list === 'parachiot' && part !== 'all') items = category.parts[(part || 1) - 1];
         if (list === 'tanakh') {
             var group = part === 'ketouvim' || part === 'all' ? part : 'nevi';

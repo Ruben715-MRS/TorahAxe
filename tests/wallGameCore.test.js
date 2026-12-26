@@ -113,3 +113,8 @@ test('muraille : les étapes du désert, celles de la carte', () => {
     assert.ok(places.every((n, i) => !i || n > places[i - 1]));
     assert.strictEqual(desert.sections.reduce((n, s) => n + s.items.length, 0), 42);
 });
+
+test('muraille : les Dix Paroles, dans l’ordre', () => {
+    const list = K.listFor('decalogue');
+    assert.deepStrictEqual([list.items.length, list.items[0].he, list.items[3].he, list.items[9].id, list.sampled], [10, 'אנכי', 'זכור', 'c:10', false]);
+});

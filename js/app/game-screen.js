@@ -238,3 +238,22 @@ GameScreen.mountAll(GamesCatalog.GAMES);
 const gameScreenMountMulti = () => GamesCatalog.GAMES.forEach(game => { GameScreen.dress(game); if (game.multi) QuizUI.multiMount(game.id); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gameScreenMountMulti);
 else gameScreenMountMulti();
+
+// « Retour » pendant une partie (ou sur son résultat) ramène aux réglages du jeu ; depuis les réglages, il quitte le jeu comme avant (`<id>Back()`).
+// Un seul écouteur, en capture : il passe avant l'action du bouton, et vaut pour le bouton, le geste « retour » et la touche d'Android, qui le touchent.
+if (typeof document !== 'undefined') {
+    document.addEventListener('click', event => {
+        const btn = event.target.closest && event.target.closest('.back-btn, .game-over .game-dock .btn-secondary');
+        const screen = btn && btn.closest('[id^="screen-"]');
+        if (!screen) return;
+        const p = screen.id.slice('screen-'.length);
+        const shown = id => { const node = document.getElementById(id); return !!node && !node.classList.contains('hidden'); };
+        const setup = window[p === 'parashagame' ? 'versegameSetup' : p + 'Setup'];
+        if (typeof setup !== 'function' || !(shown(p + '-play') || shown(p + '-over'))) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        QuizUI.timerStop();
+        setup();
+        window.scrollTo(0, 0);
+    }, true);
+}

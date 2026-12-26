@@ -47,7 +47,7 @@ function wallgameSetup() {
     QuizUI.chips('wallgame', WallGameCore.LISTS.map(id => ({ id: id, label: t('wallgame.section_' + id) })), wallgameList, id => { wallgameList = id; save(); });
     const books = document.getElementById('wallgame-books');
     toolClear(books);
-    books.classList.toggle('hidden', wallgameList === 'fils');
+    books.classList.toggle('hidden', wallgameList === 'fils' || wallgameList === 'decalogue');
     if (wallgameList === 'parachiot') {
         QuizUI.chips('wallgame', [1, 2, 3, 4, 5, 'all'].map(n => ({ id: String(n), label: t('wallgame.book_' + n) })), String(wallgameBook), id => { wallgameBook = id === 'all' ? id : Number(id); save(); }, 'books');
     } else if (wallgameList === 'tanakh') {
@@ -76,7 +76,8 @@ function wallgameStart() {
     const part = { generations: wallgameGen, parachiot: wallgameBook, tanakh: wallgamePart, desert: wallgameDesert }[wallgameList];
     const list = WallGameCore.listFor(wallgameList, wallgameData, part);
     wallgameSampled = list.sampled;
-    if (wallgameList !== 'desert') translateGameData('order', list.items, ['label']);
+    if (wallgameList === 'decalogue') list.items.forEach(item => { item.label = t('wallgame.' + item.label); });
+    else if (wallgameList !== 'desert') translateGameData('order', list.items, ['label']);
     wallgame = WallGameCore.createGame({ items: list.items });
     QuizUI.phase('wallgame', 'play');
     document.getElementById('wallgame-note').textContent = '';
