@@ -439,7 +439,8 @@ function sdShabbatContext(ctx) {
 // { base (chacharit | minha | arvit : pour les horaires), group (le groupe du siddour), title, he, shabbat }, ou null sans lieu.
 // Le service de Chabbat. Un Chabbat d'occasion (Roch 'Hodech, Hanouka, 'Hol haMoed), le nom sur plusieurs lignes : « Chaharit de » / « Chabbat » / « Hanouka ».
 function sdShabbatService(base, group, fr, he) {
-    const svc = { base: base, group: group, title: sdOf(sdT(fr), 'Chabbat'), he: he, shabbat: true };
+    // « ערבית של » / « שבת » : sur deux lignes, pour tenir à côté du nom français.
+    const svc = { base: base, group: group, title: sdOf(sdT(fr), 'Chabbat'), he: he + ' של שבת', heLines: [he + ' של', 'שבת'], shabbat: true };
     const occ = SiddurCore.shabbatOccasionsOf(sdShabbatContext(sdCtx));
     if (occ.length) {
         const lines = sdOccasionLines(base, occ, true);
