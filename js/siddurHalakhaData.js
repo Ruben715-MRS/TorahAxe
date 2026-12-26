@@ -362,6 +362,14 @@
                 ['Reprendre les travaux', 'Avant tout travail interdit le Chabbat, il faut avoir dit Ata \'honantanou dans la Amida d\'Arvit, ou simplement « Baroukh hamavdil bein kodech lé\'hol » (299, 10).'],
                 ['L\'heure de Rabénou Tam', { sefarade: 'Il est bon d\'attendre l\'heure de Rabénou Tam pour les travaux interdits par la Torah : 72 minutes en heures variables après le coucher du soleil. L\'écran Zmanim donne l\'heure.' }]
             ] },
+            { h: 'Selon le soir', items: [
+                ['Sortie de Chabbat', 'La Havdala complète : vin, aromates, flamme et séparation. De même quand on passe à \'Hol haMoed.'],
+                ['Sortie de fête', 'Vin et séparation seulement, sans aromates ni flamme, vers la semaine comme vers \'Hol haMoed (491, 1).'],
+                ['Sortie de Kippour', 'Vin, flamme et séparation, sans aromates, même si Kippour tombe un Chabbat (624, 3). La flamme doit avoir été allumée avant Kippour (ou, pendant Kippour, de façon permise, comme pour un malade), ou à partir d\'une telle flamme (624, 4-5).'],
+                ['Fête après Chabbat', 'La séparation se dit dans le Kiddouch de la fête, avec la flamme et sans aromates : vin, Kiddouch, flamme, Havdala, Chéhé\'héyanou (473, 1).'],
+                ['Quand il n\'y en a pas', 'De la fête au Chabbat, du premier au second jour de fête, et de \'Hol haMoed à la semaine.'],
+                ['Autour du 9 Av', 'S\'il commence à la sortie de Chabbat, on dit seulement la bénédiction de la flamme ; le lendemain soir, après le jeûne, le vin et la séparation (556, 1).']
+            ] },
             { h: 'Si l\'on a oublié le samedi soir', items: [
                 ['Jusqu\'à quand', { sefarade: 'Le Choul\'han Aroukh permet jusqu\'à la fin du mardi et cite un avis qui s\'arrête au dimanche (299, 6). Le Rav Ovadia Yossef retient le plus strict : jusqu\'au dimanche avant le coucher du soleil, et seulement si l\'on n\'a encore rien mangé (\'Hazon Ovadia, Chabbat). Il faut donc la faire dès qu\'on s\'en souvient, avant de manger.', ashkenaze: 'Jusqu\'au mardi avant le coucher du soleil, même si l\'on a déjà mangé (Rema 299, 6). Mais on la fait dès qu\'on s\'en souvient, avant de manger.', habad: 'Jusqu\'au mardi avant le coucher du soleil (299, 6). Mais on la fait dès qu\'on s\'en souvient, avant de manger.' }],
                 ['Ce que l\'on dit', 'Seulement la bénédiction du vin et celle de la séparation (Hamavdil). Les aromates et la flamme ne se disent que le samedi soir.']

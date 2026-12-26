@@ -1108,10 +1108,12 @@ function homeHero(content, day, countdown) {
     const service = day.place ? sdCurrentService(countdown ? HOME_PRAYER_BASE[countdown.prayer.key] : undefined) : null;
     // Yom Kippour : pas d'office de fête dans le livre (le message le dit) ; Pessah, Chavouot, Souccot (SiddurCore.yomTovOffice) et Roch Hachana (groupes rch-*) ont le leur.
     const special = ctx.flags.yomTov && !SiddurCore.yomTovFestival(ctx) && !(service && service.rh);
-    // Samedi soir, Chabbat sorti : la carte annonce la Havdala ; Arvit, qui se dit avant, reste à côté.
-    const havdala = !!service && !special && SiddurCore.havdalaTonight(ctx, HebrewCalendarCore.weekdayOf(sdCivilFixed()));
+    // Chabbat, fête ou Kippour sorti : la carte annonce la Havdala ; Arvit, qui se dit avant, reste à côté.
+    const tonight = sdCivilFixed() === ctx.fixed - 1 ? SiddurCore.havdalaKind(ctx, SiddurCore.contextFor(ctx.fixed - 1, ctx.israel, { jerusalem: ctx.jerusalem })) : null;
+    const outLabel = { chabbat: tx('Chabbat est sorti'), yomtov: tx('La fête est sortie'), kippour: tx('Kippour est sorti'), av: tx('Le jeûne est sorti') }[tonight];
+    const havdala = !!service && !special && !!outLabel;
     const top = hEl('div', 'home-hero-top');
-    top.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : havdala ? tx('Chabbat est sorti') : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
+    top.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : havdala ? outLabel : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
     const compass = hButton('home-hero-compass', homeTool('kotel'));
     compass.setAttribute('aria-label', tx('Boussole vers le Kotel'));
     compass.title = tx('Boussole vers le Kotel');
@@ -1165,6 +1167,9 @@ function homeHero(content, day, countdown) {
         hero.appendChild(hEl('p', 'home-hero-text', t('tools.sd_warn_yomtov')));
     } else {
         const chips = hEl('div', 'home-chips');
+        // Pas de Havdala à part ce soir : la carte dit où elle se trouve.
+        if (tonight === 'kiddouch') chips.appendChild(hEl('span', 'home-chip', tx('Havdala dans le Kiddouch')));
+        if (tonight === 'ner') chips.appendChild(hEl('span', 'home-chip', tx('Flamme seule, sans vin ni aromates')));
         if (service.shabbat && !service.titleLines) chips.appendChild(hEl('span', 'home-chip', tx('Chabbat')));     // le titre d'un Chabbat d'occasion le dit déjà
         notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)

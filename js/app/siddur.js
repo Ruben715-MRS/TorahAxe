@@ -636,7 +636,11 @@ function sdSeasonItems(ctx) {
         }
         add('g:chabbat-accueil', when ? tx('Bougies à {time} : bougies, Kabbalat Chabbat', { time: when }) : 'bougies, Kabbalat Chabbat');
     }
-    if (!f.yomTov && civilWeekday === 6 && ctx.weekday === 0) add('g:motsei-chabbat', 'Havdala et prières du samedi soir');
+    const hav = sdHavdalaNow();
+    if (hav && civil === ctx.fixed - 1) {
+        if (hav.kind === 'chabbat') add('g:motsei-chabbat', 'Havdala et prières du samedi soir');
+        else if (SD_HAVDALA_SHORT[hav.kind]) add('g:motsei-chabbat', tx('La Havdala de ce soir'), ['chabbat-havdala']);
+    }
     if (ctx.omer > 0) add('s:omer', t('tools.sd_note_omer', { n: ctx.omer }));
     if (f.rc) add('g:roch-hodech', 'C\'est Roch \'Hodesh : Hallel, Moussaf, Barkhi nafchi…');
     if (f.ch) add('g:hol-hamoed', 'Hallel et Moussaf');
@@ -2418,6 +2422,8 @@ function sdRenderReader(body) {
         toolClear(content);
         if (sdShabbatNote) content.appendChild(sdEl('p', 'sd-fr-note', sdShabbatNote));
         if (sdPrefs.fr) content.appendChild(sdEl('p', 'sd-fr-note', t('tools.sd_fr_note')));
+        const shortHavdala = sdView.ids.includes('chabbat-havdala') && sdHavdalaShort();
+        if (shortHavdala) content.appendChild(sdEl('p', 'sd-fr-note', shortHavdala.note));
         if (sdHatsotView) content.appendChild(sdHatsotGuide(sdHatsotView));
         sections.forEach(section => {
             const sec = sdRenderSection(section);
@@ -4553,8 +4559,37 @@ const SD_HAVDALA_DAYS = [
     { re: /^בראש.?חודש /, atoms: ['rc'], label: tx('Roch \'Hodech') }, { re: /^חוה.?מ פסח /, atoms: ['pesach'], label: tx('\'Hol haMoed Pessah') },
     { re: /^חוה.?מ סוכות /, atoms: ['sukkot'], label: tx('\'Hol haMoed Souccot') }
 ];
+// La Havdala qui concerne ce moment : { kind (SiddurCore.havdalaKind), ctx (le jour où l'on boit) }, ou null. Le soir même, après la sortie des étoiles ;
+// pendant le Chabbat ou la fête, celle qui se dira à sa sortie.
+function sdHavdalaNow() {
+    const day = sdDayCtx;
+    if (!day) return null;
+    const at = fixed => SiddurCore.contextFor(fixed, day.israel, { jerusalem: day.jerusalem });
+    if (sdCivilFixed() === day.fixed - 1) {
+        const kind = SiddurCore.havdalaKind(day, at(day.fixed - 1));
+        if (kind) return { kind: kind, ctx: day };
+    }
+    if (day.flags.shabbat || day.flags.yomTov) {
+        const next = at(day.fixed + 1);
+        const kind = SiddurCore.havdalaKind(next, day);
+        if (kind && kind !== 'kiddouch' && kind !== 'ner') return { kind: kind, ctx: next };
+    }
+    return null;
+}
+// Ce qui ne se dit pas à cette Havdala (la sortie de Chabbat ordinaire, ou un autre moment : tout le texte).
+const SD_HAVDALA_SHORT = {
+    yomtov: { besamim: true, ner: true, note: tx('Sortie de fête : le vin et la séparation seulement, sans aromates ni flamme.') },
+    av: { besamim: true, ner: true, note: tx('Après le 9 Av : le vin et la séparation seulement, sans aromates ni flamme.') },
+    kippour: { besamim: true, note: tx('Sortie de Kippour : pas d\'aromates, même un Chabbat. La flamme doit avoir été allumée avant Kippour, ou à partir d\'une telle flamme.') }
+};
+function sdHavdalaShort() {
+    const h = sdHavdalaNow();
+    return (h && SD_HAVDALA_SHORT[h.kind]) || null;
+}
 // Le jour qui compte pour ces ajouts : celui où l'on boit, donc le dimanche hébraïque (samedi soir compris), et non le Chabbat qui finit (sdCtx).
 function sdHavdalaDay() {
+    const h = sdHavdalaNow();
+    if (h) return h.ctx;
     if (sdDayCtx && sdDayCtx.weekday === 0) return sdDayCtx;
     return SiddurCore.contextFor(sdShabbatContext(sdCtx).fixed + 1, sdCtx.israel, { jerusalem: sdCtx.jerusalem });
 }
@@ -4589,7 +4624,7 @@ const SD_HAVDALA_EXTRAS = [
     { at: 'after', label: tx('Cantiques du samedi soir'), ids: ['zem-hamavdil', 'zem-amar-adonai-leyaakov'] }
 ];
 function sdHavdalaExtras() {
-    return sdView.ids.length === 1 && sdView.ids[0] === 'chabbat-havdala' && sdRite() !== 'ashkenaze' ? SD_HAVDALA_EXTRAS : [];
+    return sdView.ids.length === 1 && sdView.ids[0] === 'chabbat-havdala' && sdRite() !== 'ashkenaze' && !sdHavdalaShort() ? SD_HAVDALA_EXTRAS : [];      // ces ajouts sont ceux du samedi soir
 }
 function sdLoadFull(id) { return Promise.all([sdLoadSection(id), sdLoadFr(id)]).then(r => { r[0].fr_t = r[1]; return r[0]; }); }
 // `parts` : pour chaque bloc, ses sections chargées (null si elles manquent : la Havdala s'affiche quand même).
@@ -5287,6 +5322,14 @@ function sdRenderSection(section) {
                 let j = bares.findIndex(b => SD_BH[0].start.test(b));
                 if (j > i) { if (SD_BH_SRC_NOTE.test(bares[j - 1])) j--; i = j; continue; }
             }
+        }
+        // Sortie de fête, de Kippour ou du 9 Av : les bénédictions qu'on ne dit pas sont repliées (marquées « pas aujourd'hui »).
+        const short = section.id === 'chabbat-havdala' ? sdHavdalaShort() : null;
+        const skip = short && (short.besamim && /בורא (עצי|מיני)/.test(bares[i]) ? tx('Les aromates') : short.ner && /מאורי האש|בצפורניו/.test(bares[i]) ? tx('La flamme') : null);
+        if (skip) {
+            out.appendChild(sdVarBlock([], skip, SiddurCore.plain([trees[i]]), host => { host.appendChild(seg(i)); }, 'off'));
+            i++;
+            continue;
         }
         const havDay = section.id === 'chabbat-havdala' ? SD_HAVDALA_DAYS.find(d => d.re.test(bares[i])) : null;
         const mcDay = havDay || (section.id === 'al-hamihya' ? SD_MC_DAYS.find(d => d.re.test(bares[i])) : null);

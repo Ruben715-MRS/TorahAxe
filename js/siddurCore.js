@@ -983,14 +983,27 @@
         return SHABBAT_WORLDS[id];
     }
 
-    // La Havdala de la sortie de Chabbat se dit-elle ce soir ? `ctx` : le jour hébraïque en cours (déjà dimanche après la sortie des étoiles) ;
-    // `civilWeekday` : le jour de l'horloge (6 : samedi). Si une fête commence, elle se dit dans le Kiddouch ; le soir du 9 Av, on la remet au lendemain.
-    function havdalaTonight(ctx, civilWeekday) {
-        return civilWeekday === 6 && ctx.weekday === 0 && !ctx.flags.yomTov && !ctx.flags.tishaBav;
+    // La Havdala du soir qui ouvre le jour hébraïque `ctx` (`prev` : la veille). Elle ne se dit qu'en descendant d'un degré de sainteté :
+    //   'chabbat'  : sortie de Chabbat, complète (aussi vers 'Hol haMoed) ;
+    //   'yomtov'   : sortie de fête, vers la semaine ou 'Hol haMoed : vin et séparation, sans aromates ni flamme (491, 1) ;
+    //   'kippour'  : sortie de Kippour : sans aromates, même un Chabbat (624, 3) ; la flamme doit être « reposée » (624, 4-5) ;
+    //   'av'       : le soir après le jeûne du 9 Av tombé (ou reporté) au dimanche : vin et séparation seulement (556) ;
+    //   'ner'      : le 9 Av commence à la sortie de Chabbat : la flamme seule (556, 1) ;
+    //   'kiddouch' : une fête commence à la sortie de Chabbat : la séparation se dit dans le Kiddouch (Yakneha"z, 473, 1) ;
+    //   null       : rien à dire (fête vers Chabbat, 1er vers 2e jour de fête, 'Hol haMoed vers la semaine, jours ordinaires).
+    function havdalaKind(ctx, prev) {
+        var shabbat = prev.flags.shabbat, yomTov = prev.flags.yomTov;
+        if (prev.flags.tishaBav && !ctx.flags.tishaBav && HC.weekdayOf(prev.fixed) === 0) return 'av';
+        if (!shabbat && !yomTov) return null;
+        if (ctx.flags.yomTov) return shabbat ? 'kiddouch' : null;
+        if (ctx.flags.shabbat) return null;
+        if (ctx.flags.tishaBav) return shabbat ? 'ner' : null;
+        if (yomTov && prev.hebrew.month === 'Tishri' && prev.hebrew.day === 10) return 'kippour';
+        return shabbat ? 'chabbat' : 'yomtov';
     }
 
     return {
-        havdalaTonight: havdalaTonight,
+        havdalaKind: havdalaKind,
         splitMinhaTorah: splitMinhaTorah,
         WORLDS: WORLDS, SHABBAT_WORLDS: SHABBAT_WORLDS, worldFor: worldFor,
         DREAM: DREAM, dreamAnchor: dreamAnchor,

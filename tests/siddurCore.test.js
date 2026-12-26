@@ -581,12 +581,25 @@ test('chaque dossier de traductions du siddour : fr/index.json liste exactement 
     });
 });
 
-test('Havdala de l\'accueil : samedi soir seulement, ni à l\'entrée d\'une fête ni le soir du 9 Av', () => {
-    // La date civile donnée est celle du jour hébraïque en cours ; `samedi` : le jour de l'horloge.
-    const on = (y, m, d, civil) => S.havdalaTonight(S.contextFor(CY.gregorianToFixed(y, m, d), false), civil);
-    assert.strictEqual(on(2026, 12, 27, 6), true);      // samedi soir ordinaire, après la sortie des étoiles
-    assert.strictEqual(on(2026, 12, 26, 6), false);     // samedi avant la sortie des étoiles : encore Chabbat
-    assert.strictEqual(on(2026, 12, 27, 0), false);     // dimanche, après minuit
-    assert.strictEqual(on(2027, 10, 3, 6), false);      // 2e jour de Roch Hachana qui commence le samedi soir : Havdala dans le Kiddouch
-    assert.strictEqual(on(2029, 7, 22, 6), false);      // 9 Av repoussé au dimanche : Havdala le dimanche soir
+test('Havdala du soir : chaque passage d\'un jour saint à un degré inférieur', () => {
+    // La date civile est celle du jour hébraïque qui commence ce soir-là.
+    const kind = (y, m, d, israel) => {
+        const fixed = CY.gregorianToFixed(y, m, d);
+        return S.havdalaKind(S.contextFor(fixed, !!israel), S.contextFor(fixed - 1, !!israel));
+    };
+    assert.strictEqual(kind(2026, 12, 27), 'chabbat');        // samedi soir ordinaire
+    assert.strictEqual(kind(2026, 12, 28), null);             // dimanche soir ordinaire
+    assert.strictEqual(kind(2027, 4, 30), 'yomtov');          // Pessah 5787 : sortie du dernier jour (diaspora)
+    assert.strictEqual(kind(2027, 4, 24), null);              // du 2e jour au Chabbat : rien
+    assert.strictEqual(kind(2027, 4, 23), null);              // du 1er au 2e jour
+    assert.strictEqual(kind(2027, 4, 23, true), 'yomtov');    // en Israël, un seul jour
+    assert.strictEqual(kind(2027, 6, 13), 'chabbat');         // Chavouot 5787 finit un Chabbat : la Havdala du Chabbat, complète
+    assert.strictEqual(kind(2028, 6, 1), null);               // Chavouot 5788 : du 1er au 2e jour (diaspora)
+    assert.strictEqual(kind(2028, 6, 2), 'yomtov');           // sortie du 2e jour
+    assert.strictEqual(kind(2028, 6, 1, true), 'yomtov');     // en Israël : sortie de Chavouot
+    assert.strictEqual(kind(2027, 10, 3), 'kiddouch');        // 2e jour de Roch Hachana après Chabbat
+    assert.strictEqual(kind(2027, 10, 4), 'yomtov');          // sortie de Roch Hachana
+    assert.strictEqual(kind(2027, 10, 12), 'kippour');        // sortie de Kippour
+    assert.strictEqual(kind(2029, 7, 22), 'ner');             // 9 Av repoussé au dimanche : samedi soir, la flamme seule
+    assert.strictEqual(kind(2029, 7, 23), 'av');              // dimanche soir : vin et séparation
 });
