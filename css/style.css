@@ -20841,6 +20841,14 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tz-verdict.is-ask { --tz-color: var(--tf-gold); }
 .tz-verdict p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 
+/* Records (js/app/records.js) : des listes de lignes, le chiffre à droite. */
+.rc-body { margin-top: 12px; }
+.rc-row { cursor: pointer; }
+.rc-row .ui-row-value { max-width: 40%; white-space: normal; text-align: end; font-variant-numeric: tabular-nums; }
+.rc-row .rc-he { font-family: 'HX Frank', 'Times New Roman', serif; font-size: 19px; }
+.rc-row .ui-row-title.rc-he { text-align: start; align-self: flex-start; }
+.rc-ref { opacity: .8; }
+
 /* Tsédaka et maasser (js/app/tsedaka.js) : listes de lignes, le résultat dans une carte pleine. */
 .ts-body { gap: 0; }
 .ts-body > .tf-card, .ts-body > .tf-card + div { margin-top: 14px; }

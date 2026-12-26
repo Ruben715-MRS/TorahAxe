@@ -28,7 +28,7 @@ function widgetTexts() {
     return seen;
 }
 // Les textes des écrans de pratique : ceux de leurs données (js/*Data.js, js/*Core.js) et ceux écrits dans l'écran (js/app/). Pas les aliments, traduits par numéro.
-const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', mezouza: 'mezouzaCore.js', tsitsit: 'tsitsitCore.js', tsedaka: 'tsedakaCore.js' };
+const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', mezouza: 'mezouzaCore.js', tsitsit: 'tsitsitCore.js', records: 'recordsCore.js', tsedaka: 'tsedakaCore.js' };
 function practice() {
     const set = new Set(), skip = /^(id|b|art|url|ids|panel|book|bless|rule|tanakh|talmud|he|symbol|zmanim|passages|calculator|status)$/;
     const collect = (v, key) => {
