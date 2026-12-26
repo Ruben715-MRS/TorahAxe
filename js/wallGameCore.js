@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — « LA MURAILLE » : LES RÈGLES DU JEU D'ADRESSE (pur, sans DOM, testé) ===
 // =========================================================================
-// Une muraille à bâtir, pierre après pierre, dans l'ordre d'une liste : les fils de Jacob, les générations d'Adam à Noé, les parachiot d'un livre.
+// Une muraille à bâtir, pierre après pierre, dans l'ordre d'une liste : les fils de Jacob, les générations d'Adam à Noé, les parachiot, les livres du Tanakh.
 // Pour chaque pierre : on choisit son nom parmi trois (sans limite de temps), puis on la lâche pendant qu'elle va et vient. Ce qui dépasse de la pierre du
 // dessous est coupé ; bien posée, elle reste entière (et regagne un peu de largeur). Une mauvaise réponse ou une pierre tombée à côté coûte une vie.
 // Les largeurs et les positions sont des fractions de la largeur de la zone de jeu (0 à 1).
@@ -18,16 +18,32 @@
     var MIN = 0.26;              // en dessous, le nom ne se lirait plus
     var PERFECT = 0.025;         // écart toléré pour « parfaitement posée »
     var MISS = 0.05;             // recouvrement en dessous duquel la pierre tombe
-    var LISTS = ['fils', 'generations', 'parachiot'];
+    var LISTS = ['fils', 'generations', 'parachiot', 'tanakh'];
+    var SAMPLE = 12;             // nombre d'éléments tirés au hasard avec « Tout »
 
-    // La liste à bâtir, tirée de celles de « Le bon ordre » ; `book` (1 à 5) pour les parachiot. `parashot` : data/torah/parashot.json.
-    function itemsFor(list, parashot, book) {
-        var empty = { sedarim: [] };
-        var all = Order.categories({ parashot: parashot || { parashot: [] }, tanakh: { books: [] }, michna: empty, talmud: empty });
+    // La liste à bâtir, tirée de celles de « Le bon ordre ». `data` : { parashot (data/torah/parashot.json), tanakh (data/tanakh/index.json) }.
+    // `part` : pour les parachiot, un livre (1 à 5) ou 'all' ; pour le Tanakh, 'nevi', 'ketouvim' ou 'all'. Avec 'all', douze éléments tirés au hasard,
+    // rendus dans leur ordre : `sampled` le dit, car « celle qui vient après » n'est alors pas la suivante immédiate.
+    function listFor(list, data, part, rng) {
+        var d = data || {}, empty = { sedarim: [] };
+        var all = Order.categories({ parashot: d.parashot || { parashot: [] }, tanakh: d.tanakh || { books: [] }, michna: empty, talmud: empty });
         var id = list === 'parachiot' ? 'parachiot_livre' : LISTS.indexOf(list) >= 0 ? list : 'fils';
         var category = all.filter(function (c) { return c.id === id; })[0];
-        var items = category.parts ? category.parts[(book || 1) - 1] : category.items;
-        return items.map(function (x) { return { id: x.id, label: x.label, he: x.he }; });
+        var items = category.items, sampled = false;
+        if (list === 'parachiot' && part !== 'all') items = category.parts[(part || 1) - 1];
+        if (list === 'tanakh') {
+            var group = part === 'ketouvim' || part === 'all' ? part : 'nevi';
+            if (group !== 'all') {
+                var ids = d.tanakh.books.filter(function (b) { return b.group === group; }).map(function (b) { return 't:' + b.id; });
+                items = items.filter(function (x) { return ids.indexOf(x.id) >= 0; });
+            }
+        }
+        if (part === 'all' && (list === 'parachiot' || list === 'tanakh')) {
+            var keep = Quiz.shuffle(items, rng).slice(0, SAMPLE);
+            items = items.filter(function (x) { return keep.indexOf(x) >= 0; });
+            sampled = true;
+        }
+        return { sampled: sampled, items: items.map(function (x) { return { id: x.id, label: x.label, he: x.he }; }) };
     }
 
     // Les trois noms proposés : la bonne pierre et deux autres, de préférence à venir.
@@ -100,7 +116,7 @@
     }
 
     return {
-        LIVES: LIVES, POINTS: POINTS, BONUS: BONUS, BASE: BASE, MIN: MIN, LISTS: LISTS,
-        itemsFor: itemsFor, createGame: createGame, width: width, periodMs: periodMs, slideX: slideX, choose: choose, drop: drop, recap: recap
+        LIVES: LIVES, POINTS: POINTS, BONUS: BONUS, BASE: BASE, MIN: MIN, LISTS: LISTS, SAMPLE: SAMPLE,
+        listFor: listFor, createGame: createGame, width: width, periodMs: periodMs, slideX: slideX, choose: choose, drop: drop, recap: recap
     };
 }));

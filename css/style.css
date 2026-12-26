@@ -21536,3 +21536,5 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .wallgame-recap b { text-align: center; }
 .wallgame-recap li.is-right b { color: var(--progress-green); }
 .wallgame-recap li.is-wrong b { color: var(--danger-red-text); }
+/* Quatre listes : deux par rangée, pour que chaque nom tienne sur une ligne. */
+#wallgame-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }

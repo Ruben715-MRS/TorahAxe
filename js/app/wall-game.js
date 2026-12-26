@@ -8,7 +8,9 @@ let wallgame = null;
 let wallgameReturn = 'screen-main';
 let wallgameList = 'fils';
 let wallgameBook = 1;
-let wallgameParashot = null;   // data/torah/parashot.json, chargé pour la liste des parachiot
+let wallgamePart = 'nevi';     // Tanakh : 'nevi', 'ketouvim' ou 'all'
+let wallgameSampled = false;   // liste tirée au hasard : la consigne le dit autrement
+const wallgameData = {};       // { parashot, tanakh }, chargés au besoin
 let wallgameFrame = null;
 let wallgameSince = 0;         // l'instant du départ de la pierre qui va et vient
 let wallgameX = 0;
@@ -22,7 +24,8 @@ function openWallGame(fromScreen) {
     showScreen('screen-wallgame', 'forward');
     const raw = QuizUI.loadPrefs(WALLGAME_PREFS_KEY);
     if (raw && WallGameCore.LISTS.indexOf(raw.list) >= 0) wallgameList = raw.list;
-    if (raw && raw.book >= 1 && raw.book <= 5) wallgameBook = Math.floor(raw.book);
+    if (raw && [1, 2, 3, 4, 5, 'all'].indexOf(raw.book) >= 0) wallgameBook = raw.book;
+    if (raw && ['nevi', 'ketouvim', 'all'].indexOf(raw.part) >= 0) wallgamePart = raw.part;
     wallgameWire();
     wallgameSetup();
 }
@@ -36,26 +39,34 @@ function wallgameSetup() {
     wallgameStop();
     wallgame = null;
     QuizUI.phase('wallgame', 'setup');
-    const save = () => { QuizUI.savePrefs(WALLGAME_PREFS_KEY, { list: wallgameList, book: wallgameBook }); wallgameSetup(); };
+    const save = () => { QuizUI.savePrefs(WALLGAME_PREFS_KEY, { list: wallgameList, book: wallgameBook, part: wallgamePart }); wallgameSetup(); };
     QuizUI.chips('wallgame', WallGameCore.LISTS.map(id => ({ id: id, label: t('wallgame.section_' + id) })), wallgameList, id => { wallgameList = id; save(); });
     const books = document.getElementById('wallgame-books');
-    books.classList.toggle('hidden', wallgameList !== 'parachiot');
-    QuizUI.chips('wallgame', [1, 2, 3, 4, 5].map(n => ({ id: String(n), label: t('wallgame.book_' + n) })), String(wallgameBook), id => { wallgameBook = Number(id); save(); }, 'books');
+    toolClear(books);
+    books.classList.toggle('hidden', wallgameList !== 'parachiot' && wallgameList !== 'tanakh');
+    if (wallgameList === 'parachiot') {
+        QuizUI.chips('wallgame', [1, 2, 3, 4, 5, 'all'].map(n => ({ id: String(n), label: t('wallgame.book_' + n) })), String(wallgameBook), id => { wallgameBook = id === 'all' ? id : Number(id); save(); }, 'books');
+    } else if (wallgameList === 'tanakh') {
+        QuizUI.chips('wallgame', ['nevi', 'ketouvim', 'all'].map(id => ({ id: id, label: t('wallgame.part_' + id) })), wallgamePart, id => { wallgamePart = id; save(); }, 'books');
+    }
+    // L'ordre des livres varie selon les sources : on dit lequel est suivi.
+    document.getElementById('wallgame-load').textContent = wallgameList === 'tanakh' ? t('wallgame.tanakh_note') : '';
 }
 
 function wallgameStart() {
     wallgameStop();
-    if (wallgameList === 'parachiot' && !wallgameParashot) {
-        fetch('data/torah/parashot.json').then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => {
-            wallgameParashot = data;
+    const needs = { parachiot: ['parashot', 'data/torah/parashot.json'], tanakh: ['tanakh', 'data/tanakh/index.json'] }[wallgameList];
+    if (needs && !wallgameData[needs[0]]) {
+        fetch(needs[1]).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => {
+            wallgameData[needs[0]] = data;
             if (!document.getElementById('screen-wallgame').classList.contains('hidden')) wallgameStart();
         }).catch(() => { document.getElementById('wallgame-load').textContent = t('wallgame.load_error'); });
         return;
     }
-    document.getElementById('wallgame-load').textContent = '';
-    const items = WallGameCore.itemsFor(wallgameList, wallgameParashot, wallgameBook);
-    translateGameData('order', items, ['label']);
-    wallgame = WallGameCore.createGame({ items: items });
+    const list = WallGameCore.listFor(wallgameList, wallgameData, wallgameList === 'tanakh' ? wallgamePart : wallgameBook);
+    wallgameSampled = list.sampled;
+    translateGameData('order', list.items, ['label']);
+    wallgame = WallGameCore.createGame({ items: list.items });
     QuizUI.phase('wallgame', 'play');
     document.getElementById('wallgame-note').textContent = '';
     wallgameRender();
@@ -67,13 +78,16 @@ function wallgameStop() {
     if (wallgameFrame) { cancelAnimationFrame(wallgameFrame); wallgameFrame = null; }
 }
 
+// La forme de la consigne : avec « Tout », on ne demande pas la suivante immédiate.
+function wallgameAsk() { return (wallgameSampled ? 'sample_' : '') + wallgameList; }
+
 // La consigne, les pierres posées, puis les trois noms ou la pierre à lâcher.
 function wallgameRender() {
     const g = wallgame;
     wallgameStop();
     document.getElementById('wallgame-status').textContent = t('wallgame.status', { n: g.n, total: g.items.length, lives: '♥'.repeat(g.lives) });
     const goal = document.getElementById('wallgame-goal');
-    goal.textContent = g.phase === 'drop' ? g.items[g.n].label : g.n ? t('wallgame.next_' + wallgameList, { name: g.items[g.n - 1].label }) : t('wallgame.first_' + wallgameList);
+    goal.textContent = g.phase === 'drop' ? g.items[g.n].label : g.n ? t('wallgame.next_' + wallgameAsk(), { name: g.items[g.n - 1].label }) : t('wallgame.first_' + wallgameAsk());
 
     const wall = document.getElementById('wallgame-wall');
     toolClear(wall);

@@ -4,17 +4,19 @@ const K = require('../js/wallGameCore.js');
 const parashot = require('../data/torah/parashot.json');
 
 const seeded = (n = 104729) => () => (n = (n * 16807) % 2147483647) / 2147483647;
-const sons = () => K.itemsFor('fils');
+const tanakh = require('../data/tanakh/index.json');
+const data = { parashot, tanakh };
+const sons = () => K.listFor('fils').items;
 const game = () => K.createGame({ items: sons(), rng: seeded() });
 const good = g => K.choose(g, g.items[g.n].id);
 
 test('muraille : les listes, dans l’ordre', () => {
     assert.deepStrictEqual(sons().slice(0, 2).map(x => x.label), ['Ruben', 'Siméon']);
     assert.strictEqual(sons().length, 12);
-    const generations = K.itemsFor('generations');
+    const generations = K.listFor('generations').items;
     assert.deepStrictEqual([generations.length, generations[0].label], [10, 'Adam']);
-    assert.strictEqual(K.itemsFor('parachiot', parashot, 1)[0].label, 'Béréchit');
-    assert.strictEqual([1, 2, 3, 4, 5].reduce((n, b) => n + K.itemsFor('parachiot', parashot, b).length, 0), 54);
+    assert.strictEqual(K.listFor('parachiot', data, 1).items[0].label, 'Béréchit');
+    assert.strictEqual([1, 2, 3, 4, 5].reduce((n, b) => n + K.listFor('parachiot', data, b).items.length, 0), 54);
 });
 
 test('muraille : trois noms différents, dont le bon ; une erreur coûte une vie et retire le nom', () => {
@@ -73,4 +75,25 @@ test('muraille : la pierre va et vient sur toute la largeur libre', () => {
     const g = game();
     assert.strictEqual(K.slideX(g, 0), 0);
     assert.ok(Math.abs(K.slideX(g, K.periodMs(g) / 2) - (1 - K.width(g))) < 1e-9);
+});
+
+test('muraille : les livres du Tanakh, Prophètes puis Hagiographes', () => {
+    const nevi = K.listFor('tanakh', data, 'nevi');
+    assert.deepStrictEqual([nevi.items.length, nevi.items[0].label, nevi.sampled], [8, 'Josué', false]);
+    const ketouvim = K.listFor('tanakh', data, 'ketouvim').items;
+    assert.deepStrictEqual([ketouvim.length, ketouvim[0].label], [11, 'Psaumes']);
+});
+
+test('muraille : « Tout » tire douze éléments, gardés dans leur ordre', () => {
+    [['parachiot', K.listFor('parachiot', data, 1).items.concat(...[2, 3, 4, 5].map(b => K.listFor('parachiot', data, b).items))],
+        ['tanakh', tanakh.books.map(b => ({ id: 't:' + b.id }))]].forEach(([list, whole]) => {
+        const rank = whole.map(x => x.id);
+        for (let n = 1; n < 20; n++) {
+            const got = K.listFor(list, data, 'all', seeded(n * 104729));
+            const places = got.items.map(x => rank.indexOf(x.id));
+            assert.ok(got.sampled);
+            assert.strictEqual(places.length, K.SAMPLE);
+            assert.ok(places.every((p, i) => p >= 0 && (!i || p > places[i - 1])), list);
+        }
+    });
 });
