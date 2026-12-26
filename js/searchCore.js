@@ -35,7 +35,7 @@
         'tamouz tammuz tamuz', 'elloul elul', 'nissan nisan',
         'chema shema shma', 'amida amidah', 'kiddouch kidouch kiddush kidush', 'havdala havdalah', 'kaddich kaddish kadich kadish',
         'hallel halel', 'birkat birkath birkas', 'hamazon mazon', 'tefila tefilla tfila tefillah', 'tehilim tehillim psaumes psaume',
-        'mezouza mezuza mezuzah', 'mitsva mitzva mitzvah mitsvah', 'cheva sheva', 'berakhot berachot brachot berakhoth brakhot',
+        'mezouza mezuza mezuzah', 'tsitsit tzitzit tsitsith tzizit', 'talit talith tallit tallis', 'mitsva mitzva mitzvah mitsvah', 'cheva sheva', 'berakhot berachot brachot berakhoth brakhot',
         'brit brith bris', 'mila milah', 'pidyon pidion', 'cohen kohen cohane', 'torah tora', 'siddour siddur sidour',
         'tikoun tikkun tikun', 'selihot slihot selichot slichot', 'zemirot zmirot', 'mikve mikveh miqve mikva',
         'techouva teshouva teshuva tchouva', 'ketoret qetoret ktoret', 'hassidout hasidout hasidut hassidut',

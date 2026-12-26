@@ -20668,8 +20668,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .lex-sugg-row.is-clip .lex-sugg-txt small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* Téfilines (js/app/tefilin.js) : la pose pas à pas, les halakhot, le miroir. */
-#screen-tool-tefilin, #screen-tool-mezouza { --tf-gold: #c9971a; --tf-ok: #2f8a4c; --tf-no: #c0392b; --tf-skin: #ecc9a7; --tf-skin-line: #b98a63; --tf-hair: #3b2b20; --tf-ink: #111; }
-:root[data-theme="dark"] #screen-tool-tefilin, :root[data-theme="dark"] #screen-tool-mezouza { --tf-gold: #e6b84a; --tf-ok: #5fc27f; --tf-no: #ef6b5c; --tf-skin: #c9a283; --tf-skin-line: #8d6a4e; --tf-hair: #241a14; --tf-ink: #050505; }
+#screen-tool-tefilin, #screen-tool-mezouza, #screen-tool-tsitsit { --tf-gold: #c9971a; --tf-ok: #2f8a4c; --tf-no: #c0392b; --tf-skin: #ecc9a7; --tf-skin-line: #b98a63; --tf-hair: #3b2b20; --tf-ink: #111; }
+:root[data-theme="dark"] #screen-tool-tefilin, :root[data-theme="dark"] #screen-tool-mezouza, :root[data-theme="dark"] #screen-tool-tsitsit { --tf-gold: #e6b84a; --tf-ok: #5fc27f; --tf-no: #ef6b5c; --tf-skin: #c9a283; --tf-skin-line: #8d6a4e; --tf-hair: #241a14; --tf-ink: #050505; }
 .tf-panel { max-width: 640px; }
 .tf-body { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
 .tf-rite { margin: 0; font-size: 14px; color: var(--muted-text); }
@@ -20800,6 +20800,30 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .mz-table table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; }
 .mz-table th, .mz-table td { padding: 7px 8px; border: 1px solid var(--border-soft); text-align: start; vertical-align: top; }
 .mz-table thead th { background: color-mix(in srgb, var(--primary-blue) 8%, var(--surface)); }
+
+/* Tsitsit (js/app/tsitsit.js) : reprend les cartes et les schémas des Téfilines ; les choix en bande à cases égales. */
+.tf-art .tz-cloth { fill: color-mix(in srgb, var(--primary-blue) 9%, var(--surface)); stroke: var(--primary-blue); stroke-width: 1.5; stroke-linejoin: round; }
+.tf-art .tz-stripe { fill: none; stroke: var(--primary-blue); stroke-width: 3; }
+:root[data-theme="dark"] .tf-art .tz-cloth { fill: color-mix(in srgb, var(--accent-pale) 10%, var(--surface)); stroke: var(--accent-pale); }
+:root[data-theme="dark"] .tf-art .tz-stripe { stroke: var(--accent-pale); }
+.tf-art .tz-atara { fill: var(--tf-gold); }
+.tf-art .tz-hole { fill: var(--text-dark); }
+.tf-art .tz-gedil { fill: none; stroke: var(--text-dark); stroke-width: 3.2; stroke-linecap: round; }
+.tf-art .tz-string { fill: none; stroke: var(--text-dark); stroke-width: 1.1; stroke-linecap: round; }
+.tf-art .tz-knot { fill: var(--text-dark); }
+.tf-art .tz-turn { fill: none; stroke: var(--tf-gold); stroke-width: 2.4; stroke-linecap: round; }
+.tf-art.tz-knot-art { max-width: 210px; }
+.tz-q { margin-top: 12px; }
+.tz-q-label { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.tz-choice { display: flex; gap: 2px; padding: 3px; border-radius: 14px; border: 1px solid var(--border-soft); background: var(--surface-2); }
+.tz-opt { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 6px 4px; border: 0; border-radius: 11px; background: none; color: var(--text-dark); font: 600 14px system-ui, sans-serif; cursor: pointer; }
+.tz-opt.is-on { background: var(--primary-blue); color: #fff; }
+:root[data-theme="dark"] .tz-opt.is-on { background: var(--tf-gold); color: #1a1200; }
+.tz-verdict:not(:empty) { margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--tz-color); background: color-mix(in srgb, var(--tz-color) 10%, var(--surface)); }
+.tz-verdict.is-ok { --tz-color: var(--tf-ok); }
+.tz-verdict.is-no { --tz-color: var(--tf-no); }
+.tz-verdict.is-ask { --tz-color: var(--tf-gold); }
+.tz-verdict p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 
 /* Tsédaka et maasser (js/app/tsedaka.js) : listes de lignes, le résultat dans une carte pleine. */
 .ts-body { gap: 0; }
