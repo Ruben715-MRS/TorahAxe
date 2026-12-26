@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-TorahAxe parle anglais ! Tous les Téhilim, les téfilines du jour, votre première page de Guémara, Chabbat et fêtes sur l'accueil et le 'Hafets 'Haïm intégral.
+Sept jeux pour les enfants, dont l'arche de Noa'h et la Sortie d'Égypte ! Et aussi : la liste « Avant Chabbat », le Kiddouch des fêtes et les cartes Tsitsit et Records.
 
 ## Description (4 000)
 
@@ -54,7 +54,7 @@ COMPRENDRE ET EXPLORER
 
 LE CHEMIN ET LES JEUX
 • Le Chemin : un parcours guidé dans la vie juive, chaque réponse expliquée avec sa source.
-• 19 jeux, seul ou à plusieurs.
+• 25 jeux, seul ou à plusieurs, dont sept pour les enfants.
 • Un défi chaque jour, des révisions au bon moment, des badges.
 • Des frises et de longs récits d'histoire.
 
@@ -66,6 +66,44 @@ Hazkarot, anniversaires hébraïques, bar et bat-mitsva : la date est calculée 
 
 VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : tout reste sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 5.1 (build 13)
+
+- Version : 5.1
+- Build : 13
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+- Langues : français et anglais
+
+## Quoi de neuf dans la version 5.1 (4 000)
+
+Nouveautés de la version 5.1
+
+Six nouveaux jeux pour les enfants
+• Sortie d'Égypte : un jeu de plateforme. Courez, sautez, attrapez les dix plaies dans l'ordre, traversez la mer et arrivez au mont Sinaï. Avec un garçon ou une fille au choix.
+• L'arche de Noa'h : faites monter 101 animaux, purs par sept couples et impurs par deux.
+• Serpent des lettres : ramassez l'alef-beth ou des mots, en écriture carrée, Rachi ou manuscrite.
+• Le petit scribe : tracez les lettres avec le doigt.
+• Les paniers : rangez chaque aliment dans le panier de sa bénédiction.
+• La muraille : bâtissez le mur dans le bon ordre (fils de Jacob, générations, étapes du désert, parachiot, livres).
+• Dans « Jouer », un bouton « Enfants » réunit les jeux qui leur sont destinés.
+
+Chabbat et fêtes
+• « Avant Chabbat » : une liste de préparatifs à cocher sous la carte du vendredi, personnalisable, qui s'adapte aux veilles de fête.
+• Kiddouch des soirs de Pessah, Chavouot, Souccot et Chémini Atséret, avec Yakneha"z après Chabbat (trois rites).
+• Havdala selon le soir : sortie de fête, de Kippour, après le 9 Av, et Kiddouch après Chabbat.
+
+À découvrir dans Explorer
+• Tsitsit : grand et petit talit, nœuds selon l'usage, fil abîmé, halakhot.
+• Records : le plus long, le plus court, le plus âgé dans la Torah et le Tanakh.
+• Deuil : le parcours daté, comment consoler, l'Azkara, et la Tahara (profil femme).
+
+Confort et corrections
+• Vos réglages sont mieux protégés sur iPhone et remis en place au démarrage s'ils ont été perdus.
+• Le retour par balayage fonctionne dans les Réglages.
+• iPad en paysage et mode sombre : une image d'ouverture adaptée.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
@@ -139,53 +177,38 @@ Siddur, Zmanim, study & games
 
 ### Promotional Text (170)
 
-TorahAxis now speaks English! Siddur, Zmanim, Tanakh and Talmud, all of Tehillim, a tefillin reminder, Shabbat at a glance and your first page of Gemara.
+Seven games for kids, including Noah's Ark and the Exodus! Plus a "Before Shabbat" checklist, festival Kiddush, and new Tzitzit and Records cards.
 
 ### What's New in This Version (4,000)
 
-What's new in version 5.0
+What's new in version 5.1
 
-TorahAxis now speaks English
-• For the first time, the app is available in another language: home screen, Zmanim, calendar, Siddur, Tehillim, games, stories, maps, tools, widgets and Live Activities.
-• English translations of Tanakh, Rashi on the Torah, Mishnah and Talmud, tap-a-word dictionary and English-style transliteration.
-• In English: 12-hour clock, "Maariv" and US dollar by default.
-• The app follows your phone's language. You can change it in Settings › Appearance.
+Six new games for kids
+• The Exodus: a platform game. Run, jump, catch the ten plagues in order, cross the sea and reach Mount Sinai. Play as a boy or a girl.
+• Noah's Ark: bring 101 animals aboard, seven pairs of the pure and two pairs of the impure.
+• Letter Snake: collect the alef-bet or whole words, in square, Rashi or cursive script.
+• The Little Scribe: trace the letters with your finger.
+• The Baskets: sort each food into the basket of its blessing.
+• The Wall: build it in the right order (Jacob's sons, generations, desert stations, parashiyot, books).
+• In "Play", a "Children" button gathers the games made for them.
 
-On the home screen
-• Shabbat and festival eves: a single card with candle lighting, end time, the name of a special Shabbat and the festival reading.
-• A Havdalah card on Saturday night, after nightfall.
-• Daf Yomi topics: tap one to open the passage.
+Shabbat and festivals
+• "Before Shabbat": a checklist under the Friday card. Make it your own; it also adapts to festival eves.
+• Kiddush for the nights of Pesach, Shavuot, Sukkot and Shemini Atzeret, with Yaknehaz after Shabbat (three rites).
+• Havdalah to match the evening: after a festival, Yom Kippur or the 9th of Av, and Kiddush after Shabbat.
 
-Today's tefillin
-• Tap "Done" and keep your count.
-• A reminder before sunset if you haven't yet.
+New in Explore
+• Tzitzit: large and small tallit, knots by custom, damaged threads, halachot.
+• Records: the longest, shortest and oldest in the Torah and Tanakh.
+• Mourning: a dated timeline, comforting mourners, the Azkara, and Tahara (female profile).
 
-Tehillim
-• "All of Tehillim": all 150 psalms in a row, or by intention.
-• "All on one page" view, now the default.
-• Each psalm number also shown in Hebrew letters.
-
-Talmud
-• "My first page of Gemara": a guided introduction on Berakhot 2a and 2b.
-• Search now finds Talmud topics and sages.
-
-Study
-• The complete Chofetz Chaim, with Be'er Mayim Chaim, also under each law.
-• Study plans: export to your calendar or to a printable PDF checklist.
-• Rashi on the Torah: tap an Old French word (la'az) to see its meaning.
-• The 613 commandments: clearer short explanations.
-
-Festivals
-• Sukkot: "Build my sukkah", with a check and common cases, and a lulav guide with compass.
-• Hallel: tap the verse for the waving, and its words darken one by one with the arrow.
+US units
+• Weights, measures and distances now follow US units, with a metric option.
 
 Comfort and fixes
-• Havdalah: revised Sephardi text, with the additions of the day.
-• iPad in landscape: a new wide opening image.
-• Kashrut reorganized into three tabs.
-• Clearer cards on the home and study screens, and many fixes.
-
-Some advanced texts and commentaries remain in Hebrew or French.
+• Your settings are better protected on iPhone and restored at launch if they were lost.
+• Swipe back now works in Settings.
+• iPad in landscape and dark mode: a launch image that fits.
 
 TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
 
@@ -233,7 +256,7 @@ LEARN AND EXPLORE
 
 THE PATH AND THE GAMES
 • The Path: a guided journey through Jewish life, each answer explained with its source.
-• 19 games, alone or with others.
+• 25 games, alone or with others, seven of them for kids.
 • A daily challenge, spaced review, streaks and badges.
 • Timelines and long historical stories.
 
