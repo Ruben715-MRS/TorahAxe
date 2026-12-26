@@ -24,6 +24,7 @@ const RELUES = {
     'js/app/shortcuts.js': ["paths"],
     'js/app/siddur.js': ["x.host", "people", "x.hail", "x.nekh", "x.lif", "x.sas", "x.bosh", "SD_BOW_SVG"],
     'js/app/transmission.js': ["(shown ? AXES_EYE_OPEN_SVG : AXES_EYE_CLOSED_SVG).replace(/width=\"16\" height=\"16\"/, 'width=\"20\" height=\"20\"')"],
+    'js/arkGameArt.js': ["EYES", "ART[id]"],   // dessins constants écrits dans le fichier
     'js/basketGameArt.js': ["d", "fill", "S", "x", "y", "r", "rx", "ry", "turn", "w", "h", "w / 2", "h / 2", "color || K", "width || 3.5", "p[0]", "p[1]", "14", "2", "6", "7", "a", "18", "8", "L(d, K, 19)", "ART[name]()", "L(d, '#f5c63d', 12)", "P('M' + (x - 22) + ' ' + (y - 13) + ' L' + x + ' ' + (y - 4) + ' L' + (x + 22) + ' ' + (y - 13) + ' V' + (y + 13) + ' L' + x + ' ' + (y + 4) + ' L' + (x - 22) + ' ' + (y + 13) + 'Z', '#f5c63d')", "R(x - 5, y - 8, 10, 16, 3, '#e8b12a')", "t", "P('M' + x + ' 108 L' + (x - 4) + ' 78 L' + (x - 18) + ' 72 L' + (x - 5) + ' 62 L' + (x - 16) + ' 46 L' + (x - 4) + ' 42 L' + x + ' 14 L' + (x + 6) + ' 42 L' + (x + 17) + ' 48 L' + (x + 6) + ' 62 L' + (x + 16) + ' 74 L' + (x + 4) + ' 78Z', '#4c9a3f')", "P('M60 70 C40 56 40 22 60 16 C80 22 80 56 60 70Z', '#5aa84a')", "L('M60 66 V32', '#cde8a8', 3)"],   // dessins SVG : des nombres, des couleurs et des tracés écrits dans le fichier, aucune saisie
     'js/commandmentsCore.js': ["SA_NAME_RE", "SA_PART_RE"],   // expressions régulières, pas du HTML
     'js/i18n.js': ["UI_LANG"],

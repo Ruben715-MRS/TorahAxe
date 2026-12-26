@@ -108,5 +108,5 @@ test('accueil : les frises, les récits et la progression ont aussi leur exemple
 
 test('catalogue : les jeux de l\'onglet « Enfants »', () => {
     const G = require('../js/gamesCatalog.js');
-    assert.deepStrictEqual(G.GAMES.filter(g => g.kids).map(g => g.id).sort(), ['basketgame', 'letgame', 'scribegame', 'snakegame', 'wallgame']);
+    assert.deepStrictEqual(G.GAMES.filter(g => g.kids).map(g => g.id).sort(), ['arkgame', 'basketgame', 'letgame', 'scribegame', 'snakegame', 'wallgame']);
 });

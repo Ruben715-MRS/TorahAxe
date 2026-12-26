@@ -51,14 +51,14 @@
     /* Le rouge posé en TEXTE : identique en clair, éclairci en sombre (voir le
                thème sombre plus bas). --danger-red reste celui des aplats et des filets. */
     --danger-red-text: #ba1a1a;
-    /* Idem pour le vert « juste » : #1D7A41 faisait 4,2:1 sur sa teinte (posée sur
+    /* Idem pour le vert « juste » : #1D7A41 faisait 4,2:1 sur sa teinte (posée sur
                le fond d'écran) en clair, et 2,8:1 en sombre où rien ne le redéfinissait.
                #1A6E3A : au moins 4,8:1 en clair ; un vert clair en sombre. */
     --success-text: #1A6E3A;
     --favorite-yellow: #d4a017;
     --progress-green: #1e8e3e;
     --card-shadow: 0px 10px 30px rgba(var(--accent-rgb), 0.05);
-    /* Variante « survolée » de --card-shadow (même teinte navy diffuse, plus
+    /* Variante « survolée » de --card-shadow (même teinte navy diffuse, plus
                marquée) : formule signature du design "Tailored Executive"
                (ui/tailored_executive/DESIGN.md), à utiliser à la place d'une ombre
                noire générique partout où une carte se soulève au survol. */
@@ -302,7 +302,7 @@ body {
 }
 
 /* Introduction longue repliée (js/app/screen-intro.js) : trois lignes, puis
-   « Lire la suite ». Le texte entier reste dans la page pour les lecteurs
+   « Lire la suite ». Le texte entier reste dans la page pour les lecteurs
    d'écran, seul l'affichage est coupé. */
 .list-screen > .modes-header-subtitle.is-clamped {
     display: -webkit-box;
@@ -628,7 +628,7 @@ body {
     text-align: center;
 }
 
-/* Cartes spéciales (« Ajouter un thème », mode Carte, etc.) intercalées
+/* Cartes spéciales (« Ajouter un thème », mode Carte, etc.) intercalées
            parmi les catégories. Format compact façon carte-thème. */
 .special-card {
     border-radius: 12px;
@@ -694,7 +694,7 @@ body {
 }
 
 /* Choix Défi du jour / Défi hebdomadaire (voir js/app.js: initCategories) :
-   déplié/replié sous la grille d'actions rapides par le bouton « Défis »,
+   déplié/replié sous la grille d'actions rapides par le bouton « Défis »,
    plutôt qu'un nouvel écran — le choix reste à un tap de distance. */
 .challenge-picker {
     display: flex;
@@ -745,7 +745,7 @@ body {
     filter: grayscale(1);
 }
 
-/* ÉCRAN « PROGRESSION PAR THÈME » : radar de synthèse par catégorie et liste
+/* ÉCRAN « PROGRESSION PAR THÈME » : radar de synthèse par catégorie et liste
            de barres de maîtrise détaillées (thème par thème), triées du moins
            maîtrisé au mieux maîtrisé pour indiquer d'un coup d'œil où concentrer sa
            révision. Réutilise les boîtes de mémorisation du SRS comme mesure de
@@ -975,7 +975,7 @@ body {
     font-weight: 600;
 }
 
-/* Écran « Réviser mes points faibles » : sous-titre, blocs d'options,
+/* Écran « Réviser mes points faibles » : sous-titre, blocs d'options,
            rangée de boutons de quantité, et badge de compte sur les cartes-thème. */
 .revision-hub-subtitle {
     font-size: 14px;
@@ -1376,7 +1376,7 @@ textarea.form-input {
 }
 
 /* Le bleu marine de la marque, posé en texte sur une surface sombre : 1,2:1 —
-   la pastille « ×1.1 » des jeux y était invisible. Un bleu clair du même ton. */
+   la pastille « ×1.1 » des jeux y était invisible. Un bleu clair du même ton. */
 :root[data-theme="dark"] .combo-chip {
     color: var(--accent-light);
 }
@@ -1588,7 +1588,7 @@ textarea.form-input {
     text-align: center;
 }
 
-/* Onglet « Défis » : rang, pseudo, points, détail (temps ou bonnes réponses). Pas de colonne niveau : le pseudo prend la place
+/* Onglet « Défis » : rang, pseudo, points, détail (temps ou bonnes réponses). Pas de colonne niveau : le pseudo prend la place
    restante au lieu de se loger dans une colonne de 30 px (celle du niveau, dans les autres onglets). */
 #league-list-container .league-challenge-row {
     grid-template-columns: 28px minmax(0, 1fr) auto auto;
@@ -2006,11 +2006,11 @@ textarea.form-input {
 
 
 /* =====================================================================
-           PLATEAU DE JEU — « La colonne du temps »
+           PLATEAU DE JEU — « La colonne du temps »
            Interface propre à HistoriAxe : la frise se lit verticalement, du plus
            ancien (en haut) au plus récent (en bas). Les millésimes sont alignés
            dans une gouttière à gauche, le long de l'axe. L'insertion se fait
-           dans des intervalles nommés (« Entre 1789 et 1848 »), et l'événement
+           dans des intervalles nommés (« Entre 1789 et 1848 »), et l'événement
            en jeu reste en main, épinglé en bas de l'écran.
            ===================================================================== */
 :root {
@@ -2247,7 +2247,7 @@ textarea.form-input {
     font-variant-numeric: tabular-nums;
 }
 
-/* Dates très longues (Préhistoire, ex. « 3 300 000 av. J.-C. », voir
+/* Dates très longues (Préhistoire, ex. « 3 300 000 av. J.-C. », voir
    formatYear()) : un corps un peu plus petit suffit à garder le nombre
    groupé par milliers sur une seule ligne dans la gouttière existante,
    sans en changer la largeur (ce qui désaxerait la puce des autres
@@ -2272,7 +2272,7 @@ textarea.form-input {
     padding: calc(6px * var(--zoom-level)) 0 calc(6px * var(--zoom-level)) 14px;
 }
 
-/* Regroupe titre + badge d'axe (+ éventuel flag « manqué ») en colonne,
+/* Regroupe titre + badge d'axe (+ éventuel flag « manqué ») en colonne,
    pour que le badge se place sous le titre plutôt qu'à sa droite, où il
    pouvait dépasser hors de l'écran en portrait. Le chevron reste hors de
    ce groupe, aligné à droite sur toute la hauteur de l'entrée. */
@@ -2396,7 +2396,7 @@ textarea.form-input {
 }
 
 /* (hover: hover) évite qu'un tap sur mobile/tactile ne laisse l'intervalle
-           « collé » dans son état survolé une fois le doigt relevé (aucun mouseleave
+           « collé » dans son état survolé une fois le doigt relevé (aucun mouseleave
            n'est jamais émis sur ces appareils). */
 @media (hover: hover) {
     /* Pas de changement de graisse ici : le texte plus large ferait revenir à la ligne toute la frise (les repères sautent). */
@@ -2486,7 +2486,7 @@ textarea.form-input {
 }
 
 /* Défi du jour uniquement : rappelle entre parenthèses le thème d'origine de
-           l'événement encore « en main » (pas assez de contexte sinon, les 10
+           l'événement encore « en main » (pas assez de contexte sinon, les 10
            événements du jour venant de thèmes très divers). Disparaît une fois
            l'événement placé sur la frise (buildEntry n'affiche que evt.titre). */
 .hand-title-theme {
@@ -2753,7 +2753,7 @@ textarea.form-input {
     text-decoration: underline;
 }
 
-/* « Signaler une erreur » : discret, sous le lien Wikipédia. */
+/* « Signaler une erreur » : discret, sous le lien Wikipédia. */
 .modal-report-row {
     margin-top: 4px;
     font-size: 12px;
@@ -2787,7 +2787,7 @@ textarea.form-input {
     cursor: pointer;
 }
 
-/* Retour à la fiche précédente (après un saut par « Vu aussi dans… »). */
+/* Retour à la fiche précédente (après un saut par « Vu aussi dans… »). */
 .modal-back-btn {
     display: block;
     max-width: calc(100% - 48px);
@@ -2814,7 +2814,7 @@ textarea.form-input {
     display: none;
 }
 
-/* « Vu aussi dans… » : le même fait, raconté par d'autres thèmes. */
+/* « Vu aussi dans… » : le même fait, raconté par d'autres thèmes. */
 .modal-linked-row {
     margin-top: 16px;
 }
@@ -2885,7 +2885,7 @@ textarea.form-input {
 }
 
 /* Ligne d'actions additionnelle affichée uniquement quand la fiche est ouverte
-           depuis « Découvrir un événement » : reroll et accès direct au thème d'origine. */
+           depuis « Découvrir un événement » : reroll et accès direct au thème d'origine. */
 .modal-theme-row {
     display: flex;
     gap: 10px;
@@ -2937,8 +2937,8 @@ textarea.form-input {
 /* Mode Quiz */
 /* Les écrans à carcasse de quiz remplissent la hauteur du body (qui ne défile pas : overflow hidden)
    et c'est leur corps qui défile, sous la barre de partie. Sans cela, une fiche révélée plus haute
-   que l'écran — celle du « Qui est-ce ? » et du portrait du jour — restait coupée, sans moyen
-   d'atteindre « Continuer » ni de revenir au menu. */
+   que l'écran — celle du « Qui est-ce ? » et du portrait du jour — restait coupée, sans moyen
+   d'atteindre « Continuer » ni de revenir au menu. */
 #screen-lesson,
 #screen-quiz,
 #screen-ordre,
@@ -3057,7 +3057,7 @@ textarea.form-input {
     cursor: not-allowed;
 }
 
-/* === MODE « REMISE EN ORDRE » (voir js/app.js: renderOrdreCards) ===
+/* === MODE « REMISE EN ORDRE » (voir js/app.js: renderOrdreCards) ===
    Les cartes se touchent du plus ancien au plus récent, et le rang s'inscrit
    dans la pastille de gauche. Ce sont de vrais <button> : le mode se joue
    donc aussi bien au clavier qu'au doigt, ce qu'un glisser-déposer aurait
@@ -3158,7 +3158,7 @@ textarea.form-input {
     cursor: pointer;
 }
 
-/* === MODE « BLITZ 60 SECONDES » (voir js/app.js: startBlitzGame) ===
+/* === MODE « BLITZ 60 SECONDES » (voir js/app.js: startBlitzGame) ===
    Pas de vies : l'horloge est la seule contrainte, et c'est elle qui occupe
    la place que les cœurs tiennent ailleurs. */
 .blitz-clock {
@@ -3240,7 +3240,7 @@ textarea.form-input {
     color: var(--muted-text);
 }
 
-/* === MODE « LE CURSEUR » (voir js/app.js: startCurseurGame) === */
+/* === MODE « LE CURSEUR » (voir js/app.js: startCurseurGame) === */
 .curseur-dial {
     background: var(--surface);
     border-radius: 14px;
@@ -3341,7 +3341,7 @@ textarea.form-input {
     color: var(--danger-red-text);
 }
 
-/* === MODE « L'INTRUS » ===
+/* === MODE « L'INTRUS » ===
    Réutilise .quiz-option pour les quatre choix et .simul-reveal pour le
    révélé ; seule la ligne de l'intrus s'en distingue. */
 .simul-reveal-row.is-intrus .simul-reveal-year,
@@ -3354,7 +3354,7 @@ textarea.form-input {
     font-weight: 600;
 }
 
-/* Mode « Pendant ce temps, ailleurs… » (simultanéité — voir js/simultaneity.js).
+/* Mode « Pendant ce temps, ailleurs… » (simultanéité — voir js/simultaneity.js).
    L'écran réutilise la carcasse du Quiz (.quiz-body, .quiz-option…) : seules
    l'ancre et le révélé lui sont propres. */
 .simul-anchor-card {
@@ -3585,7 +3585,7 @@ textarea.form-input {
     justify-content: center;
     gap: 12px;
     margin-top: 6px;
-    /* « Valider » et « Continuer » restent à portée du pouce même quand la carte dépasse l'écran. */
+    /* « Valider » et « Continuer » restent à portée du pouce même quand la carte dépasse l'écran. */
     position: sticky;
     bottom: 0;
     z-index: 5;
@@ -3678,7 +3678,7 @@ textarea.form-input {
     margin-top: 0;
 }
 
-/* « Année entière » occupe toute la largeur sur téléphone, comme la galerie. */
+/* « Année entière » occupe toute la largeur sur téléphone, comme la galerie. */
 .geo-mode-row .year-mode-card {
     grid-column: 1 / -1;
 }
@@ -3706,7 +3706,7 @@ textarea.form-input {
     }
 }
 
-/* Mode « Le fil du temps » */
+/* Mode « Le fil du temps » */
 .fil-body {
     max-width: 480px;
     margin: 0 auto;
@@ -3792,7 +3792,7 @@ textarea.form-input {
 
 .ecart-chances-badge {
     /* Simple compteur : il réutilise l'apparence de .fil-hint-btn mais n'a
-       aucun clic, et son curseur « main » promettait une action inexistante. */
+       aucun clic, et son curseur « main » promettait une action inexistante. */
     cursor: default;
 }
 
@@ -3888,7 +3888,7 @@ textarea.form-input {
     cursor: not-allowed;
 }
 
-/* Mode « Périodes & Ères » */
+/* Mode « Périodes & Ères » */
 .periodes-body {
     max-width: 700px;
     margin: 0 auto;
@@ -4152,9 +4152,9 @@ textarea.form-input {
     cursor: default;
 }
 
-/* « Trouve l'écart » et « Le fil du temps » : tout tient dans l'écran, pavé numérique et « Valider » compris. La zone des deux événements prend la
+/* « Trouve l'écart » et « Le fil du temps » : tout tient dans l'écran, pavé numérique et « Valider » compris. La zone des deux événements prend la
    hauteur laissée libre par le reste ; quand le message (plus / moins / écart réel) apparaît, elle rétrécit d'autant, si bien
-   que l'affichage, les touches et « Valider » ne bougent jamais. */
+   que l'affichage, les touches et « Valider » ne bougent jamais. */
 #screen-ecart,
 #screen-fil {
     flex: 1;
@@ -4423,7 +4423,7 @@ textarea.form-input {
     transform: translateY(0);
 }
 
-/* Anecdote Historique « Le Saviez-vous ? » */
+/* Anecdote Historique « Le Saviez-vous ? » */
 .anecdote-card-wrapper {
     width: 100%;
     margin-top: 16px;
@@ -4876,7 +4876,7 @@ textarea.form-input {
     flex-shrink: 0;
 }
 
-/* Espace du bouton « Connexion » : même pastille bleu marine que « Niv. N » du profil. */
+/* Espace du bouton « Connexion » : même pastille bleu marine que « Niv. N » du profil. */
 .account-header-btn {
     height: 42px;
     max-width: 55%;
@@ -5239,7 +5239,7 @@ textarea.form-input {
 
 /* Un trophée verrouillé s'estompe par son ICÔNE et son titre, pas par une
            opacité sur toute la carte : à 0,65, le texte qui dit comment le débloquer
-           (« Réussir 5 thèmes de l'Antiquité ») tombait à 2:1 — l'information la plus
+           (« Réussir 5 thèmes de l'Antiquité ») tombait à 2:1 — l'information la plus
            utile de la carte était la moins lisible. */
 .trophy-card.locked .trophy-icon {
     opacity: 0.55;
@@ -5351,7 +5351,7 @@ textarea.form-input {
     box-shadow: var(--card-shadow);
 }
 
-/* Note repliée par défaut : seul le titre est visible, avec un « + » ; un clic déplie le texte. */
+/* Note repliée par défaut : seul le titre est visible, avec un « + » ; un clic déplie le texte. */
 .subcategory-note-title {
     display: flex;
     align-items: center;
@@ -5420,8 +5420,8 @@ textarea.form-input {
     }
 }
 
-/* Salle de jeux, profil Religieux : « Voir les autres jeux » est une note repliable, sur le modèle de « Note importante ».
-   Il passe après « Jeux religieux » (order). Hors de ce mode, le conteneur est transparent : les sections gardent leur place. */
+/* Salle de jeux, profil Religieux : « Voir les autres jeux » est une note repliable, sur le modèle de « Note importante ».
+   Il passe après « Jeux religieux » (order). Hors de ce mode, le conteneur est transparent : les sections gardent leur place. */
 .games-fold:not(.is-focus),
 .games-fold:not(.is-focus) > .games-fold-body,
 .games-fold:not(.is-focus) > .games-fold-body > .games-fold-inner {
@@ -5499,7 +5499,7 @@ textarea.form-input {
     background: var(--border-soft);
 }
 
-/* Boutons « Tout sélectionner / Tout désélectionner » au-dessus des axes */
+/* Boutons « Tout sélectionner / Tout désélectionner » au-dessus des axes */
 .axes-bulk {
     display: flex;
     flex-wrap: wrap;
@@ -5927,7 +5927,7 @@ textarea.form-input {
     transform: scale(0.9);
 }
 
-/* Le chevron est dessiné, pas écrit : le caractère « ‹ » se place sous le milieu du rond (selon la police).
+/* Le chevron est dessiné, pas écrit : le caractère « ‹ » se place sous le milieu du rond (selon la police).
    Le texte reste dans la page, en taille nulle. */
 .back-btn, .torah-picker-close.torah-picker-back, .recit-bar > .recit-bar-btn:first-child { font-size: 0 !important; }
 .back-btn::before, .torah-picker-close.torah-picker-back::before, .recit-bar > .recit-bar-btn:first-child::before {
@@ -5941,7 +5941,7 @@ textarea.form-input {
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M14.5 7 9.5 12l5 5'/%3E%3C/svg%3E") center / contain no-repeat;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M14.5 7 9.5 12l5 5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-[dir="rtl"] .back-btn::before, [dir="rtl"] .torah-picker-close.torah-picker-back::before, [dir="rtl"] .recit-bar > .recit-bar-btn:first-child::before { transform: scaleX(-1); }   /* de droite à gauche, comme « ‹ » */
+[dir="rtl"] .back-btn::before, [dir="rtl"] .torah-picker-close.torah-picker-back::before, [dir="rtl"] .recit-bar > .recit-bar-btn:first-child::before { transform: scaleX(-1); }   /* de droite à gauche, comme « ‹ » */
 
 /* --- Réglages : contrôles segmentés Auto / option A / option B --- */
 .settings-group {
@@ -6168,7 +6168,7 @@ textarea.form-input {
            Choix délibéré : on garde le même bleu de marque, le même rouge et le
            même ambre dans les deux thèmes ; seuls le fond, les surfaces et les
            textes changent. Exception, mesurée : le rouge posé en TEXTE ne gardait
-           pas « un excellent contraste » sur fond sombre — #BA1A1A sur #1B212B
+           pas « un excellent contraste » sur fond sombre — #BA1A1A sur #1B212B
            fait 2,5:1, pour 4,5:1 exigés. Il s'éclaircit donc (--danger-red-text) ;
            les aplats et les filets rouges, eux, restent ceux du thème clair.
            ===================================================================== */
@@ -6224,7 +6224,7 @@ textarea.form-input {
     --bg-color: #1a1510; --surface: #271f18; --card-bg: #271f18; --surface-2: #312820; --border-soft: #3f332a; --btn-secondary-bg: #393028; --locked-bg: #4b4038; --paper: #211a15; --rule: #392e27; --axis: #4d4136; --hand-bg: #433326; --field-bg: #311f0e; --field-border: #50351e; --recit-paper: #1f1a16; --recit-rule: #3c332c; --recit-box: #2c241e;
 }
 
-/* Cartes d'événements (.entry-title) : la version « Tailored Executive »
+/* Cartes d'événements (.entry-title) : la version « Tailored Executive »
            plus bas force un fond blanc pur, harmonieux en thème clair mais
            criard sur fond sombre. On lui substitue les tons de surface du
            thème sombre pour rester cohérent avec le reste de l'interface. */
@@ -6242,7 +6242,7 @@ textarea.form-input {
 /* Textes utilisant le bleu de marque comme couleur de premier plan
            (et non comme fond) : #001a4b est un bleu marine quasiment noir,
            illisible posé directement sur le fond sombre. On les passe en
-           blanc/texte clair, comme demandé pour « Quitter », l'année et le
+           blanc/texte clair, comme demandé pour « Quitter », l'année et le
            lien Wikipédia de la modale d'événement. */
 :root[data-theme="dark"] .quit-btn,
 :root[data-theme="dark"] .modal-date,
@@ -6255,7 +6255,7 @@ textarea.form-input {
 }
 
 /* Éléments où le bleu de marque sert d'indicateur d'état (bascule
-           « avant J.-C. », axe sélectionné) : on garde une teinte bleue
+           « avant J.-C. », axe sélectionné) : on garde une teinte bleue
            pour conserver le sens visuel, mais avec une variante claire,
            bien plus lisible sur fond sombre que le bleu marine. */
 :root[data-theme="dark"] .fil-era-btn.era-bc {
@@ -6305,7 +6305,7 @@ textarea.form-input {
 
            Alignement de l'axe : plutôt que de centrer chaque repère sur sa
            propre hauteur (ce qui déplace le repère dès que son contenu diffère
-           — ex. le badge « manqué »), on réserve une zone d'en-tête de hauteur
+           — ex. le badge « manqué »), on réserve une zone d'en-tête de hauteur
            fixe (--h-head) avant la puce/le curseur, identique pour tous les
            repères ET les intervalles. La puce tombe donc toujours à la même
            hauteur, et l'axe vient se caler dessus — jamais sur le texte.
@@ -6627,7 +6627,7 @@ textarea.form-input {
     color: var(--text-dark) !important;
 }
 
-/* Champs de formulaire dans les modales et écrans de configuration (pseudo défi du jour, mode du bouton « Jouer »,
+/* Champs de formulaire dans les modales et écrans de configuration (pseudo défi du jour, mode du bouton « Jouer »,
            etc.) : en mode sombre, même fond marine que la barre de recherche, avec le texte clair du thème. */
 :root[data-theme="dark"] .form-input,
 :root[data-theme="dark"] #daily-pseudo-input {
@@ -6912,7 +6912,7 @@ body::before {
 }
 
 /* FOND D'ÉCRAN (Réglages › Fond d'écran) : un dégradé doux derrière toute l'appli.
-   Chaque teinte a sa variante sombre. Sans attribut, ou avec « none », rien ne change. */
+   Chaque teinte a sa variante sombre. Sans attribut, ou avec « none », rien ne change. */
 html[data-wallpaper="sand"] { --wp-from: #F6EFE0; --wp-to: #EEE2CD; }
 html[data-wallpaper="sky"] { --wp-from: #EAF3FB; --wp-to: #D6E5F3; }
 html[data-wallpaper="sage"] { --wp-from: #F0F5EA; --wp-to: #DCE7D4; }
@@ -7122,7 +7122,7 @@ textarea {
 /* Chaque branche porte une couleur de la palette d'axes (AXIS_PALETTE dans
    js/app.js) via data-axis ; toute la mise en forme en découle par
    --mm-accent, plutôt qu'un jeu de règles dupliqué par couleur. Les mêmes
-   valeurs servent aux pastilles « Réviser cet axe », qui reprennent la
+   valeurs servent aux pastilles « Réviser cet axe », qui reprennent la
    couleur de l'axe telle qu'elle apparaît sur la frise. */
 .mindmap-branch[data-axis="blue"],
 .mindmap-axis-chip[data-axis="blue"] {
@@ -7208,7 +7208,7 @@ textarea {
 }
 
 /* Accès au sommaire : plus une carte de mode à part, mais un choix déplié
-   par « Découverte » quand le thème en propose un (voir js/mindMap.js:
+   par « Découverte » quand le thème en propose un (voir js/mindMap.js:
    refreshDiscoveryPicker). Le bloc garde la carte et son choix solidaires
    dans une seule case de la grille — sans lui, la grille multi-colonnes
    des grands écrans placerait le choix à côté de la carte plutôt qu'en
@@ -7271,7 +7271,7 @@ textarea {
     padding: 0 20px;
 }
 
-/* Le « chapeau » de la fiche : ce que le thème demande de savoir, avant
+/* Le « chapeau » de la fiche : ce que le thème demande de savoir, avant
    toute branche. Filet vertical plutôt qu'un encadré, pour ne pas le faire
    concurrencer visuellement les branches elles-mêmes. */
 .mindmap-esprit {
@@ -7342,7 +7342,7 @@ textarea {
     display: none;
 }
 
-/* Le « + / − » de fin de ligne signale l'état d'une branche ; les
+/* Le « + / − » de fin de ligne signale l'état d'une branche ; les
    sous-branches, elles, utilisent un chevron en début de ligne
    (.mindmap-sub > summary::before) — les deux niveaux restent ainsi
    distinguables d'un coup d'œil, même une fois tous dépliés. */
@@ -7568,7 +7568,7 @@ textarea {
 
 /* Voile des cartes de catégorie : volontairement désactivé pour laisser voir les
    photos en entier (choix de design). Un aplat à 60 % rétablirait la conformité
-   de e2e/contrastes.spec.js (« texte sur photo »), qui échoue sans voile. */
+   de e2e/contrastes.spec.js (« texte sur photo »), qui échoue sans voile. */
 .category-card-veil {
     position: absolute;
     inset: 0;
@@ -7659,7 +7659,7 @@ input:not([type="range"]), label, select, summary, textarea {
 }
 
 /* =====================================================================
-   PORTRAITS — champ facultatif `image` d'un événement (voir README « Portraits »)
+   PORTRAITS — champ facultatif `image` d'un événement (voir README « Portraits »)
    Les fichiers font 320 × 400 : affichés à moitié sur la fiche, ils restent
    nets sur un écran 2x. Les variables (--muted-text, --rule, --border-soft)
    sont celles du thème, si bien que le sombre et le zoom du texte suivent.
@@ -7721,7 +7721,7 @@ input:not([type="range"]), label, select, summary, textarea {
     font-size: 14px;
 }
 
-/* Carte « À placer » : portrait de l'événement en main, avant la case de date. */
+/* Carte « À placer » : portrait de l'événement en main, avant la case de date. */
 .hand-portrait {
     flex-shrink: 0;
     width: calc(52px * var(--zoom-level));
@@ -7749,7 +7749,7 @@ input:not([type="range"]), label, select, summary, textarea {
    GALERIE DES PORTRAITS (Personnages illustres, voir js/gallery.js)
    ===================================================================== */
 
-/* Le bouton d'entrée, sous les tuiles « Biographies » et « Panthéons » :
+/* Le bouton d'entrée, sous les tuiles « Biographies » et « Panthéons » :
    pleine largeur et teinte de cadre doré, pour qu'on ne le prenne ni pour une
    sous-catégorie ni pour un mode de jeu. Le texte blanc garde au moins
    5,3:1 sur la teinte la plus claire du dégradé. */
@@ -7939,7 +7939,7 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--muted-text);
 }
 
-/* Fiche ouverte depuis la galerie : « Jouer sur sa biographie » et « Jouer sur
+/* Fiche ouverte depuis la galerie : « Jouer sur sa biographie » et « Jouer sur
    le panthéon » forment un seul bloc sous un même filet. */
 .modal-content.from-gallery .modal-bio-row:not(.hidden) {
     margin-top: 22px;
@@ -8356,7 +8356,7 @@ input:not([type="range"]), label, select, summary, textarea {
     margin-bottom: 8px;
 }
 
-/* Mode « Qui est-ce ? » : un portrait, quatre noms ------------------------- */
+/* Mode « Qui est-ce ? » : un portrait, quatre noms ------------------------- */
 .mode-card.whois-card {
     background: linear-gradient(135deg, #4A235A, #8E44AD);
 }
@@ -8391,7 +8391,7 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--muted-text);
 }
 
-/* Le révélé : la fiche de la personne, qu'on lit à son rythme — d'où un vrai bouton « Continuer »
+/* Le révélé : la fiche de la personne, qu'on lit à son rythme — d'où un vrai bouton « Continuer »
    plutôt qu'une disparition au bout de deux secondes. Même carcasse que le révélé des autres modes. */
 .whois-reveal {
     background: var(--surface);
@@ -8452,7 +8452,7 @@ input:not([type="range"]), label, select, summary, textarea {
     margin-top: 10px;
 }
 
-/* Portrait du jour : un « Qui est-ce ? » d'une question, non classé ----------------- */
+/* Portrait du jour : un « Qui est-ce ? » d'une question, non classé ----------------- */
 .challenge-picker-btn.portrait-day-btn {
     border-color: #C9A24A;
 }
@@ -8478,7 +8478,7 @@ input:not([type="range"]), label, select, summary, textarea {
     text-align: center;
 }
 
-/* Les volets du profil « Religieux » (trois choix au plus) tiennent toujours sur une ligne, même sur les écrans les plus étroits :
+/* Les volets du profil « Religieux » (trois choix au plus) tiennent toujours sur une ligne, même sur les écrans les plus étroits :
    les trois boutons se partagent la largeur au lieu de passer à la ligne. */
 #texts-picker,
 #dictionaries-picker,
@@ -8508,13 +8508,13 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--muted-text);
 }
 
-/* Ni vies, ni progression, ni points : la barre du haut ne garde que « Quitter » et la taille du texte. */
+/* Ni vies, ni progression, ni points : la barre du haut ne garde que « Quitter » et la taille du texte. */
 #screen-whois.is-portrait-day .lives-row,
 #screen-whois.is-portrait-day .game-bar .bar-row + .bar-row {
     display: none;
 }
 
-/* Repère « biographie disponible » : une pastille dans l'angle de la photo. Posée par-dessus, elle
+/* Repère « biographie disponible » : une pastille dans l'angle de la photo. Posée par-dessus, elle
    n'ajoute rien à la carte — avec ou sans, le gabarit est le même. */
 .gallery-card-frame {
     position: relative;
@@ -8537,8 +8537,8 @@ input:not([type="range"]), label, select, summary, textarea {
 }
 
 /* =====================================================================
-           FRISE HORIZONTALE SUR PLUSIEURS LIGNES — « Lignes multiples » et
-           « Serpentin » (réglage landscapeFlow, voir effectiveLandscapeFlow
+           FRISE HORIZONTALE SUR PLUSIEURS LIGNES — « Lignes multiples » et
+           « Serpentin » (réglage landscapeFlow, voir effectiveLandscapeFlow
            dans js/app.js). Réservées aux grands écrans : sur un téléphone la
            frise reste sur une ligne, et ces règles ne s'appliquent pas
            (data-landscape-multi n'est alors pas posé).
@@ -9114,7 +9114,7 @@ input:not([type="range"]), label, select, summary, textarea {
 
 /* Deux rangées de quatre boutons ronds en tête de l'écran des catégories. Sur les écrans les plus étroits
    (≤ 400 px), les pastilles rétrécissent un peu. */
-/* L'accueil : les boutons ronds (ou le bandeau « Aujourd'hui ») suivent la carte de niveau de près — 16 px sur téléphone, 32 px sur
+/* L'accueil : les boutons ronds (ou le bandeau « Aujourd'hui ») suivent la carte de niveau de près — 16 px sur téléphone, 32 px sur
    grand écran —, sans le grand vide d'avant (marge du conteneur + marge de la grille, 56 à 72 px). */
 #categories-container {
     margin-top: 0;
@@ -9162,7 +9162,7 @@ input:not([type="range"]), label, select, summary, textarea {
     }
 }
 
-/* Le bandeau « Aujourd'hui » (profil « Religieux ») : Siddour et Zmanim côte à côte, au-dessus des boutons ronds. Les cartes
+/* Le bandeau « Aujourd'hui » (profil « Religieux ») : Siddour et Zmanim côte à côte, au-dessus des boutons ronds. Les cartes
    reprennent le style des volets (mot hébreu, libellé), avec une troisième ligne vivante : la prière de l'heure, le prochain horaire. */
 .home-today {
     display: grid;
@@ -9209,7 +9209,7 @@ input:not([type="range"]), label, select, summary, textarea {
     font-size: 28px;
 }
 
-/* Un bouton rond « déplié » (Défis, Hasard, Dictionnaires, Généalogie, Sainteté, Textes : il affiche ses sous-boutons) garde le fond bleu clair du survol,
+/* Un bouton rond « déplié » (Défis, Hasard, Dictionnaires, Généalogie, Sainteté, Textes : il affiche ses sous-boutons) garde le fond bleu clair du survol,
    pour qu'on voie sur lequel on a appuyé. Posé après la règle du thème sombre, qu'il doit battre à spécificité égale. */
 .quick-action[aria-expanded="true"] .quick-action-circle {
     background: var(--surface-2);
@@ -9223,7 +9223,7 @@ input:not([type="range"]), label, select, summary, textarea {
     color: var(--text-dark);
 }
 
-/* « Défis » (profils Tout public et Scolaire) : tant qu'un défi du moment reste à jouer, le rond devient un petit soleil — fond doré,
+/* « Défis » (profils Tout public et Scolaire) : tant qu'un défi du moment reste à jouer, le rond devient un petit soleil — fond doré,
    lueur qui respire, couronne de rayons qui tourne lentement — et une pastille dit combien il en reste. Tout joué : rond normal,
    pastille verte ✓. Voir refreshHomeChallenges (js/app/categories.js). */
 .quick-action .quick-action-circle {
@@ -9323,7 +9323,7 @@ input:not([type="range"]), label, select, summary, textarea {
     }
 }
 
-/* Dans le volet des Défis : « À jouer · classement » (orange) ou « ✓ Joué » (discret), sous chaque défi qui compte. */
+/* Dans le volet des Défis : « À jouer · classement » (orange) ou « ✓ Joué » (discret), sous chaque défi qui compte. */
 .challenge-status {
     font-size: 11px;
     font-weight: 700;
@@ -9340,7 +9340,7 @@ input:not([type="range"]), label, select, summary, textarea {
     color: #fb923c;
 }
 
-/* « Reprendre » sans partie commencée : affiché, mais éteint (le clic explique pourquoi). */
+/* « Reprendre » sans partie commencée : affiché, mais éteint (le clic explique pourquoi). */
 .quick-action.is-disabled .quick-action-circle {
     opacity: 0.55;
 }
@@ -9495,7 +9495,7 @@ input:not([type="range"]), label, select, summary, textarea {
     }
 }
 
-/* Disposition « panneau latéral » : une colonne à gauche (filtres puis fiche) posée sur la carte plein écran. */
+/* Disposition « panneau latéral » : une colonne à gauche (filtres puis fiche) posée sur la carte plein écran. */
 #screen-atlas.atlas-side {
     --atlas-side-w: 380px;
 }
@@ -9617,7 +9617,7 @@ input:not([type="range"]), label, select, summary, textarea {
     }
 }
 
-/* --- ÉCRAN DES MODES : « Jouer » d'abord, puis des groupes --- */
+/* --- ÉCRAN DES MODES : « Jouer » d'abord, puis des groupes --- */
 .modes-play {
     width: 100%;
     max-width: 800px;
@@ -9748,7 +9748,7 @@ input:not([type="range"]), label, select, summary, textarea {
     margin-bottom: 18px;
 }
 
-/* --- « Reprendre » sur l'écran des catégories --- */
+/* --- « Reprendre » sur l'écran des catégories --- */
 .resume-card {
     width: 100%;
     display: flex;
@@ -9804,7 +9804,7 @@ input:not([type="range"]), label, select, summary, textarea {
     white-space: nowrap;
 }
 
-/* « La frise » : mêmes cases que les autres groupes (deux colonnes sur toute la largeur du groupe, même
+/* « La frise » : mêmes cases que les autres groupes (deux colonnes sur toute la largeur du groupe, même
    écart, même hauteur de carte) — et non plus quatre petits carrés centrés. */
 .modes-group-frise .grid-modes-square {
     max-width: none;
@@ -9969,7 +9969,7 @@ input:not([type="range"]), label, select, summary, textarea {
     box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.25);
 }
 
-/* La ligne des gestes principaux : « Niveau suivant » et, à sa droite, la « Leçon » (verte, à peine plus discrète). */
+/* La ligne des gestes principaux : « Niveau suivant » et, à sa droite, la « Leçon » (verte, à peine plus discrète). */
 .expedition-primary-row {
     display: flex;
     flex-wrap: wrap;
@@ -10094,7 +10094,7 @@ input:not([type="range"]), label, select, summary, textarea {
     box-shadow: var(--card-shadow);
 }
 
-/* Profils « Concours » et « Religieux » : pas de Ligue sur l'accueil (elle reste dans « Profil et Trophées »). */
+/* Profils « Concours » et « Religieux » : pas de Ligue sur l'accueil (elle reste dans « Profil et Trophées »). */
 body[data-view-profile="concours"] .league-btn,
 body[data-view-profile="religieux"] .league-btn {
     display: none;
@@ -10801,7 +10801,7 @@ body[data-view-profile="religieux"] .league-btn {
     cursor: pointer;
 }
 
-/* --- ÉPREUVE « LEÇON » (js/app/lesson.js) : l'écran du Quiz, plus l'explication après chaque réponse --- */
+/* --- ÉPREUVE « LEÇON » (js/app/lesson.js) : l'écran du Quiz, plus l'explication après chaque réponse --- */
 .lesson-option:disabled {
     cursor: default;
     opacity: 1;
@@ -11041,7 +11041,7 @@ body[data-view-profile="religieux"] .league-btn {
     color: var(--text-dark);
 }
 
-/* La série de victoires sur la carte du Chemin (accueil) : « ⚡︎ 3 », dorée dès deux niveaux d'affilée. */
+/* La série de victoires sur la carte du Chemin (accueil) : « ⚡︎ 3 », dorée dès deux niveaux d'affilée. */
 .path-card-streak {
     font-weight: 800;
     white-space: nowrap;
@@ -12107,7 +12107,7 @@ body[data-view-profile="religieux"] .league-btn {
     color: var(--muted-text);
 }
 
-/* « 3, 2, 1, Go ! » par-dessus le plateau : le chiffre arrive en grand et se pose (façon départ de course). */
+/* « 3, 2, 1, Go ! » par-dessus le plateau : le chiffre arrive en grand et se pose (façon départ de course). */
 .arcade-countdown {
     position: absolute;
     inset: 0;
@@ -13769,7 +13769,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     pointer-events: none;
 }
 
-/* Une carte reprise d'une image (« les royaumes vers 830 ») : les noms ont l'allure de la source — majuscules grasses noires pour les royaumes, gris pour les
+/* Une carte reprise d'une image (« les royaumes vers 830 ») : les noms ont l'allure de la source — majuscules grasses noires pour les royaumes, gris pour les
    peuples, italique bleu pour la mer, points blancs cernés de noir pour les villes, étoiles pour les capitales — et la taille qu'ils ont sur l'image : `--bib-k`
    (pixels d'écran par pixel d'image) suit le zoom (js/app/biblical-maps.js). Le texte reste lisible aux deux thèmes, la carte gardant ses couleurs. */
 .bib-map.bib-atlas {
@@ -14224,7 +14224,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     font-size: 13px;
 }
 
-/* --- Fiche de l'équipe (style « clan ») : en-tête, membres par niveau, recherche, défis --- */
+/* --- Fiche de l'équipe (style « clan ») : en-tête, membres par niveau, recherche, défis --- */
 .team-card {
     display: flex;
     gap: 16px;
@@ -14999,14 +14999,14 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 
 /* =====================================================================
    MOUVEMENT — apparitions et transitions partagées (js/app/motion.js)
-   Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,
+   Un seul tempérament pour toute l'app : les choses ne « surgissent » pas,
    elles arrivent — un fondu court et un léger mouvement vers leur place,
    avec la même courbe partout. Les animations d'entrée tiennent à ce qu'un
    élément passe de `display: none` à affiché (écrans, modales, panneaux) ou
    vient d'être inséré (listes reconstruites) : aucune ligne de JS n'est
    nécessaire pour elles. Les sélecteurs `:where()` ont une spécificité nulle,
    pour que les animations plus précises (glissements de navigation, rebond
-   de l'XP…) gardent toujours la main. « Réduire les animations » coupe tout,
+   de l'XP…) gardent toujours la main. « Réduire les animations » coupe tout,
    en fin de section.
    ===================================================================== */
 :root {
@@ -15085,7 +15085,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 }
 
 /* Panneaux qui se dévoilent après une réponse (verdict, année, badge de
-   résultat, bouton « Continuer »…). */
+   résultat, bouton « Continuer »…). */
 @keyframes motionReveal {
     from {
         opacity: 0;
@@ -15104,7 +15104,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 }
 
 /* Frise : la carte posée arrive à sa place (fondu, léger rebond, halo vert)
-   au lieu d'être déjà là. Variante « manquée » : elle arrive sans halo, puis
+   au lieu d'être déjà là. Variante « manquée » : elle arrive sans halo, puis
    rougit un instant (voir .entry-reveal). */
 @keyframes entryLand {
     0% {
@@ -15158,7 +15158,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     transform-origin: top center;
 }
 
-/* Carte « en main » : chaque nouvel événement arrive par le bas. */
+/* Carte « en main » : chaque nouvel événement arrive par le bas. */
 @keyframes handCardIn {
     from {
         opacity: 0;
@@ -15201,7 +15201,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     animation: handYearReveal 0.5s var(--ease-out);
 }
 
-/* Score : le nombre « rebondit » quand il change ; une vie perdue se gonfle
+/* Score : le nombre « rebondit » quand il change ; une vie perdue se gonfle
    avant de se vider (voir initMotion). */
 [id$="hud-score"] {
     display: inline-block;
@@ -15320,7 +15320,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     }
 }
 
-/* Découvrir › Pays : la bannière de la fête nationale du jour, au-dessus de la fiche ; le bouton « Un autre pays » en bas d'écran. */
+/* Découvrir › Pays : la bannière de la fête nationale du jour, au-dessus de la fiche ; le bouton « Un autre pays » en bas d'écran. */
 .tool-countries-festive {
     margin: 0 0 10px;
     padding: 10px 14px;
@@ -15404,7 +15404,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     gap: 12px;
 }
 
-/* Le drapeau seul, en grand : c'est l'indice entier du mode « drapeau → pays ». */
+/* Le drapeau seul, en grand : c'est l'indice entier du mode « drapeau → pays ». */
 .geoquiz-flag {
     font-size: 72px;
     line-height: 1.1;
@@ -15424,7 +15424,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     display: block;
 }
 
-/* « Ville de l'histoire » : le fait à situer (titre, année et thème), puis sa description une fois la réponse donnée. */
+/* « Ville de l'histoire » : le fait à situer (titre, année et thème), puis sa description une fois la réponse donnée. */
 .cities-fact {
     margin-top: 10px;
     padding-top: 10px;
@@ -15446,7 +15446,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 }
 
 /* La progression et le score courant, sur une même ligne au-dessus de la question. */
-/* « Quelle est cette ville ? » : la photo, pleine largeur dans le téléphone, et ses crédits dessous. */
+/* « Quelle est cette ville ? » : la photo, pleine largeur dans le téléphone, et ses crédits dessous. */
 .cities-photo {
     margin: 0 0 16px;
 }
@@ -15571,7 +15571,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 }
 
 /* Le titre du mois reste en haut de l'écran pendant qu'on fait défiler le mois. Sa bande est pleine largeur, opaque (rien ne
-   transparaît dessus), et son retrait à gauche laisse la place à la flèche « Retour », fixe en haut à gauche. */
+   transparaît dessus), et son retrait à gauche laisse la place à la flèche « Retour », fixe en haut à gauche. */
 .cal-month-title {
     position: sticky;
     top: 0;
@@ -15783,7 +15783,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .gen-results { width: 100%; justify-content: center; }
 .gen-role-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .gen-role-list li { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted-text); }
-/* Le menu « Catégories » (js/app/genealogy.js) */
+/* Le menu « Catégories » (js/app/genealogy.js) */
 .gen-legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
 .gen-cat-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .gen-cat-toggle[aria-expanded="true"] { border-color: var(--text-dark); background: var(--surface-2); }
@@ -15936,9 +15936,9 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 /* Écran de la chaîne : la carte prend tout ce que la barre d'outils lui laisse (trois quarts de l'écran d'un téléphone et plus), sans marge en bas ;
    la fiche d'un maître est une feuille flottante, qui n'existe que pour un maître choisi (rien de fixé en bas sinon). */
 .list-screen.tr-screen { padding-top: 0; padding-bottom: 0; }
-/* Sous la rangée de boutons ronds fixes (retour à 20 px, 42 px de haut ; œil, « ? », A/א à 14 px) : aucun espace en plus. */
+/* Sous la rangée de boutons ronds fixes (retour à 20 px, 42 px de haut ; œil, « ? », A/א à 14 px) : aucun espace en plus. */
 .list-screen.tr-screen .tr-bar { margin-top: calc(var(--sat) + 70px); gap: 6px; }
-/* Large (iPad…) : la recherche reste sur la rangée des boutons ronds fixes (Retour à gauche, œil, « ? », A/א à droite, 206 px en tout) et se resserre pour
+/* Large (iPad…) : la recherche reste sur la rangée des boutons ronds fixes (Retour à gauche, œil, « ? », A/א à droite, 206 px en tout) et se resserre pour
    ne jamais passer dessous (centrée : 2 × 214 px de réserve). Étroit (téléphone) : elle passe sous cette rangée. */
 .tr-row { display: flex; align-items: center; gap: 6px; width: 100%; max-width: min(420px, calc(100vw - 428px)); }
 @media (max-width: 760px) {
@@ -16403,7 +16403,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     margin-top: 8px;
 }
 
-/* Rapports du jury : le document occupe tout l'écran (le document a son propre titre). Le bouton « retour » reste par-dessus,
+/* Rapports du jury : le document occupe tout l'écran (le document a son propre titre). Le bouton « retour » reste par-dessus,
    avec son z-index de .back-btn. */
 #screen-rapport {
     padding: 0;
@@ -16703,7 +16703,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .cmd-set-picker select { width: 100%; font-weight: 600; }
 .cmd-613-list { display: flex; flex-direction: column; gap: 18px; }
 .cmd-613-list .cmd-group { scroll-margin-top: 12px; }
-/* Le défilement vers un thème laisse la place au bouton « retour », qui flotte en haut à gauche. */
+/* Le défilement vers un thème laisse la place au bouton « retour », qui flotte en haut à gauche. */
 #tool-commandments-body .cmd-group { scroll-margin-top: 72px; }
 .cmd-group-summary { margin: -4px 0 4px; }
 .cmd-kind-title { margin: 6px 0 -6px; font-size: 18px; padding-top: 12px; border-top: 2px solid var(--border-soft); }
@@ -16717,10 +16717,10 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .arcade-card.is-unavailable { opacity: 0.55; cursor: not-allowed; }
 .arcade-why { color: var(--muted-text); font-style: italic; }
 
-/* « Mini-jeux » à droite de « Continuer » : le libellé ne se coupe pas au tiret sur téléphone. */
+/* « Mini-jeux » à droite de « Continuer » : le libellé ne se coupe pas au tiret sur téléphone. */
 #axes-minigames-btn { white-space: nowrap; }
 
-/* Barre d'action de l'écran des axes : « Continuer » et « Mini-jeux » restent en bas de l'écran.
+/* Barre d'action de l'écran des axes : « Continuer » et « Mini-jeux » restent en bas de l'écran.
    Collante dans le défilement (et poussée en bas quand la liste est courte), elle ne dépend pas
    d'un position: fixed qui se comporte mal sous les transitions d'écran. Le bas de l'écran n'a plus
    de marge : la barre affleure le bord, et sa marge basse est celle de la zone de sécurité iOS. */
@@ -16830,7 +16830,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .lex-level-1 .lex-pips i:nth-child(n + 2),
 .lex-level-2 .lex-pips i:nth-child(3) { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-dark); }
 
-/* Dictionnaire : la légende des niveaux se déplie derrière un bouton « ? » (comme l'aide des autres écrans) */
+/* Dictionnaire : la légende des niveaux se déplie derrière un bouton « ? » (comme l'aide des autres écrans) */
 .lex-levels-head { display: flex; align-items: center; gap: 8px; }
 .lex-help-btn { width: 44px; height: 44px; margin: -8px 0; padding: 0; border: 0; background: transparent; color: var(--muted-text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; position: relative; }
 .lex-help-btn::before { content: ''; position: absolute; inset: 10px; border: 1.5px solid currentColor; border-radius: 50%; }
@@ -16841,7 +16841,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .lex-chevron { display: inline-block; }
 .lex-index-btn[aria-expanded="true"] .lex-chevron { transform: rotate(180deg); }
 
-/* « Mots essentiels » (js/app/lexicon-game.js) : le mot hébreu à deviner, en grand */
+/* « Mots essentiels » (js/app/lexicon-game.js) : le mot hébreu à deviner, en grand */
 .lexgame-word { margin: 0 0 16px; text-align: center; font-size: 48px; line-height: 1.3; color: var(--text-dark); }
 #lexgame-feedback strong,
 #gemgame-feedback strong,
@@ -16853,18 +16853,18 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .trgame-he { text-align: center; margin: 0 0 14px; font-size: 18px; }
 .lexgame-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .lex-train-btn { align-self: flex-start; }
-/* « Dans quelle paracha ? » et « Dans quel livre du Nakh ? » : la fiche après la réponse, titre et texte espacés, boutons aérés. */
+/* « Dans quelle paracha ? » et « Dans quel livre du Nakh ? » : la fiche après la réponse, titre et texte espacés, boutons aérés. */
 #parashagame-feedback strong, #nakhgame-feedback strong { display: block; margin-bottom: 6px; }
 #parashagame-feedback p, #nakhgame-feedback p { margin: 0 0 12px; }
 #parashagame-feedback .lexgame-actions, #nakhgame-feedback .lexgame-actions { margin-top: 14px; gap: 12px; }
 #parashagame-feedback .lexgame-actions .btn, #nakhgame-feedback .lexgame-actions .btn { padding: 14px 26px; }
 
-/* « Mots essentiels » : le bilan de départ, la barre de progression, le compteur du dictionnaire */
+/* « Mots essentiels » : le bilan de départ, la barre de progression, le compteur du dictionnaire */
 .lexgame-setup { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 520px; text-align: center; }
 .lexgame-progress-text { margin: 0; font-size: 18px; font-weight: 700; color: var(--text-dark); }
 .lexgame-bar { width: 100%; height: 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-soft); overflow: hidden; }
 .lexgame-bar i { display: block; height: 100%; width: 0; background: var(--progress-green); }
-/* Jeux chronométrés (« Pur ou impur ? », « Mitsva express ») : la barre de temps se vide ; rouge sur la fin. Pas de transition : elle suit l'horloge par pas de 100 ms. */
+/* Jeux chronométrés (« Pur ou impur ? », « Mitsva express ») : la barre de temps se vide ; rouge sur la fin. Pas de transition : elle suit l'horloge par pas de 100 ms. */
 .quiz-timer { margin-bottom: 4px; }
 .quiz-timer i { width: 100%; }
 .quiz-timer.is-low i { background: var(--danger-red-text); }
@@ -16875,13 +16875,13 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 /* Un bouton avec un nom hébreu (les livres du Tanakh) : le français, puis l'hébreu dessous, centrés. */
 #screen-mitsvagame .lexgame-word.mitsvagame-text { font-size: 22px; line-height: 1.35; margin-bottom: 14px; }   /* l'énoncé d'un commandement : une phrase, pas un mot */
 
-/* « Dans quelle paracha ? » : les versets montrés (le premier, puis un de plus par indice), les points en jeu, puis le choix du livre et de la paracha. */
+/* « Dans quelle paracha ? » : les versets montrés (le premier, puis un de plus par indice), les points en jeu, puis le choix du livre et de la paracha. */
 .parashagame-verses { display: flex; flex-direction: column; gap: 10px; margin: 0 0 12px; }
 .parashagame-verse, .whogame-clue { border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); padding: 12px 14px; }
 .parashagame-verse small, .whogame-clue small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-text); }
 .whogame-clue p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text-dark); }
 .whogame-clue.is-unseen { opacity: 0.6; border-style: dashed; }
-/* « Le bon ordre » : les places (une liste numérotée), puis les éléments encore à placer. */
+/* « Le bon ordre » : les places (une liste numérotée), puis les éléments encore à placer. */
 .ordergame-help { margin: 0 0 8px; text-align: center; }
 .ordergame-slots, .ordergame-answer { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ordergame-slot { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border-radius: 12px; border: 1px dashed var(--border-soft); background: var(--surface-2); }
@@ -16905,7 +16905,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .scrgame-chip { border-style: solid; background: var(--surface); color: var(--text-dark); cursor: pointer; }
 .scrgame-refline { margin: 0 0 8px; text-align: center; min-height: 1em; }
 
-/* Jouer à plusieurs : le panneau des réglages, l'écran « passez le téléphone » et le classement. */
+/* Jouer à plusieurs : le panneau des réglages, l'écran « passez le téléphone » et le classement. */
 .multi-panel { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--border-soft); background: var(--surface); }
 .multi-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .multi-actions > .btn { flex: 1 1 140px; width: auto; margin-left: 0; margin-right: 0; }
@@ -16928,7 +16928,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .ordergame-answer { counter-reset: none; margin: 8px 0; }
 .ordergame-answer li { font-size: 15px; }
 .ordergame-answer small { color: var(--muted-text); }
-/* « Sur la carte » : un dessin SVG de la carte, la mer et la terre aux couleurs du jour ou de la nuit, le point touché et le bon endroit. */
+/* « Sur la carte » : un dessin SVG de la carte, la mer et la terre aux couleurs du jour ou de la nuit, le point touché et le bon endroit. */
 .mapgame-map { margin: 0 0 10px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-soft); background: #a9cde8; touch-action: manipulation; line-height: 0; }
 .mapgame-map svg { width: 100%; height: auto; display: block; cursor: crosshair; }
 .mapgame-sea { fill: #a9cde8; }
@@ -16942,12 +16942,12 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .mapgame-line { stroke: #444; stroke-width: 1; stroke-dasharray: 3 2; pointer-events: none; }
 .mapgame-legend { margin: 0 0 8px; text-align: center; }
 .mapgame-actions { margin-bottom: 12px; }
-/* La fiche après la réponse : la légende et le bouton « Lieu suivant » ne se touchent pas. */
+/* La fiche après la réponse : la légende et le bouton « Lieu suivant » ne se touchent pas. */
 #mapgame-feedback-note { margin: 8px 0 0; }
-/* La case « Repères » : elle est en retrait des modes de jeu, avec sa propre case. */
+/* La case « Repères » : elle est en retrait des modes de jeu, avec sa propre case. */
 .mapgame-hints-toggle { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 15px; color: var(--text-dark); cursor: pointer; }
 .mapgame-hints-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
-/* Les repères (réglage « Repères ») : les points des villes et montagnes, les contours des tribus et des mers ; le repère touché s'illumine. */
+/* Les repères (réglage « Repères ») : les points des villes et montagnes, les contours des tribus et des mers ; le repère touché s'illumine. */
 .mapgame-region { fill: rgba(61, 95, 154, 0.08); stroke: #3d5f9a; stroke-width: 0.6; stroke-dasharray: 2 1.5; stroke-linejoin: round; cursor: pointer; }
 .mapgame-spot { fill: #3d5f9a; fill-opacity: 0.6; stroke: #fff; stroke-width: 0.8; cursor: pointer; }
 .mapgame-region.is-picked { fill: rgba(245, 183, 0, 0.5); stroke: #9a6700; stroke-width: 1.2; stroke-dasharray: none; }
@@ -16960,7 +16960,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 :root[data-theme="dark"] .mapgame-label { fill: #9cc1de; }
 :root[data-theme="dark"] .mapgame-pin { fill: #7aa2ff; }
 :root[data-theme="dark"] .mapgame-line { stroke: #ddd; }
-/* « Ma progression » : la série, les niveaux par domaine, les badges. */
+/* « Ma progression » : la série, les niveaux par domaine, les badges. */
 .progress-body { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; }
 .progress-card { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); padding: 14px; }
 .progress-card small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-text); }
@@ -16978,7 +16978,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .progress-badge strong { font-size: 14px; }
 .progress-badge em { font-style: normal; font-weight: 700; font-size: 13px; color: var(--muted-text); }
 .progress-badge.is-earned em { color: var(--progress-green); }
-/* « Dates personnelles » : les lignes (à venir, mes dates), le calculateur, le formulaire. */
+/* « Dates personnelles » : les lignes (à venir, mes dates), le calculateur, le formulaire. */
 .dates-body { display: flex; flex-direction: column; gap: 10px; padding-bottom: 28px; }
 .dates-card { display: flex; flex-direction: column; gap: 3px; text-align: left; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border-soft); background: var(--surface); color: var(--text-dark); font: inherit; cursor: pointer; }
 .dates-card-head { display: flex; align-items: baseline; gap: 8px; }
@@ -17021,11 +17021,11 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .lex-train-btn small { font-size: 12px; font-weight: 400; opacity: .85; }
 .lex-mastered { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--progress-green); }
 
-/* « Mots essentiels », étape 3 : le choix du niveau, les questions en français ou en nombres */
+/* « Mots essentiels », étape 3 : le choix du niveau, les questions en français ou en nombres */
 .lexgame-word.is-french { font-size: 30px; font-weight: 700; }
 .lexgame-option-he { font-size: 28px; }
 
-/* « Mots proches » (js/app/dictionnaire-game.js) : le début de la définition à reconnaître, et l'explication après la réponse */
+/* « Mots proches » (js/app/dictionnaire-game.js) : le début de la définition à reconnaître, et l'explication après la réponse */
 .dictgame-prompt { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border-soft); font-size: 17px; line-height: 1.45; color: var(--text-dark); }
 .dictgame-weak { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .dictgame-weak.hidden { display: none; }
@@ -17089,7 +17089,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .kor-step-card { gap: 8px; }
 .kor-step-title { font-size: 17px; color: var(--text-dark); }
 
-/* --- Statuts et unions (js/app/statuts.js) : le catalogue et le triangle père · mère · enfant. Réutilise les briques « kor- » (panneau, étiquettes, hébreu). --- */
+/* --- Statuts et unions (js/app/statuts.js) : le catalogue et le triangle père · mère · enfant. Réutilise les briques « kor- » (panneau, étiquettes, hébreu). --- */
 .sta-group { display: flex; flex-direction: column; gap: 10px; }
 .sta-group-title { margin: 6px 0 0; }
 .sta-card { gap: 8px; }
@@ -17129,7 +17129,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .kor-steps { list-style: decimal inside; }
 @media (max-width: 380px) { .kor-filters, .kor-species { grid-template-columns: 1fr; } }
 
-/* --- Tsaraat (js/app/tsaraat.js) : le parcours par étapes, la frise des jours, les couleurs, la purification et le mode « cohen ». Réutilise les briques « kor- » et « sta- ». --- */
+/* --- Tsaraat (js/app/tsaraat.js) : le parcours par étapes, la frise des jours, les couleurs, la purification et le mode « cohen ». Réutilise les briques « kor- » et « sta- ». --- */
 .tsa-supports { gap: 6px; }
 .tsa-support-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .tsa-caveat { margin-top: 4px; }
@@ -17218,7 +17218,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 
 /* --- Atlas des écritures (Atelier) --- */
 .tool-writing-sample {
-    /* « HX Ecritures » : les polices Noto réduites aux signes des exemples (css/fonts.css) ; le reste vient de la police de l'interface. */
+    /* « HX Ecritures » : les polices Noto réduites aux signes des exemples (css/fonts.css) ; le reste vient de la police de l'interface. */
     font-family: 'HX Ecritures', var(--font-main), sans-serif;
     margin: 4px 0;
     padding: 12px 14px;
@@ -17313,7 +17313,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     margin: 10px 0;
 }
 
-/* Le crédit sous une partie (Villes du monde, Quiz des écritures) ne colle pas au bouton « Question suivante ». */
+/* Le crédit sous une partie (Villes du monde, Quiz des écritures) ne colle pas au bouton « Question suivante ». */
 #cities-credit,
 #screen-writingquiz > .tool-small:last-child {
     margin-top: 24px;
@@ -17372,7 +17372,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
     text-align: left;
 }
 
-/* La grille de conjugaison d'un verbe du dictionnaire araméen : un « Conjugaison » qui se déplie, un tableau à deux colonnes. */
+/* La grille de conjugaison d'un verbe du dictionnaire araméen : un « Conjugaison » qui se déplie, un tableau à deux colonnes. */
 .gemara-conj { margin-top: 8px; }
 .gemara-conj > summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
 .gemara-conj-table { width: 100%; border-collapse: collapse; margin-top: 6px; }
@@ -17439,7 +17439,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .torah-reader * { font-family: inherit; }
 .torah-reader.hidden { display: none; }
 /* body > [id^="screen-"] ajoute déjà la zone de sécurité haute à chaque écran ; la barre du rouleau la prend en charge
-   elle-même : sans cette règle, elle était appliquée deux fois, d'où l'espace vide au-dessus de « Retour - Béréchit - ? ». */
+   elle-même : sans cette règle, elle était appliquée deux fois, d'où l'espace vide au-dessus de « Retour - Béréchit - ? ». */
 #screen-torah-reader { padding-top: 0; }
 .torah-reader-bar { flex: none; display: grid; grid-template-columns: 42px 42px 1fr 42px 42px; align-items: center; gap: 8px; padding: calc(var(--sat) + 10px) 14px 10px; touch-action: manipulation; background: var(--tk-paper); border-bottom: 1px solid var(--tk-heavy); }
 .torah-reader .back-btn { position: static; z-index: auto; flex: none; margin: 0; }
@@ -17511,7 +17511,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .torah-reader .tk-annotations-toggle:focus-visible { outline: 2px solid var(--tk-toggle-active); outline-offset: 3px; }
 
 /* Menu des paraschiyot */
-.torah-picker { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow: hidden; padding: calc(var(--sat-fixed) + 16px) 14px 0; background: var(--bg-color); color: var(--text-dark); touch-action: manipulation; }  /* sous l'encoche : la barre d'état ne doit pas cacher « Retour » ; manipulation : pas de zoom au double toucher */
+.torah-picker { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; overflow: hidden; padding: calc(var(--sat-fixed) + 16px) 14px 0; background: var(--bg-color); color: var(--text-dark); touch-action: manipulation; }  /* sous l'encoche : la barre d'état ne doit pas cacher « Retour » ; manipulation : pas de zoom au double toucher */
 .torah-picker-body, .torah-help-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 40px; }
 .torah-picker-head { flex: none; }
 .torah-picker.hidden { display: none; }
@@ -17578,7 +17578,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .reader-size-btn:disabled { opacity: 0.4; cursor: default; }
 
 /* --- LECTEURS (Tanakh, Michna, Talmud) : le texte d'abord (js/app/reader-sheet.js) ---------------------------------------------------------------
-   En haut, un en-tête collé : le passage lu (il ouvre « Choisir le passage ») et « Aa » (il ouvre « Affichage ») ; le bouton retour, fixe, reste à
+   En haut, un en-tête collé : le passage lu (il ouvre « Choisir le passage ») et « Aa » (il ouvre « Affichage ») ; le bouton retour, fixe, reste à
    sa place à gauche. Au-dessus du texte, seulement le résumé replié sur une ligne (et le bandeau d'une haftara). En bas, une barre flottante :
    précédent, passage (remonte au début), défilement automatique, suivant. Les réglages montent du bas dans des panneaux. */
 body > .list-screen.reader-screen { padding-top: 0; }
@@ -17636,7 +17636,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .reader-vowel-he { font-family: var(--torah-font); font-size: 1.2em; font-weight: 400; }
 .reader-sheet .tanakh-cycle { margin: 4px 0 0; }
 .reader-sheet .tool-small { margin: 0; }
-/* Michna et Talmud : leurs choix « Voyelles » et « Disposition » prennent l'habillage en bande du Tanakh (.ben-rites). */
+/* Michna et Talmud : leurs choix « Voyelles » et « Disposition » prennent l'habillage en bande du Tanakh (.ben-rites). */
 .reader-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
 .reader-seg .tool-history-chip { min-height: 40px; padding: 6px 4px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600; }
 .reader-seg .tool-history-chip[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-text); box-shadow: var(--seg-on-shadow); font-weight: 800; }
@@ -17661,7 +17661,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .reader-sheet .tanakh-comm-panel[open] > summary::after { transform: rotate(45deg); }
 .reader-comm-dots { display: flex; flex: none; gap: 3px; }
 .reader-comm-dots > span { width: 10px; height: 10px; border-radius: 50%; background: var(--comm-color); }
-/* Les cases « Résumé », « Chné Mikra »… : une ligne chacune, l'interrupteur à droite. */
+/* Les cases « Résumé », « Chné Mikra »… : une ligne chacune, l'interrupteur à droite. */
 .reader-switch { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 12px; min-height: 54px; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
 .reader-switch[hidden] { display: none; }
 .reader-switch input { appearance: none; -webkit-appearance: none; flex: none; position: relative; box-sizing: border-box; width: 46px; height: 28px; margin: 0; padding: 0; border: 0; border-radius: 14px; align-self: center; background: color-mix(in srgb, var(--text-dark) 25%, var(--surface)); cursor: pointer; transition: background 0.15s; }
@@ -17709,7 +17709,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .tanakh-comm.tanakh-comm-fr { font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.6; text-align: start; }
 .tanakh-comm-tag { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 0.8em; font-weight: 700; color: #fff; background: var(--comm-color, var(--muted-text)); }
 .dict-toggle[hidden] { display: none; }
-/* Le résumé d'un chapitre, sous son titre (mode « Par paracha »). */
+/* Le résumé d'un chapitre, sous son titre (mode « Par paracha »). */
 .tanakh-chapter-summary { margin: 0 0 10px; font: italic 14px/1.5 system-ui, sans-serif; color: var(--muted-text); text-align: start; }
 .tanakh-aliyah-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 6px; padding: 2px 10px; border-radius: 8px; background: var(--surface, #eef1f6); font: 700 13px system-ui, sans-serif; color: var(--text-dark); text-align: start; }
 .tanakh-aliyah-title [lang="he"] { font-family: var(--torah-font); font-size: 16px; }
@@ -17720,7 +17720,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .tanakh-block .tanakh-flow { margin: 0 0 12px; }
 .tanakh-verse.tanakh-flow { line-height: 2; }
 .tanakh-fr.tanakh-flow { line-height: 1.7; text-align: justify; hyphens: auto; }
-/* Le numéro d'un verset commenté est un bouton (pastille discrète) ; ouvert, il se remplit comme la pastille « 💬 n » du verset par verset. */
+/* Le numéro d'un verset commenté est un bouton (pastille discrète) ; ouvert, il se remplit comme la pastille « 💬 n » du verset par verset. */
 .tanakh-num-btn { padding: 0 6px; min-height: 22px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 10px; background: transparent; cursor: pointer; position: relative; }
 .tanakh-num-btn::after { content: ""; position: absolute; inset: -8px -4px; }   /* zone de toucher plus large que la pastille */
 .tanakh-targum { margin: 0 0 6px; padding-inline-start: 10px; border-inline-start: 3px solid #b8860b; font-family: var(--torah-font); font-size: calc(20px * var(--reader-scale, 1)); line-height: 1.8; color: var(--muted-text); }
@@ -17896,8 +17896,8 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .lib-rail-letter { background: none; border: 0; padding: 1px 0; width: 20px; font: inherit; font-size: 0.68em; font-weight: 700; color: var(--accent-fill); cursor: pointer; line-height: 1.35; }
 :root[data-theme="dark"] .lib-rail-letter { color: var(--accent-pale); }
 
-/* === Zmanim (écran de l'Atelier, js/app/zmanim.js) : une carte « ciel » en tête, puis les horaires par moment de la journée ===
-   Fond marine et or du design « Tailored Executive » (ui/tailored_executive/DESIGN.md) ; les autres surfaces suivent le thème (jetons). */
+/* === Zmanim (écran de l'Atelier, js/app/zmanim.js) : une carte « ciel » en tête, puis les horaires par moment de la journée ===
+   Fond marine et or du design « Tailored Executive » (ui/tailored_executive/DESIGN.md) ; les autres surfaces suivent le thème (jetons). */
 .zm-panel { padding: 12px; }
 .zm-body { display: flex; flex-direction: column; gap: 14px; }
 .zm-placebar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); color: var(--text-dark); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
@@ -18039,8 +18039,8 @@ body > .list-screen.reader-screen { padding-top: 0; }
     @keyframes zm-pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
 }
 
-/* Zmanim en hébreu (bouton « A / א ») : la mise en page s'inverse (dir="rtl") : le nom du moment à droite, l'heure à gauche. */
-/* Le bouton « A / א » : en haut à droite, à la hauteur du bouton « Retour » (fixe), mais posé dans la page : il défile avec elle et disparaît. */
+/* Zmanim en hébreu (bouton « A / א ») : la mise en page s'inverse (dir="rtl") : le nom du moment à droite, l'heure à gauche. */
+/* Le bouton « A / א » : en haut à droite, à la hauteur du bouton « Retour » (fixe), mais posé dans la page : il défile avec elle et disparaît. */
 #screen-tool-zmanim { position: relative; }
 .zm-lang-corner { position: absolute; top: calc(var(--sat) + 20px); right: 16px; z-index: 5; height: 42px; }
 .zm-lang-corner .gen-lang-btn { height: 42px; min-width: 40px; }
@@ -18199,7 +18199,7 @@ body > .list-screen.reader-screen { padding-top: 0; }
 .ui-help:has(> .ui-help-head > h3) { margin: 18px 0 8px; }
 .ui-help-btn { position: relative; flex: none; width: 22px; height: 22px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: none; color: var(--muted-text); font-size: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ui-help-btn::after { content: ''; position: absolute; inset: -11px; }   /* cible tactile de 44 px */
-/* Le « ? » est un dessin, pas un caractère : aucune police ne peut le décaler dans son cercle. */
+/* Le « ? » est un dessin, pas un caractère : aucune police ne peut le décaler dans son cercle. */
 .ui-help-btn::before { content: ''; position: absolute; inset: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M7.3 7.7a2.7 2.7 0 1 1 4.2 2.25C10.5 10.600 10 11.100 10 12.200'/%3E%3Ccircle cx='10' cy='15' r='1.15'/%3E%3C/svg%3E") center / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M7.3 7.7a2.7 2.7 0 1 1 4.2 2.25C10.5 10.600 10 11.100 10 12.200'/%3E%3Ccircle cx='10' cy='15' r='1.15'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .ui-help-btn[aria-expanded="true"] { border-color: transparent; background: var(--seg-on); color: var(--seg-on-text); }
 .ui-help-panel { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); color: var(--text-dark); font-size: 13.5px; line-height: 1.5; text-align: start; text-transform: none; letter-spacing: normal; font-weight: 400; }
@@ -18247,14 +18247,14 @@ button.ui-row:active { background: var(--surface-2); }
 .tool-result > .ui-list.is-flush { margin: 2px -14px -12px; border-radius: 0 0 14px 14px; overflow: hidden; }
 .tool-result > .ui-list.is-flush > .ui-row { padding-left: 14px; padding-right: 14px; font-size: 14px; }
 .tool-result > .ui-list.is-flush .ui-row-title { font-weight: 500; }
-/* Ligne à liste déroulante « empilée » (valeurs longues : opinions des Zmanim) : le libellé, puis la valeur entière en bleu dessous ; la liste, invisible, couvre la ligne. */
+/* Ligne à liste déroulante « empilée » (valeurs longues : opinions des Zmanim) : le libellé, puis la valeur entière en bleu dessous ; la liste, invisible, couvre la ligne. */
 .ui-row.has-select.is-stacked { position: relative; }
 .ui-row.has-select.is-stacked > .ui-row-text { flex: 1 1 auto; }
 .ui-row-current { margin-top: 2px; color: var(--primary-blue); font-size: 14px; font-weight: 600; line-height: 1.35; }
 :root[data-theme="dark"] .ui-row-current { color: var(--accent-light); }
 .ui-row.has-select.is-stacked > .ui-row-select { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; opacity: 0; }
 .ui-row.has-select.is-stacked:has(.ui-row-select:focus-visible) { outline: 2px solid var(--primary-blue); outline-offset: -2px; }
-/* Une heure dans une ligne (Réglages, rappel de citation) : l'heure en bleu à droite, « Retirer » discret à côté ; « Ajouter une heure » en bleu. */
+/* Une heure dans une ligne (Réglages, rappel de citation) : l'heure en bleu à droite, « Retirer » discret à côté ; « Ajouter une heure » en bleu. */
 .ui-row-time { flex: 0 0 auto; margin: 0; padding: 4px 0; border: 0; background: transparent; box-shadow: none; color: var(--primary-blue); font: inherit; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 :root[data-theme="dark"] .ui-row-time, :root[data-theme="dark"] .ui-row.is-action { color: var(--accent-light); }
 .ui-row-remove { flex: 0 0 auto; margin: 0; padding: 6px 4px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 13px; cursor: pointer; }
@@ -18285,7 +18285,7 @@ button.ui-row:active { background: var(--surface-2); }
 .zm-hil-month { padding: 4px 14px 14px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
 .zm-hil-month summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--text-dark); }
 
-/* La carte « Téhilim du jour » est un bouton, avec exactement l'apparence de la carte « Daf Yomi » (zm-study-card) : on ne neutralise que le style du bouton. */
+/* La carte « Téhilim du jour » est un bouton, avec exactement l'apparence de la carte « Daf Yomi » (zm-study-card) : on ne neutralise que le style du bouton. */
 button.zm-study-link { appearance: none; -webkit-appearance: none; width: 100%; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; align-items: flex-start; }
 button.zm-study-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
 .zm-hil > summary { list-style: none; min-height: 44px; display: flex; align-items: center; cursor: pointer; }
@@ -18870,7 +18870,7 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
 /* Siddour : le gras du livre (premiers mots, titres). Frank Ruhl Libre (police par défaut) a un vrai 700 (fonts.css) ;
    les autres polices n'ont qu'une graisse, leur gras est alors dessiné par un léger contour de la MÊME police, au lieu de
    laisser le navigateur prendre une autre police. data-bold est posé par sdSetFont (js/app/siddur.js). */
-/* La règle globale « * { font-family: var(--font-main) } » donnait Inter à tout ce qui est imbriqué dans le texte (titres en <big>,
+/* La règle globale « * { font-family: var(--font-main) } » donnait Inter à tout ce qui est imbriqué dans le texte (titres en <big>,
    consignes en <small>) : dans un texte de prière, tout hérite de la police choisie. */
 .sd-seg *, .sd-title * { font-family: inherit; }
 .sd-seg strong, .sd-title strong, .sd-big strong { font-synthesis: none; }
@@ -18894,7 +18894,7 @@ body > #screen-tool-kotel { padding: var(--sat) 0 var(--sab); align-items: stret
 .sd-menora-full-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-soft); border-radius: 50%; background: rgba(255,255,255,0.92); color: #333; font: 28px/1 var(--font-main, sans-serif); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 :root[data-theme="dark"] .sd-menora-full { background: #111; }
 :root[data-theme="dark"] .sd-menora-full img { filter: invert(1); }
-/* Thème sombre : le tracé est noir, on l'inverse en blanc (filter, fiable partout — l'astuce du fragment SVG « #clair » échoue sur iOS Safari). */
+/* Thème sombre : le tracé est noir, on l'inverse en blanc (filter, fiable partout — l'astuce du fragment SVG « #clair » échoue sur iOS Safari). */
 :root[data-theme="dark"] .sd-menora img { filter: invert(1); }
 /* Les sons particuliers (gros kamats, chéva na, daguèch dur) : la lettre entière en gras, comme le gras du livre ci-dessus. */
 .sd-snd { font-synthesis: none; }
@@ -19030,7 +19030,7 @@ body:has(#screen-recit:not(.hidden))::after {
     opacity: 0;
 }
 
-/* Talmud de Babylone (js/app/talmud.js) : un segment par paragraphe ; les mots en gras (« Matni », « Guemara », mot d'ouverture) ressortent ; la ligne « Hadran » clôt le chapitre. */
+/* Talmud de Babylone (js/app/talmud.js) : un segment par paragraphe ; les mots en gras (« Matni », « Guemara », mot d'ouverture) ressortent ; la ligne « Hadran » clôt le chapitre. */
 .talmud-seg { margin: 0 0 12px; }
 .talmud-seg b { font-weight: 700; }
 .talmud-hadran { text-align: center; margin: 18px 0; color: var(--muted-text); }
@@ -19068,7 +19068,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .talmud-sugya.is-continued { font-weight: 500; opacity: 0.85; margin-top: 4px; }
 .talmud-sugya-range { font-weight: 400; color: var(--muted-text); white-space: nowrap; }
 
-/* Repères de michna (js/app/talmud.js, js/app/michna.js) : « Michna 1:2 » devant la citation dans la Guémara, « Talmud 2a » à côté de la michna ; la michna visée clignote. */
+/* Repères de michna (js/app/talmud.js, js/app/michna.js) : « Michna 1:2 » devant la citation dans la Guémara, « Talmud 2a » à côté de la michna ; la michna visée clignote. */
 .talmud-michna-ref { margin: 8px 0 2px; direction: ltr; text-align: start; }
 .talmud-michna-ref .tool-history-chip { min-height: 32px; padding: 2px 12px; font-size: 13px; }
 .michna-talmud-chip { margin-inline-start: 6px; }
@@ -19171,7 +19171,7 @@ mark.lookup-word { background-color: rgba(212, 160, 23, 0.35); color: inherit; b
 .ben-finals-rule { font-style: italic; }
 .ben-finals { margin-top: 4px; }
 
-/* === La chronologie (écran « Explorer ») === */
+/* === La chronologie (écran « Explorer ») === */
 /* Même principe que la chaîne de transmission : l'écran est une colonne, la frise prend toute la place restante, une fiche ouverte réserve sa hauteur en bas. */
 .list-screen.chr-screen { padding-top: 0; padding-bottom: 0; }
 /* La barre tient sur une ligne, à la hauteur du bouton retour (fixe, 42 px à 14 px du haut) : la frise gagne le reste de l'écran. */
@@ -19465,7 +19465,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .bhm-rule.bhm-avoid .bhm-mark { color: #a2742a; }
 .bhm-rule b { font-weight: 600; }
 .bhm-rule small { display: block; opacity: .75; margin-top: 2px; }
-/* « En bref » : le même bandeau doré que « À retenir » du 'Hafets 'Haïm ; puis le développement, en liste compacte. */
+/* « En bref » : le même bandeau doré que « À retenir » du 'Hafets 'Haïm ; puis le développement, en liste compacte. */
 .fast-brief { border-inline-start: 3px solid var(--home-gold, #b8860b); padding: 8px 12px; border-radius: 0 8px 8px 0; background: rgba(184, 134, 11, 0.09); }
 .fast-brief strong { color: var(--muted-text); }
 .fast-more-h { margin: 12px 0 0; font-size: .95rem; color: var(--muted-text); }
@@ -19484,7 +19484,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .pessah-step-go { flex: none; font-size: 1.3rem; opacity: .5; }
 .pessah-steps li.pourim-item { cursor: default; }
 
-/* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
+/* La barre fixe de l'écran Hanouka (et du jeûne) : « Lois et coutumes » | « Texte complet du Siddour ». */
 #screen-hanouka, #screen-fast, #screen-pourim, #screen-toubichvat, #screen-pessah, #screen-omer, #screen-lagbaomer, #screen-chavouot, #screen-rochhachana, #screen-techouva, #screen-troissemaines, #screen-souccot, #screen-loulav { padding-bottom: calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 84px); }
 .han-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px; box-sizing: border-box; padding: 10px 14px calc(var(--sab, env(safe-area-inset-bottom, 0px)) + 10px); background: var(--surface); border-top: 1px solid var(--border-soft); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12); }
 .han-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid currentColor; background: transparent; color: var(--text-dark); font: inherit; font-weight: 600; line-height: 1.2; }
@@ -19621,7 +19621,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cmd-hallah-fr { margin: 0; padding-top: 10px; border-top: 1px solid var(--border-soft); font-size: 14px; line-height: 1.5; color: var(--muted-text); }
 
 
-/* Petit écran : la fiche d'accueil ne doit pas dépasser l'écran. On retire les sous-textes de description (sauf l'invite « Choisissez… ») et on resserre. */
+/* Petit écran : la fiche d'accueil ne doit pas dépasser l'écran. On retire les sous-textes de description (sauf l'invite « Choisissez… ») et on resserre. */
 @media (max-height: 880px) {
     .first-profile-card .modal-desc:not(.first-profile-hint) { display: none; }
     .first-profile-card { padding: 18px 16px; }
@@ -19706,7 +19706,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .spr-merged .spr-option-lab { width: 7.5em; padding-top: 10px; }
 .spr-extra-lab { width: 8.5em; padding-top: 0; }
 
-/* Le Machiah et la résurrection (js/app/messiah.js). Réutilise les briques « kor- » ; ici, les badges de niveau et les étapes. */
+/* Le Machiah et la résurrection (js/app/messiah.js). Réutilise les briques « kor- » ; ici, les badges de niveau et les étapes. */
 .mes-badge { font-weight: 700; }
 .mes-badge-consensus { background: #dcfce7; color: #14532d; }
 .mes-badge-opinion { background: #fef3c7; color: #78350f; }
@@ -19723,7 +19723,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 :root[data-theme="dark"] .mes-badge-opinion, :root[data-theme="dark"] .mes-verdict[data-verdict="presume"] { background: #78350f; color: #fef3c7; }
 :root[data-theme="dark"] .mes-badge-tradition { background: #312e81; color: #e0e7ff; }
 :root[data-theme="dark"] .mes-verdict[data-verdict="not"] { background: #7f1d1d; color: #fee2e2; }
-/* La Kabbale (js/app/kabbale.js). Réutilise les briques « kor- » et les étapes du Machiah (.mes-step) ; ici, les badges de niveau, l'arbre des séfirot et le compte de l'Omer. */
+/* La Kabbale (js/app/kabbale.js). Réutilise les briques « kor- » et les étapes du Machiah (.mes-step) ; ici, les badges de niveau, l'arbre des séfirot et le compte de l'Omer. */
 .kab-badge { font-weight: 700; }
 .kab-badge-consensus { background: #dcfce7; color: #14532d; }
 .kab-badge-opinion { background: #fef3c7; color: #78350f; }
@@ -19781,7 +19781,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .cmd-sanction-list dt { font-weight: 700; margin-top: 8px; }
 .cmd-sanction-list dd { margin: 2px 0 0; color: var(--muted-text); }
 
-/* « Dans quel livre du Nakh ? » : le sélecteur de chapitre (le reste réutilise les classes de « Dans quelle paracha ? ») */
+/* « Dans quel livre du Nakh ? » : le sélecteur de chapitre (le reste réutilise les classes de « Dans quelle paracha ? ») */
 .nakhgame-chapter { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 12px; }
 .nakhgame-chapter-value { margin: 0; text-align: center; font-size: 20px; font-weight: 700; color: var(--text-dark); }
 .nakhgame-chapter-row { display: flex; align-items: center; gap: 8px; }
@@ -19877,7 +19877,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .kev-precision { opacity: 0.8; }
 :root[data-theme="dark"] .kev-item.is-selected { border-color: var(--text-dark); }
 
-/* « Lire l'hébreu » (js/app/letters.js) et « Lettres et lecture » (js/app/letters-game.js) : les lettres sont en Frank Ruhl (sans voyelles, mais avec le point du daguesh et du chin) */
+/* « Lire l'hébreu » (js/app/letters.js) et « Lettres et lecture » (js/app/letters-game.js) : les lettres sont en Frank Ruhl (sans voyelles, mais avec le point du daguesh et du chin) */
 .let-cell, .let-tile.is-letter, .let-big, .let-choice, .let-word, .let-lesson-letters, .let-two-letter, .let-compare-cell .let-big {
     font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif;
 }
@@ -19940,12 +19940,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-slot { min-height: 1.3em; margin-bottom: 10px; }
 .let-slot.correct { color: var(--success-text); }
 .let-slot.wrong { color: var(--danger-red-text); }
-/* Écriture Rachi : la police par défaut est « HX Rashi » (Rashi, d'après la version imprimée) ; le réglage de l'écran « Lire l'hébreu » peut prendre « HX Rashi Noto » (<html data-rashi-font="noto">).
+/* Écriture Rachi : la police par défaut est « HX Rashi » (Rashi, d'après la version imprimée) ; le réglage de l'écran « Lire l'hébreu » peut prendre « HX Rashi Noto » (<html data-rashi-font="noto">).
    RÈGLE DE TAILLE : une lettre Rachi a la taille de la lettre carrée voisine × --rashi-scale, le facteur propre à chaque police qui donne la MÊME HAUTEUR D'ENCRE que Frank Ruhl (mesuré sur un
-   Dalet, un Mem final, un Yod : la police imprimée est 15 % plus petite à corps égal, Noto 12 % plus grande). Ne jamais fixer une taille Rachi « à la main » : écrire calc(<taille carrée> * var(--rashi-scale)). */
+   Dalet, un Mem final, un Yod : la police imprimée est 15 % plus petite à corps égal, Noto 12 % plus grande). Ne jamais fixer une taille Rachi « à la main » : écrire calc(<taille carrée> * var(--rashi-scale)). */
 :root { --rashi-font: 'HX Rashi', 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 1.15; }
 :root[data-rashi-font="noto"] { --rashi-font: 'HX Rashi Noto', 'Frank Ruhl Libre', serif; --rashi-scale: 0.89; }
-.is-rashi, .let-tile.is-letter.is-rashi, .let-compare-cell .let-big.is-rashi { font-family: var(--rashi-font); }   /* le second sélecteur l'emporte sur « .let-tile.is-letter » (police carrée) : sans lui, les tuiles Rachi des paires s'affichaient en carré */
+.is-rashi, .let-tile.is-letter.is-rashi, .let-compare-cell .let-big.is-rashi { font-family: var(--rashi-font); }   /* le second sélecteur l'emporte sur « .let-tile.is-letter » (police carrée) : sans lui, les tuiles Rachi des paires s'affichaient en carré */
 .let-big.is-rashi { font-size: calc(96px * var(--rashi-scale)); }
 .let-compare-cell .let-big.is-rashi { font-size: calc(64px * var(--rashi-scale)); }
 .let-cell.is-rashi, .let-choice.is-rashi { font-size: calc(36px * var(--rashi-scale)); }
@@ -19957,7 +19957,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-tile.is-rashi { background: var(--surface-2); }
 .let-rashi-sample { margin: 4px 0 0; font-size: calc(30px * var(--rashi-scale)); direction: rtl; text-align: center; }
 .let-word-square { margin-top: 8px; font-size: 40px; color: var(--muted-text); }
-/* Écriture manuscrite : la police par défaut est « HX Gveret » (Gveret Levin) ; le réglage de l'écran « Lire l'hébreu » peut prendre « HX Playpen » (<html data-cursive-font="playpen">).
+/* Écriture manuscrite : la police par défaut est « HX Gveret » (Gveret Levin) ; le réglage de l'écran « Lire l'hébreu » peut prendre « HX Playpen » (<html data-cursive-font="playpen">).
    Même règle de taille que pour Rachi : calc(<taille carrée> * var(--cursive-scale)), le facteur qui donne la même hauteur d'encre que Frank Ruhl (mesuré sur Dalet, Resh, Samekh : Gveret
    Levin est environ 6 % plus grande à corps égal, Playpen 2 %). */
 :root { --cursive-font: 'HX Gveret', 'HX Playpen', 'Frank Ruhl Libre', serif; --cursive-scale: 0.94; }
@@ -19974,7 +19974,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-tile.is-cursive { background: var(--surface-2); }
 .let-rashi-pair .let-big.is-cursive { font-size: calc(96px * var(--cursive-scale)); }
 .let-rashi-sample.is-cursive { font-size: calc(30px * var(--cursive-scale)); }
-/* La carte « chaque main écrit à sa façon » : le même mot dans chaque écriture, avec sa légende. Polices fixées ici (et non celle du réglage), puisqu'on les compare. */
+/* La carte « chaque main écrit à sa façon » : le même mot dans chaque écriture, avec sa légende. Polices fixées ici (et non celle du réglage), puisqu'on les compare. */
 .let-styles { display: grid; gap: 8px; margin: 8px 0; }
 .let-styles-row { text-align: center; }
 .let-styles-word { display: block; line-height: 1.3; direction: rtl; font-size: 56px; }
@@ -19990,7 +19990,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .let-lesson-letters.is-rashi { letter-spacing: .06em; }
 .let-font-label { margin-top: 12px; }
 
-/* Jeu « Les mots » : le clavier hébreu à l'écran, les cases du mot, les syllabes à assembler, la lecture éclair */
+/* Jeu « Les mots » : le clavier hébreu à l'écran, les cases du mot, les syllabes à assembler, la lecture éclair */
 .let-prompt { margin: 0 0 10px; text-align: center; font-weight: 600; line-height: 1.4; }
 .let-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; direction: rtl; margin: 4px 0 12px; min-height: 64px; }
 .let-slot-cell { min-width: 44px; height: 60px; padding: 0 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 38px; font-family: 'HX Frank', 'Frank Ruhl Libre', 'SBL Hebrew', serif; color: var(--text-dark); background: var(--surface); border: 1.5px dashed var(--border-soft); border-radius: 10px; }
@@ -20013,7 +20013,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #letgame-board .let-reveal { text-align: center; }
 #letgame-board .let-word.is-rashi, #letgame-board .let-word.is-cursive { margin: 4px 0 12px; text-align: center; }
 
-/* Le commentaire de Rachi en écriture Rachi (réglage partagé du panneau « Commentateurs » : js/app/rashi-script.js, pour le Tanakh, la Michna et le Talmud) : la police des éditions imprimées, plus grande (ses lettres sont petites) et plus aérée (les
+/* Le commentaire de Rachi en écriture Rachi (réglage partagé du panneau « Commentateurs » : js/app/rashi-script.js, pour le Tanakh, la Michna et le Talmud) : la police des éditions imprimées, plus grande (ses lettres sont petites) et plus aérée (les
    voyelles se posent sous et sur les lettres). Le mot commenté (<b>) est en lettres carrées grasses (voir plus bas). */
 .tanakh-comm.tanakh-comm-script { font-family: var(--rashi-font); font-size: calc(17px * var(--rashi-scale)); line-height: 2.1; color: var(--text-dark); }
 .tanakh-comm.tanakh-comm-script i, .tanakh-comm.tanakh-comm-script small { font-family: inherit; }
@@ -20067,7 +20067,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #path-feedback strong { display: block; margin-bottom: 4px; }
 #path-options .lexgame-option { text-align: left; line-height: 1.35; }
 
-/* Le bilan et les fiches (« Mon aide-mémoire »). */
+/* Le bilan et les fiches (« Mon aide-mémoire »). */
 .path-over { text-align: center; }
 .path-over-actions { flex-wrap: wrap; justify-content: center; }
 .path-fiches { width: 100%; max-width: 560px; box-sizing: border-box; padding: 0 16px 40px; }
@@ -20116,7 +20116,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .gen-filter-btn[aria-expanded="true"] { border-color: var(--text-dark); background: var(--surface-2); }
 .gen-filter-dot { position: absolute; top: 6px; right: 6px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--surface); background: #e8573d; }
 .gen-filter-dot.hidden { display: none; }
-/* Feuille « Filtres » */
+/* Feuille « Filtres » */
 .gen-sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.35); }
 .gen-sheet.hidden { display: none; }
 .gen-sheet-card { width: 100%; max-width: 560px; max-height: 75vh; overflow-y: auto; box-sizing: border-box; padding: 14px 16px calc(var(--sab) + 16px); border-radius: 18px 18px 0 0; background: var(--surface); color: var(--text-dark); }
@@ -20167,12 +20167,12 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
     #screen-tool-library .tool-panel { grid-template-columns: 280px minmax(0, 1fr); }
 }
 
-/* Explications d'un écran de jeu en plusieurs paragraphes, chacun avec son titre en gras (pièce « how » du gabarit, js/app/game-screen.js) : lisibles, alignées à gauche. */
+/* Explications d'un écran de jeu en plusieurs paragraphes, chacun avec son titre en gras (pièce « how » du gabarit, js/app/game-screen.js) : lisibles, alignées à gauche. */
 .how-item { max-width: 34em; margin: 0 auto 10px; text-align: left; }
 .how-head { color: var(--text-dark); font-weight: 700; }
 
 /* --- Les onglets des écrans (toolTabs / toolSubTabs, js/app/tools.js) ---------------------------------------
-   Niveau 1 : la bande segmentée de « Classer par » (Bibliothèque), toujours sur toute la largeur.
+   Niveau 1 : la bande segmentée de « Classer par » (Bibliothèque), toujours sur toute la largeur.
    2 à 4 onglets : une rangée ; 5 : 3 + 2 ; 6 : 3 + 3 (grille de 6 colonnes, chaque case en prend 2 ou 3).
    Niveau 2 : des mots soulignés. Les légendes des dessins (Michkan) : une liste. */
 .tool-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px; margin: 4px 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2); }
@@ -20211,7 +20211,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .tool-tab-sub.he { font-size: 14px; }
 .tool-tab[aria-pressed="true"] .tool-tab-sub { color: inherit; opacity: .8; }
 .tool-tab:disabled { opacity: .45; cursor: default; }
-/* « Tous les modes, mélangés » (Lettres et lecture) : le choix par défaut, sous la bande des six modes. */
+/* « Tous les modes, mélangés » (Lettres et lecture) : le choix par défaut, sous la bande des six modes. */
 .game-all-btn { min-height: 44px; margin: -6px 0 -4px; padding: 6px 12px; border: 0; background: none; color: var(--muted-text); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .game-all-btn[aria-pressed="true"] { color: var(--primary-blue); font-weight: 800; text-decoration: none; }
 .game-all-btn[aria-pressed="true"]::before { content: "✓ "; }
@@ -20257,7 +20257,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
     .modal-overlay.is-leaving .modal-content { animation: motionModalOut 0.2s ease-in forwards; }
 }
 
-/* « Haut de l'écran » (js/app/scroll-top.js) : pastille flottante au bas de l'écran, même style que le bouton flottant du Siddour. */
+/* « Haut de l'écran » (js/app/scroll-top.js) : pastille flottante au bas de l'écran, même style que le bouton flottant du Siddour. */
 .scroll-top-btn { position: fixed; z-index: 55; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 18px; border: 0; border-radius: 99px; background: var(--primary-blue, #1d3566); color: #fff; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28); cursor: pointer; }
 .scroll-top-btn.hidden { display: none; }
 :root[data-theme="dark"] .scroll-top-btn { background: var(--accent-hi); }
@@ -20306,7 +20306,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .saved-menu-btn.is-mark::before { content: '🔖 '; }
 .saved-menu-btn.is-save::before { content: '★ '; color: var(--saved-gold); }
 
-/* L'écran « Textes sauvegardés ». */
+/* L'écran « Textes sauvegardés ». */
 .saved-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .saved-filters .tool-history-chip:not(.is-on) { background: var(--surface-2); }
 .saved-filters .tool-history-chip.is-on { background: var(--surface); border-color: var(--text-dark); color: var(--text-dark); font-weight: 700; }
@@ -20317,7 +20317,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 .saved-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
 .saved-ref { margin: 0; font-size: 16px; font-weight: 700; }
 .saved-src { flex: none; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--saved-gold); border: 1px solid color-mix(in srgb, var(--saved-gold) 55%, transparent); }
-.saved-he { margin: 0 0 8px; font-size: 22px; line-height: 1.9; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }   /* un long passage : l'aperçu seulement, « Ouvrir » donne tout */
+.saved-he { margin: 0 0 8px; font-size: 22px; line-height: 1.9; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }   /* un long passage : l'aperçu seulement, « Ouvrir » donne tout */
 .saved-fr { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: var(--muted-text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
 .saved-note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--saved-gold) 12%, transparent); font-size: 14px; white-space: pre-wrap; }
 .saved-note-input { width: 100%; resize: vertical; margin: 0 0 8px; }
@@ -20334,7 +20334,7 @@ button.autoscroll-mode { height: 48px; padding: 0 12px; border: 1px dashed var(-
 #saved-more { margin: 4px 0 8px; }
 #saved-more[hidden], #saved-empty[hidden], #saved-filters[hidden] { display: none; }
 
-/* « Ma progression » : les deux onglets (Siyoumim, Médailles et jeux). */
+/* « Ma progression » : les deux onglets (Siyoumim, Médailles et jeux). */
 .progress-summary { margin: 0; color: var(--muted-text); }
 .progress-tabs { margin: 0 0 4px; }
 .progress-next { display: flex; flex-direction: column; gap: 8px; width: 100%; text-align: start; font: inherit; color: var(--text-dark); cursor: pointer; margin-bottom: 8px; }
@@ -20370,7 +20370,7 @@ button.cycle-row:focus-visible { outline: 2px solid var(--cycle, #8a6508); outli
 .cycles-order { margin: 0 0 10px; }
 .cycles-order .tool-tab { font-size: 13px; min-height: 36px; }
 .cycles-year { margin: 0 4px 10px; }
-/* L'étagère « Mes livres » : des reliures qui se remplissent du bas vers le haut ; les étiquettes sont sur la même grille de colonnes. */
+/* L'étagère « Mes livres » : des reliures qui se remplissent du bas vers le haut ; les étiquettes sont sur la même grille de colonnes. */
 .cycle-shelf-box { padding: 14px 14px 12px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); }
 .cycle-shelf, .cycle-labels { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cycle-shelf { align-items: end; height: 220px; padding: 0 4px; }
@@ -20447,7 +20447,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .medal.is-bronze .medal-inner { stroke: #e0a77a; }
 .medal.is-none .medal-disc { fill: none; stroke: var(--border-soft); stroke-dasharray: 4 3; }
 .medal.is-none .medal-inner { stroke: transparent; }
-/* La médaille d'un jeu, dans le coin de sa carte (onglet « Jouer »). */
+/* La médaille d'un jeu, dans le coin de sa carte (onglet « Jouer »). */
 .home-game { position: relative; }
 .home-game-medal { position: absolute; top: -6px; right: -6px; display: flex; border-radius: 50%; background: var(--surface); padding: 2px; box-shadow: 0 1px 4px rgba(var(--accent-rgb), 0.18); pointer-events: none; }
 /* L'écran du diplôme de siyoum. */
@@ -20555,12 +20555,12 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 
 /* --- Les 613 : liens vers le Tanakh, le Talmud et la Michna (mot souligné) --- */
 .cmd-link { display: inline; padding: 2px 0; border: 0; background: none; font: inherit; color: var(--primary-blue); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; text-align: inherit; }
-.ref-nowrap { white-space: nowrap; font: inherit; }   /* « * { font-family: var(--font-main) } » (plus haut) donnerait Inter à ce <span> : il reprend la police de son texte */
+.ref-nowrap { white-space: nowrap; font: inherit; }   /* « * { font-family: var(--font-main) } » (plus haut) donnerait Inter à ce <span> : il reprend la police de son texte */
 .cmd-link:hover, .cmd-link:focus-visible { text-decoration-style: solid; }
 .cmd-link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; border-radius: 3px; }
 :root[data-theme="dark"] .cmd-link { color: var(--accent-soft); }
 /* Textes et liens posés en bleu marine (#001a4b) sur une surface sombre : illisibles. Même bleu clair que les autres éléments du thème sombre.
-   Les états « actif » (fond bleu marine, texte blanc), le diplôme du siyoum et la pastille « Jouer » (fonds clairs) ne sont pas touchés. */
+   Les états « actif » (fond bleu marine, texte blanc), le diplôme du siyoum et la pastille « Jouer » (fonds clairs) ne sont pas touchés. */
 :root[data-theme="dark"] .daily-results-stat-val,
 :root[data-theme="dark"] .ecart-pair-year,
 :root[data-theme="dark"] .geo-scope-chip,
@@ -20585,7 +20585,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 /* Un lien vers un site extérieur (Talmud de Jérusalem sur Sefaria) : une petite flèche après le mot. */
 .cmd-link-ext::after { content: ' \2197'; font-size: 0.85em; text-decoration: none; display: inline-block; }
 
-/* Carte « texte à télécharger » (packs de l'app native allégée : js/app/data-packs.js, packShowError) : même bouton bleu que « Lecture de la Torah ». */
+/* Carte « texte à télécharger » (packs de l'app native allégée : js/app/data-packs.js, packShowError) : même bouton bleu que « Lecture de la Torah ». */
 .pk-card { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; padding: 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-2, var(--bg-color)); }
 .pk-text { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--text-dark); }
 .pk-btn { display: block; width: 100%; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 12px; background: var(--primary-blue, #2e54b3); color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; box-shadow: var(--card-shadow); }
@@ -20636,7 +20636,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 #screen-tool-lexicon.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
 .lex-picked-all { align-self: flex-start; }
 
-/* Les boutons « S'entraîner » des dictionnaires hébreu et araméen et de « Lire l'hébreu » sont centrés dans la ligne, texte compris. */
+/* Les boutons « S'entraîner » des dictionnaires hébreu et araméen et de « Lire l'hébreu » sont centrés dans la ligne, texte compris. */
 .lex-train-btn { align-self: center; align-items: center; text-align: center; }
 
 /* Dictionnaire araméen : le filtre de palier est un sélecteur de 2 à 4 cases (celui de l'hébreu en a toujours 5). */
@@ -20649,7 +20649,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 /* Dictionnaire araméen : les suggestions pendant la frappe masquent ce qui suit la saisie (les onglets et le bouton au-dessus restent en place, pour que la saisie ne saute pas). */
 #screen-tool-gemara.is-lex-typing .tool-field ~ :not(.lex-sugg), #screen-tool-glossary.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
 
-/* === Dictionnaires : le bouton et le panneau « Affichage » (js/app/dict-display.js). Le bouton est à droite du champ de recherche, du même style que le « Aa »
+/* === Dictionnaires : le bouton et le panneau « Affichage » (js/app/dict-display.js). Le bouton est à droite du champ de recherche, du même style que le « Aa »
    des lecteurs, avec un point quand un élément est caché. Cacher un élément = une classe `dd-hide-<clé>` sur l'écran. === */
 .lex-search-row { display: flex; align-items: center; gap: 8px; }
 .lex-search-row > .tool-input { flex: 1 1 auto; min-width: 0; }
@@ -20858,7 +20858,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .mo-tahara ol.mo-t-list { list-style: decimal; }
 .mo-tahara ul.mo-t-list { list-style: disc; }
 .rc-body { margin-top: 12px; }
-#rc-tabs { grid-template-columns: repeat(4, auto); }   /* « Personnages » est plus large qu'un quart */
+#rc-tabs { grid-template-columns: repeat(4, auto); }   /* « Personnages » est plus large qu'un quart */
 .rc-row { cursor: pointer; }
 .rc-row .ui-row-value { max-width: 40%; white-space: normal; text-align: end; font-variant-numeric: tabular-nums; }
 .rc-row .rc-he { font-family: 'HX Frank', 'Times New Roman', serif; font-size: 19px; }
@@ -20968,7 +20968,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .ap-swatch-name { min-width: 0; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-dark); }
 .ap-swatch.active .ap-swatch-name { font-weight: 700; }
 .ap-swatch:focus-visible { outline: 2px solid var(--text-dark); outline-offset: 2px; }
-/* « Dates personnelles » : les étapes du deuil d'une Hazkara (une ligne par étape, le libellé à gauche, la date à droite, le cimetière dessous). */
+/* « Dates personnelles » : les étapes du deuil d'une Hazkara (une ligne par étape, le libellé à gauche, la date à droite, le cimetière dessous). */
 .dates-steps { display: flex; flex-direction: column; gap: 6px; }
 .dates-steps-title { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-text); }
 .dates-steps-list { display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
@@ -20983,7 +20983,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .dates-step-cem { color: var(--text-dark); font-weight: 600; }
 .dates-step-warn { margin: 0; font-size: 13px; color: var(--danger-red-text); }
 .dates-kaddish-from { display: flex; flex-direction: column; gap: 6px; }
-/* « Dates personnelles » : les boutons du formulaire (Enregistrer plein sur toute la largeur ; Annuler et Supprimer côte à côte à parts égales). */
+/* « Dates personnelles » : les boutons du formulaire (Enregistrer plein sur toute la largeur ; Annuler et Supprimer côte à côte à parts égales). */
 .dates-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .dates-actions-row.is-single { grid-template-columns: 1fr; }
 .dates-action-secondary { min-height: 44px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 9999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 15px; font-weight: 600; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -21001,7 +21001,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tr-scan { position: relative; width: min(100%, 320px); aspect-ratio: 1; margin: 0 auto; border-radius: 12px; overflow: hidden; background: #000; }
 .tr-scan video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tr-scan::after { content: ''; position: absolute; inset: 16%; border: 3px solid rgba(255, 255, 255, 0.9); border-radius: 14px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.25); pointer-events: none; }
-/* Raccourci « Activer les cases d'étude » : un bouton discret, pleine largeur de la carte, détaché du texte par un filet. */
+/* Raccourci « Activer les cases d'étude » : un bouton discret, pleine largeur de la carte, détaché du texte par un filet. */
 .progress-card .progress-enable { display: block; width: 100%; margin-top: 16px; padding: 11px 14px; text-align: center; font-size: 14px; }
 
 /* Champ « date » natif vide : sur iPhone, une petite case blanche sans rien dedans. L'invite est dessinée en fond du champ (js/app/date-input.js, dateInputSetup) : un pseudo-élément
@@ -21053,7 +21053,7 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
    ÉCRANS DE JEU — MISE EN PAGE COMMUNE (refonte de décembre 2026)
    Posée par GameScreen.dress (js/app/game-screen.js) et js/app/quiz-ui.js sur tous les écrans de jeu (classe .game-screen) :
    en-tête de partie (état, anneau du chrono, progression en segments), carte de couverture, règles en liste de lignes, bande
-   « Seul | À plusieurs », réponses compactes avec une lettre, et une barre d'action fixée en bas (Jouer, Vérifier, la fiche après
+   « Seul | À plusieurs », réponses compactes avec une lettre, et une barre d'action fixée en bas (Jouer, Vérifier, la fiche après
    la réponse). Rien ne passe à la ligne sans nécessité : les boutons d'une même rangée se partagent la largeur à parts égales.
    ========================================================================= */
 .game-screen > .game-setup:not(.hidden),
@@ -21062,7 +21062,7 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-screen > .game-play { gap: 0; }
 .game-screen > .game-play > .btn { align-self: center; }
 
-/* L'en-tête de la partie : « Question 3 sur 10 · 200 points », l'anneau du chrono à droite, les segments dessous. */
+/* L'en-tête de la partie : « Question 3 sur 10 · 200 points », l'anneau du chrono à droite, les segments dessous. */
 .game-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: 100%; max-width: 520px; margin: 0 0 12px; }
 .game-hud > .modes-header-subtitle { flex: 1 1 0; min-width: 0; margin: 0; padding: 0; text-align: left; font-size: 14px; font-weight: 600; }
 .game-steps { flex: 1 0 100%; display: flex; gap: 3px; }
@@ -21092,7 +21092,7 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-setup > .tool-small { margin: 0; text-align: left; }
 .game-setup > label { align-self: flex-start; }
 
-/* Les règles : une liste de lignes, « Titre. » en gras puis le texte. */
+/* Les règles : une liste de lignes, « Titre. » en gras puis le texte. */
 .game-group { margin: 6px 2px -4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); }
 .game-rules { border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .game-rules > .how-item { max-width: none; margin: 0; padding: 11px 14px; border-top: 1px solid var(--border-soft); text-align: left; }
@@ -21102,7 +21102,7 @@ input[type="date"][data-empty="true"]::-webkit-datetime-edit { opacity: 0; }
 .game-dock,
 .game-play > .lexgame-actions:not(.hidden),
 .game-play > .wheel-feedback {
-    /* Fixée à l'écran (et non « collante ») : le rebond élastique d'iOS, quand on tire au-delà de la fin de la page, ne l'emporte pas avec le texte.
+    /* Fixée à l'écran (et non « collante ») : le rebond élastique d'iOS, quand on tire au-delà de la fin de la page, ne l'emporte pas avec le texte.
        La zone de sécurité du bas (--sab, ~34px sur iPhone) passe dans son rembourrage. L'écran réserve sa hauteur en bas (--dock-h, mesurée par
        GameScreen.dress) pour que le dernier texte reste visible au-dessus. */
     position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 50; box-sizing: border-box; width: min(100%, 560px); max-width: none;
@@ -21126,7 +21126,7 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 .game-play > .wheel-feedback:not(.is-wrong) > strong { color: var(--success-text); }
 .game-play > .wheel-feedback p { margin: 0 0 6px; }
 .game-play > .wheel-feedback .lexgame-actions { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 10px; }
-/* Dans la fiche, chaque bouton prend la place de son texte (« Voir dans le dictionnaire » est plus long que « Question suivante »), le reste à parts égales. */
+/* Dans la fiche, chaque bouton prend la place de son texte (« Voir dans le dictionnaire » est plus long que « Question suivante »), le reste à parts égales. */
 .game-play > .wheel-feedback .lexgame-actions > .btn { flex: 1 1 auto; }
 .game-play > .wheel-feedback .lexgame-actions > .btn:not([id$="-next"]) { background: var(--selected-tint); color: var(--primary-blue); }
 .game-play > .wheel-feedback .lexgame-actions > [id$="-next"] { order: 2; }
@@ -21164,12 +21164,12 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 .multi-name::placeholder { color: var(--muted-text); }
 .multi-help { margin: 0 2px; text-align: left; }
 .multi-gate-name .multi-dot { width: 18px; height: 18px; margin-right: 10px; vertical-align: middle; }
-/* Dans une partie, les boutons secondaires (un indice, « Voir… ») sont teintés plutôt que gris. */
+/* Dans une partie, les boutons secondaires (un indice, « Voir… ») sont teintés plutôt que gris. */
 .game-play .btn.btn-secondary { background: var(--selected-tint); color: var(--primary-blue); }
 /* Une barre d'action sans bouton visible (rien à réviser, jeu encore en chargement) disparaît. */
 .game-dock:not(:has(> .btn:not(.hidden))) { display: none; }
 
-/* L'écran de fin (refonte de décembre 2026) : la carte de résultat, les gains en lignes, le classement à plusieurs, la barre « Retour | Rejouer ». */
+/* L'écran de fin (refonte de décembre 2026) : la carte de résultat, les gains en lignes, le classement à plusieurs, la barre « Retour | Rejouer ». */
 .game-screen > .arcade-over.game-over:not(.hidden) { flex: 1 0 auto; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; }
 .game-result { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 18px 18px; border-radius: 18px; background: linear-gradient(150deg, var(--accent), var(--accent-hi)); color: #fff; text-align: center; box-shadow: var(--card-shadow); }
 .game-result h3 { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
@@ -21206,7 +21206,7 @@ body > .list-screen.game-screen { padding-bottom: max(calc(var(--sab, 0px) + 20p
 :root[data-theme="dark"] .game-play > .wheel-feedback .lexgame-actions > .btn:not([id$="-next"]),
 :root[data-theme="dark"] .quiz-letter { color: var(--accent-light); }
 
-/* === Glossaire : « Mot juste », le dictionnaire inversé (js/app/glossary.js). Des lignes groupées : le mot français à gauche, l'hébreu à droite, un chevron quand une fiche existe. === */
+/* === Glossaire : « Mot juste », le dictionnaire inversé (js/app/glossary.js). Des lignes groupées : le mot français à gauche, l'hébreu à droite, un chevron quand une fiche existe. === */
 .glo-mode { margin: 0; }
 .glo-fr-word { margin: 0; font-size: 15px; }
 .glo-fr-word > span { color: var(--muted-text); }
@@ -21251,7 +21251,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .dedication-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-top: 8px; }
 .dedication-message { font-size: 13px; margin: 8px 0 0; min-height: 1em; }
 
-/* « Initiation au Talmud » (js/app/first-daf.js) : la page en haut, le guide dessous ; côte à côte quand l'écran est large. L'écran ne défile pas : le guide, si besoin. */
+/* « Initiation au Talmud » (js/app/first-daf.js) : la page en haut, le guide dessous ; côte à côte quand l'écran est large. L'écran ne défile pas : le guide, si besoin. */
 #screen-first-daf { overflow: hidden; padding-bottom: 0; }
 #screen-first-daf > .header-title { margin-bottom: 8px; }
 /* Le message « Initiation au Talmud » : panneau du bas à la première ouverture du Talmud, puis bas de ses réglages. */
@@ -21324,14 +21324,14 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 :root:not([data-theme="dark"]) .sef-card { --chl-mb: #2f5f9e; --chl-mb-bg: rgba(47, 95, 158, 0.07); }
 .sef-card .chl-mb .chl-mb-text { margin: 0; padding: 10px 0; font-family: var(--home-heb); font-size: calc(17px * var(--reader-scale, 1)); line-height: 1.8; text-align: right; }
 
-/* « Marquer comme lu » ('Hafets 'Haïm du jour) : comme « Étudier chaque jour », centré sur toute la largeur ; la coche verte une fois lu. */
+/* « Marquer comme lu » ('Hafets 'Haïm du jour) : comme « Étudier chaque jour », centré sur toute la largeur ; la coche verte une fois lu. */
 .settings-link-btn.chem-read { align-self: stretch; min-height: 48px; margin-top: 10px; text-align: center; }
 .chem-check { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-inline-end: 8px; border-radius: 50%; background: #1f8a4c; color: #fff; font-size: 14px; font-weight: 700; vertical-align: middle; }
 .chem-check.is-new { animation: chemCheckIn 0.35s ease-out; }
 @keyframes chemCheckIn { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .chem-check.is-new { animation: none; } }
 
-/* Les le'azim de Rachi (js/app/laaz.js) : le mot à toucher, puis sa fiche en lignes « libellé à gauche, valeur à droite ». */
+/* Les le'azim de Rachi (js/app/laaz.js) : le mot à toucher, puis sa fiche en lignes « libellé à gauche, valeur à droite ». */
 .laaz-word { display: inline; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline dotted; text-underline-offset: 0.25em; cursor: pointer; }
 .laaz-word[aria-expanded="true"] { text-decoration-style: solid; }
 .laaz-card { margin: 2px 0 8px; padding: 2px 12px; border: 1px solid var(--border-soft, #c9ced8); border-radius: 12px; font-family: system-ui, sans-serif; font-size: 15px; line-height: 1.4; text-align: start; }
@@ -21354,7 +21354,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .tfd-gauge i { display: block; height: 100%; background: var(--primary-blue); }
 :root[data-theme="dark"] .tfd-gauge i { background: var(--accent-soft); }
 
-/* « Tous les Téhilim » : la ligne sous la carte du jour (aussi « Plus de citations »), et la page de choix (js/app/tehilim.js). */
+/* « Tous les Téhilim » : la ligne sous la carte du jour (aussi « Plus de citations »), et la page de choix (js/app/tehilim.js). */
 .home-pair { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .home-pair-more { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 10px 17px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--primary-blue); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
 .home-pair-more .chev { font-size: 18px; line-height: 1; }
@@ -21457,7 +21457,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 /* Les schémas dessinés placent leurs étiquettes de gauche à droite (text-anchor) : en hébreu aussi, sinon elles sortent du dessin. */
 [dir="rtl"] svg { direction: ltr; }
 
-/* « Serpent des lettres » (js/app/snake-game.js) : la consigne, la grille, les quatre flèches. Les gestes sur la grille et les flèches ne font pas défiler la page. */
+/* « Serpent des lettres » (js/app/snake-game.js) : la consigne, la grille, les quatre flèches. Les gestes sur la grille et les flèches ne font pas défiler la page. */
 .snakegame-goal { display: flex; align-items: center; gap: 10px; min-height: 52px; }
 .snakegame-letter { min-width: 52px; font-size: 40px; font-weight: 700; line-height: 1.2; text-align: center; border-radius: 12px; border: 2px solid #d4a017; color: var(--text-dark); background: var(--surface); }
 .snakegame-goal-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.25; color: var(--text-dark); }
@@ -21514,7 +21514,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .basketgame-recap li.is-wrong b { color: var(--danger-red-text); }
 .basketgame-choice span { display: block; font-weight: 400; font-size: 15px; opacity: .75; }
 
-/* « La muraille » (js/app/wall-game.js) : la consigne, le mur qui monte, les trois noms. */
+/* « La muraille » (js/app/wall-game.js) : la consigne, le mur qui monte, les trois noms. */
 .wallgame-books { margin: 6px 0; }
 .wallgame-goal { min-height: 24px; margin: 0; text-align: center; font-size: 18px; font-weight: 700; color: var(--text-dark); }
 .wallgame-note { min-height: 20px; margin: 2px 0 6px; text-align: center; font-size: 14px; color: var(--muted-text); }
@@ -21545,7 +21545,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .script-choice button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
 .script-choice b { font-weight: 400; line-height: 1.35; white-space: nowrap; }
 .script-choice span { font-size: 12px; opacity: .8; }
-/* « Le petit scribe » (js/app/scribe-game.js) : la feuille blanche, dans les deux thèmes, et ses trois boutons. */
+/* « Le petit scribe » (js/app/scribe-game.js) : la feuille blanche, dans les deux thèmes, et ses trois boutons. */
 .scribegame-goal { margin: 0; text-align: center; font-size: 19px; font-weight: 700; color: var(--text-dark); }
 .scribegame-note { min-height: 40px; margin: 2px 0 6px; text-align: center; font-size: 14px; color: var(--muted-text); }
 .scribegame-sheet { display: flex; justify-content: center; }
@@ -21562,3 +21562,34 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .scribegame-goal-letter { font-family: 'HX Frank', serif; font-size: 26px; line-height: 1; }
 /* « Jouer » : « Tous les jeux » ou « Enfants » (js/app/home.js). */
 .home-audience { margin: 0 0 12px; }
+
+/* L'arche de Noa'h (js/app/ark-game.js) : la scène, l'animal au pied de la rampe, puis qui la monte, et les deux portes. */
+.arkgame-arena { position: relative; overflow: hidden; width: 100%; max-width: 460px; margin: 0 auto; aspect-ratio: 4 / 3; border-radius: 16px; }
+.arkgame-scene { display: block; width: 100%; height: 100%; }
+.arkgame-animal { position: absolute; left: 14%; bottom: 3%; width: 30%; transform-origin: center bottom; }
+.arkgame-animal.is-arriving { animation: arkgame-arrive .5s ease-out; }
+.arkgame-animal.is-boarding { animation: arkgame-board 1.6s ease-in forwards; }
+@keyframes arkgame-arrive { from { left: -32%; } to { left: 14%; } }
+@keyframes arkgame-board { 0% { left: 14%; bottom: 3%; transform: scale(1); opacity: 1; } 85% { opacity: 1; } 100% { left: 66%; bottom: 47%; transform: scale(.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .arkgame-animal.is-arriving, .arkgame-animal.is-boarding { animation: none; } }
+.arkgame-aboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 28px; margin-top: 4px; }
+.arkgame-aboard img { width: 30px; height: 26px; }
+.arkgame-name { margin: 2px 0 0; text-align: center; font-size: 20px; font-weight: 700; color: var(--text-dark); }
+.arkgame-note { min-height: 40px; margin: 2px 0 8px; text-align: center; font-size: 14px; color: var(--muted-text); }
+.arkgame-note.is-right { color: var(--progress-green); }
+.arkgame-note.is-wrong { color: var(--danger-red-text); }
+.arkgame-doors { display: flex; gap: 8px; }
+.arkgame-doors.hidden { display: none; }
+.arkgame-door { flex: 1; display: flex; flex-direction: column; align-items: center; min-height: 62px; justify-content: center; border: 0; border-radius: 14px; color: #fff; font: inherit; cursor: pointer; }
+.arkgame-door.is-pure { background: #2f7d5b; }
+.arkgame-door.is-impure { background: #9a4a4a; }
+.arkgame-door strong { font-size: 18px; }
+.arkgame-door span { font-size: 12px; }
+.game-screen .arkgame-continue { width: 100%; min-height: 62px; margin: 0; }
+.game-screen .arkgame-continue.hidden { display: none; }
+.arkgame-recap { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.arkgame-recap li { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto 18px; align-items: center; gap: 10px; padding: 5px 12px; color: var(--text-dark); text-align: left; }
+.arkgame-recap li + li { border-top: 1px solid var(--border-soft); }
+.arkgame-recap img { width: 38px; height: 33px; }
+.arkgame-recap li.is-right b { color: var(--progress-green); }
+.arkgame-recap li.is-wrong b { color: var(--danger-red-text); }
