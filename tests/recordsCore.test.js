@@ -46,6 +46,11 @@ test('les livres et les chapitres', () => {
     assert.deepEqual(TORAH.map(size), [1533, 1210, 859, 1288, 956]);
     assert.equal(best(BOOKS, size), 'psaumes');
     assert.equal(size('psaumes'), 2527);
+    const sum = (b, f) => TEXT[b].chapters.reduce((n, c) => n + c.reduce((m, v) => m + f(words(v)), 0), 0);
+    const nWords = b => sum(b, w => w.length), nLetters = b => sum(b, w => w.join('').length);
+    assert.deepEqual([best(BOOKS, nWords), nWords('rois')], ['rois', 25426]);
+    assert.deepEqual([best(BOOKS, nLetters), nLetters('chroniques')], ['chroniques', 99495]);
+    assert.deepEqual([best(BOOKS, b => -size(b)), size('ruth'), best(BOOKS, b => -nLetters(b))], ['ruth', 85, 'ruth']);
     const first = TEXT.douze.parts.findIndex(p => p.fr === 'Abdias');
     assert.equal(at('obadiah').c, TEXT.douze.parts[first].first + 1);
     assert.equal(TEXT.douze.chapters[at('obadiah').c - 1].length, 21);

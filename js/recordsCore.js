@@ -26,13 +26,13 @@
                 row('genese', 'Le plus long : Béréchit', '1\u00a0533 versets', '50 chapitres', at('genesis', 1, 1, 'Genèse 1:1')),
                 row('levitique', 'Le plus court : Vayikra', '859 versets', '27 chapitres', at('levitique', 1, 1, 'Lévitique 1:1'))
             ] },
-            { id: 'torah-verse', title: 'Versets et mots', rows: [
+            { id: 'torah-verse', title: 'Versets et mots', note: 'Les mots reliés par un trait d\'union (maqaf) sont comptés séparément.', rows: [
                 row('t-long-verse', 'Le plus long verset (en mots)', '34 mots', 'Le début de l\'épisode du Veau d\'or.', at('exode', 32, 1, 'Exode 32:1')),
                 row('t-short-verse', 'Le plus court verset', '10 lettres', 'Trois mots : « Et les fils de Dan : \'Houchim ».', at('genesis', 46, 23, 'Genèse 46:23')),
                 row('t-word', 'Le plus long mot', '10 lettres', 'וּבְמִשְׁאֲרוֹתֶיךָ (« et dans tes pétrins »), pendant la plaie des grenouilles.', at('exode', 7, 28, 'Exode 7:28')),
                 row('t-chapter', 'Le plus long chapitre', '89 versets', 'Les offrandes des chefs de tribu.', at('nombres', 7, 1, 'Nombres 7:1'))
             ] },
-            { id: 'middle', title: 'Le milieu de la Torah selon le Talmud', note: 'Les Sages étaient appelés « sofrim » (ceux qui comptent) parce qu\'ils comptaient les lettres de la Torah. Le Talmud dit lui-même que nous ne savons plus compter avec cette précision : les comptes d\'aujourd\'hui ne tombent pas exactement au même endroit.', src: 'Talmud, Kiddouchin 30a', rows: [
+            { id: 'middle', title: 'Le milieu de la Torah selon le Talmud', note: 'Les Sages étaient appelés « sofrim » (ceux qui comptent) parce qu\'ils comptaient les lettres de la Torah. Le Talmud dit lui-même que nous ne maîtrisons plus les orthographes pleines et défectives (un vav ou un youd en plus ou en moins), ni tout le découpage des versets : les comptes d\'aujourd\'hui ne tombent pas exactement au même endroit.', src: 'Talmud, Kiddouchin 30a', rows: [
                 row('mid-letter', 'La lettre du milieu', 'Vav', 'Le grand vav du mot גָּחוֹן (« ventre »).', at('levitique', 11, 42, 'Lévitique 11:42')),
                 row('mid-words', 'Les mots du milieu', 'דָּרֹשׁ דָּרַשׁ', '« Il s\'enquit avec insistance » : la moitié des mots est entre ces deux-là.', at('levitique', 10, 16, 'Lévitique 10:16')),
                 row('mid-verse', 'Le verset du milieu', 'וְהִתְגַּלָּח', '« Il se rasera ».', at('levitique', 13, 33, 'Lévitique 13:33'))
@@ -40,21 +40,24 @@
         ] },
         { id: 'tanakh', label: 'Tanakh', groups: [
             { id: 'tanakh-book', title: 'Les livres', rows: [
-                row('psalms', 'Le plus long : Téhilim', '2\u00a0527 versets', '150 psaumes', at('psaumes', 1, 1, 'Psaumes 1:1')),
-                row('obadiah', 'Le plus court : Ovadia', '21 versets', 'L\'un des douze petits prophètes, un seul chapitre.', at('douze', 28, 1, 'Abdias 1:1'))
+                row('psalms', 'Le plus long en versets : Téhilim', '2\u00a0527 versets', '150 psaumes', at('psaumes', 1, 1, 'Psaumes 1:1')),
+                row('kings', 'Le plus long en mots : Melakhim', '25\u00a0426 mots', 'Les deux livres des Rois, qui n\'en font qu\'un dans le Tanakh.', at('rois', 1, 1, '1 Rois 1:1')),
+                row('chronicles', 'Le plus long en lettres : Divré Ha-Yamim', '99\u00a0495 lettres', 'Les deux livres des Chroniques.', at('chroniques', 1, 1, '1 Chroniques 1:1')),
+                row('ruth', 'Le plus court : Ruth', '85 versets', 'Aussi le plus court en lettres.', at('ruth', 1, 1, 'Ruth 1:1')),
+                row('obadiah', 'Le plus court prophète : Ovadia', '21 versets', 'L\'un des douze petits prophètes, qui ne forment qu\'un livre dans le Tanakh.', at('douze', 28, 1, 'Abdias 1:1'))
             ] },
             { id: 'tanakh-chapter', title: 'Les chapitres', rows: [
                 row('ps119', 'Le plus long : Psaume 119', '176 versets', 'Huit versets pour chacune des 22 lettres. Autant de versets que Nasso.', at('psaumes', 119, 1, 'Psaumes 119:1')),
                 row('ps117', 'Le plus court : Psaume 117', '2 versets', 'Il fait partie du Hallel.', at('psaumes', 117, 1, 'Psaumes 117:1'))
             ] },
-            { id: 'tanakh-verse', title: 'Les versets', rows: [
-                row('esther89', 'Le plus long', '43 mots', 'La lettre qui autorise les Juifs à se défendre.', at('esther', 8, 9, 'Esther 8:9')),
-                row('adam', 'Le plus court', '9 lettres', 'אָדָם שֵׁת אֱנוֹשׁ (« Adam, Chet, Enoch »), ex æquo avec 1 Chroniques 1:25.', at('chroniques', 1, 1, '1 Chroniques 1:1'))
+            { id: 'tanakh-verse', title: 'Les versets', note: 'Les mots reliés par un trait d\'union (maqaf) sont comptés séparément.', rows: [
+                row('esther89', 'Le plus long', '43 mots', 'Les scribes du roi écrivent l\'ordre de Mordekhaï aux 127 provinces.', at('esther', 8, 9, 'Esther 8:9')),
+                row('adam', 'Le plus court', '9 lettres', 'אָדָם שֵׁת אֱנוֹשׁ (« Adam, Chet, Énosh »), ex æquo avec 1 Chroniques 1:25.', at('chroniques', 1, 1, '1 Chroniques 1:1'))
             ] },
-            { id: 'tanakh-word', title: 'Les plus longs mots (11 lettres, ex æquo)', rows: [
+            { id: 'tanakh-word', title: 'Les plus longs mots (11 lettres, ex æquo)', note: 'Selon le texte de l\'application. Certaines éditions lisent en Ézéchiel 16:47 וּכְתוֹעֲבוֹתֵיהֶן (« et selon leurs abominations »).', rows: [
                 row('ahashdarpenim', 'וְהָאֲחַשְׁדַּרְפְּנִים', 'Esther', '« Et les satrapes ».', at('esther', 9, 3, 'Esther 9:3')),
                 row('vekhaalilotekhem', 'וְכַעֲלִילוֹתֵיכֶם', 'Ézéchiel', '« Et selon vos actions ».', at('ezechiel', 20, 44, 'Ézéchiel 20:44')),
-                row('ouvetoavoteihen', 'וּבְתוֹעֲבוֹתֵיהֶן', 'Ézéchiel', '« Et selon leurs abominations ».', at('ezechiel', 16, 47, 'Ézéchiel 16:47'))
+                row('ouvetoavoteihen', 'וּבְתוֹעֲבוֹתֵיהֶן', 'Ézéchiel', '« Et dans leurs abominations ».', at('ezechiel', 16, 47, 'Ézéchiel 16:47'))
             ] }
         ] },
         { id: 'people', label: 'Personnages', groups: [
