@@ -5,7 +5,7 @@
 // facteur qui donne la même hauteur d'encre que la carrée (css/style.css). Chaque jeu garde son choix, sans toucher au réglage du cours.
 
 const HE_SCRIPTS = {
-    square: { family: "'Frank Ruhl Libre', serif", scale: 1 },
+    square: { family: "'HX Frank', serif", scale: 1 },
     rashi: { family: "'HX Rashi', serif", scale: 1.15 },
     rashi_noto: { family: "'HX Rashi Noto', serif", scale: 0.89 },
     cursive: { family: "'HX Gveret', serif", scale: 0.94 },

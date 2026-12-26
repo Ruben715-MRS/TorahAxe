@@ -99,7 +99,7 @@
         trgame: { kind: 'choice', q: 'Le maître de Hillel ?', chips: ['Chemaya et Avtalyon'], ok: 0 },
         purgame: { kind: 'choice', q: 'Le saumon', chips: ['Pur', 'Impur'], ok: 0, timer: 8 },
         blessgame: { kind: 'choice', q: 'Une pomme', chips: ['Haets', 'Haadama'], ok: 0 },
-        scribegame: { kind: 'chain', items: ['א', 'ב', 'ג'] },
+        scribegame: { kind: 'art', art: 'writing', q: 'Repassez la lettre' },
         wallgame: { kind: 'order', items: ['Ruben', 'Siméon'] },
         basketgame: { kind: 'choice', q: 'Une pomme', chips: ['Haets', 'Mezonot'], ok: 0 },
         wheel: { kind: 'wheel', q: 'Hanouka → Kislev' }

@@ -21559,3 +21559,4 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .scribegame-recap strong { font-size: 28px; font-weight: 400; text-align: center; }
 .scribegame-recap li.is-right b { color: var(--progress-green); }
 .scribegame-recap li.is-wrong b { color: var(--danger-red-text); }
+.scribegame-goal-letter { font-family: 'HX Frank', serif; font-size: 26px; line-height: 1; }

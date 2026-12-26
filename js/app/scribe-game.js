@@ -57,7 +57,17 @@ function scribegameNext() {
     scribegameDown = false;
     const letter = ScribeGameCore.current(g);
     document.getElementById('scribegame-status').textContent = t('scribegame.status', { n: g.index + 1, total: g.letters.length, score: g.score });
-    document.getElementById('scribegame-goal').textContent = t('scribegame.write', { name: scribegameName(letter) });
+    const goal = document.getElementById('scribegame-goal');
+    goal.textContent = t('scribegame.write', { name: scribegameName(letter) });
+    // En Rachi ou en manuscrite, le nom est suivi de la lettre en écriture carrée : on sait laquelle tracer sans voir son tracé.
+    if (scribegameScript !== 'square') {
+        goal.appendChild(document.createTextNode(' · '));
+        const he = document.createElement('span');
+        he.lang = 'he';
+        he.className = 'scribegame-goal-letter';
+        he.textContent = letter;
+        goal.appendChild(he);
+    }
     document.getElementById('scribegame-note').textContent = t('scribegame.hint_' + g.level);
     scribegameButtons();
     scribegameDraw();
