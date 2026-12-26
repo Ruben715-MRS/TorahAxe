@@ -14,12 +14,9 @@ let snakegamePaused = true;
 let snakegameWired = false;
 
 const SNAKEGAME_PREFS_KEY = 'torahaxe_snakegame_prefs_v1';
-// Les écritures au choix : les polices et les réglages de « Lettres et lecture » (css/style.css), déjà dans l'application.
-const SNAKEGAME_SCRIPTS = {
-    square: { css: '', font: '', scale: '' },
-    rashi: { css: 'is-rashi', font: '--rashi-font', scale: '--rashi-scale', size: 0.7 },
-    cursive: { css: 'is-cursive', font: '--cursive-font', scale: '--cursive-scale', size: 0.58 }   // plus petite : le Lamed et les lettres finales montent ou descendent loin
-};
+// La taille d'une lettre dans son rond, par écriture (les écritures au choix sont dans js/app/script-choice.js). La manuscrite est plus petite : le Lamed et les
+// lettres finales montent ou descendent loin.
+const SNAKEGAME_SIZES = { square: 0.68, rashi: 0.7, rashi_noto: 0.7, cursive: 0.58, playpen: 0.58 };
 const SNAKEGAME_KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
 
 function openSnakeGame(fromScreen) {
@@ -28,7 +25,7 @@ function openSnakeGame(fromScreen) {
     const raw = QuizUI.loadPrefs(SNAKEGAME_PREFS_KEY);
     if (raw && SnakeGameCore.MODES.indexOf(raw.mode) >= 0) snakegameMode = raw.mode;
     if (raw && SnakeGameCore.SPEEDS[raw.speed]) snakegameSpeed = raw.speed;
-    if (raw && SNAKEGAME_SCRIPTS[raw.script]) snakegameScript = raw.script;
+    if (raw && HE_SCRIPTS[raw.script]) snakegameScript = raw.script;
     snakegameWire();
     snakegameSetup();
 }
@@ -45,7 +42,7 @@ function snakegameSetup() {
     const save = () => { QuizUI.savePrefs(SNAKEGAME_PREFS_KEY, { mode: snakegameMode, speed: snakegameSpeed, script: snakegameScript }); snakegameSetup(); };
     QuizUI.chips('snakegame', SnakeGameCore.MODES.map(id => ({ id: id, label: t('snakegame.section_' + id) })), snakegameMode, id => { snakegameMode = id; save(); });
     QuizUI.chips('snakegame', Object.keys(SnakeGameCore.SPEEDS).map(id => ({ id: id, label: t('snakegame.speed_' + id) })), snakegameSpeed, id => { snakegameSpeed = id; save(); }, 'modes');
-    QuizUI.chips('snakegame', Object.keys(SNAKEGAME_SCRIPTS).map(id => ({ id: id, label: t('snakegame.script_' + id) })), snakegameScript, id => { snakegameScript = id; save(); }, 'scripts');
+    scriptChoice(document.getElementById('snakegame-scripts'), snakegameScript, id => { snakegameScript = id; save(); });
 }
 
 function snakegameStart() {
@@ -61,10 +58,8 @@ function snakegameStart() {
 
 // Le canevas ne demande pas lui-même une police : elle est chargée ici, puis la grille redessinée.
 function snakegameLoadFont() {
-    const name = SNAKEGAME_SCRIPTS[snakegameScript].font;
-    if (!name || !document.fonts) return;
-    const family = getComputedStyle(document.documentElement).getPropertyValue(name).split(',')[0].trim();
-    document.fonts.load('32px ' + family, SnakeGameCore.ALPHABET.join('')).then(snakegameDraw, () => {});
+    if (!document.fonts) return;
+    document.fonts.load('32px ' + HE_SCRIPTS[snakegameScript].family.split(',')[0], SnakeGameCore.ALPHABET.join('')).then(snakegameDraw, () => {});
 }
 
 function snakegameContinue() { snakegameStart(); }
@@ -153,7 +148,8 @@ function snakegameRender() {
         SnakeGameCore.letters(w[0]).forEach((letter, i) => {
             const cell = document.createElement('span');
             cell.textContent = letter;
-            cell.className = i < g.letter ? 'is-done ' + SNAKEGAME_SCRIPTS[snakegameScript].css : (i === g.letter ? 'is-next' : '');
+            cell.className = i < g.letter ? 'is-done' : (i === g.letter ? 'is-next' : '');
+            if (i < g.letter) cell.style.fontFamily = HE_SCRIPTS[snakegameScript].family;
             slots.appendChild(cell);
         });
         sense.textContent = snakegameSense(w);
@@ -215,10 +211,8 @@ function snakegameDraw() {
     // Les lettres : toutes pareilles, pour qu'il faille les lire.
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const script = SNAKEGAME_SCRIPTS[snakegameScript];
-    ctx.font = script.font
-        ? Math.round(c * script.size * (parseFloat(color(script.scale, '1')) || 1)) + 'px ' + color(script.font, 'serif')
-        : 'bold ' + Math.round(c * 0.68) + 'px "Frank Ruhl Libre", "Times New Roman", serif';
+    const script = HE_SCRIPTS[snakegameScript];
+    ctx.font = (snakegameScript === 'square' ? 'bold ' : '') + Math.round(c * SNAKEGAME_SIZES[snakegameScript] * script.scale) + 'px ' + script.family;
     g.items.forEach(item => {
         ctx.fillStyle = '#fff';
         ctx.beginPath();

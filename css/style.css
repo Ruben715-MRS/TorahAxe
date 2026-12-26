@@ -21537,3 +21537,25 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .wallgame-recap b { text-align: center; }
 .wallgame-recap li.is-right b { color: var(--progress-green); }
 .wallgame-recap li.is-wrong b { color: var(--danger-red-text); }
+
+/* Le choix de l'écriture dans les jeux de lettres (js/app/script-choice.js) : chaque bouton montre ses lettres. */
+.script-choice { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.script-choice button { grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; min-height: 66px; padding: 6px 2px; border: 2px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; cursor: pointer; }
+.script-choice button:nth-child(n+4) { grid-column: span 3; }
+.script-choice button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+.script-choice b { font-weight: 400; line-height: 1.35; white-space: nowrap; }
+.script-choice span { font-size: 12px; opacity: .8; }
+/* « Le petit scribe » (js/app/scribe-game.js) : la feuille blanche, dans les deux thèmes, et ses trois boutons. */
+.scribegame-goal { margin: 0; text-align: center; font-size: 19px; font-weight: 700; color: var(--text-dark); }
+.scribegame-note { min-height: 40px; margin: 2px 0 6px; text-align: center; font-size: 14px; color: var(--muted-text); }
+.scribegame-sheet { display: flex; justify-content: center; }
+.scribegame-canvas { border: 2px solid #d4a017; border-radius: 16px; background: #fffdf6; touch-action: none; user-select: none; -webkit-user-select: none; }
+.scribegame-actions { display: flex; gap: 8px; margin-top: 10px; }
+.game-screen .scribegame-actions > .btn { flex: 1; min-height: 50px; margin: 0; }
+.game-screen .scribegame-actions > .btn.hidden { display: none; }
+.scribegame-recap { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.scribegame-recap li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 12px; color: var(--text-dark); text-align: left; }
+.scribegame-recap li + li { border-top: 1px solid var(--border-soft); }
+.scribegame-recap strong { font-size: 28px; font-weight: 400; text-align: center; }
+.scribegame-recap li.is-right b { color: var(--progress-green); }
+.scribegame-recap li.is-wrong b { color: var(--danger-red-text); }
