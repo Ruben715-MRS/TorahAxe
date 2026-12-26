@@ -73,7 +73,7 @@ function loadPack(lang) {
 }
 function missing(lang) {
     const pack = loadPack(lang), have = flatten(pack.strings || {}, '', {}), base = baseStrings(), strings = {};
-    Object.keys(base).forEach(k => { if (!have[k]) strings[k] = base[k]; });
+    Object.keys(base).forEach(k => { if (!have[k] && k !== 'lang' && /[A-Za-zÀ-ÿ]/.test(base[k])) strings[k] = base[k]; });   // ni les textes vides, ni ceux tout en hébreu
     return { strings, phrases: [...new Set([...phrases(), ...practice()])].filter(p => !(pack.phrases || {})[p]) };
 }
 module.exports = { phrases, practice, baseStrings, loadPack, missing, flatten };
