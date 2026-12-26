@@ -5927,6 +5927,22 @@ textarea.form-input {
     transform: scale(0.9);
 }
 
+/* Le chevron est dessiné, pas écrit : le caractère « ‹ » se place sous le milieu du rond (selon la police).
+   Le texte reste dans la page, en taille nulle. */
+.back-btn, .torah-picker-close.torah-picker-back, .recit-bar > .recit-bar-btn:first-child { font-size: 0 !important; }
+.back-btn::before, .torah-picker-close.torah-picker-back::before, .recit-bar > .recit-bar-btn:first-child::before {
+    content: '';
+    display: block;
+    flex: none;
+    margin: auto;
+    width: 24px;
+    height: 24px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M14.5 7 9.5 12l5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3'%3E%3Cpath d='M14.5 7 9.5 12l5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+[dir="rtl"] .back-btn::before, [dir="rtl"] .torah-picker-close.torah-picker-back::before, [dir="rtl"] .recit-bar > .recit-bar-btn:first-child::before { transform: scaleX(-1); }   /* de droite à gauche, comme « ‹ » */
+
 /* --- Réglages : contrôles segmentés Auto / option A / option B --- */
 .settings-group {
     margin-bottom: 26px;
