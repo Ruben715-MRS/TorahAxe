@@ -1,0 +1,106 @@
+// =========================================================================
+// === TORAHAXE — « LA MURAILLE » : LES RÈGLES DU JEU D'ADRESSE (pur, sans DOM, testé) ===
+// =========================================================================
+// Une muraille à bâtir, pierre après pierre, dans l'ordre d'une liste : les fils de Jacob, les générations d'Adam à Noé, les parachiot d'un livre.
+// Pour chaque pierre : on choisit son nom parmi trois (sans limite de temps), puis on la lâche pendant qu'elle va et vient. Ce qui dépasse de la pierre du
+// dessous est coupé ; bien posée, elle reste entière (et regagne un peu de largeur). Une mauvaise réponse ou une pierre tombée à côté coûte une vie.
+// Les largeurs et les positions sont des fractions de la largeur de la zone de jeu (0 à 1).
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./quizCore.js'), require('./orderGameCore.js'));
+    else root.WallGameCore = factory(root.QuizCore, root.OrderGameCore);
+}(typeof self !== 'undefined' ? self : this, function (Quiz, Order) {
+    'use strict';
+
+    var LIVES = 3;
+    var POINTS = 100;            // nom trouvé du premier coup
+    var BONUS = 50;              // pierre parfaitement posée
+    var BASE = 0.6;              // largeur des fondations, et largeur maximale d'une pierre
+    var MIN = 0.26;              // en dessous, le nom ne se lirait plus
+    var PERFECT = 0.025;         // écart toléré pour « parfaitement posée »
+    var MISS = 0.05;             // recouvrement en dessous duquel la pierre tombe
+    var LISTS = ['fils', 'generations', 'parachiot'];
+
+    // La liste à bâtir, tirée de celles de « Le bon ordre » ; `book` (1 à 5) pour les parachiot. `parashot` : data/torah/parashot.json.
+    function itemsFor(list, parashot, book) {
+        var empty = { sedarim: [] };
+        var all = Order.categories({ parashot: parashot || { parashot: [] }, tanakh: { books: [] }, michna: empty, talmud: empty });
+        var id = list === 'parachiot' ? 'parachiot_livre' : LISTS.indexOf(list) >= 0 ? list : 'fils';
+        var category = all.filter(function (c) { return c.id === id; })[0];
+        var items = category.parts ? category.parts[(book || 1) - 1] : category.items;
+        return items.map(function (x) { return { id: x.id, label: x.label, he: x.he }; });
+    }
+
+    // Les trois noms proposés : la bonne pierre et deux autres, de préférence à venir.
+    function choices(g) {
+        if (g.n >= g.items.length) return [];
+        var others = Quiz.shuffle(g.items.slice(g.n + 1), g.rng).concat(Quiz.shuffle(g.items.slice(0, g.n), g.rng)).slice(0, 2);
+        return Quiz.shuffle([g.items[g.n]].concat(others), g.rng);
+    }
+
+    // options : { items (dans le bon ordre), rng }.
+    function createGame(options) {
+        var g = {
+            items: options.items, rng: options.rng || Math.random, n: 0, lives: LIVES, score: 0, found: 0, phase: 'pick', over: false, won: false,
+            stones: [{ x: (1 - BASE) / 2, w: BASE }], missed: {}, choices: []
+        };
+        g.choices = choices(g);
+        return g;
+    }
+
+    function width(g) { return g.stones[g.stones.length - 1].w; }
+
+    // La durée d'un aller-retour : de plus en plus courte.
+    function periodMs(g) { return Math.max(1500, 3000 - g.n * 120); }
+
+    // La position (bord gauche) de la pierre qui va et vient, `elapsed` ms après son départ.
+    function slideX(g, elapsed) {
+        var t = (elapsed % periodMs(g)) / periodMs(g);
+        return (t < 0.5 ? t * 2 : 2 - t * 2) * (1 - width(g));
+    }
+
+    function loseLife(g, events) {
+        g.lives -= 1;
+        if (g.lives <= 0) { g.over = true; events.push('over'); }
+        return events;
+    }
+
+    function choose(g, id) {
+        if (g.over || g.phase !== 'pick') return [];
+        if (id === g.items[g.n].id) { g.phase = 'drop'; return ['good']; }
+        g.missed[g.n] = true;
+        g.choices = g.choices.filter(function (c) { return c.id !== id; });
+        return loseLife(g, ['wrong']);
+    }
+
+    function drop(g, x) {
+        if (g.over || g.phase !== 'drop') return [];
+        var top = g.stones[g.stones.length - 1];
+        var low = Math.max(x, top.x), high = Math.min(x + top.w, top.x + top.w);
+        if (high - low < MISS) return loseLife(g, ['fall']);
+        var perfect = Math.abs(x - top.x) <= PERFECT;
+        var w = perfect ? Math.min(BASE, top.w + 0.02) : Math.max(MIN, high - low);
+        var centre = perfect ? top.x + top.w / 2 : (low + high) / 2;
+        g.stones.push({ x: Math.min(1 - w, Math.max(0, centre - w / 2)), w: w, item: g.items[g.n] });
+        var first = !g.missed[g.n];
+        g.score += (first ? POINTS : 0) + (perfect ? BONUS : 0);
+        if (first) g.found += 1;
+        g.n += 1;
+        g.phase = 'pick';
+        g.choices = choices(g);
+        var events = [perfect ? 'perfect' : 'placed'];
+        if (g.n === g.items.length) { g.over = true; g.won = true; events.push('won'); }
+        return events;
+    }
+
+    // La liste dans l'ordre, pour la fin de partie : 'right' (du premier coup), 'wrong' (après une erreur, ou pierre en cours ratée), 'unseen' (pas atteinte).
+    function recap(g) {
+        return g.items.map(function (item, i) {
+            return { item: item, state: g.missed[i] ? 'wrong' : i < g.n ? 'right' : 'unseen' };
+        });
+    }
+
+    return {
+        LIVES: LIVES, POINTS: POINTS, BONUS: BONUS, BASE: BASE, MIN: MIN, LISTS: LISTS,
+        itemsFor: itemsFor, createGame: createGame, width: width, periodMs: periodMs, slideX: slideX, choose: choose, drop: drop, recap: recap
+    };
+}));

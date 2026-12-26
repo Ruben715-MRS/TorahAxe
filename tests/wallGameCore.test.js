@@ -1,0 +1,76 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const K = require('../js/wallGameCore.js');
+const parashot = require('../data/torah/parashot.json');
+
+const seeded = (n = 104729) => () => (n = (n * 16807) % 2147483647) / 2147483647;
+const sons = () => K.itemsFor('fils');
+const game = () => K.createGame({ items: sons(), rng: seeded() });
+const good = g => K.choose(g, g.items[g.n].id);
+
+test('muraille : les listes, dans l’ordre', () => {
+    assert.deepStrictEqual(sons().slice(0, 2).map(x => x.label), ['Ruben', 'Siméon']);
+    assert.strictEqual(sons().length, 12);
+    const generations = K.itemsFor('generations');
+    assert.deepStrictEqual([generations.length, generations[0].label], [10, 'Adam']);
+    assert.strictEqual(K.itemsFor('parachiot', parashot, 1)[0].label, 'Béréchit');
+    assert.strictEqual([1, 2, 3, 4, 5].reduce((n, b) => n + K.itemsFor('parachiot', parashot, b).length, 0), 54);
+});
+
+test('muraille : trois noms différents, dont le bon ; une erreur coûte une vie et retire le nom', () => {
+    const g = game();
+    assert.strictEqual(new Set(g.choices.map(c => c.id)).size, 3);
+    assert.ok(g.choices.some(c => c.id === g.items[0].id));
+    const bad = g.choices.find(c => c.id !== g.items[0].id);
+    assert.deepStrictEqual(K.drop(g, 0.2), []);
+    assert.deepStrictEqual(K.choose(g, bad.id), ['wrong']);
+    assert.deepStrictEqual([g.lives, g.choices.length, g.phase], [2, 2, 'pick']);
+    good(g);
+    K.drop(g, g.stones[0].x + 0.1);
+    assert.deepStrictEqual([g.n, g.found, g.score], [1, 0, 0]);
+});
+
+test('muraille : la pierre est coupée, reste entière si bien posée, ou tombe à côté', () => {
+    const g = game();
+    good(g);
+    assert.deepStrictEqual(K.drop(g, g.stones[0].x), ['perfect']);
+    assert.deepStrictEqual([K.width(g), g.score], [K.BASE, K.POINTS + K.BONUS]);
+    good(g);
+    assert.deepStrictEqual(K.drop(g, g.stones[1].x + 0.2), ['placed']);
+    assert.ok(Math.abs(K.width(g) - (K.BASE - 0.2)) < 1e-9);
+    good(g);
+    const top = g.stones[g.stones.length - 1];
+    assert.deepStrictEqual(K.drop(g, top.x + top.w), ['fall']);
+    assert.deepStrictEqual([g.lives, g.phase, g.n], [2, 'drop', 2]);
+});
+
+test('muraille : la largeur ne descend pas sous le minimum, la pierre reste dans la zone', () => {
+    const g = game();
+    while (!g.over) {
+        good(g);
+        const top = g.stones[g.stones.length - 1];
+        K.drop(g, top.x + top.w - 0.06);
+        const s = g.stones[g.stones.length - 1];
+        assert.ok(s.w >= K.MIN - 1e-9 && s.x >= 0 && s.x + s.w <= 1 + 1e-9);
+    }
+    assert.ok(g.won);
+    assert.strictEqual(g.found, 12);
+});
+
+test('muraille : trois vies, puis fin ; la liste finale dit ce qui a été atteint', () => {
+    const g = game();
+    good(g);
+    K.drop(g, g.stones[0].x);
+    for (let i = 0; i < 3 && !g.over; i++) {
+        good(g);
+        if (g.phase === 'drop') { K.drop(g, 1); K.drop(g, 1); K.drop(g, 1); }
+    }
+    assert.ok(g.over && !g.won);
+    assert.deepStrictEqual(K.recap(g).slice(0, 3).map(r => r.state), ['right', 'unseen', 'unseen']);
+});
+
+test('muraille : la pierre va et vient sur toute la largeur libre', () => {
+    const g = game();
+    assert.strictEqual(K.slideX(g, 0), 0);
+    assert.ok(Math.abs(K.slideX(g, K.periodMs(g) / 2) - (1 - K.width(g))) < 1e-9);
+});

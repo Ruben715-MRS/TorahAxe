@@ -21513,3 +21513,26 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .basketgame-recap li.is-right b { color: var(--progress-green); }
 .basketgame-recap li.is-wrong b { color: var(--danger-red-text); }
 .basketgame-choice span { display: block; font-weight: 400; font-size: 15px; opacity: .75; }
+
+/* « La muraille » (js/app/wall-game.js) : la consigne, le mur qui monte, les trois noms. */
+.wallgame-books { margin: 6px 0; }
+.wallgame-goal { min-height: 24px; margin: 0; text-align: center; font-size: 18px; font-weight: 700; color: var(--text-dark); }
+.wallgame-note { min-height: 20px; margin: 2px 0 6px; text-align: center; font-size: 14px; color: var(--muted-text); }
+.wallgame-arena { position: relative; height: min(48vh, 420px); overflow: hidden; border: 2px solid var(--border-soft); border-radius: 14px; background: var(--surface); touch-action: none; user-select: none; -webkit-user-select: none; }
+.wallgame-wall { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.wallgame-stone { position: absolute; height: 34px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 1px solid #8a7345; border-radius: 6px; background: #d9bf82; color: #001a4b; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.wallgame-stone:nth-child(even) { background: #e6d09a; }
+.wallgame-stone.is-moving { background: #fff3c4; border: 2px solid #d4a017; }
+.wallgame-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.wallgame-choices.hidden { display: none; }
+.wallgame-choice { min-height: 58px; padding: 6px 2px; border: 2px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
+.wallgame-choice strong, .wallgame-choice span { display: block; }
+.wallgame-choice span { font-size: 15px; opacity: .75; }
+.game-screen .wallgame-drop { width: 100%; min-height: 58px; margin: 8px 0 0; touch-action: none; }
+.wallgame-recap { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.wallgame-recap li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; padding: 7px 12px; color: var(--text-dark); text-align: left; }
+.wallgame-recap li + li { border-top: 1px solid var(--border-soft); }
+.wallgame-recap li > span { color: var(--muted-text); }
+.wallgame-recap b { text-align: center; }
+.wallgame-recap li.is-right b { color: var(--progress-green); }
+.wallgame-recap li.is-wrong b { color: var(--danger-red-text); }
