@@ -7615,7 +7615,7 @@ window.TORAHAXE_UI = {
     "goal_song": "Az Yashir!",
     "goal_torah": "Matan Torah!",
     "note_torah": "Thunder, lightning and the sound of the shofar: the mountain trembles. (Exodus 19:16-18)",
-    "note_tablets": "The Ten Words! Hashem gives Moshe the two Tablets of the Law. (Exodus 31:18)",
+    "note_tablets": "The Ten Words! Hashem gives Moshe the two Tablets of the Law. (Exodus 31:18)\nThe Tablets are square (Bava Batra 14a) and made of sapphire (Tanhuma), not rounded.",
     "answer": "We will do and we will listen!",
     "note_darkness": "Darkness! But the children of Israel had light.",
     "note_leave": "You leave Egypt with your matzot.",
