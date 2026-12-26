@@ -963,6 +963,16 @@ function sdTakePending() {
     return sdOffice(p.group);
 }
 
+// Le titre hébreu d'une lecture gardée ({ ids, title }) : celui de la ligne de rayon qui ouvre les mêmes sections, sinon celui de la section seule.
+// '' pour un assemblage qui n'a pas de ligne (les textes d'une fête réunis depuis son outil).
+function sdReadingHe(reading) {
+    const key = reading.ids.join();
+    const rows = sdAllRows().filter(r => r.ids.join() === key);
+    const row = rows.filter(r => r.title === reading.title)[0] || rows[0];
+    if (row) return row.he;
+    const only = reading.ids.length === 1 && sdFindSection(reading.ids[0]);
+    return only ? sdShortHe(only.section.he) : '';
+}
 // Depuis l'accueil : ouvre le siddour directement sur une prière (chacharit, minha, arvit), ou sur des sections.
 function openSiddurPrayer(groupId) {
     sdPending = { group: groupId };
