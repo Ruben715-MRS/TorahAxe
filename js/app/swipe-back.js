@@ -37,7 +37,9 @@
         var list = document.querySelectorAll('.reader-sheet, .modal-overlay, .torah-picker, .talmud-lookup, [role="dialog"]');
         for (var i = 0; i < list.length; i++) {
             var el = list[i];
-            if (el.hidden || el.classList.contains('hidden') || el.id === 'modal-settings') continue;
+            if (el.hidden || el.classList.contains('hidden')) continue;
+            // Les Réglages ne se bloquent pas eux-mêmes : ni leur fond, ni leur panneau (role="dialog", posé par a11y.js).
+            if (el.id === 'modal-settings' || el.matches('#modal-settings > .modal-content')) continue;
             if (el.getClientRects().length > 0) return true;
         }
         return false;
