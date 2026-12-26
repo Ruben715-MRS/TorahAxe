@@ -21484,7 +21484,7 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 /* Les paniers (js/app/basket-game.js) : la zone où l'aliment descend, puis les paniers en bas. */
 .basketgame-arena { position: relative; min-height: 240px; border: 2px solid var(--border-soft); border-radius: 16px; background: var(--surface); }
 .basketgame-food { position: absolute; left: 50%; width: 180px; margin-left: -90px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border: 2px solid #d4a017; border-radius: 16px; background: #fff; color: #001a4b; text-align: center; font-size: 17px; line-height: 1.2; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; z-index: 2; }
-.basketgame-icon { font-size: 44px; line-height: 1.15; }
+.basketgame-icon { width: 96px; height: 96px; pointer-events: none; }
 .basketgame-food.is-paused { opacity: .5; }
 .game-screen .basketgame-pause { position: absolute; top: 8px; right: 8px; width: 40px; min-height: 40px; margin: 0; padding: 0; }
 .basketgame-card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px; text-align: center; color: var(--text-dark); z-index: 3; }

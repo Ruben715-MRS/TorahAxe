@@ -42,18 +42,23 @@
     // Les aliments posés, par bénédiction (noms exacts des lignes du guide). Voir l'en-tête : cas courants et sans discussion seulement.
     var ASKED = {
         haets: ['Abricot', 'Amande', 'Cerise', 'Clémentine', 'Datte', 'Figue', 'Grenade', 'Mandarine', 'Mangue', 'Nashi', 'Noisette', 'Noix', 'Noix de cajou', 'Noix de coco',
-            'Noix de pécan', 'Olives mûres ou préparées', 'Orange', 'Pamplemousse', 'Pêche', 'Pistache', 'Poire', 'Pomme', 'Prune', 'Pruneau', 'Raisin sec'],
+            'Noix de pécan', 'Olives mûres ou préparées', 'Orange', 'Pamplemousse', 'Pêche', 'Pistache', 'Poire', 'Pomme', 'Prune', 'Pruneau', 'Raisin sec',
+            'Abricot sec', 'Brugnon', 'Châtaigne grillée', 'Coing', 'Kaki', 'Kumquat', 'Litchi', 'Marron', 'Mirabelle', 'Noix de macadamia', 'Noix du Brésil', 'Pomelo', 'Quetsche', 'Reine-claude'],
         haadama: ['Ananas', 'Artichaut', 'Asperge', 'Aubergine', 'Betterave', 'Brocolis', 'Cacahuète', 'Cantaloup', 'Carotte cuite', 'Céleri', 'Chips', 'Chou fleur', 'Chou rouge',
             'Concombre', 'Courgette', 'Epinard', 'Fenouil', 'Fraise', 'Frite', 'Haricot vert', 'Laitue', 'Lentille', 'Melon', 'Navet', 'Pastèque', 'Patate douce', 'Petit pois',
-            'Poireau', 'Pois chiche', 'Poivron rouge', 'Purée de pommes de terre', 'Radis', 'Tomate', 'Tomate cerise'],
+            'Poireau', 'Pois chiche', 'Poivron rouge', 'Purée de pommes de terre', 'Radis', 'Tomate', 'Tomate cerise',
+            'Chou de Bruxelles', 'Cornichon', 'Courge', 'Endive', 'Fève', 'Flageolet', 'Haricot blanc', 'Haricot rouge', 'Maïs en épi', 'Poivron jaune', 'Poivron vert', 'Céleri-rave', 'Chou frisé', 'Chou chinois', 'Roquette', 'Mâche', 'Cresson', 'Scarole', 'Panais', 'Salsifis', 'Topinambour'],
         chehakol: ['Agneau', 'Bière', 'Bœuf', 'Barbe à papa', 'Beurre', 'Canard', 'Caramel', 'Champignon', 'Dinde', 'Eau gazeuse', 'Fromage', 'Fromage blanc', 'Hareng', 'Lait',
             'Limonade', 'Marshmallow', 'Miel', 'Mousse au chocolat', 'Nougat', 'Poisson', 'Poulet', 'Rhum', 'Salami', 'Sardine', 'Saumon', 'Sorbet', 'Sucette', 'Sucre', 'Thé',
-            'Thon', 'Truite', 'Veau', 'Viande', 'Vodka', 'Whisky', 'Yaourt'],
+            'Thon', 'Truite', 'Veau', 'Viande', 'Vodka', 'Whisky', 'Yaourt',
+            'Chocolat chaud', 'Expresso', 'Cappuccino', 'Café glacé', 'Thé vert', 'Thé glacé', 'Lait chocolaté', 'Lait d\'amande', 'Lait d\'avoine', 'Lait de coco', 'Lait de soja', 'Lait frappé', 'Milk-shake', 'Citronnade', 'Cola', 'Soda gazeux', 'Cidre', 'Cognac', 'Brandy', 'Gin', 'Tequila', 'Liqueur', 'Sirop', 'Kéfir', 'Camembert', 'Emmental', 'Mozzarella', 'Parmesan', 'Cottage cheese', 'Crème fraîche', 'Crème chantilly', 'Flan', 'Crème caramel', 'Bonbons gélifiés', 'Anchois', 'Bar', 'Brochet', 'Carpe', 'Dorade', 'Sole', 'Tilapia', 'Maquereau', 'Saumon fumé', 'Steak', 'Escalope', 'Viande hachée', 'Saucisse', 'Merguez', 'Saucisson'],
         hamotsi: ['Bagel', 'Baguette', 'Pain à base d\'une des cinq céréales', 'Pain à l\'oignon', 'Pain complet', 'Pain de seigle', 'Pain italien',
-            'Sandwich au fromage', 'Sandwich aux œufs', 'Sandwich de poulet'],
+            'Sandwich au fromage', 'Sandwich aux œufs', 'Sandwich de poulet',
+            'Hamburger dans un pain', 'Kebab en pain pita', 'Sandwich de galantine', 'Sandwich de saucisson'],
         mezonot: ['Beignet aux fruits', 'Biscuit au gingembre', 'Cake', 'Couscous', 'Crêpe nature', 'Donut', 'Flocon d\'avoine', 'Gaufre', 'Gâteau', 'Gâteau au chocolat',
             'Gâteau au fromage', 'Gâteau au miel', 'Gâteau aux fruits', 'Lasagnes', 'Macaroni', 'Millefeuilles', 'Muffin', 'Nouille', 'Pancake', 'Pâtes', 'Ravioli cuit', 'Semoule',
-            'Spaghetti', 'Strudel aux pommes'],
+            'Spaghetti', 'Strudel aux pommes',
+            'Churros', 'Gâteau aux raisins secs', 'Crêpe au fromage', 'Tarte aux citrons meringuée'],
         haguafen: ['Champagne', 'Jus de raisin', 'Vin de raisin frais ou de raisin sec']
     };
 

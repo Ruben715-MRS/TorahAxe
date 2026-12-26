@@ -243,6 +243,130 @@
         'Vin de raisin frais ou de raisin sec': function () { return P('M32 16 H88 C90 50 80 68 60 68 C40 68 30 50 32 16Z', '#eef6fb') + F('M35 34 H85 C84 54 76 64 60 64 C44 64 36 54 35 34Z', '#8e1f3e') + L('M60 70 V100', K, 6) + E(60, 104, 26, 7, '#eef6fb') + shine(40, 22); }
     };
 
+    // --- Deuxième série de dessins.
+    function pair(color) { return C(42, 72, 28, color) + C(82, 68, 28, color) + L('M42 44 C46 24 58 16 70 14 M82 40 C80 26 74 18 70 14', '#4c7a34', 4) + leaf(70, 14) + shine(24, 56) + shine(64, 52); }
+    function beans(color, mark) { var b = function (x, y, a) { return E(x, y, 20, 13, color, a) + L('M' + (x - 8) + ' ' + y + ' q8 4 16 0', mark, 3); }; return b(36, 42, -30) + b(80, 40, 35) + b(58, 68, 10) + b(32, 90, 40) + b(86, 88, -25); }
+    function pepper(color) { return P('M60 36 C78 24 100 34 100 60 C100 86 88 108 74 104 C68 102 64 98 60 104 C56 98 52 102 46 104 C32 108 20 86 20 60 C20 34 42 24 60 36Z', color) + L('M60 34 C58 22 62 16 70 12', '#4c9a3f', 7) + shine(30, 46); }
+    function leaves(dark, light) { return P('M58 104 C20 96 12 60 22 30 C50 36 68 66 58 104Z', dark) + P('M62 104 C100 96 110 60 98 30 C70 36 54 66 62 104Z', dark) + P('M60 106 C36 76 40 36 60 10 C80 36 86 76 60 106Z', light) + L('M60 110 V36', '#eaf6d2', 3); }
+    function root(color, top) { return L('M54 38 C44 20 32 20 24 10 M60 36 V8 M66 38 C76 20 88 20 96 10', '#4c9a3f', 6) + P('M36 38 C48 30 72 30 84 38 C82 66 70 92 60 112 C50 92 38 66 36 38Z', color) + L('M46 54 l12 3 M74 68 l-12 3 M54 84 l9 2', top, 3); }
+    function mug(drink, foam) { return P('M84 52 H96 C110 52 110 86 82 90', 'none') + P('M26 40 H86 L82 100 C82 106 76 108 70 108 H42 C36 108 30 106 30 100Z', '#e9eef5') + E(56, 40, 30, 9, drink) + (foam || '') + L('M46 26 c-6 -8 6 -10 0 -18 M66 26 c-6 -8 6 -10 0 -18', '#9aa7b5', 4); }
+    function carton(band, mark) { return P('M34 38 L44 16 H76 L86 38Z', '#e9eef5') + R(34, 38, 52, 72, 4, '#fff') + R(34, 56, 52, 36, 0, band) + mark; }
+    function can(color, mark) { return R(34, 20, 52, 90, 12, color) + E(60, 22, 24, 6, '#c9cfd8') + mark + shine(40, 34); }
+    function jar(content, lid, mark) { return R(34, 16, 52, 16, 4, lid) + R(28, 30, 64, 78, 14, '#eef6fb') + F('M32 50 H88 V92 C88 100 82 104 74 104 H46 C38 104 32 100 32 92Z', content) + (mark || '') + shine(36, 40); }
+    function wheelCheese(rind, paste) { return E(60, 74, 46, 26, rind) + R(14, 50, 92, 24, 0, rind) + E(60, 50, 46, 26, paste) + P('M60 50 L104 42 C106 52 104 60 98 64Z', '#fff'); }
+    function brandy(liquid) { return P('M30 30 H90 C98 58 84 80 60 80 C36 80 22 58 30 30Z', '#eef6fb') + F('M31 52 H89 C86 68 76 76 60 76 C44 76 34 68 31 52Z', liquid) + L('M60 82 V100', K, 6) + E(60, 104, 26, 7, '#eef6fb') + shine(34, 36); }
+    function flat(body, fin) { return P('M10 66 C24 28 70 26 92 54 L110 42 V92 L92 78 C70 108 24 104 10 66Z', body) + L('M24 46 C44 34 68 36 82 50 M24 86 C44 98 68 96 82 82', fin, 3) + C(30, 58, 4, '#fff') + D([[30, 58], [52, 62], [68, 72], [62, 52]], 2.2, K); }
+
+    Object.assign(ART, {
+        // --- Haets.
+        'Abricot sec': function () { var a = function (x, y, t) { return E(x, y, 27, 22, '#e8821e', t) + L('M' + (x - 14) + ' ' + y + ' c8 -8 14 8 28 0', '#a9560c', 3); }; return a(42, 46, -18) + a(80, 62, 24) + a(48, 86, 8); },
+        'Brugnon': function () { return round('#e2503f') + L('M60 28 C44 48 46 86 60 104', '#a82a22', 3) + F('M80 46 C94 60 92 86 76 96 C86 78 88 62 80 46Z', '#f6b23c'); },
+        'Châtaigne grillée': function () { return P('M60 18 C78 34 104 46 102 70 C100 92 80 102 60 102 C40 102 20 92 18 70 C16 46 42 34 60 18Z', '#8a4a1e') + F('M24 80 C40 96 80 96 96 80 C86 100 34 100 24 80Z', '#e2c08a') + L('M44 56 L60 72 L78 52', '#f7d99a', 6); },
+        'Coing': function () { return P('M60 28 C84 20 102 40 96 62 C106 86 86 110 60 104 C34 110 14 86 24 62 C18 40 36 20 60 28Z', '#e9cf3a') + L('M60 28 V14', '#7a4a20', 6) + leaf(62, 20) + D([[42, 60], [70, 80], [78, 50]], 2, '#a98f1a') + shine(34, 44); },
+        'Kaki': function () { return E(60, 70, 44, 38, '#f2741b') + P('M60 36 L46 24 L60 18 L74 24Z', '#5aa84a') + P('M60 36 C46 30 32 34 28 46 C42 48 52 44 60 36 C68 44 78 48 92 46 C88 34 74 30 60 36Z', '#4c9a3f') + shine(28, 56); },
+        'Kumquat': function () { var k = function (x, y, t) { return E(x, y, 18, 26, '#f7941d', t) + shine(x - 12, y - 16); }; return L('M24 26 C50 10 80 16 100 30', '#4c7a34', 4) + leaf(52, 20) + k(36, 62, 22) + k(84, 66, -20) + k(60, 80, 4); },
+        'Litchi': function () { var l = function (x, y) { return C(x, y, 24, '#d8435a') + D([[x - 10, y - 8], [x + 6, y - 12], [x + 12, y + 2], [x - 2, y + 2], [x - 12, y + 10], [x + 4, y + 14]], 2.8, '#f28a98'); }; return L('M40 40 C50 20 66 16 76 14 M84 36 L76 14', '#7a4a20', 4) + leaf(76, 16) + l(40, 62) + l(82, 58) + l(62, 90); },
+        'Marron': function () { return P('M60 26 C84 30 106 50 100 74 C94 98 76 104 60 104 C44 104 26 98 20 74 C14 50 36 30 60 26Z', '#6e2f16') + E(60, 92, 26, 9, '#e2c08a') + L('M60 26 l4 -10', K, 4) + shine(32, 46); },
+        'Mirabelle': function () { return pair('#f2c31d'); },
+        'Noix de macadamia': function () { return C(44, 56, 30, '#8a5a2b') + P('M70 62 a26 26 0 1 0 0.1 0Z', '#f4e2b8') + C(70, 88, 12, '#fbeecb') + shine(28, 40); },
+        'Noix du Brésil': function () { return P('M26 24 C62 18 100 56 98 100 C62 108 30 82 26 24Z', '#7a5034') + L('M34 34 C58 52 76 72 90 94', '#b9906a', 4) + D([[52, 68], [62, 84], [66, 54], [78, 72]], 2, '#4a2e1c'); },
+        'Pomelo': function () { return C(60, 66, 46, '#c9dc5a') + L('M60 20 v-8', '#4c7a34', 5) + leaf(62, 16) + D([[40, 54], [56, 84], [78, 66], [70, 42], [46, 92], [86, 86], [34, 74]], 1.8, '#8a9c2a') + shine(30, 40); },
+        'Quetsche': function () { var q = function (x, y, t) { return E(x, y, 23, 32, '#4a3a7a', t) + L('M' + x + ' ' + (y - 30) + ' c-10 18 -10 40 0 58', '#2c2150', 3) + shine(x - 14, y - 20); }; return leaf(52, 22) + q(40, 68, 22) + q(82, 68, -18); },
+        'Reine-claude': function () { return pair('#a8c845'); },
+
+        // --- Haadama.
+        'Chou de Bruxelles': function () { var c = function (x, y) { return C(x, y, 23, '#7fb043') + L('M' + x + ' ' + (y + 20) + ' C' + (x - 18) + ' ' + (y + 6) + ' ' + (x - 12) + ' ' + (y - 16) + ' ' + x + ' ' + (y - 18) + ' C' + (x + 12) + ' ' + (y - 16) + ' ' + (x + 18) + ' ' + (y + 6) + ' ' + x + ' ' + (y + 20), '#cfe89a', 3); }; return c(38, 46) + c(84, 52) + c(56, 88); },
+        'Cornichon': function () { var c = function (x, y, t) { return R(x, y, 26, 82, 13, '#6f9a2e', t) + D([[x + 8, y + 18], [x + 17, y + 34], [x + 9, y + 50], [x + 18, y + 64]], 2.6, '#b8d568'); }; return c(28, 20, -22) + c(68, 22, 20); },
+        'Courge': function () { return E(60, 72, 48, 34, '#f28a1e') + L('M60 40 C46 56 46 90 60 104 M60 40 C74 56 74 90 60 104 M32 50 C20 68 22 84 34 96 M88 50 C100 68 98 84 86 96', '#c4620c', 3.5) + L('M60 40 C58 28 64 22 74 18', '#4c7a34', 9); },
+        'Endive': function () { return P('M60 8 C88 36 92 84 74 108 H46 C28 84 32 36 60 8Z', '#fbf5d8') + F('M60 8 C70 18 76 30 79 42 C72 30 66 28 60 40 C54 28 48 30 41 42 C44 30 50 18 60 8Z', '#cbe05a') + L('M46 108 C44 80 48 58 60 40 C72 58 76 80 74 108', '#c9c48a', 3); },
+        'Fève': function () { return P('M14 92 C20 60 62 18 106 14 C108 52 70 102 24 106Z', '#6fae43') + E(40, 82, 15, 12, '#c6e08a', -40) + E(63, 60, 15, 12, '#c6e08a', -45) + E(86, 36, 15, 12, '#c6e08a', -50); },
+        'Flageolet': function () { return beans('#cbe3a0', '#8fae5a'); },
+        'Haricot blanc': function () { return beans('#fbf5e4', '#c9b98a'); },
+        'Haricot rouge': function () { return beans('#9c2f2a', '#e59a8a'); },
+        'Maïs en épi': function () { return E(60, 56, 22, 48, '#f7cc3a') + L('M60 10 V100 M48 20 V90 M72 20 V90 M40 32 H80 M38 46 H82 M38 60 H82 M40 74 H80', '#c99a12', 2.5) + P('M60 112 C30 104 24 70 32 46 C44 66 54 82 60 112Z', '#6fae43') + P('M60 112 C90 104 96 70 88 46 C76 66 66 82 60 112Z', '#6fae43'); },
+        'Poivron jaune': function () { return pepper('#f7c81e'); },
+        'Poivron vert': function () { return pepper('#4c9a3f'); },
+        'Céleri-rave': function () { return L('M50 40 L40 10 M60 38 V8 M70 40 L82 12', '#8fbb4d', 9) + P('M60 34 C90 32 102 54 98 74 C94 94 78 100 60 100 C42 100 24 94 22 74 C18 52 34 36 60 34Z', '#d9c99a') + L('M36 96 l-8 12 M52 100 l-2 12 M72 100 l4 12 M88 92 l8 10', '#a8915a', 4) + D([[42, 56], [70, 66], [54, 82], [82, 54]], 3, '#b7a268'); },
+        'Chou frisé': function () { return R(52, 76, 16, 36, 6, '#a8c96a') + P('M60 88 C40 92 24 80 28 68 C12 64 12 44 28 42 C22 26 42 14 52 26 C56 8 80 10 80 28 C98 20 112 40 96 52 C112 62 100 82 86 76 C86 90 70 94 60 88Z', '#2f7a44') + L('M60 100 V34 M60 72 L36 50 M60 62 L84 40 M60 82 L84 66', '#bfe0a8', 3.5); },
+        'Chou chinois': function () { return P('M42 108 C24 76 24 40 40 16 C48 28 56 20 60 10 C66 22 74 28 82 18 C96 44 94 80 78 108Z', '#b9dc6a') + P('M48 108 C40 82 44 56 60 36 C76 56 80 82 72 108Z', '#fbf8e6') + L('M60 100 V50 M54 100 C52 84 48 72 42 62 M66 100 C68 84 72 72 78 62', '#c9c99a', 3); },
+        'Roquette': function () { var f = function (x, t) { return '<g transform="rotate(' + t + ' 60 108)">' + P('M' + x + ' 108 L' + (x - 4) + ' 78 L' + (x - 18) + ' 72 L' + (x - 5) + ' 62 L' + (x - 16) + ' 46 L' + (x - 4) + ' 42 L' + x + ' 14 L' + (x + 6) + ' 42 L' + (x + 17) + ' 48 L' + (x + 6) + ' 62 L' + (x + 16) + ' 74 L' + (x + 4) + ' 78Z', '#4c9a3f') + '</g>'; }; return f(60, -32) + f(60, 32) + f(60, 0); },
+        'Mâche': function () { var f = function (t) { return '<g transform="rotate(' + t + ' 60 70)">' + P('M60 70 C40 56 40 22 60 16 C80 22 80 56 60 70Z', '#5aa84a') + L('M60 66 V32', '#cde8a8', 3) + '</g>'; }; return f(0) + f(72) + f(144) + f(216) + f(288) + C(60, 70, 8, '#cde8a8'); },
+        'Cresson': function () { var f = function (x, y) { return C(x, y, 13, '#3f8f3f'); }; return L('M58 112 C56 80 48 60 34 44 M60 112 V30 M62 112 C66 82 76 62 90 50', '#8fbb4d', 5) + f(32, 40) + f(20, 62) + f(48, 58) + f(60, 24) + f(44, 28) + f(76, 34) + f(90, 48) + f(100, 70) + f(74, 64); },
+        'Scarole': function () { return leaves('#8fc24a', '#c9e47a') + L('M60 70 L44 52 M60 82 L80 60', '#eaf6d2', 3); },
+        'Panais': function () { return root('#f2e3b4', '#c9b06a'); },
+        'Salsifis': function () { var s = function (x, t) { return R(x, 30, 16, 82, 8, '#6e4a2a', t) + L('M' + (x + 4) + ' 56 l8 3 M' + (x + 3) + ' 80 l9 3', '#b9906a', 3); }; return leaf(40, 22) + leaf(68, 22) + s(30, -10) + s(74, 10) + s(52, 0); },
+        'Topinambour': function () { return P('M28 62 C18 44 36 30 50 38 C52 20 76 18 78 38 C96 30 108 52 94 64 C106 82 88 100 72 90 C64 108 38 104 40 86 C22 90 14 70 28 62Z', '#d9a06a') + L('M46 52 q8 6 16 2 M62 76 q8 6 16 0', '#9c6a3a', 3) + D([[40, 68], [72, 50], [86, 74]], 2.6, '#9c6a3a'); },
+
+        // --- Chéhakol : les boissons.
+        'Chocolat chaud': function () { return mug('#7a4326', R(46, 36, 12, 10, 3, '#fff', 12) + R(62, 37, 11, 9, 3, '#fbbcd8', -10)); },
+        'Expresso': function () { return L('M50 46 c-6 -8 6 -10 0 -18 M66 46 c-6 -8 6 -10 0 -18', '#9aa7b5', 4) + P('M76 66 H86 C96 66 96 84 72 86', 'none') + P('M38 58 H80 C80 88 72 96 59 96 C46 96 38 88 38 58Z', '#fff') + E(59, 58, 21, 6, '#4a2412') + E(60, 102, 40, 7, '#e9eef5'); },
+        'Cappuccino': function () { return mug('#f4e2c4', P('M48 40 C52 34 58 36 60 40 C62 36 68 34 72 40 C68 46 62 46 60 48 C58 46 52 46 48 40Z', '#b9783a')); },
+        'Café glacé': function () { return L('M72 40 L90 8', '#3f8a3a', 6) + glass('#a96a3a', F('M38 44 H82 L81 56 H39Z', '#f4e2c4') + R(46, 62, 17, 17, 3, '#e8d0b0', 14) + R(62, 76, 15, 15, 3, '#e8d0b0', -12)); },
+        'Thé vert': function () { return L('M48 40 c-7 -9 7 -11 0 -22 M70 40 c-7 -9 7 -11 0 -22', '#9aa7b5', 4) + P('M26 54 H94 C92 90 78 102 60 102 C42 102 28 90 26 54Z', '#5f9a7a') + E(60, 54, 34, 9, '#b9d65a') + leaf(48, 56); },
+        'Thé glacé': function () { return L('M70 46 L88 8', '#1f6f9a', 6) + glass('#d9822b', C(82, 30, 15, '#f7d22e') + leaf(34, 24) + R(46, 56, 18, 18, 3, '#f4c890', 14) + R(58, 76, 16, 16, 3, '#f4c890', -12)); },
+        'Lait chocolaté': function () { return carton('#8a4b2a', C(60, 74, 12, '#f4d9b0') + D([[56, 71], [64, 77]], 2.5, '#8a4b2a')); },
+        'Lait d\'amande': function () { return carton('#c98a4b', P('M60 60 C74 68 74 84 60 90 C46 84 46 68 60 60Z', '#f4d9b0')); },
+        'Lait d\'avoine': function () { return carton('#d9b36a', L('M60 90 V62', '#6e4a1a', 3) + E(52, 68, 4, 8, '#fbe9b8', -35) + E(68, 68, 4, 8, '#fbe9b8', 35) + E(52, 82, 4, 8, '#fbe9b8', -35) + E(68, 82, 4, 8, '#fbe9b8', 35)); },
+        'Lait de coco': function () { return carton('#2f8a66', C(60, 74, 14, '#7a4a25') + C(60, 74, 8, '#fff8ee')); },
+        'Lait de soja': function () { return carton('#7fa84c', C(48, 74, 8, '#f4e2a8') + C(62, 68, 8, '#f4e2a8') + C(70, 82, 8, '#f4e2a8')); },
+        'Lait frappé': function () { return L('M66 40 L84 6', '#d8343c', 7) + glass('#f9b8cc', E(60, 30, 30, 10, '#fff') + E(60, 22, 18, 9, '#fff')); },
+        'Milk-shake': function () { return L('M68 34 L90 6', '#4f86c6', 7) + P('M34 46 H86 L76 108 H44Z', '#c99a6a') + P('M32 46 C28 30 44 26 50 32 C52 16 74 16 74 32 C86 28 96 40 88 46Z', '#fff') + C(62, 18, 7, '#d8343c'); },
+        'Citronnade': function () { return glass('#f4f08a', C(84, 28, 16, '#f7e23a') + L('M84 16 V40 M72 28 H96', '#fffbd0', 3) + D([[52, 62], [68, 78], [58, 90]], 4, '#fff') + leaf(40, 46)); },
+        'Cola': function () { return can('#c4222c', L('M40 74 C52 58 68 90 80 68', '#fff', 7)); },
+        'Soda gazeux': function () { return can('#2f9a52', D([[52, 58], [66, 72], [54, 88], [70, 50]], 5, '#fff')); },
+        'Cidre': function () { return bottle('#c98a1e', '#c9cfd8', '#e9f4d8', C(60, 80, 8, '#d8343c') + leaf(60, 72)); },
+        'Cognac': function () { return brandy('#b8651a'); },
+        'Brandy': function () { return brandy('#9c3f1c'); },
+        'Gin': function () { return bottle('#bfe6d8', '#2f6b3f', '#2f6b3f', D([[54, 76], [66, 80], [60, 70]], 4, '#cfe0ff')); },
+        'Tequila': function () { return bottle('#f4e6a0', '#8a5424', '#fff6e8', P('M60 90 C52 80 52 74 48 68 C56 72 58 74 60 68 C62 74 64 72 72 68 C68 74 68 80 60 90Z', '#4c9a3f')) ; },
+        'Liqueur': function () { return bottle('#b0305a', '#e2b83c', '#fbe0ea', E(60, 79, 8, 10, '#b0305a')); },
+        'Sirop': function () { return bottle('#d8343c', '#fff', '#fff6e8', C(54, 80, 6, '#d8343c') + C(66, 80, 6, '#d8343c') + L('M54 74 L60 68 L66 74', '#4c7a34', 3)); },
+        'Kéfir': function () { return jar('#fbf8ee', '#4f86c6', D([[50, 66], [66, 76], [56, 88], [74, 62]], 3, '#dfe6ee')); },
+
+        // --- Chéhakol : laitages et desserts.
+        'Camembert': function () { return wheelCheese('#f4ecd8', '#fdf8e8'); },
+        'Emmental': function () { return P('M14 50 L94 26 L108 46 V92 L14 92Z', '#f7d24a') + L('M14 50 L108 46', '#c99a12', 3) + C(36, 68, 10, '#d9a81a') + C(66, 80, 8, '#d9a81a') + C(86, 62, 9, '#d9a81a') + C(58, 44, 5, '#d9a81a'); },
+        'Mozzarella': function () { return plate(C(46, 62, 27, '#fffdf6') + C(82, 70, 21, '#fffdf6') + leaf(52, 36) + shine(28, 46)); },
+        'Parmesan': function () { return P('M12 80 L78 26 L108 58 L104 92 L12 96Z', '#f2d886') + P('M12 80 L78 26 L108 58 L42 82Z', '#fbeaac') + L('M12 96 L12 80 M42 82 L42 95', '#a9761c', 4) + D([[52, 62], [76, 50], [66, 66], [86, 60]], 2.4, '#c9a54a'); },
+        'Cottage cheese': function () { var g = function (x, y) { return C(x, y, 10, '#fff'); }; return bowl(g(38, 62) + g(54, 54) + g(70, 58) + g(84, 64) + g(46, 70) + g(62, 68) + g(76, 72) + g(62, 44), '#d9a21c'); },
+        'Crème fraîche': function () { return jar('#fdf6e0', '#d8343c', L('M46 70 c10 -12 24 2 14 8 c-8 4 -10 -8 2 -8 c12 0 14 10 14 10', '#e2cf9a', 3.5)); },
+        'Crème chantilly': function () { return bowl(P('M28 68 C22 52 40 50 40 50 C30 36 52 34 54 36 C48 22 66 20 62 8 C78 18 78 30 72 36 C86 32 94 46 80 50 C96 50 100 64 92 68Z', '#fff'), '#b0305a') + C(62, 10, 7, '#d8343c'); },
+        'Flan': function () { return plate(P('M32 46 H88 L100 86 C80 96 40 96 20 86Z', '#fbe08a') + P('M32 46 C40 34 80 34 88 46 C90 58 82 50 76 60 C70 66 68 50 60 52 C52 62 48 50 42 50 C36 58 30 54 32 46Z', '#a9601c')); },
+        'Crème caramel': function () { return P('M24 52 H96 L88 100 C76 108 44 108 32 100Z', '#fdf3e2') + E(60, 52, 36, 10, '#f7d06a') + P('M36 50 C46 42 74 42 84 50 C76 58 70 54 62 58 C52 60 42 58 36 50Z', '#a9601c') + L('M36 74 C44 92 50 96 60 98', '#fff', 5); },
+        'Bonbons gélifiés': function () { var b = function (x, y, c) { return P('M' + (x - 18) + ' ' + (y + 16) + ' C' + (x - 20) + ' ' + (y - 24) + ' ' + (x + 20) + ' ' + (y - 24) + ' ' + (x + 18) + ' ' + (y + 16) + 'Z', c) + D([[x - 6, y - 4], [x + 7, y + 4], [x - 2, y + 9]], 1.8, '#fff'); }; return b(36, 48, '#e0336a') + b(84, 50, '#4c9a3f') + b(60, 88, '#f7941d'); },
+
+        // --- Chéhakol : poissons.
+        'Anchois': function () { var a = function (y, x) { return P('M' + x + ' ' + y + ' C' + (x + 18) + ' ' + (y - 14) + ' ' + (x + 56) + ' ' + (y - 8) + ' ' + (x + 70) + ' ' + y + ' L' + (x + 86) + ' ' + (y - 10) + ' V' + (y + 10) + ' L' + (x + 70) + ' ' + y + ' C' + (x + 56) + ' ' + (y + 8) + ' ' + (x + 18) + ' ' + (y + 14) + ' ' + x + ' ' + y + 'Z', '#7f93a8') + D([[x + 14, y - 2]], 2.4, K); }; return a(32, 14) + a(62, 22) + a(92, 12); },
+        'Bar': function () { return fish('#9aa9b8', '#eef2f6', L('M50 52 L92 58', '#5f6f80', 3)); },
+        'Brochet': function () { return P('M6 66 C20 56 34 48 70 46 C84 46 92 54 96 58 L112 46 V86 L96 74 C84 86 60 90 34 82 L8 74 L26 70Z', '#6f8a3a') + D([[48, 58], [62, 64], [76, 60], [56, 74], [72, 76], [86, 66]], 3.2, '#d9e48a') + C(32, 62, 4, '#fff') + D([[32, 62]], 2, K); },
+        'Carpe': function () { return fish('#c9802a', '#f7dc9a', L('M58 48 q8 6 0 12 M70 52 q8 6 0 12 M64 66 q8 6 0 12 M80 58 q6 5 0 10', '#8a5210', 2.5) + L('M16 64 q-4 8 2 12', K, 3)); },
+        'Dorade': function () { return flat('#c9d4de', '#e2b83c') + L('M38 40 q10 -6 22 -2', '#e2b83c', 5); },
+        'Sole': function () { return flat('#b9905a', '#f2dcb0'); },
+        'Tilapia': function () { return flat('#8a8f9a', '#e8a0a0') + L('M50 40 V88 M66 40 V88', '#5f646f', 3); },
+        'Maquereau': function () { return fish('#3f7f9a', '#e4eef4', L('M46 44 q4 8 0 14 M58 42 q4 9 0 16 M70 44 q4 9 0 16 M82 52 q3 6 0 10', '#123a4a', 4)); },
+        'Saumon fumé': function () { var t = function (y) { return P('M14 ' + y + ' C36 ' + (y - 20) + ' 80 ' + (y - 18) + ' 106 ' + (y - 2) + ' C84 ' + (y + 14) + ' 38 ' + (y + 16) + ' 14 ' + y + 'Z', '#f27a4a') + L('M36 ' + (y - 8) + ' l8 12 M56 ' + (y - 10) + ' l8 14 M78 ' + (y - 9) + ' l8 12', '#fdd5c2', 3.5); }; return plate(t(38) + t(58) + t(76)); },
+
+        // --- Chéhakol : viandes.
+        'Steak': steak,
+        'Escalope': function () { return plate(P('M20 68 C18 46 44 36 62 42 C86 36 108 56 96 72 C86 90 52 80 38 86 C24 88 20 80 20 68Z', '#d99a4a') + L('M38 56 l14 14 M58 50 l18 18 M80 54 l8 10', '#9c5f1e', 4)) + leaf(80, 40); },
+        'Viande hachée': function () { return plate(P('M20 80 C18 56 38 40 60 40 C82 40 102 56 100 80 C78 94 42 94 20 80Z', '#c4404a')) + L('M32 66 q10 -8 16 2 t16 0 t16 2 M40 78 q10 -8 16 2 t16 0 M46 52 q10 -6 16 2 t14 0', '#f2a9a4', 4); },
+        'Saucisse': function () { var s = function (x, y) { return R(x, y, 92, 24, 12, '#c96a3a', -18) + L('M' + (x + 24) + ' ' + (y + 6) + ' l6 10 M' + (x + 46) + ' ' + (y + 1) + ' l6 10 M' + (x + 68) + ' ' + (y - 5) + ' l6 10', '#8a3a14', 3.5); }; return s(10, 38) + s(18, 74); },
+        'Merguez': function () { var m = function (y) { var d = 'M16 ' + (y + 22) + ' C36 ' + (y - 2) + ' 66 ' + (y + 26) + ' 104 ' + (y - 6); return L(d, K, 20) + L(d, '#b8321e', 13); }; return m(26) + m(56) + m(84); },
+        'Saucisson': function () { return R(12, 30, 82, 34, 17, '#b9785a', -18) + L('M10 58 l-6 8', '#e2c08a', 4) + C(78, 84, 25, '#9c2f3a') + D([[70, 76], [86, 80], [74, 94], [88, 94], [80, 68]], 3.4, '#f6ddd2'); },
+
+        // --- Hamotsi.
+        'Hamburger dans un pain': function () { return P('M16 54 C18 14 102 14 104 54Z', '#d99441') + D([[40, 34], [60, 28], [80, 36], [52, 44], [72, 46]], 2.6, '#fff3d0') + P('M14 62 C24 54 34 68 46 60 C58 68 70 54 82 62 C92 56 102 60 106 64 L104 70 H16Z', '#5aa84a') + R(16, 68, 88, 17, 8, '#6e3a22') + P('M18 88 H102 C102 110 18 110 18 88Z', '#d99441'); },
+        'Kebab en pain pita': function () { return P('M22 44 C34 12 86 12 98 44Z', '#a8472e') + C(42, 36, 9, '#e8392f') + leaf(54, 28) + C(80, 38, 9, '#5aa84a') + P('M12 44 H108 C104 88 86 108 60 108 C34 108 16 88 12 44Z', '#eec274') + D([[36, 66], [70, 80], [84, 62], [52, 92]], 3, '#c9913a'); },
+        'Sandwich de galantine': function () { return sandwich(P('M16 80 C34 72 50 90 68 80 C84 72 96 82 106 86 L104 90 H16Z', '#e8959a') + D([[36, 83], [62, 84], [86, 84]], 2.5, '#7d8f35')); },
+        'Sandwich de saucisson': function () { var s = function (x) { return E(x, 82, 15, 9, '#9c2f3a') + D([[x - 5, 80], [x + 5, 84]], 2.2, '#f6ddd2'); }; return sandwich(s(34) + s(62) + s(90)); },
+
+        // --- Mezonot.
+        'Churros': function () { var c = function (x, t) { return R(x, 14, 18, 78, 9, '#d98e36', t) + L('M' + (x + 6) + ' 24 V80 M' + (x + 12) + ' 24 V80', '#f4c26a', 2.5) + D([[x + 5, 36], [x + 13, 52], [x + 6, 68]], 2, '#fff'); }; return c(28, -18) + c(74, 18) + c(51, 0) + P('M30 76 H90 L82 110 H38Z', '#4f86c6'); },
+        'Gâteau aux raisins secs': function () { return slice('#f8d583', '#fdf0d0', D([[34, 82], [52, 86], [70, 81], [90, 85], [44, 63], [80, 62], [60, 62]], 5, '#6e2f22')); },
+        'Crêpe au fromage': function () { return plate(P('M14 80 L60 24 C92 32 106 58 100 80 C76 92 40 92 14 80Z', '#f4c96a') + P('M22 80 C36 68 58 74 66 70 C78 66 90 72 96 80 C74 88 42 88 22 80Z', '#fbe58a') + L('M60 40 C64 54 76 60 90 62', '#c98a2b', 3)); },
+        'Tarte aux citrons meringuée': function () { return P('M12 66 H108 L96 100 H24Z', '#d99441') + F('M16 68 H104 L102 76 H18Z', '#f7dd3a') + P('M14 66 C10 48 30 50 32 44 C32 28 50 36 52 30 C58 14 70 30 70 34 C82 22 92 40 90 46 C106 44 112 58 106 66Z', '#fff8e8') + L('M34 56 q6 -8 14 -4 M62 46 q8 -6 14 2 M84 58 q6 -4 12 0', '#d9a24a', 4); }
+    });
+
     function has(name) { return Object.prototype.hasOwnProperty.call(ART, name); }
 
     // Le dessin SVG d'un aliment (nom exact du guide), ou '' s'il n'y en a pas.

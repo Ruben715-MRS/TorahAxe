@@ -2,7 +2,7 @@
 // === « LES PANIERS » : LE JEU DE TRI DES BÉNÉDICTIONS (onglet « Jouer ») ===
 // =========================================================================
 // Les règles sont dans js/basketGameCore.js (pur, testé). Ici : l'aliment qui descend, les paniers (on touche un panier, ou on fait glisser l'aliment
-// dessus), la pause, la règle montrée après une erreur et la fin de partie (QuizUI.finish). Aucune image : les dessins sont des émojis du téléphone.
+// dessus), la pause, la règle montrée après une erreur et la fin de partie (QuizUI.finish). Aucune image : les dessins sont ceux de js/basketGameArt.js.
 
 let basketgame = null;
 let basketgameReturn = 'screen-main';
@@ -14,17 +14,6 @@ let basketgameDragging = false;
 let basketgameWired = false;
 
 const BASKETGAME_PREFS_KEY = 'torahaxe_basketgame_prefs_v1';
-
-// Un dessin pour les aliments que les émojis montrent sans ambiguïté (clé : le nom du guide). Les autres n'ont que leur nom.
-const BASKETGAME_ICONS = {
-    'Pomme': '🍎', 'Poire': '🍐', 'Orange': '🍊', 'Mandarine': '🍊', 'Clémentine': '🍊', 'Pêche': '🍑', 'Cerise': '🍒', 'Mangue': '🥭', 'Noix de coco': '🥥',
-    'Olives mûres ou préparées': '🫒', 'Ananas': '🍍', 'Aubergine': '🍆', 'Brocolis': '🥦', 'Cacahuète': '🥜', 'Cantaloup': '🍈', 'Melon': '🍈', 'Carotte cuite': '🥕',
-    'Concombre': '🥒', 'Courgette': '🥒', 'Fraise': '🍓', 'Frite': '🍟', 'Laitue': '🥬', 'Pastèque': '🍉', 'Patate douce': '🍠', 'Poivron rouge': '🫑', 'Tomate': '🍅',
-    'Tomate cerise': '🍅', 'Bière': '🍺', 'Beurre': '🧈', 'Champignon': '🍄', 'Eau gazeuse': '🥤', 'Fromage': '🧀', 'Lait': '🥛', 'Miel': '🍯', 'Poisson': '🐟',
-    'Saumon': '🐟', 'Poulet': '🍗', 'Viande': '🥩', 'Sorbet': '🍧', 'Sucette': '🍭', 'Thé': '🍵', 'Bagel': '🥯', 'Baguette': '🥖', 'Pain à base d\'une des cinq céréales': '🍞',
-    'Sandwich au fromage': '🥪', 'Sandwich aux œufs': '🥪', 'Sandwich de poulet': '🥪', 'Cake': '🍰', 'Donut': '🍩', 'Gaufre': '🧇', 'Gâteau': '🍰', 'Muffin': '🧁',
-    'Pancake': '🥞', 'Pâtes': '🍝', 'Spaghetti': '🍝', 'Champagne': '🍾', 'Agneau': '🥩', 'Veau': '🥩', 'Bœuf': '🥩', 'Canard': '🍗', 'Dinde': '🍗', 'Nouille': '🍜', 'Noisette': '🌰', 'Hareng': '🐟', 'Sardine': '🐟', 'Thon': '🐟', 'Truite': '🐟', 'Jus de raisin': '🍇', 'Vin de raisin frais ou de raisin sec': '🍷'
-};
 
 function openBasketGame(fromScreen) {
     basketgameReturn = fromScreen || 'screen-main';
@@ -102,7 +91,11 @@ function basketgameNext() {
     const chip = document.getElementById('basketgame-food');
     chip.classList.remove('hidden');
     chip.style.transform = '';
-    document.getElementById('basketgame-icon').textContent = BASKETGAME_ICONS[food.name] || '';
+    // Une image tirée du dessin écrit dans le code (js/basketGameArt.js).
+    const icon = document.getElementById('basketgame-icon');
+    const svg = BasketGameArt.svg(food.name);
+    icon.classList.toggle('hidden', !svg);
+    if (svg) icon.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     document.getElementById('basketgame-name').textContent = food.shown;
     basketgameStatus();
     basketgamePlace();
