@@ -225,6 +225,15 @@ function homeCountdownSettingsRender(body) {
             homeRefresh();
         }
     }));
+    list.appendChild(uiSwitchRow({
+        title: tx('Liste «\u00A0Avant Chabbat\u00A0»'),
+        sub: tx('Les préparatifs à cocher, le vendredi'),
+        checked: shabbatPrepShown,
+        onChange: on => {
+            shabbatPrepSetShown(on);
+            homeRefresh();
+        }
+    }));
     group.appendChild(list);
     body.appendChild(group);
 }

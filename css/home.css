@@ -1292,6 +1292,31 @@ div.home-card:active { background: var(--surface); }
 @media (min-width: 700px) { .home-games.is-single .home-game { grid-template-columns: minmax(0, 1fr) 240px; grid-template-areas: "he ex" "text ex"; grid-template-rows: auto 1fr; } }
 .home-ex.is-word .home-ex-q { text-align: center; }
 
+/* « Avant Chabbat » (js/app/shabbat-prep.js) : une ligne fine sous la carte du vendredi ; dépliée, les préparatifs à cocher. */
+.shabbat-prep { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 0 12px; flex-shrink: 0; }
+.shabbat-prep-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; width: 100%; min-height: 44px; padding: 8px 0 7px; text-align: start; }
+.shabbat-prep-title { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
+.shabbat-prep-count { font-size: 13px; font-weight: 700; color: var(--muted-text); font-variant-numeric: tabular-nums; }
+.shabbat-prep-arrow { color: var(--muted-text); font-size: 20px; line-height: 1; transition: transform .15s; }
+.shabbat-prep-head[aria-expanded="true"] .shabbat-prep-arrow { transform: rotate(90deg); }
+.shabbat-prep-bar { flex-basis: 100%; height: 3px; margin-top: 5px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.shabbat-prep-bar i { display: block; height: 100%; background: var(--primary-blue); }
+:root[data-theme="dark"] .shabbat-prep-bar i { background: var(--text-dark); }
+.shabbat-prep-section { margin: 10px 0 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted-text); }
+.shabbat-prep-list { list-style: none; margin: 0; padding: 0; }
+.shabbat-prep-list li { display: flex; align-items: center; gap: 8px; }
+.shabbat-prep-item { display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; min-height: 40px; padding: 4px 0; text-align: start; font-size: 14.5px; }
+.shabbat-prep-box, .shabbat-prep-remove { display: grid; place-items: center; width: 22px; height: 22px; flex: none; border: 1.5px solid var(--muted-text); border-radius: 7px; font-size: 13px; font-weight: 700; }
+.shabbat-prep-remove { border-radius: 50%; font-size: 11px; }
+.shabbat-prep-item.is-done .shabbat-prep-box { background: var(--primary-blue); border-color: var(--primary-blue); color: #fff; }
+.shabbat-prep-item.is-done .shabbat-prep-label { color: var(--muted-text); text-decoration: line-through; }
+.shabbat-prep-link { min-height: 40px; padding: 4px 0; font-size: 13.5px; font-weight: 700; color: var(--primary-blue); white-space: nowrap; }
+:root[data-theme="dark"] .shabbat-prep-link { color: var(--text-dark); }
+.shabbat-prep-add { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.shabbat-prep-input { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 10px; background: transparent; color: inherit; font-size: 16px; }
+.shabbat-prep-foot { display: flex; flex-wrap: wrap; gap: 0 16px; border-top: 1px solid var(--border); margin-top: 8px; }
+.shabbat-prep-edit { margin-inline-start: auto; }
+
 /* Android : les dessins vectoriels (SVG) des cartes d'Explorer (et de Jouer) laissaient des « tuiles fantômes » au défilement : titre absent, boutons ronds
    recopiés au milieu de la page, cartes en double ou superposées. Mesuré sur l'émulateur Android (décembre 2026) : le défaut disparaît dès que ces SVG
    sont masqués, et aussi quand chacun a sa propre couche de rendu (will-change) ; retirer les flous d'arrière-plan ou les ombres n'y

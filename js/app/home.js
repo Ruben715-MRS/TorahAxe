@@ -317,6 +317,7 @@ function homeRender(keepScroll) {
     const pane = document.getElementById('home-pane');
     const content = document.getElementById('home-content');
     if (!pane || !content) return;
+    if (keepScroll && homeTab === 'today' && shabbatPrepTyping()) return;
     const top = keepScroll ? (pane.scrollTop || homeScroll[homeTab] || 0) : 0;
     toolClear(content);
     content.classList.toggle('is-today', homeTab === 'today');
@@ -1296,6 +1297,13 @@ function homeHolyEve(content, day, service) {
     card.appendChild(arrow);
     if (light.shabbat && service.occasions && service.occasions.indexOf('hanouka') >= 0) card.appendChild(hEl('em', '', t('welcome.hanouka_friday')));
     content.appendChild(card);
+    // Sous la carte d'un Chabbat : les préparatifs à cocher, jusqu'à l'allumage.
+    if (light.shabbat) {
+        const par = homeParashaName(day);
+        const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
+        const prep = shabbatPrepCard({ week: day.fixed + 1, readParasha: par && !light.feast ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null });
+        if (prep) content.appendChild(prep);
+    }
     return period;
 }
 
