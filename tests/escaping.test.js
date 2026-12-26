@@ -24,6 +24,7 @@ const RELUES = {
     'js/app/shortcuts.js': ["paths"],
     'js/app/siddur.js': ["x.host", "people", "x.hail", "x.nekh", "x.lif", "x.sas", "x.bosh", "SD_BOW_SVG"],
     'js/app/transmission.js': ["(shown ? AXES_EYE_OPEN_SVG : AXES_EYE_CLOSED_SVG).replace(/width=\"16\" height=\"16\"/, 'width=\"20\" height=\"20\"')"],
+    'js/basketGameArt.js': ["d", "fill", "S", "x", "y", "r", "rx", "ry", "turn", "w", "h", "w / 2", "h / 2", "color || K", "width || 3.5", "p[0]", "p[1]", "14", "2", "6", "7", "a", "18", "8", "L(d, K, 19)", "ART[name]()", "L(d, '#f5c63d', 12)", "P('M' + (x - 22) + ' ' + (y - 13) + ' L' + x + ' ' + (y - 4) + ' L' + (x + 22) + ' ' + (y - 13) + ' V' + (y + 13) + ' L' + x + ' ' + (y + 4) + ' L' + (x - 22) + ' ' + (y + 13) + 'Z', '#f5c63d')", "R(x - 5, y - 8, 10, 16, 3, '#e8b12a')"],   // dessins SVG : des nombres, des couleurs et des tracés écrits dans le fichier, aucune saisie
     'js/commandmentsCore.js': ["SA_NAME_RE", "SA_PART_RE"],   // expressions régulières, pas du HTML
     'js/i18n.js': ["UI_LANG"],
     'js/qrCore.js': ["dim", "label || 'QR code'", "d"],   // nombres, tracé calculé et libellé de l'application
