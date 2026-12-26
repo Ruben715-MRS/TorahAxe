@@ -664,6 +664,9 @@ function sdSeasonItems(ctx) {
     const toTishri = h.month === 'Elul' ? next('Tishri', 15, h.year + 1) : next('Tishri', 15);
     const festival = f.pesach ? 'Pessah' : f.sukkot || f.shemini ? 'Souccot' : f.shavuot ? 'Chavouot' : '';
     const upcoming = [['Pessah', next('Nisan', 15)], ['Chavouot', next('Sivan', 6)], ['Souccot', toTishri]].filter(x => x[1] > 0 && x[1] <= 15)[0];
+    // La veille au soir et le soir d'une fête : son Kiddouch, directement.
+    const feast = sdKiddouchNight();
+    if (feast && feast.fixed - 1 === civil) add('g:regalim', tx('Kiddouch de ce soir'), ['regalim-kiddouch']);
     if (festival) add('g:regalim', tx('Amida, Moussaf et mizmorim : {festival}', { festival: sdT(festival) }));
     else if (upcoming) add('g:regalim', tx(upcoming[1] === 1 ? '{festival} : demain' : '{festival} : dans {n} jours', { festival: sdT(upcoming[0]), n: upcoming[1] }));
     const lev = sdPlace ? zmLevanaInfo(sdPlace, ZmanimCore.civilDateOf(sdPlace.tz, Clock.now()), h, zmStoredOpts()) : null;
@@ -2422,6 +2425,8 @@ function sdRenderReader(body) {
         toolClear(content);
         if (sdShabbatNote) content.appendChild(sdEl('p', 'sd-fr-note', sdShabbatNote));
         if (sdPrefs.fr) content.appendChild(sdEl('p', 'sd-fr-note', t('tools.sd_fr_note')));
+        const feast = sdView.ids.includes('regalim-kiddouch') && sdKiddouchNight();
+        if (feast) content.appendChild(sdEl('p', 'sd-fr-note', tx('Kiddouch du {date} au soir : {festival}.', { date: hcalGregorianText(feast.fixed - 1, { weekday: undefined }), festival: sdT(SiddurCore.yomTovName(feast).fr) })));
         const shortHavdala = sdView.ids.includes('chabbat-havdala') && sdHavdalaShort();
         if (shortHavdala) content.appendChild(sdEl('p', 'sd-fr-note', shortHavdala.note));
         if (sdHatsotView) content.appendChild(sdHatsotGuide(sdHatsotView));
@@ -4586,6 +4591,28 @@ function sdHavdalaShort() {
     const h = sdHavdalaNow();
     return (h && SD_HAVDALA_SHORT[h.kind]) || null;
 }
+// Le Kiddouch des soirs de fête (regalim-kiddouch, scripts/build_kiddouch_regalim.js) : le soir qu'il concerne, ce soir ou le prochain soir de fête.
+function sdKiddouchNight() {
+    const day = sdDayCtx;
+    if (!day) return null;
+    const from = sdCivilFixed() === day.fixed ? day.fixed + 1 : day.fixed;      // avant la nuit : le soir qui vient
+    for (let fixed = from; fixed < from + 400; fixed++) {
+        const c = SiddurCore.contextFor(fixed, day.israel, { jerusalem: day.jerusalem });
+        if (SiddurCore.yomTovFestival(c)) return c;
+    }
+    return null;
+}
+// Quand se dit chaque passage (`when` du fichier) : son nom quand il est replié, et la condition.
+const SD_KIDDOUCH_WHEN = {
+    shabbat: [tx('Le Chabbat'), c => c.flags.shabbat],
+    weekday: [tx('En semaine'), c => !c.flags.shabbat],
+    pesach: [tx('Pessah'), c => c.flags.pesach],
+    shavuot: [tx('Chavouot'), c => c.flags.shavuot],
+    sukkot: [tx('Souccot'), c => c.flags.sukkot],
+    shemini: [tx('Chémini Atséret'), c => c.flags.shemini],
+    motsch: [tx('À la sortie de Chabbat'), c => HebrewCalendarCore.weekdayOf(c.fixed) === 0],
+    zman: [tx('Chéhé\'héyanou'), c => !(c.flags.pesach && c.hebrew.day >= 21)]      // pas les derniers soirs de Pessah (490, 7)
+};
 // Le jour qui compte pour ces ajouts : celui où l'on boit, donc le dimanche hébraïque (samedi soir compris), et non le Chabbat qui finit (sdCtx).
 function sdHavdalaDay() {
     const h = sdHavdalaNow();
@@ -5295,7 +5322,15 @@ function sdRenderSection(section) {
     outline.forEach(p => { outlineAt[p.at] = p; });
     if (outline.length) sdOutlineOpen = { id: section.id, parts: [] };       // rempli à mesure que les titres sont posés
     const world = sefarade ? SiddurCore.worldFor(section.id, sdView.ids) : null;      // les quatre mondes (Cha'harit séfarade)
+    const kiddouch = section.when ? sdKiddouchNight() : null;
     while (i < trees.length) {
+        // Le Kiddouch de fête : les passages des autres soirs sont repliés (« pas aujourd'hui »).
+        const when = kiddouch && SD_KIDDOUCH_WHEN[section.when[i]];
+        if (when && !when[1](kiddouch)) {
+            out.appendChild(sdVarBlock([], when[0], SiddurCore.plain([trees[i]]), host => { host.appendChild(seg(i)); }, 'off'));
+            i++;
+            continue;
+        }
         if (i === chemaAt) { out.appendChild(sdHalakhaCard(SiddurHalakhaData.CHEMA)); i++; continue; }
         if (i < tahanEnd) { i++; continue; }             // Minha sans Tahanoun : pas de Vidouï ni de Tahanoun
         if (prof.hidden.has(i)) { i++; continue; }       // la version de l'autre profil

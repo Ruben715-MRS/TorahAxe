@@ -30,3 +30,17 @@ test('Havdala : les blocs repliés ouvrent des sections qui existent', () => {
     assert.match(bare('chabbat-avant-havdala', 2), /^אליהו הנביא/);
     assert.match(bare('chabbat-veyiten-lekha', 5), /^אליהו הנביא זכור לטוב/);
 });
+
+test('Kiddouch de fête : chaque rite a ses passages, tirés de la Haggada, avec la Havdala après Chabbat', () => {
+    ['', 'ashkenaz/', 'habad/'].forEach(dir => {
+        const read = p => JSON.parse(fs.readFileSync(path.join(ROOT, 'data/siddur', dir + p), 'utf8'));
+        const k = read('regalim-kiddouch.json');
+        assert.equal(k.when.length, k.segments.length, dir);
+        ['shabbat', 'pesach', 'shavuot', 'sukkot', 'shemini', 'motsch', 'zman'].forEach(w => assert.ok(k.when.includes(w), dir + w));
+        // flamme, séparation, puis soucca, puis Chéhé'héyanou (473, 1 ; 643)
+        assert.ok(k.when.indexOf('motsch') < k.when.lastIndexOf('sukkot') && k.when.lastIndexOf('sukkot') < k.when.indexOf('zman'), dir);
+        const hag = read('haggada-kadech.json').segments.join(' ');
+        k.segments.forEach((s, i) => { if (['shabbat', 'motsch', 'zman'].includes(k.when[i])) assert.ok(hag.includes(s), dir + i); });
+        assert.ok(read('index.json').groups.find(g => g.id === 'regalim').sections.some(s => s.id === 'regalim-kiddouch'), dir);
+    });
+});
