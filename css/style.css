@@ -21496,3 +21496,19 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .basketgame-basket span { font-size: 15px; color: var(--muted-text); }
 .basketgame-basket.is-right { border-color: var(--progress-green); background: var(--selected-tint); }
 .basketgame-basket.is-wrong { border-color: var(--danger-red-text); }
+.basketgame-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.basketgame-pick.hidden { display: none; }
+.basketgame-choice { min-height: 40px; padding: 6px 4px; border: 2px solid var(--border-soft); border-radius: 10px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.basketgame-choice[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+.basketgame-choice.is-random { grid-column: 1 / -1; }
+.basketgame-pick-note { grid-column: 1 / -1; margin: 0; text-align: center; }
+.game-screen .game-dock > .btn:disabled { opacity: .45; }
+.basketgame-recap { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.basketgame-recap li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; padding: 6px 12px; color: var(--text-dark); text-align: left; }
+.basketgame-recap li + li { border-top: 1px solid var(--border-soft); }
+.basketgame-recap img { width: 36px; height: 36px; padding: 2px; border-radius: 8px; background: #fff; }
+.basketgame-recap strong { font-size: 15px; line-height: 1.2; }
+.basketgame-recap span { font-size: 13px; color: var(--muted-text); }
+.basketgame-recap b { font-size: 18px; text-align: center; }
+.basketgame-recap li.is-right b { color: var(--progress-green); }
+.basketgame-recap li.is-wrong b { color: var(--danger-red-text); }

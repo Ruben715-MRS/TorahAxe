@@ -7513,6 +7513,13 @@ window.TORAHAXE_UI = {
    "found": "{found} correct answers out of {total}: {score} points."
   },
   "basketgame": {
+    "random": "Random",
+    "random_note": "Three baskets drawn at random for each game.",
+    "pick_note": "Or tap the three baskets you want.",
+    "pick_more": "{n} more to choose.",
+    "recap": "The foods of this game",
+    "was_right": "Right",
+    "was_wrong": "Wrong",
     "title": "The Baskets",
     "desc": "Put each food in the basket of its blessing.",
     "section_aria": "Level",
@@ -7522,7 +7529,7 @@ window.TORAHAXE_UI = {
     "how_move_head": "Sorting.",
     "how_move": "Tap a basket, or drag the food onto it.",
     "how_levels_head": "Two levels.",
-    "how_levels": "With three baskets, the food waits. With six, it falls, faster and faster, and you have three lives.",
+    "how_levels": "With three baskets, chosen or drawn at random, the food waits. With six, it falls, faster and faster, and you have three lives.",
     "how_errors_head": "Mistakes.",
     "how_errors": "The rule appears and the food comes back a little later. One hundred points if it is sorted right the first time.",
     "status": "{n} of {total} sorted · {lives}",

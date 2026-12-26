@@ -33,13 +33,22 @@
         return Quiz.shuffle(out, rng);
     }
 
+    // Trois paniers au choix du joueur ; 'random' : trois tirés au hasard ; rien de valable : ceux des débutants. Toujours dans l'ordre du guide.
+    function threeBaskets(chosen, rng) {
+        var list = chosen === 'random' ? Quiz.shuffle(Bless.ORDER, rng).slice(0, 3) : Bless.ORDER.filter(function (b) { return Array.isArray(chosen) && chosen.indexOf(b) >= 0; });
+        if (list.length !== 3) list = LEVELS.easy.baskets;
+        return Bless.ORDER.filter(function (b) { return list.indexOf(b) >= 0; });
+    }
+
     function createGame(options) {
         var o = options || {};
         var level = LEVELS[o.level] ? o.level : 'easy';
-        var queue = pick(LEVELS[level].baskets, o.rng || Math.random, o.rounds || ROUNDS);
+        var rng = o.rng || Math.random;
+        var baskets = level === 'easy' ? threeBaskets(o.baskets, rng) : LEVELS.all.baskets;
+        var queue = pick(baskets, rng, o.rounds || ROUNDS);
         return {
-            level: level, queue: queue, total: queue.length, placed: 0, found: 0, score: 0, lives: LEVELS[level].lives ? LIVES : null,
-            missed: {}, results: [], over: false, won: false
+            level: level, baskets: baskets, queue: queue, total: queue.length, placed: 0, found: 0, score: 0, lives: LEVELS[level].lives ? LIVES : null,
+            missed: {}, seen: [], over: false, won: false
         };
     }
 
@@ -53,11 +62,12 @@
         if (!food) return [];
         var events = [];
         g.queue.shift();
+        // Le récapitulatif : chaque aliment apparu, une fois, avec le résultat de sa première apparition.
+        if (!g.seen.some(function (s) { return s.food.id === food.id; })) g.seen.push({ food: food, right: basket === food.b });
         if (basket === food.b) {
             g.placed += 1;
             var first = !g.missed[food.id];
             if (first) { g.found += 1; g.score += POINTS; }
-            g.results.push({ right: first });
             events.push('good');
             if (!g.queue.length) { g.over = true; g.won = true; events.push('won'); }
             return events;
@@ -73,5 +83,5 @@
         return events;
     }
 
-    return { ROUNDS: ROUNDS, LIVES: LIVES, POINTS: POINTS, LEVELS: LEVELS, pick: pick, createGame: createGame, current: current, fallMs: fallMs, drop: drop };
+    return { ROUNDS: ROUNDS, LIVES: LIVES, POINTS: POINTS, LEVELS: LEVELS, pick: pick, createGame: createGame, threeBaskets: threeBaskets, current: current, fallMs: fallMs, drop: drop };
 }));

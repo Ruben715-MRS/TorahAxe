@@ -7,6 +7,8 @@
 let basketgame = null;
 let basketgameReturn = 'screen-main';
 let basketgameLevel = 'easy';
+let basketgameRandom = false;                              // trois paniers tirés au hasard à chaque partie
+let basketgamePicked = ['haets', 'haadama', 'chehakol'];   // les paniers choisis à la main (trois pour jouer)
 let basketgameTimer = null;
 let basketgameElapsed = 0;       // le temps de descente écoulé pour l'aliment en cours, en ms
 let basketgamePaused = false;
@@ -20,6 +22,11 @@ function openBasketGame(fromScreen) {
     showScreen('screen-basketgame', 'forward');
     const raw = QuizUI.loadPrefs(BASKETGAME_PREFS_KEY);
     if (raw && BasketGameCore.LEVELS[raw.level]) basketgameLevel = raw.level;
+    if (raw) basketgameRandom = raw.random === true;
+    if (raw && Array.isArray(raw.baskets)) {
+        const kept = BlessGameCore.ORDER.filter(b => raw.baskets.indexOf(b) >= 0);
+        if (kept.length === 3) basketgamePicked = kept;
+    }
     basketgameWire();
     basketgameSetup();
 }
@@ -35,20 +42,60 @@ function basketgameSetup() {
     QuizUI.phase('basketgame', 'setup');
     QuizUI.chips('basketgame', Object.keys(BasketGameCore.LEVELS).map(id => ({ id: id, label: t('basketgame.section_' + id) })), basketgameLevel, id => {
         basketgameLevel = id;
-        QuizUI.savePrefs(BASKETGAME_PREFS_KEY, { level: id });
+        basketgameSave();
         basketgameSetup();
     });
+    basketgamePickDraw();
+}
+
+// La sélection n'est retenue que complète : une sélection en cours ne remplace pas la précédente.
+function basketgameSave() {
+    const saved = QuizUI.loadPrefs(BASKETGAME_PREFS_KEY) || {};
+    QuizUI.savePrefs(BASKETGAME_PREFS_KEY, { level: basketgameLevel, random: basketgameRandom, baskets: basketgamePicked.length === 3 ? basketgamePicked : saved.baskets });
+}
+
+// À trois paniers : « Aléatoire », ou les six paniers, dont on allume les trois voulus. Un quatrième remplace le plus ancien.
+function basketgamePickDraw() {
+    const box = document.getElementById('basketgame-pick');
+    toolClear(box);
+    box.classList.toggle('hidden', basketgameLevel !== 'easy');
+    const start = document.querySelector('#screen-basketgame button[onclick^="basketgameStart"]');
+    const missing = basketgameLevel === 'easy' && !basketgameRandom ? 3 - basketgamePicked.length : 0;
+    if (start) start.disabled = missing > 0;
+    if (basketgameLevel !== 'easy') return;
+    const add = (cls, label, pressed, onClick) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = cls;
+        btn.textContent = label;
+        btn.setAttribute('aria-pressed', String(pressed));
+        btn.onclick = () => { onClick(); basketgameSave(); basketgamePickDraw(); };
+        box.appendChild(btn);
+    };
+    add('basketgame-choice is-random', t('basketgame.random'), basketgameRandom, () => { basketgameRandom = true; });
+    BlessGameCore.ORDER.forEach(b => add('basketgame-choice', basketgameName(b), !basketgameRandom && basketgamePicked.indexOf(b) >= 0, () => {
+        // En sortant d'« Aléatoire », on repart du panier touché.
+        if (basketgameRandom) { basketgameRandom = false; basketgamePicked = [b]; return; }
+        const at = basketgamePicked.indexOf(b);
+        if (at >= 0) basketgamePicked = basketgamePicked.filter(x => x !== b);
+        else basketgamePicked = basketgamePicked.concat(b).slice(-3);
+    }));
+    const note = document.createElement('p');
+    note.className = 'tool-small basketgame-pick-note';
+    note.setAttribute('role', 'status');
+    note.textContent = basketgameRandom ? t('basketgame.random_note') : missing > 0 ? t('basketgame.pick_more', { n: missing }) : t('basketgame.pick_note');
+    box.appendChild(note);
 }
 
 const basketgameName = b => tx(BenedictionsData.BLESSINGS[b].fr);
 
 function basketgameStart() {
     basketgameStop();
-    basketgame = BasketGameCore.createGame({ level: basketgameLevel });
+    basketgame = BasketGameCore.createGame({ level: basketgameLevel, baskets: basketgameRandom ? 'random' : basketgamePicked });
     QuizUI.phase('basketgame', 'play');
     const box = document.getElementById('basketgame-baskets');
     toolClear(box);
-    BasketGameCore.LEVELS[basketgameLevel].baskets.forEach(b => {
+    basketgame.baskets.forEach(b => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'basketgame-basket';
@@ -89,13 +136,10 @@ function basketgameNext() {
     document.getElementById('basketgame-card').classList.add('hidden');
     document.querySelectorAll('#basketgame-baskets button').forEach(b => { b.classList.remove('is-right', 'is-wrong'); b.disabled = false; });
     const chip = document.getElementById('basketgame-food');
-    chip.classList.remove('hidden');
+    // La pause d'une partie précédente ne doit pas laisser l'aliment grisé.
+    chip.classList.remove('hidden', 'is-paused');
     chip.style.transform = '';
-    // Une image tirée du dessin écrit dans le code (js/basketGameArt.js).
-    const icon = document.getElementById('basketgame-icon');
-    const svg = BasketGameArt.svg(food.name);
-    icon.classList.toggle('hidden', !svg);
-    if (svg) icon.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    basketgameImage(document.getElementById('basketgame-icon'), food.name);
     document.getElementById('basketgame-name').textContent = food.shown;
     basketgameStatus();
     basketgamePlace();
@@ -176,7 +220,46 @@ function basketgameFinish() {
     basketgameStop();
     const g = basketgame;
     const questions = new Array(g.total).fill(null);
-    QuizUI.finish('basketgame', { score: g.score, found: g.found, questions: questions, results: g.results, index: g.total }, 'basketgame');
+    QuizUI.finish('basketgame', { score: g.score, found: g.found, questions: questions, results: g.seen, index: g.total }, 'basketgame');
+    basketgameRecap(g);
+}
+
+// Le dessin d'un aliment dans une image (js/basketGameArt.js), ou rien.
+function basketgameImage(img, name) {
+    const svg = BasketGameArt.svg(name);
+    img.classList.toggle('hidden', !svg);
+    if (svg) img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+// Sous le résultat, une ligne par aliment apparu : dessin, nom, bénédiction, et juste ou faux au premier essai.
+function basketgameRecap(g) {
+    let list = document.getElementById('basketgame-recap');
+    if (!list) {
+        list = document.createElement('ul');
+        list.id = 'basketgame-recap';
+        list.className = 'basketgame-recap';
+        const over = document.getElementById('basketgame-over');
+        over.insertBefore(list, document.getElementById('basketgame-over-dock'));
+    }
+    toolClear(list);
+    list.setAttribute('aria-label', t('basketgame.recap'));
+    g.seen.forEach(entry => {
+        const row = document.createElement('li');
+        row.className = entry.right ? 'is-right' : 'is-wrong';
+        const img = document.createElement('img');
+        img.alt = '';
+        basketgameImage(img, entry.food.name);
+        const name = document.createElement('strong');
+        name.textContent = entry.food.shown;
+        const blessing = document.createElement('span');
+        blessing.textContent = basketgameName(entry.food.b);
+        const mark = document.createElement('b');
+        mark.textContent = entry.right ? '✓' : '✗';
+        mark.setAttribute('role', 'img');
+        mark.setAttribute('aria-label', t(entry.right ? 'basketgame.was_right' : 'basketgame.was_wrong'));
+        row.append(img, name, blessing, mark);
+        list.appendChild(row);
+    });
 }
 
 // La zone de descente prend la hauteur libre au-dessus des paniers.

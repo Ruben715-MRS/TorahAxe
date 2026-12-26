@@ -58,3 +58,27 @@ test('paniers : rien ne descend en petit ; la descente accélère sans passer so
     g.placed = 999;
     assert.ok(K.fallMs(g) >= 4000);
 });
+
+test('paniers : à trois, ceux du joueur ou trois au hasard ; une sélection incomplète rend ceux des débutants', () => {
+    assert.deepStrictEqual(K.createGame({ level: 'easy', baskets: ['mezonot', 'haguafen', 'hamotsi'] }).baskets, ['hamotsi', 'mezonot', 'haguafen']);
+    assert.deepStrictEqual(K.createGame({ level: 'easy', baskets: ['mezonot'] }).baskets.slice().sort(), K.LEVELS.easy.baskets.slice().sort());
+    const seen = new Set();
+    for (let n = 1; n < 60; n++) {
+        const g = K.createGame({ level: 'easy', baskets: 'random', rng: seeded(n * 104729) });
+        assert.strictEqual(new Set(g.baskets).size, 3);
+        assert.strictEqual(g.total, K.ROUNDS);
+        assert.ok(g.queue.every(f => g.baskets.includes(f.b)));
+        g.baskets.forEach(b => seen.add(b));
+    }
+    assert.strictEqual(seen.size, 6);
+});
+
+test('paniers : le récapitulatif garde chaque aliment apparu une fois, avec son premier résultat', () => {
+    const g = K.createGame({ level: 'easy', rng: seeded(13) });
+    const first = K.current(g);
+    K.drop(g, 'hamotsi');
+    while (!g.over) K.drop(g, K.current(g).b);
+    assert.strictEqual(g.seen.length, g.total);
+    assert.deepStrictEqual([g.seen[0].food, g.seen[0].right], [first, false]);
+    assert.strictEqual(g.seen.filter(s => s.right).length, g.found);
+});

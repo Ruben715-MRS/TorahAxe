@@ -8385,6 +8385,13 @@
     "row_none": "Rien à revoir aujourd'hui"
   },
   "basketgame": {
+    "random": "Aléatoire",
+    "random_note": "Trois paniers tirés au hasard à chaque partie.",
+    "pick_note": "Ou touchez les trois paniers de votre choix.",
+    "pick_more": "Encore {n} à choisir.",
+    "recap": "Les aliments de la partie",
+    "was_right": "Juste",
+    "was_wrong": "Faux",
     "title": "Les paniers",
     "desc": "Rangez chaque aliment dans le panier de sa bénédiction.",
     "section_aria": "Niveau",
@@ -8394,7 +8401,7 @@
     "how_move_head": "Ranger.",
     "how_move": "Touchez un panier, ou faites glisser l'aliment dessus.",
     "how_levels_head": "Deux niveaux.",
-    "how_levels": "À trois paniers, l'aliment attend. À six, il descend, de plus en plus vite, et l'on a trois vies.",
+    "how_levels": "À trois paniers, choisis ou tirés au hasard, l'aliment attend. À six, il descend, de plus en plus vite, et l'on a trois vies.",
     "how_errors_head": "En cas d'erreur.",
     "how_errors": "La règle s'affiche et l'aliment revient un peu plus tard. Cent points s'il est bien rangé du premier coup.",
     "status": "{n} sur {total} rangés · {lives}",
