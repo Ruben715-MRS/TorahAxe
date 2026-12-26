@@ -21560,3 +21560,5 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .scribegame-recap li.is-right b { color: var(--progress-green); }
 .scribegame-recap li.is-wrong b { color: var(--danger-red-text); }
 .scribegame-goal-letter { font-family: 'HX Frank', serif; font-size: 26px; line-height: 1; }
+/* « Jouer » : « Tous les jeux » ou « Enfants » (js/app/home.js). */
+.home-audience { margin: 0 0 12px; }

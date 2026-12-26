@@ -798,7 +798,40 @@ function homePromo(kind) {
 function homeRenderBrowse(content) {
     const titles = { etude: tx('Étude'), explorer: tx('Explorer'), jouer: tx('Jouer') };
     homeHeader(content, titles[homeTab]);
-    HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section));
+    if (homeTab !== 'jouer') { HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section)); return; }
+    homeGamesFilter(content);
+    const all = homeGamesAudience() === 'all';
+    // « Enfants » : les mêmes rayons, réduits aux jeux marqués `kids` au catalogue ; un rayon vide ne se montre pas, l'encart du bas non plus.
+    const kids = new Set(GamesCatalog.GAMES.filter(g => g.kids).map(g => g.id));
+    HOME_LAYOUT.jouer.forEach(section => {
+        if (all) return homeSection(content, section);
+        const ids = (section.ids || []).filter(id => kids.has(id));
+        if (ids.length) homeSection(content, Object.assign({}, section, { ids: ids }));
+    });
+}
+
+// « Tous les jeux » ou « Enfants », en tête de « Jouer ». Le choix est gardé : un parent le règle une fois avant de prêter le téléphone (ce n'est pas un contrôle parental).
+const HOME_AUDIENCE_KEY = 'torahaxe_games_audience_v1';
+let homeAudience = null;
+function homeGamesAudience() {
+    if (homeAudience === null) {
+        try { homeAudience = localStorage.getItem(HOME_AUDIENCE_KEY) === 'kids' ? 'kids' : 'all'; } catch (e) { homeAudience = 'all'; }
+    }
+    return homeAudience;
+}
+
+function homeGamesFilter(content) {
+    const box = hEl('div', 'home-audience');
+    box.id = 'home-audience';
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', tx('Quels jeux afficher'));
+    const items = [{ id: 'all', btnId: 'home-audience-all', label: tx('Tous les jeux') }, { id: 'kids', btnId: 'home-audience-kids', label: tx('Enfants') }];
+    toolTabs(box, items, homeGamesAudience(), id => {
+        homeAudience = id;
+        try { localStorage.setItem(HOME_AUDIENCE_KEY, id); } catch (e) { /* mode privé : le choix vaut pour cette ouverture */ }
+        homeRender();
+    });
+    content.appendChild(box);
 }
 
 // --- Les bandeaux bleu nuit d'Étude et d'Explorer (même dessin que « Le Chemin ») ------------------------------------------------------------
