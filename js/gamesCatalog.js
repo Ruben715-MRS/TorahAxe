@@ -81,7 +81,7 @@
         dailygame: { kind: 'dots', n: 5, q: '5 questions · 2 min' },
         review: { kind: 'stack', he: 'מֶלֶךְ', q: 'Au bon moment' },
         letgame: { kind: 'choice', he: 'בּ', chips: ['b', 'v', 'k'], ok: 0 },
-        snakegame: { kind: 'art', art: 'snake', q: 'Attrapez l’Alef' },
+        snakegame: { kind: 'art', art: 'snake', q: 'Attrapez la lettre Alef' },
         lexgame: { kind: 'choice', he: 'מֶלֶךְ', chips: ['roi', 'pain', 'ange'], ok: 0 },
         gemgame: { kind: 'choice', he: 'תָּא שְׁמַע', chips: ['viens écouter', 'il dit'], ok: 0 },
         gimgame: { kind: 'equation', he: 'שָׁלוֹם', value: '376', q: '300 + 30 + 6 + 40' },
