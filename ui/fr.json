@@ -8385,6 +8385,12 @@
     "row_none": "Rien à revoir aujourd'hui"
   },
   "snakegame": {
+    "script_aria": "Écriture",
+    "script_square": "Carrée",
+    "script_rashi": "Rachi",
+    "script_cursive": "Manuscrite",
+    "how_script_head": "L'écriture.",
+    "how_script": "Les lettres de la grille sont en écriture carrée, Rachi ou manuscrite. La lettre à trouver reste montrée en carrée.",
     "title": "Serpent des lettres",
     "desc": "Dirigez le serpent et ramassez les lettres hébraïques dans le bon ordre.",
     "section_aria": "Jeu",

@@ -7513,6 +7513,12 @@ window.TORAHAXE_UI = {
    "found": "{found} correct answers out of {total}: {score} points."
   },
   "snakegame": {
+    "script_aria": "Script",
+    "script_square": "Square",
+    "script_rashi": "Rashi",
+    "script_cursive": "Cursive",
+    "how_script_head": "The script.",
+    "how_script": "The letters on the grid are in square, Rashi or cursive script. The letter to find is always shown in square script.",
     "title": "Letter Snake",
     "desc": "Steer the snake and collect the Hebrew letters in the right order.",
     "section_aria": "Game",
