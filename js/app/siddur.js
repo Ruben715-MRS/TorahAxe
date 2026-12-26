@@ -1279,7 +1279,7 @@ function sdRenderHome(body) {
         const he = sdEl('span', 'he sm', info.he);
         he.lang = 'he'; he.dir = 'rtl';
         b.appendChild(he);
-        b.appendChild(sdEl('span', 'fr', info.title.replace(/ \(.*\)$/, '')));
+        b.appendChild(sdEl('span', 'fr', sdT(info.title).replace(/ \(.*\)$/, '')));
         b.onclick = () => sdOpenRow(info);
         pins.appendChild(b);
     });

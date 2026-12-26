@@ -143,7 +143,7 @@ function scRefresh() {
 function scSub(id) {
     const entry = HOME_ENTRIES[id];
     const last = typeof homeStudyOf === 'function' ? homeStudyOf(id) : null;
-    if (last) return last.title;
+    if (last) return scName(last.title);
     if (entry.exLive) { try { return entry.exLive() || ''; } catch (e) { return ''; } }
     return '';
 }

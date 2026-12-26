@@ -151,8 +151,8 @@ function gsIdle(token) {
         if (token !== gsToken) return;
         const parts = [];
         const last = typeof sdLastRead === 'function' ? sdLastRead() : null;
-        if (last) parts.push({ id: 'recent', title: GS_TITLES.recent, items: [{ he: '', fr: last.title, desc: tx('Dernière lecture du Siddour'), run: () => openSiddurSections(last.ids, last.title, last.trim, last.rayon) }] });
-        const pins = sdLoadPins().map(sdRowByKey).filter(info => info && info.ids.length && !info.recueil && !info.tanakh).map(info => ({ he: info.he, fr: info.title, desc: '', run: () => openSiddurSections(info.ids, info.title, null, info.rayonCtx) }));
+        if (last) parts.push({ id: 'recent', title: GS_TITLES.recent, items: [{ he: '', fr: sdT(last.title), desc: tx('Dernière lecture du Siddour'), run: () => openSiddurSections(last.ids, last.title, last.trim, last.rayon) }] });
+        const pins = sdLoadPins().map(sdRowByKey).filter(info => info && info.ids.length && !info.recueil && !info.tanakh).map(info => ({ he: info.he, fr: sdT(info.title), desc: '', run: () => openSiddurSections(info.ids, info.title, null, info.rayonCtx) }));
         if (pins.length) parts.push({ id: 'pins', title: GS_TITLES.pins, items: pins });
         gsPaint(parts, '', tx('Cherchez une prière, un outil, un mot du glossaire, un événement de la chronologie, un sage ou un sujet du Talmud.'));
     }).catch(() => gsPaint([], '', tx('Cherchez une prière, un outil, un mot du glossaire, un événement de la chronologie, un sage ou un sujet du Talmud.')));
