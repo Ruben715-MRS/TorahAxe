@@ -4473,6 +4473,7 @@ window.TORAHAXE_UI = {
   "Lag BaOmer": "ל״ג בעומר",
   "Paracha": "פרשת השבוע",
   "Lire la paracha": "לקריאת הפרשה",
+  "Lire l’aliyah {n}": "לקריאת עלייה {n}",
   "J0": "היום",
   "J−{n}": "בעוד {n}",
   "Fête en cours": "החג בעיצומו",

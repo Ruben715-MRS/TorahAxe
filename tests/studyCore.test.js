@@ -64,3 +64,13 @@ test('seul un « non » choisi désactive le suivi ; il reste désactivé apr�
     assert.strictEqual(S.toggle(S.normalize({ on: false }), 'daf', 100).on, false);
     assert.strictEqual(S.toggle(null, 'daf', 100).on, true);
 });
+
+test('le Houmach du jour : une option désactivée par défaut, qu\'on peut activer puis cocher', () => {
+    let s = S.normalize(null);
+    assert.strictEqual(S.cardOn(s, 'houmach'), false);
+    assert.strictEqual(S.cardOn(S.normalize({ cards: { daf: false } }), 'houmach'), false);
+    s = S.setCard(s, 'houmach', true);
+    assert.strictEqual(S.cardOn(S.normalize(JSON.parse(JSON.stringify(s))), 'houmach'), true);
+    s = S.toggle(s, 'houmach', 740000);
+    assert.strictEqual(S.isDone(s, 'houmach', 740000), true);
+});

@@ -1002,6 +1002,28 @@ function tanakhCommParagraphs(c, i) {
     return out;
 }
 
+// Le bouton « J'ai étudié » à la fin de la montée du jour (option « Houmach du jour », la même coche que sur la carte Paracha) : absent
+// sur une autre montée, une autre paracha, la paracha entière, ou quand l'option ou le suivi d'étude est désactivé.
+function tanakhHoumachButton() {
+    if (tanakhState.haftara || tanakhMode() !== 'parasha' || typeof homeHoumachToday !== 'function' || !studyOn() || !studyCardOn('houmach')) return null;
+    const today = homeHoumachToday();
+    const here = tanakhBookParashot()[tanakhState.parasha];
+    if (!today || !here || here.gi !== today.gi || tanakhState.aliyah !== today.aliyah) return null;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'teh-done tanakh-houmach-done';
+    b.lang = UI_LANG;
+    b.dir = 'auto';
+    const render = () => {
+        const done = StudyCore.isDone(studyStore(), 'houmach', today.fixed);
+        b.textContent = done ? t('tehilim.done_done') : t('tehilim.done');
+        b.setAttribute('aria-pressed', done ? 'true' : 'false');
+    };
+    b.onclick = () => { studyToggle('houmach', today.fixed); render(); };
+    render();
+    return b;
+}
+
 // Un verset par bloc, numéroté dans son chapitre : l'hébreu (voyelles ou consonnes) et, dessous, la traduction française.
 // Le qere est lu ; « sans voyelles » garde les consonnes du ketiv. `show` choisit ce qui s'affiche.
 function tanakhRenderText(book) {
@@ -1098,6 +1120,8 @@ function tanakhRenderText(book) {
             box.appendChild(block);
         });
     });
+    const done = tanakhHoumachButton();
+    if (done) box.appendChild(done);
     if (typeof savedTextsDecorate === 'function') savedTextsDecorate('tanakh');   // marque-page doré, étoiles, arrivée à un passage
     if (focused) {
         const again = box.querySelector('[data-badge="' + focused + '"]');

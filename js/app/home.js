@@ -1705,6 +1705,15 @@ function homeStudyItem(card, fixed) {
     item.append(card, check);
     return item;
 }
+// La montée du jour à cocher (option « Houmach du jour », js/studyCore.js) : { gi, aliyah, fixed }, la même que celle qu'ouvre la carte Paracha
+// (dimanche = 1re, samedi = 7e). Null un Chabbat de fête (sa lecture remplace la paracha) ou tant que les noms des parachiot ne sont pas chargés.
+function homeHoumachToday(day = homeDay()) {
+    const par = homeParashaName(day);
+    const festal = typeof TorahReadingCore !== 'undefined' ? TorahReadingCore.festivalShabbat(day.ctx.fixed, day.israel) : null;
+    if (!par || festal) return null;
+    return { gi: par.index, aliyah: new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1, fixed: day.fixed };
+}
+
 // Même ordre que data/torah/parashot.json. Pour une lecture double, la carte
 // réutilise déjà le premier indice renvoyé par le calendrier.
 const HOME_PARASHA_ART = [
@@ -1834,8 +1843,15 @@ function homeRenderToday(content) {
     // La montée du jour : dimanche = 1re, samedi = 7e (Date.getDay() : 0 = dimanche).
     const aliyahOfDay = new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1;
     const festal = typeof TorahReadingCore !== 'undefined' ? TorahReadingCore.festivalShabbat(day.ctx.fixed, day.israel) : null;
-    cards.appendChild(festal ? homeFestivalReadingCard(festal)
-        : homeActionCard(tx('Paracha'), par ? par.name : '…', tx('Lire la paracha'), 'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null));
+    if (festal) cards.appendChild(homeFestivalReadingCard(festal));
+    else {
+        // L'option « Houmach du jour » : la carte nomme la montée et porte sa coche.
+        const houmach = typeof studyOn === 'function' && studyOn() && studyCardOn('houmach');
+        const parCard = homeActionCard(tx('Paracha'), par ? par.name : '…', houmach ? tx('Lire l’aliyah {n}', { n: aliyahOfDay }) : tx('Lire la paracha'),
+            'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null);
+        if (houmach && par) parCard.dataset.studyKind = 'houmach';
+        cards.appendChild(homeStudyItem(parCard, day.fixed));
+    }
     const lighting = hanoukaTonight();
     const feast = homeNextFeast(day);
     // La veille et le jour d'un jeûne : la carte du jeûne (une jauge jusqu'à la fin) ; elle passe avant les bougies (le 10 Tévet n'est jamais pendant Hanouka).
