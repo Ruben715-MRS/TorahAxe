@@ -2569,7 +2569,9 @@ function sdAramEl(child) {
 // Le gras du texte (« <b>הָשִׁיבָה</b> שׁוֹפְטֵינוּ », « <b>אַתָּה חוֹנֵן</b> לְאָדָם ») : un bloc par mot (comme le Nom divin), les espaces entre eux.
 // Dans un texte justifié, Safari n'étire pas l'espace qui suit la fin d'un passage en gras : les mots autour restaient collés alors que les
 // autres s'écartaient. Entre deux blocs, l'espace s'étire comme les autres, et le gras se coupe toujours entre deux mots en fin de ligne.
-function sdBoldWords(strong) {
+// Sauf si le gras ne couvre qu'une partie d'un mot (la lettre de l’acrostiche d’Achré : <b>וֶ</b>עֱזוּז) : un bloc permettrait d'aller à la
+// ligne au milieu du mot. Ce morceau-là reste en ligne ; gluedBefore / gluedAfter : le texte voisin touche le gras, sans espace.
+function sdBoldWords(strong, gluedBefore, gluedAfter) {
     const frag = document.createDocumentFragment();
     let word = null;
     const piece = () => { if (!word) { word = sdEl('strong', (strong.className + ' sd-b1').trim()); frag.appendChild(word); } return word; };
@@ -2581,11 +2583,20 @@ function sdBoldWords(strong) {
             if (/^\s+$/.test(part)) { frag.appendChild(sdTextNode(part)); word = null; } else piece().appendChild(sdTextNode(part));
         });
     });
+    const inline = el => { if (el && el.nodeName === 'STRONG') el.classList.remove('sd-b1'); };
+    if (gluedBefore) inline(frag.firstChild);
+    if (gluedAfter) inline(frag.lastChild);
     return frag;
+}
+// Deux nœuds voisins appartiennent au même mot : aucun espace ni retour à la ligne entre eux.
+function sdGlued(left, right) {
+    if (!left || !right || left.n === 'br' || right.n === 'br') return false;
+    const a = SiddurCore.plain(left), b = SiddurCore.plain(right);
+    return /\S$/.test(a) && /^\S/.test(b);
 }
 function sdRenderNodes(nodes, parent, skipMark) {
     if (!skipMark) nodes = sdApplySubstitutions(nodes);
-    nodes.forEach(node => {
+    nodes.forEach((node, i) => {
         const m = skipMark ? null : node.m;
         // Une variante en ligne qui ne s'applique pas aujourd'hui : on ne l'affiche pas (le texte ordinaire suffit) ; « Tout afficher » la montre.
         if (m && (m.role === 'self' || m.role === 'marker' || m.role === 'body') && !sdPrefs.all && SiddurCore.evaluate(m.atoms, sdCtx) === 'off') return;
@@ -2658,7 +2669,7 @@ function sdRenderNodes(nodes, parent, skipMark) {
             el = sdEl(node.n === 'b' ? 'strong' : 'span', node.n === 'small' ? smallCls : node.n === 'big' ? 'sd-big' : '');
             if (m) el.className = (el.className + ' ' + sdVariantClass(m)).trim();
             sdRenderNodes(node.c, el);
-            if (node.n === 'b' && !m) { parent.appendChild(sdBoldWords(el)); return; }
+            if (node.n === 'b' && !m) { parent.appendChild(sdBoldWords(el, sdGlued(nodes[i - 1], node), sdGlued(node, nodes[i + 1]))); return; }
         }
         if (m) {
             const state = SiddurCore.evaluate(m.atoms, sdCtx);
