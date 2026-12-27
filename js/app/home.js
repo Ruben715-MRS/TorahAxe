@@ -1060,12 +1060,14 @@ function homePrayerCountdown(day) {
     // Inclure la veille : Arvit reste possible après minuit civil.
     const windows = WidgetDataCore.tefilotOf(zOf, 2, day.place.tz);
     // Arvit peut se dire dès le coucher du soleil (chkia), pas seulement à la sortie des étoiles : on avance son début à la chkia du même jour.
+    // Entre les deux, c'est seulement avec un minyan (la carte le dit) : pour le profil « Femme », Arvit commence à la sortie des étoiles.
+    const woman = typeof profileGender === 'function' && profileGender() === 'f';
     const shkiaOfTzeit = new Map();
     for (let i = 0; i <= 2; i++) {
         const z = zOf(i), tzeit = ZmanimCore.rounded(z, 'tzeit'), shkia = ZmanimCore.rounded(z, 'shkia');
         if (tzeit !== null && shkia !== null) shkiaOfTzeit.set(tzeit, shkia);
     }
-    const adjusted = windows.map(w => (w.key === 'arvit' && shkiaOfTzeit.has(w.start) ? Object.assign({}, w, { start: shkiaOfTzeit.get(w.start), startTime: homeTime(day, shkiaOfTzeit.get(w.start)) }) : w));
+    const adjusted = windows.map(w => (!woman && w.key === 'arvit' && shkiaOfTzeit.has(w.start) ? Object.assign({}, w, { start: shkiaOfTzeit.get(w.start), startTime: homeTime(day, shkiaOfTzeit.get(w.start)) }) : w));
     return PrayerCountdownCore.select(adjusted, day.now);
 }
 
@@ -1253,6 +1255,10 @@ function homeHero(content, day, countdown) {
         notes.filter(label => label !== inlineNote).forEach(label => chips.appendChild(hEl('span', 'home-chip', label)));
         if (chips.childElementCount) hero.appendChild(chips);   // pas de ligne vide quand il n'y a rien à dire (Arvit un jour ordinaire)
     }
+    // Arvit avant la sortie des étoiles : avec un minyan seulement (la mention ne s’adresse pas au profil « Femme », voir homePrayerCountdown).
+    const early = service.base === 'arvit' && !special && !havdala && !(typeof profileGender === 'function' && profileGender() === 'f') ? homeZmanimOf(day, 0) : null;
+    const shkia = early ? ZmanimCore.rounded(early, 'shkia') : null, tzeit = early ? ZmanimCore.rounded(early, 'tzeit') : null;
+    if (shkia !== null && tzeit !== null && day.now >= shkia && day.now < tzeit) hero.appendChild(hEl('p', 'home-hero-minyan', tx('Avec un minyan seulement · seul, dès {time}', { time: homeTime(day, tzeit) })));
     homeCountdown(hero, day, countdown);
     // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Roch Hachana et Yom Kippour : un seul bouton, qui ouvre tout le Siddour.
     const btns = hEl('div', 'home-hero-btns');

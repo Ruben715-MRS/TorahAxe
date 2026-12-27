@@ -183,6 +183,8 @@ body > #screen-main {
 .home-hero-name.is-two, .home-hero-he.is-two { font-size: 24px; line-height: 1.25; white-space: nowrap; }
 .home-hero-he { font-family: var(--home-heb); font-size: 30px; font-weight: 700; direction: rtl; line-height: 1.1; }
 .home-hero-text { margin: 0; font-size: 14px; line-height: 1.45; opacity: 0.9; }
+/* Arvit entre la chkia et la sortie des étoiles : la condition du minyan, à voir avant « Commencer ». */
+.home-hero-minyan { margin: 0; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.16); font-size: 13px; font-weight: 600; line-height: 1.35; text-align: center; text-wrap: balance; }
 
 .home-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .home-chip {

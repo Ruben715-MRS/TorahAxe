@@ -4442,6 +4442,7 @@ window.TORAHAXE_UI = {
   "Chabbat": "שבת",
   "Commencer": "להתחיל",
   "Pas encore l’heure": "עוד לא הגיע הזמן",
+  "Avec un minyan seulement · seul, dès {time}": "במניין בלבד · ביחיד, החל מ־{time}",
   "Ouvrir le Siddour": "לפתוח את הסידור",
   "Chéma": "קריאת שמע",
   "Roch Hachana": "ראש השנה",
