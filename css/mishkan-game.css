@@ -86,3 +86,35 @@
     .mg-info p, .mg-info h2 { font-size: 15px; }
     .mg-info h2 { font-size: 17px; }
 }
+
+/* « Le service de Kippour » : les chapitres, les compteurs, les jauges */
+.kg-mid { flex: 1; min-width: 0; }
+.kg-mid .mg-steps { margin-top: 8px; }
+.kg-mid .kg-counts { width: fit-content; margin: 6px auto 0 !important; padding: 1px 10px; border-radius: 10px; background: #0b1020b3; font-size: 13px; font-weight: 600; }
+.mg-title.kg-title { margin: auto 0 10px; max-width: 640px; }
+.kg-title .mg-he { font-size: clamp(26px, 8vh, 46px); }
+.kg-title h1 { font-size: clamp(24px, 7vh, 38px); margin: 4px 0; }
+.kg-title p { margin-bottom: 4px; }
+.kg-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kg-chapter { display: flex; flex-direction: column; justify-content: center; min-height: 62px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-align: left; line-height: 1.25; }
+.kg-chapter span { font-weight: 700; font-size: 16px; }
+.kg-chapter small { color: var(--soft); font-size: 13px; }
+.kg-chapter.is-next { border-color: var(--gold); }
+.kg-chapter.is-done small { color: var(--gold); }
+.kg-bar { position: relative; height: 16px; max-width: 460px; margin: 0 auto 10px; border-radius: 8px; background: #0b1020c9; overflow: hidden; }
+.kg-bar i { position: absolute; inset: 0; border-radius: 8px; background: var(--gold); transform-origin: left; }
+.kg-bar i.is-low { background: #d98a4a; }
+.kg-bar b { position: absolute; top: 0; bottom: 0; z-index: 1; border: 2px solid #fff; border-radius: 5px; }
+.mg .kg-big { display: block; min-width: 260px; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.kg-big .mg-he { display: block; font-size: 24px; line-height: 1.2; }
+.mg-cards.is-many { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; max-width: 900px; }
+@media (orientation: portrait) {
+    .kg-chapters { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .kg-chapter { min-height: 48px; }
+    .mg-cards.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-height: 420px) {
+    .kg-chapter { min-height: 54px; padding: 5px 12px; }
+    .kg-chapter span { font-size: 15px; }
+    .mg-info { padding: 9px 14px; }
+}

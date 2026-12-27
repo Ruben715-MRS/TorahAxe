@@ -478,6 +478,8 @@ void main(){
         else if (arms === 'flute') { [-1, 1].forEach(s => sleeve([[s * 0.36, 2.48, 0], [s * 0.44, 2.2, -0.28], [s * 0.22, 2.42, -0.52], [s * 0.05, 2.6 - s * 0.09, -0.6 - s * 0.12]])); m.style(COL.wood.map(q => q * 1.4), MAT.wood).rod([0, 2.93, -0.24], [0, 2.3, -0.98], 0.035, 7); }
         else if (arms === 'lyre') { sleeve([[-0.36, 2.48, 0], [-0.46, 2.1, -0.18], [-0.2, 1.95, -0.42], [0.02, 2.05, -0.48]]); sleeve([[0.36, 2.48, 0], [0.48, 2.12, -0.2], [0.34, 2.2, -0.46], [0.2, 2.36, -0.5]], 0.12); m.style(COL.wood.map(q => q * 1.3), MAT.wood).box(-0.3, 1.75, -0.6, 0.3, 2.0, -0.48, 0.05).tube([[-0.27, 1.95, -0.54], [-0.36, 2.4, -0.54], [-0.26, 2.75, -0.54]], 0.04, 6).tube([[0.27, 1.95, -0.54], [0.36, 2.4, -0.54], [0.26, 2.75, -0.54]], 0.04, 6).rod([-0.34, 2.72, -0.54], [0.34, 2.72, -0.54], 0.035, 6); m.style(COL.white, MAT.plain); for (let k = -3; k <= 3; k++) m.rod([k * 0.07, 2, -0.55], [k * 0.07, 2.72, -0.55], 0.007, 3); }
         else if (arms === 'hold') [-1, 1].forEach(s => sleeve([[s * 0.36, 2.48, 0], [s * 0.46, 2.0, -0.25], [s * 0.36, 1.78, -0.6], [s * 0.24, 1.76, -0.95]]));
+        // Les deux mains posées devant soi, à la hauteur `reach` (sur la tête d'une bête).
+        else if (arms === 'reach') [-1, 1].forEach(s => sleeve([[s * 0.36, 2.48, 0], [s * 0.45, (2.05 + o.reach) / 2, -0.36], [s * 0.3, o.reach + 0.04, -0.78], [s * 0.15, o.reach, -1.05]]));
         else if (arms === 'greet') { down(-1); sleeve([[0.36, 2.48, 0], [0.6, 2.3, -0.2], [0.68, 2.75, -0.34], [0.66, 3.12, -0.36]], 2.2); }
         if (o.basket) { const y = 2.66, x = 0.5; basketShape(m, x, y, 0.02, 0.36); m.style(lin('#8a2f3a'), MAT.fruit); for (let k = 0; k < 15; k++) { const a = k * 2.399, r = 0.08 * Math.sqrt(k); m.style([lin('#8a2f3a'), lin('#5a2b52'), lin('#c98a2c'), lin('#6f7f32')][k % 4], MAT.fruit).ball(x + Math.cos(a) * r, y + 0.42 - r * 0.25, 0.02 + Math.sin(a) * r, 0.1, 7); } if (o.basket === 'dove') dove(m, x + 0.36, y + 0.12, 0.05, 0.5); }
         return m;
@@ -487,7 +489,8 @@ void main(){
         const ring = []; for (let k = 0; k <= 20; k++) { const a = k / 20 * Math.PI * 2; ring.push([x + Math.cos(a) * r * 1.02, y + r * 1.04, z + Math.sin(a) * r * 1.02]); } m.style(COL.wicker.map(q => q * 0.8), MAT.wood).tube(ring, r * 0.055, 6);
     }
     function dove(m, x, y, z, s) { m.style(lin('#e9e4da'), MAT.skin); m.ball(x, y, z, 0.24 * s, 10, 0.85); m.ball(x, y + 0.2 * s, z - 0.2 * s, 0.13 * s, 8); m.tube([[x, y, z + 0.15 * s], [x, y - 0.02, z + 0.55 * s]], t => 0.13 * s * (1 - t * 0.5), 6); m.style(lin('#b9b4b0'), MAT.skin); [-1, 1].forEach(q => m.tube([[x + q * 0.17 * s, y + 0.08 * s, z - 0.1 * s], [x + q * 0.2 * s, y + 0.02, z + 0.4 * s]], t => 0.12 * s * Math.sin(0.4 + t * 2.5), 6)); m.style(lin('#d08a4a'), MAT.plain).tube([[x, y + 0.2 * s, z - 0.31 * s], [x, y + 0.18 * s, z - 0.38 * s]], 0.02 * s, 4); }
-    function ox() {
+    // `plain` : un taureau tout simple, sans or ni couronne (« Le service de Kippour »).
+    function ox(plain) {
         const m = new M(), hide = lin('#8a5a34');
         m.style(hide, MAT.skin).tube([[0, 2.0, 2.05], [0, 2.12, 1.9], [0, 2.2, 1.3], [0, 2.1, 0.4], [0, 2.12, -0.6], [0, 2.32, -1.3], [0, 2.3, -1.75], [0, 2.35, -2.0]], t => [0.12, 0.5, 0.74, 0.8, 0.79, 0.76, 0.52, 0.36][Math.round(t * 7)], 16);
         m.tube([[0, 2.35, -1.7], [0, 2.62, -2.2], [0, 2.75, -2.55]], t => 0.52 - 0.16 * t, 12);
@@ -495,9 +498,11 @@ void main(){
         m.style(hide.map(q => q * 0.45), MAT.skin).tube([[0, 2.42, -3.2], [0, 2.39, -3.36]], t => 0.2 - 0.12 * t, 10); m.style([0.02, 0.015, 0.01], MAT.plain); [-1, 1].forEach(s => m.ball(s * 0.29, 2.84, -2.74, 0.055, 7).ball(s * 0.09, 2.45, -3.33, 0.035, 5));
         m.style(hide.map(q => q * 0.8), MAT.skin); [-1, 1].forEach(s => m.tube([[s * 0.3, 2.95, -2.45], [s * 0.58, 2.88, -2.4], [s * 0.76, 2.76, -2.38]], t => 0.13 * Math.sin(0.5 + t * 2.4), 6));
         // Les cornes recouvertes d'or, la couronne d'olivier.
-        m.style(COL.gold, MAT.gold); [-1, 1].forEach(s => m.tube([[s * 0.2, 3.08, -2.45], [s * 0.55, 3.22, -2.45], [s * 0.82, 3.5, -2.52], [s * 0.8, 3.86, -2.6]], t => 0.115 * (1 - t * 0.85), 9));
+        m.style(plain ? lin('#cdbb95') : COL.gold, plain ? MAT.fruit : MAT.gold); [-1, 1].forEach(s => m.tube([[s * 0.2, 3.08, -2.45], [s * 0.55, 3.22, -2.45], [s * 0.82, 3.5, -2.52], [s * 0.8, 3.86, -2.6]], t => 0.115 * (1 - t * 0.85), 9));
+        if (!plain) {
         m.style(COL.olive.map(q => q * 1.1), MAT.straw); for (let k = 0; k < 30; k++) { const a = k / 30 * Math.PI * 2, x = Math.cos(a) * 0.4, z = -2.5 + Math.sin(a) * 0.36, y = 3.08 + 0.1 * Math.sin(a * 5); m.tube([[x, y, z], [x * 1.25, y + 0.13, z + Math.sin(a) * 0.09], [x * 1.4, y + 0.2, z + Math.sin(a) * 0.14]], t => 0.06 * Math.sin(0.4 + t * 2.6), 5); }
         m.style(lin('#4f5f2a'), MAT.fruit); for (let k = 0; k < 9; k++) { const a = k * 0.7; m.ball(Math.cos(a) * 0.45, 3.12, -2.5 + Math.sin(a) * 0.4, 0.055, 5); }
+        }
         // Les pattes : elles vont deux par deux, en diagonale.
         [[-1, -1.25, 1], [1, -1.25, -1], [-1, 1.35, -1], [1, 1.35, 1]].forEach(q => { m.style(hide.map(k => k * 0.9), MAT.skin, q[2], 1.8).tube([[q[0] * 0.42, 2.0, q[1]], [q[0] * 0.44, 1.2, q[1] + 0.05], [q[0] * 0.43, 0.6, q[1]], [q[0] * 0.43, 0.14, q[1]]], t => 0.3 - 0.16 * Math.min(1, t * 1.4), 9); m.style([0.05, 0.035, 0.025], MAT.plain, q[2], 1.8).lathe(q[0] * 0.43, q[1], [[0, 0], [0.17, 0], [0.14, 0.2], [0, 0.2]], 9); });
         m.style(hide.map(q => q * 0.6), MAT.skin, 0.25, 2.3).tube([[0, 2.3, 2.02], [0, 2.0, 2.3], [0, 1.3, 2.32], [0, 0.95, 2.3]], t => 0.06 + (t > 0.8 ? 0.07 : 0), 6);
@@ -554,8 +559,9 @@ void main(){
     // `house` : { lit : on voit la ménorah allumée, smoke : depuis quand l'encens brûle sur la pierre, ou -1 }.
     function inHouse(t, house) {
         const out = [], Q = C.THINGS, y = L.ulam;
+        // `lit` : true, ou le nombre de lampes allumées.
         if (house.lit) {
-            for (let k = -3; k <= 3; k++) { const f = 0.9 + 0.1 * Math.sin(t * 9 + k * 2.1), z = Q.menorah[1] + k * 0.29; out.push([Q.menorah[0], y + 3.19 * 1 + 0.02 * f, z, 0.19 * f, 5, 4.4, 3.4, 1, 1, k * 0.13 + 0.5], [Q.menorah[0], y + 3.18, z, 0.55, 0.5, 0.27, 0.09, 0.55 * f, 3, 0]); }
+            for (let k = -3; k <= 3 && (house.lit === true || k + 3 < house.lit); k++) { const f = 0.9 + 0.1 * Math.sin(t * 9 + k * 2.1), z = Q.menorah[1] + k * 0.29; out.push([Q.menorah[0], y + 3.19 * 1 + 0.02 * f, z, 0.19 * f, 5, 4.4, 3.4, 1, 1, k * 0.13 + 0.5], [Q.menorah[0], y + 3.18, z, 0.55, 0.5, 0.27, 0.09, 0.55 * f, 3, 0]); }
             for (let k = 0; k < 14; k++) { const a = (t * 0.06 + k / 14) % 1; out.push([Q.goldAltar[0] + 0.25 * Math.sin(a * 7 + k) * a * 3, y + 2 + a * 24, Q.goldAltar[1] + 0.25 * Math.cos(a * 6 + k) * a * 3, 0.16 + a * 2, 0.7, 0.68, 0.7, 0.26 * (1 - a) * Math.min(1, a * 9), 5, k * 0.17]); }
         }
         if (house.smoke >= 0) {
@@ -563,7 +569,9 @@ void main(){
             const x = Q.stone[0], z = Q.stone[1], full = Math.min(1, house.smoke / 12);
             out.push([x, y + 0.5, z, 0.7, 0.9, 0.22, 0.03, 0.5 + 0.08 * Math.sin(t * 7), 3, 0]);
             for (let k = 0; k < 26; k++) { const a = (t * 0.07 + k / 26) % 1; if (house.smoke < a * 9) continue; out.push([x + 0.2 * Math.sin(a * 9 + k), y + 0.5 + a * 37, z + 0.2 * Math.cos(a * 8 + k), 0.2 + a * 3, 1.2, 1.2, 1.2, 0.55 * (1 - a * 0.6) * Math.min(1, a * 14), 5, k * 0.17]); }
-            for (let k = 0; k < 64; k++) { const h = (k * 0.618) % 1, on = Math.min(1, Math.max(0, full * 1.7 - (1 - h))); if (on) out.push([-175 + (k * 0.382 % 1) * 13 + 0.5 * Math.sin(t * 0.2 + k), y + 1.8 + h * 34, z - 8 + (k * 0.755 % 1) * 16 + 0.5 * Math.cos(t * 0.17 + k), 5, 1.05, 1.1, 1.2, 0.5 * on, 5, k * 0.11]); }
+            for (let k = 0; k < 64; k++) { const h = (k * 0.618) % 1, on = Math.min(1, Math.max(0, full * 1.7 - (1 - h))), side = -7 + (k * 0.755 % 1) * 14 + 0.5 * Math.cos(t * 0.17 + k), up = 2.4 + h * 34;
+                // Jamais plus large que la place qui reste jusqu'au mur ou jusqu'au sol, sinon la pierre la coupe net.
+                if (on) out.push([-175 + (k * 0.382 % 1) * 13 + 0.5 * Math.sin(t * 0.2 + k), y + up, z + side, Math.min(5, 9.8 - Math.abs(side), up), 1.05, 1.1, 1.2, 0.5 * on, 5, k * 0.11]); }
         }
         return out;
     }
@@ -579,5 +587,5 @@ void main(){
     const CHUNKS = { land: [land, true], plants: [plants, true], table: [table, true], town: [town, true], mats: [mats, true], wild1: [() => wild(975, 830, 5), true], wild2: [() => wild(830, 640, 6), true], wild3: [() => wild(640, 450, 7), true], wild4: [() => wild(450, 268, 9), true],
         cityWalls: [cityWalls, true], street: [street, true], east: [() => quarter(38, 70, 13), true], west: [() => quarter(-222, -28, 14), true], mount: [mount, true], porticos: [porticos, true], soreg: [soregPart, true], courts: [courts, true], altar: [altar, true], sanctuary: [sanctuary, true], interior: [interior, true] };
 
-    root.AliyaGameScene = { shaders, CHUNKS, FRUIT, LAYERS, LOOKS, BR, VESSELS, panAt, pan: K.pan, spoon, person, ox, basket, reed, ground, light, puffs };
+    root.AliyaGameScene = { shaders, COL, MAT, lin, CHUNKS, FRUIT, LAYERS, LOOKS, BR, VESSELS, panAt, pan: K.pan, spoon, person, ox, basket, reed, ground, light, puffs };
 }(self));

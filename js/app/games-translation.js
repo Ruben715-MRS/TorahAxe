@@ -22,6 +22,10 @@ if (UI_LANG !== LanguageCore.BASE) {
     const way = AliyaGameCore, stops = way.HALTS.concat(way.VISIT, Object.values(way.NOTES), way.PLANTS, way.FIELD, way.BASKET, way.END);
     translateGameData('aliyaGame', stops, ['name', 'text', 'hint', 'go', 'title', 'ask', 'act', 'tied']);
     stops.forEach(s => { if (s.ref) s.ref = translationCite(s.ref); });
+    const kippur = KippurGameCore;
+    translateGameData('kippurGame', [kippur.CHAPTERS, kippur.MOVES, kippur.COUNT, kippur.PARADE, kippur.LOTS], ['name', 'text', 'end', 'title', 'ask', 'hint', 'act', 'go', 'choices', 'items', 'source']);
+    translateGameData('kippurGame', [kippur.MOVE_HINTS], Object.keys(kippur.MOVE_HINTS));
+    kippur.CHAPTERS.forEach(c => c.steps.forEach(s => { if (s.ref) s.ref = translationCite(s.ref); }));
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
     translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);

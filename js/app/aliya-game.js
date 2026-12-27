@@ -316,15 +316,17 @@ const AliyaGame = (function () {
         // Sans refaire tout le chemin : droit au pied du Sanctuaire.
         const temple = button('mg-icon', T('temple'), () => { if (passing || kippur.path || kippur.at) return; sound('playCardSlideSound'); through(() => { kippur = calm(); toHouse(-76, AX); walker.pitch = 0.3; }); });
         controls([-26.5, AX], [temple]);
-        say('hint', plain(coarse ? T('hint_touch') : T('hint_keys')));
+        say('hint', box => { plain(coarse ? T('hint_touch') : T('hint_keys'))(box); box.append(service()); });
     }
+    // Depuis la promenade : toute la journée du Cohen Gadol, dans « Le service de Kippour » (js/app/kippur-game.js).
+    const service = () => button('mg-btn', T('service'), () => { const node = root, back = onLeft; close(); openKippurGame('screen-aliyagame', () => open(node, back)); });
     function visitNote() {
         if (!walker.up && walker.z < 5) { const to = pilot; enterMount(() => { pilot = to; }); return; }
         if (walker.step < 4 && !walker.up) return;
         const N = C.NOTES, act = (id, label, fn) => say(id, titled(N[id], label && button('mg-btn', label, fn)));
         if (kippur.path) return act('between');
         if (kippur.at) return kippur.since < 0 ? act('inner', T('incense'), burn) : act('incense', T('backward'), leaveInner);
-        if (kippur.prayed) { if (Math.hypot(walker.x - kippur.prayed[0], walker.z - kippur.prayed[1]) < 3) return act('prayer'); kippur.prayed = null; }
+        if (kippur.prayed) { if (Math.hypot(walker.x - kippur.prayed[0], walker.z - kippur.prayed[1]) < 3) return say('prayer', titled(N.prayer, service())); kippur.prayed = null; }
         if (C.atLine(walker)) return act('line', T('kohanim'), () => { walker.kohen = true; sound('playCorrectSound', 1); say('', null); if (!pilot) pilot = C.OUT; });
         if (C.atVeil(walker)) return act('parokhet', T('kippur'), enterInner);
         const v = C.near(walker);
@@ -527,7 +529,8 @@ const AliyaGame = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
-    return { open, close, debug: { draw, start, visit, tie: id => tie(C.plant(id)), fillBasket, answer, go, stand, view, showTitle, pilot: p => { pilot = p; }, kohen: (x, z) => toHouse(x, z), enterInner, burn, leaveInner, set: o => { if ('hour' in o) hour = hourGoal = o.hour; if ('carry' in o) carry = o.carry; }, pause, resume, info: () => ({ kippur, mode, game, walker, cam, clock, hour, dark, convoy, quality: engine && engine.quality }) } };
+    // `ui` : ce que « Le service de Kippour » (js/app/kippur-game.js) partage avec ce jeu.
+    return { open, close, ui: { bottomOf, info, question, bounds, clamp, mix, smooth, near, ahead, note }, debug: { draw, start, visit, tie: id => tie(C.plant(id)), fillBasket, answer, go, stand, view, showTitle, pilot: p => { pilot = p; }, kohen: (x, z) => toHouse(x, z), enterInner, burn, leaveInner, set: o => { if ('hour' in o) hour = hourGoal = o.hour; if ('carry' in o) carry = o.carry; }, pause, resume, info: () => ({ kippur, mode, game, walker, cam, clock, hour, dark, convoy, quality: engine && engine.quality }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).
