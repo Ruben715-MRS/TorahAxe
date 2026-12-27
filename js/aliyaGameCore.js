@@ -92,6 +92,9 @@
         { id: 'women', x: 60, z: -317.5, r: 34, he: 'עֶזְרַת נָשִׁים', name: 'La cour des femmes', text: 'Elle est carrée, avec une salle à ciel ouvert dans chaque coin. Les Lévites y chantaient à Souccot, sur les quinze marches en demi-cercle.', ref: 'Michna Middot 2:5 ; Soucca 5:4' },
         { id: 'nicanor', x: -4, z: -317.5, r: 13, he: 'שַׁעַר נִקָּנוֹר', name: 'La porte de Nicanor', text: 'Toutes les portes ont été recouvertes d’or, sauf celle-ci : elle est restée en cuivre, qui brillait comme l’or.', ref: 'Michna Middot 2:3' },
         { id: 'altar', x: -23, z: -304, r: 12, he: 'מִזְבֵּחַ', name: 'L’autel', text: 'Il est fait de pierres entières, blanchies à la chaux, que le fer n’a jamais touchées. On y monte par une rampe, au sud.', ref: 'Michna Middot 3:1-4' },
+        // La rampe et le haut de l'autel, avec les cohanim : Middot 3:1 et 3:3 (une coudée pour leurs pas), Yoma 4:5 (on monte à l'est, on descend à l'ouest), Zevachim 6:3 (on tourne par la droite).
+        { id: 'ramp', x: -56, z: -270, r: 7, he: 'כֶּבֶשׁ', name: 'La rampe', text: 'Elle n’a pas de marches. Chaque jour, les cohanim montent du côté est et redescendent du côté ouest. À Kippour, le cohen gadol monte au milieu.', ref: 'Michna Middot 3:3 ; Yoma 4:5' },
+        { id: 'altarTop', x: -56, z: -321, r: 0, he: 'רֹאשׁ הַמִּזְבֵּחַ', name: 'En haut de l’autel', text: 'Un chemin d’une coudée fait le tour du feu, pour les pas des cohanim. Ils montent, tournent par la droite, puis redescendent.', ref: 'Michna Middot 3:1 ; Zevachim 6:3' },
         { id: 'heikhal', x: -23, z: -328, r: 14, he: 'הֵיכָל', name: 'Le Sanctuaire', text: 'Sa façade mesure cent coudées de haut, environ cinquante mètres. Une vigne d’or pendait au-dessus de l’entrée.', ref: 'Michna Middot 3:8 ; 4:6' },
         // Avec les cohanim : la cour de l'autel, l'oulam, puis le Saint (`room`). Places du Saint : la table au nord, la ménorah au sud (Exode 26:35), l'autel d'or au milieu, un peu vers l'entrée (Rambam, Beit HaBe'hira 3:17).
         { id: 'laver', x: -84, z: -298, r: 9, he: 'כִּיּוֹר', name: 'La cuve', text: 'Les cohanim s’y lavent les mains et les pieds avant d’entrer. Ben Katin lui a fait douze robinets.', ref: 'Michna Middot 3:6 ; Yoma 3:10' },
@@ -145,13 +148,27 @@
     var KIPPUR = [[-154.2, AXIS + 9], [-156.5, AXIS + 9], [-156.5, AXIS - 9], [-159, AXIS - 9], [-159, AXIS], [-163.5, AXIS]];
     var OUT = [-150.5, AXIS + 2.8];
     function stairs(d, count) { return Math.max(0, Math.min(count, Math.ceil(d / 0.5))) * 0.5; }
+    // L'autel, où l'on monte par la rampe : une pente sans marches, puis le chemin des cohanim autour du feu (Middot 3:1 et 3:3).
+    // `mid` : le milieu ; `top` : la demi-largeur du haut ; `high` : sa hauteur ; `walk` et `fire` : on marche entre les deux.
+    var RISE = { x: (ALTAR.x0 + ALTAR.x1) / 2, z: (ALTAR.z0 + ALTAR.z1) / 2, top: 14, high: 9, walk: 12.6, fire: 9.8, edge: 0.8 };
+    // De combien le sol monte ici, au-dessus de la cour.
+    function altarY(x, z) {
+        var r = ALTAR.ramp, head = RISE.z + RISE.top;
+        if (Math.abs(x - RISE.x) <= RISE.top && Math.abs(z - RISE.z) <= RISE.top) return RISE.high;
+        return x > r.x0 && x < r.x1 && z > head && z < r.z1 ? RISE.high * (r.z1 - z) / (r.z1 - head) : 0;
+    }
+    // Là où l'on marche : la rampe, sans aller jusqu'à ses bords, puis le tour du feu.
+    function onAltar(x, z) {
+        var r = ALTAR.ramp, d = Math.max(Math.abs(x - RISE.x), Math.abs(z - RISE.z));
+        return d <= RISE.walk && d >= RISE.fire || x > r.x0 + RISE.edge && x < r.x1 - RISE.edge && z >= RISE.z + RISE.fire && z <= r.z1 + R;
+    }
     // La hauteur du sol sur le mont, marches comprises.
     function mountY(x, z) {
         if (z > -250 || z < -385 || x > 127 || x < -205) return LEVEL.mount;
         if (x > 117) return LEVEL.mount + stairs(127 - x, 12);
         if (x > -18) { var r = Math.sqrt((x + 18) * (x + 18) + (z - AXIS) * (z - AXIS)); return LEVEL.women + stairs(12 - r, 15); }
         if (x < -76 && Math.abs(z - AXIS) < 50) return LEVEL.priests + stairs((-76 - x) / 2.9 + 1e-6, 12);
-        return x > -29 ? LEVEL.israel : LEVEL.priests;
+        return x > -29 ? LEVEL.israel : LEVEL.priests + altarY(x, z);
     }
     // Les murs où l'on bute, sur le mont : [x0, z0, x1, z1].
     var DOOR = 5;
@@ -183,7 +200,7 @@
         if (x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) return true;
         if (x < LINE + 1 && x > -205 && z < -250 && z > -385) {
             if (!p.kohen) return true;
-            if (INSIDE.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; })) return true;
+            if (!onAltar(x, z) && INSIDE.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; })) return true;
         }
         return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; });
     }
@@ -204,6 +221,14 @@
     var WAY = [[-34, AXIS], [-35, -343], [-75, -343], [-88, AXIS], [-104, AXIS], [-122, AXIS], [-134, AXIS + 2.8], [-153, AXIS + 2.8]];
     function guide(p, to) {
         if (!p.up) { if (p.z - to[1] < 9) return to; var z = Math.max(to[1], p.z - 8); return [z > 845 ? to[0] : roadAt(z).x, z]; }
+        // Sur l'autel : on en redescend d'abord, par le tour du feu puis par la rampe.
+        if (p.kohen && altarY(p.x, p.z) > 0) {
+            var ax = p.x - RISE.x, az = p.z - RISE.z, mid = (RISE.walk + RISE.fire) / 2;
+            if (az > mid - 1) return Math.abs(ax) < 6 ? [RISE.x, ALTAR.ramp.z1 + 3] : [RISE.x, RISE.z + mid];
+            return Math.abs(ax) > mid - 1 ? [RISE.x + (ax < 0 ? -mid : mid), RISE.z + mid] : [RISE.x + (ax < 0 ? -mid : mid), p.z];
+        }
+        // Au pied de la rampe : on s'écarte vers l'est, sinon l'on remonterait.
+        if (p.kohen && Math.abs(p.x - RISE.x) < 10 && p.z >= ALTAR.ramp.z1 && p.z < ALTAR.ramp.z1 + 12) return [RISE.x + 15, ALTAR.ramp.z1 + 7];
         var best = 0, bd = 1e9, tour = p.kohen ? TOUR.concat(WAY) : TOUR;
         tour.forEach(function (t, k) { var d = Math.hypot(t[0] - p.x, t[1] - p.z); if (d < bd) { bd = d; best = k; } });
         var a = tour[best], b = tour[Math.min(tour.length - 1, best + 1)];
@@ -269,7 +294,8 @@
     var TOTAL = SPECIES.length - 1 + HALTS.filter(function (h) { return !h.act; }).length;
 
     function near(p) {
-        var best = null, bd = 1;
+        var best = null, bd = 1, rise = p.up ? altarY(p.x, p.z) : 0;
+        if (rise > 0) return VISIT.filter(function (v) { return v.id === (rise < RISE.high ? 'ramp' : 'altarTop'); })[0];
         VISIT.forEach(function (v) { if ((v.z < 0) !== !!p.up || !!v.room !== inHoly(p) || (v.id === 'ulam') !== (!inHoly(p) && !!p.up && p.x < H.front + 1)) return; var d = Math.hypot(p.x - v.x, p.z - v.z) / v.r; if (d < bd) { bd = d; best = v; } });
         return best;
     }
@@ -279,7 +305,7 @@
         return p.up ? null : best;
     }
 
-    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
+    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, RISE: RISE, altarY: altarY, onAltar: onAltar, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
         roadAt: roadAt, heading: heading, halfWidth: halfWidth, mountY: mountY, blocked: blocked, walk: walk, guide: guide, createGame: createGame, plant: plant, tie: tie, put: put, halt: halt, arrive: arrive, reached: reached,
         answer: answer, next: next, found: found, near: near, nearPlant: nearPlant };
 }));

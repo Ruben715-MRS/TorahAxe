@@ -71,9 +71,11 @@
 
     // Pendant la visite : ce qu'on lit en s'approchant. `r` : à quelle distance du milieu. Les ustensiles reprennent le texte de leur étape.
     var VISIT = [
-        { id: 'court', x: 97, z: 25, r: 9 }, { id: 'altar', x: 62.5, z: 25, r: 8 }, { id: 'laver', x: 55.3, z: 32, r: 5 }, { id: 'table', x: 34, z: 23, r: 3.6 },
+        { id: 'court', x: 97, z: 25, r: 9 }, { id: 'altar', x: 62.5, z: 25, r: 8 }, { id: 'ramp', x: 62.5, z: 43, r: 4 }, { id: 'laver', x: 55.3, z: 32, r: 5 }, { id: 'table', x: 34, z: 23, r: 3.6 },
         { id: 'menorah', x: 34, z: 27.5, r: 3.6 }, { id: 'goldAltar', x: 37, z: 25, r: 2.6 }, { id: 'massakh', x: 51, z: 25, r: 4.5 }
     ];
+    // La rampe (Exode 20:23, avec Rachi : une pente, et le respect dû aux pierres de l'autel ; Lévitique 6:6 : le feu ne s'éteint pas).
+    var RAMP = { he: 'כֶּבֶשׁ', name: 'La rampe', ref: 'Exode 20:23 ; Lévitique 6:6', text: 'Les cohanim montent par ici pour servir. La Torah interdit les marches, par respect. En haut, le feu brûle sans jamais s’éteindre.' };
     var NOTES = {
         holy: 'Te voici dans le Saint. Seuls les cohanim y entraient pour servir.',
         parokhet: 'Derrière la parokhet, c’est le Saint des saints. Seul le cohen gadol y entrait, le jour de Yom Kippour.',
@@ -145,8 +147,13 @@
     var LIMIT = { x0: -30, x1: 135, z0: -30, z1: 80 };
 
     function inHoly(p) { return p.x > 19 && p.x < 50 && p.z > 19 && p.z < 31; }
+    // La rampe de l'autel : `rampY`, la hauteur du sol ; `onRamp`, là où l'on marche (sans aller jusqu'à ses bords), jusqu'au bord du feu.
+    var HIGH = 2.92;
+    function rampY(x, z) { var r = PLACES.ramp, end = r.z + r.d / 2; return Math.abs(x - r.x) < r.w / 2 && z < end && z > r.z - r.d / 2 - 1 ? Math.min(HIGH, HIGH * (end - z) / r.d) : 0; }
+    function onRamp(x, z) { var r = PLACES.ramp; return Math.abs(x - r.x) < r.w / 2 - 0.5 && z >= r.z - r.d / 2 + 0.7 && z <= r.z + r.d / 2 + R; }
     function blocked(x, z) {
         if (x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) return true;
+        if (onRamp(x, z)) return false;
         return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; });
     }
     // Avance de (dx, dz) en glissant le long des obstacles. `veil` : on vient de buter sur la parokhet.
@@ -178,6 +185,7 @@
     // Ce dont on est le plus près, parmi VISIT.
     function near(p) {
         var best = null, bestD = 1;
+        if (rampY(p.x, p.z) > 0) return 'ramp';
         VISIT.forEach(function (v) {
             var d = Math.sqrt((p.x - v.x) * (p.x - v.x) + (p.z - v.z) * (p.z - v.z)) / v.r;
             if (d < bestD && (inHoly(p) === (['table', 'menorah', 'goldAltar'].indexOf(v.id) >= 0))) { bestD = d; best = v.id; }
@@ -185,6 +193,6 @@
         return best;
     }
 
-    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
+    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
         next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked };
 }));

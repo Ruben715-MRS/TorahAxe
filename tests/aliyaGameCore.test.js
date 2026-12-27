@@ -97,3 +97,32 @@ test('le Temple suit la Michna Middot', () => {
     for (let k = 0; k < 200; k++) p = C.walk(p, -0.4, 0);
     assert.ok(p.x > C.LINE);
 });
+
+test('avec les cohanim, on monte sur l’autel par la rampe, on en fait le tour, et l’on redescend ; ailleurs, l’autel arrête', () => {
+    const go = (p, list) => list.reduce((q, t) => { for (let k = 0; k < 900 && Math.hypot(t[0] - q.x, t[1] - q.z) > 0.3; k++) { const d = Math.hypot(t[0] - q.x, t[1] - q.z), s = Math.min(0.2, d), y = C.mountY(q.x, q.z); q = C.walk(q, (t[0] - q.x) / d * s, (t[1] - q.z) / d * s); assert.ok(Math.abs(C.mountY(q.x, q.z) - y) < 0.3, 'ni marche ni saut'); } return q; }, p);
+    let p = { x: -56, z: -268, up: true, kohen: true };
+    assert.strictEqual(C.near(p).id, 'ramp');
+    p = go(p, [[-52, -290]]);
+    assert.strictEqual(C.near(p).id, 'ramp');
+    assert.ok(C.mountY(p.x, p.z) > C.LEVEL.priests + 3);
+    // Le tour par la droite : est, nord, ouest, puis la rampe.
+    p = go(p, [[-52, -309.8], [-44.8, -309.8], [-44.8, -332.2], [-67.2, -332.2], [-67.2, -309.8]]);
+    assert.ok(Math.hypot(p.x + 67.2, p.z + 309.8) < 0.5);
+    assert.strictEqual(C.near(p).id, 'altarTop');
+    assert.strictEqual(C.mountY(p.x, p.z), C.LEVEL.priests + 9);
+    assert.ok(C.blocked(p, -56, -321), 'le feu');
+    // Du haut, « Me guider » fait redescendre par la rampe, d'où que l'on parte.
+    [[-67.2, -309.8], [-56, -332.4], [-44.8, -321]].forEach(q => {
+        let w = { x: q[0], z: q[1], up: true, kohen: true }, n = 0;
+        for (; n < 4000 && !(w.x > -36 && w.z < -300); n++) { const t = C.guide(w, C.OUT), d = Math.hypot(t[0] - w.x, t[1] - w.z); assert.ok(d > 0.6, 'on ne s’arrête pas en chemin'); w = C.walk(w, (t[0] - w.x) / d * 0.2, (t[1] - w.z) / d * 0.2); }
+        assert.ok(w.x > -36 && w.z < -300, q.join());
+    });
+    // Ni par le côté de la rampe, ni par-dessus le bord.
+    let s = { x: -40, z: -285, up: true, kohen: true };
+    for (let k = 0; k < 200; k++) s = C.walk(s, -0.4, 0);
+    assert.ok(s.x > -48 && C.mountY(s.x, s.z) === C.LEVEL.priests);
+    s = { x: -44, z: -321, up: true, kohen: true };
+    for (let k = 0; k < 100; k++) s = C.walk(s, 0.4, 0);
+    assert.strictEqual(C.near(s).id, 'altarTop');
+    assert.ok(C.blocked({ up: true }, -56, -280), 'sans les cohanim, on ne passe pas');
+});

@@ -54,7 +54,7 @@ const AliyaGame = (function () {
     [[-5.4, 266], [5.2, 267], [-6.2, 261], [6, 260.5]].forEach((p, k) => STAND.push([k === 1 ? 'kohen2' : 'chief', p[0], p[1], Math.PI + (p[0] < 0 ? -0.4 : 0.4)]));
     for (let k = 0; k < 16; k++) { const s = k % 2 ? 1 : -1; STAND.push(['artisan' + (1 + k % 3), s * (6.1 + (k % 3) * 0.35), 226 - k * 10.5, -s * E + (k % 3 - 1) * 0.3]); }
     for (let k = 0; k < 12; k++) STAND.push([k % 2 ? 'levite1' : 'levite2', -28.5, AX + (k < 6 ? -1 : 1) * (11 + (k % 6) * 2.7), -E + (k % 3 - 1) * 0.12, L.israel + 2]);
-    [['man2', 66, -308, -E], ['woman2', 70, -304, -E], ['man3', 40, -329, -E], ['woman1', 88, -323, -2], ['man1', 134, -309, -E], ['man2', 60, -120, 2.4], ['woman1', 66, -117, 2.4], ['man3', 150, -270, 3], ['child', 72, -306, -E], ['man1', 34, -298, -E], ['kohen2', -36, -326, E], ['kohen2', -48, -283, 0.4], ['kohen2', -80, -310, 2], ['chief', 20, -90, 0.4]].forEach(p => STAND.push(p));
+    [['man2', 66, -308, -E], ['woman2', 70, -304, -E], ['man3', 40, -329, -E], ['woman1', 88, -323, -2], ['man1', 134, -309, -E], ['man2', 60, -120, 2.4], ['woman1', 66, -117, 2.4], ['man3', 150, -270, 3], ['child', 72, -306, -E], ['man1', 34, -298, -E], ['kohen2', -36, -326, E], ['kohen2', -45.4, -283, 0.4], ['kohen2', -80, -310, 2], ['chief', 20, -90, 0.4]].forEach(p => STAND.push(p));
 
     // --- Les sons ---------------------------------------------------------------------------------------------------------------------------------------------------
     // Une petite phrase de flûte, composée pour le jeu, qui change un peu à chaque fois ; pour les Lévites, des accords de lyre.
@@ -165,7 +165,7 @@ const AliyaGame = (function () {
         if (!walking()) return;
         const side = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0), fwd = clamp((keys.ArrowUp || keys.KeyW || keys.KeyZ ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0) - stick[1], -1, 1);
         if (side || fwd || stick[0]) { pilot = null; look = null; }
-        const max = C.inHoly(walker) ? 4.6 : walker.kohen && walker.x < -73 ? 8 : walker.up ? 15 : 9.5, field = mode === 'play' && game.phase === 'field', h = mode === 'play' ? C.halt(game) : null;
+        const max = C.inHoly(walker) ? 4.6 : walker.up && C.altarY(walker.x, walker.z) > 0 ? 7 : walker.kohen && walker.x < -73 ? 8 : walker.up ? 15 : 9.5, field = mode === 'play' && game.phase === 'field', h = mode === 'play' ? C.halt(game) : null;
         const stop = field ? 851 : h && h.at && h.at[1] > 0 ? h.at[1] - 1 : undefined;
         let dx, dz;
         if (pilot) {

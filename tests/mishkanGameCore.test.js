@@ -84,3 +84,16 @@ test('le Saint des saints : on ne franchit la parokhet qu\'en le demandant, et o
     assert.ok(G.walkInner(I.enter, 5, 0).out, 'en reculant, on ressort');
     assert.ok(!G.blocked(I.out.x, I.out.z) && I.out.x > G.VEIL_X + 0.7);
 });
+
+test('la visite : on monte sur la rampe de l’autel jusqu’au bord du feu, et pas par le côté', () => {
+    let p = { x: 62.5, z: 44 };
+    assert.strictEqual(G.near(p), 'ramp');
+    p = G.walk(p, 0, -40);
+    assert.ok(p.z < 28.6 && p.z > 28);
+    assert.ok(G.rampY(p.x, p.z) > 2.7);
+    assert.strictEqual(G.near(p), 'ramp');
+    p = G.walk(p, 0, 40);
+    assert.ok(p.z > 45 && G.rampY(p.x, p.z) === 0);
+    const side = G.walk({ x: 70, z: 34 }, -20, 0);
+    assert.ok(side.x > 64.3 && G.rampY(side.x, side.z) === 0);
+});

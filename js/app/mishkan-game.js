@@ -208,7 +208,7 @@ const MishkanGame = (function () {
         ui.note.hidden = !key;
         if (!key) return;
         if (key === 'hint') { ui.note.textContent = ui.hint; return; }
-        const s = C.step(key), title = el('b', '', s ? s.name : inner.at ? T('holiest') : T('holy'));
+        const s = key === 'ramp' ? C.RAMP : C.step(key), title = el('b', '', s ? s.name : inner.at ? T('holiest') : T('holy'));
         title.append(hebrew(s ? s.he : inner.at ? 'קֹדֶשׁ הַקֳּדָשִׁים' : 'הַקֹּדֶשׁ'));
         ui.note.replaceChildren(title, document.createTextNode(C.NOTES[key] || s.text));
         const act = { parokhet: [T('enter'), enterInner], inner: [T('incense'), burn], incense: [T('backward'), leaveInner] }[key];
@@ -229,7 +229,7 @@ const MishkanGame = (function () {
         const fx = clamp(ahead - stick[1], -1, 1);
         // Le manche tourne un peu le regard : on se promène d'un seul pouce.
         walker.yaw += (side * 1.7 + stick[0] * Math.abs(stick[0]) * 1.5) * dt;
-        const sx = stick[0] * 0.45, speed = (C.inHoly(walker) ? 3.6 : 9) * dt;
+        const sx = stick[0] * 0.45, speed = (C.inHoly(walker) ? 3.6 : C.rampY(walker.x, walker.z) > 0 ? 5 : 9) * dt;
         const c = Math.cos(walker.yaw), s = Math.sin(walker.yaw);
         const dx = (-c * fx + s * sx) * speed, dz = (-s * fx - c * sx) * speed;
         inner.dark = clamp(inner.dark + (inner.go ? dt : -dt) / 0.55, 0, 1);
@@ -250,8 +250,10 @@ const MishkanGame = (function () {
         if (mode === 'visit') {
             if (sky) { g = { eye: [78, 88, 96], target: [48, 0, 24], fov: 44 }; k = 1 - Math.exp(-dt * 2); }
             else {
-                const y = EYE + Math.sin(walker.step * 1.5) * 0.05, cp = Math.cos(walker.pitch), eye = [walker.x, y, walker.z];
-                g = { eye, target: [eye[0] - Math.cos(walker.yaw) * cp * 10, y + Math.sin(walker.pitch) * 10, eye[2] - Math.sin(walker.yaw) * cp * 10], fov: 62 };
+                const rise = C.rampY(walker.x, walker.z), y = EYE + rise + Math.sin(walker.step * 1.5) * 0.05;
+                // En haut de la rampe, face au feu, le regard s'abaisse un peu : sinon il passerait par-dessus.
+                const pitch = walker.pitch - 0.42 * clamp((rise - 1) / 1.7, 0, 1) * clamp(Math.sin(walker.yaw) * 2 - 0.8, 0, 1), cp = Math.cos(pitch), eye = [walker.x, y, walker.z];
+                g = { eye, target: [eye[0] - Math.cos(walker.yaw) * cp * 10, y + Math.sin(pitch) * 10, eye[2] - Math.sin(walker.yaw) * cp * 10], fov: 62 };
                 k = V.len(V.sub(cam.eye, eye)) > 4 ? 1 - Math.exp(-dt * 3) : 1 - Math.exp(-dt * 22);
             }
         }
