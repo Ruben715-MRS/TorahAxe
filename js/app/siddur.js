@@ -2621,7 +2621,21 @@ function sdRenderNodes(nodes, parent, skipMark) {
         let el;
         if (node.k) { const sp = sdSpecialNode(node); if (m && node.k === 'name') { const w = sdEl('span', sdVariantClass(m)); w.appendChild(sp); parent.appendChild(w); } else if (node.aram) parent.appendChild(sdAramEl(sp)); else parent.appendChild(sp); return; }
         if (node.t === 'text') {
-            const text = sdTextNode(node.v);
+            // Le signe d'inclinaison reste collé au mot qu'il annonce : seul au bout de la ligne précédente, on ne le voyait pas.
+            // (Le signe est déjà posé : les nœuds sont parfois rendus un par un.)
+            let v = node.v;
+            const sign = parent.lastChild;
+            if (!m && !node.aram && sign && sign.classList && sign.classList.contains('sd-bow')) {
+                const word = /^\S*/.exec(v)[0];
+                if (word) {
+                    const w = sdEl('span', 'sd-bow-word');
+                    parent.replaceChild(w, sign);
+                    w.append(sign, sdTextNode(word));
+                    v = v.slice(word.length);
+                    if (!v) return;
+                }
+            }
+            const text = sdTextNode(v);
             if (node.aram && !m) { parent.appendChild(sdAramEl(text)); return; }
             if (m) { el = sdEl('span', sdVariantClass(m)); el.appendChild(text); } else { parent.appendChild(text); return; }
         } else if (node.n === 'br') {
@@ -3627,6 +3641,7 @@ function sdJuxta(p, big) {
                     tokens.push({ w, bold: bold || !!big, bow }); bow = null;
                 });
             } else if (n.classList && n.classList.contains('sd-bow')) bow = n;
+            else if (n.classList && n.classList.contains('sd-bow-word')) walk(n, bold);
             else if (n.classList && n.classList.contains('sd-name')) { tokens.push({ el: n, bold: bold || !!big, bow, gloss: 'Éternel' }); bow = null; }
             else if (n.tagName === 'STRONG') walk(n, true);
             else { tokens.push({ el: n, bold, bow, gloss: '' }); bow = null; }
