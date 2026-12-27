@@ -20606,8 +20606,8 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 
 /* === Dictionnaire (js/app/lexicon.js) : le filtre de fréquence en sélecteur à cinq cases, l'index des lettres en ligne pleine largeur,
    et les suggestions pendant la frappe (des lignes juste sous la saisie ; le reste de l'écran est masqué tant qu'on tape). === */
-.tool-tabs.lex-level-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.tool-tabs.lex-level-tabs > .tool-tab { grid-column: span 1; flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 2px; font-size: 12.5px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.tool-tabs.lex-level-tabs { grid-template-columns: repeat(5, minmax(min-content, 1fr)); }
+.tool-tabs.lex-level-tabs > .tool-tab { grid-column: span 1; flex-direction: column; gap: 4px; min-height: 58px; padding: 6px 2px; font-size: clamp(11px, 3.3vw, 12.5px); line-height: 1.15; text-align: center; }
 .lex-level-dots { display: inline-flex; }
 .lex-level-dots .lex-pips i { width: 8px; height: 8px; background: currentColor; }
 .lex-level-dots.lex-level-0 .lex-pips i,
@@ -20645,7 +20645,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tool-tabs.lex-tier-tabs[data-n="2"] { --tier-cols: 2; }
 .tool-tabs.lex-tier-tabs[data-n="3"] { --tier-cols: 3; }
 .tool-tabs.lex-tier-tabs[data-n="4"] { --tier-cols: 4; }
-.tool-tabs.lex-tier-tabs > .tool-tab { grid-column: span 1; }
+.tool-tabs.lex-tier-tabs > .tool-tab { grid-column: span 1; overflow-wrap: anywhere; }
 
 /* Dictionnaire araméen : les suggestions pendant la frappe masquent ce qui suit la saisie (les onglets et le bouton au-dessus restent en place, pour que la saisie ne saute pas). */
 #screen-tool-gemara.is-lex-typing .tool-field ~ :not(.lex-sugg), #screen-tool-glossary.is-lex-typing .tool-panel > :not(.tool-field):not(.lex-sugg) { display: none; }
