@@ -2110,7 +2110,7 @@ window.TORAHAXE_UI.games = {
   "Sortie d’Égypte": "Out of Egypt",
   "Cours, saute et attrape les dix plaies dans l’ordre, jusqu’à la mer et au mont Sinaï": "Run, jump and catch the ten plagues in order, on to the sea and Mount Sinai",
   "Jeu de plateforme : cours et saute des dix plaies jusqu’au mont Sinaï": "Platform game: run and jump from the ten plagues to Mount Sinai",
-  "La sortie d’Égypte": "The exodus from Egypt",
+  "La sortie d’Égypte": "The Exodus",
   "L’arche de Noa’h": "Noah’s Ark",
   "Fais monter les animaux dans l’arche : purs, sept couples ; impurs, deux couples": "Send the animals into the ark: pure ones, seven pairs; impure ones, two pairs",
   "Animaux purs ou impurs : fais-les monter": "Pure or impure animals: get them aboard",
