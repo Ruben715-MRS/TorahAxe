@@ -159,7 +159,7 @@
             { text: 'Le foie, trop riche en sang, se grille directement sur la flamme.', ref: 'Yoré Déa 73:1' },
             { text: 'Les poissons ne demandent ni abattage rituel ni salage.', ref: 'Houlin 27b' }
         ] },
-        { id: 'laitviande', title: 'Viande et lait : jamais ensemble', hint: 'Ni cuits, ni mangés, ni utilisés ensemble', go: { tab: 'melanges', label: 'Les délais et les détails' }, items: [
+        { id: 'laitviande', title: 'Viande et lait : jamais ensemble', hint: 'Ni cuits, ni mangés, ni utilisés ensemble', go: { tab: 'melanges', label: 'Temps d’attente et détails' }, items: [
             { text: 'La Torah le dit trois fois : on ne cuit pas, on ne mange pas et on ne tire aucun profit d’un mélange de viande et de lait. Pour la volaille, l’interdit vient des Sages.', ref: 'Exode 23:19 ; 34:26 ; Deutéronome 14:21 ; Yoré Déa 87' },
             { text: 'Après la viande, on attend avant de prendre du lait, et chaque famille a sa vaisselle.', ref: 'Yoré Déa 89' }
         ] },
