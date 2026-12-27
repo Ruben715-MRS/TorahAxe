@@ -102,11 +102,18 @@ test('La mer s’ouvre : rien, à l’écran, ne trahit le bon mot ; le vent ne 
 
 test('La mer s’ouvre : on arrive de jour, la mer s’ouvre et l’on traverse de nuit, on chante au matin (Exode 14:10, 14:20-22, 14:27-30)', () => {
     const time = id => C.CHAPTERS.flatMap(c => c.steps).find(s => s.id === id).time;
-    assert.strictEqual(time('camp'), 'day');
+    ['camp', 'army'].forEach(id => assert.strictEqual(time(id), 'day', id));
     ['cloud', 'go', 'wade', 'wind', 'open', 'run'].forEach(id => assert.strictEqual(time(id), 'night', id));
     ['drums', 'sing'].forEach(id => assert.strictEqual(time(id), 'morning', id));
     const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
     assert.match(code, /if \(place === 'run'\) \{[^}]*\}; hour = 1; \}/);
+});
+
+test('La mer s’ouvre : au bord de la mer, les gens et la colonne bougent ; l’armée arrive après le campement (Exode 14:2-10)', () => {
+    assert.deepStrictEqual(C.CHAPTERS[0].steps.map(s => s.id), ['camp', 'army', 'cloud', 'go', 'wade']);
+    const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
+    assert.strictEqual((code.match(/S\.pillar\(/g) || []).length, (code.match(/, (?:8|5|3\.4), clock\)/g) || []).length, 'une colonne sans le temps serait immobile');
+    assert.match(code, /living\(k, form/);
 });
 
 test('« Sortie d’Égypte » : la traversée reste de nuit, et le jour ne se lève qu’à la sortie de l’eau (Exode 14:20-27)', () => {

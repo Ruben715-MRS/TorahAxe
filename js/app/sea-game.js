@@ -31,6 +31,9 @@ const SeaGame = (function () {
     const SHORE_END = -900;
     const VIEWS = {
         camp: { eye: [13, 11, 52], target: [-3, 2, -8], fov: 46, lift: 0.14 },
+        idol: { eye: [17, 8.5, 14], target: [-22, 13, 84], fov: 44, lift: 0.16, speed: 0.55 },
+        army: { eye: [6, 8.5, 16], target: [-1, 9, 120], fov: 40, lift: 0.04, speed: 0.9 },
+        charge: { eye: [3, 12.5, 55], target: [-1, 6, 118], fov: 25, lift: 0.14, speed: 0.3 },
         cloud: { eye: [7, 6, 2], target: [-2, 13, 80], fov: 52, lift: 0.18 },
         edge: { eye: [8, 5.2, 14], target: [-3, 1.6, -9], fov: 46, lift: 0.2 },
         wade: { eye: [3.4, 4.4, 0], target: [-0.6, 0.9, 0], fov: 46, lift: 0.18 },
@@ -47,6 +50,39 @@ const SeaGame = (function () {
     const near01 = k => { const s = Math.sin(k * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
     // Ceux qui marchent avec nous entre les murs, de chaque côté des trois chemins.
     function gather(z) { crowd = []; for (let k = 0; k < 24; k++) crowd.push({ form: PEOPLE[k % PEOPLE.length], x: (k % 2 ? 1 : -1) * (9 + 3 * near01(k)), z: z + 6 - k * 6.6, v: 3.4 + 1.4 * near01(k + 50), step: k }); }
+    // Chacun vit sa vie : il regarde autour de lui, fait quelques pas, s'arrête, revient. Les enfants courent en rond.
+    // Les huit secondes d'un aller-retour dépendent de la personne ; `flee` : de combien elle recule vers la mer (de 0 à 1).
+    const turnBy = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+    function living(k, form, x, z, yaw, flee) {
+        const r = near01(k + 31), away = flee ? smooth(2.5 + 4 * r, 7 + 4 * r, flee) : 0, run = flee ? smooth(2.3 + 4 * r, 2.9 + 4 * r, flee) * (1 - smooth(6.4 + 4 * r, 7.2 + 4 * r, flee)) : 0;
+        z -= away * Math.min(z - 7, 7 + 9 * near01(k + 12));
+        if (form === 'kid' && !flee) { const w = (k % 2 ? 1 : -1) * (0.75 + 0.3 * r), a = clock * w + k * 2; return [x + Math.cos(a) * 2.1, z + Math.sin(a) * 2.1, w > 0 ? Math.PI - a : -a, [clock * 7 + k, 0.55]]; }
+        const span = 11 + 7 * r, t = (clock / span + r * 7) % 1, reach = (form === 'lamb' || form === 'goat' ? 1.4 : 1.8) + 2.2 * near01(k + 62), to = near01(k + 93) * 6.283;
+        const go = smooth(0.22, 0.5, t) - smooth(0.72, 1, t), walk = smooth(0.2, 0.25, t) * (1 - smooth(0.46, 0.51, t)) + smooth(0.7, 0.75, t) * (1 - smooth(0.96, 1, t));
+        let look = yaw + 0.38 * Math.sin(clock * (0.45 + 0.3 * r) + k * 2.1);
+        look = turnBy(look, t < 0.6 ? to : to + Math.PI, walk);
+        look = turnBy(look, 0, run);
+        const nx = x + Math.sin(to) * go * reach, side = x < 0 ? -1 : 1;
+        return [side * clamp(side * nx, 2.6, 19.5), z - Math.cos(to) * go * reach, look, [clock * (2.6 + 5 * run) + k, 0.07 + 0.3 * walk + 0.4 * run]];
+    }
+    // Ce qui entoure le campement (Exode 14:2) : les deux rochers de Pi-ha'Hirot et la vallée d'où viennent les chars, Baal-Tsefon en face, la tour (Migdol), les tentes.
+    const LAND = [['crag1', -40, 146, 0.2, 56], ['crag2', 37, 152, -0.2, 50], ['idol', -29, 84, 0.44, 1], ['tower', 42, 106, -0.5, 1]], BIG = { crag1: 1, crag2: 1, idol: 1, tower: 1, chariots1: 1, chariots2: 1, troop: 1, pharaoh: 1 };
+    for (let k = 0; k < 14; k++) LAND.push([k % 3 ? 'tent1' : 'tent2', (k % 2 ? 1 : -1) * (25 + 9 * (k % 3) + 3 * near01(k + 5)), 17 + Math.floor(k / 2) * 7.4, near01(k + 8) * 0.8 - 0.4, 0.9 + 0.25 * near01(k)]);
+    for (let k = 0; k < 34; k++) { const r = near01(k + 200), z = 9 + near01(k + 230) * 112; LAND.push([k % 3 === 0 ? 'bush' : k % 2 ? 'rock1' : 'rock2', (k % 2 ? 1 : -1) * (z < 68 ? 46 + r * 30 : 20 + r * 44), z, r * 6, k % 3 === 0 ? 1 + r : 0.5 + 1.8 * r * r]); }
+    // L'armée : Pharaon devant (Rachi sur 14:10), puis les chars, puis les hommes à pied. Elle vient de loin et ne rejoint jamais le camp.
+    function army(put) {
+        const t = clock - act.at, front = 102 + 235 * Math.exp(-t / 8.5), v = 235 / 8.5 * Math.exp(-t / 8.5), quick = 0.14 + 0.5 * clamp(v / 12, 0, 1);
+        const row = (form, x, z, k, pace) => put(form, x + 0.6 * Math.sin(clock * 0.7 + k * 3), floor(x, z) + Math.abs(Math.sin(clock * pace + k)) * 0.22 * quick, z + 1.6 * Math.sin(clock * 0.5 + k * 1.7), 0, 1, [clock * pace * 1.6 + k, quick]);
+        row('pharaoh', -1, front - 15, 0, 6);
+        for (let k = 0; k < 16; k++) row(k % 3 ? 'chariots1' : 'chariots2', (k % 2 ? 1 : -1) * 7.8 + (k % 4 > 1 ? 1.6 : -1.2), front + Math.floor(k / 2) * 11.5, k + 1, 6);
+        for (let k = 0; k < 16; k++) row('troop', (k % 2 ? 1 : -1) * 7.6, front + 98 + Math.floor(k / 2) * 4.6, k + 20, 4);
+        return front;
+    }
+    // Où est la colonne, au bord de la mer : devant le camp le jour ; à la nuit, elle en fait le tour et se place derrière (Exode 14:19).
+    function pillarAt() {
+        const id = step() ? step().id : '', k = id === 'camp' || id === 'army' ? 0 : id === 'cloud' ? smooth(0.4, 7, clock - act.at) : 1, a = -1.41 + 3.14 * k, x = 5 + Math.cos(a) * 68, z = 21 + Math.sin(a) * 68;
+        return [x, Math.max(5, floor(x, z) + 1), z];
+    }
     function cast(put) {
         const s = step(), id = s ? s.id : '', idle = k => [clock * 2 + k, 0.05], hero = prefs.hero === 'girl' ? 'girl' : 'boy';
         const stand = (form, x, z, yaw, gait) => put(form, x, floor(x, z), z, yaw, SIZE[form] || 1, gait || idle(x));
@@ -55,14 +91,17 @@ const SeaGame = (function () {
             put(hero, me.x, me.y + up + Math.abs(Math.sin(me.step)) * 0.22 * quick, me.z, clamp((me.lane * LANE - me.x) * 0.09, -0.5, 0.5), SIZE[hero], [me.step, 0.08 + 0.75 * Math.min(1, quick)]);
             crowd.forEach(p => put(p.form, p.x, floor(p.x, p.z), p.z, 0, SIZE[p.form] || 1, [p.step, 0.4]));
         } else if (placeOf(scene) === 'shore') {
-            const flee = id === 'camp' || id === 'cloud';
-            for (let k = 0; k < 34; k++) { const x = (k % 2 ? 1 : -1) * (3.4 + (k * 0.618 % 1) * 15), z = 13 + Math.floor(k / 2) * 1.9 + near01(k) * 2; if (scene === 'wade' && z < 16 || scene === 'rock' && Math.abs(x) < 9 && z > 17) continue; stand(PEOPLE[k % PEOPLE.length], x, z, flee ? (k % 3 ? Math.PI + 0.6 * Math.sin(k) : 0.5 * Math.sin(k)) : 0.35 * Math.sin(k * 2.1)); }
-            if (id !== 'camp' && id !== 'cloud') {
+            const flee = id === 'camp' || id === 'cloud' || id === 'army', since = clock - act.at;
+            LAND.forEach(q => put(q[0], q[1], floor(q[1], q[2]) - (q[0].startsWith('crag') ? 2 : 0.1), q[2], q[3], q[4]));
+            if (id === 'army') army(put);
+            for (let k = 0; k < (flee ? 46 : 34); k++) { const x = (k % 2 ? 1 : -1) * (3.4 + (k * 0.618 % 1) * 15), z = 13 + Math.floor(k / 2) * 1.9 + near01(k) * 2; if (scene === 'wade' && z < 16 || scene === 'rock' && Math.abs(x) < 9 && z > 17) continue; const form = PEOPLE[k % PEOPLE.length], q = living(k, form, x, z, id === 'army' ? Math.PI + 0.3 * Math.sin(k) : id === 'camp' ? k * 1.9 : flee ? (k % 3 ? Math.PI + 0.6 * Math.sin(k) : 0.5 * Math.sin(k)) : 0.35 * Math.sin(k * 2.1), id === 'army' ? since : 0); stand(form, q[0], q[1], q[2], q[3]); }
+            const glance = 0.3 * Math.sin(clock * 0.7);
+            if (!flee) {
                 const z = act.nz === undefined ? 1.5 : act.nz, moved = id === 'wade' && Math.abs((act.goalZ || 0) - z) > 0.05;
                 stand('nahchon', -0.8, id === 'go' ? 3 : id === 'wade' ? z : 4.5, 0, [clock * 6, moved ? 0.4 : 0.05]);
-                stand('moshe', -6.5, 5, 0.22);
-                if (id !== 'wade') stand(hero, 2.4, 6.5, -0.1);
-            } else { stand(hero, 4.6, id === 'cloud' ? 14 : 24, id === 'cloud' ? Math.PI : 0.2); }
+                stand('moshe', -6.5, 5, 0.22 + 0.25 * glance, [clock * 1.4, 0.09]);
+                if (id !== 'wade') stand(hero, 2.4, 6.5, -0.1 + glance, [clock * 2, 0.1]);
+            } else { stand(hero, id === 'army' ? 1.4 : 4.6, id === 'cloud' ? 14 : id === 'army' ? 30 : 24, (id === 'camp' ? 0.2 : Math.PI) + glance, [clock * 2, 0.1]); }
         } else {
             const o = beach(), beat = act.song ? Math.max(0, 1 - (clock - act.hit) / 0.3) : 0, sway = k => 0.24 * Math.sin(clock * 3.49 / C.REFRAIN.beat * 0.9 + k), dance = scene === 'dance';
             // Myriam et les femmes d'un côté, Moché et les hommes de l'autre ; tous tournent le dos à la mer refermée.
@@ -142,7 +181,7 @@ const SeaGame = (function () {
         layer(topBar(), box, bottomOf(list));
     }
     // Ce qui compte : une réussite par étape à jouer, et chaque mot de la Chira.
-    const counted = s => s.type !== 'tell' && s.type !== 'split' && s.type !== 'run';
+    const counted = s => s.type !== 'tell' && s.type !== 'watch' && s.type !== 'split' && s.type !== 'run';
     const total = k => C.CHAPTERS[k].steps.filter(counted).length + (C.CHAPTERS[k].steps.some(s => s.type === 'run') ? C.TOTAL : 0);
     function start(k) { clearTimers(); clearWords(); mode = 'play'; race = null; game = C.create(k, { hard: prefs.hard }); act = {}; turn = [0, 0]; through(enter); }
     function through(fn) { passing = fn; layer(); }
@@ -151,7 +190,7 @@ const SeaGame = (function () {
         cut = placeOf(was) !== placeOf(id) || dark > 0.9; scene = id; turn = [0, 0];
         if (!v) { goal = null; shiftGoal = 0; return; }
         const o = onBeach(id) ? beach() : 0, h = o ? floor(0, o) - 1 : 0;
-        goal = { eye: [v.eye[0], v.eye[1] + h, v.eye[2] + o], target: [v.target[0], v.target[1] + h, v.target[2] + o], fov: v.fov, speed: id === 'wall' ? 0.55 : 1.8 };
+        goal = { eye: [v.eye[0], v.eye[1] + h, v.eye[2] + o], target: [v.target[0], v.target[1] + h, v.target[2] + o], fov: v.fov, speed: v.speed || (id === 'wall' ? 0.55 : 1.8) };
         shiftGoal = v.lift;
     }
     function enter() {
@@ -166,7 +205,9 @@ const SeaGame = (function () {
     function done() { const before = step(); C.next(game); if (game.phase === 'done') { finish(); return; } const a = scene, b = step().view; if (placeOf(a) !== placeOf(b) || b === 'wade' || before.time !== step().time) through(enter); else enter(); }
     function reveal() { layer(topBar(), info(step(), T('continue'), done)); }
     const GAMES = {
-        tell: s => layer(topBar(), info(s, s.act, () => { C.finish(game, true); done(); })),
+        tell: s => { layer(topBar(), info(s, s.act, () => { C.finish(game, true); done(); })); if (s.id === 'camp') later(() => { if (step() === s) see('idol'); }, 3200); },
+        // L'armée arrive : on regarde, puis on lit.
+        watch: s => { layer(topBar()); whoosh(12, 0.13, 45, 210); later(() => whoosh(12, 0.12, 60, 240), 7000); later(() => see('charge'), 3000); later(() => { C.finish(game, true); layer(topBar(), info(s, s.act, done)); }, 9500); },
         ask: function again(s, wrong) {
             if (!wrong) game.order = [0, 1, 2].sort(() => Math.random() - 0.5);
             layer(topBar(), question(wrong || s.ask, !!wrong, game.order.map(k => ({ id: k, name: s.choices[k] })), k => {
@@ -347,13 +388,16 @@ const SeaGame = (function () {
         const parts = [{ mesh: meshes.land, t: 9, mode: 1, place: at, noShadow: true }, { mesh: meshes.left, t: 9, mode: 2, place: at, noShadow: true }, { mesh: meshes.right, t: 9, mode: 2, place: at, noShadow: true }];
         players.forEach(([form, x, y, z, yaw, scale, gait]) => {
             const q = V.sub([x, y + 1.5, z], c.eye), d = V.len(q), shade = Math.hypot(x - center[0], z - center[2]) < size;
-            if (d > 185 || V.dot(q, fwd) < -4 && !shade) return;
+            if (d > (BIG[form] ? 480 : 185) || V.dot(q, fwd) < (BIG[form] ? -20 : -4) && !shade) return;
             parts.push({ mesh: forms[form], t: 9, place: [x, y, z, yaw], gait: [gait ? gait[0] : 0, gait ? gait[1] : 0, scale || 1, 0], noShadow: !shade || d > 90 });
         });
         const puffs = [], flick = 1 + 0.06 * Math.sin(clock * 9) + 0.04 * Math.sin(clock * 15.3);
-        if (place === 'shore') puffs.push(...S.pillar(-6, 6, 88, 8));
+        const post = place === 'shore' ? pillarAt() : null;
+        if (post) puffs.push(...S.pillar(post[0], post[1], post[2], 8, clock));
+        // La poussière que soulèvent les chars.
+        if (step() && step().id === 'army' && place === 'shore') { const front = 102 + 235 * Math.exp((act.at - clock) / 8.5); for (let k = 0; k < 44; k++) { const a = (clock * (0.16 + 0.08 * near01(k)) + near01(k + 40)) % 1, x = (near01(k + 60) - 0.5) * 40, z = front + near01(k + 80) * 105 + a * 14; puffs.push([x + 3 * Math.sin(a * 3 + k), floor(x, z) + 1 + a * 9, z, 3.5 + a * 8, 0.95, 0.72, 0.48, 0.34 * Math.sin(a * Math.PI), 0, k * 0.23]); } }
         // Pendant la traversée, la colonne de feu va devant (Rachi sur Exode 14:20).
-        if (place === 'run' && light.night > 0.02) puffs.push(...S.pillar(0, floor(0, me.z - 78), me.z - 78, 3.4).map(p => { p[7] *= light.night; return p; }));
+        if (place === 'run' && light.night > 0.02) puffs.push(...S.pillar(0, floor(0, me.z - 78), me.z - 78, 3.4, clock).map(p => { p[7] *= light.night; return p; }));
         // Les embruns, au bord des murs ; le vent de sable et d'eau pendant la nuit.
         if (opened && place !== 'beach') for (let k = 0; k < 30; k++) { const a = (clock * 0.22 + k * 0.37) % 1, s = k % 2 ? 1 : -1, z = c.eye[2] - 14 - k * 6 - (k * 3.7 % 5); if (Math.min(-z, z - sea.end) < 60) continue; puffs.push([s * (15 - a * 3.5), 1.5 - a * 9, z, 1.6 + a * 2.6, 0.95, 1, 1, 0.13 * Math.sin(a * Math.PI), 0, k * 0.31]); }
         if (sea.wind > 0.05 && place === 'shore') for (let k = 0; k < 34; k++) { const a = (clock * (0.35 + 0.2 * near01(k)) + near01(k + 9)) % 1; puffs.push([(near01(k + 3) - 0.5) * 70, 1 + near01(k + 5) * 12, -110 + a * 150, 3 + 4 * a, 0.8, 0.9, 1, 0.1 * sea.wind * Math.sin(a * Math.PI), 0, k * 0.29]); }
@@ -362,11 +406,11 @@ const SeaGame = (function () {
         sparks.forEach(q => { const a = clock - q.at, f = 1 - a / 0.9; puffs.push([q.p[0] + q.v[0] * a, q.p[1] + q.v[1] * a - 5 * a * a, q.p[2] + q.v[2] * a, 0.5 * f + 0.15, 2.4 * soft, 1.6 * soft, 0.5 * soft, f, 3, 0]); });
         // Quand la mer s'ouvre, la colonne de feu paraît au bout du passage.
         const lead = act.split === undefined ? 0 : smooth(3, 8, clock - act.split);
-        if (lead > 0) puffs.push(...S.pillar(0, floor(0, -88), -88, 5).map(p => { p[7] *= lead; return p; }));
+        if (lead > 0) puffs.push(...S.pillar(0, floor(0, -88), -88, 5, clock).map(p => { p[7] *= lead; return p; }));
         const fire = light.night * (place === 'beach' ? 0 : 1);
         vp = engine.frame({
             ms, camera: c, parts, puffs, shadows: center.join() !== snap || frames % 2 === 0, light: { dir: light.sun, center, size, reach: 160 },
-            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: light.night, uWind: sea.wind, uFog: place === 'run' ? 0.0058 : opened ? 0.0032 : 0.0016, uFireP: place === 'run' ? [0, me.y + 15, me.z - 34] : V.mix([-6, 26, 80], [0, 12, -38], lead), uFireC: V.mul([5.2, 2.5, 0.85], fire * flick * (1 + 0.5 * lead)), uOpen: sea.open, uEnd: sea.end, uLevel: sea.level, uLampP: [0, 0, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0], uKippur: 0, uSmoke: 0 },
+            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: light.night, uWind: sea.wind, uFog: place === 'run' ? 0.0058 : opened ? 0.0032 : 0.0016, uFireP: place === 'run' ? [0, me.y + 15, me.z - 34] : V.mix(post ? [post[0], post[1] + 20, post[2] - 8] : [-6, 26, 80], [0, 12, -38], lead), uFireC: V.mul([5.2, 2.5, 0.85], fire * flick * (1 + 0.5 * lead)), uOpen: sea.open, uEnd: sea.end, uLevel: sea.level, uLampP: [0, 0, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0], uKippur: 0, uSmoke: 0 },
             post: { cut: 1.15, uniforms: { uExposure: exposure * (1 - dark), uBloom: 0.13, uFlash: 0 } }
         });
         snap = center.join();

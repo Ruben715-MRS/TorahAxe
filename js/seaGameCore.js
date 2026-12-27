@@ -16,6 +16,9 @@
 //  - les heures : on arrive de jour (« ils levèrent les yeux », 14:10), la mer s’ouvre et l’on traverse de nuit (14:20-22 ; « à la dernière veille », 14:24), on en sort à l’aube
 //    (« aux approches du matin », 14:27 ; « en ce jour », 14:30) ; la colonne de feu qui éclaire la nuit et va devant Israël : Rachi sur 14:20 ;
 //  - la nuée qui éclaire d’un côté et obscurcit de l’autre : Exode 14:20 et Rachi ; les bébés qui chantent : Sota 30b ; les tambourins emportés d’Égypte : Rachi sur 15:20 ;
+//  - le campement : Pi-ha’Hirot, « deux rochers élevés et dressés » avec une vallée entre eux, et Baal-Tsefon, la seule idole restée debout, pour tromper les Égyptiens (Rachi sur 14:2) ;
+//    Pharaon s’avance devant son armée (Rachi sur 14:10) ; six cents chars d’élite (14:7). L’aspect de la statue, sa taille, la tour (« Migdol » veut dire tour), l’allure des soldats et la place de
+//    chacun sont des choix de dessin ; la statue reste volontairement sans visage. La colonne est devant le camp le jour et ne passe derrière qu’à la nuit (14:19) ;
 //  - le lieu, la profondeur de la mer, les rochers, les poissons et les habits sont des choix de dessin, sans source ; Moché est montré de dos ou de loin, comme dans « Sortie d’Égypte ».
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -23,11 +26,12 @@
 }(typeof self !== 'undefined' ? self : this, function () {
     'use strict';
 
-    // Les étapes. `time` : l'heure du récit ('day' le jour de l'arrivée, 'night' la nuit, 'morning' le matin d'après). `type` : 'tell' on lit ; 'ask' une question (la bonne réponse d'abord) puis on lit ; 'wade' les pas dans l'eau ; 'split' la mer s'ouvre ; 'run' la course et ses
+    // Les étapes. `time` : l'heure du récit ('day' le jour de l'arrivée, 'night' la nuit, 'morning' le matin d'après). `type` : 'tell' on lit ; 'watch' on regarde, puis on lit ; 'ask' une question (la bonne réponse d'abord) puis on lit ; 'wade' les pas dans l'eau ; 'split' la mer s'ouvre ; 'run' la course et ses
     // versets ; 'song' le tambourin. `view` : la vue (js/app/sea-game.js).
     var CHAPTERS = [
         { id: 'shore', name: 'Les pas de Nahchon', he: 'נַחְשׁוֹן', text: 'La mer devant, l’armée derrière : qui osera avancer ?', steps: [
-            { id: 'camp', time: 'day', type: 'tell', view: 'camp', title: 'Devant la mer', he: 'עַל הַיָּם', ref: 'Exode 14:9-10', act: 'Que faire ?', text: 'Tu es sorti d’Égypte. Le peuple campe au bord de la mer. Mais au loin, Pharaon arrive avec ses chars ! Tout le monde a peur et crie vers Hachem.' },
+            { id: 'camp', time: 'day', type: 'tell', view: 'camp', title: 'Devant la mer', he: 'עַל הַיָּם', ref: 'Exode 14:2-3 ; Rachi', act: 'Regarder au loin', text: 'Tu es sorti d’Égypte. Le peuple campe au bord de la mer, en face de la statue de Baal-Tsefon. De toutes les idoles d’Égypte, elle seule est restée debout : Pharaon va croire qu’elle est la plus forte !' },
+            { id: 'army', time: 'day', type: 'watch', view: 'army', title: 'Les Égyptiens arrivent', he: 'וּפַרְעֹה הִקְרִיב', ref: 'Exode 14:6-10', act: 'Que faire ?', text: 'Pharaon avance en tête, avec six cents chars d’élite et toute son armée. Devant toi, la mer ; derrière, les chars ! Tout le monde a peur et crie vers Hachem.' },
             { id: 'cloud', time: 'night', type: 'ask', view: 'cloud', title: 'La colonne de nuée', he: 'עַמּוּד הֶעָנָן', ref: 'Exode 14:19-20', ask: 'La colonne de nuée passe derrière le camp. Que fait-elle pendant la nuit ?', choices: ['Elle éclaire Israël et cache les Égyptiens dans le noir', 'Elle fait tomber la pluie', 'Elle ramène le peuple en Égypte'], hint: 'Elle est placée juste entre les deux camps.', text: 'D’un côté, la lumière ; de l’autre, l’obscurité. De toute la nuit, les deux camps ne se sont pas approchés l’un de l’autre.' },
             { id: 'go', time: 'night', type: 'ask', view: 'edge', title: '« Qu’ils avancent ! »', he: 'וְיִסָּעוּ', ref: 'Exode 14:15', ask: 'La mer est encore fermée. Que dit Hachem à Moché ?', choices: ['« Dis aux enfants d’Israël d’avancer »', '« Construisez des bateaux »', '« Faites demi-tour »'], hint: 'Il leur demande d’avoir confiance.', text: 'Avancer… dans l’eau ? Chaque tribu disait : « Ce n’est pas moi qui entrerai le premier ! » Alors un homme de la tribu de Yéhouda s’est élancé : Nahchon ben Aminadav.' },
             { id: 'wade', time: 'night', type: 'wade', view: 'wade', title: 'Jusqu’au cou', he: 'קָפַץ נַחְשׁוֹן', ref: 'Sota 37a', text: 'Pendant ce temps, Moché priait longuement. Hachem lui dit : « Mes bien-aimés sont en danger dans la mer, et toi, tu prolonges ta prière ? Lève ton bâton ! » Ainsi raconte Rabbi Yéhouda ; pour Rabbi Méir, c’est la tribu de Benjamin qui est entrée la première.' }
