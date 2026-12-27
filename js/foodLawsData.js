@@ -180,6 +180,15 @@
             { text: 'Le fromage demande une surveillance juive particulière, même pour qui boit du lait ordinaire.', ref: 'Yoré Déa 115:2' },
             { text: 'Les Sages ont encadré le pain et certains plats cuits par un non-Juif (« pat Israël », « bichoul Israël »). Pour la cuisson, il faut selon le Choulhan Aroukh qu’un Juif pose le plat sur le feu ; selon le Rema (Ashkénazes), allumer le feu suffit.', ref: 'Yoré Déa 112 et 113' }
         ] },
+        // À RELIRE PAR UN RAV : les restaurants.
+        { id: 'restaurant', title: 'Au restaurant', hint: 'Vérifier la surveillance avant de s’attabler', items: [
+            { text: 'La « téouda » est le certificat de cacherout délivré par une autorité rabbinique. Vérifiez qu’il est affiché, au nom et à l’adresse de l’établissement, encore valable, et que vous connaissez l’autorité qui l’a signé.', ref: '' },
+            { text: 'Le surveillant, « machguiah » (ou « chomer »), contrôle les produits, la cuisine et des règles comme le « bichoul Israël ». Selon les établissements, il est présent en permanence ou passe régulièrement.', ref: '' },
+            { text: 'Un restaurant surveillé est en principe « viande » ou « lait » (ou parvé), et non les deux.', ref: '' },
+            { text: 'Il est fermé Chabbat et les jours de fête. S’il ouvre, renseignez-vous auprès de l’autorité qui le surveille.', ref: '' },
+            { text: 'À Pessah, la téouda de l’année ne suffit pas : il faut une surveillance spéciale pour Pessah.', ref: '' },
+            { text: '« Casher style », une mezouza, un patron juif ou des produits casher en vitrine ne remplacent pas une téouda.', ref: '' }
+        ] },
         { id: 'cuisine', title: 'La vaisselle et la cuisine', hint: 'Le goût passe d’un aliment à l’ustensile', items: [
             { text: 'Un ustensile garde le goût de ce qu’on y a préparé. La chaleur le transmet, mais aussi un long trempage, une forte salaison ou un aliment piquant (oignon, ail) coupé au couteau.', ref: 'Yoré Déa 96 et 105' },
             { text: 'D’où deux vaisselles séparées, viande et lait, avec leurs éponges et leurs planches.', ref: '' },
