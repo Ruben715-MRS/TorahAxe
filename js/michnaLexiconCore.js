@@ -314,6 +314,33 @@
         return best && { word: text.slice(best.start, best.end), start: best.start, end: best.end };
     }
 
+    // --- Le sens de chaque mot à sa place (data/michna/mots-<traité>.json) --------------------------------------------------------------------------
+    // Un fichier par traité : { chapters: { "<chapitre depuis 0>": [ pour chaque michna : [ [mots sans voyelles, sens dans la phrase, forme de base, nature], … ] ] } }.
+    // Les lignes suivent le texte mot à mot (une ligne peut couvrir une expression) : le toucher lit la réponse de CE mot à CET endroit, sans rien deviner.
+    // À l'essai sur Berakhot, chapitre 1 ; sens écrits avec le Bartenoura et la traduction, À RELIRE PAR UN RAV.
+    var TOKEN = /[א-ת\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]+/g;
+    function wordTokens(text) {
+        var out = [], m, re = new RegExp(TOKEN.source, 'g');
+        while ((m = re.exec(String(text)))) {
+            var key = norm(m[0]);
+            if (key) out.push({ text: m[0], key: key, start: m.index, end: m.index + m[0].length });
+        }
+        return out;
+    }
+    // La ligne qui couvre le mot de rang `index` de la michna `text` : { from, to (rangs, `to` exclu), entry } ; null si le fichier ne suit pas le texte à cet endroit.
+    function placed(rows, text, index) {
+        var tokens = wordTokens(text), from = 0;
+        for (var i = 0; i < (rows || []).length; i++) {
+            var keys = rows[i][0].split(' '), to = from + keys.length;
+            if (index < to) {
+                for (var k = 0; k < keys.length; k++) if (!tokens[from + k] || tokens[from + k].key !== keys[k]) return null;
+                return { from: from, to: to, entry: { id: 'p' + i, michna: true, placed: true, he: rows[i][2], tr: '', pos: rows[i][3], fr: [rows[i][1]], note: null, root: null, level: 0 } };
+            }
+            from = to;
+        }
+        return null;
+    }
+
     function lookup(word) {
         var parts = String(word).split(/[\s\u05BE]+/).map(norm).filter(Boolean);
         var phrase = parts.length > 1 ? phraseEntry(parts) : null;
@@ -356,5 +383,5 @@
         return bib;
     }
 
-    return { lookup: lookup, expressionAt: expressionAt, EXPRESSIONS: PHRASES.map(function (p) { return p.entry; }).filter(function (e, i, all) { return all.indexOf(e) === i; }), choice: biblicalChoice, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
+    return { lookup: lookup, wordTokens: wordTokens, placed: placed, expressionAt: expressionAt, EXPRESSIONS: PHRASES.map(function (p) { return p.entry; }).filter(function (e, i, all) { return all.indexOf(e) === i; }), choice: biblicalChoice, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
 });

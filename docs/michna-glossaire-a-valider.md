@@ -201,3 +201,7 @@ Volontairement laissés sans fiche : la plupart des emprunts, car leur sens n'es
 
 **Retour du rabbin sur N** : tout validé. Ajustements : אַפּוֹתִיקִי « hypothèque, gage » ; סִמְפּוֹנְיָה / סִמְפּוֹנְיָא : polysémie signalée (Kelim 11:6 : instrument de musique ; autre sens possible : accord écrit) ; חַרְטוֹם « bec (d'un oiseau), museau » (Tahorot 1:2-3, avec הַצִּפָּרְנַיִם : le sens « devin » est celui de חַרְטֹם dans la Bible, une autre vocalisation, signalé en remarque) ; חֲשַׁאי confirmé « en secret » (בַּחֲשַׁאי, Chekalim 5:6, par opposition aux « בְּנֵי טוֹבִים » qui reçoivent discrètement). פִלוֹסְפוֹס est un nom propre, indexé comme tel.
 Correction du compte : la liste d'au moins 4 consonnes avec voyelles passe de 1 962 à 1 862 mots (et non 1 928, qui est le total de tous les mots sans fiche, y compris les mots courts, sans voyelles et les chiffres) : 80 fiches pour 100 mots couverts, la différence venant de variantes à préfixe couvertes par une fiche de base.
+
+## Sens mot à mot (essai, 27/12/2026), à valider
+
+`data/michna/mots-berakhot.json` : le sens de chaque mot de Berakhot, chapitre 1, à sa place dans la phrase. Écrit avec le Bartenoura et la traduction de Schwab, sans relecture spécialisée.

@@ -18,7 +18,10 @@ const READER_LOOKUPS = {
         screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup', suffixes: true,
         // Les mots qui forment une expression (עַמּוּד הַשַּׁחַר) se sélectionnent ensemble.
         expand: (text, hit) => (typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.expressionAt(text, hit.start, hit.end) : null),
-        lookup: word => (typeof MichnaLexicon !== 'undefined' ? MichnaLexicon : LexiconCore).lookup(word)
+        lookup: word => (typeof MichnaLexicon !== 'undefined' ? MichnaLexicon : LexiconCore).lookup(word),
+        // Le sens du mot à sa place, quand le traité a son fichier (data/michna/mots-<traité>.json) : voir readerLookupMichnaPlace.
+        preload: () => readerLookupLoadWords(),
+        place: (node, hit) => readerLookupMichnaPlace(node, hit)
     },
     siddur: {
         screen: 'screen-tool-siddur', text: 'tool-siddur-body', prefix: 'tool-siddur', noneKey: 'tools.siddur_lookup_none', storage: 'siddurLookup', defaultOn: false,
@@ -42,6 +45,51 @@ function readerLookupLoadMorph(book) {
         .then(data => { readerLookupMorphData[book] = data; return data; })
         .catch(() => { readerLookupMorphData[book] = false; return false; });
     return readerLookupMorphPending[book];
+}
+
+// Le sens de chaque mot à sa place dans la Michna (data/michna/mots-<traité>.json, MichnaLexicon.placed). À l'essai : Berakhot, chapitre 1.
+// Les fiches sont en français : dans une autre langue, le dictionnaire habituel répond.
+const MICHNA_WORD_FILES = ['berakhot'];
+const readerLookupWords = {};          // traité -> fichier ; false : indisponible
+const readerLookupWordsPending = {};
+// Rend une promesse tant que le fichier du traité ouvert n'est pas arrivé, sinon null.
+function readerLookupLoadWords() {
+    const id = typeof michnaState !== 'undefined' ? michnaState.id : null;
+    if (UI_LANG !== LanguageCore.BASE || MICHNA_WORD_FILES.indexOf(id) < 0 || readerLookupWords[id] !== undefined) return null;
+    if (!readerLookupWordsPending[id]) {
+        readerLookupWordsPending[id] = fetch('data/michna/mots-' + id + '.json')
+            .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+            .then(data => { readerLookupWords[id] = data; })
+            .catch(() => { readerLookupWords[id] = false; });
+    }
+    return readerLookupWordsPending[id];
+}
+// La réponse préparée pour le mot touché : { entry, range } (la plage couvre toute l'expression), ou null (le dictionnaire habituel répond).
+function readerLookupMichnaPlace(node, hit) {
+    const data = UI_LANG === LanguageCore.BASE && typeof michnaState !== 'undefined' ? readerLookupWords[michnaState.id] : null;
+    const paragraph = node.parentElement.closest('.michna-mishna');
+    const block = paragraph && paragraph.closest('.michna-block');
+    if (!data || !block || !block.dataset.mishna) return null;
+    const at = block.dataset.mishna.split(':').map(Number);
+    const rows = ((data.chapters[at[0]] || [])[at[1]]);
+    const text = rows && (((michnaLoaded[michnaState.id] || {}).chapters || [])[at[0]] || [])[at[1]];
+    if (!text) return null;
+    // Le rang du mot touché : les mots du paragraphe avant lui, sans le numéro de la michna ni les pastilles.
+    let before = 0;
+    const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode() && walker.currentNode !== node) {
+        if (!walker.currentNode.parentElement.closest('button, .tanakh-num')) before += MichnaLexicon.wordTokens(walker.currentNode.data).length;
+    }
+    const tokens = MichnaLexicon.wordTokens(node.data);
+    const local = tokens.findIndex(t => t.end > hit.start);
+    if (local < 0) return null;
+    const found = MichnaLexicon.placed(rows, text, before + local);
+    if (!found) return null;
+    const first = tokens[found.from - before], last = tokens[found.to - 1 - before];
+    const range = document.createRange();
+    range.setStart(node, first ? first.start : hit.start);
+    range.setEnd(node, last ? last.end : hit.end);
+    return { entry: found.entry, range };
 }
 
 function readerLookupStoredOn(cfg) {
@@ -75,6 +123,8 @@ function readerLookupWordAt(id, x, y) {
     if (!parent || parent.closest('button, .tanakh-num') || !parent.closest(cfg.textSelector)) return null;
     let hit = TalmudCore.wordAt(caret.node.data, caret.offset);
     if (!hit || LexiconCore.normalizeHebrew(hit.word).length < 2) return null;
+    const placed = cfg.place ? cfg.place(caret.node, hit) : null;
+    if (placed) return { word: placed.range.toString(), range: placed.range, place: placed };
     if (cfg.expand) hit = cfg.expand(caret.node.data, hit) || hit;
     const range = document.createRange();
     range.setStart(caret.node, hit.start);
@@ -170,7 +220,7 @@ function readerLookupFormCard(form, scope) {
 function readerLookupOpen(id, word, range, place) {
     const cfg = READER_LOOKUPS[id];
     if (typeof LexiconCore === 'undefined') return;
-    const found = cfg.lookup ? cfg.lookup(word) : LexiconCore.lookup(word);
+    const found = place && place.entry ? { word, direct: [place.entry], moreDirect: 0, near: [] } : (cfg.lookup ? cfg.lookup(word) : LexiconCore.lookup(word));
     if (!found) return;
     readerLookupState[id].word = word;
     // Une préposition ou un nom avec suffixe (עָלֵינוּ « sur nous ») : la forme entière d'abord, à la place du mot de base seul ; le Siddour garde son glossaire.
@@ -261,6 +311,12 @@ function readerLookupClick(id, ev) {
     if (selection && String(selection).length) return;   // une sélection de texte en cours : on ne l'interrompt pas
     const cfg = READER_LOOKUPS[id];
     const state = readerLookupState[id];
+    const loading = cfg.preload ? cfg.preload() : null;
+    if (loading) {
+        const at = { clientX: ev.clientX, clientY: ev.clientY, target: ev.target };
+        loading.then(() => readerLookupClick(id, at));
+        return;
+    }
     // Siddour : un deuxième toucher rapide est un double toucher (les barres du haut se retirent, js/app/siddur.js) ; il annule la fiche du premier.
     if (cfg.delay) {
         if (state.timer) { clearTimeout(state.timer); state.timer = null; return; }

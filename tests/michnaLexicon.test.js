@@ -178,3 +178,22 @@ test('Michna : chaque choix de fiche biblique mène à un mot du dictionnaire', 
         line.split('=')[0].trim().split(/\s+/).forEach(w => assert.strictEqual(M.choice(w).length, 1, w));
     });
 });
+
+test('Michna : le sens de chaque mot à sa place suit le texte mot à mot (data/michna/mots-<traité>.json)', () => {
+    const fs = require('fs');
+    const dir = __dirname + '/../data/michna/';
+    fs.readdirSync(dir).filter(f => f.startsWith('mots-')).forEach(file => {
+        const words = JSON.parse(fs.readFileSync(dir + file, 'utf8'));
+        const text = JSON.parse(fs.readFileSync(dir + words.id + '.json', 'utf8'));
+        Object.keys(words.chapters).forEach(c => words.chapters[c].forEach((rows, i) => {
+            const mishna = text.chapters[c][i];
+            const keys = rows.map(r => r[0]).join(' ').split(' ');
+            assert.deepStrictEqual(keys, M.wordTokens(mishna).map(t => t.key), file + ' ' + c + ':' + i);
+            rows.forEach(r => assert.ok(r.length === 4 && r.every(Boolean), file + ' ' + r.join('|')));
+        }));
+    });
+    const berakhot = JSON.parse(fs.readFileSync(dir + 'mots-berakhot.json', 'utf8')).chapters[0][0];
+    const source = JSON.parse(fs.readFileSync(dir + 'berakhot.json', 'utf8')).chapters[0][0];
+    const at = M.wordTokens(source).findIndex(t => t.text === 'עָלָה');
+    assert.ok(M.placed(berakhot, source, at).entry.fr[0].includes('levé'));
+});
