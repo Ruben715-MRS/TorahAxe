@@ -4397,6 +4397,7 @@ window.TORAHAXE_UI = {
   "☾ Coucher passé · {v}": "☾ אחרי השקיעה · {v}",
   "À cette heure": "עכשיו",
   "La prière du moment": "התפילה של עכשיו",
+  "Omer {n}": "עומר {n}",
   "La fête est sortie": "יצא החג",
   "Kippour est sorti": "יצא יום הכיפורים",
   "Le jeûne est sorti": "יצא הצום",

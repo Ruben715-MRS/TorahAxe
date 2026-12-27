@@ -1150,7 +1150,11 @@ function homeHero(content, day, countdown) {
     const outLabel = { chabbat: tx('Chabbat est sorti'), yomtov: tx('La fête est sortie'), kippour: tx('Kippour est sorti'), av: tx('Le jeûne est sorti') }[tonight];
     const havdala = !!service && !special && !!outLabel;
     const top = hEl('div', 'home-hero-top');
-    top.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : havdala ? outLabel : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
+    const kicker = hEl('div', 'home-hero-kicker');
+    kicker.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : havdala ? outLabel : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
+    // Le jour du Omer : à côté du libellé, tous les jours du compte (fêtes comprises, avec ou sans ville), sans ligne à lui.
+    if (ctx.omer > 0) kicker.appendChild(hEl('span', 'home-chip home-hero-omer', tx('Omer {n}', { n: ctx.omer })));
+    top.appendChild(kicker);
     const compass = hButton('home-hero-compass', homeTool('kotel'));
     compass.setAttribute('aria-label', tx('Boussole vers le Kotel'));
     compass.title = tx('Boussole vers le Kotel');
@@ -1186,7 +1190,9 @@ function homeHero(content, day, countdown) {
     // « Minha de / Chavouot » : quand le nom passe à la ligne, « de » reste avec l'office, comme pour « Chaharit de / Roch 'Hodech ».
     const nameEl = havdala ? hEl('div', 'home-hero-name', tx('Havdala')) : service.titleLines ? lines(hEl('div', 'home-hero-name is-two'), service.titleLines) : hEl('div', 'home-hero-name' + (service.title.length > 14 ? ' is-long' : ''), service.title.replace(/[ \u00a0](de|of)[ \u00a0]/, '\u00a0$1 '));
     row.appendChild(nameEl);
-    const notes = special ? [] : sdDayNoteLabels(ctx, service.base);
+    // Le Omer est déjà en haut de la carte : pas de seconde pastille.
+    const omerNote = t('tools.sd_note_omer', { n: ctx.omer });
+    const notes = special ? [] : sdDayNoteLabels(ctx, service.base).filter(label => label !== omerNote);
     const tahanounLabels = ['tachanun', 'tachanunMorning', 'noTachanun'].map(id => t('tools.sd_note_' + id));
     // Garder les longs noms d'offices sur leurs lignes ; dans la présentation
     // simple, le statut se lit entre les noms français et hébreu.
