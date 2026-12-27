@@ -1,11 +1,11 @@
 // =========================================================================
-// === TSITSIT : LE PREMIER DOUBLE NŒUD, PAS À PAS, EN 3D (outil « tsitsit », onglet « Nouer ») ===
+// === TSITSIT : LE NOUAGE COMPLET, PAS À PAS, EN 3D (outil « tsitsit », onglet « Nouer ») ===
 // =========================================================================
-// Les textes sont dans js/tsitsitCore.js (KNOT_STEPS), le mouvement des fils dans js/tsitsitKnotData.js, le décor dans js/tsitsitKnotScene.js, le rendu dans js/gl3d.js.
+// Les textes sont dans js/tsitsitCore.js (guide), le premier nœud dans js/tsitsitKnotData.js, les tours et la suite dans js/tsitsitWindCore.js, le décor dans js/tsitsitKnotScene.js, le rendu dans js/gl3d.js.
 // On a les mains prises en nouant : chaque geste se rejoue en boucle, l'écran reste allumé et les boutons sont grands. Le doigt tourne autour du nœud, deux doigts zooment.
 const TsitsitKnot = (function () {
     'use strict';
-    const K = TsitsitKnotCore, S = TsitsitKnotScene, V = Gl3d.V, STEPS = TsitsitCore.KNOT_STEPS, DATA = TsitsitKnotData;
+    const K = TsitsitKnotCore, S = TsitsitKnotScene, V = Gl3d.V, DATA = TsitsitKnotData;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const { el, button } = MishkanGame.ui;
     const FOV = 0.5, WAIT = 1, HOLD = 1.8;      // le champ (radians), l'attente avant le geste, le temps d'arrêt après
@@ -22,13 +22,45 @@ const TsitsitKnot = (function () {
         pull2: { secs: 3.4, at: [0, 0.8, 2.2], w: 7.8, h: 7.5, yaw: 0, pitch: 0.95, arrows: [[[-2.8, 1.6, 3.2], [-4.6, 1.5, 3.3]], [[2.6, 1.4, 3.9], [4.5, 1.4, 4.1]]] },
         done: { secs: 2.6, at: [0, 0.7, 2.4], w: 7.2, h: 9, yaw: 0.25, pitch: 0.85, once: true }
     };
+    // Les tours : rassembler, tourner (par tour), reposer, en secondes. Les nœuds suivants : la durée de chacun des gestes du premier, et la pause entre deux.
+    const GATHER = 1.8, TURN = 0.85, REST = 1.4, BEATS = [2.2, 4.6, 2.4, 2.8, 4.6, 2.4, 1.6], PAUSE = 0.3;
+    const KNOT_SECS = BEATS.reduce((s, b) => s + b + PAUSE, -PAUSE);
 
-    let root, canvas, engine, ui = {}, frames = null, parts = null, tube = null, arrows = {};
+    let root, canvas, engine, ui = {}, frames = null, parts = null, tube = null, arrows = {}, STEPS = [], whole = null, custom = null;
     let step = 0, time = 0, playing = true, shown = '', clock = 0, last = 0, running = false, dirty = 2;
     let cam = null, turn = [0, 0], zoom = 1, lock = null, awake = false, leave = () => {}, wired = false;
     const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const ease = t => t * t * (3 - 2 * t);
-    const play = () => PLAY[STEPS[step].id];
+    const play = () => STEPS[step].play;
+    // Ce qu'il faut voir pour la suite du premier nœud.
+    function plan(s) {
+        if (s.kind === 'first') return PLAY[s.id];
+        if (s.kind === 'wind') { const p = whole.parts[s.i]; return { secs: GATHER + s.n * TURN + REST, at: [0, 1.4, (p.w0 + p.w1) / 2 - 0.4], w: 8, h: p.w1 - p.w0 + 6.5, yaw: 0.25, pitch: 0.8 }; }
+        if (s.kind === 'knot') return { secs: KNOT_SECS, at: [0, 0.8, whole.parts[s.i - 1].next + 2.4], w: 9, h: 10, yaw: 0, pitch: 0.95 };
+        // À la fin, la vue descend le long du tsitsit, puis le montre en entier.
+        return { secs: 9, once: true, w: 8, h: 11, yaw: 0, pitch: 1, at: [0, 0.8, 2], path: k => {
+            const far = ease(clamp((k - 0.72) / 0.28, 0, 1)), z = 2 + whole.last * clamp(k / 0.72, 0, 1), all = whole.last + 24;
+            return { at: [0, 0.8, z + (all / 2 - 3 - z) * far], h: 11 + (all * 1.2 - 11) * far, pitch: 1 + 0.25 * far };
+        } };
+    }
+    // Les huit brins au moment k de l'étape, et ce que l'on est en train de faire (affiché au-dessus du texte).
+    function moment(k) {
+        const s = STEPS[step], t = k * play().secs;
+        if (s.kind === 'first') { const f = frameAt(k), fan = fanAt(k); return { key: f + ':' + fan.k, live: '', make: () => K.strands(K.pose(frames, f), fan) }; }
+        if (s.kind === 'wind') {
+            const g = ease(clamp(t / GATHER, 0, 1)), w = clamp((t - GATHER) / TURN, 0, s.n), out = ease(clamp((t - GATHER - s.n * TURN) / REST, 0, 1));
+            const open = s.i || k > 0 ? 0 : 1 - ease(clamp(time / (WAIT * 0.8), 0, 1));
+            return { key: [g, w, out, open].join(), live: w > 0 ? tx('Tour {a} sur {n}').replace('{a}', Math.ceil(w)).replace('{n}', s.n) : '', make: () => whole.winding(s.i, g, w, out, { k: open, from: 17, to: 22 }) };
+        }
+        if (s.kind === 'knot') {
+            let b = 0, u = t;
+            while (b < BEATS.length - 1 && u >= BEATS[b] + PAUSE) { u -= BEATS[b] + PAUSE; b++; }
+            const a = DATA.marks[b], f = a + (DATA.marks[b + 1] - a) * ease(clamp(u / BEATS[b], 0, 1));
+            return { key: String(f), live: k > 0 && b < BEATS.length - 1 ? tx(TsitsitCore.KNOT_STEPS[b + 1].title) : '', make: () => whole.tying(s.i, f) };
+        }
+        const open = ease(clamp(k / 0.2, 0, 1));
+        return { key: 'end' + open, live: '', make: () => whole.tying(4, DATA.frames - 1, { k: open, from: 17, to: 22 }, whole.last + 24) };
+    }
 
     // --- Le temps : attente, geste, arrêt, et l'on recommence -----------------------------------------------------------------------------------------
     // Où en est le geste (0 à 1), d'après le temps passé dans l'étape.
@@ -39,10 +71,11 @@ const TsitsitKnot = (function () {
 
     function go(n) {
         step = clamp(n, 0, STEPS.length - 1);
-        time = 0; playing = true; turn = [0, 0]; zoom = 1; dirty = 2;
+        time = 0; playing = true; turn = [0, 0]; zoom = 1; dirty = 2; shown = '';
         const s = STEPS[step], end = step === STEPS.length - 1;
-        ui.title.textContent = tx(s.title);
-        ui.text.textContent = tx(s.text);
+        lay(s);
+        ui.title.textContent = tx(s.title).replace('{n}', s.n);
+        ui.text.textContent = tx(s.text).replace('{a}', s.a);
         ui.note.hidden = step > 0;
         ui.count.textContent = (step + 1) + ' / ' + STEPS.length;
         Array.from(ui.steps.children).forEach((n2, k) => { n2.className = k < step ? 'is-right' : k === step ? 'is-now' : ''; });
@@ -50,6 +83,15 @@ const TsitsitKnot = (function () {
         ui.prev.disabled = step === 0;
         ui.next.textContent = end ? tx('Terminé') : tx('Étape suivante');
         controls();
+    }
+    // Les fils de l'étape : ceux qui bougent (toujours le même nombre de points pendant l'étape) et, au-dessus, les morceaux déjà faits.
+    function lay(s) {
+        const before = s.kind === 'wind' ? s.i : s.kind === 'knot' ? s.i : s.kind === 'end' ? 4 : 0;
+        engine.release(parts.threads); parts.threads = null; tube = S.threads();
+        if (before === parts.before) return;
+        parts.done.forEach(engine.release);
+        parts.done = Array.from({ length: before }, (_, i) => engine.upload(S.threads().build(whole.segment(i))));
+        parts.before = before;
     }
     function controls() {
         ui.play.setAttribute('aria-label', playing ? tx('Mettre en pause') : tx('Rejouer le geste'));
@@ -63,9 +105,11 @@ const TsitsitKnot = (function () {
         const panel = ui.panel.getBoundingClientRect(), topPx = ui.top.getBoundingClientRect().bottom - box.top;
         const lowPx = panel.left >= canvas.getBoundingClientRect().right - 1 ? 0 : box.bottom - panel.top;      // à côté de l'image (téléphone couché), le panneau ne cache rien
         const free = Math.max(0.3, (H - topPx - lowPx) / H), tan = Math.tan(FOV / 2);
-        const goal = { at: p.at, dist: Math.max(p.h / 2 / (tan * free), p.w / 2 / (tan * W / H)), yaw: p.yaw, pitch: p.pitch, shift: (lowPx - topPx) / H };
+        const q = p.path ? Object.assign({}, p, p.path(progress())) : p;
+        const goal = { at: q.at, dist: Math.max(q.h / 2 / (tan * free), p.w / 2 / (tan * W / H)), yaw: q.yaw, pitch: q.pitch, shift: (lowPx - topPx) / H };
         if (!cam) cam = Object.assign({}, goal);
         const k = calm() ? 1 : 1 - Math.exp(-dt * 3.2);
+        if (V.len(V.sub(cam.at, goal.at)) > 1e-3) dirty = Math.max(dirty, 1);
         cam.at = V.mix(cam.at, goal.at, k);
         ['dist', 'yaw', 'pitch', 'shift'].forEach(n => { if (Math.abs(goal[n] - cam[n]) > 1e-4) dirty = Math.max(dirty, 1); cam[n] += (goal[n] - cam[n]) * k; });
         const yaw = cam.yaw + turn[0], pitch = clamp(cam.pitch + turn[1], 0.22, 1.5), d = cam.dist / zoom;
@@ -78,14 +122,15 @@ const TsitsitKnot = (function () {
             time += dt;
             if (time > WAIT + p.secs + HOLD) { if (p.once || calm()) { playing = false; controls(); } else time = 0; }
         }
-        const k = progress(), f = frameAt(k), fan = fanAt(k), pose = f + ':' + fan.k;
-        if (pose !== shown) {
-            shown = pose; dirty = 2;
-            const mesh = tube.build(K.pose(frames, f), fan);
+        const k = progress(), now = moment(k);
+        if (now.key !== shown) {
+            shown = now.key; dirty = 2;
+            const mesh = tube.build(now.make());
             if (parts.threads) engine.refresh(parts.threads, mesh.v); else parts.threads = engine.upload(mesh);
+            if (ui.live.textContent !== now.live) { ui.live.textContent = now.live; ui.live.hidden = !now.live; }
             if (!ui.dragging) ui.range.value = String(Math.round(k * 1000));
         }
-        const camera = view(dt), list = [{ mesh: parts.table, t: 1 }, { mesh: parts.cloth, t: 1 }, { mesh: parts.threads, t: 1 }];
+        const camera = view(dt), list = [{ mesh: parts.table, t: 1 }, { mesh: parts.cloth, t: 1 }, { mesh: parts.threads, t: 1 }].concat(parts.done.map(mesh => ({ mesh, t: 1 })));
         // La flèche se dessine pendant l'attente, puis s'efface à mesure que le fil la suit.
         const lead = p.secs ? clamp(time / (WAIT * 0.8), 0, 1) : 0, tail = clamp(ease(k) * 1.02, 0, 1);
         if (lead > 0 && k < 1) { dirty = 2; arrows[STEPS[step].id].forEach(a => { const gone = clamp((tail - a.from) / (a.to - a.from), 0, 1); if (gone < 1) list.push({ mesh: a.mesh, t: lead, fade: gone, noShadow: true }); }); }
@@ -95,7 +140,7 @@ const TsitsitKnot = (function () {
         const cut = p.secs && !p.once ? Math.min(clamp(time / 0.25, 0, 1), clamp((WAIT + p.secs + HOLD - time) / 0.25, 0, 1)) : 1;
         const L = S.light;
         engine.frame({
-            ms, camera, parts: list, puffs: [], shadows: true, light: { dir: L.sun, center: [0, 0, 2.5], size: 13, reach: 40 },
+            ms, camera, parts: list, puffs: [], shadows: true, light: { dir: L.sun, center: [0, 0, camera.target[2]], size: Math.max(13, p.path ? cam.dist * 0.36 : 0), reach: 40 },
             uniforms: { uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock },
             post: { cut: 3, uniforms: { uExposure: 0.62 * (playing ? 0.35 + 0.65 * cut : 1), uBloom: 0.02, uFlash: 0 } }
         });
@@ -164,6 +209,9 @@ const TsitsitKnot = (function () {
         ui.title = el('h2'); ui.text = el('p');
         words.append(ui.title, ui.text);
         ui.note = el('p', 'tk-note', tx('Fils grossis et colorés pour l\'explication ; le chamach est en rouge. Faites glisser l\'image pour tourner autour du nœud.'));
+        ui.live = el('b', 'tk-live');
+        ui.live.setAttribute('aria-hidden', 'true');
+        ui.live.hidden = true;
         ui.bar = el('div', 'tk-bar');
         ui.play = button('tk-play', '', togglePlay);
         ui.range = el('input');
@@ -176,18 +224,25 @@ const TsitsitKnot = (function () {
         ui.prev = button('mg-btn is-quiet', tx('Précédente'), () => go(step - 1));
         ui.next = button('mg-btn', '', () => (step === STEPS.length - 1 ? leave() : go(step + 1)));
         row.append(ui.prev, ui.next);
-        ui.panel.append(words, ui.note, ui.bar, row);
+        ui.panel.append(ui.live, words, ui.note, ui.bar, row);
         ui.layer.replaceChildren(ui.top, ui.panel);
     }
     function build() {
         try { engine = Gl3d.create(canvas, S.shaders); } catch (e) { console.error(e); engine = null; }
         if (!engine) { ui.veil.replaceChildren(el('p', '', tx('Cet appareil ne peut pas afficher la 3D.')), button('mg-btn mg-quit', tx('Quitter'), () => leave())); return; }
         frames = frames || K.decode(DATA);
-        tube = S.threads();
-        parts = { table: engine.upload(S.table()), cloth: engine.upload(S.cloth()), threads: null };
+        whole = TsitsitWindCore.create(frames, custom);
+        STEPS = TsitsitCore.guide(custom);
+        STEPS.forEach(s => { s.play = plan(s); });
+        parts = { table: engine.upload(S.table()), cloth: engine.upload(S.cloth()), threads: null, done: [], before: 0 };
         arrows = {};
         STEPS.forEach((s, n) => {
-            arrows[s.id] = (PLAY[s.id].arrows || []).map(a => {
+            if (s.kind === 'wind') {      // par-dessus les sept brins, de gauche à droite
+                const at = whole.parts[s.i].w0, over = [0.95, 0.75, 0.5, 0.25, 0.02].map(a => [Math.cos(a * Math.PI) * 2.3, 0.9 + Math.sin(a * Math.PI) * 1.9, at]);
+                arrows[s.id] = [{ mesh: engine.upload(S.arrow(over)), from: 0, to: 0.06 }];
+                return;
+            }
+            arrows[s.id] = (s.play.arrows || []).map(a => {
                 if (typeof a[0] !== 'string') return { mesh: engine.upload(S.arrow(a)), from: 0, to: 0.7 };
                 const i = K.NB + (a[0] === 'A' ? 1 : -1) * Math.round(a[1] / K.STEP), m0 = DATA.marks[n - 1], m1 = DATA.marks[n], path = [];
                 for (let k = 0; k <= 9; k++) { const q = K.pose(frames, m0 + (m1 - m0) * (a[2] + (a[3] - a[2]) * k / 9))[i]; path.push([q[0], a[4] && q[1] < 1.3 ? 0.14 : q[1] + 0.12, q[2]]); }
@@ -198,16 +253,17 @@ const TsitsitKnot = (function () {
         look();
         const mine = canvas;
         canvas.addEventListener('webglcontextlost', e => { if (canvas === mine) e.preventDefault(); });
-        canvas.addEventListener('webglcontextrestored', () => { if (canvas === mine) { const at = step, back = leave.back; open(root, back); step = at; } });
+        canvas.addEventListener('webglcontextrestored', () => { if (canvas === mine) { const at = step, back = leave.back; open(root, back, custom); step = at; } });
         panel();
         go(step);
         resume();
         const veil = ui.veil;
         setTimeout(() => veil.classList.add('is-off'), 150);
     }
-    function open(node, onLeave) {
+    function open(node, onLeave, c) {
         close();
         root = node;
+        custom = c || TsitsitCore.custom();
         step = 0;
         leave = () => { close(); onLeave(); };
         leave.back = onLeave;
@@ -224,7 +280,7 @@ const TsitsitKnot = (function () {
         if (!root) return;
         pause();
         const gl = engine && canvas.getContext('webgl2'), lose = gl && gl.getExtension('WEBGL_lose_context');
-        engine = canvas = parts = tube = null;
+        engine = canvas = parts = tube = whole = null;
         arrows = {};
         if (lose) lose.loseContext();
         root.replaceChildren();
@@ -235,7 +291,7 @@ const TsitsitKnot = (function () {
 })();
 
 // Ouvert depuis l'onglet « Nouer » de l'outil Tsitsit (js/app/tsitsit.js) ; « Quitter » y ramène.
-function openTsitsitKnot() {
+function openTsitsitKnot(custom) {
     showScreen('screen-tsitsitknot', 'forward');
-    TsitsitKnot.open(document.getElementById('screen-tsitsitknot'), () => showScreen('screen-tool-tsitsit', 'back'));
+    TsitsitKnot.open(document.getElementById('screen-tsitsitknot'), () => showScreen('screen-tool-tsitsit', 'back'), custom);
 }

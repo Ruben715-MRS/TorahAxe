@@ -127,10 +127,10 @@ function tzRenderMake(body) {
     card.appendChild(tzKnotArt(current));
     card.appendChild(tzEl('p', 'tf-intro', current.note));
     if (typeof openTsitsitKnot === 'function') {
-        const open3d = tzEl('button', 'action-btn-wide', 'Voir le premier nœud en 3D');
+        const open3d = tzEl('button', 'action-btn-wide', 'Nouer pas à pas, en 3D');
         open3d.type = 'button';
         open3d.id = 'tz-open-3d';
-        open3d.onclick = openTsitsitKnot;
+        open3d.onclick = () => openTsitsitKnot(current);
         card.appendChild(open3d);
     }
     card.appendChild(tzEl('p', 'tf-src', 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:14 ; torah-box.com'));

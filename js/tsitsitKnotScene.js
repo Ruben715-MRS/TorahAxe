@@ -107,8 +107,7 @@ void main(){
     function threads() {
         let v = null, index = null;
         const colors = { A: lin(COLORS.A), B: lin(COLORS.B), S: lin(COLORS.shamash) };
-        function build(P, fan) {
-            const strands = K.strands(P, fan);
+        function build(strands) {
             if (!v) {
                 const rings = strands.reduce((s, q) => s + q.points.length, 0);
                 v = new Float32Array(rings * (SIDES + 1) * STRIDE);
@@ -125,7 +124,7 @@ void main(){
                     const d = V.dot(side, t); side = V.norm([side[0] - t[0] * d, side[1] - t[1] * d, side[2] - t[2] * d]);
                     const up = V.cross(t, side);
                     if (k) run += V.len(V.sub(p[k], p[k - 1]));
-                    const r = K.R * (k === n - 1 ? 0.05 : k === n - 2 ? 0.8 : 1);
+                    const r = K.R * (q.more ? 1 : k === n - 1 ? 0.05 : k === n - 2 ? 0.8 : 1);
                     for (let s = 0; s <= SIDES; s++) {
                         const g = s / SIDES * Math.PI * 2, x = Math.cos(g), y = Math.sin(g), nx = side[0] * x + up[0] * y, ny = side[1] * x + up[1] * y, nz = side[2] * x + up[2] * y;
                         v[o] = p[k][0] + nx * r; v[o + 1] = p[k][1] + ny * r; v[o + 2] = p[k][2] + nz * r; v[o + 3] = nx; v[o + 4] = ny; v[o + 5] = nz;

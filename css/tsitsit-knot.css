@@ -6,6 +6,10 @@
 .tk-panel h2 { font-size: 20px; line-height: 1.25; }
 .tk-panel p { margin-top: 4px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
 .tk-panel .tk-note { margin-top: 0; color: var(--soft); font-size: 14px; }
+.tk-panel { position: relative; }
+/* Le tour ou le geste en cours, en grand, juste au-dessus du texte. */
+.tk-live { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 16px; border-radius: 14px; background: var(--panel); color: var(--gold); font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-live[hidden] { display: none; }
 .tk-bar { display: flex; align-items: center; gap: 12px; }
 .tk-play { flex: none; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #ffffff14; }
 .tk-play::before { content: ''; display: block; width: 16px; height: 18px; margin: 0 auto; background: var(--ink); clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
@@ -20,5 +24,6 @@
     .tk .mg-canvas { width: calc(100% - var(--side)); }
     .tk .mg-top { width: calc(100% - var(--side) - 6px); }
     .tk-panel { position: absolute; top: max(10px, env(safe-area-inset-top)); bottom: max(10px, env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); width: calc(var(--side) - 10px - env(safe-area-inset-right)); align-content: end; overflow: auto; }
+    .tk-live { position: static; transform: none; justify-self: start; padding: 0; background: none; }
     .tk-panel p { font-size: 16px; }
 }
