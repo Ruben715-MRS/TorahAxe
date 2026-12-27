@@ -15,7 +15,7 @@ const SeaGame = (function () {
     let mode = 'title', game = null, race = null, clock = 0, last = 0, running = false, frames = 0;
     let scene = 'title', cam, goal = null, turn = [0, 0], cut = true, dark = 0, passing = null, shift = 0, shiftGoal = 0, vp = null, snap = '', exposure = 0.7, tune = 0, beatAt = 0;
     // La mer : ouverte jusqu'où (`open`), où est l'autre rive (`end`), le vent, le niveau de l'eau ; et l'heure (S.light : -1 l'arrivée, de jour ; 0 la nuit ; 1 la traversée ; 3 l'aube ; 4 le matin).
-    let sea = { open: OPEN, end: FAR, wind: 0, level: 0 }, hour = 1;
+    let sea = { open: OPEN, end: FAR, wind: 0, level: 0, shut: OPEN }, hour = 1;
     const HOUR = { day: -1, night: 0, morning: 3.9 };
     let me = { x: 0, z: 0, lane: 0, v: 0, step: 0, hop: -9, y: 0 }, crowd = [], words = [], sparks = [], prefs = { done: {} };
     let act = {};              // l'étape en cours : `at` (son début), `wade`, `song`, `landing` (depuis quand l'autre rive est en vue), `hit` (le dernier coup de tambourin)
@@ -39,11 +39,14 @@ const SeaGame = (function () {
         wade: { eye: [3.4, 4.4, 0], target: [-0.6, 0.9, 0], fov: 46, lift: 0.18 },
         rock: { eye: [-3, 9.5, 27], target: [-0.5, 1.5, -24], fov: 50, lift: 0.16 },
         wall: { eye: [2, 5.5, -34], target: [-9, -6, -84], fov: 60, lift: 0.18 },
+        // Sur l'autre rive, tourné vers la mer que l'on vient de traverser.
+        back: { eye: [5.5, 11.5, SHORE_END - 33], target: [-0.8, -5, SHORE_END + 62], fov: 48, lift: 0.08, speed: 0.8 },
+        chase: { eye: [3, 12, SHORE_END - 8], target: [-0.5, -14, SHORE_END + 112], fov: 27, lift: 0.06, speed: 0.7 },
         miriam: { eye: [3.4, 3.6, -11.5], target: [-0.6, 2.6, 0], fov: 42, lift: 0.2 },
         dance: { eye: [0.8, 4.8, -13.4], target: [0.8, 2.6, 2], fov: 46, lift: 0.1 }
     };
     const onBeach = id => id === 'miriam' || id === 'dance';
-    const placeOf = id => (id === 'title' || id === 'run' ? 'run' : onBeach(id) ? 'beach' : 'shore');
+    const placeOf = id => (id === 'title' || id === 'run' ? 'run' : onBeach(id) ? 'beach' : id === 'back' || id === 'chase' ? 'back' : 'shore');
 
     // --- Le peuple -----------------------------------------------------------------------------------------------------------------------------------------------------
     const PEOPLE = ['manA', 'womanA', 'kid', 'manB', 'womanB', 'lamb', 'manC', 'womanA', 'goat', 'womanB', 'manA', 'kid'], SIZE = { kid: 0.7, lamb: 0.9, goat: 0.9, boy: 0.8, girl: 0.8 };
@@ -83,6 +86,19 @@ const SeaGame = (function () {
         const id = step() ? step().id : '', k = id === 'camp' || id === 'army' ? 0 : id === 'cloud' ? smooth(0.4, 7, clock - act.at) : 1, a = -1.41 + 3.14 * k, x = 5 + Math.cos(a) * 68, z = 21 + Math.sin(a) * 68;
         return [x, Math.max(5, floor(x, z) + 1), z];
     }
+    // La mer se referme (Exode 14:23-28), en secondes depuis le début : les chars arrivent (jusqu'à STALL), ralentissent, font demi-tour (FLEE), et l'eau revient (de SHUT[0] à SHUT[1]).
+    const STALL = 8.5, FLEE = 9.5, SHUT = [10.5, 19], shutAt = t => SHORE_END + mix(330, -60, clamp((t - SHUT[0]) / (SHUT[1] - SHUT[0]), 0, 1));
+    function pursuit(put) {
+        const t = clock - act.at, front = SHORE_END + 96 + 210 * Math.pow(1 - clamp(t / STALL, 0, 1), 1.5), quick = 0.12 + 0.55 * (1 - smooth(STALL - 3, STALL, t)) + 0.6 * smooth(FLEE, FLEE + 2, t);
+        const row = (form, x, z, k, pace) => {
+            const go = FLEE + 1.6 * near01(k + 5), back = smooth(go, go + 1.5, t), q = z + 13 * Math.max(0, t - go - 1) * back;
+            if (q > sea.shut + 30) return;      // l'eau l'a recouvert
+            put(form, x + 0.5 * Math.sin(clock * 0.7 + k * 3), floor(x, q) + Math.abs(Math.sin(clock * pace + k)) * 0.22 * quick, q, (k % 2 ? 1 : -1) * Math.PI * back + 0.12 * Math.sin(clock * 1.3 + k * 2) * smooth(STALL - 3, STALL, t), 1, [clock * pace * 1.6 + k, quick]);
+        };
+        row('pharaoh', -0.5, front - 13, 0, 6);
+        for (let k = 0; k < 12; k++) row(k % 3 ? 'chariots1' : 'chariots2', (k % 2 ? 1 : -1) * 6.6, front + Math.floor(k / 2) * 12.5, k + 1, 6);
+        for (let k = 0; k < 10; k++) row('troop', (k % 2 ? 1 : -1) * 6.6, front + 78 + Math.floor(k / 2) * 5, k + 20, 4);
+    }
     function cast(put) {
         const s = step(), id = s ? s.id : '', idle = k => [clock * 2 + k, 0.05], hero = prefs.hero === 'girl' ? 'girl' : 'boy';
         const stand = (form, x, z, yaw, gait) => put(form, x, floor(x, z), z, yaw, SIZE[form] || 1, gait || idle(x));
@@ -102,6 +118,13 @@ const SeaGame = (function () {
                 stand('moshe', -6.5, 5, 0.22 + 0.25 * glance, [clock * 1.4, 0.09]);
                 if (id !== 'wade') stand(hero, 2.4, 6.5, -0.1 + glance, [clock * 2, 0.1]);
             } else { stand(hero, id === 'army' ? 1.4 : 4.6, id === 'cloud' ? 14 : id === 'army' ? 30 : 24, (id === 'camp' ? 0.2 : Math.PI) + glance, [clock * 2, 0.1]); }
+        } else if (placeOf(scene) === 'back') {
+            // Le peuple vient de sortir de l'eau : chacun marche encore vers l'est, s'arrête et se retourne.
+            const t = clock - act.at, round = k => { const at = 0.7 + 1.6 * near01(k + 3); return Math.PI * smooth(at, at + 1.2, t) * (k % 2 ? 1 : -1); }, sway = k => 0.12 * Math.sin(clock * 0.8 + k);
+            if (t < SHUT[1] + 2) pursuit(put);
+            stand(hero, 1.6, SHORE_END - 14, Math.PI * smooth(0.5, 1.9, t) + sway(0), [clock * 3, 0.1 + 0.25 * (1 - smooth(0.5, 2, t))]);
+            stand('moshe', -4.6, SHORE_END - 7, Math.PI * smooth(0.2, 1.4, t), [clock * 1.4, 0.06]);
+            for (let k = 0; k < 30; k++) { const x = (k % 2 ? 1 : -1) * (7.5 + (k * 0.618 % 1) * 17), z = SHORE_END - 6 - Math.floor(k / 2) * 1.1 - 3 * near01(k); stand(PEOPLE[k % PEOPLE.length], x, z, round(k) + sway(k), [clock * 2 + k, 0.09]); }
         } else {
             const o = beach(), beat = act.song ? Math.max(0, 1 - (clock - act.hit) / 0.3) : 0, sway = k => 0.24 * Math.sin(clock * 3.49 / C.REFRAIN.beat * 0.9 + k), dance = scene === 'dance';
             // Myriam et les femmes d'un côté, Moché et les hommes de l'autre ; tous tournent le dos à la mer refermée.
@@ -181,7 +204,7 @@ const SeaGame = (function () {
         layer(topBar(), box, bottomOf(list));
     }
     // Ce qui compte : une réussite par étape à jouer, et chaque mot de la Chira.
-    const counted = s => s.type !== 'tell' && s.type !== 'watch' && s.type !== 'split' && s.type !== 'run';
+    const counted = s => s.type !== 'tell' && s.type !== 'watch' && s.type !== 'split' && s.type !== 'shut' && s.type !== 'run';
     const total = k => C.CHAPTERS[k].steps.filter(counted).length + (C.CHAPTERS[k].steps.some(s => s.type === 'run') ? C.TOTAL : 0);
     function start(k) { clearTimers(); clearWords(); mode = 'play'; race = null; game = C.create(k, { hard: prefs.hard }); act = {}; turn = [0, 0]; through(enter); }
     function through(fn) { passing = fn; layer(); }
@@ -198,12 +221,13 @@ const SeaGame = (function () {
         act = { at: clock, hit: -9 };
         if (place === 'shore') { sea = { open: 0, end: SHORE_END, wind: 0, level: 0 }; hour = HOUR[s.time] + (s.type === 'wade' ? 0.22 : 0); }
         if (place === 'run') { sea = { open: OPEN, end: FAR, wind: 0, level: 0 }; hour = 1; }
+        if (place === 'back') { sea = { open: OPEN, end: SHORE_END, wind: 0, level: 0 }; hour = 2.3; }
         if (place === 'beach') { sea = { open: 0, end: SHORE_END, wind: 0, level: 0 }; hour = HOUR[s.time]; }
-        see(s.view);
+        sea.shut = OPEN; see(s.view);
         GAMES[s.type](s);
     }
     function done() { const before = step(); C.next(game); if (game.phase === 'done') { finish(); return; } const a = scene, b = step().view; if (placeOf(a) !== placeOf(b) || b === 'wade' || before.time !== step().time) through(enter); else enter(); }
-    function reveal() { layer(topBar(), info(step(), T('continue'), done)); }
+    function reveal() { layer(topBar(), info(step(), step().act || T('continue'), done)); }
     const GAMES = {
         tell: s => { layer(topBar(), info(s, s.act, () => { C.finish(game, true); done(); })); if (s.id === 'camp') later(() => { if (step() === s) see('idol'); }, 3200); },
         // L'armée arrive : on regarde, puis on lit.
@@ -238,6 +262,12 @@ const SeaGame = (function () {
         split: () => {
             act.split = clock; whoosh(9, 0.12, 160, 1100); later(() => whoosh(8, 0.1, 220, 1500), 3800);
             layer(topBar()); later(() => { see('wall'); }, 6800); later(() => { C.finish(game, true); reveal(); }, 11500);
+        },
+        // On se retourne : l'armée est dans le passage, puis la mer revient sur elle. On regarde, puis on lit.
+        shut: () => {
+            layer(topBar()); whoosh(10, 0.13, 45, 210); later(() => see('chase'), 2.6e3); later(() => see('back'), 8.6e3);
+            later(() => { whoosh(9, 0.24, 90, 1300); whoosh(8, 0.16, 40, 180); }, SHUT[0] * 1e3 - 500); later(() => buzz(60), 14e3);
+            later(() => { C.finish(game, true); reveal(); }, SHUT[1] * 1e3 + 2500);
         },
         run: () => { race = C.run(game.hard); me = { x: 0, z: 8, lane: 0, v: 0, step: 0, hop: -9, y: floor(0, 8), base: 8 }; gather(8); act.hint = true; verseBar(); setWords(); },
         song: s => {
@@ -287,7 +317,7 @@ const SeaGame = (function () {
         crowd.forEach(p => { const v = p.v * (act.stop ? 0.4 : 1); p.z -= v * dt; p.step += v * dt * 1.7; if (p.z > me.z + 13) { p.z -= 158; p.v = 3.4 + 1.4 * near01(p.z); } });
         if (!playing) return;
         if (act.landing !== undefined) {
-            const k = smooth(0, 2.5, clock - act.landing); hour = 1 + 2.3 * smooth(0, 10, clock - act.landing);      // le jour se lève à la sortie de l'eau (Exode 14:27)
+            const k = smooth(0, 2.5, clock - act.landing); hour = 1 + 1.3 * smooth(0, 10, clock - act.landing);      // le ciel pâlit à la sortie de l'eau ; le matin vient quand la mer se referme (Exode 14:27)
             sea.end = act.shore - 230 * (1 - k);
             if (!act.stop && me.z < act.shore - 30) { act.stop = true; game.words = race.found; C.finish(game, true); later(reveal, 1300); }
             return;
@@ -315,7 +345,7 @@ const SeaGame = (function () {
         prefs.done[id] = Math.max(n, prefs.done[id] || 0); save();
         mode = 'end'; sound('playVictorySound');
         const box = el('div', 'mg-verse'), row = el('div', 'mg-row');
-        if (lastOne) box.append(hebrew(C.REFRAIN.words.join(' '), 'p'), el('p', '', T('refrain', { text: C.REFRAIN.text, ref: C.CHAPTERS[2].steps[2].ref })));
+        if (lastOne) box.append(hebrew(C.REFRAIN.words.join(' '), 'p'), el('p', '', T('refrain', { text: C.REFRAIN.text, ref: C.CHAPTERS[2].steps.find(s => s.type === 'song').ref })));
         box.append(el('p', '', T('end_' + id)), el('p', '', T(n > 1 ? 'found_many' : 'found_one', { n: n, total: all })));
         if (gain) box.append(el('p', 'mg-gain', gain));
         row.append(lastOne ? button('mg-btn', T('chapters'), showTitle) : button('mg-btn', T('next', { name: C.CHAPTERS[k + 1].name }), () => start(k + 1)), button('mg-btn is-quiet', T('replay'), () => start(k)));
@@ -336,6 +366,7 @@ const SeaGame = (function () {
             if (ui.bar) { ui.bar.style.transform = 'scaleX(' + (0.04 + 0.96 * w).toFixed(3) + ')'; ui.bar.classList.toggle('is-low', w > C.WAVE.low); }
         }
         if (act.split !== undefined) { const q = clock - act.split; sea.wind = smooth(0, 1.5, q) * (1 - 0.8 * smooth(8, 11, q)); sea.open = Math.pow(clamp((q - 1.8) / 9, 0, 1), 1.5) * 1.6; hour = smooth(1.5, 10.5, q); }
+        else if (s && s.type === 'shut' && placeOf(scene) === 'back') { const q = clock - act.at; sea.shut = q < SHUT[0] ? OPEN : shutAt(q); sea.wind = 0.6 * smooth(9, 12, q) * (1 - smooth(18.5, 21.5, q)); sea.level = 0.5 * smooth(17, 19, q) * (1 - smooth(19, 22, q)); hour = 2.3 + 1.3 * smooth(6, 20, q); }
         else if (s && s.id === 'wind') sea.wind = 0.5 * smooth(0, 3, clock - act.at);
         if (act.song && ui.ring) {
             const b = (clock - act.beat0) / C.REFRAIN.beat, f = b - Math.floor(b);
@@ -380,6 +411,7 @@ const SeaGame = (function () {
         players = []; cast((...p) => players.push(p));
         const opened = sea.open * 620 > -c.target[2] - 40;
         if (opened && (place === 'run' || act.split !== undefined)) decor((...p) => players.push(p), c.eye[2]);
+        if (place === 'back') decor((...p) => { if (p[3] < sea.shut) players.push(p); }, SHORE_END + 195);
         const focus = place === 'run' ? [0, me.y, me.z - 12] : V.mix(c.eye, c.target, scene === 'dance' || scene === 'camp' ? 0.7 : 0.9), size = place === 'run' ? 30 : 28, grid = 2, center = focus.map(v => Math.round(v / grid) * grid);
         exposure += (light.exp - exposure) * (dark > 0.9 ? 1 : near(3, dt));
         const at = [0, 0, Math.round(c.eye[2] / S.STEP) * S.STEP, 0], ahead = fwd[2] < 0.3;
@@ -399,7 +431,17 @@ const SeaGame = (function () {
         // Pendant la traversée, la colonne de feu va devant (Rachi sur Exode 14:20).
         if (place === 'run' && light.night > 0.02) puffs.push(...S.pillar(0, floor(0, me.z - 78), me.z - 78, 3.4, clock).map(p => { p[7] *= light.night; return p; }));
         // Les embruns, au bord des murs ; le vent de sable et d'eau pendant la nuit.
-        if (opened && place !== 'beach') for (let k = 0; k < 30; k++) { const a = (clock * 0.22 + k * 0.37) % 1, s = k % 2 ? 1 : -1, z = c.eye[2] - 14 - k * 6 - (k * 3.7 % 5); if (Math.min(-z, z - sea.end) < 60) continue; puffs.push([s * (15 - a * 3.5), 1.5 - a * 9, z, 1.6 + a * 2.6, 0.95, 1, 1, 0.13 * Math.sin(a * Math.PI), 0, k * 0.31]); }
+        if (opened && place !== 'beach' && place !== 'back') for (let k = 0; k < 30; k++) { const a = (clock * 0.22 + k * 0.37) % 1, s = k % 2 ? 1 : -1, z = c.eye[2] - 14 - k * 6 - (k * 3.7 % 5); if (Math.min(-z, z - sea.end) < 60) continue; puffs.push([s * (15 - a * 3.5), 1.5 - a * 9, z, 1.6 + a * 2.6, 0.95, 1, 1, 0.13 * Math.sin(a * Math.PI), 0, k * 0.31]); }
+        if (place === 'back') {
+            const t = clock - act.at, z0 = SHORE_END + 330, on = 1 - smooth(11, 14, t);
+            // La colonne de feu et de nuée pèse sur l'armée (Exode 14:24).
+            if (on > 0) puffs.push(...S.pillar(0, -20, z0, 8, clock).map(p => { p[7] *= on; return p; }));
+            // La poussière des chars, puis l'écume là où les deux murs se rejoignent.
+            const front = SHORE_END + 96 + 210 * Math.pow(1 - clamp(t / STALL, 0, 1), 1.5), dust = 1 - smooth(11, 14, t);
+            if (dust > 0) for (let k = 0; k < 26; k++) { const a = (clock * (0.2 + 0.1 * near01(k)) + near01(k + 40)) % 1, x = (near01(k + 60) - 0.5) * 24, z = front + near01(k + 80) * 90 + a * 12; puffs.push([x, floor(x, z) + 1 + a * 6, z, 2.5 + a * 5, 0.85, 0.72, 0.55, 0.22 * dust * Math.sin(a * Math.PI), 0, k * 0.23]); }
+            const foam = smooth(SHUT[0], SHUT[0] + 1, t) * (1 - smooth(SHUT[1] - 2, SHUT[1], t));
+            if (foam > 0) for (let k = 0; k < 90; k++) { const a = (clock * (0.55 + 0.35 * near01(k)) + near01(k + 9)) % 1, u = near01(k + 21) * 2 - 1, z = sea.shut - 34 + 60 * near01(k + 33), half = 15 * (1 - smooth(-45, 45, z - sea.shut)); puffs.push([u * (half + 5), -4 + 7 * near01(k + 50) + 30 * a * (1 - a), z - 8 * a, 1.6 + 4 * a, 0.95, 1, 1, 0.55 * foam * Math.sin(a * Math.PI), 0, k * 0.31]); }
+        }
         if (sea.wind > 0.05 && place === 'shore') for (let k = 0; k < 34; k++) { const a = (clock * (0.35 + 0.2 * near01(k)) + near01(k + 9)) % 1; puffs.push([(near01(k + 3) - 0.5) * 70, 1 + near01(k + 5) * 12, -110 + a * 150, 3 + 4 * a, 0.8, 0.9, 1, 0.1 * sea.wind * Math.sin(a * Math.PI), 0, k * 0.29]); }
         words.forEach((w, k) => { if (passing || w.z > me.z + 2) return; const p = wordAt(w); puffs.push([p[0], p[1], p[2], 3.4 + 0.3 * Math.sin(clock * 4 + k), 0.45, 0.8, 1.1, 0.5, 3, 0]); });
         const soft = 1 - 0.72 * light.night;      // la nuit, l'œil est plus sensible : l'éclat est plus doux
@@ -410,7 +452,7 @@ const SeaGame = (function () {
         const fire = light.night * (place === 'beach' ? 0 : 1);
         vp = engine.frame({
             ms, camera: c, parts, puffs, shadows: center.join() !== snap || frames % 2 === 0, light: { dir: light.sun, center, size, reach: 160 },
-            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: light.night, uWind: sea.wind, uFog: place === 'run' ? 0.0058 : opened ? 0.0032 : 0.0016, uFireP: place === 'run' ? [0, me.y + 15, me.z - 34] : V.mix(post ? [post[0], post[1] + 20, post[2] - 8] : [-6, 26, 80], [0, 12, -38], lead), uFireC: V.mul([5.2, 2.5, 0.85], fire * flick * (1 + 0.5 * lead)), uOpen: sea.open, uEnd: sea.end, uLevel: sea.level, uLampP: [0, 0, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0], uKippur: 0, uSmoke: 0 },
+            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: light.night, uWind: sea.wind, uFog: place === 'run' ? 0.0058 : place === 'back' ? 0.002 : opened ? 0.0032 : 0.0016, uFireP: place === 'run' ? [0, me.y + 15, me.z - 34] : place === 'back' ? [0, 8, SHORE_END + 300] : V.mix(post ? [post[0], post[1] + 20, post[2] - 8] : [-6, 26, 80], [0, 12, -38], lead), uFireC: V.mul([5.2, 2.5, 0.85], fire * flick * (1 + 0.5 * lead)), uOpen: sea.open, uShut: sea.shut === undefined ? OPEN : sea.shut, uEnd: sea.end, uLevel: sea.level, uLampP: [0, 0, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0], uKippur: 0, uSmoke: 0 },
             post: { cut: 1.15, uniforms: { uExposure: exposure * (1 - dark), uBloom: 0.13, uFlash: 0 } }
         });
         snap = center.join();

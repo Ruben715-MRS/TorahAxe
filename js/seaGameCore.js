@@ -5,8 +5,8 @@
 // Sans écran ici : les étapes, leurs textes, leurs sources, les versets découpés en mots, la course (les chemins, les mots, les réussites) et les petites règles des gestes.
 // Les formes : js/seaGameScene.js ; l’écran : js/app/sea-game.js. Le repli sans 3D, et la même scène en 2D : js/app/exodus-game.js.
 //
-// Les partis pris : le Nom divin n’est jamais un mot à ramasser (`name: true` : il se pose tout seul, écrit ה׳) ; la noyade des Égyptiens n’est ni montrée ni racontée, et les
-// versets choisis n’en parlent pas ; dans la Torah, la Chira est chantée sur l’autre rive : pendant la traversée, l’enfant en ramasse les mots, il ne la chante qu’à la fin.
+// Les partis pris : le Nom divin n’est jamais un mot à ramasser (`name: true` : il se pose tout seul, écrit ה׳) ; la mer se referme sur l’armée d’Égypte (14:23-28), à la demande de Ruben : on le voit de loin,
+// l’eau recouvre les chars, sans victimes à l’écran, et les mots à ramasser n’en parlent pas ; dans la Torah, la Chira est chantée sur l’autre rive : pendant la traversée, l’enfant en ramasse les mots, il ne la chante qu’à la fin.
 // Le texte hébreu est celui de data/tanakh/exode.json ; les traductions, la Bible du Rabbinat (1899) en français et la JPS (1917) en anglais : tests/seaGameCore.test.js les compare.
 //
 // À RELIRE PAR UN RAV (notes pour le développeur, jamais affichées) :
@@ -19,6 +19,9 @@
 //  - le campement : Pi-ha’Hirot, « deux rochers élevés et dressés » avec une vallée entre eux, et Baal-Tsefon, la seule idole restée debout, pour tromper les Égyptiens (Rachi sur 14:2) ;
 //    Pharaon s’avance devant son armée (Rachi sur 14:10) ; six cents chars d’élite (14:7). L’aspect de la statue, sa taille, la tour (« Migdol » veut dire tour), l’allure des soldats et la place de
 //    chacun sont des choix de dessin ; la statue reste volontairement sans visage. La colonne est devant le camp le jour et ne passe derrière qu’à la nuit (14:19) ;
+//  - la mer se referme : les Égyptiens entrent dans la mer à la suite d’Israël (14:23), la colonne pèse sur eux et leurs chars n’avancent plus (14:24-25), ils veulent fuir (14:25) et
+//    courent au-devant de l’eau (14:27), Moché étend la main et la mer revient aux approches du matin (14:26-28). Pharaon est montré en tête, comme en 14:10 ; les avis sur son propre sort sont
+//    partagés, et le texte du jeu n’en dit rien. L’eau qui se referme d’ouest en est est un choix de dessin ;
 //  - le lieu, la profondeur de la mer, les rochers, les poissons et les habits sont des choix de dessin, sans source ; Moché est montré de dos ou de loin, comme dans « Sortie d’Égypte ».
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -27,7 +30,7 @@
     'use strict';
 
     // Les étapes. `time` : l'heure du récit ('day' le jour de l'arrivée, 'night' la nuit, 'morning' le matin d'après). `type` : 'tell' on lit ; 'watch' on regarde, puis on lit ; 'ask' une question (la bonne réponse d'abord) puis on lit ; 'wade' les pas dans l'eau ; 'split' la mer s'ouvre ; 'run' la course et ses
-    // versets ; 'song' le tambourin. `view` : la vue (js/app/sea-game.js).
+    // versets ; 'shut' la mer se referme ; 'song' le tambourin. `view` : la vue (js/app/sea-game.js).
     var CHAPTERS = [
         { id: 'shore', name: 'Les pas de Nahchon', he: 'נַחְשׁוֹן', text: 'La mer devant, l’armée derrière : qui osera avancer ?', steps: [
             { id: 'camp', time: 'day', type: 'tell', view: 'camp', title: 'Devant la mer', he: 'עַל הַיָּם', ref: 'Exode 14:2-3 ; Rachi', act: 'Regarder au loin', text: 'Tu es sorti d’Égypte. Le peuple campe au bord de la mer, en face de la statue de Baal-Tsefon. De toutes les idoles d’Égypte, elle seule est restée debout : Pharaon va croire qu’elle est la plus forte !' },
@@ -41,7 +44,8 @@
             { id: 'open', time: 'night', type: 'split', view: 'rock', title: 'L’eau comme une muraille', he: 'חוֹמָה', ref: 'Exode 14:22', text: 'En pleine nuit, les enfants d’Israël entrent dans la mer à pied sec. La colonne de feu les éclaire, et l’eau se dresse comme une muraille à leur droite et à leur gauche. Le Midrach raconte qu’il y avait douze chemins, un par tribu, et que l’eau était devenue dure comme du verre (Tan’houma, Bechala’h 10).' }
         ] },
         { id: 'song', name: 'La traversée et le chant', he: 'שִׁירַת הַיָּם', text: 'Cours entre les murs d’eau, ramasse les mots de la Chira, puis chante !', steps: [
-            { id: 'run', time: 'night', type: 'run', view: 'run', title: 'À pied sec', he: 'בַּיַּבָּשָׁה', ref: 'Exode 14:29', text: 'Le jour se lève ! Tu as traversé la mer et tu as trouvé tous les mots. Le peuple a vu la grande main de Hachem. « Ils eurent foi en Hachem et en Moché, son serviteur. » (Exode 14:31)' },
+            { id: 'run', time: 'night', type: 'run', view: 'run', title: 'À pied sec', he: 'בַּיַּבָּשָׁה', ref: 'Exode 14:29', act: 'Se retourner', text: 'Tu as traversé la mer et tu as trouvé tous les mots ! Mais derrière toi, le sol gronde… Les Égyptiens sont entrés dans la mer, eux aussi.' },
+            { id: 'shut', time: 'morning', type: 'shut', view: 'back', title: 'La mer se referme', he: 'וַיָּשָׁב הַיָּם', ref: 'Exode 14:23-28', text: 'Aux approches du matin, Moché étend la main, et la mer reprend sa place. Elle recouvre les chars et toute l’armée de Pharaon : plus personne ne te poursuit. Le peuple a vu la grande main de Hachem. « Ils eurent foi en Hachem et en Moché, son serviteur. » (Exode 14:31)' },
             { id: 'drums', time: 'morning', type: 'ask', view: 'miriam', title: 'Myriam la prophétesse', he: 'מִרְיָם הַנְּבִיאָה', ref: 'Exode 15:20 ; Rachi', ask: 'Myriam et les femmes prennent des tambourins. Pourquoi en avaient-elles emporté d’Égypte ?', choices: ['Elles étaient sûres que Hachem ferait des miracles', 'Pour les vendre dans le désert', 'Pour faire peur aux animaux'], hint: 'Elles les ont pris avant même de voir la mer s’ouvrir.', text: 'Avant de partir, elles savaient déjà qu’il y aurait des miracles, et qu’il faudrait chanter. Quelle confiance !' },
             { id: 'sing', time: 'morning', type: 'song', view: 'dance', title: 'Chantez pour Hachem !', he: 'שִׁירוּ', ref: 'Exode 15:21', text: 'Moché a chanté avec les hommes, Myriam avec les femmes. Le Talmud raconte que même les bébés ont levé la tête pour chanter : « Voilà mon Dieu, je Lui rends hommage ! » (Sota 30b)' }
         ] }

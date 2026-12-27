@@ -34,7 +34,7 @@ test('le Nom n’est jamais un mot à ramasser, et n’est jamais écrit en enti
     }
 });
 
-test('aucun texte ne raconte la noyade', () => {
+test('la mer se referme sobrement : l’eau recouvre l’armée, sans mots de noyade, et les mots à ramasser n’en parlent pas', () => {
     assert.doesNotMatch(JSON.stringify([C.CHAPTERS, C.VERSES, C.REFRAIN]), /noy|englouti|drown|coursier|horse|טבע/i);
 });
 
@@ -104,7 +104,7 @@ test('La mer s’ouvre : on arrive de jour, la mer s’ouvre et l’on traverse 
     const time = id => C.CHAPTERS.flatMap(c => c.steps).find(s => s.id === id).time;
     ['camp', 'army'].forEach(id => assert.strictEqual(time(id), 'day', id));
     ['cloud', 'go', 'wade', 'wind', 'open', 'run'].forEach(id => assert.strictEqual(time(id), 'night', id));
-    ['drums', 'sing'].forEach(id => assert.strictEqual(time(id), 'morning', id));
+    ['shut', 'drums', 'sing'].forEach(id => assert.strictEqual(time(id), 'morning', id));
     const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
     assert.match(code, /if \(place === 'run'\) \{[^}]*\}; hour = 1; \}/);
 });
@@ -114,6 +114,13 @@ test('La mer s’ouvre : au bord de la mer, les gens et la colonne bougent ; l�
     const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
     assert.strictEqual((code.match(/S\.pillar\(/g) || []).length, (code.match(/, (?:8|5|3\.4), clock\)/g) || []).length, 'une colonne sans le temps serait immobile');
     assert.match(code, /living\(k, form/);
+});
+
+test('La mer s’ouvre : après la traversée on se retourne, l’armée est dans la mer et l’eau revient, puis vient le chant (Exode 14:23-31, 15:1)', () => {
+    assert.deepStrictEqual(C.CHAPTERS[2].steps.map(s => s.id), ['run', 'shut', 'drums', 'sing']);
+    const scene = fs.readFileSync(path.join(__dirname, '..', 'js/seaGameScene.js'), 'utf8');
+    assert.strictEqual((scene.match(/\*shut\(z\);\}/g) || []).length, 2, 'les deux moitiés du rendu referment la mer au même endroit');
+    assert.match(fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8'), /uShut: sea\.shut/);
 });
 
 test('« Sortie d’Égypte » : la traversée reste de nuit, et le jour ne se lève qu’à la sortie de l’eau (Exode 14:20-27)', () => {

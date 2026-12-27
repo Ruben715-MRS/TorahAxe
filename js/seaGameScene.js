@@ -5,6 +5,7 @@
 // fixe quand les versets sont finis : la mer est aussi longue qu'il le faut. Le fond et l'eau sont deux nappes qui suivent la caméra ; leur forme est calculée par la carte graphique
 // (`ground`, `water` plus bas), et `ground` existe aussi ici en JavaScript, pour poser les personnes et les rochers. Les deux doivent rester pareilles.
 // La mer s'ouvre avec uOpen : à 0 les deux nappes se touchent, puis elles s'écartent du rivage vers le large, et leur bord devient un mur.
+// Elle se referme avec uShut : tout ce qui est à l'ouest de cette ligne est refermé, et la ligne avance vers l'autre rive.
 // Les personnes, le ciel, les bouffées et les couleurs finales viennent de « Bâtis le Michkan » et de « La montée à Jérusalem ».
 (function (root) {
     'use strict';
@@ -13,7 +14,7 @@
     const MAT = { rock: 20, coral: 21, drum: 22 };
 
     const shape = `
-uniform float uOpen;uniform float uEnd;uniform float uTime;uniform float uWind;uniform float uLevel;
+uniform float uOpen;uniform float uShut;uniform float uEnd;uniform float uTime;uniform float uWind;uniform float uLevel;
 float prof(float q){return q<=0.?5.*(1.-exp(q*.02)):-.2*min(q,14.)-21.2*smoothstep(10.,95.,q);}
 float ground(vec2 p){float q=min(-p.y,p.y-uEnd),a=abs(p.x),land=smoothstep(0.,-40.,q);
  float h=prof(q)+.18*sin(p.x*.31+p.y*.23)*sin(p.y*.17-1.)*smoothstep(2.,14.,abs(q));
@@ -22,12 +23,15 @@ float ground(vec2 p){float q=min(-p.y,p.y-uEnd),a=abs(p.x),land=smoothstep(0.,-4
  h+=smoothstep(8.,70.,p.y)*smoothstep(48.,150.,a)*(17.+9.*sin(p.x*.033+2.)+6.*sin(p.y*.041+p.x*.02))+smoothstep(90.,230.,p.y)*smoothstep(26.,130.,a)*(24.+12.*sin(p.x*.027+p.y*.013)+8.*sin(p.y*.037-p.x*.03));
  float far=smoothstep(uEnd-60.,uEnd-320.,p.y);h+=far*smoothstep(18.,170.,a)*(38.+22.*sin(p.x*.021+1.)+12.*sin(p.y*.03+p.x*.05))+smoothstep(uEnd-260.,uEnd-520.,p.y)*(34.+12.*sin(p.x*.017));
  return h;}
-float opened(float z){return smoothstep(0.,1.,(uOpen*620.+z-2.)/70.);}
+float shut(float z){return 1.-smoothstep(-45.,45.,z-uShut);}
+float opened(float z){return smoothstep(0.,1.,(uOpen*620.+z-2.)/70.)*shut(z);}
 // a : le côté (-1 ou 1), la hauteur dans le mur (0 à 1), l'éloignement du bord sur la mer.
 vec3 water(vec3 a,float z){float o=opened(z),s=a.x,v=a.y,d=a.z;
  float w=${HALF}.*o+o*(.9*sin(z*.09+v*2.+uTime*.35)+.5*sin(z*.23-uTime*.6+v*4.)+1.6*(1.-v)*(1.-v)-2.6*v*v*v);
  float x=s*(w+d),t=uTime,g=ground(vec2(x,z)),k=(1.+2.2*uWind)*(.35+.65*smoothstep(0.,25.,d+20.*(1.-o)))*mix(.25,1.,smoothstep(0.,9.,-g));
- float y=uLevel+k*(.3*sin(x*.16+z*.11+t*.9)+.2*sin(-x*.21+z*.17+t*1.3)+.11*sin(x*.37+z*.4+t*2.1))+o*(2.4+.8*sin(z*.17+t*.8))*exp(-d*.16);
+ float y=uLevel+k*(.3*sin(x*.16+z*.11+t*.9)+.2*sin(-x*.21+z*.17+t*1.3)+.11*sin(x*.37+z*.4+t*2.1))+o*(2.4+.8*sin(z*.17+t*.8))*exp(-d*.16)*smoothstep(0.,5.,-g);
+ // Là où la mer se referme, une grande vague se soulève.
+ float c=shut(z);y+=c*(1.-c)*(26.+7.*sin(x*.3+t*3.)+5.*sin(z*.35-t*4.))*exp(-d*.07)*smoothstep(0.,12.,-g);
  float b=g-1.5;if(b>y)b=y;return vec3(x,mix(b,y,v),z);}
 `;
     const sceneVs = `
@@ -51,11 +55,12 @@ void main(){
 }`;
     const sceneFs = `
 in vec3 vWorld;in vec3 vNor;in vec3 vCol;in vec2 vUv;in float vAppear;flat in int vMat;out vec4 o;
-uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFog;uniform vec3 uFireP;uniform vec3 uFireC;uniform float uOpen;uniform float uEnd;
+uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFog;uniform vec3 uFireP;uniform vec3 uFireC;uniform float uOpen;uniform float uShut;uniform float uEnd;
 vec3 bump(vec3 N,vec3 P,float h){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g+N*1e-9);}
 float shadowAt(vec3 P,vec3 N){vec4 q=uLightVP*vec4(P+N*.16,1.);vec3 s=q.xyz*.5+.5;vec2 e=abs(s.xy-.5);float edge=smoothstep(.5,.42,max(e.x,e.y));if(edge<=0.||s.z>1.)return 1.;
  float a=0.;s.z-=.0008;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
-float opened(float z){return smoothstep(0.,1.,(uOpen*620.+z-2.)/70.);}
+float shut(float z){return 1.-smoothstep(-45.,45.,z-uShut);}
+float opened(float z){return smoothstep(0.,1.,(uOpen*620.+z-2.)/70.)*shut(z);}
 // La couleur de l'eau à travers un mur : claire et verte près de la surface, sombre au fond, dorée du côté du soleil.
 vec3 deep(float y,vec3 d){float k=smoothstep(1.,-22.,y);vec3 c=mix(vec3(.10,.52,.50),vec3(.012,.12,.21),k);vec3 l=uHor*.45+uZen*.75+uSunC*.10;float s=max(dot(d,uSun),0.);
  return c*l+uSunC*vec3(.30,.55,.40)*(pow(s,4.)*.30+pow(s,24.)*.5)*(1.-.6*k);}
