@@ -24,7 +24,7 @@
     <script src="js/app/mishkan-game.js"></script>
     <script>
         // Un fichier perdu en route (réseau du téléphone) : proposer de recharger plutôt que laisser un écran noir.
-        if (window.MishkanGame) MishkanGame.mount(document.getElementById('mishkan-game'));
+        if (typeof MishkanGame !== 'undefined') MishkanGame.mount(document.getElementById('mishkan-game'));
         else document.getElementById('mishkan-game').innerHTML = '<div style="margin:auto;padding:24px;text-align:center"><p style="margin:0 0 16px">Le jeu n’a pas fini de se charger.</p><button type="button" class="mg-btn" onclick="location.reload()">Recharger</button></div>';
     </script>
 </body>
