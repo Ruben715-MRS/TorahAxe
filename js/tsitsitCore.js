@@ -64,6 +64,9 @@
     var RIDGE_NOTE = 'Usage séfarade : à chaque tour, le chamach repasse sous le tour qu\'il vient de faire. Ces boucles forment une arête qui tourne autour du tsitsit.';
     function custom(id) { return CUSTOMS.filter(function (c) { return c.id === id; })[0] || CUSTOMS[0]; }
 
+    // Couper les fils sans métal : Michna Beroura 11:61 (« avec les dents et non au couteau »), d'après Maguen Avraham 11:18 (Chla, Maté Moché) ; raison du fer : Kaf Ha'haïm ;
+    // céramique ou plastique : sheilot.com ; valable après coup : hidabroot.org (lus le 27 décembre 2026). C'est un usage d'emblée, pas une interdiction.
+    // À RELIRE PAR UN RAV : l'usage étendu au raccourcissement après les nœuds (certains ne le demandent que pour préparer les fils), et la céramique.
     var MAKE = [
         { id: 'buy', title: 'Ce qu\'il faut', items: [
             'Un vêtement à quatre coins carrés (non arrondis). La laine de mouton est recommandée : la mitsva s\'y applique sans aucun doute.',
@@ -79,8 +82,9 @@
             'Passez les quatre fils dans le trou et pliez-les : vous avez huit brins. Ils doivent être huit séparés avant de commencer à enrouler.',
             'Faites un double nœud, quatre brins contre quatre.',
             'Enroulez le chamach autour des sept autres (premier nombre de tours), puis refaites un double nœud. Recommencez trois fois : cinq doubles nœuds, quatre intervalles.',
-            'La partie nouée fait environ un tiers de la longueur, les fils libres deux tiers. Après les nœuds, le tsitsit mesure au moins 12 largeurs de pouce (environ 24 cm).'
-        ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:4, 11:12-14, 14:2 ; Michna Beroura 14:8 ; Kitsour 9:5-6', review: true },
+            'La partie nouée fait environ un tiers de la longueur, les fils libres deux tiers. Après les nœuds, le tsitsit mesure au moins 12 largeurs de pouce (environ 24 cm).',
+            'Pour raccourcir ou égaliser les fils, évitez d\'emblée les ciseaux et couteaux en métal. Prenez plutôt des ciseaux en céramique, ou coupez avec les dents. Le fer abrège la vie, les tsitsit la prolongent. Des fils coupés au métal restent valables, s\'ils gardent la bonne longueur.'
+        ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:4, 11:12-14, 14:2 ; Michna Beroura 11:61, 14:8 ; Kitsour 9:5-6', review: true },
         { id: 'tiers', title: 'Qui peut les attacher ?', items: [
             'Un Juif ; des tsitsit attachés par un non-Juif ne sont pas valables.',
             'Une femme peut les attacher selon le Choulhan Aroukh ; le Rema rapporte que certains demandent que ce soit un homme, et qu\'il est bon de le faire d\'emblée.',
@@ -114,7 +118,7 @@
         ridge: { title: 'Enroulez le chamach : {n} tours', text: 'Faites un tour avec le chamach, passez son bout sous le début de ce tour, puis serrez. De tour en tour, l\'arête se forme en spirale. À la fin, remettez-le avec son groupe.' },
         knots: ['Deuxième double nœud', 'Troisième double nœud', 'Quatrième double nœud', 'Cinquième double nœud'],
         knot: 'Les mêmes gestes que pour le premier, quatre brins contre quatre, tout contre les tours.',
-        end: { title: 'Le tsitsit est terminé', text: 'Cinq doubles nœuds et, entre eux, {a} tours. En vrai, la partie nouée fait environ un tiers de la longueur.' }
+        end: { title: 'Le tsitsit est terminé', text: 'Cinq doubles nœuds et, entre eux, {a} tours. En vrai, la partie nouée fait environ un tiers de la longueur. Pour égaliser les fils, prenez des ciseaux en céramique, ou vos dents, plutôt qu\'une lame en métal.' }
     };
     // Toutes les étapes, pour un usage de nouage.
     function guide(c) {
