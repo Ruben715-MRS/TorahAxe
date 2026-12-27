@@ -11647,6 +11647,8 @@ window.TORAHAXE_UI = {
   "Reprendre les travaux": "Resuming work",
   "Avant tout travail interdit le Chabbat, il faut avoir dit Ata 'honantanou dans la Amida d'Arvit, ou simplement « Baroukh hamavdil bein kodech lé'hol » (299, 10).": "Before any work forbidden on Shabbat, one must have said Atah Chonantanu in the Amidah of Arvit, or simply “Barukh hamavdil bein kodesh lechol” (299:10).",
   "Omer {n}": "Omer {n}",
+  "Omer, compte de la nuit : jour {n}": "Omer, night count: day {n}",
+  "Omer, compte du jour : jour {n}": "Omer, day count: day {n}",
   "La fête est sortie": "The festival has ended",
   "Kippour est sorti": "Yom Kippur has ended",
   "Le jeûne est sorti": "The fast has ended",
