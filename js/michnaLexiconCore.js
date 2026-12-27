@@ -245,7 +245,55 @@
         return null;
     }
 
+    // --- Les expressions (עַמּוּד הַשַּׁחַר) -----------------------------------------------------------------------------------------------------------
+    var PHRASES = [];
+    String(Data.EXPRESSIONS || '').split('\n').forEach(function (raw) {
+        var f = raw.trim().split('|').map(function (x) { return x.trim(); });
+        if (f.length < 4) return;
+        var e = { id: 'x' + PHRASES.length, michna: true, he: f[1], tr: f[2], pos: 'expression', fr: f[3].split(' / '), note: f[4] || null, root: null, level: 0 };
+        f[0].split(',').forEach(function (form) { PHRASES.push({ words: form.trim().split(/\s+/).map(norm), entry: e }); });
+    });
+    // Le premier mot peut porter un ou deux préfixes collés (מֵעַמּוּד, וּבְבֵית) ; les suivants s'écrivent tels quels.
+    function samePhrase(words, keys) {
+        if (words.length !== keys.length) return false;
+        for (var i = 1; i < words.length; i++) if (words[i] !== keys[i]) return false;
+        var first = keys[0];
+        for (var n = 0; n <= 2; n++) {
+            if (first.slice(n) === words[0]) return true;
+            if (PREFIX_LETTERS.indexOf(first.charAt(n)) < 0) return false;
+        }
+        return false;
+    }
+    function phraseEntry(keys) {
+        for (var i = 0; i < PHRASES.length; i++) if (samePhrase(PHRASES[i].words, keys)) return PHRASES[i].entry;
+        return null;
+    }
+    // L'expression qui contient le mot placé entre `start` et `end` dans `text` : { word, start, end }, ou null. Ses mots ne sont séparés que par une espace ou un
+    // trait d'union (־) : une ponctuation entre eux les sépare.
+    function expressionAt(text, start, end) {
+        var tokens = [], re = /[א-ת\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]+/g, m, at = -1;
+        while ((m = re.exec(text))) {
+            if (m.index < end && m.index + m[0].length > start && at < 0) at = tokens.length;
+            tokens.push({ key: norm(m[0]), start: m.index, end: m.index + m[0].length });
+        }
+        if (at < 0) return null;
+        var best = null;
+        PHRASES.forEach(function (p) {
+            var len = p.words.length;
+            for (var from = Math.max(0, at - len + 1); from <= at && from + len <= tokens.length; from++) {
+                var part = tokens.slice(from, from + len);
+                var joined = part.every(function (tok, i) { return !i || /^[\s\u05BE]+$/.test(text.slice(part[i - 1].end, tok.start)); });
+                if (joined && samePhrase(p.words, part.map(function (tok) { return tok.key; })) && (!best || len > best.length))
+                    best = { length: len, start: part[0].start, end: part[len - 1].end };
+            }
+        });
+        return best && { word: text.slice(best.start, best.end), start: best.start, end: best.end };
+    }
+
     function lookup(word) {
+        var parts = String(word).split(/[\s\u05BE]+/).map(norm).filter(Boolean);
+        var phrase = parts.length > 1 ? phraseEntry(parts) : null;
+        if (phrase) return { word: word, key: parts.join(' '), direct: [phrase], moreDirect: 0, near: [] };
         var key = norm(word);
         if (!key) return null;
         // Les mots courants reconnus par leurs voyelles (js/commonWordsData.js) d'abord : רַבִּי n'est pas « mon abondance », ni אַף « nez ».
@@ -281,5 +329,5 @@
         return bib;
     }
 
-    return { lookup: lookup, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
+    return { lookup: lookup, expressionAt: expressionAt, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
 });

@@ -148,3 +148,17 @@ test('Michna : des voyelles qui contredisent la fiche biblique la corrigent (ש�
     assert.strictEqual(first('בָּטַל').fr[0].indexOf('cesser'), 0);
     assert.strictEqual(first('מִעֵט').fr[0], 'peu');
 });
+
+test('Michna : עַמּוּד הַשַּׁחַר se sélectionne en une seule expression, quel que soit le mot touché', () => {
+    const text = 'עַד שֶׁיַּעֲלֶה עַמּוּד הַשַּׁחַר. מַעֲשֶׂה';
+    for (const w of ['עַמּוּד', 'הַשַּׁחַר']) {
+        const at = text.indexOf(w);
+        const hit = M.expressionAt(text, at, at + w.length);
+        assert.strictEqual(hit.word, 'עַמּוּד הַשַּׁחַר', w);
+        assert.ok(first(hit.word).fr.indexOf('aube') >= 0, w);
+    }
+    // Une ponctuation sépare les mots ; un mot hors expression reste seul.
+    assert.strictEqual(M.expressionAt('עַמּוּד, הַשַּׁחַר', 0, 7), null);
+    assert.strictEqual(M.expressionAt(text, 0, 2), null);
+    assert.strictEqual(first('וּבְבֵית דִּין').he, 'בֵּית דִּין');
+});

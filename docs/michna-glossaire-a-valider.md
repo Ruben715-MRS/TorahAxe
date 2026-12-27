@@ -16,6 +16,10 @@ Reste à faire côté code (demande du rabbin) : documenter, voire améliorer, l
 
 Note pour le développeur : ce fichier ne s'affiche jamais dans l'application. Il liste les entrées de `js/michnaLexiconData.js` dont le sens n'a pas été relu par un spécialiste, et les mots volontairement laissés sans fiche.
 
+## Expressions à valider (27/12/2026)
+
+Les expressions qui se sélectionnent d'un seul toucher (`EXPRESSIONS` dans `js/michnaLexiconData.js`) : sens écrits sans relecture spécialisée.
+
 ## A. Entrées ajoutées, mais dont le sens est à valider
 
 Sens possiblement trop large ou trop vague :

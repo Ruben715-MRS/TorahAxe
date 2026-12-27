@@ -16,6 +16,8 @@ const READER_LOOKUPS = {
     // La Michna : le dictionnaire biblique d'abord, puis celui de la Guémara et le glossaire du Siddour pour l'hébreu rabbinique (js/michnaLexiconCore.js).
     michna: {
         screen: 'screen-tool-michna', text: 'tool-michna-text', prefix: 'tool-michna', textSelector: '.michna-mishna', noneKey: 'tools.michna_lookup_none', storage: 'michnaLookup', suffixes: true,
+        // Les mots qui forment une expression (עַמּוּד הַשַּׁחַר) se sélectionnent ensemble.
+        expand: (text, hit) => (typeof MichnaLexicon !== 'undefined' ? MichnaLexicon.expressionAt(text, hit.start, hit.end) : null),
         lookup: word => (typeof MichnaLexicon !== 'undefined' ? MichnaLexicon : LexiconCore).lookup(word)
     },
     siddur: {
@@ -71,8 +73,9 @@ function readerLookupWordAt(id, x, y) {
     if (!caret || caret.node.nodeType !== Node.TEXT_NODE) return null;
     const parent = caret.node.parentElement;
     if (!parent || parent.closest('button, .tanakh-num') || !parent.closest(cfg.textSelector)) return null;
-    const hit = TalmudCore.wordAt(caret.node.data, caret.offset);
+    let hit = TalmudCore.wordAt(caret.node.data, caret.offset);
     if (!hit || LexiconCore.normalizeHebrew(hit.word).length < 2) return null;
+    if (cfg.expand) hit = cfg.expand(caret.node.data, hit) || hit;
     const range = document.createRange();
     range.setStart(caret.node, hit.start);
     range.setEnd(caret.node, hit.end);

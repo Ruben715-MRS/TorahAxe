@@ -2795,5 +2795,37 @@
 מִשְׁתַּתְּפִין | מִשְׁתַּתְּפִין | michtatfin | participe | s'associent
 קַטְנוּתָא | קַטְנוּתָא | qatnouta | nom | minorité (état de mineur)
 `;
-    return { TEXT: TEXT };
+    // Les EXPRESSIONS : des mots qui se touchent ensemble (עַמּוּד הַשַּׁחַר). Chaque ligne : écritures sans voyelles (séparées par des virgules) | expression vocalisée |
+    // transcription | sens (séparés par « / ») | remarque (facultative). À RELIRE PAR UN RAV, comme le reste du glossaire (docs/michna-glossaire-a-valider.md).
+    var EXPRESSIONS = `
+עמוד השחר | עַמּוּד הַשַּׁחַר | ʿamoud hachahar | point du jour / aube | La première lueur à l'est, avant le lever du soleil.
+הנץ החמה | הָנֵץ הַחַמָּה | hanets hahama | lever du soleil
+בין השמשות | בֵּין הַשְּׁמָשׁוֹת | bein hachemachot | crépuscule | Entre le jour et la nuit : on doute à quel jour il appartient.
+קריאת שמע, קרית שמע | קְרִיאַת שְׁמַע | qeriat chema | lecture du Chema
+ערב שבת | עֶרֶב שַׁבָּת | ʿerev chabbat | veille de Chabbat
+מוצאי שבת | מוֹצָאֵי שַׁבָּת | motsaè chabbat | sortie de Chabbat
+יום טוב | יוֹם טוֹב | yom tov | jour de fête
+ראש השנה | רֹאשׁ הַשָּׁנָה | roch hachana | Roch Hachana / Nouvel An
+ראש חדש, ראש חודש | רֹאשׁ חֹדֶשׁ | roch hodech | néoménie / début du mois
+יום הכפורים, יום הכיפורים | יוֹם הַכִּפּוּרִים | yom hakippourim | Yom Kippour
+בית דין | בֵּית דִּין | bèt din | tribunal rabbinique
+בית המקדש | בֵּית הַמִּקְדָּשׁ | bèt hamiqdach | le Temple
+בית הכנסת | בֵּית הַכְּנֶסֶת | bèt hakenessét | synagogue
+בית המדרש | בֵּית הַמִּדְרָשׁ | bèt hamidrach | maison d'étude
+בית המרחץ | בֵּית הַמֶּרְחָץ | bèt hamerhats | bain public
+בית הקברות | בֵּית הַקְּבָרוֹת | bèt haqevarot | cimetière
+בעל הבית | בַּעַל הַבַּיִת | baʿal habayit | maître de maison / propriétaire
+כהן גדול | כֹּהֵן גָּדוֹל | kohen gadol | grand prêtre
+מעשר שני | מַעֲשֵׂר שֵׁנִי | maʿasser chèni | seconde dîme
+עבודה זרה | עֲבוֹדָה זָרָה | ʿavoda zara | idolâtrie
+עם הארץ | עַם הָאָרֶץ | ʿam haarets | homme peu instruit / peu scrupuleux sur les dîmes et la pureté
+תלמיד חכם | תַּלְמִיד חָכָם | talmid hakham | érudit en Torah
+ארץ ישראל | אֶרֶץ יִשְׂרָאֵל | èrets israël | la Terre d'Israël
+גמילות חסדים | גְּמִילוּת חֲסָדִים | guemilout hassadim | actes de bonté
+דרך ארץ | דֶּרֶךְ אֶרֶץ | derekh èrets | bonne conduite / activité pour gagner sa vie
+לשון הרע | לְשׁוֹן הָרָע | lechon haraʿ | médisance
+דיני ממונות | דִּינֵי מָמוֹנוֹת | dinè mamonot | affaires d'argent (au tribunal)
+דיני נפשות | דִּינֵי נְפָשׁוֹת | dinè nefachot | affaires capitales
+`;
+    return { TEXT: TEXT, EXPRESSIONS: EXPRESSIONS };
 }));
