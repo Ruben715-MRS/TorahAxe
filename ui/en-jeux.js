@@ -636,7 +636,7 @@ window.TORAHAXE_UI.games = {
   "Les poissons ne demandent ni abattage rituel ni salage.": "Fish require neither ritual slaughter nor salting.",
   "Viande et lait : jamais ensemble": "Meat and milk: never together",
   "Ni cuits, ni mangés, ni utilisés ensemble": "Neither cooked, eaten nor used together",
-  "Les délais et les détails": "The waiting times and details",
+  "Temps d’attente et détails": "The waiting times and details",
   "La Torah le dit trois fois : on ne cuit pas, on ne mange pas et on ne tire aucun profit d’un mélange de viande et de lait. Pour la volaille, l’interdit vient des Sages.": "The Torah says it three times: one does not cook, eat or derive any benefit from a mixture of meat and milk. For poultry, the prohibition is from the Sages.",
   "Après la viande, on attend avant de prendre du lait, et chaque famille a sa vaisselle.": "After meat, one waits before taking milk, and each family has its own dishes.",
   "Fruits, légumes et œufs": "Fruits, vegetables and eggs",
