@@ -16817,8 +16817,8 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .lex-letter strong { font-size: 22px; }
 .lex-letter small { font-size: 11px; color: var(--muted-text); }
 .lex-letter:disabled { opacity: .4; cursor: default; }
-.lex-roots { gap: 8px; }
-.lex-root-chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; border-radius: 12px; padding: 6px 12px; }
+.lex-roots { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.lex-root-chip { display: inline-flex; flex-direction: column; align-items: center; min-width: 0; border-radius: 12px; padding: 6px 12px; }
 .lex-root-chip strong { font-size: 20px; }
 .lex-root-chip small { font-size: 11px; color: var(--muted-text); }
 
