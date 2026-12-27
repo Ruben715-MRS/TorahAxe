@@ -14,7 +14,7 @@ const G = [
         ['birkhot-hachahar', 'Shacharit, Morning Blessings', 'ברכות השחר', 'Birkhot haChahar (bénédictions du matin)']]],
     ['chacharit', 'Chaharit (jours de semaine)', [
         ['chacharit-talit', 'Shacharit, Tzitzit and Tallit', 'ציצית וטלית גדול', 'Talit et tsitsit'],
-        ['chacharit-tefilin', 'Shacharit, Tefillin', 'תפילין', 'Mise des téfilin'],
+        ['chacharit-tefilin', 'Shacharit, Tefillin', 'תפילין', 'Mise des téfilines'],
         ['chacharit-debut', 'Shacharit, Morning Prayer', 'תפלת השחר', 'Prière du matin'],
         ['chacharit-kaddish-derabanan', 'Shacharit, Kaddish DeRabbanan', 'קדיש דרבנן', 'Qaddich dérabanan'],
         ['chacharit-hodou', 'Shacharit, Hodu', 'הודו', 'Hodou'],
@@ -28,7 +28,7 @@ const G = [
         ['chacharit-kaddish-yatom', 'Shacharit, Mourner\'s Kaddish', 'קדיש יתום', 'Qaddich yatom'],
         ['chacharit-qave', 'Shacharit, Kaveh', 'קוה', 'Qavé'],
         ['chacharit-alenou', 'Shacharit, Aleinu', 'עלינו', 'Alénou'],
-        ['chacharit-rabenou-tam', 'Shacharit, Rabbenu Tam', 'תפילין דרבינו תם', 'Téfilin de Rabbénou Tam'],
+        ['chacharit-rabenou-tam', 'Shacharit, Rabbenu Tam', 'תפילין דרבינו תם', 'Téfilines de Rabbénou Tam'],
         ['chacharit-six-souvenirs', 'Shacharit, Six Remembrances', 'שש זכירות', 'Les six souvenirs']]],
     ['minha', 'Minha (jours de semaine)', [
         ['minha-qorbanot', 'Mincha, Korbanot', 'קרבנות', 'Qorbanot (les offrandes)'],

@@ -31,7 +31,7 @@ const W = 'Weekday/', S = 'Shabbat/', F = 'Festivals/';
 const PREP = W + 'Shacharit/Preparatory Prayers', SPREP = S + 'Shacharit/Preparatory Prayers';
 const SECTIONS = [
     ['reveil', 'reveil-debut', 'Modé ani, ablution, bénédictions de la Torah', [PREP + '#Modeh Ani..Torah Study'], 'השכמת הבוקר'],
-    ['chacharit', 'chacharit-talit-tefilin', 'Talit et téfilin', [PREP + '#Tallit..Tefillin'], 'טלית ותפילין'],
+    ['chacharit', 'chacharit-talit-tefilin', 'Talit et téfilines', [PREP + '#Tallit..Tefillin'], 'טלית ותפילין'],
     ['chacharit', 'chacharit-debut', 'Prière du matin (Ma tovou, Adon Olam, Akéda…)', [PREP + '#Ma Tovu..Sovereignty of Heaven'], 'תפילת שחרית'],
     ['chacharit', 'chacharit-ketoret', 'Qorbanot (les offrandes)', [PREP + '/Korbanot'], 'קרבנות'],
     ['chacharit', 'chacharit-pessoukei', 'Pessoukei dézimra', [W + 'Shacharit/Pesukei Dezimra']],

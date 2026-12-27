@@ -254,7 +254,7 @@
 "Prélèvement sacré|תרומה|Térouma|terumah,trouma||terouma",
 
 '# objets',
-"Phylactères|תפילין|Téfiline|tefillin,tefilin|Mot d'origine grecque signifiant « amulettes » : le terme est contesté.|tefilin",
+"Phylactères|תפילין|Téfilines|tefillin,tefilin|Mot d'origine grecque signifiant « amulettes » : le terme est contesté.|tefilin",
 "Châle de prière|טלית|Talit|tallit,tallis||tallit",
 "Franges rituelles|ציצית|Tsitsit|tzitzit,sisit||tsitsit",
 "Calotte|כיפה|Kippa|kippah,yarmulke||kippa",

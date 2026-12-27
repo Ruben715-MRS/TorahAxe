@@ -145,7 +145,7 @@
     };
     // Minha Guedola : « lahumra » (le plus tardif de 30 minutes fixes et d'une demi-heure zmanit, défaut), une demi-heure zmanit, ou 30 minutes fixes.
     var GUEDOLA_OPINIONS = { lahumra: 'lahumra', halfHour: 'halfHour', fixed30: 'fixed30' };
-    // Misheyakir (début des téfilin et de la Chéma) : 11° (défaut), 10,2° (Otsrot Yérouchalayim), ou 6 minutes zmaniyot après l'aube (Rav Ovadia Yossef).
+    // Misheyakir (début des téfilines et de la Chéma) : 11° (défaut), 10,2° (Otsrot Yérouchalayim), ou 6 minutes zmaniyot après l'aube (Rav Ovadia Yossef).
     var MISHEYAKIR_OPINIONS = { deg11: 11, deg102: 10.2, alot6: 0 };   // alot6 : 6 minutes zmaniyot après l'aube (voir zmanim)
 
     // tzeit : la sortie des étoiles ; havdalah : la fin de Chabbat et des fêtes ; rabbenuTam : la nuit de Rabénou Tam.

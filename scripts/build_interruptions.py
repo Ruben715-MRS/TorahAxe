@@ -6,7 +6,7 @@
 import json
 
 COLS = [
-    ('talit', 'tefilot', 'Bénédiction du talit et des téfilin'),
+    ('talit', 'tefilot', 'Bénédiction du talit et des téfilines'),
     ('baroukhHou', 'repondre', '« Baroukh hou ouvaroukh chemo »'),
     ('amenQaddich', 'qaddich', 'Les cinq « Amen » du Qaddich'),
     ('amenTitqabal', 'qaddich', '« Amen » de « Titqabal » et « Al Israël »'),

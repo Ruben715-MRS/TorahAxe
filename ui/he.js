@@ -4665,7 +4665,7 @@ window.TORAHAXE_UI = {
   "Tikoun Léa": "תיקון לאה",
   "Pethi'hat Eliyahou": "פתיחת אליהו",
   "Mise du talit": "סדר עטיפת הטלית",
-  "Mise des téfilin": "סדר הנחת תפילין",
+  "Mise des téfilines": "סדר הנחת תפילין",
   "Prière de 'Hana": "ותתפלל חנה",
   "Prière du matin (Adon Olam, Akéda…)": "תפילת שחרית",
   "Pitoum haQétoret (l'encens)": "פטום הקטורת",
