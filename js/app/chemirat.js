@@ -83,6 +83,7 @@ function toolChemiratInit() {
     chemState.day = null;
     toolClear(toolEl('chem-body'));
     toolClear(toolEl('chem-bar'));
+    readerSheetCloseAll('screen-tool-chemirat');
     chemLoadPlan().then(plan => { if (plan) chemRender(); else chemMessage(t('chemirat.unavailable')); });
 }
 
@@ -99,6 +100,95 @@ function chemMessage(text) {
 function chemGo(day) {
     chemState.day = day;
     chemRender();
+}
+
+// Choisir le jour : la position, en haut de l'écran, ouvre un panneau avec tous les jours du plan, rangés par règle. Il s'ouvre sur la loi lue ;
+// Le bouton Aller au jour 1 reste collé en haut, pour ne pas avoir à remonter toute la liste.
+const CHEM_SHEET = 'chem-sheet';
+
+function chemRange(day) {
+    return day.seifim[0] === day.seifim[1] ? '§ ' + day.seifim[0] : '§ ' + day.seifim[0] + '–' + day.seifim[1];
+}
+
+function chemPick(day) {
+    readerSheetClose(CHEM_SHEET, true);
+    chemGo(day);
+    const screen = document.getElementById('screen-tool-chemirat');
+    screen.scrollTop = 0;
+    const where = screen.querySelector('.chem-where');
+    if (where) readerRestoreFocus(where);
+}
+
+function chemSheetBuild() {
+    let sheet = document.getElementById(CHEM_SHEET);
+    if (sheet) return sheet;
+    sheet = chemEl('div', 'reader-sheet chem-days');
+    sheet.id = CHEM_SHEET;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', CHEM_SHEET + '-title');
+    sheet.hidden = true;
+    const backdrop = chemEl('div', 'reader-sheet-backdrop');
+    backdrop.onclick = () => readerSheetClose(CHEM_SHEET);
+    const panel = chemEl('div', 'reader-sheet-panel');
+    panel.tabIndex = -1;
+    const top = chemEl('div', 'chem-days-top');
+    const head = chemEl('div', 'reader-sheet-head');
+    const title = chemEl('h3', '', t('chemirat.pick_title'));
+    title.id = CHEM_SHEET + '-title';
+    const done = chemEl('button', 'reader-sheet-done', t('tools.reader_done'));
+    done.type = 'button';
+    done.onclick = () => readerSheetClose(CHEM_SHEET);
+    head.append(title, done);
+    const first = chemEl('button', 'btn-secondary chem-first', t('chemirat.first_day'));
+    first.type = 'button';
+    first.onclick = () => chemPick(1);
+    top.append(head, first);
+    panel.append(top, chemEl('div', 'chem-days-list'));
+    sheet.append(backdrop, panel);
+    document.getElementById('screen-tool-chemirat').appendChild(sheet);
+    return sheet;
+}
+
+function chemDaysOpen(n, today, opener) {
+    const sheet = chemSheetBuild();
+    const list = sheet.querySelector('.chem-days-list');
+    toolClear(list);
+    const titles = [];
+    let klal = null;
+    chemPlan.jours.forEach(day => {
+        if (day.klal !== klal) {
+            klal = day.klal;
+            const k = chemPlan.klalim[klal];
+            list.appendChild(chemEl('p', 'reader-sheet-label', t('chemirat.part_' + k.partie) + ' · ' + t('chemirat.klal', { n: k.klal })));
+        }
+        const row = chemEl('button', 'chem-day');
+        row.type = 'button';
+        if (day.n === n) row.setAttribute('aria-current', 'true');
+        // Le titre du plan est en français ; dans une autre langue, il vient du fichier de traduction de la règle (plus bas).
+        const title = chemEl('span', 'chem-day-title', UI_LANG === LanguageCore.BASE ? day.titre || '' : '');
+        titles.push({ day: day, el: title });
+        const info = chemEl('span', 'chem-day-info', chemRange(day));
+        if (day.n === today) info.prepend(chemEl('strong', '', t('chemirat.today_tag') + ' · '));
+        const text = chemEl('span', 'chem-day-text');
+        text.append(title, info);
+        row.append(chemEl('span', 'chem-day-n', t('chemirat.day_n', { n: day.n })), text);
+        row.onclick = () => chemPick(day.n);
+        list.appendChild(row);
+    });
+    readerSheetOpen(CHEM_SHEET, opener);
+    const current = list.querySelector('[aria-current]');
+    const show = () => { if (current) current.scrollIntoView({ block: 'center' }); };
+    show();
+    if (UI_LANG !== LanguageCore.BASE) {
+        Promise.all(titles.map(x => (x.day.traduit ? chemFetch('fr/' + x.day.klal) : Promise.resolve(null)))).then(files => {
+            files.forEach((file, i) => {
+                const jour = file && file.jours && file.jours[String(titles[i].day.seifim[0])];
+                if (jour) titles[i].el.textContent = jour.titre;
+            });
+            show();
+        });
+    }
 }
 
 function chemEl(tag, cls, text) {
@@ -149,14 +239,24 @@ function chemDraw(active, pos, today, n, day, he, fr) {
     }
 
     const k = chemPlan.klalim[day.klal];
-    const range = day.seifim[0] === day.seifim[1] ? '§ ' + day.seifim[0] : '§ ' + day.seifim[0] + '–' + day.seifim[1];
+    let position;
     if (pos.next) {
         const g = CalendarYearCore.fixedToGregorian(pos.next.start);
         const date = g.day + (g.day === 1 ? 'er' : '') + ' ' + CHEM_MONTHS[g.month - 1] + ' ' + g.year;
         body.appendChild(chemEl('p', 'chem-rest', t('chemirat.rest_next', { cycle: pos.next.cycle, date: date, depart: t('chemirat.month_' + pos.next.depart.mois, { jour: pos.next.depart.jour === 1 ? '1er' : pos.next.depart.jour }) })));
-        body.appendChild(chemEl('p', 'tool-small', t('chemirat.position_free', { n: n, total: chemPlan.length })));
-    } else body.appendChild(chemEl('p', 'tool-small', t('chemirat.position', { n: n, total: chemPlan.length, cycle: pos.cycle }) + (n === today ? '' : ' · ' + t('chemirat.not_today'))));
-    body.appendChild(chemEl('p', 'tool-small', t('chemirat.part_' + k.partie) + ' · ' + t('chemirat.klal', { n: k.klal }) + ' · ' + range));
+        position = t('chemirat.position_free', { n: n, total: chemPlan.length });
+    } else position = t('chemirat.position', { n: n, total: chemPlan.length, cycle: pos.cycle }) + (n === today ? '' : ' · ' + t('chemirat.not_today'));
+    // La position est une ligne à toucher : elle ouvre la liste des jours.
+    const where = chemEl('button', 'chem-where');
+    where.type = 'button';
+    where.setAttribute('aria-haspopup', 'dialog');
+    const lines = chemEl('span', 'chem-where-text');
+    lines.append(chemEl('strong', '', position), chemEl('span', '', t('chemirat.part_' + k.partie) + ' · ' + t('chemirat.klal', { n: k.klal }) + ' · ' + chemRange(day)));
+    const arrow = chemEl('span', 'chem-where-arrow', '▾');
+    arrow.setAttribute('aria-hidden', 'true');
+    where.append(lines, arrow);
+    where.onclick = () => chemDaysOpen(n, today, where);
+    body.appendChild(where);
 
     // Les réglages d'affichage : la langue du texte (français, hébreu, ou les deux) et sa taille (A− / A+, le même réglage que le Tanakh et le Talmud).
     const bar = chemEl('div', 'chem-options');
