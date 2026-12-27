@@ -183,7 +183,7 @@ function cyclesOpener(s, fixed, israel) {
     }
     if (s.id === 'houmach') {
         const p = s.extra && s.extra.parasha;
-        if (p && typeof tanakhOpenParasha === 'function') return () => tanakhOpenParasha(p[0], cyclesAliyah(fixed), back);
+        if (p && typeof tanakhOpenParasha === 'function') return () => tanakhOpenParasha(p[0], cyclesAliyah(fixed), back, p.length > 1);
         return typeof tanakhOpenGroup === 'function' ? () => tanakhOpenGroup('torah', back) : null;
     }
     if (s.id === 'daf' && typeof TalmudCore !== 'undefined') {

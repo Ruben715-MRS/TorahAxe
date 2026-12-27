@@ -911,7 +911,7 @@ function homeStudyResume(r) {
     const ref = r.ref && typeof r.ref === 'object' ? r.ref : {};
     if (r.tool === 'tanakh') {
         toolReturns.tanakh = 'screen-main';
-        if (ref.mode === 'parasha' && Number.isInteger(ref.gi)) { tanakhOpenParasha(ref.gi, Number.isInteger(ref.aliyah) ? ref.aliyah : 0, 'screen-main'); return; }
+        if (ref.mode === 'parasha' && Number.isInteger(ref.gi)) { tanakhOpenParasha(ref.gi, Number.isInteger(ref.aliyah) ? ref.aliyah : 0, 'screen-main', ref.double); return; }
         if (typeof ref.book === 'string') { tanakhOpenAt(ref.book, Number.isInteger(ref.chapter) ? ref.chapter : 0); return; }
     }
     if (r.tool === 'michna' && typeof ref.id === 'string' && Number.isInteger(ref.chapter)) { michnaOpenAt(ref.id, ref.chapter, 0, 'screen-main'); return; }
@@ -1363,7 +1363,7 @@ function homePrep(content, day, light) {
     const prep = shabbatPrepCard({
         week: day.fixed + 1, feast: light.feast, shabbat: light.shabbat, then: then, erouv: erouv,
         last: light.feast === 'pessah' && ahead[0].hebrew.day >= 21,
-        readParasha: par && !light.feast ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null,
+        readParasha: par && !light.feast ? () => tanakhOpenParasha(par.index, aliyahOfDay, undefined, par.double) : null,
         showErouv: erouv && open ? () => open('screen-main') : null
     });
     if (prep) content.appendChild(prep);
@@ -1493,7 +1493,7 @@ function homeParashaName(day) {
     if (!homeParasha) return null;
     const indices = TorahCore.parashaForDate(homeParasha.calendar, new Date(day.civil.year, day.civil.month - 1, day.civil.day), day.israel);
     if (!indices || !indices.length) return null;
-    return { index: indices[0], name: indices.map(k => homeParasha.parashot.parashot[k].fr).join(' – ') };
+    return { index: indices[0], double: indices.length > 1, name: indices.map(k => homeParasha.parashot.parashot[k].fr).join(' – ') };
 }
 
 // L'index des quiz de paracha (data/torah/quiz/index.json) : la carte « Quiz de la paracha » de l'onglet « Aujourd'hui » n'apparaît que si la paracha de la semaine a un quiz.
@@ -1706,12 +1706,12 @@ function homeStudyItem(card, fixed) {
     return item;
 }
 // La montée du jour à cocher (option « Houmach du jour », js/studyCore.js) : { gi, aliyah, fixed }, la même que celle qu'ouvre la carte Paracha
-// (dimanche = 1re, samedi = 7e). Null un Chabbat de fête (sa lecture remplace la paracha) ou tant que les noms des parachiot ne sont pas chargés.
+// (dimanche = 1re, samedi = 7e ; `double` : les montées de la lecture réunie). Null un Chabbat de fête (sa lecture remplace la paracha) ou tant que les noms des parachiot ne sont pas chargés.
 function homeHoumachToday(day = homeDay()) {
     const par = homeParashaName(day);
     const festal = typeof TorahReadingCore !== 'undefined' ? TorahReadingCore.festivalShabbat(day.ctx.fixed, day.israel) : null;
     if (!par || festal) return null;
-    return { gi: par.index, aliyah: new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1, fixed: day.fixed };
+    return { gi: par.index, double: par.double, aliyah: new Date(day.civil.year, day.civil.month - 1, day.civil.day).getDay() + 1, fixed: day.fixed };
 }
 
 // Même ordre que data/torah/parashot.json. Pour une lecture double, la carte
@@ -1848,7 +1848,7 @@ function homeRenderToday(content) {
         // L'option « Houmach du jour » : la carte nomme la montée et porte sa coche.
         const houmach = typeof studyOn === 'function' && studyOn() && studyCardOn('houmach');
         const parCard = homeActionCard(tx('Paracha'), par ? par.name : '…', houmach ? tx('Lire l’aliyah {n}', { n: aliyahOfDay }) : tx('Lire la paracha'),
-            'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay) : null, null, par ? par.index : null);
+            'parasha', par ? () => tanakhOpenParasha(par.index, aliyahOfDay, undefined, par.double) : null, null, par ? par.index : null);
         if (houmach && par) parCard.dataset.studyKind = 'houmach';
         cards.appendChild(homeStudyItem(parCard, day.fixed));
     }

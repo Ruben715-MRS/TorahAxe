@@ -446,7 +446,7 @@ const WIDGET_ROUTES = {
         const day = widgetToday();
         const par = day && typeof homeParashaName === 'function' ? homeParashaName(day) : null;
         if (!par || typeof tanakhOpenParasha !== 'function') return false;
-        tanakhOpenParasha(par.index, 1);
+        tanakhOpenParasha(par.index, 1, undefined, par.double);
     },
     omer: () => { if (typeof openOmer !== 'function') return false; openOmer('screen-main'); },
     dates: () => { if (typeof openDates !== 'function') return false; openDates('screen-main'); },
