@@ -51,7 +51,7 @@ void main(){
     const sceneFs = `
 in vec3 vWorld;in vec3 vNor;in vec3 vCol;in vec2 vUv;in float vAppear;flat in int vMat;out vec4 o;
 uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFade;uniform float uFog;
-uniform float uRoof;uniform float uDoor;uniform float uVeil;uniform vec3 uLampP;uniform vec3 uLampC;uniform vec3 uFireP;uniform vec3 uFireC;uniform vec3 uPillarP;uniform vec3 uPillarC;uniform float uHalf;
+uniform float uRoof;uniform float uDoor;uniform vec2 uRoom;uniform vec3 uLampP;uniform vec3 uLampC;uniform vec3 uFireP;uniform vec3 uFireC;uniform vec3 uPillarP;uniform vec3 uPillarC;uniform float uHalf;
 const vec3 TEKHELET=vec3(.014,.055,.25),ARGAMAN=vec3(.17,.014,.1),SHANI=vec3(.5,.022,.018),SHESH=vec3(.8,.74,.62),OR=vec3(.95,.6,.2);
 vec3 bump(vec3 N,vec3 P,float h){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g+N*1e-9);}
 // Le même relief, calculé sans passer par les points voisins de l'image : pas de marches dans les reflets de l'or.
@@ -62,7 +62,8 @@ float lightAt(vec3 P,vec3 L,float k){vec3 d=L-P;return 1./(1.+dot(d,d)*k);}
 // La lumière dans la Tente couverte : un peu de jour par l'entrée, et les lampes.
 vec3 innerAmbient(vec3 P){float open=uDoor*exp(-(50.-P.x)/17.);return (uHor*.5+uSunC*.075)*(.05+.13*uDoor+.5*open)+uLampC*lightAt(P,uLampP,.035)*.16;}
 // Ce que reflète l'or à l'intérieur : la paroi d'en face, le plafond brodé, le sable ou l'entrée.
-vec3 innerMirror(vec3 P,vec3 R){vec3 lo=vec3(uVeil,0.,20.),hi=vec3(50.,10.,30.);vec3 inv=1./(R+vec3(1e-4));vec3 t=max((lo-P)*inv,(hi-P)*inv);float k=max(0.,min(t.x,min(t.y,t.z)));vec3 H=P+R*k;
+// (Un pli de rideau dépasse la pièce : sans borne sur t, l'exponentielle devient infinie et laisse des points blancs.)
+vec3 innerMirror(vec3 P,vec3 R){vec3 lo=vec3(uRoom.x,0.,20.),hi=vec3(uRoom.y,10.,30.);vec3 inv=1./(R+vec3(1e-4));vec3 t=clamp(max((lo-P)*inv,(hi-P)*inv),0.,300.);float k=min(t.x,min(t.y,t.z));vec3 H=P+R*k;
  vec3 w=exp(-(t-vec3(k))*.55);w/=w.x+w.y+w.z;float e=smoothstep(-.25,.25,R.x),u=smoothstep(-.2,.2,R.y);
  vec3 c=OR*.8*w.z+mix(vec3(.3,.2,.11),vec3(.16,.08,.2),u)*w.y+mix(vec3(.14,.08,.22),vec3(.34,.16,.14),e)*w.x;
  vec3 l=innerAmbient(H)*1.7+uLampC*lightAt(H,uLampP,.06)*.6;vec3 r=c*l+(uHor*.8+uSunC*.09)*uDoor*e*w.x*.9*mix(1.,.45,smoothstep(20.,0.,P.x-19.));
@@ -75,7 +76,7 @@ vec3 embroidery(vec2 p,bool wings,out float gloss){
  float edge=min(min(abs(band-.05),abs(band-.95)),min(abs(band-.17),abs(band-.88)));c=mix(c,OR*.8,smoothstep(.011,.003,edge));
  vec2 cell=vec2(fract(p.x/2.)*2.-1.,(band-.55)*2.5);vec2 q=vec2(abs(cell.x),cell.y);float d;
  if(wings){float a=1.;for(int k=0;k<6;k++){float f=float(k)/5.;vec2 e=q-vec2(.05,-.5);float ang=mix(1.35,.12,f),len=mix(1.05,.72,f);vec2 dir=vec2(cos(ang),sin(ang));float al=dot(e,dir),of=dot(e,vec2(-dir.y,dir.x))+.16*al*al;
-   a=min(a,max(abs(of)-.062*sqrt(max(0.,1.-pow(al/len*2.-1.,4.))),max(-al,al-len)));}
+   a=min(a,max(abs(of)-.062*sqrt(max(0.,1.-pow(abs(al/len*2.-1.),4.))),max(-al,al-len)));}
   a=min(a,length((q-vec2(0.,-.5))*vec2(1.,1.4))-.1);d=a;}
  else{float r=length(q-vec2(0.,.05)),an=atan(cell.y-.05,cell.x);d=abs(r-.36-.12*cos(an*6.))-.035;d=min(d,r-.12);d=min(d,abs(length(q-vec2(1.,.05))-.2)-.03);}
  float m=smoothstep(.02,-.01,d);c=mix(c,wings?mix(SHESH,OR,.55):SHANI*1.1,m);if(!wings)c=mix(c,SHESH,smoothstep(.02,.0,abs(d)-.012));gloss=m*.35;
@@ -106,8 +107,9 @@ void main(){
  }
  else if(vMat==14||vMat==17){thin=.35;float w=noise(P*vec3(3.,9.,3.));base*=.8+.35*w;}
  float inside=(P.x>19.92&&P.x<50.3&&P.z>19.92&&P.z<30.08&&P.y<10.12)?uRoof:0.;
- float back=step(P.x,uVeil+.05)*step(30.,uVeil+.5)*inside;
- float NV=max(dot(N,Vw),.03),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4));
+ // uRoom : la pièce où l'on est, d'ouest en est. La lampe n'éclaire pas l'autre côté de la parokhet ; le rideau lui-même, plissé, est toujours vu du bon côté.
+ float back=vMat==5?0.:(step(P.x,uRoom.x+.05)*step(25.,uRoom.x)+step(uRoom.y-.05,P.x)*step(uRoom.y,35.))*inside;
+ float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4));
  // Ambiance : le ciel au-dessus, le sable en dessous ; plus sombre près du sol, au pied des choses.
  ao*=(vMat==12)?1.:mix(.72,1.,smoothstep(0.,1.6,P.y));
  vec3 amb=mix(uGnd*.75,mix(uHor,uZen,.45),N.y*.5+.5)*ao;
@@ -124,8 +126,8 @@ void main(){
   else if(k==3){vec3 d=uPillarP-P;L=normalize(d);c=uPillarC*lightAt(P,uPillarP,.0011)*(1.-inside*.97);}
   float nl=max(dot(N,L),0.);
   if(k>0)diff+=c*(nl*.85+.15*thin+.05);
-  vec3 H=normalize(L+Vw);float nh=max(dot(N,H),0.),a2=a*a+.0005,dd=nh*nh*(a2-1.)+1.;
-  float D=a2/(3.14159*dd*dd),vis=.25/(mix(nl,1.,a*.5)*mix(NV,1.,a*.5)+.01);vec3 F=F0+(1.-F0)*pow(1.-max(dot(H,Vw),0.),5.);
+  vec3 H=normalize(L+Vw);float nh=clamp(dot(N,H),0.,1.),a2=a*a+.0005,dd=nh*nh*(a2-1.)+1.;
+  float D=a2/(3.14159*dd*dd),vis=.25/(mix(nl,1.,a*.5)*mix(NV,1.,a*.5)+.01);vec3 F=F0+(1.-F0)*pow(1.-clamp(dot(H,Vw),0.,1.),5.);
   spec+=c*F*min(D*vis,28.)*nl;
  }
  vec3 R=reflect(-Vw,N);R.y=mix(R.y,abs(R.y),step(P.y,.1));
@@ -164,13 +166,13 @@ layout(location=0) in vec4 aP;layout(location=1) in vec4 aC;layout(location=2) i
 uniform mat4 uVP;uniform vec3 uRight;uniform vec3 uUp;
 out vec2 vQ;out vec4 vC;out vec2 vK;out vec3 vW;
 void main(){vQ=vec2(gl_VertexID%2,gl_VertexID/2)*2.-1.;vC=aC;vK=aK;vec3 u=aK.x>.5&&aK.x<1.5?vec3(0.,1.,0.):uUp;vW=aP.xyz+(uRight*vQ.x+u*vQ.y)*aP.w;gl_Position=uVP*vec4(vW,1.);}`;
-    // Genres : 0 fumée et poussière, 1 flamme, 2 nuée, 3 lueur.
+    // Genres : 0 fumée et poussière, 1 flamme, 2 nuée, 3 lueur, 5 encens (éclairé par les braises).
     const puffFs = `
 in vec2 vQ;in vec4 vC;in vec2 vK;in vec3 vW;out vec4 o;
-uniform vec3 uPillarC;
+uniform vec3 uPillarC;uniform vec3 uLampP;
 void main(){
  float r=length(vQ);if(r>1.)discard;
- if(vK.x<.5){float n=fbm(vec3(vQ*1.6,vK.y*37.+uTime*.25));float a=smoothstep(1.,.15,r+(n-.5)*.9)*vC.a;vec3 l=mix(uHor,uZen,.4)+uSunC*.35;o=vec4(vC.rgb*l*a,a);}
+ if(vK.x<.5||vK.x>4.5){float n=fbm(vec3(vQ*1.6,vK.y*37.+uTime*.25));float a=smoothstep(1.,.15,r+(n-.5)*.9)*vC.a;vec3 l=mix(uHor,uZen,.4)+uSunC*.35;if(vK.x>4.5){vec3 d=uLampP-vW;l=vec3(1.5,1.1,.72)*(.35+1./(1.+dot(d,d)*.1));}o=vec4(vC.rgb*l*a,a);}
  else if(vK.x<1.5){vec2 q=vQ;float y=q.y*.5+.5;float n=noise(vec3(q.x*2.2+vK.y*9.,y*2.6-uTime*2.6,vK.y*31.+uTime*.6));q.x+=(n-.5)*.75*y;
   float w=mix(.62,.02,pow(y,.8))*smoothstep(0.,.14,y);float f=smoothstep(w,w*.15,abs(q.x))*smoothstep(1.,.55,y+(n-.5)*.5);
   vec3 c=mix(vec3(1.,.2,.03),vec3(1.,.72,.3),f*f)*f*vC.a;o=vec4(c*vC.rgb,f*.15*vC.a);}
@@ -398,6 +400,15 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
         m.style([0.9, 0.12, 0.02], MAT.plain, 0.4, 5).ball(p.x, 1.86, p.z, 0.2, 10, 0.35);
         return m;
     }
+    // La pelle d'or et ses braises, posée entre les barres de l'arche (la visite de Kippour).
+    function pan() {
+        const m = new M(), p = C.INNER.pan;
+        m.style(COL.gold, MAT.gold, 0, 0).lathe(p.x, p.z, [[0, 0.06], [0.34, 0.06], [0.42, 0.3], [0.45, 0.3], [0.38, 0.02], [0, 0.02]], 20);
+        m.tube([[p.x + 0.42, 0.26, p.z], [p.x + 0.7, 0.32, p.z], [p.x + 1.15, 0.36, p.z]], 0.045, 8);
+        m.style([0.9, 0.16, 0.03], MAT.plain, 0, 0);
+        for (let k = 0; k < 22; k++) { const a = k * 2.399, r = 0.068 * Math.sqrt(k); m.ball(p.x + Math.cos(a) * r, 0.2 + 0.03 * Math.sin(k * 5), p.z + Math.sin(a) * r, 0.075, 6); }
+        return m;
+    }
     function altar() {
         const m = new M(), p = P.altar, r = P.ramp;
         m.style(COL.copper, MAT.copper, 0, 9).box(p.x - 2.5, 0, p.z - 2.5, p.x + 2.5, 2.9, p.z + 2.5, 0.06);
@@ -544,6 +555,7 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
     const CLOUD = [];
     for (let k = 0; k < 46; k++) CLOUD.push({ x: 18 + rnd() * 34, y: 11.5 + rnd() * 3.5, z: 18.5 + rnd() * 13, s: 4.2 + rnd() * 2.6, seed: rnd(), order: 0.35 + rnd() * 0.5 });
     for (let k = 0; k < 62; k++) { const h = k / 61, a = rnd() * 6.28, r = rnd() * (5 + h * 8); CLOUD.push({ x: 32 + Math.cos(a) * r, y: 15 + h * 66, z: 25 + Math.sin(a) * r, s: 6 + h * 7 + rnd() * 3, seed: rnd(), order: 0.55 * (1 - h) }); }
+    // `s.incense` : depuis quand l'encens brûle dans le Saint des saints (-1 : pas encore).
     // `s` : { time, built(id) (secondes depuis la pose, ou -1), cloud (0 à 1), night, dust: [{ x, y, z, born, size }] }.
     function puffs(s) {
         const out = [], t = s.time;
@@ -555,6 +567,13 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
             out.push([P.altar.x, 4.4, P.altar.z, 5, 0.5, 0.2, 0.05, 0.35 + 0.05 * Math.sin(t * 11), 3, 0]);
             for (let k = 0; k < 16; k++) { const a = ((t * 0.055 + k / 16) % 1); out.push([P.altar.x + a * 2.5 * Math.sin(k * 1.7), 5 + a * 26, P.altar.z + a * 2 * Math.cos(k * 2.3), 0.8 + a * 3.6, 0.42, 0.4, 0.4, 0.3 * (1 - a) * Math.min(1, a * 6), 0, k * 0.13]); }
             for (let k = 0; k < 10; k++) { const a = ((t * 0.4 + k * 0.137) % 1); out.push([P.altar.x + Math.sin(k * 5.1 + a * 4) * (0.6 + a), 4 + a * 6, P.altar.z + Math.cos(k * 3.7 + a * 3) * (0.6 + a), 0.07, 8, 3, 0.6, 1 - a, 3, 0]); }
+        }
+        if (s.incense >= 0) {
+            const p = C.INNER.pan, full = Math.min(1, s.incense / 9);
+            out.push([p.x, 0.36, p.z, 0.6, 0.9, 0.22, 0.03, 0.5 + 0.08 * Math.sin(t * 7), 3, 0]);
+            // La colonne qui monte droit, puis la fumée qui s'étale sous le plafond et redescend (Yoma 53a).
+            for (let k = 0; k < 16; k++) { const a = (t * 0.13 + k / 16) % 1; if (s.incense < a * 7) continue; out.push([p.x + 0.12 * Math.sin(a * 9 + k), 0.4 + a * 8.6, p.z + 0.12 * Math.cos(a * 8 + k), 0.14 + a * 0.9, 0.4, 0.4, 0.4, 0.36 * (1 - a * 0.7) * Math.min(1, a * 9), 5, k * 0.17]); }
+            for (let k = 0; k < 26; k++) { const h = (k * 0.618) % 1, on = Math.min(1, Math.max(0, full * 1.6 - (1 - h))); if (!on) continue; out.push([21.4 + (k * 0.382 % 1) * 5.6 + 0.3 * Math.sin(t * 0.2 + k), 1.4 + h * 7.6, 21.6 + (k * 0.755 % 1) * 6.8 + 0.3 * Math.cos(t * 0.17 + k), 2.1, 0.36, 0.36, 0.36, 0.34 * on, 5, k * 0.11]); }
         }
         if (s.cloud > 0) CLOUD.forEach(c => { const a = Math.min(1, Math.max(0, (s.cloud - c.order * 0.6) / 0.4)); if (!a) return; const e = 1 - (1 - a) * (1 - a); out.push([c.x + Math.sin(t * 0.13 + c.seed * 20) * 0.9, c.y + (1 - e) * 45 + Math.sin(t * 0.17 + c.seed * 9) * 0.5, c.z + Math.cos(t * 0.11 + c.seed * 14) * 0.9, c.s * (0.6 + 0.4 * e), 1, 1, 1, 0.82 * e, 2, c.seed]); });
         return out;
@@ -568,5 +587,5 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
         return out;
     }
 
-    root.MishkanGameScene = { shaders: { common, sceneVs, sceneFs, skyFs, puffVs, puffFs, postFs }, PARTS, VIEWS, land, camp, light, puffs, dustOf, LAMPS };
+    root.MishkanGameScene = { shaders: { common, sceneVs, sceneFs, skyFs, puffVs, puffFs, postFs }, PARTS, VIEWS, pan, land, camp, light, puffs, dustOf, LAMPS };
 }(self));

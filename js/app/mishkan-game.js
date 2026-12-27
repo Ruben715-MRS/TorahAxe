@@ -22,7 +22,9 @@ const MishkanGame = (function () {
     let cam = { eye: [120, 26, 70], target: [45, 4, 25], fov: 42 }, goal = null, camSpeed = 1.6;
     let turn = [0, 0];        // le regard ajouté par le doigt, pendant la construction
     let spotNodes = [], dust = [], vp = null, shadowUntil = 1;
-    let walker = { x: 114, z: 25, yaw: 0, pitch: 0, step: 0 }, sky = false, veilUntil = 0;
+    let walker = { x: 114, z: 25, yaw: 0, pitch: 0, step: 0 }, sky = false;
+    // La visite de Kippour : `at` (où l'on est, ou null), `since` (depuis quand l'encens brûle), `dark` (le noir du passage de la parokhet), `go` (ce qui suit ce noir).
+    let inner = { at: false, since: -1, dark: 0, go: null }, panMesh = null;
     let stick = [0, 0];
     const keys = {};
 
@@ -167,6 +169,7 @@ const MishkanGame = (function () {
         mode = 'visit';
         cloudGoal = 1;
         sky = false;
+        inner = { at: false, since: -1, dark: 0, go: null };
         stick = [0, 0];
         walker = { x: 114, z: 25, yaw: 0, pitch: 0.04, step: 0 };
         const pad = el('div', 'mg-stick'), knob = el('i');
@@ -176,7 +179,7 @@ const MishkanGame = (function () {
         pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); });
         pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
         ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { stick = [0, 0]; knob.style.transform = ''; }));
-        const up = button('mg-icon', 'Vue du ciel', () => { sky = !sky; up.textContent = sky ? 'Redescendre' : 'Vue du ciel'; pad.hidden = sky; ui.note.hidden = true; });
+        const up = button('mg-icon', 'Vue du ciel', () => { sky = !sky; up.textContent = sky ? 'Redescendre' : 'Vue du ciel'; pad.hidden = sky; ui.note.hidden = true; ui.noteKey = ''; });
         const bottom = el('div', 'mg-bottom');
         ui.note = el('div', 'mg-visit-note');
         ui.note.setAttribute('role', 'status');
@@ -192,16 +195,26 @@ const MishkanGame = (function () {
 
     function visitNote() {
         const inside = C.inHoly(walker);
-        const key = clock < veilUntil ? 'parokhet' : C.near(walker) || (inside ? 'holy' : walker.x > 104 ? 'hint' : '');
+        const key = inner.at ? (inner.since < 0 ? 'inner' : 'incense') : C.atVeil(walker) ? 'parokhet' : C.near(walker) || (inside ? 'holy' : walker.x > 104 ? 'hint' : '');
         if (key === ui.noteKey) return;
         ui.noteKey = key;
         ui.note.hidden = !key;
         if (!key) return;
         if (key === 'hint') { ui.note.textContent = ui.hint; return; }
-        const s = C.step(key), title = el('b', '', s ? s.name : 'Le Saint');
-        title.append(hebrew(s ? s.he : 'הַקֹּדֶשׁ'));
+        const s = C.step(key), title = el('b', '', s ? s.name : inner.at ? 'Le Saint des saints' : 'Le Saint');
+        title.append(hebrew(s ? s.he : inner.at ? 'קֹדֶשׁ הַקֳּדָשִׁים' : 'הַקֹּדֶשׁ'));
         ui.note.replaceChildren(title, document.createTextNode(C.NOTES[key] || s.text));
+        const act = { parokhet: ['Je suis Cohen Gadol et c’est le jour de Kippour', enterInner], inner: ['Poser l’encens', burn], incense: ['Sortir à reculons', leaveInner] }[key];
+        ui.note.classList.toggle('is-act', !!act);
+        if (act) ui.note.append(button('mg-btn', act[0], act[1]));
     }
+    // Le passage de la parokhet : un court moment de noir, le temps de la franchir.
+    function through(fn) { if (inner.go) return; sound('playCardSlideSound'); stick = [0, 0]; inner.go = fn; }
+    function stand(p, pitch) { walker.x = p.x; walker.z = p.z; walker.yaw = 0; walker.pitch = pitch; cam.eye = [p.x, EYE, p.z]; cam.target = [p.x - 10, EYE + pitch * 10, p.z]; }
+    function enterInner() { through(() => { inner.at = true; inner.since = -1; stand(C.INNER.enter, canvas.clientHeight > canvas.clientWidth ? -0.42 : -0.2); }); }
+    function burn() { inner.since = clock; sound('playArcadeSfx', 'drop'); buzz(12); }
+    // Il ressort sans tourner le dos à l'arche (Yoma 52b-53a) : on se retrouve face à la parokhet.
+    function leaveInner() { through(() => { inner.at = false; stand(C.INNER.out, 0); }); }
 
     function walk(dt) {
         const side = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0);
@@ -211,10 +224,14 @@ const MishkanGame = (function () {
         walker.yaw += (side * 1.7 + stick[0] * Math.abs(stick[0]) * 1.5) * dt;
         const sx = stick[0] * 0.45, speed = (C.inHoly(walker) ? 3.6 : 9) * dt;
         const c = Math.cos(walker.yaw), s = Math.sin(walker.yaw);
-        const next = C.walk(walker, (-c * fx + s * sx) * speed, (-s * fx - c * sx) * speed);
+        const dx = (-c * fx + s * sx) * speed, dz = (-s * fx - c * sx) * speed;
+        inner.dark = clamp(inner.dark + (inner.go ? dt : -dt) / 0.55, 0, 1);
+        if (inner.go && inner.dark === 1) { const go = inner.go; inner.go = null; go(); visitNote(); return; }
+        if (inner.go) return;
+        const next = inner.at ? C.walkInner(walker, dx * 0.5, dz * 0.5) : C.walk(walker, dx, dz);
+        if (next.out) leaveInner();
         walker.step += Math.hypot(next.x - walker.x, next.z - walker.z);
         walker.x = next.x; walker.z = next.z;
-        if (next.veil) veilUntil = clock + 5;
         visitNote();
     }
 
@@ -258,13 +275,16 @@ const MishkanGame = (function () {
         const lamps = built('menorah') < 0 ? 0 : ease(1.6, 3.2, built('menorah')), fire = built('altar') < 0 ? 0 : ease(1.6, 2.6, built('altar'));
         const flick = 1 + 0.05 * Math.sin(clock * 11) + 0.04 * Math.sin(clock * 17.3);
         const inside = roof * (C.inHoly({ x: c.eye[0], z: c.eye[2] }) && c.eye[1] < 10 ? 1 : 0);
-        const wanted = inside ? 1.95 - 1.1 * lamps + 0.45 * shut : 0.7 + 0.9 * night;
+        const veil = built('parokhet') > 1, west = inside > 0 && veil && c.eye[0] < 30;   // on est dans le Saint des saints
+        const embers = inner.since < 0 ? 0.35 : 0.35 + 0.15 * ease(0, 2, clock - inner.since);
+        const wanted = west ? 1.7 : inside ? 1.95 - 1.1 * lamps + 0.45 * shut : 0.7 + 0.9 * night;
         exposure += (wanted - exposure) * (1 - Math.exp(-dt * 1.8));
         const parts = [];
         Object.keys(meshes).forEach(id => { const t = built(id); if (t >= 0) meshes[id].forEach(p => parts.push({ mesh: p.mesh, t: t, mode: t > S.PARTS[id].time + 6 ? 0 : p.mode, fade: p.fade && mode === 'visit' && !sky ? 1 : 0 })); });
         parts.push({ mesh: camp, t: 9, far: true }, { mesh: land, t: 9, far: true });
+        if (inner.at && inner.since >= 0) parts.push({ mesh: panMesh, t: 9 });
         dust = dust.filter(d => clock - d.born < 1.5);
-        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, dust });
+        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, dust, incense: inner.at && inner.since >= 0 ? clock - inner.since : -1 });
         if (game && game.phase === 'place' && mode === 'play') game.spots.forEach(p => { for (let k = 0; k < 4; k++) puffs.push([p.x, 0.25 + k * 0.55, p.z, 1.1 - k * 0.18, 1.6, 1.0, 0.25, 0.42 + 0.14 * Math.sin(clock * 4 - k), 3, 0]); });
         const pillar = ease(0, 1, night) * cloud;
         vp = engine.frame({
@@ -272,10 +292,12 @@ const MishkanGame = (function () {
             light: { dir: L.sun, center: [50, 3, 25], size: 74 },
             uniforms: {
                 uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: ease(0, 1, night), uWind: 1, uFog: 0.00036,
-                uRoof: roof, uDoor: 1 - 0.93 * shut, uVeil: built('parokhet') > 1 ? 30 : 20, uLampP: [34, 3.3, 27.4], uLampC: V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: [C.PLACES.altar.x, 4.6, C.PLACES.altar.z],
+                uRoof: roof, uDoor: 1 - 0.93 * shut, uRoom: west ? [20, 30] : [veil ? 30 : 20, 50],
+                // Derrière la parokhet, pas de lampe : seules les braises de la pelle éclairent, dans la main puis par terre.
+                uLampP: !west ? [34, 3.3, 27.4] : inner.since < 0 ? [walker.x - 0.6, 2.4, walker.z + 0.5] : [C.INNER.pan.x, 1.1, C.INNER.pan.z], uLampC: west ? V.mul([5.6, 2.5, 0.8], embers * flick) : V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: [C.PLACES.altar.x, 4.6, C.PLACES.altar.z],
                 uFireC: V.mul([9, 3.9, 1.1], fire * flick), uPillarP: [32, 30, 25], uPillarC: V.mul([4.4, 1.75, 0.42], pillar * flick)
             },
-            post: { cut: 1.1, uniforms: { uExposure: exposure, uBloom: 0.16, uFlash: flash } }
+            post: { cut: 1.1, uniforms: { uExposure: exposure * (1 - (mode === 'visit' ? inner.dark : 0)), uBloom: 0.16, uFlash: flash } }
         });
         const w = canvas.clientWidth, h = canvas.clientHeight;
         spotNodes.forEach(s => {
@@ -343,6 +365,7 @@ const MishkanGame = (function () {
         land = engine.upload(S.land());
         camp = engine.upload(S.camp());
         Object.keys(S.PARTS).forEach(id => { meshes[id] = S.PARTS[id].make.map(m => ({ mesh: engine.upload(m[0]()), mode: m[1], fade: !!m[2] })); });
+        panMesh = engine.upload(S.pan());
         look();
         canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.veil.classList.remove('is-off'); ui.veil.textContent = 'Le jeu redémarre…'; });
         canvas.addEventListener('webglcontextrestored', () => location.reload());

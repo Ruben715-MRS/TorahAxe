@@ -76,7 +76,11 @@
     ];
     var NOTES = {
         holy: 'Te voici dans le Saint. Seuls les cohanim y entraient pour servir.',
-        parokhet: 'Tu ne vas pas plus loin : derrière la parokhet, seul le cohen gadol entrait, le jour de Yom Kippour.'
+        parokhet: 'Derrière la parokhet, c’est le Saint des saints. Seul le cohen gadol y entrait, le jour de Yom Kippour.',
+        // Lévitique 16:4 (les habits de lin ; Rachi : pas d'or à l'intérieur), 16:17 (personne d'autre dans la Tente).
+        inner: 'Tu portes les habits de lin blanc, sans or. Personne d’autre n’est dans la Tente. Devant toi, l’arche et ses deux keroubim.',
+        // Lévitique 16:12-13 ; Michna Yoma 4:4 (une pelle d'or ce jour-là) et 5:1 (entre les deux barres, la maison se remplit de fumée).
+        incense: 'Tu as posé la pelle de braises entre les deux barres, puis l’encens dessus. Sa fumée remplit tout.'
     };
 
     function step(id) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === id) return STEPS[i]; return null; }
@@ -135,6 +139,9 @@
     // Les piliers des deux entrées (celle de la cour, celle du Michkan) : on les contourne sans s'arrêter.
     var POSTS = [17.5, 22.5, 27.5, 32.5].map(function (z) { return { x: 100, z: z }; }).concat([21, 23, 25, 27, 29].map(function (z) { return { x: 50.1, z: z }; }));
     var VEIL_X = 31.2;       // la parokhet : on s'arrête devant
+    // Le Saint des saints, où l'on n'entre qu'en cohen gadol le jour de Kippour : entre les deux barres de l'arche, là où il pose la pelle (Michna Yoma 5:1).
+    // `pan` : la pelle ; `out` : où l'on se retrouve en ressortant.
+    var INNER = { x0: 28.2, x1: 29.2, z0: 24.3, z1: 25.7, enter: { x: 28.7, z: 25 }, pan: { x: 27.2, z: 25 }, out: { x: 32.4, z: 25 } };
     var LIMIT = { x0: -30, x1: 135, z0: -30, z1: 80 };
 
     function inHoly(p) { return p.x > 19 && p.x < 50 && p.z > 19 && p.z < 31; }
@@ -161,6 +168,13 @@
         }
         return out;
     }
+    // Devant la parokhet, assez près pour qu'on propose d'entrer.
+    function atVeil(p) { return inHoly(p) && p.x < VEIL_X + R + 0.8; }
+    // Dans le Saint des saints : quelques pas entre les barres. `out` : on a reculé jusqu'à la parokhet, on ressort.
+    function walkInner(p, dx, dz) {
+        var x = p.x + dx, z = p.z + dz;
+        return { x: Math.min(INNER.x1, Math.max(INNER.x0, x)), z: Math.min(INNER.z1, Math.max(INNER.z0, z)), out: x > INNER.x1 };
+    }
     // Ce dont on est le plus près, parmi VISIT.
     function near(p) {
         var best = null, bestD = 1;
@@ -171,6 +185,6 @@
         return best;
     }
 
-    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
-        next: next, found: found, walk: walk, near: near, inHoly: inHoly, blocked: blocked };
+    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
+        next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked };
 }));

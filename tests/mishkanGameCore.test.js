@@ -72,3 +72,15 @@ test('la visite : ce qu\'on lit en s\'approchant', () => {
     assert.strictEqual(G.near({ x: 68.5, z: 25 }), 'altar');
     assert.strictEqual(G.near({ x: 80, z: 45 }), null);
 });
+
+test('le Saint des saints : on ne franchit la parokhet qu\'en le demandant, et on ne touche jamais l\'arche', () => {
+    assert.ok(G.atVeil(G.walk({ x: 40, z: 23.9 }, -20, 0)) || G.atVeil(G.walk({ x: 33, z: 25 }, -20, 0)));
+    assert.ok(!G.atVeil({ x: 40, z: 25 }) && !G.atVeil({ x: 110, z: 25 }));
+    const I = G.INNER, ark = G.PLACES.ark;
+    let p = G.walkInner(I.enter, -20, 5);
+    assert.ok(!p.out && p.x >= ark.x + ark.w / 2 + 2, 'l\'arche reste devant');
+    assert.ok(p.x > I.pan.x, 'la pelle aussi');
+    [I.z0, I.z1].forEach(z => assert.ok(Math.abs(z - ark.z) < ark.d / 2 + 0.17 - 0.6, 'entre les deux barres'));
+    assert.ok(G.walkInner(I.enter, 5, 0).out, 'en reculant, on ressort');
+    assert.ok(!G.blocked(I.out.x, I.out.z) && I.out.x > G.VEIL_X + 0.7);
+});
