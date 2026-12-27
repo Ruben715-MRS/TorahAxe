@@ -22,7 +22,7 @@
 .tk-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
 .tk-row .mg-btn { min-height: 54px; padding: 10px 8px; }
 .tk-row .mg-btn:disabled { opacity: .4; cursor: default; }
-/* La téfila du bras en 3D (js/app/tefilin-arm.js, écran #screen-tefilinarm) : la bénédiction, et les repères posés sur l'image. */
+/* Le téfilin du bras en 3D (js/app/tefilin-arm.js, écran #screen-tefilinarm) : la bénédiction, et les repères posés sur l'image. */
 .ta-say b { font-size: 22px; }
 .ta-say em { font-size: 15px; line-height: 1.35; }
 .ta-marks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }

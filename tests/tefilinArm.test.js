@@ -1,4 +1,4 @@
-// Le guide 3D de la téfila du bras (js/tefilinArmCore.js) : sept tours complets, dans le bon sens, la face noire dehors, sans entrer dans la peau.
+// Le guide 3D du téfilin du bras (js/tefilinArmCore.js) : sept tours complets, dans le bon sens, la face noire dehors, sans entrer dans la peau.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../js/tefilinArmCore.js');

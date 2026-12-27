@@ -20,19 +20,19 @@
 
     var BLESSINGS = {
         haniah: {
-            title: 'Bénédiction sur la téfila du bras',
+            title: 'Bénédiction sur le téfilin du bras',
             he: 'בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהָנִיחַ תְּפִלִּין.',
             tr: 'Baroukh ata Adonaï, Élohénou mélekh haolam, achèr kidéchanou bémitsvotav vétsivanou léhaniah téfilin.',
             fr: 'Béni sois-Tu, Éternel notre Dieu, Roi de l\'univers, qui nous as sanctifiés par Tes commandements et nous as ordonné de mettre les téfilines.'
         },
         mitsvat: {
-            title: 'Bénédiction sur la téfila de la tête',
+            title: 'Bénédiction sur le téfilin de la tête',
             he: 'בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל מִצְוַת תְּפִלִּין.',
             tr: 'Baroukh ata Adonaï, Élohénou mélekh haolam, achèr kidéchanou bémitsvotav vétsivanou al mitsvat téfilin.',
             fr: 'Béni sois-Tu, Éternel notre Dieu, Roi de l\'univers, qui nous as sanctifiés par Tes commandements et nous as donné le commandement des téfilines.'
         },
         chem: {
-            title: 'Une fois la téfila de la tête serrée',
+            title: 'Une fois le téfilin de la tête serré',
             he: 'בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד.',
             tr: 'Baroukh chem kévod malkhouto léolam vaèd.',
             fr: 'Béni soit le nom de la gloire de Son règne à tout jamais.'
@@ -54,8 +54,8 @@
         list.push({
             id: 'parts', art: 'parts', title: 'Reconnaître les deux téfilines',
             items: [
-                'La téfila du bras (chel yad) : un boîtier lisse, d\'un seul compartiment, qui renferme un seul parchemin portant les quatre passages.',
-                'La téfila de la tête (chel roch) : quatre compartiments, un passage dans chacun, marqués par trois traits creusés sur le dessus. La lettre chin (ש) est en relief sur les deux côtés : à trois branches à droite, à quatre branches à gauche (pour celui qui les porte). Le détail est dans l\'onglet Halakhot.',
+                'Le téfilin du bras (chel yad) : un boîtier lisse, d\'un seul compartiment, qui renferme un seul parchemin portant les quatre passages.',
+                'Le téfilin de la tête (chel roch) : quatre compartiments, un passage dans chacun, marqués par trois traits creusés sur le dessus. La lettre chin (ש) est en relief sur les deux côtés : à trois branches à droite, à quatre branches à gauche (pour celui qui les porte). Le détail est dans l\'onglet Halakhot.',
                 'Chaque boîtier (bayit) repose sur une base carrée (titoura). À l\'arrière, la lanière passe dans un prolongement de la base (ma\'abarta), puis forme un nœud : en forme de yod (י) pour le bras, de dalèt (ד) pour la tête.',
                 'Les lanières sont noires sur une face : cette face reste toujours tournée vers l\'extérieur.'
             ],
@@ -66,16 +66,16 @@
             items: [
                 'On met d\'abord le talit, puis les téfilines (ce qui est plus fréquent passe avant).',
                 'Rien ne doit séparer les téfilines de la peau ou des cheveux : retirez montre et bracelet du bras, relevez la manche.',
-                'Rangez-les dans l\'étui de sorte que la téfila du bras sorte la première : on ne passe pas devant une mitsva pour en prendre une autre.',
+                'Rangez-les dans l\'étui de sorte que le téfilin du bras sorte le premier : on ne passe pas devant une mitsva pour en prendre une autre.',
                 sef
-                    ? 'Selon Maran, on met la téfila du bras assis, et on se lève pour celle de la tête. Le Ben Ich \'Haï, selon la Kabbale, les met toutes deux debout ; Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
+                    ? 'Selon Maran, on met le téfilin du bras assis, et on se lève pour celui de la tête. Le Ben Ich \'Haï, selon la Kabbale, les met tous deux debout ; Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
                     : 'On met les deux téfilines debout.',
                 'On pense en les mettant que l\'Éternel nous a ordonné de porter ces quatre passages de la Torah, qui parlent de Son unité et de la sortie d\'Égypte.'
             ],
             src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:1-2, 25:11 et 27:4', review: true
         });
         list.push({
-            id: 'arm', art: 'arm', title: 'La téfila du bras (chel yad)',
+            id: 'arm', art: 'arm', title: 'Le téfilin du bras (chel yad)',
             items: [
                 sef
                     ? 'Sur le bras gauche pour un droitier. C\'est la main qui écrit qui compte : celui qui écrit de la main gauche la met sur le bras droit.'
@@ -91,12 +91,12 @@
             items: [
                 'Le boîtier en place, juste avant de serrer la lanière, on dit la bénédiction.',
                 oneBlessing
-                    ? 'On pense en la disant à la téfila de la tête aussi : cette bénédiction vaut pour les deux.'
-                    : 'Elle porte sur la téfila du bras ; celle de la tête aura sa propre bénédiction.',
+                    ? 'On pense en la disant au téfilin de la tête aussi : cette bénédiction vaut pour les deux.'
+                    : 'Elle porte sur le téfilin du bras ; celui de la tête aura sa propre bénédiction.',
                 'Puis on serre la lanière, sans déplacer le nœud du boîtier.',
                 sef
-                    ? 'Dès la bénédiction, on ne parle pas, et on ne fait même pas de signe, jusqu\'à ce que la téfila de la tête soit en place.'
-                    : 'Dès la bénédiction, on ne parle plus jusqu\'à ce que la téfila de la tête soit en place.'
+                    ? 'Dès la bénédiction, on ne parle pas, et on ne fait même pas de signe, jusqu\'à ce que le téfilin de la tête soit en place.'
+                    : 'Dès la bénédiction, on ne parle plus jusqu\'à ce que le téfilin de la tête soit en place.'
             ],
             bless: ['haniah'],
             src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:8-10', review: true
@@ -124,11 +124,11 @@
                 ? 'Les deux lanières passent devant les épaules et descendent jusqu\'au nombril ou à la ceinture, face noire vers l\'extérieur sur toute leur longueur.'
                 : 'Les deux lanières retombent devant, sur les épaules, face noire vers l\'extérieur.'
         ];
-        if (r === 'ashkenaze') headItems.splice(4, 0, 'Une fois le boîtier posé, avant de serrer, on dit la bénédiction sur la téfila de la tête ; une fois serré, « Baroukh chem ».');
+        if (r === 'ashkenaze') headItems.splice(4, 0, 'Une fois le boîtier posé, avant de serrer, on dit la bénédiction sur le téfilin de la tête ; une fois serré, « Baroukh chem ».');
         else if (sef) headItems.splice(4, 0, 'Pas de nouvelle bénédiction : la première valait pour les deux, et en dire une seconde sans interruption serait une bénédiction en vain. Si l\'on a parlé entre les deux, voir l\'onglet Halakhot.');
         else headItems.splice(4, 0, 'Pas de nouvelle bénédiction : la première valait pour les deux. Si l\'on a parlé entre les deux, on dit sur la tête « al mitsvat téfilin » (demandez à votre rabbin).');
         list.push({
-            id: 'head', art: 'head', title: 'La téfila de la tête (chel roch)',
+            id: 'head', art: 'head', title: 'Le téfilin de la tête (chel roch)',
             items: headItems,
             bless: r === 'ashkenaze' ? ['mitsvat', 'chem'] : [],
             src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5, 25:9, 27:9-11', review: true
@@ -161,9 +161,9 @@
             id: 'after', art: 'siddur', title: 'Ensuite, et pour les retirer',
             items: [
                 'Une fois les téfilines en place, on lit les passages « Kadech Li » et « Véhaya ki yéviakha » (dans le Siddour).',
-                'Pendant le Chéma, on touche la téfila du bras à « oukchartam léot al yadékha », puis celle de la tête à « véhayou létotafot ben énékha », et on embrasse ses doigts.',
+                'Pendant le Chéma, on touche le téfilin du bras à « oukchartam léot al yadékha », puis celui de la tête à « véhayou létotafot ben énékha », et on embrasse ses doigts.',
                 sef
-                    ? 'À la fin de la prière, on les retire debout : d\'abord les tours de la main, puis la téfila de la tête (de la main gauche), enfin celle du bras. Le jour de Roch \'Hodech, avant Moussaf. On les range dans leur pochette avant de plier le talit.'
+                    ? 'À la fin de la prière, on les retire debout : d\'abord les tours de la main, puis le téfilin de la tête (de la main gauche), enfin celui du bras. Le jour de Roch \'Hodech, avant Moussaf. On les range dans leur pochette avant de plier le talit.'
                     : 'À la fin de la prière, on les retire dans l\'ordre inverse : les tours de la main, puis la tête, puis le bras. Le jour de Roch \'Hodech, avant Moussaf.',
                 r === 'habad'
                     ? 'En \'Habad, on met ensuite les téfilines de Rabbénou Tam, sans bénédiction.'
@@ -192,7 +192,7 @@
             'Le boîtier du bras n\'a qu\'un seul compartiment, avec un seul parchemin. Celui de la tête est divisé en quatre compartiments, chacun avec l\'un des quatre passages : « Kadech li », « Véhaya ki yéviakha », le « Chéma » et « Véhaya im chamoa ».',
             'Trois traits creusés sur le dessus du boîtier de la tête marquent ces quatre compartiments. C\'est une loi transmise à Moché au Sinaï (halakha lé-Moché mi-Sinaï).',
             'Les traits doivent être nets et descendre le long des parois jusqu\'à la base (titoura), pour qu\'on distingue bien les quatre parties.',
-            'Si les parois se décollent, ou si les traits s\'effacent au point que le boîtier paraît d\'un seul bloc, la téfila de la tête n\'est plus valable (passoul) jusqu\'à sa remise en état par un artisan (sofer ou fabricant de batim).'
+            'Si les parois se décollent, ou si les traits s\'effacent au point que le boîtier paraît d\'un seul bloc, le téfilin de la tête n\'est plus valable (passoul) jusqu\'à sa remise en état par un artisan (sofer ou fabricant de batim).'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 32:39-41', review: true },
         { id: 'shin', title: 'Les deux lettres chin', items: [
             'Le boîtier de la tête porte une lettre chin (ש) en relief sur chacun de ses deux côtés, formée dans le cuir lui-même (ni peinte, ni collée) : c\'est aussi une loi transmise à Moché au Sinaï.',
@@ -230,17 +230,17 @@
             'L\'endeuillé (avel) ne les met pas le premier jour de son deuil.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 31:1-2, 38:5, 555:1', review: true },
         { id: 'blessing', title: 'Une seule bénédiction', items: [
-            'Selon Maran et l\'Ari zal, on dit une seule bénédiction, « léhaniah téfilin », juste avant de serrer la téfila du bras. Elle vaut pour les deux téfilines.',
+            'Selon Maran et l\'Ari zal, on dit une seule bénédiction, « léhaniah téfilin », juste avant de serrer le téfilin du bras. Elle vaut pour les deux téfilines.',
             'Contrairement à l\'usage ashkénaze (Rema), un séfarade ne dit jamais la seconde bénédiction (« al mitsvat téfilin ») s\'il n\'y a pas eu d\'interruption : ce serait une bénédiction en vain. On ne répond pas Amen quand on l\'entend d\'un officiant ashkénaze.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:5', review: true },
         { id: 'interrupt', title: 'Entre le bras et la tête', items: [
             'Il est interdit de parler, et même de faire un signe, entre la pose du bras et celle de la tête.',
-            'Selon Maran et Rav Ovadia Yossef, on ne s\'interrompt pas même pour répondre au Kaddich ou à la Kédoucha, sauf pour « Amen, yehé chémé rabba » et les versets principaux de la Kédoucha si l\'on risque de les manquer. Dans ce cas, on dit « al mitsvat téfilin » avant de poser la téfila de la tête.',
-            'Si l\'on a parlé volontairement d\'un sujet profane, on dit « al mitsvat téfilin » avant de poser la téfila de la tête. Selon le Ben Ich \'Haï, on déplace aussi légèrement la téfila du bras et on redit « léhaniah téfilin ».'
+            'Selon Maran et Rav Ovadia Yossef, on ne s\'interrompt pas même pour répondre au Kaddich ou à la Kédoucha, sauf pour « Amen, yehé chémé rabba » et les versets principaux de la Kédoucha si l\'on risque de les manquer. Dans ce cas, on dit « al mitsvat téfilin » avant de poser le téfilin de la tête.',
+            'Si l\'on a parlé volontairement d\'un sujet profane, on dit « al mitsvat téfilin » avant de poser le téfilin de la tête. Selon le Ben Ich \'Haï, on déplace aussi légèrement le téfilin du bras et on redit « léhaniah téfilin ».'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:9-10', review: true },
         { id: 'posture', title: 'Assis ou debout ?', items: [
-            'Maran : on met la téfila du bras assis, et on se lève pour mettre celle de la tête.',
-            'Le Ben Ich \'Haï, selon la Kabbale, les met toutes deux debout. Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
+            'Maran : on met le téfilin du bras assis, et on se lève pour mettre celui de la tête.',
+            'Le Ben Ich \'Haï, selon la Kabbale, les met tous deux debout. Rav Ovadia Yossef garde la règle de Maran, tout en validant l\'usage de ceux qui suivent le Ben Ich \'Haï.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 25:11', review: true },
         { id: 'place', title: 'Les bonnes places', items: [
             'Bras : sur le biceps du bras gauche pour un droitier, au moins deux doigts au-dessus du pli du coude, le boîtier légèrement incliné vers le cœur.',
@@ -255,20 +255,20 @@
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:4', review: true },
         { id: 'respect', title: 'Pendant qu\'on les porte', items: [
             'On garde le corps propre (gouf naki) et on évite toute distraction (hessa\'h hada\'at).',
-            'Pendant le Chéma, quand la mitsva est mentionnée, on touche la téfila du bras puis celle de la tête, et on embrasse ses doigts.',
+            'Pendant le Chéma, quand la mitsva est mentionnée, on touche le téfilin du bras puis celui de la tête, et on embrasse ses doigts.',
             'Il est formellement interdit d\'entrer aux toilettes en portant les téfilines, ou en les tenant à la main hors de leur étui fermé.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 28:1, 37:2, 43:1', review: true },
         { id: 'remove', title: 'Pour les retirer', items: [
-            'On les retire debout : d\'abord les tours de la main, puis la téfila de la tête (de la main gauche, pour montrer son attachement à la mitsva), enfin celle du bras.',
+            'On les retire debout : d\'abord les tours de la main, puis le téfilin de la tête (de la main gauche, pour montrer son attachement à la mitsva), enfin celui du bras.',
             'On range les téfilines dans leur pochette avant de plier le talit gadol.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 28:2', review: true },
         { id: 'lefty', title: 'Gauchers', items: [
-            'Celui qui écrit et fait ses tâches courantes de la main gauche met la téfila du bras sur le bras droit.',
+            'Celui qui écrit et fait ses tâches courantes de la main gauche met le téfilin du bras sur le bras droit.',
             'Pour un ambidextre, ou celui qui écrit de la main droite mais se sert de la gauche pour la force, Maran tranche que la main qui écrit compte : on met toujours les téfilines sur le bras opposé à la main qui écrit.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:6', review: true },
         { id: 'bandage', title: 'Plâtre ou pansement', items: [
             'Si un pansement qu\'on ne peut pas retirer couvre une partie du biceps, on pose le boîtier sur une partie découverte du biceps (même un peu plus haut), avec bénédiction.',
-            'Si tout le biceps est couvert, on pose la téfila du bras par-dessus le pansement, sans bénédiction, et on dit « al mitsvat téfilin » avant de poser celle de la tête.'
+            'Si tout le biceps est couvert, on pose le téfilin du bras par-dessus le pansement, sans bénédiction, et on dit « al mitsvat téfilin » avant de poser celui de la tête.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:4 ; Yabia Omer II, 2', review: true },
         { id: 'rabbenou-tam', title: 'Les téfilines de Rabbénou Tam', items: [
             'Maran écrit que tout homme qui craint le Ciel devrait les porter après la prière, en lisant avec elles le Chéma et les passages « Kadech Li » et « Véhaya ki yéviakha ».',
@@ -320,7 +320,7 @@
             { id: 'respect', title: 'Pendant qu\'on les porte', items: [
                 'On garde l\'esprit sur elles : pas de plaisanterie ni de conversation futile.',
                 'On ne dort pas avec, on ne prend pas de repas avec, et on les retire avant d\'aller aux toilettes.',
-                'Si une téfila tombe par terre sans son étui, demandez à votre rabbin ce qu\'il convient de faire.'
+                'Si un téfilin tombe par terre sans son étui, demandez à votre rabbin ce qu\'il convient de faire.'
             ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 28:1, 40:1, 43:1, 44:1', review: true },
             { id: 'check', title: 'Les faire vérifier', items: [
                 'Achetez-les chez un sofer ou un vendeur de confiance : des téfilines bon marché sont souvent inaptes.',
@@ -342,7 +342,7 @@
         return { axis: clamp(axis, 0.15, 0.85), hair: clamp(hair, 0.12, 0.75) };
     }
     // Les formes du calque pour une image de `w` × `h` pixels : l'ovale du visage, l'axe, la ligne des cheveux et la zone du boîtier (posée sur la ligne,
-    // centrée sur l'axe, d'environ un quart de la largeur du visage : une téfila fait 3 à 4 cm, un visage 14 à 16 cm).
+    // centrée sur l'axe, d'environ un quart de la largeur du visage : un téfilin fait 3 à 4 cm, un visage 14 à 16 cm).
     function mirrorGuide(w, h, prefs) {
         var p = normMirror(prefs);
         var faceW = Math.min(w * 0.62, h * 0.46);

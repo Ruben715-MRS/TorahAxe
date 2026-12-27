@@ -349,12 +349,12 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Autres réponses proposées (fausses) : Deux ; Dix ; Un seul
    - Explication affichée : Kadech et Véhaya ki yéviakha (Chemot 13), Chéma et Véhaya im chamo’a (Devarim 6 et 11) : chacun parle des téfilines.
    - Source : Mena’hot 34b ; Choulhan Aroukh, Ora’h ’Haïm 32
-63. **Quelle différence entre la téfila de la tête et celle du bras ?** `t-contenu-2`
-   - Réponse attendue : Celle de la tête a quatre compartiments
-   - Autres réponses proposées (fausses) : Celle du bras est deux fois plus grande ; Celle de la tête ne contient que le Chéma ; Aucune : elles sont identiques
-   - Explication affichée : Celle de la tête a quatre compartiments, celle du bras un seul. Dans la téfila de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celle du bras, ils sont écrits sur un seul.
+63. **Quelle différence entre le téfilin de la tête et celui du bras ?** `t-contenu-2`
+   - Réponse attendue : Celui de la tête a quatre compartiments
+   - Autres réponses proposées (fausses) : Celui du bras est deux fois plus grand ; Celui de la tête ne contient que le Chéma ; Aucune : elles sont identiques
+   - Explication affichée : Celui de la tête a quatre compartiments, celui du bras un seul. Dans le téfilin de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celui du bras, ils sont écrits sur un seul.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 32:1-2 ; Mena’hot 34b
-64. **Quelle lettre est gravée sur les côtés de la téfila de la tête ?** `t-contenu-3`
+64. **Quelle lettre est gravée sur les côtés du téfilin de la tête ?** `t-contenu-3`
    - Réponse attendue : Un chin
    - Autres réponses proposées (fausses) : Un alef ; Un youd, pour « Yisraël » ; Un hé, pour « Hachem »
    - Explication affichée : Un chin, à trois branches d’un côté et à quatre de l’autre. Avec le nœud de la tête (dalet) et celui du bras (youd), il forme le Nom « Chaddaï ».
@@ -382,7 +382,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
    - Autres réponses proposées (fausses) : Le dimanche et le lundi ; Les jours de jeûne public ; Roch ’Hodech et Pourim
    - Explication affichée : Le Chabbat et les fêtes sont eux-mêmes un « signe » entre D.ieu et Israël, comme les téfilines. Les séfarades ne les mettent pas non plus à ’Hol hamo’èd.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 31:1-2 ; Mena’hot 36b
-69. **Sur quel bras met-on la téfila ?** `t-mettre-3`
+69. **Sur quel bras met-on le téfilin ?** `t-mettre-3`
    - Réponse attendue : Sur le bras le plus faible
    - Autres réponses proposées (fausses) : Toujours sur le bras droit ; Sur les deux bras, un après l’autre ; Sur le bras le plus fort
    - Explication affichée : Sur le bras le plus faible : le gauche pour un droitier. On lit « yadkha » (ta main) comme « yad kéha », la main faible. Un gaucher la met sur le bras droit.
@@ -390,14 +390,14 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 70. **Selon l’usage séfarade, combien de bénédictions dit-on sur les téfilines ?** `t-mettre-4`
    - Réponse attendue : Une seule
    - Autres réponses proposées (fausses) : Deux ; Aucune, ce n’est pas nécessaire ; Trois, dont Chéhé’héyanou
-   - Explication affichée : Une seule, « léhaniah téfilin », sur la téfila du bras. Le siddour séfarade : avant de serrer la téfila du bras, on dit la bénédiction en pensant aussi à celle de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celle de la tête.
+   - Explication affichée : Une seule, « léhaniah téfilin », sur le téfilin du bras. Le siddour séfarade : avant de serrer le téfilin du bras, on dit la bénédiction en pensant aussi à celui de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celui de la tête.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 25:5 et le Rama ; Siddour Edot haMizra’h · réponse selon l’usage séfarade
-71. **Peut-on parler entre la téfila du bras et celle de la tête ?** `t-mettre-6`
+71. **Peut-on parler entre le téfilin du bras et celui de la tête ?** `t-mettre-6`
    - Réponse attendue : Non : on ne s’interrompt pas
    - Autres réponses proposées (fausses) : Oui, librement ; Seulement pour dire bonjour ; Seulement en hébreu
    - Explication affichée : La bénédiction du bras couvre aussi la tête : on ne s’interrompt pas entre les deux, même pour répondre amen si possible.
    - Source : Choulhan Aroukh, Ora’h ’Haïm 25:9-10
-72. **Où place-t-on la téfila de la tête ?** `t-mettre-7`
+72. **Où place-t-on le téfilin de la tête ?** `t-mettre-7`
    - Réponse attendue : Au-dessus de la racine des cheveux
    - Autres réponses proposées (fausses) : Sur le front, entre les sourcils ; Au sommet du crâne, vers l’arrière ; Sur la tempe gauche, près du cœur
    - Explication affichée : « Entre tes yeux » désigne l’endroit, au-dessus du front, où les cheveux commencent, dans l’axe du nez.
@@ -3296,7 +3296,7 @@ Pour chaque question : la réponse attendue est-elle juste ? Les réponses fauss
 
 - Dès la bar-mitsva, chaque jour de semaine ; pas le Chabbat ni les fêtes (ni ’Hol hamo’èd chez les séfarades).
 - Bras faible d’abord, avec une seule bénédiction chez les séfarades, puis la tête, sans interruption.
-- La téfila de la tête au-dessus de la racine des cheveux, dans l’axe du nez.
+- Le téfilin de la tête au-dessus de la racine des cheveux, dans l’axe du nez.
 - Oubliées le matin : on les met dans la journée, jusqu’au coucher du soleil.
 - *Source : Choulhan Aroukh, Ora’h ’Haïm 25 à 37*
 

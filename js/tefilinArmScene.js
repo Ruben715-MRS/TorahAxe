@@ -1,5 +1,5 @@
 // =========================================================================
-// === LA TÉFILA DU BRAS : LE DÉCOR EN 3D (bras, manche, boîtier, lanière) ===
+// === LE TÉFILIN DU BRAS : LE DÉCOR EN 3D (bras, manche, boîtier, lanière) ===
 // =========================================================================
 // En centimètres, dans le repère de js/tefilinArmCore.js, d'où viennent les formes. Le moteur est js/gl3d.js, la flèche celle du guide des tsitsit (js/tsitsitKnotScene.js).
 (function (root) {

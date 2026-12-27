@@ -1,4 +1,4 @@
-// Les guides 3D de la téfila de la tête (js/tefilinHeadCore.js) : la place du boîtier et du nœud, les lanières, le trajet du nœud et son réglage.
+// Les guides 3D du téfilin de la tête (js/tefilinHeadCore.js) : la place du boîtier et du nœud, les lanières, le trajet du nœud et son réglage.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../js/tefilinHeadCore.js');
@@ -14,7 +14,7 @@ test('le boîtier est au milieu, et toute sa base est au-dessus de la racine des
     assert.ok(Math.abs(C.hairline(C.FRONT)) < 0.1);
     assert.ok(C.BOX.y[2] > 0 && C.BOX.z[2] < 0, 'le passage de la lanière est derrière');
 });
-test('le chin : trois branches à la droite de celui qui porte la téfila, quatre à sa gauche', () => {
+test('le chin : trois branches à la droite de celui qui porte le téfilin, quatre à sa gauche', () => {
     C.SHIN.forEach(([side, arms]) => assert.equal(arms, C.inBox([side * C.HOUSE, 1, 0])[0] < 0 ? 3 : 4));      // x vers sa gauche
     assert.equal(C.SHIN.length, 2);
 });

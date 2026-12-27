@@ -1,14 +1,14 @@
-// La téfila de la tête en 3D (outil Téfilines, onglet « Pose », rite séfarade) : la forme de la tête, la lanière et son nœud, le texte des étapes de deux guides :
-// « wear » (mettre la téfila) et « knot » (régler le nœud). Pur : testable sous `npm test`. Le dessin est dans js/tefilinHeadScene.js, l'écran dans js/app/tefilin-head.js.
+// Le téfilin de la tête en 3D (outil Téfilines, onglet « Pose », rite séfarade) : la forme de la tête, la lanière et son nœud, le texte des étapes de deux guides :
+// « wear » (mettre le téfilin) et « knot » (régler le nœud). Pur : testable sous `npm test`. Le dessin est dans js/tefilinHeadScene.js, l'écran dans js/app/tefilin-head.js.
 //
-// Repère, en centimètres : x vers la gauche de celui qui porte la téfila, y vers le haut, z devant lui (le visage). De dos, sa droite est donc à droite de l'image.
+// Repère, en centimètres : x vers la gauche de celui qui porte le téfilin, y vers le haut, z devant lui (le visage). De dos, sa droite est donc à droite de l'image.
 //
 // Sources de la pose : les textes de js/tefilinCore.js (étapes « head » et « back ») ; Choul'han Aroukh, Ora'h 'Haïm 27, 9-11 ; Yalkout Yossef, Ora'h 'Haïm 25 : § 83, les lanières
 // pendent devant, jusqu'au nombril ou un peu plus haut ; Kaf Ha'Haïm 27, 42 : le nœud à la fin du crâne, en haut de la nuque, et la lanière bien serrée tout autour.
 // Sources du réglage : affiche « tefilinPoster » d'aishdas.org (dalèt simple : dire « léchem kedouchat téfilin », tirer vers le bas la lanière du côté droit de la tête, reprendre le jeu
 // par derrière vers le haut, puis tirer le bout qui pend) ; tefillin.org.il, « קשירת תפילין של ראש » (dalèt des Séfarades : desserrer un peu sans défaire, faire glisser la lanière droite ;
 // le boîtier peut toujours être ramené au milieu) ; torahlive.com (la lanière entre, se replie et ressort en « N » ; pour agrandir, les mêmes gestes dans l'autre sens).
-// Yalkout Yossef 25, 67 : mesurer et régler le nœud avant la bénédiction du bras ; le faire au moment de mettre la téfila de la tête n'est pas une interruption.
+// Yalkout Yossef 25, 67 : mesurer et régler le nœud avant la bénédiction du bras ; le faire au moment de mettre le téfilin de la tête n'est pas une interruption.
 // À RELIRE PAR UN RAV : le dessin du nœud est simplifié. La lanière droite suit le vrai trajet (elle seule bouge) ; celui de la gauche, à l'intérieur, est simplifié.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./tefilinArmCore.js'));
@@ -149,7 +149,7 @@
     function shirtSkin() { return nets(shirt, [-22.5, -60, -14], [22.5, -11, 13.5], 0.6, function (p) { return [p[0], p[1]]; }); }
 
     // --- Le boîtier : au-dessus de la racine des cheveux, au milieu ---------------------------------------------------------------------------------------------------------------------------------------
-    // Son repère : l'origine sous le milieu de la base ; x vers la droite de celui qui la porte, y vers le dehors, z vers l'arrière (le passage de la lanière est derrière).
+    // Son repère : l'origine sous le milieu de la base ; x vers la droite de celui qui le porte, y vers le dehors, z vers l'arrière (le passage de la lanière est derrière).
     var MIDDLE = [0, 1.3, -0.7], BOX_AT = 47 * Math.PI / 180;
     var BOX = (function () {
         var p = cast(worn, MIDDLE, [0, Math.sin(BOX_AT), Math.cos(BOX_AT)]), y = slope(worn, p); y = unit([0, y[1], y[2]]);
@@ -277,7 +277,7 @@
         for (pass = 0; pass < 4; pass++) N = N.map(function (v, i) { return unit(add(add(v, N[Math.max(0, i - 1)], 1), N[Math.min(n - 1, i + 1)], 1)); });
         return P.map(function (p, i) { return { p: p, n: N[i] }; });
     }
-    // Les deux lanières sous le nœud, sur LEN centimètres. `way` : « back » (elles pendent dans le dos), « front » (ramenées devant), « free » (la téfila n'est pas sur la tête).
+    // Les deux lanières sous le nœud, sur LEN centimètres. `way` : « back » (elles pendent dans le dos), « front » (ramenées devant), « free » (le téfilin n'est pas sur la tête).
     var TAIL_POINTS = 170;
     function tail(side, frame, way) {
         var s = side === 'R' ? -1 : 1, keys = knotKeys(0, 0, 0)[side], from = outOf(frame, keys[keys.length - 1]), out = [from], step = LEN / (TAIL_POINTS - 1), k, P, N;
@@ -311,7 +311,7 @@
             return { p: p, n: v, t: t, w: cross(v, t), end: 0 };
         });
     }
-    // La téfila posée sur la tête, le nœud à la hauteur y ; `lift` : la boucle encore lâche.
+    // Le téfilin posé sur la tête, le nœud à la hauteur y ; `lift` : la boucle encore lâche.
     function worn3(y, lift, way) {
         var f = knotFrame(y, lift), K = knotLines(0, 0, 0), o = { frame: f };
         ['R', 'L'].forEach(function (side) { o[side] = whole(loop(side, f, (lift || 0) * 0.55), K[side], f, tail(side, f, way || 'back'), true); });
@@ -337,7 +337,7 @@
         });
     }
 
-    // --- Le réglage : la téfila seule, vue du côté du nœud -----------------------------------------------------------------------------------------------------------------------------------------------------------
+    // --- Le réglage : le téfilin seul, vu du côté du nœud -----------------------------------------------------------------------------------------------------------------------------------------------------------
     var PULL = 1.6, GAP = 0.6;                       // de combien ressort une boucle ; l'écart du tour de tête, de chaque côté, avant le réglage (cm)
     // Où en est chaque chose au moment k de l'étape. `dir` : 'big' (le tour est trop grand) ou 'small' (trop petit).
     function tuning(dir, id, k) {
@@ -353,7 +353,7 @@
         return o;
     }
     var free = null;
-    // Les deux lanières de la téfila seule. o.box : le boîtier décalé (en centimètres, vers la gauche de celui qui la porte).
+    // Les deux lanières du téfilin seul. o.box : le boîtier décalé (en centimètres, vers la gauche de celui qui le porte).
     function alone(o) {
         if (!free) { var f = knotFrame(FIT, 0); free = { frame: f }; ['R', 'L'].forEach(function (side) { free[side] = { loop: loop(side, f, 0), tail: tail(side, f, 'free') }; }); }
         var K = knotLines(o.low, o.up, o.loose), out = { frame: free.frame };
@@ -367,7 +367,7 @@
 
     // --- Les étapes (rite séfarade) ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     var WEAR = [
-        { id: 'place', title: 'Posez le boîtier', text: 'Debout, sans parler depuis la téfila du bras. Posez le boîtier au-dessus de la racine des cheveux, dans l\'axe du nez. Rien entre lui et la tête : la kippa reste derrière.' },
+        { id: 'place', title: 'Posez le boîtier', text: 'Debout, sans parler depuis le téfilin du bras. Posez le boîtier au-dessus de la racine des cheveux, dans l\'axe du nez. Rien entre lui et la tête : la kippa reste derrière.' },
         { id: 'line', title: 'Regardez la racine des cheveux', text: 'Toute la base reste au-dessus de cette ligne, jamais sur le front. Si vos cheveux ont reculé, prenez leur racine d\'origine.' },
         { id: 'back', title: 'Descendez le nœud derrière la tête', text: 'Le nœud, en forme de dalèt (ד), va à la base du crâne : sur l\'os, juste au-dessus du creux de la nuque, bien au milieu.' },
         { id: 'fit', title: 'La lanière serre la tête', text: 'Elle tient sans glisser, la face noire dehors. Pas de nouvelle bénédiction : celle du bras valait pour les deux.' },
@@ -378,7 +378,7 @@
         big: { id: 'size', title: 'Le tour de tête est-il juste ?', text: 'Trop grand : le nœud descend sur le cou, ou la lanière glisse. Il faut rétrécir la boucle.' },
         small: { id: 'size', title: 'Le tour de tête est-il juste ?', text: 'Trop petit : le nœud reste trop haut, ou le boîtier est tiré en arrière. Il faut agrandir la boucle.' }
     };
-    var SAY = { id: 'say', title: 'Dites votre intention', text: '« Pour la sainteté des téfilines ». Faites ce réglage au calme, avant la bénédiction du bras. Si vous le découvrez en mettant la téfila, vous pouvez la régler à ce moment-là.' };
+    var SAY = { id: 'say', title: 'Dites votre intention', text: '« Pour la sainteté des téfilines ». Faites ce réglage au calme, avant la bénédiction du bras. Si vous le découvrez en mettant le téfilin de la tête, vous pouvez le régler à ce moment-là.' };
     var LOOSEN = { id: 'loosen', title: 'Desserrez le nœud, sans le défaire', text: 'Poussez un peu les lanières vers le nœud pour lui donner du jeu. Repérez celle qui vient du côté droit de la tête, ici en bleu : elle seule va bouger.' };
     var MOVES = {
         big: [
@@ -395,7 +395,7 @@
     var LAST = [
         { id: 'tight', title: 'Resserrez le nœud', text: 'Tirez les lanières de chaque côté, l\'une après l\'autre. Le dalèt (ד) redevient net, la face noire dehors, sans pli.' },
         { id: 'center', title: 'Recentrez le boîtier', text: 'Un seul côté a bougé : faites glisser le boîtier sur la lanière, jusqu\'à ce que les deux côtés soient égaux.' },
-        { id: 'try', title: 'Essayez-la', text: 'Le nœud arrive à la base du crâne et la lanière serre. Sinon, recommencez. Au moindre doute, montrez votre nœud à un sofer ou à votre rabbin.' }
+        { id: 'try', title: 'Essayez-le', text: 'Le nœud arrive à la base du crâne et la lanière serre. Sinon, recommencez. Au moindre doute, montrez votre nœud à un sofer ou à votre rabbin.' }
     ];
     function knotSteps(dir) { return [FIRST[dir], SAY, LOOSEN].concat(MOVES[dir], LAST); }
 

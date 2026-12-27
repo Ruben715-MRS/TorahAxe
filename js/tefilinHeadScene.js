@@ -1,5 +1,5 @@
 // =========================================================================
-// === LA TÉFILA DE LA TÊTE : LE DÉCOR EN 3D (tête, chemise, kippa, boîtier, lanières) ===
+// === LE TÉFILIN DE LA TÊTE : LE DÉCOR EN 3D (tête, chemise, kippa, boîtier, lanières) ===
 // =========================================================================
 // En centimètres, dans le repère de js/tefilinHeadCore.js, d'où viennent les formes. La lumière, le cuir et la lanière sont ceux du bras (js/tefilinArmScene.js).
 (function (root) {

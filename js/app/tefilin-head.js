@@ -1,5 +1,5 @@
 // =========================================================================
-// === TÉFILINES : LA TÉFILA DE LA TÊTE EN 3D, ET LE RÉGLAGE DE SON NŒUD (outil « tefilin », onglet « Pose », rite séfarade) ===
+// === TÉFILINES : LE TÉFILIN DE LA TÊTE EN 3D, ET LE RÉGLAGE DE SON NŒUD (outil « tefilin », onglet « Pose », rite séfarade) ===
 // =========================================================================
 // Les textes et les formes sont dans js/tefilinHeadCore.js, le décor dans js/tefilinHeadScene.js, la conduite des guides dans js/app/tefilin-player.js.
 const TefilinHead = (function () {
@@ -28,7 +28,7 @@ const TefilinHead = (function () {
     const ease = t => t * t * (3 - 2 * t);
     let dir = 'big', poses = null;
 
-    // La téfila posée, à quelques hauteurs du nœud : entre deux, on passe de l'une à l'autre.
+    // Le téfilin posé, à quelques hauteurs du nœud : entre deux, on passe de l'une à l'autre.
     function ready() {
         if (poses) return poses;
         const slide = [];
@@ -118,7 +118,7 @@ const TefilinHead = (function () {
     const wear = TefilinPlayer(Object.assign({}, base, {
         steps: () => C.WEAR, view: s => WEAR[s.id], build: buildWear, sun: lit,
         note: 'Usage séfarade. Faites glisser l\'image pour tourner autour de la tête.',
-        extra: s => (s.id === 'fit' ? button('mg-btn is-quiet ta-more', tx('Trop grande ou trop petite ? Régler le nœud'), () => toKnot()) : null)
+        extra: s => (s.id === 'fit' ? button('mg-btn is-quiet ta-more', tx('Trop grand ou trop petit ? Régler le nœud'), () => toKnot()) : null)
     }));
     const tune = TefilinPlayer(Object.assign({}, base, {
         steps: () => (dir === 'big' ? C.KNOT_BIG : C.KNOT_SMALL), view: s => KNOT[s.id], build: buildKnot, sun: lit,

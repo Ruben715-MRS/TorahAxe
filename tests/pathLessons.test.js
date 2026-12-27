@@ -122,7 +122,7 @@ test('leçons du Chemin : talith et téfilines suivent le siddour séfarade de l
     const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'siddur', f), 'utf8')).segments.join('\n').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05C7]/g, '');
     assert.ok(read('chacharit-talit.json').includes('להתעטף בציצית'));
     const tef = read('chacharit-tefilin.json');
-    // Une seule bénédiction, « léhaniah téfilin », sur la téfila du bras ; pas de « al mitsvat téfilin ».
+    // Une seule bénédiction, « léhaniah téfilin », sur le téfilin du bras ; pas de « al mitsvat téfilin ».
     assert.ok(tef.includes('להניח תפלין') || tef.includes('להניח תפילין'));
     assert.ok(!tef.includes('על מצות תפלין') && !tef.includes('על מצות תפילין'));
     assert.ok(L.set('t-talith').questions[0].choices[0].includes('léhit’atef bétsitsit'));

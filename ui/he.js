@@ -4276,7 +4276,7 @@ window.TORAHAXE_UI = {
   "Quelle bénédiction dire sur quel aliment : 605 aliments, avec les notes (Beth Loubavitch)": "איזו ברכה על כל מאכל: 605 מאכלים, עם הערות (בית ליובאוויטש)",
   "bracha berakha brakha berakhot aliment manger boire haets haadama mezonot chehakol hamotsi haguafen fruit légume pain vin birkhot hanehenin": "ברכה ברכות אוכל שתייה העץ האדמה מזונות שהכל המוציא הגפן פרי ירק לחם יין ברכות הנהנין",
   "Téfilines": "תפילין",
-  "Les mettre pas à pas selon votre rite, les halakhot, et un miroir (la caméra du téléphone) pour placer celle de la tête": "הנחה צעד אחר צעד לפי נוסחכם, ההלכות, ומראה (מצלמת הטלפון) למיקום של ראש",
+  "Les mettre pas à pas selon votre rite, les halakhot, et un miroir (la caméra du téléphone) pour placer celui de la tête": "הנחה צעד אחר צעד לפי נוסחכם, ההלכות, ומראה (מצלמת הטלפון) למיקום של ראש",
   "tefilin tefillin tfilin téfilin tephilines phylactères phylacteres chel yad chel roch rosh bras tête poser mettre mise pose caméra miroir selfie bar mitsva hanahat": "תפילין של יד של ראש זרוע ראש להניח הנחה מצלמה מראה סלפי בר מצווה",
   "Les mettre pas à pas": "הנחה צעד אחר צעד",
   "Tsédaka": "צדקה",

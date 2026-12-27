@@ -1,5 +1,5 @@
 // =========================================================================
-// === TÉFILINES : LA TÉFILA DU BRAS, PAS À PAS, EN 3D (outil « tefilin », onglet « Pose », rite séfarade) ===
+// === TÉFILINES : LE TÉFILIN DU BRAS, PAS À PAS, EN 3D (outil « tefilin », onglet « Pose », rite séfarade) ===
 // =========================================================================
 // Les textes et les formes sont dans js/tefilinArmCore.js, le décor dans js/tefilinArmScene.js, la conduite du guide dans js/app/tefilin-player.js.
 const TefilinArm = (function () {

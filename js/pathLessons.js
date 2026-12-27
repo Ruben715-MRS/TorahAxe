@@ -2733,20 +2733,20 @@
                 },
                 {
                     id: 't-contenu-2',
-                    q: 'Quelle différence entre la téfila de la tête et celle du bras ?',
+                    q: 'Quelle différence entre le téfilin de la tête et celui du bras ?',
                     choices: [
-                        'Celle de la tête a quatre compartiments',
-                        'Celle du bras est deux fois plus grande',
-                        'Celle de la tête ne contient que le Chéma',
+                        'Celui de la tête a quatre compartiments',
+                        'Celui du bras est deux fois plus grand',
+                        'Celui de la tête ne contient que le Chéma',
                         'Aucune : elles sont identiques'
                     ],
-                    explain: 'Celle de la tête a quatre compartiments, celle du bras un seul. Dans la téfila de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celle du bras, ils sont écrits sur un seul.',
+                    explain: 'Celui de la tête a quatre compartiments, celui du bras un seul. Dans le téfilin de la tête, les quatre paragraphes sont sur quatre parchemins séparés ; dans celui du bras, ils sont écrits sur un seul.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 32:1-2 ; Mena’hot 34b',
                     review: true
                 },
                 {
                     id: 't-contenu-3',
-                    q: 'Quelle lettre est gravée sur les côtés de la téfila de la tête ?',
+                    q: 'Quelle lettre est gravée sur les côtés du téfilin de la tête ?',
                     choices: ['Un chin', 'Un alef', 'Un youd, pour « Yisraël »', 'Un hé, pour « Hachem »'],
                     explain: 'Un chin, à trois branches d’un côté et à quatre de l’autre. Avec le nœud de la tête (dalet) et celui du bras (youd), il forme le Nom « Chaddaï ».',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 32:42 ; Mena’hot 35b',
@@ -2819,7 +2819,7 @@
                 },
                 {
                     id: 't-mettre-3',
-                    q: 'Sur quel bras met-on la téfila ?',
+                    q: 'Sur quel bras met-on le téfilin ?',
                     choices: [
                         'Sur le bras le plus faible',
                         'Toujours sur le bras droit',
@@ -2834,7 +2834,7 @@
                     id: 't-mettre-4',
                     q: 'Selon l’usage séfarade, combien de bénédictions dit-on sur les téfilines ?',
                     choices: ['Une seule', 'Deux', 'Aucune, ce n’est pas nécessaire', 'Trois, dont Chéhé’héyanou'],
-                    explain: 'Une seule, « léhaniah téfilin », sur la téfila du bras. Le siddour séfarade : avant de serrer la téfila du bras, on dit la bénédiction en pensant aussi à celle de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celle de la tête.',
+                    explain: 'Une seule, « léhaniah téfilin », sur le téfilin du bras. Le siddour séfarade : avant de serrer le téfilin du bras, on dit la bénédiction en pensant aussi à celui de la tête. Les ashkénazes, suivant le Rama, ajoutent « al mitsvat téfilin » sur celui de la tête.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 25:5 et le Rama ; Siddour Edot haMizra’h',
                     review: true,
                     rite: 'sefarade'
@@ -2845,19 +2845,19 @@
                     q: 'Remettez dans l’ordre, le matin.',
                     steps: [
                         'S’envelopper du talith',
-                        'Poser la téfila sur le bras et dire la bénédiction',
+                        'Poser le téfilin sur le bras et dire la bénédiction',
                         'Serrer et enrouler la lanière sept fois autour de l’avant-bras',
-                        'Poser la téfila de la tête',
+                        'Poser le téfilin de la tête',
                         'Enrouler la lanière autour du majeur et de la main'
                     ],
-                    explain: 'Talith d’abord (mitsva plus fréquente), puis le bras, puis la tête, sans parler entre les deux ; on termine en enroulant la lanière sur la main et le majeur. Beaucoup de séfarades s’assoient pour mettre la téfila du bras, selon la Kabbale.',
+                    explain: 'Talith d’abord (mitsva plus fréquente), puis le bras, puis la tête, sans parler entre les deux ; on termine en enroulant la lanière sur la main et le majeur. Beaucoup de séfarades s’assoient pour mettre le téfilin du bras, selon la Kabbale.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 25 ; Siddour Edot haMizra’h',
                     review: false,
                     rite: 'sefarade'
                 },
                 {
                     id: 't-mettre-6',
-                    q: 'Peut-on parler entre la téfila du bras et celle de la tête ?',
+                    q: 'Peut-on parler entre le téfilin du bras et celui de la tête ?',
                     choices: ['Non : on ne s’interrompt pas', 'Oui, librement', 'Seulement pour dire bonjour', 'Seulement en hébreu'],
                     explain: 'La bénédiction du bras couvre aussi la tête : on ne s’interrompt pas entre les deux, même pour répondre amen si possible.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 25:9-10',
@@ -2865,7 +2865,7 @@
                 },
                 {
                     id: 't-mettre-7',
-                    q: 'Où place-t-on la téfila de la tête ?',
+                    q: 'Où place-t-on le téfilin de la tête ?',
                     choices: [
                         'Au-dessus de la racine des cheveux',
                         'Sur le front, entre les sourcils',
@@ -7311,7 +7311,7 @@
             points: [
                 'Dès la bar-mitsva, chaque jour de semaine ; pas le Chabbat ni les fêtes (ni ’Hol hamo’èd chez les séfarades).',
                 'Bras faible d’abord, avec une seule bénédiction chez les séfarades, puis la tête, sans interruption.',
-                'La téfila de la tête au-dessus de la racine des cheveux, dans l’axe du nez.',
+                'Le téfilin de la tête au-dessus de la racine des cheveux, dans l’axe du nez.',
                 'Oubliées le matin : on les met dans la journée, jusqu’au coucher du soleil.'
             ],
             src: 'Choulhan Aroukh, Ora’h ’Haïm 25 à 37'

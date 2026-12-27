@@ -111,7 +111,7 @@ function tfRenderPose(body) {
     // Le guide en 3D suit l'usage séfarade : on ne le montre pas aux autres rites.
     if (tfRite() === 'sefarade' && typeof openTefilinArm === 'function') {
         const guides = uiList();
-        [['Téfila du bras', TefilinArmCore.STEPS, openTefilinArm, 'tf-open-3d'], ['Téfila de la tête', TefilinHeadCore.WEAR, openTefilinHead, 'tf-open-head'], ['Régler le nœud de la tête', TefilinHeadCore.KNOT_BIG, openTefilinKnot, 'tf-open-knot']].forEach(([title, steps, onClick, id]) => {
+        [['Téfilin du bras', TefilinArmCore.STEPS, openTefilinArm, 'tf-open-3d'], ['Téfilin de la tête', TefilinHeadCore.WEAR, openTefilinHead, 'tf-open-head'], ['Régler le nœud de la tête', TefilinHeadCore.KNOT_BIG, openTefilinKnot, 'tf-open-knot']].forEach(([title, steps, onClick, id]) => {
             const row = uiLinkRow({ title: tx(title), onClick, id });
             row.appendChild(uiNode('span', 'ui-row-value', tx('{n} étapes', { n: steps.length })));
             guides.appendChild(row);
@@ -201,7 +201,7 @@ const TF_HEAD_BOX = [
     ['path', { d: 'M170 90L156 60M170 90l-5-32M170 90l5-32M170 90l14-30', class: 'tf-shin-line' }],
     ['path', { d: 'M154 60h4M163 58h4M173 58h4M182 60h4', class: 'tf-shin-line tf-shin-head' }],
 ];
-// La téfila vue de trois quarts : la base (titoura) posée en (x, y), le boîtier de côté s au-dessus.
+// Le téfilin vu de trois quarts : la base (titoura) posée en (x, y), le boîtier de côté s au-dessus.
 function tfBoxShapes(x, y, s, angle) {
     const l = x - s / 2, top = y - 5 - s, d = Math.round(s / 4);
     return ['g', { transform: 'rotate(' + angle + ' ' + x + ' ' + (y - s / 2) + ')' }, [
@@ -262,7 +262,7 @@ const TF_ART = {
         ['text', { x: 4, y: 140, class: 'tf-label tf-label-ok' }, 'le boîtier'],
         ['text', { x: 4, y: 152, class: 'tf-label tf-label-ok' }, 'ne bouge pas']
     ] },
-    bag: { label: 'L\'étui de velours et les deux téfilines : la téfila du bras sort la première, puis celle de la tête', viewBox: '0 0 200 148', shapes: [
+    bag: { label: 'L\'étui de velours et les deux téfilines : le téfilin du bras sort le premier, puis celui de la tête', viewBox: '0 0 200 148', shapes: [
         // L'étui brodé, derrière.
         ['rect', { x: 34, y: 4, width: 132, height: 76, rx: 10, class: 'tf-velvet' }],
         ['rect', { x: 41, y: 11, width: 118, height: 62, rx: 6, class: 'tf-embroidery' }],
@@ -428,7 +428,7 @@ function tfRenderMirror(body) {
     tfLoadMirror();
     const intro = tfEl('p', 'tf-intro', tfFacing === 'user'
         ? 'Votre téléphone sert de miroir. Glissez la ligne horizontale sur la racine de vos cheveux d\'origine et la ligne verticale entre vos yeux : le carré montre où poser le boîtier.'
-        : 'Caméra arrière : une autre personne vérifie le nœud derrière votre tête (au centre, sur la base du crâne) ou la téfila du bras.');
+        : 'Caméra arrière : une autre personne vérifie le nœud derrière votre tête (au centre, sur la base du crâne) ou le téfilin du bras.');
     body.appendChild(intro);
 
     const stage = tfEl('div', 'tf-stage' + (tfFacing === 'user' ? ' is-selfie' : ''));

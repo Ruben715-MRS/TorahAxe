@@ -1,4 +1,4 @@
-// La téfila du bras en 3D (outil Téfilines, onglet « Pose », rite séfarade) : la forme du bras gauche et de la main, le chemin de la lanière et le texte des étapes.
+// Le téfilin du bras en 3D (outil Téfilines, onglet « Pose », rite séfarade) : la forme du bras gauche et de la main, le chemin de la lanière et le texte des étapes.
 // Pur : testable sous `npm test`. Le dessin est dans js/tefilinArmScene.js, l'écran dans js/app/tefilin-arm.js.
 //
 // Repère, en centimètres, vu par celui qui met les téfilines, le bras gauche devant lui, paume vers le haut : x vers la droite (le côté du corps), y vers le haut,
@@ -8,7 +8,7 @@
 // Sources : les textes de js/tefilinCore.js (étapes « arm », « bless-arm », « wrap ») ; sept tours complets, sans compter les demi-tours (sheilot.com, d'après l'usage séfarade) ;
 // la lanière séfarade s'éloigne du corps (myjewishlearning.com, « How to Put on Tefillin »). Yalkout Yossef, Ora'h 'Haïm 25 : § 77, enroulement vers l'extérieur, sept tours
 // complets sans compter le premier passage ; § 78, certains passent la lanière sur la base pour serrer le nœud contre le boîtier (dessiné ici), d'autres descendent tout de suite sous le
-// coude ; § 79, après la téfila de la tête, un tour sur la phalange du milieu du majeur, puis deux sur celle d'en bas, puis entre le majeur et l'index, sur le dos de la main et autour de
+// coude ; § 79, après le téfilin de la tête, un tour sur la phalange du milieu du majeur, puis deux sur celle d'en bas, puis entre le majeur et l'index, sur le dos de la main et autour de
 // la paume (d'autres ne passent qu'une fois entre les doigts). Un tour au milieu et deux en bas : aussi Kaf Ha'Haïm 27, 34, d'après le Ari ; l'ordre inverse : Michna Beroura 27, 30.
 // À RELIRE PAR UN RAV : le trajet entre le nœud et le coude (par-dessus la ma'abarta, une fois sous le bras, puis en travers du pli du coude) et celui du poignet au majeur
 // (par le dos de la main, comme sur le schéma de l'étape « hand »), qui varient selon les familles.
@@ -211,7 +211,7 @@
     }
 
     // Le nœud en yod, dans le repère du boîtier : posé sur le rebord de la base, contre le cube, du côté du corps (x positif). [coin bas, coin haut]. Il ne quitte pas le boîtier.
-    // Choul'han Aroukh, Ora'h 'Haïm 27, 2 : le yod du côté du cœur, et veiller à ce qu'il ne s'écarte pas de la téfila ; Michna Beroura 27, 9 à 11 : à côté du boîtier et non dessous,
+    // Choul'han Aroukh, Ora'h 'Haïm 27, 2 : le yod du côté du cœur, et veiller à ce qu'il ne s'écarte pas du téfilin ; Michna Beroura 27, 9 à 11 : à côté du boîtier et non dessous,
     // serré contre le bayit, quitte à entailler le dessus de la titoura. La plupart des décisionnaires demandent qu'il touche le cube (la ketsitsa) ; quelques-uns se contentent de la base.
     var YOD = [[HOUSE - 0.04, BASE_H - 0.12, 0.2], [HOUSE + 1.0, BASE_H + 0.82, 1.32]];
 
@@ -355,12 +355,12 @@
     // `from` et `to` : les angles entre lesquels la lanière s'enroule pendant l'étape ; `marks` : dans la main, les repères de `hand` entre lesquels elle avance ; `arrow` : la part du geste que montre la flèche.
     var STEPS = [
         { id: 'place', title: 'Posez le boîtier', text: 'Bras gauche si vous écrivez de la main droite. Montez le boîtier sur le bas du biceps, au moins deux doigts au-dessus du pli du coude, un peu tourné vers le cœur. Du côté du corps, le nœud touche le cube lui-même, pas seulement sa base.' },
-        { id: 'bless', title: 'Dites la bénédiction', text: 'Le boîtier est en place, la lanière n\'est pas encore serrée. Pensez aussi à la téfila de la tête : la bénédiction vaut pour les deux.', bless: 'haniah' },
-        { id: 'tighten', title: 'Serrez', text: 'Tirez la lanière vers l\'extérieur, sans écarter le nœud du boîtier. Ne parlez plus jusqu\'à ce que la téfila de la tête soit en place.' },
+        { id: 'bless', title: 'Dites la bénédiction', text: 'Le boîtier est en place, la lanière n\'est pas encore serrée. Pensez aussi au téfilin de la tête : la bénédiction vaut pour les deux.', bless: 'haniah' },
+        { id: 'tighten', title: 'Serrez', text: 'Tirez la lanière vers l\'extérieur, sans écarter le nœud du boîtier. Ne parlez plus jusqu\'à ce que le téfilin de la tête soit en place.' },
         { id: 'elbow', title: 'Descendez vers l\'avant-bras', text: 'Passez sous le bras, puis en travers du pli du coude. Ce passage ne compte pas dans les sept tours.', from: HANG, to: COUNT },
         { id: 'wrap', title: 'Les sept tours', text: 'Sur le dessus, la lanière s\'éloigne du corps. Serrez sans vous faire mal, la face noire toujours vers l\'extérieur.', from: COUNT, to: LAST },
-        { id: 'palm', title: 'Gardez le reste dans la main', text: 'Enroulez le reste autour de la paume, entre le pouce et l\'index. Vous le déferez après avoir mis la téfila de la tête, pour les tours du majeur.', from: LAST, to: STOP },
-        { id: 'undo', title: 'Après la téfila de la tête', text: 'La téfila de la tête en place, levez-vous et défaites seulement le reste enroulé autour de la paume. Les sept tours ne bougent pas.', from: STOP, to: LAST },
+        { id: 'palm', title: 'Gardez le reste dans la main', text: 'Enroulez le reste autour de la paume, entre le pouce et l\'index. Vous le déferez après avoir mis le téfilin de la tête, pour les tours du majeur.', from: LAST, to: STOP },
+        { id: 'undo', title: 'Après le téfilin de la tête', text: 'Le téfilin de la tête en place, levez-vous et défaites seulement le reste enroulé autour de la paume. Les sept tours ne bougent pas.', from: STOP, to: LAST },
         { id: 'up', title: 'Montez jusqu\'au majeur', text: 'Passez la lanière par le dos de la main, jusqu\'à la phalange du milieu du majeur.', marks: ['last', 'finger'], arrow: [0.5, 0.95] },
         { id: 'finger', title: 'Les trois tours du majeur', text: 'Un tour sur la phalange du milieu, puis deux sur la phalange près de la main. L\'ordre varie selon les familles : suivez l\'usage de la vôtre.', marks: ['finger', 'out'], arrow: [0.06, 0.27] },
         { id: 'back', title: 'Revenez par le dos de la main', text: 'Passez entre le majeur et l\'index, puis en travers du dos de la main, vers le petit doigt.', marks: ['out', 'palm'], arrow: [0.3, 0.95] },
