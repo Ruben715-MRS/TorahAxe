@@ -24,6 +24,13 @@ test('le boîtier : sur la moitié basse du biceps, au moins deux doigts (4 cm) 
     assert.ok(C.ELBOW - (C.BOX + C.BASE) >= 4);
     assert.ok(C.boxFrame(0).y[0] > 0.2 && C.boxFrame(0).y[1] > 0.8);
 });
+test('le nœud en yod touche le cube, du côté du corps, au-dessus de la base et sans la quitter', () => {
+    const [a, b] = C.YOD;
+    assert.ok(a[0] <= C.HOUSE && a[0] > C.HOUSE - 0.2, 'contre le cube');
+    assert.ok(a[1] <= C.BASE_H && b[1] > C.BASE_H + 0.5 && b[1] < C.BASE_H + C.HOUSE_H, 'sur la base, le long du cube');
+    assert.ok(a[2] > -C.HOUSE && b[2] < C.HOUSE);
+    const f = C.boxFrame(0), g = C.frame(C.BOX); assert.ok(dot(f.x, g.x) > 0, 'du côté du corps');
+});
 test('la face noire est partout dehors, et la lanière ne se retourne jamais', () => {
     line.forEach((q, k) => {
         const f = C.frame(q.s), out = sub(q.p, f.at);

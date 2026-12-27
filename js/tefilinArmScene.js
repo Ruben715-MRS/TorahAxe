@@ -123,12 +123,14 @@ void main(){
         const e = b - 0.08; seam(-e, k, e, e); seam(-e, -e, e, -k); seam(-e, -k, -k, k); seam(k, -k, e, k);
         return m;
     }
-    // Le nœud en forme de yod : une tête et une petite jambe, contre la base, du côté du corps.
+    // Le nœud en forme de yod : une tête posée sur le rebord de la base, contre le cube, une petite jambe qui le longe, et la lanière qui y entre par derrière.
     function knotShape() {
-        const m = new G.Mesh().style(CASE, MAT.box);
-        m.box(-0.52, -0.05, -0.5, 0.42, 0.5, 0.5, 0.17);
-        m.box(-0.3, 0.12, -0.62, 0.34, 0.62, 0.1, 0.16);
-        m.tube([[0.12, 0.42, -0.3], [0.36, 0.4, -0.62], [0.42, 0.26, -1.0], [0.3, 0.14, -1.35]], t => 0.23 * (1 - t * 0.72), 10);
+        const m = new G.Mesh().style(CASE, MAT.box), [a, b] = C.YOD, x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2;
+        m.box(a[0], a[1], a[2], b[0], b[1] - 0.14, b[2], 0.17);
+        m.box(a[0] + 0.02, a[1] + 0.2, a[2] + 0.26, b[0] - 0.08, b[1], b[2] - 0.2, 0.15);
+        m.tube([[x - 0.1, y + 0.05, a[2] + 0.3], [x - 0.16, y + 0.02, a[2] - 0.2], [x - 0.2, y - 0.1, a[2] - 0.62], [x - 0.22, y - 0.26, a[2] - 0.95]], t => 0.27 * (1 - t * 0.72), 12);
+        // La boucle : elle sort du nœud et passe par-dessus la lanière, au bord de la ma'abarta.
+        [-0.17, 0.17].forEach(d => m.tube([[x, y + d, b[2] - 0.3], [x + 0.1, y - 0.1 + d, b[2] + 0.35], [x + 0.27, 0.62 + d, b[2] + 0.95], [x + 0.3, 0.4 + d, b[2] + 1.5], [x + 0.1, 0.1 + d, b[2] + 1.9]], () => 0.2, 10));
         for (let n = 0; n < m.n; n++) m.v[n * 14 + 12] = 0;
         return m;
     }
@@ -142,12 +144,8 @@ void main(){
     }
     function box() {
         const shape = boxShape(), knot = knotShape();
-        // `first` : le premier point de la lanière, où est le nœud.
-        return (off, first) => {
-            const f = C.boxFrame(off), a = moved(shape, f.at, f.x, f.y, f.z), big = 1.2;
-            // Contre la base, à mi-chemin entre son plan et celui de la peau.
-            const y = V.norm(V.add(V.mul(f.y, 0.6), first.n)), x = V.norm(V.cross(y, f.z)), o = V.add(f.at, V.add(V.mul(f.x, C.BASE + 0.46), V.add(V.mul(f.z, 1.42), V.mul(f.y, -0.02))));
-            const b = moved(knot, o, V.mul(x, big), V.mul(y, big), V.mul(V.cross(x, y), big));
+        return off => {
+            const f = C.boxFrame(off), a = moved(shape, f.at, f.x, f.y, f.z), b = moved(knot, f.at, f.x, f.y, f.z);
             const v = new Float32Array(a.v.length + b.v.length), n = a.v.length / 14;
             v.set(a.v); v.set(b.v, a.v.length);
             return { v, i: a.i.concat(b.i.map(k => k + n)) };

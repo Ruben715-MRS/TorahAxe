@@ -210,6 +210,11 @@
         return { at: add(f.at, y, r), x: x, y: y, z: [-f.t[0], -f.t[1], -f.t[2]], r: r };
     }
 
+    // Le nœud en yod, dans le repère du boîtier : posé sur le rebord de la base, contre le cube, du côté du corps (x positif). [coin bas, coin haut]. Il ne quitte pas le boîtier.
+    // Choul'han Aroukh, Ora'h 'Haïm 27, 2 : le yod du côté du cœur, et veiller à ce qu'il ne s'écarte pas de la téfila ; Michna Beroura 27, 9 à 11 : à côté du boîtier et non dessous,
+    // serré contre le bayit, quitte à entailler le dessus de la titoura. La plupart des décisionnaires demandent qu'il touche le cube (la ketsitsa) ; quelques-uns se contentent de la base.
+    var YOD = [[HOUSE - 0.04, BASE_H - 0.12, 0.2], [HOUSE + 1.0, BASE_H + 0.82, 1.32]];
+
     // --- Le chemin de la lanière : une seule ligne, du nœud à la paume -----------------------------------------------------------------------------------------------------------------------------------
     // Les angles : un tour serré qui traverse la ma'abarta (KNOT → KNOT + 360), par-dessus la ma'abarta puis sous le bras (→ 720), en travers du pli du coude (→ 1080), les sept tours
     // (→ 3600), et le reste autour de la paume, entre le pouce et l'index.
@@ -349,7 +354,7 @@
     // --- Les étapes (rite séfarade) ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     // `from` et `to` : les angles entre lesquels la lanière s'enroule pendant l'étape ; `marks` : dans la main, les repères de `hand` entre lesquels elle avance ; `arrow` : la part du geste que montre la flèche.
     var STEPS = [
-        { id: 'place', title: 'Posez le boîtier', text: 'Bras gauche si vous écrivez de la main droite. Montez le boîtier sur le bas du biceps, au moins deux doigts au-dessus du pli du coude, un peu tourné vers le cœur. Le nœud touche le boîtier, du côté du corps.' },
+        { id: 'place', title: 'Posez le boîtier', text: 'Bras gauche si vous écrivez de la main droite. Montez le boîtier sur le bas du biceps, au moins deux doigts au-dessus du pli du coude, un peu tourné vers le cœur. Du côté du corps, le nœud touche le cube lui-même, pas seulement sa base.' },
         { id: 'bless', title: 'Dites la bénédiction', text: 'Le boîtier est en place, la lanière n\'est pas encore serrée. Pensez aussi à la téfila de la tête : la bénédiction vaut pour les deux.', bless: 'haniah' },
         { id: 'tighten', title: 'Serrez', text: 'Tirez la lanière vers l\'extérieur, sans écarter le nœud du boîtier. Ne parlez plus jusqu\'à ce que la téfila de la tête soit en place.' },
         { id: 'elbow', title: 'Descendez vers l\'avant-bras', text: 'Passez sous le bras, puis en travers du pli du coude. Ce passage ne compte pas dans les sept tours.', from: HANG, to: COUNT },
@@ -363,7 +368,7 @@
         { id: 'done', title: 'Vérifiez', text: 'Le nœud touche le boîtier. Sept tours sur l\'avant-bras, trois sur le majeur, et la face noire partout visible.', marks: ['end', 'end'] }
     ];
 
-    return { ELBOW: ELBOW, WRIST: WRIST, WIDTH: WIDTH, THICK: THICK, BOX: BOX, TILT: TILT, BASE: BASE, BASE_H: BASE_H, SOCKET: SOCKET, HOUSE: HOUSE, HOUSE_H: HOUSE_H, RING: RING, KNOT: KNOT, TURNS: TURNS, FINGER_TURNS: FINGER_TURNS, COUNT: COUNT, LAST: LAST, STOP: STOP, HANG: HANG, OPEN: OPEN, STEP: STEP, POINTS: COUNT_POINTS, STEPS: STEPS,
+    return { ELBOW: ELBOW, WRIST: WRIST, WIDTH: WIDTH, THICK: THICK, BOX: BOX, TILT: TILT, BASE: BASE, BASE_H: BASE_H, SOCKET: SOCKET, HOUSE: HOUSE, HOUSE_H: HOUSE_H, RING: RING, YOD: YOD, KNOT: KNOT, TURNS: TURNS, FINGER_TURNS: FINGER_TURNS, COUNT: COUNT, LAST: LAST, STOP: STOP, HANG: HANG, OPEN: OPEN, STEP: STEP, POINTS: COUNT_POINTS, STEPS: STEPS,
         clamp: clamp, smooth: smooth, frame: frame, place: place, radius: radius, skinGap: skinGap, armSkin: armSkin, handSkin: handSkin, joints: joints, nails: nails, boxFrame: boxFrame, indexOf: indexOf, lay: lay, strap: strap, hand: hand, hold: hold, fingerGap: fingerGap, toHand: toHand, HAND: HAND,
         tools: { add: add, sub: sub, dot: dot, cross: cross, unit: unit, curve: curve, blend: blend, bone: bone, make: make } };
 }));

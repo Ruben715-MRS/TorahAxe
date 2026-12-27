@@ -8,8 +8,8 @@ const TefilinArm = (function () {
     const TURN = 1.7, SLIDE = 7.5, SLACK = 2.2;      // un tour (secondes), d'où monte le boîtier et le jeu de la boucle (cm)
     // Ce qu'il faut voir : la durée du geste, le milieu (distance le long du bras), la largeur, la hauteur, d'où l'on regarde.
     const VIEW = {
-        place: { secs: 3.4, s: 12.5, w: 19, h: 23, yaw: 0.18, pitch: 0.92 },
-        bless: { secs: 0, s: 11, w: 17, h: 18, yaw: 0.3, pitch: 0.85 },
+        place: { secs: 3.4, s: 12.5, w: 19, h: 23, yaw: 0.85, pitch: 0.85 },
+        bless: { secs: 0, s: 11, w: 14, h: 14, yaw: 1.1, pitch: 0.8 },
         tighten: { secs: 2.6, s: 9, w: 23, h: 21, yaw: -0.55, pitch: 0.6 },
         elbow: { secs: 6.5, s: 15, w: 20, h: 25, yaw: 0.1, pitch: 0.95 },
         wrap: { secs: TURN * C.TURNS, s: 28, w: 20, h: 31, yaw: 0, pitch: 1.0 },
@@ -74,10 +74,10 @@ const TefilinArm = (function () {
         return {
             arrows, labels: marks(),
             moment: (s, k) => {
-                const m = moment(s, k), made = m.make(), first = made.points[0];
+                const m = moment(s, k), made = m.make();
                 return {
                     live: m.live, list: ['skin', 'sleeve', 'box', 'strap'],
-                    meshes: { strap: makeStrap(made.points), box: makeBox(made.off, first.t ? first : Object.assign({ t: V.norm(V.sub(made.points[1].p, first.p)) }, first)) },
+                    meshes: { strap: makeStrap(made.points), box: makeBox(made.off) },
                     on: q => (q.finger ? m.finger >= q.finger : q.turn ? m.turns >= q.turn - 0.6 : s.id === 'place')
                 };
             }
