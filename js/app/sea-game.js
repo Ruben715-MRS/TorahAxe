@@ -231,7 +231,8 @@ const SeaGame = (function () {
     function setWords() {
         clearWords();
         if (!race.row) return;
-        race.row.words.forEach(w => { const node = hebrew(w.word, 'span'); node.className = 'mg-he sg-word' + (w.right && !race.hard ? ' is-gold' : ''); node.style.visibility = 'hidden'; ui.layer.before(node); words.push({ node, lane: w.lane, z: me.base - race.row.at, right: w.right }); });
+        // Tous les mots ont la même couleur : c'est en lisant le verset, en haut, qu'on trouve le bon.
+        race.row.words.forEach(w => { const node = hebrew(w.word, 'span'); node.className = 'mg-he sg-word'; node.style.visibility = 'hidden'; ui.layer.before(node); words.push({ node, lane: w.lane, z: me.base - race.row.at, right: w.right }); });
     }
     const wordAt = w => { const x = w.lane * LANE; return [x, floor(x, w.z) + (w.lane ? 2.7 : 5), w.z]; };
     function burst(x, y, z, n) { for (let k = 0; k < n; k++) { const a = k * 2.399, u = near01(k + clock); sparks.push({ at: clock, p: [x, y, z], v: [Math.cos(a) * (2 + 3 * u), 2 + 4 * u, Math.sin(a) * (2 + 3 * u) - (scene === 'run' ? me.v * 0.8 : 0)] }); } }
@@ -352,7 +353,7 @@ const SeaGame = (function () {
         // Les embruns, au bord des murs ; le vent de sable et d'eau pendant la nuit.
         if (opened && place !== 'beach') for (let k = 0; k < 30; k++) { const a = (clock * 0.22 + k * 0.37) % 1, s = k % 2 ? 1 : -1, z = c.eye[2] - 14 - k * 6 - (k * 3.7 % 5); if (Math.min(-z, z - sea.end) < 60) continue; puffs.push([s * (15 - a * 3.5), 1.5 - a * 9, z, 1.6 + a * 2.6, 0.95, 1, 1, 0.13 * Math.sin(a * Math.PI), 0, k * 0.31]); }
         if (sea.wind > 0.05 && place === 'shore') for (let k = 0; k < 34; k++) { const a = (clock * (0.35 + 0.2 * near01(k)) + near01(k + 9)) % 1; puffs.push([(near01(k + 3) - 0.5) * 70, 1 + near01(k + 5) * 12, -110 + a * 150, 3 + 4 * a, 0.8, 0.9, 1, 0.1 * sea.wind * Math.sin(a * Math.PI), 0, k * 0.29]); }
-        words.forEach((w, k) => { if (passing || w.z > me.z + 2) return; const p = wordAt(w), gold = w.right && !race.hard; puffs.push([p[0], p[1], p[2], 3.4 + 0.3 * Math.sin(clock * 4 + k), gold ? 1.3 : 0.45, gold ? 0.85 : 0.8, gold ? 0.25 : 1.1, 0.5, 3, 0]); });
+        words.forEach((w, k) => { if (passing || w.z > me.z + 2) return; const p = wordAt(w); puffs.push([p[0], p[1], p[2], 3.4 + 0.3 * Math.sin(clock * 4 + k), 0.45, 0.8, 1.1, 0.5, 3, 0]); });
         sparks.forEach(q => { const a = clock - q.at, f = 1 - a / 0.9; puffs.push([q.p[0] + q.v[0] * a, q.p[1] + q.v[1] * a - 5 * a * a, q.p[2] + q.v[2] * a, 0.5 * f + 0.15, 2.4, 1.6, 0.5, f, 3, 0]); });
         const fire = light.night * (place === 'shore' ? 1 : 0);
         vp = engine.frame({

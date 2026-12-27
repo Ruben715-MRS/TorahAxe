@@ -90,3 +90,12 @@ test('la vague : on n’avance que quand elle est basse ; le tambourin : un coup
     for (let k = 3; !C.songDone(s); k++) assert.strictEqual(C.strike(s, b * k - 0.1), true);
     assert.strictEqual(s.k, C.REFRAIN.words.length * C.REFRAIN.times);
 });
+
+test('La mer s’ouvre : rien, à l’écran, ne trahit le bon mot ; le vent ne fait pas bouger les coiffures', () => {
+    const read = f => require('fs').readFileSync(require('path').join(__dirname, '..', f), 'utf8');
+    const words = read('js/app/sea-game.js').split('\n').filter(l => /sg-word|puffs\.push/.test(l)).join('\n');
+    assert.ok(/sg-word/.test(words));
+    assert.ok(!/is-gold|w\.right \?|w\.right &&/.test(words));
+    const wind = read('js/seaGameScene.js').split('\n').find(l => /vMat==7&&aUv/.test(l));
+    assert.ok(/aUv\.y<=1\./.test(wind) && /smoothstep\(1\.4,\.3,aPos\.y\)/.test(wind));
+});

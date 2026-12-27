@@ -125,7 +125,6 @@
 .sg-toggle .is-on { background: var(--gold); color: #2a1c02; }
 .sg-options { margin-top: 12px; }
 .sg-word { position: absolute; left: 0; top: 0; padding: 2px 16px 6px; border-radius: 22px; background: #06203ab8; color: #e9fbff; font-size: 40px; line-height: 1.25; white-space: nowrap; pointer-events: none; will-change: transform; text-shadow: 0 0 14px #8fe9ff, 0 2px 4px #000a; }
-.sg-word.is-gold { background: #3a2404c4; color: #ffe08a; text-shadow: 0 0 16px #ffb52e, 0 2px 4px #000a; }
 .mg .sg-verse { width: fit-content; max-width: 100%; margin: 0 auto; padding: 4px 16px 7px; border-radius: 14px; background: var(--panel); font-size: clamp(19px, 5.6vh, 26px); line-height: 1.4; text-align: center; color: #ffffff80; }
 .sg-verse span { display: inline-block; }
 .sg-verse .is-got { color: #ffd873; }

@@ -43,7 +43,8 @@ void main(){
   if(uGait.y>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.y*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
   if(uGait.z>0.)p*=uGait.z;
   float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);
-  if(vMat==7&&aUv.y>0.)p+=n*.05*sin(uTime*5.+p.y*2.+p.x*3.)*(1.-aUv.y);
+  // Le vent : il ne touche que le bas des robes et des voiles. Les coiffures, les ceintures et les sacs ne bougent jamais.
+  if(vMat==7&&aUv.y>=0.&&aUv.y<=1.)p+=n*.03*sin(uTime*3.+p.y*2.+p.x*3.)*smoothstep(1.4,.3,aPos.y);
  }
  vNor=n;vWorld=p;gl_Position=uVP*vec4(p,1.);
 }`;
