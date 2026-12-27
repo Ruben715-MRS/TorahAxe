@@ -197,3 +197,27 @@ test('Michna : le sens de chaque mot à sa place suit le texte mot à mot (data/
     const at = M.wordTokens(source).findIndex(t => t.text === 'עָלָה');
     assert.ok(M.placed(berakhot, source, at).entry.fr[0].includes('levé'));
 });
+
+test('Michna mot à mot : des mots réunis en expression à un endroit le sont partout dans le fichier', () => {
+    const fs = require('fs');
+    const dir = __dirname + '/../data/michna/';
+    fs.readdirSync(dir).filter(f => f.startsWith('mots-')).forEach(file => {
+        const chapters = Object.values(JSON.parse(fs.readFileSync(dir + file, 'utf8')).chapters);
+        const bare = key => key.replace(/^ו/, '');   // « et » collé au premier mot ne change pas l'expression
+        const phrases = new Set();
+        chapters.forEach(c => c.forEach(rows => rows.forEach(r => { if (r[0].includes(' ')) phrases.add(bare(r[0])); })));
+        chapters.forEach(c => c.forEach((rows, i) => {
+            const words = [], starts = new Map();
+            rows.forEach(r => { const keys = r[0].split(' '); starts.set(words.length, keys.length); words.push(...keys); });
+            phrases.forEach(p => {
+                const len = p.split(' ').length;
+                for (let at = 0; at + len <= words.length; at++) {
+                    if (bare(words.slice(at, at + len).join(' ')) !== p) continue;
+                    // soit la suite est une seule ligne, soit elle est prise dans une expression plus longue
+                    const inside = [...starts].some(([from, n]) => from <= at && from + n >= at + len);
+                    assert.ok(inside, file + ' michna ' + (i + 1) + ' : « ' + p + ' » découpé autrement ailleurs');
+                }
+            });
+        }));
+    });
+});
