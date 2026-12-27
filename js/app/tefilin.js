@@ -108,6 +108,14 @@ function tfBlessing(key) {
 }
 
 function tfRenderPose(body) {
+    // Le guide en 3D suit l'usage séfarade : on ne le montre pas aux autres rites.
+    if (tfRite() === 'sefarade' && typeof openTefilinArm === 'function') {
+        const open3d = tfEl('button', 'action-btn-wide', 'Voir la téfila du bras en 3D');
+        open3d.type = 'button';
+        open3d.id = 'tf-open-3d';
+        open3d.onclick = openTefilinArm;
+        body.appendChild(open3d);
+    }
     const list = tfEl('ol', 'tf-steps');
     TefilinCore.steps(tfRite()).forEach((s, i) => {
         const li = tfEl('li', 'tf-step');
