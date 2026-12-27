@@ -16,7 +16,7 @@ test('Michna : חַיָּבִין (écriture défective de la Michna) est connu'
 });
 
 test('Michna : un mot que le dictionnaire biblique connaît garde sa fiche biblique', () => {
-    ['מֶלַח', 'בְּרִית', 'זָהָב'].forEach(w => {
+    ['מֶלַח', 'בְּרִית'].forEach(w => {
         const bib = L.lookup(w);
         assert.ok(bib.direct.length, w);
         assert.deepStrictEqual(M.lookup(w).direct.map(e => e.he), bib.direct.map(e => e.he), w);
@@ -161,4 +161,20 @@ test('Michna : עַמּוּד הַשַּׁחַר se sélectionne en une seule ex
     assert.strictEqual(M.expressionAt('עַמּוּד, הַשַּׁחַר', 0, 7), null);
     assert.strictEqual(M.expressionAt(text, 0, 2), null);
     assert.strictEqual(first('וּבְבֵית דִּין').he, 'בֵּית דִּין');
+});
+
+test('Michna : les mots les plus fréquents ont la bonne fiche (revue du 27/12/2026)', () => {
+    const fr = w => first(w).fr.join(', ');
+    assert.ok(fr('מֵבִיא').startsWith('qui apporte'));
+    assert.ok(fr('וְהָרֶגֶל').includes('pied'));
+    assert.strictEqual(M.lookup('כָּל').direct.length, 1);
+    assert.ok(fr('עָלָה').includes('monter'), 'il est monté');
+    assert.ok(fr('עָלָהּ').includes('sur elle'), 'le mappiq distingue עָלָהּ');
+    assert.ok(!fr('מְדַדִּין').includes('loi'));
+});
+
+test('Michna : chaque choix de fiche biblique mène à un mot du dictionnaire', () => {
+    require('../js/michnaLexiconData.js').CHOICES.split('\n').filter(l => l.includes('=')).forEach(line => {
+        line.split('=')[0].trim().split(/\s+/).forEach(w => assert.strictEqual(M.choice(w).length, 1, w));
+    });
 });

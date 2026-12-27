@@ -2794,10 +2794,59 @@
 מִתְעַטֵּף | מִתְעַטֵּף | mitatéf | participe | s'enveloppe
 מִשְׁתַּתְּפִין | מִשְׁתַּתְּפִין | michtatfin | participe | s'associent
 קַטְנוּתָא | קַטְנוּתָא | qatnouta | nom | minorité (état de mineur)
+# Les mots fréquents que le dictionnaire biblique lisait mal (revue du 27/12/2026)
+מֵבִיא מְבִיאִין מְבִיאִים | מֵבִיא | mévi | participe | qui apporte / qui amène
+יָבִיא | יָבִיא | yavi | verbe | il apportera / qu’il apporte
+אִשָּׁה | אִשָּׁה | icha | nom | femme / épouse
+שָׁנָה | שָׁנָה | chana | nom ou verbe | année / il a enseigné, il a répété
+אָשָׁם | אָשָׁם | acham | nom | acham (sacrifice de culpabilité) / faute
+תוֹךְ תּוֹךְ | תּוֹךְ | tokh | nom | intérieur, milieu | « בְּתוֹךְ » : à l’intérieur de, dans.
+זְמַן זְמָן | זְמַן | zeman | nom | temps, moment / échéance
+מַגָּע | מַגָּע | maga | nom | contact / toucher
+הִגִּיעַ | הִגִּיעַ | higuia | verbe | il est arrivé, il est parvenu
+שְׁבִיעִית | שְׁבִיעִית | cheviʿit | nom | la septième année (chemita) / un septième
+הֶקְדֵּשׁ | הֶקְדֵּשׁ | heqdech | nom | bien consacré au Temple
+שִׁכְחָה | שִׁכְחָה | chikheha | nom | gerbe oubliée (laissée aux pauvres) / oubli
+מִתְכַּוֵּן | מִתְכַּוֵּן | mitkaven | participe | qui a l’intention, qui fait exprès
+הֵיכָן | הֵיכָן | hèkhan | adverbe | où ?
+שֵׁמוֹת | שֵׁמוֹת | chémot | nom | noms
+נְגָעִים | נְגָעִים | negaʿim | nom | plaies (de la lèpre biblique, tsaraʿat)
+שִׁיֵּר | שִׁיֵּר | chiyèr | verbe | il a laissé, il a gardé une part
+זָב | זָב | zav | nom | zav (homme atteint d’un écoulement, impur)
+נָשָׂא | נָשָׂא | nassa | verbe | il a porté / il a épousé
+נוֹשֵׂא | נוֹשֵׂא | nossè | participe | qui porte / qui épouse
+שֶׁאֵינִי | שֶׁאֵינִי | chéèni | expression | que je ne… pas
+יָדוּעַ | יָדוּעַ | yadouaʿ | adjectif | connu
+רֶגֶל | רֶגֶל | reguel | nom | pied / fête de pèlerinage
+כָּרֵת | כָּרֵת | karèt | nom | retranchement (karet, peine infligée par le Ciel)
+בַּעְלָהּ בַעְלָהּ | בַּעְלָהּ | baʿlah | nom | son mari (à elle)
+מוּם | מוּם | moum | nom | défaut physique
+מְרֻבֶּה מְרֻבָּה | מְרֻבֶּה | meroubè | adjectif | nombreux, plus grand
+מַשָּׂא | מַשָּׂא | massa | nom | charge, port | « מַשָּׂא וּמַתָּן » : les affaires, le commerce.
+נֶאֱמָן | נֶאֱמָן | nèèman | adjectif | digne de foi, cru
+מְבָרֵךְ | מְבָרֵךְ | mevarèkh | participe | qui bénit, qui récite la bénédiction
+מַקְרִיב | מַקְרִיב | maqriv | participe | qui offre (un sacrifice)
+בְּחֶזְקַת בְחֶזְקַת | בְּחֶזְקַת | behezqat | expression | présumé (être)
+אִי | אִי | i | particule | (impossible de)… ; ne… pas | « אִי אֶפְשָׁר » : impossible ; « אִי אַתָּה » : tu ne (peux) pas.
+רְאָיָה | רְאָיָה | reaya | nom | preuve
+נוֹתָר | נוֹתָר | notar | nom | reste (d’un sacrifice, après le délai)
+כֹּתֶל | כֹּתֶל | kotel | nom | mur
+הֵעִיד הֵעִידוּ לְהָעִיד | הֵעִיד | hèʿid | verbe | il a témoigné
+קֶרֶן | קֶרֶן | qerèn | nom | capital, principal / corne
+מִטַּמֵּא | מִטַּמֵּא | mitamè | verbe | il devient impur
+לְטַמֵּא | לְטַמֵּא | letamè | verbe | rendre impur
+מְטַהֵר | מְטַהֵר | metahèr | participe | qui purifie / qui déclare pur
+לִטַּהֵר | לִטַּהֵר | litahèr | verbe | se purifier
+פֵּאָה | פֵּאָה | pèa | nom | coin du champ (laissé aux pauvres) / bord
+מְצֹרָע | מְצֹרָע | metsoraʿ | nom | metsoraʿ (atteint de la lèpre biblique)
+בִּשְׁעַת בְשָׁעַת | בִּשְׁעַת | bichʿat | préposition | au moment de, lorsque
+מְקַדְּשִׁין | מְקַדֵּשׁ | meqadèch | participe | qui consacre / qui épouse (par les qidouchin)
+דְּמַאי דְמַאי | דְּמַאי | demaï | nom | demaï (produit dont la dîme est douteuse)
 `;
     // Les EXPRESSIONS : des mots qui se touchent ensemble (עַמּוּד הַשַּׁחַר). Chaque ligne : écritures sans voyelles (séparées par des virgules) | expression vocalisée |
     // transcription | sens (séparés par « / ») | remarque (facultative). À RELIRE PAR UN RAV, comme le reste du glossaire (docs/michna-glossaire-a-valider.md).
     var EXPRESSIONS = `
+קל וחומר | קַל וָחֹמֶר | qal vahomer | a fortiori | Raisonnement du moins grave au plus grave.
 עמוד השחר | עַמּוּד הַשַּׁחַר | ʿamoud hachahar | point du jour / aube | La première lueur à l'est, avant le lever du soleil.
 הנץ החמה | הָנֵץ הַחַמָּה | hanets hahama | lever du soleil
 בין השמשות | בֵּין הַשְּׁמָשׁוֹת | bein hachemachot | crépuscule | Entre le jour et la nuit : on doute à quel jour il appartient.
@@ -2827,5 +2876,51 @@
 דיני ממונות | דִּינֵי מָמוֹנוֹת | dinè mamonot | affaires d'argent (au tribunal)
 דיני נפשות | דִּינֵי נְפָשׁוֹת | dinè nefachot | affaires capitales
 `;
-    return { TEXT: TEXT, EXPRESSIONS: EXPRESSIONS };
+    // Revue des mots les plus fréquents (27/12/2026). CHOIX : quand le dictionnaire biblique propose plusieurs homographes ou le mauvais, la fiche à garder
+    // (formes vocalisées = mot du dictionnaire). Les sens propres à la Michna sont ajoutés au glossaire ci-dessus. À RELIRE PAR UN RAV.
+    var CHOICES = `
+לֹא = לֹא
+דִּין דִין = דִּין
+עָלָה = עָלָה
+כָּל כֹּל כָל = כֹּל
+הָיָה הָיוּ הָיְתָה לִהְיוֹת = הָיָה
+טָהוֹר טְהוֹרָה טְהוֹרִין = טָהוֹר
+טָמֵא = טָמֵא
+אָדָם = אָדָם
+יַיִן = יַיִן
+מָקוֹם = מָקוֹם
+שַׁבָּת = שַׁבָּת
+אָב = אָב
+עִיר = עִיר
+מִזְבֵּחַ = מִזְבֵּחַ
+כְּלִי כְּלֵי כְלִי כְלֵי = כְּלִי
+רֹאשׁ = רֹאשׁ
+דָּם דַּם דַם דָם = דָּם
+לֶאֱכֹל אָכַל יֹאכַל תֹּאכַל = אָכַל
+שֶׁמֶן = שֶׁמֶן
+שָׂדֶה שְׂדֵה = שָׂדֶה
+כֹּהֵן כֹהֵן כֹּהֲנִים = כֹּהֵן
+אִישׁ = אִישׁ
+יָם = יָם
+אֶבֶן אֲבָנִים = אֶבֶן
+לֶחֶם = לֶחֶם
+בּוֹר = בּוֹר
+זָהָב = זָהָב
+קַרְקַע = קַרְקַע
+חָצֵר = חָצֵר
+זֶרַע = זֶרַע
+כֶּסֶף כֶסֶף = כֶּסֶף
+עֶצֶם = עֶצֶם
+שָׁלוֹם = שָׁלוֹם
+צַד = צַד
+בַּיִת בַיִת בָּיִת בָּתִּים בָתִּים = בַּיִת
+עֲנָבִים = עֵנָב
+עֲבָדִים = עֶבֶד
+שֻׁלְחָן = שֻׁלְחָן
+בְּגָדִים בְגָדִים = בֶּגֶד
+שֶׁרֶץ = שֶׁרֶץ
+צָפוֹן = צָפוֹן
+מִצְוָה מִצְוַת מִצְוֹת = מִצְוָה
+`;
+    return { TEXT: TEXT, EXPRESSIONS: EXPRESSIONS, CHOICES: CHOICES };
 }));

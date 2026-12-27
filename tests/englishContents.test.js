@@ -270,7 +270,7 @@ test('jeux : leçons du Chemin et listes de chaque jeu traduites', () => {
 test('dictionnaire au toucher : chaque mot du Siddour, de la Michna et des mots courants a son sens anglais', () => {
     const glosses = I.loadPack('en').words.glosses;
     const Common = require('../js/commonWordsCore.js');
-    const entries = [].concat(require('../js/siddurLexiconCore.js').ENTRIES, require('../js/michnaLexiconCore.js').ENTRIES, Common.ENTRIES, [Common.HACHEM, Common.ON]);
+    const entries = [].concat(require('../js/siddurLexiconCore.js').ENTRIES, require('../js/michnaLexiconCore.js').ENTRIES, require('../js/michnaLexiconCore.js').EXPRESSIONS, Common.ENTRIES, [Common.HACHEM, Common.ON]);
     const missing = entries.map(e => e.fr.join(' / ')).filter((key, i) => !plain([].concat(glosses[key + '|' + entries[i].he] || glosses[key] || []).join(' ')));
     assert.deepStrictEqual(missing, []);
 });

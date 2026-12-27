@@ -16,6 +16,10 @@ Reste à faire côté code (demande du rabbin) : documenter, voire améliorer, l
 
 Note pour le développeur : ce fichier ne s'affiche jamais dans l'application. Il liste les entrées de `js/michnaLexiconData.js` dont le sens n'a pas été relu par un spécialiste, et les mots volontairement laissés sans fiche.
 
+## Revue des mots fréquents (27/12/2026), à valider
+
+Dans `js/michnaLexiconData.js` : les entrées de la rubrique « Les mots fréquents que le dictionnaire biblique lisait mal » (sens écrits sans relecture spécialisée) et la liste `CHOICES` (la fiche biblique gardée parmi les homographes).
+
 ## Expressions à valider (27/12/2026)
 
 Les expressions qui se sélectionnent d'un seul toucher (`EXPRESSIONS` dans `js/michnaLexiconData.js`) : sens écrits sans relecture spécialisée.

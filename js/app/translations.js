@@ -248,14 +248,14 @@ function translateDictionaries() {
         e.note = null;
         if (fr) { e.fr = fr; e.frKeys = fr.map(LexiconCore.normalizeFrench); }
     });
-    if (UI_LANG === 'en') [LexiconCore.ENTRIES, SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, CommonWords.ENTRIES, TalmudFallback.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]]
+    if (UI_LANG === 'en') [LexiconCore.ENTRIES, SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, MichnaLexicon.EXPRESSIONS, CommonWords.ENTRIES, TalmudFallback.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]]
         .forEach(list => list.forEach(e => { if (e.tr) e.tr = translationSoundEnglish(e.tr); }));
     put(LexiconCore.ENTRIES, words.lexicon || {}, e => e.id);
     put(GemaraCore.ENTRIES, words.gemara || {}, e => e.key);
     put(GemaraCore.ABBREVIATIONS, words.gemara || {}, a => 'a:' + a.key);
     // Siddour, Michna, mots courants et liste de secours du Talmud : `words.glosses[sens français]`, ou `[sens|mot]` quand le même mot français traduit deux mots différents.
     const glosses = words.glosses || {};
-    [SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, CommonWords.ENTRIES, TalmudFallback.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]].forEach(list => list.forEach(e => {
+    [SiddurLexicon.ENTRIES, MichnaLexicon.ENTRIES, MichnaLexicon.EXPRESSIONS, CommonWords.ENTRIES, TalmudFallback.ENTRIES, [CommonWords.HACHEM, CommonWords.ON]].forEach(list => list.forEach(e => {
         const key = e.fr.join(' / ');
         const texts = glosses[key + '|' + e.he] || glosses[key];
         e.note = null;

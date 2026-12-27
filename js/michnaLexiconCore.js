@@ -60,6 +60,30 @@
         return [];
     }
 
+    // Les choix de js/michnaLexiconData.js (CHOICES) : la fiche biblique à montrer pour une forme vocalisée, avec un ou deux préfixes collés ; [] sinon.
+    var chosen = null;
+    function biblicalChoice(word) {
+        if (!chosen) {
+            chosen = {};
+            String(Data.CHOICES || '').split('\n').forEach(function (line) {
+                var f = line.split('=');
+                if (f.length !== 2) return;
+                var he = vocKey(f[1].trim());
+                var same = Lexicon.ENTRIES.filter(function (e) { return vocKey(e.he) === he; });
+                var entry = same.filter(function (e) { return e.pos !== 'nom propre'; })[0] || same[0];
+                if (entry) f[0].trim().split(/\s+/).forEach(function (form) { chosen[vocKey(form)] = entry; });
+            });
+        }
+        var rest = vocKey(word).replace(/[^א-ת\u05B0-\u05BB]/g, '');
+        for (var n = 0; n < 3; n++) {
+            if (chosen[rest]) return [chosen[rest]];
+            var m = /^([א-ת])[\u05B0-\u05BB]*/.exec(rest);
+            if (!m || m[1] === 'ד' || PREFIX_LETTERS.indexOf(m[1]) < 0 || !Common.prefixOk(word, n + 1)) return [];   // ד : préfixe araméen (מְדַדִּין n'est pas דִּין)
+            rest = rest.slice(m[0].length);
+        }
+        return [];
+    }
+
     // Les voyelles d'un mot vocalisé (sans shva ni daguesh), les voyelles réduites comptant comme leur voyelle pleine. Sert à écarter un faux ami : קָרִינוּ (« nous avons lu »)
     // a le même squelette consonantique que קֶרֶן (« capital, corne »), mais pas la même voyelle de base.
     function vowels(word) {
@@ -297,6 +321,9 @@
         var key = norm(word);
         if (!key) return null;
         // Les mots courants reconnus par leurs voyelles (js/commonWordsData.js) d'abord : רַבִּי n'est pas « mon abondance », ni אַף « nez ».
+        // Les choix passent avant : עָלָה « il est monté » n'est pas עָלָהּ « sur elle » (le point dans le ה final, le mappiq, fait la différence).
+        var choice = /ה[\u0591-\u05BB]*\u05BC/.test(word) ? [] : biblicalChoice(word);
+        if (choice.length) return { word: word, key: key, direct: choice, moreDirect: 0, near: [] };
         var usual = Common.whole(word);
         if (usual.length) return { word: word, key: key, direct: usual, moreDirect: 0, near: [] };
         var voc = vocalOwn(word);
@@ -329,5 +356,5 @@
         return bib;
     }
 
-    return { lookup: lookup, expressionAt: expressionAt, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
+    return { lookup: lookup, expressionAt: expressionAt, EXPRESSIONS: PHRASES.map(function (p) { return p.entry; }).filter(function (e, i, all) { return all.indexOf(e) === i; }), choice: biblicalChoice, own: gemaraOwn, glossary: glossaryOwn, sameVowels: sameVowels, ENTRIES: ENTRIES, skeleton: skeleton };
 });
