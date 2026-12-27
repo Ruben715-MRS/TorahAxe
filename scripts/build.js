@@ -56,7 +56,7 @@ const itemsToCopy = [
 // Site web (Vercel publie www/, jamais la racine du dépôt) : ajouter les pages du site.
 if (!NATIVE) {
     itemsToCopy.push('privacy.html', 'support.html', 'privacy-en.html', 'support-en.html');
-    itemsToCopy.push('michkan.html');   // prototype du jeu en 3D « Bâtis le Michkan » : sur le site seulement, sans lien depuis l'application
+    itemsToCopy.push('michkan.html');   // l'ancienne adresse du jeu « Bâtis le Michkan » : elle mène à l'application
 }
 
 itemsToCopy.forEach(item => {

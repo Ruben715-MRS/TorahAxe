@@ -1,10 +1,9 @@
-/* « Bâtis le Michkan » (michkan.html, js/app/mishkan-game.js) : la scène 3D occupe tout l'écran, les panneaux se posent dessus. */
-@font-face { font-family: 'Inter'; font-weight: 400 700; font-display: swap; src: url('../assets/fonts/inter-latin.woff2') format('woff2'); }
+/* « Bâtis le Michkan » (js/app/mishkan-game.js, écran #screen-mishkangame) : la scène 3D occupe tout l'écran, les panneaux se posent dessus. */
 @font-face { font-family: 'Frank Ruhl Libre'; font-weight: 700; font-display: swap; src: url('../assets/fonts/torah/frank-ruhl-libre-700.woff2') format('woff2'); }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
-.mg { --ink: #fff7e6; --soft: #d9cfbb; --gold: #f2c14e; --panel: #131a2ee6; --line: #ffffff2b; position: fixed; inset: 0; color: var(--ink); font: 16px/1.4 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mg { --ink: #fff7e6; --soft: #d9cfbb; --gold: #f2c14e; --panel: #131a2ee6; --line: #ffffff2b; position: fixed; inset: 0; z-index: 60; background: #0b1020; color: var(--ink); font: 16px/1.4 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .mg * { box-sizing: border-box; }
 .mg p, .mg h1, .mg h2 { margin: 0; }
+.mg h1, .mg h2 { font-weight: 700; }
 .mg button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .mg button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .mg [hidden] { display: none !important; }
@@ -70,6 +69,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1020; ove
 .mg-turn svg { width: 84px; height: 84px; }
 .mg-veil { position: absolute; inset: 0; background: #0b1020; transition: opacity .8s; pointer-events: none; display: flex; align-items: center; justify-content: center; font-size: 18px; }
 .mg-veil.is-off { opacity: 0; }
+.mg-veil.is-end { flex-direction: column; gap: 16px; padding: 24px; text-align: center; pointer-events: auto; }
+.mg-verse .mg-gain { color: var(--gold); font-weight: 600; }
 
 @media (orientation: portrait) {
     .mg-info { grid-template-columns: minmax(0, 1fr); }

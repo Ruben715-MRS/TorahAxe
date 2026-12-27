@@ -162,6 +162,7 @@ const HOME_ICONS = {
 // Les dessins des cartes (Étude, Explorer), viewBox 0 0 120 70 : traits en currentColor ; « bg » prend la couleur de fond des cartes (clair comme sombre).
 // Constantes de ce fichier : aucun texte extérieur.
 const HOME_ART = {
+    mishkan: '<g fill="currentColor"><circle cx="60" cy="9" r="8" opacity=".22"/><circle cx="50" cy="13" r="7" opacity=".18"/><circle cx="71" cy="13" r="7" opacity=".18"/></g><path d="M22 28L30 19h60l8 9z" fill="#8a3030"/><path d="M26 28h68v34H26z" fill="#d9a441"/><path d="M34 32h52v30H34z" fill="#2f4aa0"/><path d="M34 38h52v3H34zM34 52h52v3H34z" fill="#b3262f"/><path d="M34 41h52v2H34zM34 55h52v2H34z" fill="#7a4a9a"/><path d="M33 28h3v34h-3zM45.500 28h3v34h-3zM58.500 28h3v34h-3zM71.500 28h3v34h-3zM84 28h3v34h-3z" fill="#f2c14e"/><path d="M6 62h108v3H6z" fill="currentColor" opacity=".35"/>',
     ark: '<path d="M14 40h92q-4 22-24 26H40q-22-4-26-26z" fill="currentColor"/><rect x="34" y="20" width="52" height="20" fill="currentColor" opacity=".7"/><path d="M27 22L60 3l33 19z" fill="currentColor" opacity=".5"/><rect x="51" y="24" width="18" height="16" rx="8" fill="#16213d"/><path d="M22 50h76M30 59h60" stroke="#16213d" stroke-width="2" opacity=".5"/><circle cx="60" cy="33" r="5" fill="#d4a62a"/>',
     snake: '<g fill="#4a63c8"><circle cx="14" cy="55" r="8"/><circle cx="31" cy="55" r="8"/><circle cx="48" cy="55" r="8"/><circle cx="48" cy="38" r="8"/><circle cx="48" cy="21" r="8"/><circle cx="65" cy="21" r="8"/></g><g font-family="HX Frank, Times New Roman, serif" font-weight="700" font-size="11" text-anchor="middle" fill="#fff"><text x="48" y="59">ג</text><text x="48" y="25">ב</text></g><circle cx="82" cy="21" r="9.5" fill="#d4a62a"/><circle cx="84" cy="18" r="1.8" fill="#16213d"/><circle cx="84" cy="25" r="1.8" fill="#16213d"/><circle cx="106" cy="21" r="10" fill="#fff" stroke="#d4a017" stroke-width="2"/><text x="106" y="26" font-family="HX Frank, Times New Roman, serif" font-weight="700" font-size="14" text-anchor="middle" fill="#16213d">א</text>',
     writing: '<rect x="22" y="3" width="76" height="64" rx="7" fill="currentColor" opacity=".12"/><text x="50" y="56" font-family="HX Frank, Times New Roman, serif" font-weight="700" font-size="62" text-anchor="middle" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 2.5">א</text><g transform="translate(66 50) rotate(38)"><path d="M0 0L4-9H-4Z" fill="currentColor"/><rect x="-4" y="-40" width="8" height="29" rx="3" fill="currentColor"/></g>',
@@ -2122,6 +2123,7 @@ window.onload = async () => {
     if (typeof updateStart === 'function') updateStart();     // « nouvelle mise à jour » (js/app/update.js)
     // Lien direct de partage/test : la boussole n'a pas besoin du profil de prière.
     if (window.location.hash === '#boussole') { openTool('kotel'); return; }
+    if (window.location.hash === '#michkan') { openMishkanGame('screen-main'); return; }   // l'ancienne page michkan.html
     // Premier lancement : la fiche d'accueil (profil et rite, js/app/first-profile.js).
     profileWelcomeMaybeShow();
 };

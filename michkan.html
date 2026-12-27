@@ -2,33 +2,9 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bâtis le Michkan — TorahAxe</title>
-    <meta name="description" content="Dresse le Michkan dans l’ordre de la Torah, puis visite-le en 3D.">
-    <!-- Prototype : page à part, sans lien depuis l'application ni référencement. Les règles : js/mishkanGameCore.js. -->
-    <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0b1020">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" href="apple_icon.jpg">
-    <link rel="stylesheet" href="css/mishkan-game.css">
+    <!-- Le jeu est maintenant dans l'application (onglet « Jouer ») : cette ancienne adresse y mène. -->
+    <meta http-equiv="refresh" content="0; url=index.html#michkan">
 </head>
-<body>
-    <main id="mishkan-game" class="mg"></main>
-    <script src="js/audio.js"></script>
-    <script src="js/mishkanCore.js"></script>
-    <script src="js/mishkanGameCore.js"></script>
-    <script src="js/gl3d.js"></script>
-    <script src="js/mishkanGameScene.js"></script>
-    <script src="js/app/mishkan-game.js"></script>
-    <script>
-        // Un fichier perdu en route (réseau du téléphone) : proposer de recharger plutôt que laisser un écran noir.
-        // (`typeof` ne suffit pas : si une pièce manque, MishkanGame est déclaré mais jamais rempli, et le lire lève une erreur.)
-        let ready = false;
-        try { ready = !!MishkanGame; } catch (e) { /* une pièce manque */ }
-        if (ready) MishkanGame.mount(document.getElementById('mishkan-game'));
-        else document.getElementById('mishkan-game').innerHTML = '<div style="margin:auto;padding:24px;text-align:center"><p style="margin:0 0 16px">Le jeu n’a pas fini de se charger.</p><button type="button" class="mg-btn" onclick="location.reload()">Recharger</button></div>';
-    </script>
-</body>
+<body><a href="index.html#michkan">Bâtis le Michkan</a></body>
 </html>

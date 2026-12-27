@@ -13,7 +13,7 @@
 
     var OVERLAYS = '.reader-sheet, .modal-overlay, .torah-picker, .talmud-lookup, .talmud-xwrap.is-full, .recit-fiche, .path-sheet, [role="dialog"], [role="menu"]';
     var CLOSERS = '.reader-sheet-done, .reader-sheet-backdrop, [class*="close"]';
-    var BACK = '.back-btn, .quit-btn, [onclick="recitBack()"], [onclick="friseEndHome()"]';
+    var BACK = '.back-btn, .quit-btn, .mg-quit, [onclick="recitBack()"], [onclick="friseEndHome()"]';
 
     function shown(el) {
         return !el.hidden && !el.classList.contains('hidden') && !el.classList.contains('is-leaving') &&

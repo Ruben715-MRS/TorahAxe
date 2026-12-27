@@ -17,6 +17,8 @@ if (UI_LANG !== LanguageCore.BASE) {
     });
     GemaraCore.ABBREVIATIONS.forEach(b => { b.sages = b.sages.map(sage); });
     translateGameData('catalog', [GamesCatalog.SECTIONS, GamesCatalog.GAMES], ['title', 'fr', 'desc', 'card', 'kw', 'q', 'chips', 'items']);
+    translateGameData('mishkanGame', [MishkanGameCore.STEPS, MishkanGameCore.END, MishkanGameCore.NOTES], ['name', 'hint', 'ask', 'where', 'text', 'label', 'holy', 'parokhet', 'inner', 'incense']);
+    MishkanGameCore.STEPS.concat(MishkanGameCore.END).forEach(s => { s.ref = translationCite(s.ref); });
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
     translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);

@@ -1,9 +1,9 @@
 // =========================================================================
-// === « BÂTIS LE MICHKAN » : LE JEU EN 3D (prototype, page michkan.html) ===
+// === « BÂTIS LE MICHKAN » : LE JEU EN 3D (onglet « Jouer ») ===
 // =========================================================================
 // Les étapes et les règles sont dans js/mishkanGameCore.js, les formes et la lumière dans js/mishkanGameScene.js, le rendu dans js/gl3d.js. Ici : les panneaux, la caméra, le
-// toucher, la boucle d'animation et la visite. Tout est monté dans un seul élément (`mount`) : le jeu pourra passer de sa page à un écran de l'application sans être réécrit.
-// Les textes restent ici et dans js/mishkanGameCore.js tant que c'est un prototype ; ils iront dans ui/fr.json quand le jeu entrera dans l'onglet « Jouer ».
+// toucher, la boucle d'animation et la visite. Tout est monté dans un seul élément à l'ouverture (`open`), et démonté en sortant (`close`) : la mémoire de la carte graphique est rendue.
+// Les textes : ui/fr.json (mishkangame) pour les boutons, js/mishkanGameCore.js pour les étapes ; en anglais, ui/en.js et ui/en-jeux.js (mishkanGame).
 const MishkanGame = (function () {
     'use strict';
     const C = MishkanGameCore, S = MishkanGameScene, V = Gl3d.V;
@@ -28,11 +28,12 @@ const MishkanGame = (function () {
     let stick = [0, 0];
     const keys = {};
 
+    const T = (key, vars) => t('mishkangame.' + key, vars);
     function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
     function button(cls, text, fn) { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
     function hebrew(text, tag) { const n = el(tag || 'span', 'mg-he', text); n.lang = 'he'; n.dir = 'rtl'; return n; }
     function sound(name, arg) { try { if (typeof window[name] === 'function') window[name](arg); } catch (e) { /* le jeu continue sans son */ } }
-    function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sans vibration */ } }
+    function buzz(ms) { if (typeof triggerHaptic === 'function') triggerHaptic(ms > 30 ? 'error' : 'light'); }   // suit le réglage des vibrations
     const built = id => (builtAt[id] === undefined ? -1 : clock - builtAt[id]);
 
     // --- Les panneaux ---------------------------------------------------------------------------------------------------------------------------------
@@ -46,16 +47,19 @@ const MishkanGame = (function () {
         C.STEPS.forEach(s => { builtAt[s.id] = clock - 99; });
         cloud = cloudGoal = 1; nightGoal = 0; shadowUntil = clock + 1;
         const box = el('div', 'mg-title');
-        box.append(hebrew('מִשְׁכָּן', 'p'), el('h1', '', 'Bâtis le Michkan'), el('p', '', 'Dresse-le pièce par pièce, dans l’ordre de la Torah. Ensuite, tu pourras t’y promener.'));
+        box.append(hebrew('מִשְׁכָּן', 'p'), el('h1', '', T('title')), el('p', '', T('subtitle')));
         const row = el('div', 'mg-row');
-        row.append(button('mg-btn', 'Commencer', start), button('mg-btn is-quiet', 'Visiter', () => { wide(); visit(); }));
+        row.append(button('mg-btn', T('start'), start), button('mg-btn is-quiet', T('visit'), () => { wide(); visit(); }));
         box.append(row);
-        layer(box);
+        const top = el('div', 'mg-top');
+        top.append(button('mg-icon mg-quit', T('quit'), () => leave()));
+        layer(top, box);
     }
 
     // Plein écran et paysage là où le téléphone l'accepte (Android) ; ailleurs, on invite à le tourner.
     function wide() {
         const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;   // l'application est déjà en plein écran
         if (!touch || !document.documentElement.requestFullscreen) return;
         document.documentElement.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
     }
@@ -73,11 +77,11 @@ const MishkanGame = (function () {
 
     function topBar(right) {
         const top = el('div', 'mg-top');
-        top.append(button('mg-icon', 'Quitter', showTitle));
+        top.append(button('mg-icon mg-quit', T('quit'), showTitle));
         if (game && mode === 'play') {
             const steps = el('div', 'mg-steps');
             steps.setAttribute('role', 'img');
-            steps.setAttribute('aria-label', 'Étape ' + Math.min(game.i + 1, C.STEPS.length) + ' sur ' + C.STEPS.length);
+            steps.setAttribute('aria-label', T('step_aria', { n: Math.min(game.i + 1, C.STEPS.length), total: C.STEPS.length }));
             C.STEPS.forEach((s, k) => { const r = game.results[k]; steps.append(el('i', r ? (r.right ? 'is-right' : 'is-late') : k === game.i ? 'is-now' : '')); });
             top.append(steps, el('b', '', (Math.min(game.i + 1, C.STEPS.length)) + ' / ' + C.STEPS.length));
         } else { const gap = el('span'); gap.style.flex = '1'; top.append(gap); }
@@ -88,7 +92,7 @@ const MishkanGame = (function () {
     function ask(note) {
         const s = C.current(game);
         const bottom = el('div', 'mg-bottom');
-        const question = el('p', 'mg-ask' + (note ? ' is-wrong' : ''), note || (game.i ? 'Et maintenant, qu’est-ce que Moché met en place ?' : 'Le sol est prêt. Par quoi commence-t-on ?'));
+        const question = el('p', 'mg-ask' + (note ? ' is-wrong' : ''), note || (game.i ? T('ask_next') : T('ask_first')));
         question.setAttribute('role', 'status');
         bottom.append(question);
         if (game.phase === 'choose') {
@@ -102,7 +106,7 @@ const MishkanGame = (function () {
 
     function pick(id) {
         const s = C.current(game), r = C.choose(game, id);
-        if (r === 'wrong') { sound('playWrongSound'); buzz(40); ask('Pas encore. ' + s.hint); }
+        if (r === 'wrong') { sound('playWrongSound'); buzz(40); ask(T('not_yet', { hint: s.hint })); }
         else if (r === 'place') { sound('playCardSlideSound'); view(S.VIEWS[id].place); ask(); spots(); }
         else if (r === 'built') put(id);
     }
@@ -131,11 +135,12 @@ const MishkanGame = (function () {
         const card = el('div', 'mg-info'), head = el('div', 'mg-info-head');
         head.append(el('h2', '', s.name), hebrew(s.he), el('small', '', s.ref));
         const end = game.i === C.STEPS.length - 1;
-        card.append(head, el('p', '', s.text), button('mg-btn', end ? 'Regarde…' : 'Continuer', () => { C.next(game); turn = [0, 0]; if (game.phase === 'done') finish(); else ask(); }));
+        card.append(head, el('p', '', s.text), button('mg-btn', end ? T('watch') : T('continue'), () => { C.next(game); turn = [0, 0]; if (game.phase === 'done') finish(); else ask(); }));
         const bottom = el('div', 'mg-bottom');
         bottom.append(card);
         layer(topBar(), bottom);
     }
+    let turnSkipped = false;   // « Continuer comme ça » : on ne redemande pas jusqu'à la fermeture de l'application
     const timers = new Set();
     function later(fn, ms) { const id = setTimeout(() => { timers.delete(id); if (mode === 'play') fn(); }, ms); timers.add(id); }
 
@@ -146,12 +151,14 @@ const MishkanGame = (function () {
         cloudGoal = 1;
         sound('playVictorySound');
         layer(topBar());
+        const gain = progressRecord('mishkangame', C.found(game) * 100, C.STEPS.length * 100);
         setTimeout(() => {
             if (mode !== 'end') return;
             const box = el('div', 'mg-verse'), row = el('div', 'mg-row');
             const n = C.found(game);
-            box.append(hebrew(C.END.he, 'p'), el('p', '', '« ' + C.END.text + ' » (' + C.END.ref + ')'), el('p', '', 'Tu as trouvé ' + n + (n > 1 ? ' étapes' : ' étape') + ' sur ' + C.STEPS.length + ' du premier coup.'));
-            row.append(button('mg-btn', 'Visiter', visit), nightButton('mg-btn is-quiet'), button('mg-btn is-quiet', 'Recommencer', start));
+            box.append(hebrew(C.END.he, 'p'), el('p', '', T('verse', { text: C.END.text, ref: C.END.ref })), el('p', '', T(n > 1 ? 'found_many' : 'found_one', { n: n, total: C.STEPS.length })));
+            if (gain) box.append(el('p', 'mg-gain', gain));
+            row.append(button('mg-btn', T('visit'), visit), nightButton('mg-btn is-quiet'), button('mg-btn is-quiet', T('replay'), start));
             box.append(row);
             const bottom = el('div', 'mg-bottom');
             bottom.append(box);
@@ -159,7 +166,7 @@ const MishkanGame = (function () {
         }, 3800);
     }
     function nightButton(cls) {
-        const label = () => (nightGoal ? 'Voir le jour' : 'Voir la nuit');
+        const label = () => (nightGoal ? T('day') : T('night'));
         const b = button(cls, label(), () => { nightGoal = nightGoal ? 0 : 1; shadowUntil = clock + 6; b.textContent = label(); });
         return b;
     }
@@ -179,13 +186,13 @@ const MishkanGame = (function () {
         pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); });
         pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
         ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { stick = [0, 0]; knob.style.transform = ''; }));
-        const up = button('mg-icon', 'Vue du ciel', () => { sky = !sky; up.textContent = sky ? 'Redescendre' : 'Vue du ciel'; pad.hidden = sky; ui.note.hidden = true; ui.noteKey = ''; });
+        const up = button('mg-icon', T('sky'), () => { sky = !sky; up.textContent = sky ? T('down') : T('sky'); pad.hidden = sky; ui.note.hidden = true; ui.noteKey = ''; });
         const bottom = el('div', 'mg-bottom');
         ui.note = el('div', 'mg-visit-note');
         ui.note.setAttribute('role', 'status');
         ui.noteKey = '';
         const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-        ui.hint = coarse ? 'Avance avec le rond, à gauche. Glisse le doigt sur l’écran pour regarder autour de toi.' : 'Avance avec les flèches ou le rond, à gauche. Glisse sur l’image pour regarder autour de toi.';
+        ui.hint = coarse ? T('hint_touch') : T('hint_keys');
         ui.note.textContent = ui.hint;
         bottom.append(ui.note);
         layer(topBar([up, nightButton('mg-icon')]), bottom);
@@ -201,10 +208,10 @@ const MishkanGame = (function () {
         ui.note.hidden = !key;
         if (!key) return;
         if (key === 'hint') { ui.note.textContent = ui.hint; return; }
-        const s = C.step(key), title = el('b', '', s ? s.name : inner.at ? 'Le Saint des saints' : 'Le Saint');
+        const s = C.step(key), title = el('b', '', s ? s.name : inner.at ? T('holiest') : T('holy'));
         title.append(hebrew(s ? s.he : inner.at ? 'קֹדֶשׁ הַקֳּדָשִׁים' : 'הַקֹּדֶשׁ'));
         ui.note.replaceChildren(title, document.createTextNode(C.NOTES[key] || s.text));
-        const act = { parokhet: ['Je suis Cohen Gadol et c’est le jour de Kippour', enterInner], inner: ['Poser l’encens', burn], incense: ['Sortir à reculons', leaveInner] }[key];
+        const act = { parokhet: [T('enter'), enterInner], inner: [T('incense'), burn], incense: [T('backward'), leaveInner] }[key];
         ui.note.classList.toggle('is-act', !!act);
         if (act) ui.note.append(button('mg-btn', act[0], act[1]));
     }
@@ -310,13 +317,14 @@ const MishkanGame = (function () {
     }
     function loop(now) {
         if (!running) return;
+        if (!root.getClientRects().length) { pause(); return; }   // un autre écran a pris la place (un rappel touché, par exemple)
         requestAnimationFrame(loop);
         const ms = last ? now - last : 16;
         last = now;
         if (engine.lost()) return;
         draw(ms);
     }
-    function resume() { if (running || !engine) return; running = true; last = 0; requestAnimationFrame(loop); }
+    function resume() { if (running || !engine || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
     function pause() { running = false; }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -331,7 +339,12 @@ const MishkanGame = (function () {
             else turn = [clamp(turn[0] + dx * 1.6, -0.75, 0.75), clamp(turn[1] + dy * 0.8, -0.35, 0.35)];
         });
         ['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, e => { if (e.pointerId === id) id = null; }));
-        window.addEventListener('keydown', e => { keys[e.code] = true; if (mode === 'visit' && /^Arrow/.test(e.code)) e.preventDefault(); });
+    }
+    // Une seule fois, quel que soit le nombre d'ouvertures.
+    function wire() {
+        document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+        new MutationObserver(resume).observe(root, { attributes: true, attributeFilter: ['class'] });   // de retour du verset ouvert à la fin : l'image repart
+        window.addEventListener('keydown', e => { if (!running) return; keys[e.code] = true; if (mode === 'visit' && /^Arrow/.test(e.code)) e.preventDefault(); });
         window.addEventListener('keyup', e => { keys[e.code] = false; });
         window.addEventListener('blur', () => Object.keys(keys).forEach(k => { keys[k] = false; }));
     }
@@ -341,40 +354,70 @@ const MishkanGame = (function () {
         svg.setAttribute('viewBox', '0 0 48 48'); svg.setAttribute('aria-hidden', 'true');
         [['rect', { x: 5, y: 15, width: 38, height: 20, rx: 4, fill: 'none', stroke: '#f2c14e', 'stroke-width': 2.5 }], ['path', { d: 'M16 9a14 14 0 0 1 16 0M32 9l.6-4.6M32 9l-4.6.4', fill: 'none', stroke: '#fff7e6', 'stroke-width': 2.2, 'stroke-linecap': 'round' }]]
             .forEach(q => { const n = document.createElementNS(ns, q[0]); Object.keys(q[1]).forEach(k => n.setAttribute(k, q[1][k])); svg.append(n); });
-        let skipped = false;
-        const update = () => { box.hidden = skipped || !query.matches; };
-        box.append(svg, el('p', '', 'Tourne ton téléphone : le Michkan est bien plus beau en grand.'), button('mg-btn is-quiet', 'Continuer comme ça', () => { skipped = true; update(); }));
+        const update = () => { box.hidden = turnSkipped || !query.matches; };
+        box.append(svg, el('p', '', T('turn')), button('mg-btn is-quiet', T('anyway'), () => { turnSkipped = true; update(); }));
         query.addEventListener('change', update);
         update();
         return box;
     }
 
-    function mount(node) {
+    let leave = () => {}, onLeft = null, wired = false;
+    function open(node, onLeave) {
+        close();
         root = node;
+        onLeft = onLeave;
+        leave = () => { close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas');
         canvas.setAttribute('aria-hidden', 'true');
-        ui.layer = el('div', 'mg-safe');
-        ui.veil = el('div', 'mg-veil', 'Le désert se prépare…');
-        root.append(canvas, ui.layer, turnHint(), ui.veil);
-        // Un instant pour afficher la phrase d'attente avant le calcul des formes.
-        requestAnimationFrame(() => setTimeout(build, 30));
+        ui = { layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')) };
+        root.replaceChildren(canvas, ui.layer, turnHint(), ui.veil);
+        if (!wired) { wired = true; wire(); }
+        // Un instant pour afficher la phrase d'attente avant le calcul des formes ; on a pu quitter entre-temps.
+        const mine = canvas;
+        requestAnimationFrame(() => setTimeout(() => { if (canvas === mine) build(); }, 30));
+    }
+    // En sortant, on rend la mémoire de la carte graphique : elle sert au reste de l'application.
+    function close() {
+        if (!root) return;
+        pause();
+        clearSpots();
+        timers.forEach(clearTimeout);
+        timers.clear();
+        mode = 'title';
+        game = null;
+        Object.keys(keys).forEach(k => { keys[k] = false; });
+        const old = canvas, gl = engine && old.getContext('webgl2'), lose = gl && gl.getExtension('WEBGL_lose_context');
+        engine = canvas = null;
+        meshes = {};
+        land = camp = panMesh = null;
+        if (lose) lose.loseContext();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        root.replaceChildren();
+        root = null;
     }
     function build() {
         try { engine = Gl3d.create(canvas, S.shaders); } catch (e) { console.error(e); engine = null; }
-        if (!engine) { ui.veil.textContent = 'Ce téléphone ne peut pas afficher le jeu en 3D.'; return; }
+        if (!engine) { ui.veil.replaceChildren(el('p', '', T('unsupported')), button('mg-btn mg-quit', T('quit'), () => leave())); ui.veil.classList.add('is-end'); return; }
         land = engine.upload(S.land());
         camp = engine.upload(S.camp());
         Object.keys(S.PARTS).forEach(id => { meshes[id] = S.PARTS[id].make.map(m => ({ mesh: engine.upload(m[0]()), mode: m[1], fade: !!m[2] })); });
         panMesh = engine.upload(S.pan());
         look();
-        canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.veil.classList.remove('is-off'); ui.veil.textContent = 'Le jeu redémarre…'; });
-        canvas.addEventListener('webglcontextrestored', () => location.reload());
-        document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+        const mine = canvas;
+        canvas.addEventListener('webglcontextlost', e => { if (canvas !== mine) return; e.preventDefault(); ui.veil.classList.remove('is-off'); ui.veil.textContent = T('restarting'); });
+        canvas.addEventListener('webglcontextrestored', () => { if (canvas === mine) open(root, onLeft); });
         showTitle();
         resume();
-        setTimeout(() => ui.veil.classList.add('is-off'), 200);
+        const veil = ui.veil;
+        setTimeout(() => veil.classList.add('is-off'), 200);
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
-    return { mount, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { sky = v; }, pause, resume }) } };
+    return { open, close, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { sky = v; }, pause, resume }) } };
 })();
+
+// Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).
+function openMishkanGame(fromScreen) {
+    showScreen('screen-mishkangame', 'forward');
+    MishkanGame.open(document.getElementById('screen-mishkangame'), () => gamesBackTo(fromScreen || 'screen-main'));
+}

@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — « BÂTIS LE MICHKAN » : LES ÉTAPES, LES PLACES ET LES RÈGLES (pur, sans DOM, testé) ===
 // =========================================================================
-// Prototype de jeu en 3D (page michkan.html, pas encore dans l'onglet « Jouer »). L'enfant dresse le Michkan dans l'ordre où Moché le fait (Exode 40:17-33) : il choisit ce qui
+// Jeu en 3D (onglet « Jouer »). L'enfant dresse le Michkan dans l'ordre où Moché le fait (Exode 40:17-33) : il choisit ce qui
 // vient ensuite, puis, pour les ustensiles, l'endroit où il va. À la fin, la nuée couvre la Tente (40:34) et l'on visite.
 //
 // Repère, en coudées : x vers l'est, z vers le sud, y vers le haut ; l'origine est l'angle nord-ouest de la cour (comme PLAN de js/mishkanCore.js). Les places suivent Rachi :
