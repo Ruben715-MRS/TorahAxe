@@ -54,3 +54,39 @@ test('à tout moment du geste, le même nombre de points et aucun nombre perdu',
         points.forEach(q => q.p.concat(q.n, q.w).forEach(v => assert.ok(Number.isFinite(v))));
     });
 });
+
+// --- Le majeur et la main : la suite du même chemin ---
+const whole = C.hand(line), M = whole.marks, after = whole.path.slice(M.last + 1);
+
+test('le majeur : trois tours complets, un sur la phalange du milieu puis deux sur celle de la main', () => {
+    const tops = [1, 2, 3].map(n => whole.path[M['top' + n]].q), base = 9.5, middle = base + 4.8;      // la phalange du milieu commence à 4,8 cm de la base du doigt
+    assert.equal(C.FINGER_TURNS, 3);
+    assert.ok(tops[0][2] > middle - 0.4 && tops[0][2] < middle + 3, 'premier tour : ' + tops[0][2].toFixed(2));
+    tops.slice(1).forEach(q => assert.ok(q[2] > base && q[2] < middle - 0.4, 'phalange près de la main : ' + q[2].toFixed(2)));
+    assert.ok(tops[1][2] - tops[2][2] > C.WIDTH, 'les deux tours du bas se recouvrent');
+    // Du dos du doigt au dos du doigt, la lanière passe trois fois du côté de la paume, toujours dans le même sens.
+    let palmSide = 0;
+    for (let k = M.finger + 1; k <= M.out; k++) if (whole.path[k].n && dot(whole.path[k].n, C.HAND.n) > 0.5 && dot(whole.path[k - 1].n, C.HAND.n) <= 0.5) palmSide++;
+    assert.equal(palmSide, 3);
+    [1, 2, 3].forEach(n => assert.ok(dot(whole.path[M['top' + n]].t, C.HAND.x) < -0.5, 'le tour ' + n + ' part dans l\'autre sens'));
+});
+test('la main : les gestes se suivent, et les sept tours du bras ne bougent pas', () => {
+    const order = ['last', 'finger', 'top1', 'top2', 'top3', 'out', 'palm', 'end'].map(name => M[name]);
+    order.forEach((v, k) => assert.ok(Number.isInteger(v) && (!k || v > order[k - 1]), 'repère ' + k));
+    assert.deepEqual(whole.path.slice(0, M.last), line.slice(0, M.last));
+    C.STEPS.filter(s => s.marks).forEach(s => s.marks.forEach(name => assert.ok(name in M, name)));
+});
+test('la main : la lanière ne coupe ni la peau ni les doigts voisins, ne flotte pas et ne se retourne pas', () => {
+    after.forEach((q, k) => {
+        const gap = C.hold(q.q);
+        assert.ok(gap > 0 && gap < 0.6, 'écart de ' + gap.toFixed(2) + ' au point ' + k);
+        assert.ok(C.fingerGap(q.q) > C.THICK / 2, 'dans un doigt voisin au point ' + k);
+        if (k) assert.ok(dot(q.n, after[k - 1].n) > 0.7 && dot(q.w, after[k - 1].w) > 0.7, 'torsion au point ' + k);
+    });
+});
+test('la peau de la main est entière : aucun doigt n\'est coupé par le bord du maillage', () => {
+    const skin = C.handSkin(), used = new Map();
+    skin.quads.forEach(f => f.forEach((a, k) => { const b = f[(k + 1) % 4], id = Math.min(a, b) + '-' + Math.max(a, b); used.set(id, (used.get(id) || 0) + 1); }));
+    // Les seuls bords libres sont au poignet, caché dans le bras.
+    used.forEach((n, id) => { if (n === 1) assert.ok(C.toHand(skin.points[+id.split('-')[0]])[2] < 0, 'un trou dans la main'); });
+});

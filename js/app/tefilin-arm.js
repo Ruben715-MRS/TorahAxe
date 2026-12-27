@@ -16,10 +16,15 @@ const TefilinArm = (function () {
         elbow: { secs: 6.5, s: 15, w: 20, h: 25, yaw: 0.1, pitch: 0.95 },
         wrap: { secs: TURN * C.TURNS, s: 28, w: 20, h: 31, yaw: 0, pitch: 1.0 },
         palm: { secs: 5.5, s: 45, w: 19, h: 24, yaw: 0, pitch: 1.05 },
+        undo: { secs: 4.5, s: 45, w: 19, h: 24, yaw: 0, pitch: 1.05 },
+        up: { secs: 4.5, s: 48, w: 17, h: 24, yaw: 0.1, pitch: 0.12, back: true },
+        finger: { secs: 9, s: 54, w: 13, h: 15, yaw: 0.1, pitch: 0.95 },
+        back: { secs: 3.6, s: 51, w: 15, h: 18, yaw: 0.1, pitch: 0.12, back: true },
+        close: { secs: 6.5, s: 49, w: 16, h: 21, yaw: 0, pitch: 1.05 },
         done: { secs: 4, s: 30, w: 21, h: 56, yaw: 0, pitch: 1.0, once: true }
     };
 
-    let root, canvas, engine, ui = {}, parts = null, path = null, makeStrap, makeBox, arrows = {};
+    let root, canvas, engine, ui = {}, parts = null, path = null, whole = null, makeStrap, makeBox, arrows = {};
     let step = 0, time = 0, playing = true, shown = '', clock = 0, last = 0, running = false, dirty = 2;
     let cam = null, turn = [0, 0], zoom = 1, lock = null, awake = false, leave = () => {}, wired = false, labels = [];
     const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -30,14 +35,21 @@ const TefilinArm = (function () {
     // --- La lanière et le boîtier au moment k de l'étape -------------------------------------------------------------------------------------------------------------
     function moment(k) {
         const s = STEPS[step], hang = C.indexOf(C.HANG);
-        const loose = (off, slack, free, drop) => { const lead = C.lay(C.KNOT, C.HANG + C.STEP * 2, off, slack); return { off, points: C.strap(lead, hang, free, drop, C.POINTS) }; };
+        const loose = (off, slack, free, drop) => { const lead = C.lay(C.KNOT, C.HANG + C.STEP * 2, off, slack); return { off, points: C.strap(lead, hang, free, drop, whole.path.length) }; };
         if (s.id === 'place') { const e = ease(k); return { live: '', make: () => loose(SLIDE * (1 - e), SLACK, 15, 0.002) }; }
         if (s.id === 'bless') return { live: '', make: () => loose(0, SLACK, 15, 0.002) };
         if (s.id === 'tighten') { const e = ease(k); return { live: '', make: () => loose(0, SLACK * (1 - e), 15 + 5 * e, 0.002 * (1 - e)) }; }
-        const a = s.from + (s.to - s.from) * (s.id === 'elbow' ? ease(k) : k), end = s.id === 'done' ? 1 : s.id === 'palm' ? C.smooth(0.8, 1, k) : 0;
+        if (s.marks) {
+            const M = whole.marks, i = M[s.marks[0]] + (M[s.marks[1]] - M[s.marks[0]]) * k, end = s.id === 'done' ? 1 : s.id === 'close' ? C.smooth(0.7, 1, k) : 0;
+            // Un tour du majeur finit quand la lanière revient au dos du doigt ; il est numéroté dès qu'elle passe du côté de la paume.
+            const done = [1, 2, 3].filter(n => i >= M['top' + n]).length, count = s.id === 'finger' && k > 0 ? 1 + [2, 3].filter(n => i > (M['top' + (n - 1)] + M['top' + n]) / 2).length : 0;
+            const live = count ? tx('Tour {a} sur {n}').replace('{a}', count).replace('{n}', C.FINGER_TURNS) : '';
+            return { live, turns: s.id === 'done' ? C.TURNS : 0, finger: s.id === 'done' ? 0 : done, make: () => ({ off: 0, points: C.strap(whole.path, Math.min(whole.path.length - 1.001, i), 13 * (1 - end), 0.004, whole.path.length) }) };
+        }
+        const a = s.from + (s.to - s.from) * (s.id === 'elbow' ? ease(k) : k), end = s.id === 'palm' ? C.smooth(0.8, 1, k) : s.id === 'undo' ? 1 - C.smooth(0, 0.2, k) : 0;
         const count = s.id === 'wrap' && k > 0 ? Math.min(C.TURNS, Math.floor((a - C.COUNT) / 360 + 1e-6) + 1) : 0;
         const live = count ? tx('Tour {a} sur {n}').replace('{a}', count).replace('{n}', C.TURNS) : s.id === 'elbow' && k > 0 ? tx('Ne compte pas') : '';
-        return { live, turns: s.id === 'wrap' ? (a - C.COUNT) / 360 : s.id === 'done' || s.id === 'palm' ? C.TURNS : 0, make: () => ({ off: 0, points: C.strap(path, Math.min(path.length - 1.001, C.indexOf(a)), 16 * (1 - end), 0.004, C.POINTS) }) };
+        return { live, turns: s.id === 'wrap' ? (a - C.COUNT) / 360 : s.id === 'undo' || s.id === 'palm' ? C.TURNS : 0, make: () => ({ off: 0, points: C.strap(path, Math.min(path.length - 1.001, C.indexOf(a)), 16 * (1 - end), 0.004, whole.path.length) }) };
     }
 
     function go(n) {
@@ -67,14 +79,17 @@ const TefilinArm = (function () {
         const panel = ui.panel.getBoundingClientRect(), topPx = ui.top.getBoundingClientRect().bottom - frame.top;
         const lowPx = panel.left >= canvas.getBoundingClientRect().right - 1 ? 0 : frame.bottom - panel.top;      // à côté de l'image (téléphone couché), le panneau ne cache rien
         const free = Math.max(0.3, (H - topPx - lowPx) / H), tan = Math.tan(FOV / 2), mid = C.frame(p.s).at;
-        const goal = { at: mid, dist: Math.max(p.h / 2 / (tan * free), p.w / 2 / (tan * W / H)), yaw: p.yaw, pitch: p.pitch, shift: (lowPx - topPx) / H };
+        const goal = { at: mid, dist: Math.max(p.h / 2 / (tan * free), p.w / 2 / (tan * W / H)), yaw: p.yaw, pitch: p.pitch, back: p.back ? 1 : 0, shift: (lowPx - topPx) / H };
         if (!cam) cam = Object.assign({}, goal);
         const k = calm() ? 1 : 1 - Math.exp(-dt * 3.2);
         if (V.len(V.sub(cam.at, goal.at)) > 1e-3) dirty = Math.max(dirty, 1);
         cam.at = V.mix(cam.at, goal.at, k);
-        ['dist', 'yaw', 'pitch', 'shift'].forEach(n => { if (Math.abs(goal[n] - cam[n]) > 1e-4) dirty = Math.max(dirty, 1); cam[n] += (goal[n] - cam[n]) * k; });
+        ['dist', 'yaw', 'pitch', 'back', 'shift'].forEach(n => { if (Math.abs(goal[n] - cam[n]) > 1e-4) dirty = Math.max(dirty, 1); cam[n] += (goal[n] - cam[n]) * k; });
         const yaw = cam.yaw + turn[0], pitch = clamp(cam.pitch + turn[1], -1.2, 1.5), d = cam.dist / zoom;
-        return { eye: V.add(cam.at, [Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d]), target: cam.at, fov: FOV, near: 1, shift: cam.shift };
+        // Le repère de la vue : celui du monde, ou celui du dos de la main, les doigts vers le haut.
+        const up = V.norm(V.mix([0, 1, 0], C.HAND.t, cam.back)), out = V.mix([0, 0, 1], V.mul(C.HAND.n, -1), cam.back), front = V.norm(V.sub(out, V.mul(up, V.dot(out, up)))), side = V.cross(up, front);
+        const dir = V.add(V.add(V.mul(side, Math.sin(yaw) * Math.cos(pitch)), V.mul(up, Math.sin(pitch))), V.mul(front, Math.cos(yaw) * Math.cos(pitch)));
+        return { eye: V.add(cam.at, V.mul(dir, d)), target: cam.at, up, side, front, fov: FOV, near: 1, shift: cam.shift };
     }
     function put(name, mesh) { if (parts[name]) engine.refresh(parts[name], mesh.v); else parts[name] = engine.upload(mesh); }
     function draw(ms) {
@@ -90,7 +105,7 @@ const TefilinArm = (function () {
             const now = moment(k), made = now.make();
             put('strap', makeStrap(made.points));
             put('box', makeBox(made.off, made.points[0].t ? made.points[0] : Object.assign({ t: V.norm(V.sub(made.points[1].p, made.points[0].p)) }, made.points[0])));
-            labels.forEach(q => { q.on = q.turn ? now.turns >= q.turn - 0.6 : STEPS[step].id === 'place'; });
+            labels.forEach(q => { q.on = q.finger ? now.finger >= q.finger : q.turn ? now.turns >= q.turn - 0.6 : STEPS[step].id === 'place'; });
             if (ui.live.textContent !== now.live) { ui.live.textContent = now.live; ui.live.hidden = !now.live; }
             if (!ui.dragging) ui.range.value = String(Math.round(k * 1000));
         }
@@ -101,10 +116,12 @@ const TefilinArm = (function () {
         if (dirty <= 0) return;       // rien n'a bougé : on garde l'image, le téléphone se repose
         dirty--;
         // Quand le geste recommence, un bref fondu évite le saut.
-        const cut = p.secs && !p.once ? Math.min(clamp(time / 0.25, 0, 1), clamp((WAIT + p.secs + HOLD - time) / 0.25, 0, 1)) : 1, L = S.light;
+        const cut = p.secs && !p.once ? Math.min(clamp(time / 0.25, 0, 1), clamp((WAIT + p.secs + HOLD - time) / 0.25, 0, 1)) : 1, L = S.light, c = camera;
+        // Quand on regarde le dos de la main, la lumière suit.
+        const sun = V.norm(V.mix(L.sun, V.add(V.add(V.mul(c.side, -0.5), V.mul(c.up, 0.55)), V.mul(c.front, 0.8)), cam.back));
         const vp = engine.frame({
-            ms, camera, parts: list, puffs: [], shadows: true, light: { dir: L.sun, center: camera.target, size: Math.max(16, p.h * 0.62), reach: 60 },
-            uniforms: { uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock },
+            ms, camera, parts: list, puffs: [], shadows: true, light: { dir: sun, center: camera.target, size: Math.max(16, p.h * 0.62), reach: 60 },
+            uniforms: { uSun: sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock },
             post: { cut: 3, uniforms: { uExposure: 0.62 * (playing ? 0.35 + 0.65 * cut : 1), uBloom: 0.02, uFlash: 0 } }
         });
         const W = canvas.clientWidth, H = canvas.clientHeight;
@@ -206,12 +223,14 @@ const TefilinArm = (function () {
         const near = a => path[Math.round(C.indexOf(a))];
         labels = [{ at: C.place(13, 0, C.radius(13, 0) + 2.6), text: tx('Côté du corps') }];
         for (let k = 1; k <= C.TURNS; k++) { const q = near(C.COUNT + 360 * (k - 1) + 88); labels.push({ turn: k, at: V.add(q.p, V.mul(q.n, 0.1)), n: q.n, text: String(k) }); }
-        ui.marks.replaceChildren(...labels.map(q => { q.node = el('span', q.turn ? 'ta-turn' : 'ta-side', q.text); q.node.hidden = true; return q.node; }));
+        for (let n = 1; n <= C.FINGER_TURNS; n++) { const q = whole.path[whole.marks['top' + n]]; labels.push({ finger: n, at: V.add(q.p, V.mul(q.n, 0.1)), n: q.n, text: String(n) }); }
+        ui.marks.replaceChildren(...labels.map(q => { q.node = el('span', q.turn || q.finger ? 'ta-turn' : 'ta-side', q.text); q.node.hidden = true; return q.node; }));
     }
     function build() {
         try { engine = Gl3d.create(canvas, S.shaders); } catch (e) { console.error(e); engine = null; }
         if (!engine) { ui.veil.replaceChildren(el('p', '', tx('Cet appareil ne peut pas afficher la 3D.')), button('mg-btn mg-quit', tx('Quitter'), () => leave())); return; }
         path = path || C.lay(C.KNOT, C.STOP);
+        whole = whole || C.hand(path);
         parts = { skin: engine.upload(S.skin()), sleeve: engine.upload(S.sleeve()), strap: null, box: null };
         makeStrap = S.ribbon(); makeBox = S.box();
         // Une flèche au-dessus de la lanière à venir, de l'angle a à l'angle b.
@@ -222,6 +241,12 @@ const TefilinArm = (function () {
             place: [{ mesh: engine.upload(S.arrow(up)), to: 0.9 }], tighten: [{ mesh: engine.upload(S.arrow(down)), to: 0.9 }],
             elbow: [{ mesh: over(C.COUNT - 330, C.COUNT - 200), to: 0.8 }], wrap: [{ mesh: over(C.COUNT + 25, C.COUNT + 155), to: 0.08 }], palm: [{ mesh: over(C.LAST + 50, C.LAST + 165), to: 0.3 }]
         };
+        // Dans la main, la flèche suit la lanière entre deux moments du geste.
+        STEPS.filter(q => q.arrow).forEach(q => {
+            const a = whole.marks[q.marks[0]], b = whole.marks[q.marks[1]], line = [];
+            for (let k = 0; k <= 9; k++) { const w = whole.path[Math.round(a + (b - a) * (q.arrow[0] + (q.arrow[1] - q.arrow[0]) * k / 9))]; line.push(V.add(w.p, V.mul(w.n, 0.7))); }
+            arrows[q.id] = [{ mesh: engine.upload(S.arrow(line)), to: q.arrow[1] }];
+        });
         cam = null; shown = ''; clock = 0;
         look();
         const mine = canvas;

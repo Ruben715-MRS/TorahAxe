@@ -30,7 +30,7 @@ function widgetTexts() {
 // Les textes des écrans de pratique : ceux de leurs données (js/*Data.js, js/*Core.js) et ceux écrits dans l'écran (js/app/). Pas les aliments, traduits par numéro.
 const PRACTICE = { benedictions: 'benedictionsData.js', tefilin: 'tefilinCore.js', 'tefilin-arm': 'tefilinArmCore.js', mezouza: 'mezouzaCore.js', tsitsit: 'tsitsitCore.js', records: 'recordsCore.js', deuil: 'deuilCore.js', tahara: 'taharaData.js', tsedaka: 'tsedakaCore.js' };
 function practice() {
-    const set = new Set(), skip = /^(id|b|art|url|ids|panel|book|bless|rule|tanakh|talmud|he|symbol|zmanim|passages|calculator|status|tl|n)$/;
+    const set = new Set(), skip = /^(id|b|art|url|ids|panel|book|bless|rule|tanakh|talmud|he|symbol|zmanim|passages|calculator|status|tl|n|marks)$/;
     const collect = (v, key) => {
         if (typeof v === 'string') { if (/[a-zà-ÿœ]{2}/i.test(v)) set.add(v); }
         else if (Array.isArray(v)) v.forEach(x => collect(x, key));

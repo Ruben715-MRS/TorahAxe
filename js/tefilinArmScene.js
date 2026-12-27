@@ -5,9 +5,9 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, V = G.V, C = root.TefilinArmCore, B = root.TsitsitKnotScene.shaders;
-    const MAT = { skin: 1, strap: 2, arrow: 3, box: 4, cloth: 5 };
+    const MAT = { skin: 1, strap: 2, arrow: 3, box: 4, cloth: 5, nail: 6 };
     const lin = hex => [1, 3, 5].map(k => Math.pow(parseInt(hex.slice(k, k + 2), 16) / 255, 2.2));
-    const SKIN = lin('#dba585'), BLACK = [0.014, 0.014, 0.016], CASE = [0.026, 0.026, 0.029], LEATHER = lin('#a98a68'), CLOTH = lin('#e9edf2');
+    const SKIN = lin('#dba585'), BLACK = [0.014, 0.014, 0.016], CASE = [0.026, 0.026, 0.029], LEATHER = lin('#a98a68'), CLOTH = lin('#e9edf2'), NAIL = lin('#e9bba6');
 
     const sceneVs = `
 in vec3 aPos;in vec3 aNor;in vec3 aCol;in float aMat;in vec2 aAnim;in vec2 aUv;
@@ -42,9 +42,13 @@ void main(){
    c+=.6*fold(d-(6.7-.28*(x+3.2)),.1)*smoothstep(-3.6,-3.2,x)*smoothstep(2.4,1.4,x);
    c+=.65*fold(d-(8.5-.07*(x+.2)*(x+.2)-.12*x),.1)*smoothstep(-2.,-1.3,x);
   }
+  // Les plis des doigts : deux traits du côté de la paume, de fines rides sur le dos.
+  float side=dot(normalize(vNor),HANDN),line=0.,wrinkle=0.;
+  if(d>6.)for(int k=0;k<JOINTS;k++){vec3 q=P-JP[k];float l=dot(q,JD[k]),near=smoothstep(1.35,1.05,length(q-l*JD[k]));line+=near*(fold(l+.07,.05)+.7*fold(l-.12,.045));wrinkle+=near*exp(-l*l*3.5)*(.5+.5*cos(l*21.));}
+  c+=.8*line*smoothstep(.0,.5,side)/max(up,.25);c+=.3*wrinkle*smoothstep(-.1,-.6,side)/max(up,.25);
   base*=.93+.14*fbm(P*.9)+.05*(noise(P*9.)-.5);
   base=mix(base,base*vec3(1.05,.84,.8),.55*smoothstep(WRIST-2.,WRIST+4.,s)*smoothstep(.45,.75,noise(P*.55)));
-  base*=1.-.42*c*up*vec3(.75,1.,1.05);
+  up=max(up,d>6.?.25:0.);base*=1.-.42*c*up*vec3(.75,1.,1.05);
   N=bump(N,P,-.05*c*up+.006*noise(P*11.));gloss=.13;shine=22.;
  }else if(vMat==2){
   float n=noise(P*17.);base*=.85+.3*n;N=bump(N,P,.004*n);gloss=vCol.r>.1?.08:.75;shine=36.;
@@ -53,6 +57,9 @@ void main(){
   // La couture de la base.
   if(vUv.x>0.){float st=fold(vUv.x-.28,.035)*smoothstep(.1,.2,abs(fract(vUv.y*2.4)-.5));base+=.05*st;N=bump(N,P,-.05*st);}
   gloss=.8;shine=44.;
+ }else if(vMat==6){
+  // L'ongle : la lunule claire à la racine, le bord blanc au bout.
+  base=mix(base,vec3(.86,.74,.66),.55*smoothstep(.12,.0,length(vec2(vUv.x*.8,vUv.y+1.05))-.42));base=mix(base,vec3(.87,.8,.72),smoothstep(.72,.8,vUv.y+.12*vUv.x*vUv.x));gloss=.5;shine=50.;soft=.6;
  }else if(vMat==5){
   vec2 w=vUv*vec2(9.,46.);base*=.95+.05*sin(w.x*6.2832)*sin(w.y*6.2832)*smoothstep(.05,.02,length(fwidth(P)));base*=1.-.25*fold(vUv.y-.93,.012);gloss=.03;
  }
@@ -71,12 +78,16 @@ void main(){
 }`;
     // Un fond uni et calme, plus clair autour du bras.
     const skyFs = 'in vec2 vUv;out vec4 o;void main(){vec2 q=vUv-vec2(.5,.6);o=vec4(mix(vec3(.27,.33,.4),vec3(.1,.13,.18),smoothstep(.1,.85,length(q))),1.);}';
-    const shaders = Object.assign({}, B, { common: B.common + 'const float ELBOW=' + C.ELBOW.toFixed(1) + ',WRIST=' + C.WRIST.toFixed(1) + ';\n', sceneVs, sceneFs, skyFs });
+    // Les jointures des doigts, écrites dans le programme.
+    const vec = q => 'vec3(' + q.map(x => x.toFixed(4)).join(',') + ')', list = C.joints(), many = 'vec3[JOINTS](';
+    const hand = 'const int JOINTS=' + list.length + ';const vec3 HANDN=' + vec(C.HAND.n) + ';const vec3 JP[JOINTS]=' + many + list.map(q => vec(q[0])).join(',') + ');const vec3 JD[JOINTS]=' + many + list.map(q => vec(q[1])).join(',') + ');\n';
+    const shaders = Object.assign({}, B, { common: B.common + 'const float ELBOW=' + C.ELBOW.toFixed(1) + ',WRIST=' + C.WRIST.toFixed(1) + ';\n' + hand, sceneVs, sceneFs, skyFs });
     const light = { sun: V.norm([-0.55, 1, 0.12]), sunC: [2.3, 2.2, 2.05], zen: [0.62, 0.68, 0.78], hor: [0.62, 0.64, 0.68], gnd: [0.34, 0.27, 0.24] };
 
     function skin() {
         const m = new G.Mesh().style(SKIN, MAT.skin);
-        [C.armSkin(), C.handSkin()].forEach(q => {
+        [C.armSkin(), C.handSkin(), C.nails()].forEach((q, part) => {
+            if (part === 2) m.style(NAIL, MAT.nail);
             const first = m.n;
             q.points.forEach((p, k) => m.vertex(p, q.normals[k], q.uv[k][0], q.uv[k][1]));
             q.quads.forEach(f => m.quad(first + f[0], first + f[1], first + f[2], first + f[3]));

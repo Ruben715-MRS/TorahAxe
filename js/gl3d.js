@@ -276,7 +276,7 @@
             if (quality.fast > 600 && quality.scale < 1 && quality.retries > 0) { quality.scale = Math.min(1, quality.scale / 0.85); quality.fast = 0; quality.retries--; }
         }
 
-        // Dessine une image. `f` : { ms, camera: { eye, target, fov }, parts: [{ mesh, t, mode, fade, far, place, gait }], uniforms, light: { dir, center, size, reach }, puffs: [[…10 nombres]], shadows, post }.
+        // Dessine une image. `f` : { ms, camera: { eye, target, fov, up }, parts: [{ mesh, t, mode, fade, far, place, gait }], uniforms, light: { dir, center, size, reach }, puffs: [[…10 nombres]], shadows, post }.
         function frame(f) {
             adapt(f.ms);
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -286,12 +286,12 @@
             const cap = Math.min(1, Math.sqrt(2.0e6 / (cw * ch))) * quality.scale;
             targets(Math.max(2, Math.round(cw * cap / 2) * 2), Math.max(2, Math.round(ch * cap / 2) * 2));
             const aspect = T.w / T.h;
-            const proj = perspective(f.camera.fov, aspect, f.camera.near || 0.25, 5200), view = lookAt(f.camera.eye, f.camera.target);
+            const proj = perspective(f.camera.fov, aspect, f.camera.near || 0.25, 5200), view = lookAt(f.camera.eye, f.camera.target, f.camera.up);
             proj[9] = -(f.camera.shift || 0);        // décale l'image vers le haut, pour laisser la place aux panneaux du bas
             const vp = multiply(proj, view);
             const L = f.light, reach = L.reach || 200, eye = V.add(L.center, V.mul(L.dir, reach));
             const lightVp = multiply(ortho(-L.size, L.size, -L.size, L.size, reach * 0.1, reach * 2.1), lookAt(eye, L.center, Math.abs(L.dir[1]) > 0.98 ? [1, 0, 0] : [0, 1, 0]));
-            const forward = V.norm(V.sub(f.camera.target, f.camera.eye)), right = V.norm(V.cross(forward, [0, 1, 0])), upv = V.cross(right, forward);
+            const forward = V.norm(V.sub(f.camera.target, f.camera.eye)), right = V.norm(V.cross(forward, f.camera.up || [0, 1, 0])), upv = V.cross(right, forward);
             const tan = Math.tan(f.camera.fov / 2);
             const shared = Object.assign({ uVP: vp, uLightVP: lightVp, uEye: f.camera.eye, uRight: right, uUp: upv, uForward: forward, uTan: [tan * aspect, tan], uShift: f.camera.shift || 0, uShadow: 1, uTexel: 1 / SHADOW }, f.uniforms);
 
