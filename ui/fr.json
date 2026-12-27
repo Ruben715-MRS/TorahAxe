@@ -4961,6 +4961,11 @@
     "found": "{found} lettres sur {total} réussies du premier coup : {score} points."
   },
   "aliyagame": {
+    "temple": "Au Temple",
+    "kohanim": "Entrer avec les cohanim",
+    "kippur": "Je suis Cohen Gadol et c’est le jour de Kippour",
+    "incense": "Poser l’encens",
+    "backward": "Sortir à reculons",
     "title": "La montée à Jérusalem",
     "subtitle": "Remplis ta corbeille des premiers fruits, puis monte au Temple avec le convoi.",
     "start": "Commencer",

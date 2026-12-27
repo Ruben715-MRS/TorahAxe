@@ -5,8 +5,8 @@
 // Tout est calculé, rien à télécharger. Les formes fixes sont rangées par morceaux (`chunks`) ; les personnes, le bœuf et la corbeille sont des formes que l'on déplace.
 (function (root) {
     'use strict';
-    const G = root.Gl3d, M = G.Mesh, C = root.AliyaGameCore, B = root.MishkanGameScene.shaders;
-    const MAT = { plain: 0, gold: 1, stone: 2, plaster: 3, leaf: 4, ground: 5, wood: 6, cloth: 7, skin: 8, straw: 9, water: 10, marble: 11, fruit: 12, wicker: 13, paving: 14, copper: 15, rubble: 16 };
+    const G = root.Gl3d, M = G.Mesh, C = root.AliyaGameCore, K = root.MishkanGameScene, B = K.shaders;
+    const MAT = { plain: 0, gold: 1, stone: 2, plaster: 3, leaf: 4, ground: 5, wood: 6, cloth: 7, skin: 8, straw: 9, water: 10, marble: 11, fruit: 12, wicker: 13, paving: 14, copper: 15, rubble: 16, veil: 17 };
     const lin = hex => [1, 3, 5].map(k => Math.pow(parseInt(hex.slice(k, k + 2), 16) / 255, 2.2));
     const COL = {
         stone: lin('#e0cda6'), pale: lin('#efe3c8'), plaster: lin('#e6d8bb'), marble: lin('#f4efe4'), gold: [1.0, 0.66, 0.22], copper: [0.95, 0.5, 0.24], wood: lin('#7a5534'), bark: lin('#6d5a45'), olive: lin('#7d8a5c'), green: lin('#5f8a3c'),
@@ -32,9 +32,22 @@ void main(){
  if(vMat==7&&aUv.x>90.)p+=n*.25*sin(uTime*1.7+p.x*.8+p.z*.6);
  vNor=n;vWorld=p;gl_Position=uVP*vec4(p,1.);
 }`;
-    const sceneFs = `
+    // Les broderies des parokhot sont celles du Michkan (js/mishkanGameScene.js).
+    const cut = (from, to) => { const s = B.sceneFs, i = s.indexOf(from), j = s.indexOf(to, i); if (i < 0 || j < 0) throw new Error('broderie introuvable'); return s.slice(i, j); };
+    const sceneFs = cut('const vec3 TEKHELET', 'vec3 bump(') + cut('vec3 embroidery(', 'void main(') + `
 in vec3 vWorld;in vec3 vNor;in vec3 vCol;in vec2 vUv;in float vAppear;flat in int vMat;out vec4 o;
-uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFog;uniform vec3 uFireP;uniform vec3 uFireC;
+uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFog;uniform vec3 uFireP;uniform vec3 uFireC;uniform vec3 uLampP;uniform vec3 uLampC;uniform float uKippur;uniform float uSmoke;
+const float AXZ=-317.5;
+float lightAt(vec3 P,vec3 L,float k){vec3 d=L-P;return 1./(1.+dot(d,d)*k);}
+// Dans le Saint : un peu de jour par la porte, à l'est, et les lampes de la ménorah. Derrière les parokhot : rien que les braises de la pelle (uKippur).
+float lampSees(vec3 P){return uKippur>.5?step(P.x,-155.6):step(-156.5,P.x);}
+vec3 hallAmbient(vec3 P){float far=step(P.x,-156.5),open=exp((P.x+116.)/15.)*(1.-far);return (uHor*.5+uSunC*.1)*(.05+.6*open)*(1.-.93*far)+uLampC*lightAt(P,uLampP,.012)*.17*lampSees(P);}
+vec3 hallMirror(vec3 P,vec3 R){float far=step(P.x,-156.5);vec3 lo=vec3(mix(-156.,-177.,far),144.,AXZ-10.),hi=vec3(mix(-116.,-157.,far),184.,AXZ+10.);vec3 inv=1./(R+vec3(1e-4));vec3 t=clamp(max((lo-P)*inv,(hi-P)*inv),0.,300.);float k=min(t.x,min(t.y,t.z));vec3 H=P+R*k;
+ vec3 w=exp(-(t-vec3(k))*.4);w/=w.x+w.y+w.z;float e=smoothstep(-.2,.2,R.x);
+ vec3 c=vec3(.75,.47,.16)*(w.z+w.x*max(e,far))+mix(vec3(.45,.4,.32),vec3(.7,.45,.16),step(0.,R.y))*w.y+vec3(.12,.07,.17)*w.x*(1.-e)*(1.-far);
+ vec3 r=c*(hallAmbient(H)*1.8+uLampC*lightAt(H,uLampP,.03)*.5*lampSees(H));
+ float door=smoothstep(5.4,4.6,abs(H.z-AXZ))*smoothstep(164.4,163.6,H.y)*step(-116.6,H.x)*(1.-far);r+=(uHor*.8+uSunC*.12)*door;
+ float g=max(dot(R,normalize(uLampP-P)),0.);return r+uLampC*(pow(g,90.)*.8+pow(g,16.)*.1)*lampSees(P);}
 vec3 bump(vec3 N,vec3 P,float h){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g+N*1e-9);}
 float shadowAt(vec3 P,vec3 N,float off){vec4 q=uLightVP*vec4(P+N*off,1.);vec3 s=q.xyz*.5+.5;vec2 e=abs(s.xy-.5);float edge=smoothstep(.5,.44,max(e.x,e.y));if(edge<=0.||s.z>1.)return 1.;
  float a=0.;s.z-=.0008;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
@@ -65,18 +78,24 @@ void main(){
  else if(vMat==10){rough=.06;N=normalize(vec3(sin(P.x*3.+uTime*1.3)*.03,1.,cos(P.z*2.6+uTime)*.03));}
  else if(vMat==12){float w=noise(P*9.);base*=.75+.4*w;rough=.38;thin=.12;}
  else if(vMat==13){vec2 q=vec2(vUv.x*30.,vUv.y*15.);float over=step(.5,fract((floor(q.x)+floor(q.y))*.5));vec2 f=fract(q)-.5;float h=over>.5?1.-2.*abs(f.y):1.-2.*abs(f.x)*.8;base*=.45+.7*h;N=bump(N,P,h*.03);rough=.75;}
- float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4),vMat==5?.35:.14);
+ else if(vMat==17){float g;base=embroidery(vUv,true,g);rough=.9-g;float w=noise(vec3(vUv*9.,3.));base*=.85+.25*w;}
+ float hall=step(P.x,-115.95)*step(-177.3,P.x)*step(abs(P.z-AXZ),10.2)*step(143.9,P.y)*step(P.y,184.4),porch=step(P.x,-98.9)*step(-110.6,P.x)*step(abs(P.z-AXZ),45.1)*step(143.9,P.y);
+ float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=(1.-hall)*shadowAt(P,G0*sign(dot(G0,uSun)+1e-4),vMat==5?.35:.14);
  vec3 amb=mix(uGnd*.8,mix(uHor,uZen,.42),N.y*.5+.5)*ao;
+ amb*=1.-.45*porch;if(hall>.5)amb=hallAmbient(P)*(.6+.4*smoothstep(0.,2.5,10.-abs(P.z-AXZ)))*(.75+.25*N.y);
  vec3 diff=amb+uSunC*max(NL,0.)*sh+uSunC*thin*(max(-NL,0.)*.6*mix(.4,1.,sh)+.04);
- vec3 fd0=uFireP-P;float fire=1./(1.+dot(fd0,fd0)*.012);diff+=uFireC*fire*max(dot(N,normalize(fd0)),0.);
+ vec3 fd0=uFireP-P;float fire=(1.-hall)/(1.+dot(fd0,fd0)*.012);vec3 lampL=normalize(uLampP-P),lampK=uLampC*lightAt(P,uLampP,.03)*hall*lampSees(P);diff+=lampK*(max(dot(N,lampL),0.)*.85+.06);diff+=uFireC*fire*max(dot(N,normalize(fd0)),0.);
  vec3 F0=mix(vec3(.04),base,metal);float a=rough*rough;vec3 H=normalize(uSun+Vw);float nl=max(NL,0.),nh=clamp(dot(N,H),0.,1.),a2=a*a+.0005,dd=nh*nh*(a2-1.)+1.;
  float D=a2/(3.14159*dd*dd),vis=.25/(mix(nl,1.,a*.5)*mix(NV,1.,a*.5)+.01);vec3 F=F0+(1.-F0)*pow(1.-clamp(dot(H,Vw),0.,1.),5.);
  vec3 spec=uSunC*sh*F*min(D*vis,22.)*nl;
- vec3 R=reflect(-Vw,N);vec3 env=skyLite(normalize(mix(R,N,rough*.6)));env=mix(env,uGnd*1.2,smoothstep(.15,-.1,R.y)*.5);
+ {vec3 H2=normalize(lampL+Vw);float h2=clamp(dot(N,H2),0.,1.),d2=h2*h2*(a2-1.)+1.;spec+=lampK*(F0+(1.-F0)*.04)*min(a2/(3.14159*d2*d2)*.5,18.)*max(dot(N,lampL),0.);}
+ vec3 R=reflect(-Vw,N);vec3 env=skyLite(normalize(mix(R,N,rough*.6)));env=mix(env,uGnd*1.2,smoothstep(.15,-.1,R.y)*.5)*(1.-.45*porch);if(hall>.5)env=hallMirror(P,R);
  vec3 Fe=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-NV,5.);
  vec3 col=base*(1.-metal)*diff*.85+spec+env*Fe*mix(.1+.5*(1.-rough),1.,metal)+base*metal*diff*.16;
  if(vMat==10)col=mix(col,env*.75+vec3(.01,.05,.06),.65);
- float fog=1.-exp(-pow(dist*uFog,1.35));vec3 fd=normalize(vec3(-Vw.x,.03,-Vw.z));col=mix(col,skyLite(fd)*.92,fog);
+ float fog=1.-exp(-pow(dist*uFog,1.35));vec3 fd=normalize(vec3(-Vw.x,.03,-Vw.z));col=mix(col,skyLite(fd)*.92,fog*(1.-hall));
+ // L'encens remplit la maison : un voile de fumée, plus épais au loin et vers le haut.
+ if(uSmoke>0.&&P.x<-156.4){float n=noise(P*.35+vec3(0.,-uTime*.25,uTime*.08))*.6+noise(P*.9+vec3(uTime*.1,-uTime*.4,0.))*.4;float k=(1.-exp(-length(uEye-P)*(.035+.07*n)))*smoothstep(0.,.55,uSmoke*1.6-(1.-clamp((P.y-144.)/40.,0.,1.)));col=mix(col,vec3(.62,.5,.4)*(.3+.5*n)+uLampC*lightAt(P,uLampP,.03)*.12,clamp(k,0.,.85));}
  o=vec4(min(col,vec3(30.)),1.);
 }`;
     const shaders = Object.assign({}, B, { sceneVs, sceneFs });
@@ -360,11 +379,15 @@ void main(){
         return m;
     }
     function sanctuary() {
-        const m = new M(), y0 = L.priests, y = L.ulam, xf = -94, marble = () => m.style(COL.marble, MAT.marble), gold = () => m.style(COL.gold, MAT.gold), z = AX, top = y + 100;
+        const m = new M(), y0 = L.priests, y = L.ulam, xf = -94, H = C.HOUSE, marble = () => m.style(COL.marble, MAT.marble), gold = () => m.style(COL.gold, MAT.gold), z = AX, top = y + 100;
         marble();
         // Les douze marches de l'oulam, puis la façade de cent coudées, percée d'une entrée de vingt sur quarante.
         for (let k = 0; k < 12; k++) m.box(-112, y0 - 1, z - 50 + k * 0.6, -76 - k * 1.45, y0 + (k + 1) * 0.5, z + 50 - k * 0.6);
-        m.box(-110, y, z - 50, xf, top, z - 10).box(-110, y, z + 10, xf, top, z + 50).box(-110, y + 40, z - 10, xf, top, z + 10);
+        m.box(H.ulam, y, z - 50, xf, top, z - 10).box(H.ulam, y, z + 10, xf, top, z + 50).box(H.ulam, y + 40, z - 10, xf, top, z + 10);
+        // L'oulam : onze coudées de profondeur, ses deux murs des bouts, son plafond ; puis le mur du Sanctuaire, percé de sa porte.
+        m.box(H.holy, y, z - 50, H.ulam, top, z - 45).box(H.holy, y, z + 45, H.ulam, top, z + 50).box(H.holy, y + 90, z - 45, H.ulam, top, z + 45);
+        m.box(H.holy, y - 6, z - 45, H.wall, y + 90, z - 5).box(H.holy, y - 6, z + 5, H.wall, y + 90, z + 45).box(H.holy, y + 20, z - 5, H.wall, y + 90, z + 5);
+        m.style(COL.pale, MAT.paving).box(H.end, y - 6, z - 49, xf + 0.2, y + 0.02, z + 49); marble();
         // Quatre colonnes engagées, une corniche et des couronnements d'or.
         [-41, -20, 20, 41].forEach(d => { marble(); m.lathe(xf + 0.4, z + d, [[4, y], [4, y + 2], [3.2, y + 3], [3, y + 5], [2.7, y + 72], [3.4, y + 73.5]], 18); gold(); m.lathe(xf + 0.4, z + d, [[3.1, y + 72], [3.5, y + 74], [3.1, y + 75], [4.4, y + 79], [4.6, y + 80]], 18); m.lathe(xf + 0.4, z + d, [[3.35, y + 3], [3.5, y + 3.7], [3.2, y + 4.6]], 18); });
         marble(); m.box(xf - 1, y + 80, z - 51.5, xf + 5.4, y + 84, z + 51.5, 0.2); gold(); m.box(xf - 1, y + 84, z - 52.2, xf + 6.2, y + 85.4, z + 52.2, 0.2).box(xf - 0.5, y + 96.6, z - 51, xf + 1.6, y + 98.4, z + 51, 0.2);
@@ -374,18 +397,56 @@ void main(){
         // Le toit et ses pointes d'or, contre les oiseaux.
         marble(); m.box(-110.5, top, z - 50.5, xf + 0.5, top + 1.2, z + 50.5); gold(); for (let d = -50; d <= 50; d += 2.5) m.lathe(xf, z + d, [[0.55, top + 1.2], [0.3, top + 2.4], [0, top + 4.4]], 5);
         // Le Sanctuaire, plus étroit derrière : large devant et étroit derrière, comme un lion (Middot 4:7).
-        marble(); m.box(-194, y - 6, z - 35, -109, y + 45, z + 35).box(-190, y + 45, z - 22, -109, top - 4, z + 22); gold(); m.box(-191, top - 4, z - 23, -109, top - 2.4, z + 23, 0.2).box(-195, y + 45, z - 36, -109, y + 46.4, z + 36, 0.2);
+        marble(); m.box(-194, y - 6, z - 35, H.holy, y + 45, z - 10).box(-194, y - 6, z + 10, H.holy, y + 45, z + 35).box(-194, y - 6, z - 10, H.back, y + 45, z + 10).box(-194, y + 40, z - 10, H.holy, y + 45, z + 10).box(-190, y + 45, z - 22, -109, top - 4, z + 22); gold(); m.box(-191, top - 4, z - 23, -109, top - 2.4, z + 23, 0.2).box(-195, y + 45, z - 36, -109, y + 46.4, z + 36, 0.2);
         for (let x = -190; x < -110; x += 3) [-22.4, 22.4].forEach(d => m.lathe(x, z + d, [[0.45, top - 2.4], [0, top + 0.2]], 5));
         marble(); for (let x = -186; x < -112; x += 12) [-35.6, 35.6].forEach(d => m.box(x, y - 6, z + d - 0.8, x + 4, y + 45, z + d + 0.8));
         // Au fond de l'oulam : la porte du Sanctuaire, le grand rideau, la vigne d'or.
-        gold(); m.box(-110.4, y, z - 10, -109.6, y + 40, z + 10); [-1, 1].forEach(s => m.box(-109.8, y, z + s * 5.6 - 0.6, -108.9, y + 21, z + s * 5.6 + 0.6, 0.1)); m.box(-109.8, y + 20, z - 6.4, -108.8, y + 21.6, z + 6.4, 0.1);
-        for (let r = 0; r < 6; r++) [-1, 1].forEach(s => m.box(-109.5, y + 0.6 + r * 3.25, z + s * 2.5 - 2, -109.1, y + 3.4 + r * 3.25, z + s * 2.5 + 2, 0.2));
+        gold(); m.box(-110.4, y + 21.5, z - 10, -109.6, y + 40, z + 10).box(-110.4, y, z - 10, -109.6, y + 21.5, z - 6).box(-110.4, y, z + 6, -109.6, y + 21.5, z + 10); [-1, 1].forEach(s => m.box(-109.8, y, z + s * 5.6 - 0.6, -108.9, y + 21, z + s * 5.6 + 0.6, 0.1)); m.box(-109.8, y + 20, z - 6.4, -108.8, y + 21.6, z + 6.4, 0.1);
         const vine = []; for (let k = 0; k <= 40; k++) { const u = k / 40; vine.push([-108.6 + 0.3 * Math.sin(k), y + 24 + 3.5 * Math.sin(u * Math.PI) + 0.7 * Math.sin(u * 22), z - 9 + 18 * u]); } m.tube(vine, 0.28, 6);
         for (let k = 0; k < 13; k++) { const q = vine[2 + k * 3]; for (let b = 0; b < 12; b++) { const u = b / 12, a = b * 2.399; m.ball(q[0] + 0.5 + Math.cos(a) * 0.6 * (1 - u), q[1] - 0.6 - u * 2.4, q[2] + Math.sin(a) * 0.6 * (1 - u), 0.32, 6); } m.ball(q[0] + 0.3, q[1] + 0.5, q[2] + 0.5, 0.6, 6, 0.6); }
         [-1, 1].forEach(s => m.lathe(-107.5, z + s * 7.6, [[1.2, y], [1.2, y + 0.8], [0.8, y + 1.4], [0.75, y + 19], [1.2, y + 20]], 12));
-        m.style([0.05, 0.035, 0.03], MAT.plain).box(-109.7, y + 0.02, z - 10, -94.2, y + 0.05, z + 10);
         return m;
     }
+
+    // L'intérieur : les quatre portes, l'or des murs, les deux parokhot, les ustensiles et la pierre. Les hauteurs partent du sol de l'oulam.
+    // Les panneaux de l'or et du plafond sont un choix de dessin : la Michna dit seulement que toute la maison était couverte d'or (Middot 4:1).
+    function interior() {
+        const m = new M(), H = C.HOUSE, Q = C.THINGS, y = L.ulam, z = AX, gold = () => m.style(COL.gold, MAT.gold), marble = () => m.style(COL.marble, MAT.marble);
+        gold();
+        // Un mur d'or le long de x (side : -1 au nord, 1 au sud), puis un mur d'or le long de z.
+        const along = (x0, x1, s) => { m.box(x0, y, Math.min(z + s * 10.1, z + s * 9.9), x1, y + 40, Math.max(z + s * 10.1, z + s * 9.9)); const n = Math.round((x1 - x0) / 4), w = (x1 - x0) / n; for (let a = 0; a < n; a++) for (let b = 0; b < 5; b++) m.box(x0 + a * w + 0.35, y + 1.2 + b * 7.7, z + s * 9.86 - 0.12, x0 + (a + 1) * w - 0.35, y + 8.1 + b * 7.7, z + s * 9.86 + 0.12, 0.11); };
+        [-1, 1].forEach(s => { along(H.veil + 0.4, H.holy, s); along(H.back, H.inner - 0.4, s); m.box(H.inner - 0.4, y, Math.min(z + s * 10.1, z + s * 9.95), H.veil + 0.4, y + 40, Math.max(z + s * 10.1, z + s * 9.95)); });
+        m.box(H.back - 0.1, y, z - 10, H.back + 0.1, y + 40, z + 10); for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) m.box(H.back, y + 1.2 + b * 7.7, z - 10 + a * 4 + 0.35, H.back + 0.24, y + 8.1 + b * 7.7, z - 6 + a * 4 - 0.35, 0.11);
+        m.box(H.holy - 0.1, y + 20.4, z - 10, H.holy + 0.05, y + 40, z + 10);
+        // Le plafond à caissons.
+        m.box(H.back, y + 39.8, z - 10, H.holy, y + 40.1, z + 10); for (let x = H.back + 2; x < H.holy; x += 4) if (Math.abs(x + 156.5) > 0.8) m.box(x - 0.3, y + 39, z - 10, x + 0.3, y + 39.9, z + 10, 0.08); for (let a = -2; a <= 2; a++) m.box(H.back, y + 39.1, z + a * 4 - 0.3, H.holy, y + 39.9, z + a * 4 + 0.3, 0.08);
+        // Quatre portes : deux couvrent l'épaisseur du mur, deux se rabattent dans la maison ; derrière elles, le mur n'a pas d'or (Middot 4:1).
+        [-1, 1].forEach(s => { const leaf = (x0, z0, x1, z1, inX) => { m.box(x0, y, z0, x1, y + 19.8, z1, 0.05); for (let r = 0; r < 5; r++) { const a = y + 0.6 + r * 3.85, b = a + 3.3; if (inX) m.box(x0 + 0.5, a, z0 - 0.08, x1 - 0.5, b, z1 + 0.08, 0.09); else m.box(x0 - 0.08, a, z0 + 0.5, x1 + 0.08, b, z1 - 0.5, 0.09); } }; const o = z + s * 4.86; leaf(H.holy + 0.4, o - 0.1, H.wall, o + 0.1, true); const a = z + s * 5.15, b = z + s * 9.8; leaf(H.holy - 0.45, Math.min(a, b), H.holy - 0.25, Math.max(a, b), false); });
+        // Les deux parokhot, à une coudée l'une de l'autre : la première s'ouvre au sud, la seconde au nord (Yoma 5:1). Le bord replié est tenu par une agrafe d'or.
+        [[H.veil, 1], [H.inner, -1]].forEach(q => {
+            const edge = v => mix(7.3, 9.95, smooth(7, 14, v)), wave = (d, v) => 0.1 * Math.sin(d * 3.1) + 0.05 * Math.sin(d * 7.3 + v * 0.1);
+            m.style(COL.white, MAT.veil).sheet((u, v) => { const h = v * 39.6, d = mix(-9.95, edge(h), u); return [q[0] + wave(d, h) * (1.1 - 0.5 * v), y + 0.05 + h, z + q[1] * d]; }, 90, 26, (u, v) => [mix(-9.95, 9.95, u) / 2 + 20, v * 19.8]);
+            m.tube([0, 3, 6, 8, 10, 13].map(h => [q[0] + q[1] * 0.12, y + 0.05 + h, z + q[1] * (edge(h) - 0.15)]), t => 0.2 - 0.14 * Math.abs(t - 0.46), 9);
+            gold(); m.ball(q[0] + q[1] * 0.12, y + 6.2, z + q[1] * (edge(6) - 0.1), 0.3, 12).rod([q[0], y + 6.2, z + q[1] * edge(6)], [q[0], y + 6.2, z + q[1] * 9.9], 0.06, 8).rod([q[0], y + 39.5, z - 10], [q[0], y + 39.5, z + 10], 0.18, 10);
+        });
+        // La pierre à trois marches, devant la ménorah (Tamid 3:9).
+        marble(); [0, 1, 2].forEach(k => m.box(Q.step[0] - 0.75, y, Q.step[1] - 0.75, Q.step[0] + 0.75 - k * 0.5, y + 0.4 * (k + 1), Q.step[1] + 0.75, 0.03));
+        // Les deux tables de l'oulam (Chekalim 6:4).
+        [[Q.marbleTable, marble], [Q.goldTable, gold]].forEach(q => { q[1](); const x = q[0][0], c = q[0][1]; [-1, 1].forEach(a => [-1, 1].forEach(b => m.lathe(x + a * 0.42, c + b * 0.88, [[0, y], [0.09, y], [0.06, y + 0.2], [0.06, y + 1.3], [0.09, y + 1.4]], 9))); m.box(x - 0.5, y + 1.38, c - 1, x + 0.5, y + 1.52, c + 1, 0.03); });
+        // En haut de l'oulam : les poutres de cèdre et les chaînes d'or (Middot 3:8), la lampe de la reine Hélène (Yoma 3:10).
+        m.style(COL.wood, MAT.wood); [-36, -18, 18, 36].forEach(d => m.box(H.wall, y + 52, z + d - 0.6, H.ulam, y + 53.2, z + d + 0.6));
+        gold(); [-26, -14, 14, 26].forEach(d => { for (let k = 0; k < 46; k++) m.box(-104.5 - (k % 2 ? 0.14 : 0.04), y + 44 + k, z + d - (k % 2 ? 0.04 : 0.14), -104.5 + (k % 2 ? 0.14 : 0.04), y + 44.9 + k, z + d + (k % 2 ? 0.04 : 0.14), 0.03); });
+        const ly = y + 31; m.rod([-107, ly + 1, z], [-107, y + 38, z], 0.07, 7).rod([-107, y + 38, z], [-110, y + 38, z], 0.1, 7).lathe(-107, z, [[0, ly - 0.9], [0.5, ly - 0.5], [0.8, ly], [0.35, ly + 0.5], [0.12, ly + 1.1]], 16);
+        for (let k = 0; k < 10; k++) { const a = k * 0.6283; m.tube([[-107 + Math.cos(a) * 0.5, ly, z + Math.sin(a) * 0.5], [-107 + Math.cos(a) * 1.5, ly - 0.3, z + Math.sin(a) * 1.5], [-107 + Math.cos(a) * 1.9, ly + 0.5, z + Math.sin(a) * 1.9]], 0.08, 7).lathe(-107 + Math.cos(a) * 1.9, z + Math.sin(a) * 1.9, [[0, ly + 0.45], [0.26, ly + 0.55], [0.22, ly + 0.7]], 10); }
+        // La pierre du Saint des saints, haute de trois doigts (Yoma 5:2).
+        m.style(lin('#b3a68c'), MAT.plaster).sheet((u, v) => { const a = u * 6.2832, r = Math.min(1, v * 1.25), w = 1 + 0.12 * Math.sin(a * 3 + 1) + 0.07 * Math.sin(a * 5); return [Q.stone[0] + Math.cos(a) * 1.5 * w * (1.25 - 0.25 * 1) * r, y + 0.02 + 0.125 * (v > 0.8 ? 1 - (v - 0.8) * 5 : 1) + 0.012 * Math.sin(a * 4) * r, Q.stone[1] + Math.sin(a) * 1.15 * w * r]; }, 40, 10);
+        return m;
+    }
+    // Les ustensiles du Saint reprennent ceux du Michkan, posés à leur place : [forme, où, cap]. Les lampes vont du nord au sud, comme le dit le Rambam (Beit HaBe'hira 3:12 ; Ména'hot 98b en discute).
+    const VESSELS = [['table', C.THINGS.table, 0], ['menorah', C.THINGS.menorah, Math.PI / 2], ['goldAltar', C.THINGS.goldAltar, 0]].map(q => { const P = root.MishkanGameCore.PLACES[q[0]], c = Math.cos(q[2]), s = Math.sin(q[2]); return { id: q[0], make: () => K.PARTS[q[0]].make[0][0](), place: [q[1][0] - (P.x * c - P.z * s), L.ulam + 0.02, q[1][1] - (P.x * s + P.z * c), q[2]] }; });
+    // La pelle de braises, ramenée à l'origine par `place`, et la cuillère d'encens.
+    const panAt = (x, y, z, yaw, size) => { const P = root.MishkanGameCore.INNER.pan, c = Math.cos(yaw), s = Math.sin(yaw); return [x - (P.x * c - P.z * s) * size, y, z - (P.x * s + P.z * c) * size, yaw]; };
+    function spoon() { const m = new M().style(COL.gold, MAT.gold).lathe(0, 0, [[0, 0], [0.16, 0.02], [0.26, 0.16], [0.28, 0.16], [0.2, -0.02], [0, -0.04]], 18).tube([[0, 0.13, 0.26], [0, 0.17, 0.55], [0, 0.16, 0.95]], 0.035, 7); m.style(lin('#8a5a34'), MAT.plaster).ball(0, 0.1, 0, 0.21, 12, 0.5); return m; }
 
     // --- Les personnes, le bœuf, la corbeille : des formes posées à l'origine, tournées vers le nord (-z) ---------------------------------------------------------------------------
     // `o` : { robe, mantle, skin, hair, head: 'scarf' | 'veil' | 'turban' | 'cap' | 'none', beard, belt, basket, arms: 'down' | 'shoulder' | 'flute' | 'lyre' | 'hold' | 'greet', wide }.
@@ -490,8 +551,24 @@ void main(){
         return { sun: G.V.norm(v('sun')), sunC: v('sunC'), zen: v('zen'), hor: v('hor'), gnd: v('gnd'), exp: mix(a.exp, b.exp, f) };
     }
     // Le feu et la fumée de l'autel (la fumée monte droit : Avot 5:5) ; `marks` : les lueurs qui montrent où aller.
-    function puffs(t, temple, marks) {
-        const out = [], A = C.ALTAR, cx = (A.x0 + A.x1) / 2, cz = (A.z0 + A.z1) / 2, y = L.priests + 10;
+    // `house` : { lit : on voit la ménorah allumée, smoke : depuis quand l'encens brûle sur la pierre, ou -1 }.
+    function inHouse(t, house) {
+        const out = [], Q = C.THINGS, y = L.ulam;
+        if (house.lit) {
+            for (let k = -3; k <= 3; k++) { const f = 0.9 + 0.1 * Math.sin(t * 9 + k * 2.1), z = Q.menorah[1] + k * 0.29; out.push([Q.menorah[0], y + 3.19 * 1 + 0.02 * f, z, 0.19 * f, 5, 4.4, 3.4, 1, 1, k * 0.13 + 0.5], [Q.menorah[0], y + 3.18, z, 0.55, 0.5, 0.27, 0.09, 0.55 * f, 3, 0]); }
+            for (let k = 0; k < 14; k++) { const a = (t * 0.06 + k / 14) % 1; out.push([Q.goldAltar[0] + 0.25 * Math.sin(a * 7 + k) * a * 3, y + 2 + a * 24, Q.goldAltar[1] + 0.25 * Math.cos(a * 6 + k) * a * 3, 0.16 + a * 2, 0.7, 0.68, 0.7, 0.26 * (1 - a) * Math.min(1, a * 9), 5, k * 0.17]); }
+        }
+        if (house.smoke >= 0) {
+            // La fumée monte droit, s'étale sous le plafond, puis remplit la maison (Yoma 5:1 ; 53a).
+            const x = Q.stone[0], z = Q.stone[1], full = Math.min(1, house.smoke / 12);
+            out.push([x, y + 0.5, z, 0.7, 0.9, 0.22, 0.03, 0.5 + 0.08 * Math.sin(t * 7), 3, 0]);
+            for (let k = 0; k < 26; k++) { const a = (t * 0.07 + k / 26) % 1; if (house.smoke < a * 9) continue; out.push([x + 0.2 * Math.sin(a * 9 + k), y + 0.5 + a * 37, z + 0.2 * Math.cos(a * 8 + k), 0.2 + a * 3, 1.2, 1.2, 1.2, 0.55 * (1 - a * 0.6) * Math.min(1, a * 14), 5, k * 0.17]); }
+            for (let k = 0; k < 64; k++) { const h = (k * 0.618) % 1, on = Math.min(1, Math.max(0, full * 1.7 - (1 - h))); if (on) out.push([-175 + (k * 0.382 % 1) * 13 + 0.5 * Math.sin(t * 0.2 + k), y + 1.8 + h * 34, z - 8 + (k * 0.755 % 1) * 16 + 0.5 * Math.cos(t * 0.17 + k), 5, 1.05, 1.1, 1.2, 0.5 * on, 5, k * 0.11]); }
+        }
+        return out;
+    }
+    function puffs(t, temple, marks, house) {
+        const out = house ? inHouse(t, house) : [], A = C.ALTAR, cx = (A.x0 + A.x1) / 2, cz = (A.z0 + A.z1) / 2, y = L.priests + 10;
         if (temple) { for (let k = 0; k < 18; k++) { const q = k * 2.399, r = 1.45 * Math.sqrt(k); out.push([cx + Math.cos(q) * r, y + 2.4 + 0.5 * Math.sin(k), cz + Math.sin(q) * r, 3 + 1.2 * ((k * 7) % 5) / 5, 3.2, 2.5, 1.9, 0.9, 1, k * 0.21 + 0.05]); } out.push([cx, y + 3, cz, 15, 0.45, 0.18, 0.05, 0.35 + 0.04 * Math.sin(t * 11), 3, 0]); }
         for (let k = 0; k < 26; k++) { const a = (t * 0.035 + k / 26) % 1; out.push([cx + 1.5 * Math.sin(k * 1.7) * (1 + a), y + 5 + a * 150, cz + 1.5 * Math.cos(k * 2.3) * (1 + a), 3 + a * 9, 0.62, 0.6, 0.6, 0.34 * (1 - a) * Math.min(1, a * 6), 0, k * 0.13]); }
         marks.forEach(p => { for (let k = 0; k < 6; k++) out.push([p[0], p[1] + k * 0.75, p[2], (1.25 - k * 0.12) * (p[3] || 1), 1.5, 0.98, 0.28, 0.4 + 0.12 * Math.sin(t * 4 - k), 3, 0]); });
@@ -500,7 +577,7 @@ void main(){
 
     // Les morceaux fixes du décor : [fabrique, porte une ombre]. Faits un par un, pour ne pas figer l'écran.
     const CHUNKS = { land: [land, true], plants: [plants, true], table: [table, true], town: [town, true], mats: [mats, true], wild1: [() => wild(975, 830, 5), true], wild2: [() => wild(830, 640, 6), true], wild3: [() => wild(640, 450, 7), true], wild4: [() => wild(450, 268, 9), true],
-        cityWalls: [cityWalls, true], street: [street, true], east: [() => quarter(38, 70, 13), true], west: [() => quarter(-222, -28, 14), true], mount: [mount, true], porticos: [porticos, true], soreg: [soregPart, true], courts: [courts, true], altar: [altar, true], sanctuary: [sanctuary, true] };
+        cityWalls: [cityWalls, true], street: [street, true], east: [() => quarter(38, 70, 13), true], west: [() => quarter(-222, -28, 14), true], mount: [mount, true], porticos: [porticos, true], soreg: [soregPart, true], courts: [courts, true], altar: [altar, true], sanctuary: [sanctuary, true], interior: [interior, true] };
 
-    root.AliyaGameScene = { shaders, CHUNKS, FRUIT, LAYERS, LOOKS, BR, person, ox, basket, reed, ground, light, puffs };
+    root.AliyaGameScene = { shaders, CHUNKS, FRUIT, LAYERS, LOOKS, BR, VESSELS, panAt, pan: K.pan, spoon, person, ox, basket, reed, ground, light, puffs };
 }(self));

@@ -1,4 +1,4 @@
-// « La montée à Jérusalem » (js/aliyaGameCore.js) : l'ordre de la corbeille, les étapes, les places du Temple, et un chemin où l'on ne reste jamais coincé.
+// « La montée à Jérusalem » (js/aliyaGameCore.js) : l'ordre de la corbeille, les étapes, les places du Temple, et un chemin où l'on ne reste jamais coincé.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -61,6 +61,25 @@ test('en se laissant guider, on arrive à chaque étape', () => {
         if (h.pass) p = { x: 0, z: -62, up: true };
         C.arrive(g); C.answer(g, h.act ? undefined : (h.spots || h.choices)[0].id); C.next(g);
     }
+});
+
+test('l\'intérieur du Temple : mesures, chemin des cohanim, et rien d\'ouvert sans l\'avoir demandé', () => {
+    const H = C.HOUSE, k = H.holy;
+    assert.deepStrictEqual([H.front - H.ulam, H.ulam - H.wall, H.wall - H.holy, H.holy - H.veil, H.veil - H.inner, H.inner - H.back, H.front - H.end], [5, 11, 6, 40, 1, 20, 100]);   // Middot 4:7
+    assert.deepStrictEqual([H.half * 2, H.high, H.door * 2, H.gate * 2, H.side * 2, H.body * 2], [20, 40, 10, 20, 100, 70]);                                                          // 4:1, 4:6-7, 3:7
+    assert.strictEqual(C.mountY(-100, C.AXIS) - C.mountY(-74, C.AXIS), 6);                                                                                                             // 3:6, douze marches
+    assert.strictEqual(C.mountY(-130, C.AXIS), C.LEVEL.ulam);
+    // Guidé depuis la cour, un cohen arrive devant les parokhot, sans les franchir.
+    let p = { x: -23, z: C.AXIS, up: true, kohen: true }, seen = {};
+    for (let i = 0; i < 4000 && !C.atVeil(p); i++) { const t = C.guide(p, [0, 0]), d = Math.hypot(t[0] - p.x, t[1] - p.z) || 1, s = Math.min(0.2, d); p = C.walk(p, (t[0] - p.x) / d * s, (t[1] - p.z) / d * s); const v = C.near(p); if (v) seen[v.id] = 1; }
+    assert.ok(C.atVeil(p), JSON.stringify(p));
+    ['ulam', 'holy', 'goldAltar'].forEach(id => assert.ok(seen[id], id));
+    for (let i = 0; i < 100; i++) p = C.walk(p, -0.4, 0);
+    assert.ok(p.x > H.veil && p.kohen);
+    // Le cohen gadol passe par le sud, puis par le nord (Yoma 5:1).
+    const K = C.KIPPUR;
+    assert.ok(K[1][1] > C.AXIS && K[2][1] < C.AXIS && K[1][0] === K[2][0] && K[1][0] < H.veil && K[1][0] > H.inner);
+    assert.ok(k > H.veil && C.THINGS.table[1] < C.AXIS && C.THINGS.menorah[1] > C.AXIS && C.THINGS.goldAltar[0] > C.THINGS.table[0]);
 });
 
 test('le Temple suit la Michna Middot', () => {

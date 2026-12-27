@@ -92,8 +92,29 @@
         { id: 'women', x: 60, z: -317.5, r: 34, he: 'עֶזְרַת נָשִׁים', name: 'La cour des femmes', text: 'Elle est carrée, avec une salle à ciel ouvert dans chaque coin. Les Lévites y chantaient à Souccot, sur les quinze marches en demi-cercle.', ref: 'Michna Middot 2:5 ; Soucca 5:4' },
         { id: 'nicanor', x: -4, z: -317.5, r: 13, he: 'שַׁעַר נִקָּנוֹר', name: 'La porte de Nicanor', text: 'Toutes les portes ont été recouvertes d’or, sauf celle-ci : elle est restée en cuivre, qui brillait comme l’or.', ref: 'Michna Middot 2:3' },
         { id: 'altar', x: -23, z: -304, r: 12, he: 'מִזְבֵּחַ', name: 'L’autel', text: 'Il est fait de pierres entières, blanchies à la chaux, que le fer n’a jamais touchées. On y monte par une rampe, au sud.', ref: 'Michna Middot 3:1-4' },
-        { id: 'heikhal', x: -23, z: -328, r: 14, he: 'הֵיכָל', name: 'Le Sanctuaire', text: 'Sa façade mesure cent coudées de haut, environ cinquante mètres. Une vigne d’or pendait au-dessus de l’entrée.', ref: 'Michna Middot 3:8 ; 4:6' }
+        { id: 'heikhal', x: -23, z: -328, r: 14, he: 'הֵיכָל', name: 'Le Sanctuaire', text: 'Sa façade mesure cent coudées de haut, environ cinquante mètres. Une vigne d’or pendait au-dessus de l’entrée.', ref: 'Michna Middot 3:8 ; 4:6' },
+        // Avec les cohanim : la cour de l'autel, l'oulam, puis le Saint (`room`). Places du Saint : la table au nord, la ménorah au sud (Exode 26:35), l'autel d'or au milieu, un peu vers l'entrée (Rambam, Beit HaBe'hira 3:17).
+        { id: 'laver', x: -84, z: -298, r: 9, he: 'כִּיּוֹר', name: 'La cuve', text: 'Les cohanim s’y lavent les mains et les pieds avant d’entrer. Ben Katin lui a fait douze robinets.', ref: 'Michna Middot 3:6 ; Yoma 3:10' },
+        { id: 'ulam', x: -101, z: -317.5, r: 13, he: 'אוּלָם', name: 'L’oulam', text: 'C’est le vestibule. Près de la porte, une table de marbre et une table d’or pour les pains. En haut, la vigne d’or et la lampe d’or de la reine Hélène.', ref: 'Michna Ménahot 11:7 ; Middot 3:8 ; Yoma 3:10' },
+        { id: 'holy', room: true, x: -123, z: -317.5, r: 9, he: 'הַקֹּדֶשׁ', name: 'Le Saint', text: 'Il mesure 40 coudées sur 20, et 40 de haut. Tout est couvert d’or. Seuls les cohanim y entrent, pour servir.', ref: 'Michna Middot 4:1 ; 4:6-7 ; Kélim 1:9' },
+        { id: 'table', room: true, x: -144, z: -324.5, r: 4.6, he: 'שֻׁלְחָן', name: 'La table', text: 'Elle est au nord. Ses douze pains y restent tout le temps : quand on enlève les anciens, on glisse les nouveaux.', ref: 'Michna Ménahot 11:7' },
+        { id: 'menorah', room: true, x: -144, z: -310.5, r: 4.6, he: 'מְנוֹרָה', name: 'La ménorah', text: 'Elle est au sud. Le cohen monte sur une pierre à trois marches pour s’occuper de ses sept lampes.', ref: 'Michna Tamid 3:9' },
+        { id: 'goldAltar', room: true, x: -139, z: -317.5, r: 3.4, he: 'מִזְבַּח הַזָּהָב', name: 'L’autel d’or', text: 'Il est au milieu. On y brûle l’encens chaque matin et chaque soir.', ref: 'Exode 30:7-8' }
     ];
+    // Ce qu'on lit en passant d'un lieu à l'autre.
+    var NOTES = {
+        // Kélim 1:8-9 ; Yoma 4:3 (on se lave les mains et les pieds avant de servir).
+        line: { he: 'עֶזְרַת כֹּהֲנִים', name: 'La cour des cohanim', text: 'Plus loin, les cohanim servent Dieu. Pour entrer dans le Sanctuaire, ils se lavent d’abord les mains et les pieds.', ref: 'Michna Kélim 1:8-9' },
+        // Yoma 5:1, avec Bartenoura : la première parokhet est repliée au sud, la seconde au nord. Rabbi Yossé n'en compte qu'une ; Rambam (Beit HaBe'hira 4:2) en compte deux.
+        parokhet: { he: 'שְׁתֵּי הַפָּרוֹכוֹת', name: 'Les deux parokhot', text: 'Deux grands rideaux, à une coudée l’un de l’autre. Derrière, c’est le Saint des saints. Seul le cohen gadol y entrait, le jour de Yom Kippour.', ref: 'Michna Yoma 5:1 ; Kélim 1:9' },
+        // Yoma 5:1 (la pelle à droite, la cuillère à gauche) ; Lévitique 16:4 et 16:17.
+        between: { he: 'בֵּין הַפָּרוֹכוֹת', name: 'Entre les deux parokhot', text: 'Tu portes les habits de lin blanc. À droite, la pelle de braises ; à gauche, la cuillère d’encens. Tu entres par le sud et tu ressors au nord.', ref: 'Michna Yoma 5:1' },
+        // Yoma 5:2 et Rambam, Beit HaBe'hira 4:1.
+        inner: { he: 'קֹדֶשׁ הַקֳּדָשִׁים', name: 'Le Saint des saints', text: 'Dans le second Temple, l’arche n’est plus là. Il reste une pierre, haute de trois doigts : on l’appelle « chetiya », la fondation.', ref: 'Michna Yoma 5:2' },
+        incense: { he: 'קְטֹרֶת', name: 'L’encens', text: 'Tu as posé la pelle sur la pierre et versé l’encens sur les braises. Toute la maison se remplit de fumée.', ref: 'Michna Yoma 5:1-2' },
+        // Yoma 5:1, avec Bartenoura (« que l'année soit pluvieuse »).
+        prayer: { he: 'תְּפִלָּה קְצָרָה', name: 'Une courte prière', text: 'De retour dans le Saint, tu pries pour une année de pluie. Mais pas longtemps : dehors, le peuple t’attend et s’inquiète.', ref: 'Michna Yoma 5:1' }
+    };
 
     // --- Le chemin : pour chaque z, la position x et la hauteur y de la route ------------------------------------------------------------------------------
     var ROAD = [[980, -6, 0], [900, 0, 0], [840, 10, 1.5], [772, 24, 8], [700, -20, 20], [620, -58, 34], [540, -20, 49], [470, 34, 66], [412, 14, 76], [340, -14, 63], [275, 0, 57], [200, 0, 64], [100, 0, 76], [30, 0, 84], [0, 0, 91]];
@@ -116,12 +137,20 @@
     var LEVEL = { mount: MOUNT, women: MOUNT + 6, israel: MOUNT + 13.5, priests: MOUNT + 16, ulam: MOUNT + 22 };
     var ALTAR = { x0: -72, x1: -40, z0: -337, z1: -305, ramp: { x0: -64, x1: -48, z1: -275 } };
     var LINE = -28;          // la limite de la cour des cohanim : on ne la passe que pour l'offrande
+    // Le Sanctuaire, d'est en ouest (Middot 4:7) : mur de l'oulam 5, oulam 11, mur 6, le Saint 40, une coudée entre les deux parokhot, le Saint des saints 20, mur 6, puis les cellules.
+    // `half` : la demi-largeur du dedans ; `high` : sa hauteur (4:6) ; `door`, `gate` : les demi-largeurs des deux entrées (4:1 ; 3:7).
+    var HOUSE = { front: -94, ulam: -99, wall: -110, holy: -116, veil: -156, inner: -157, back: -177, end: -194, half: 10, high: 40, door: 5, gate: 10, side: 50, ulamSide: 45, body: 35 };
+    var THINGS = { table: [-144, AXIS - 7], menorah: [-144, AXIS + 7], step: [-141.9, AXIS + 7], goldAltar: [-139, AXIS], marbleTable: [-105, AXIS - 12], goldTable: [-105, AXIS + 12], laver: [-84, -298], stone: [-168, AXIS] };
+    // Le chemin du cohen gadol, le jour de Kippour : par le sud, entre les parokhot, jusqu'au nord, puis le long du rideau jusqu'au milieu, face à la pierre (Yoma 5:1, Bartenoura).
+    var KIPPUR = [[-154.2, AXIS + 9], [-156.5, AXIS + 9], [-156.5, AXIS - 9], [-159, AXIS - 9], [-159, AXIS], [-163.5, AXIS]];
+    var OUT = [-150.5, AXIS + 2.8];
     function stairs(d, count) { return Math.max(0, Math.min(count, Math.ceil(d / 0.5))) * 0.5; }
     // La hauteur du sol sur le mont, marches comprises.
     function mountY(x, z) {
         if (z > -250 || z < -385 || x > 127 || x < -205) return LEVEL.mount;
         if (x > 117) return LEVEL.mount + stairs(127 - x, 12);
         if (x > -18) { var r = Math.sqrt((x + 18) * (x + 18) + (z - AXIS) * (z - AXIS)); return LEVEL.women + stairs(12 - r, 15); }
+        if (x < -76 && Math.abs(z - AXIS) < 50) return LEVEL.priests + stairs((-76 - x) / 2.9 + 1e-6, 12);
         return x > -29 ? LEVEL.israel : LEVEL.priests;
     }
     // Les murs où l'on bute, sur le mont : [x0, z0, x1, z1].
@@ -129,6 +158,17 @@
     var WALLS = [[117, -385, 122, AXIS - DOOR], [117, AXIS + DOOR, 122, -250], [-23, -385, -18, AXIS - DOOR], [-23, AXIS + DOOR, -18, -250], [-205, -255, 122, -250], [-205, -385, 122, -380],
         [77, -290, 117, -250], [77, -385, 117, -345], [-18, -290, 22, -250], [-18, -385, 22, -345],
         [140.4, -402, 141.6, AXIS - 7], [140.4, AXIS + 7, 141.6, -233], [-216, -234, 141, -233], [-216, -402, 141, -401], [-217, -402, -216, -233], [-250, -48, 250, 0]];
+    // Ce qui arrête un cohen au-delà de LINE.
+    var around = function (p, w, d) { return [p[0] - w / 2, p[1] - d / 2, p[0] + w / 2, p[1] + d / 2]; };
+    var H = HOUSE, INSIDE = [[ALTAR.x0, ALTAR.z0, ALTAR.x1, ALTAR.z1], [ALTAR.ramp.x0, ALTAR.z1, ALTAR.ramp.x1, ALTAR.ramp.z1], around(THINGS.laver, 6, 6),
+        [H.ulam, AXIS - H.side, H.front, AXIS - H.gate], [H.ulam, AXIS + H.gate, H.front, AXIS + H.side], [H.holy, AXIS - H.side, H.front, AXIS - H.ulamSide], [H.holy, AXIS + H.ulamSide, H.front, AXIS + H.side],
+        [H.end, AXIS - H.side, H.wall, AXIS - H.door], [H.end, AXIS + H.door, H.wall, AXIS + H.side], [H.end, AXIS - H.body, H.holy, AXIS - H.half], [H.end, AXIS + H.half, H.holy, AXIS + H.body], [H.end, AXIS - H.half, H.veil, AXIS + H.half],
+        around(THINGS.table, 2, 1), around(THINGS.menorah, 1, 2), around(THINGS.step, 1.6, 1.6), around(THINGS.goldAltar, 1, 1), around(THINGS.marbleTable, 2, 3), around(THINGS.goldTable, 2, 3)];
+    // Les murs est du Saint n'occupent que leurs six coudées : dedans, on va d'un mur à l'autre.
+    INSIDE[7][0] = INSIDE[8][0] = H.holy;
+    function inHoly(p) { return !!p.up && p.x < H.holy && p.x > H.veil && Math.abs(p.z - AXIS) < H.half; }
+    function atLine(p) { return !!p.up && !p.kohen && p.x < LINE + 3 && p.x > LINE && p.z < -250 && p.z > -385; }
+    function atVeil(p) { return inHoly(p) && p.x < H.veil + 5; }
     var R = 1;
     var LIMIT = { x0: -240, x1: 240, z0: -490, z1: -50 };
     // La demi-largeur où l'on peut marcher avant le mont.
@@ -141,11 +181,14 @@
             return PLANTS.some(function (t) { return (x - t.x) * (x - t.x) + (z - t.z) * (z - t.z) < 5; }) || (x - TABLE.x) * (x - TABLE.x) + (z - TABLE.z) * (z - TABLE.z) < 9;
         }
         if (x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) return true;
-        if (x < LINE + 1 && x > -205 && z < -250 && z > -385) return true;
+        if (x < LINE + 1 && x > -205 && z < -250 && z > -385) {
+            if (!p.kohen) return true;
+            if (INSIDE.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; })) return true;
+        }
         return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; });
     }
     function walk(p, dx, dz, stop) {
-        var out = { x: p.x, z: p.z, up: p.up }, n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dz)) / 0.4));
+        var out = { x: p.x, z: p.z, up: p.up, kohen: p.kohen }, n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dz)) / 0.4));
         for (var i = 0; i < n; i++) {
             var nx = out.x + dx / n, nz = out.z + dz / n;
             if (!blocked(out, nx, nz, stop)) { out.x = nx; out.z = nz; }
@@ -156,14 +199,16 @@
         return out;
     }
     // Pour qui se laisse guider : le prochain point à viser. Avant le mont, la route ; sur le mont, le tour par la droite.
-    var TOUR = [[0, -66], [70, -130], [128, -225], [158, -290], [150, AXIS], [110, AXIS], [30, AXIS], [-23, AXIS]];
+    var TOUR = [[0, -66], [70, -130], [128, -225], [158, -290], [150, AXIS], [110, AXIS], [30, AXIS], [-26.5, AXIS]];
+    // Avec les cohanim : l'autel contourné par le nord, l'oulam, puis le Saint jusqu'aux parokhot.
+    var WAY = [[-34, AXIS], [-35, -343], [-75, -343], [-88, AXIS], [-104, AXIS], [-122, AXIS], [-134, AXIS + 2.8], [-153, AXIS + 2.8]];
     function guide(p, to) {
         if (!p.up) { if (p.z - to[1] < 9) return to; var z = Math.max(to[1], p.z - 8); return [z > 845 ? to[0] : roadAt(z).x, z]; }
-        var best = 0, bd = 1e9;
-        TOUR.forEach(function (t, k) { var d = Math.hypot(t[0] - p.x, t[1] - p.z); if (d < bd) { bd = d; best = k; } });
-        var a = TOUR[best], b = TOUR[Math.min(TOUR.length - 1, best + 1)];
+        var best = 0, bd = 1e9, tour = p.kohen ? TOUR.concat(WAY) : TOUR;
+        tour.forEach(function (t, k) { var d = Math.hypot(t[0] - p.x, t[1] - p.z); if (d < bd) { bd = d; best = k; } });
+        var a = tour[best], b = tour[Math.min(tour.length - 1, best + 1)];
         // Déjà passé ce point : on vise le suivant.
-        if (bd < 6 || (b[0] - a[0]) * (p.x - a[0]) + (b[1] - a[1]) * (p.z - a[1]) > 0) return b;
+        if (bd < (p.x < H.front ? 1.5 : 6) || (b[0] - a[0]) * (p.x - a[0]) + (b[1] - a[1]) * (p.z - a[1]) > 0) return b;
         return a;
     }
     var TABLE = { x: 0, z: 846 };
@@ -225,7 +270,7 @@
 
     function near(p) {
         var best = null, bd = 1;
-        VISIT.forEach(function (v) { if ((v.z < 0) !== !!p.up) return; var d = Math.hypot(p.x - v.x, p.z - v.z) / v.r; if (d < bd) { bd = d; best = v; } });
+        VISIT.forEach(function (v) { if ((v.z < 0) !== !!p.up || !!v.room !== inHoly(p) || (v.id === 'ulam') !== (!inHoly(p) && !!p.up && p.x < H.front + 1)) return; var d = Math.hypot(p.x - v.x, p.z - v.z) / v.r; if (d < bd) { bd = d; best = v; } });
         return best;
     }
     function nearPlant(p) {
@@ -234,7 +279,7 @@
         return p.up ? null : best;
     }
 
-    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, LINE: LINE, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
+    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
         roadAt: roadAt, heading: heading, halfWidth: halfWidth, mountY: mountY, blocked: blocked, walk: walk, guide: guide, createGame: createGame, plant: plant, tie: tie, put: put, halt: halt, arrive: arrive, reached: reached,
         answer: answer, next: next, found: found, near: near, nearPlant: nearPlant };
 }));

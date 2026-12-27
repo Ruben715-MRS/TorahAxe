@@ -6669,6 +6669,11 @@ window.TORAHAXE_UI = {
     "found": "{found} of {total} letters right first time: {score} points."
   },
   "aliyagame": {
+    "temple": "To the Temple",
+    "kohanim": "Go in with the kohanim",
+    "kippur": "I am the Kohen Gadol and it is Yom Kippur",
+    "incense": "Place the incense",
+    "backward": "Walk out backward",
     "title": "Going Up to Jerusalem",
     "subtitle": "Fill your basket with the first fruits, then go up to the Temple with the procession.",
     "start": "Start",

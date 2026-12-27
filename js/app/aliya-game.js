@@ -17,6 +17,9 @@ const AliyaGame = (function () {
     let walker, cam, goal = null, turn = [0, 0], stick = [0, 0], pilot = null, look = null;
     let dark = 0, passing = null, hour = 3, hourGoal = 3, exposure = 0.7, shift = 0, shiftGoal = 0, vp = null, snap = '';
     let convoy = [], camp = true, carry = 'none', waveAt = 0, placed = false, spotNodes = [], tune = 0, noteKey = '';
+    // Le jour de Kippour : `path` (le chemin entre les parokhot qui reste à faire, ou null), `at` (dans le Saint des saints), `since` (depuis quand l'encens brûle, ou -1), `prayed` (l'endroit de la courte prière, ou null).
+    let kippur = calm();
+    function calm() { return { path: null, at: false, since: -1, prayed: null }; }
     const CITY = ['cityWalls', 'street', 'east', 'west', 'mount', 'porticos', 'soreg', 'courts', 'altar', 'sanctuary'], keys = {}, timers = new Set();
     function later(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); }
     function clearTimers() { timers.forEach(clearTimeout); timers.clear(); }
@@ -120,7 +123,7 @@ const AliyaGame = (function () {
         layer(topBar(go.concat(right || [])), bottomOf(box));
         ui.layer.append(pad);
         pad.style.pointerEvents = 'auto';
-        ui.note = box; ui.pad = pad;
+        ui.note = box; ui.pad = pad; ui.moves = go.concat(right || []);
         stick = [0, 0];
         goal = null;
         shiftGoal = 0;
@@ -132,19 +135,37 @@ const AliyaGame = (function () {
     function groundAt(p) { return p.up ? C.mountY(p.x, p.z) : p.z < 266 ? C.roadAt(p.z).y : S.ground(p.x, p.z); }
     function stand(x, z, yaw, up) { walker = { x, z, yaw, pitch: 0, up: !!up, step: 0, y: 0 }; walker.y = groundAt(walker); pilot = look = null; cam.eye = [x, walker.y + EYE, z]; cam.target = ahead(cam.eye, yaw, 0); }
     const ahead = (e, yaw, pitch) => [e[0] + Math.sin(yaw) * Math.cos(pitch) * 10, e[1] + Math.sin(pitch) * 10, e[2] - Math.cos(yaw) * Math.cos(pitch) * 10];
-    const walking = () => !goal && !passing && (mode === 'visit' || mode === 'play' && (game.phase === 'field' || game.phase === 'walk'));
+    const walking = () => !goal && !passing && !kippur.path && !kippur.at && (mode === 'visit' || mode === 'play' && (game.phase === 'field' || game.phase === 'walk'));
     // Un court moment de noir : la nuit sur la place, le passage sous les portes de 'Houlda.
     function through(fn) { if (passing) return; pilot = null; stick = [0, 0]; passing = fn; }
     function enterMount(then) { sound('playCardSlideSound'); through(() => { stand(0, -61, 0.5, true); if (then) then(); }); }
+
+    // Le cohen gadol avance entre les deux parokhot, jusqu'à la pierre.
+    function follow(dt) {
+        const to = kippur.path[0], d = Math.hypot(to[0] - walker.x, to[1] - walker.z), want = Math.atan2(to[0] - walker.x, walker.z - to[1]);
+        let e = want - walker.yaw; e = Math.atan2(Math.sin(e), Math.cos(e));
+        walker.yaw += e * near(4.5, dt); walker.pitch += (0.02 - walker.pitch) * near(2, dt);
+        const v = Math.min(d, 3 * dt * clamp(1.15 - Math.abs(e), 0.04, 1));
+        walker.x += (to[0] - walker.x) / (d || 1) * v; walker.z += (to[1] - walker.z) / (d || 1) * v; walker.step += v;
+        if (d < 0.12) { kippur.path = kippur.path.slice(1); if (!kippur.path.length) { kippur.path = null; kippur.at = true; look = [-Math.PI / 2, canvas.clientHeight > canvas.clientWidth ? -0.42 : -0.24]; } }
+        visitNote();
+    }
+    function enterInner() { pilot = null; stick = [0, 0]; look = null; sound('playCardSlideSound'); kippur = calm(); kippur.path = C.KIPPUR.slice(); moving(false); visitNote(); }
+    function burn() { kippur.since = clock; sound('playArcadeSfx', 'drop'); buzz(12); visitNote(); }
+    // Il ressort sans tourner le dos à la place de l'arche (Yoma 5:1, Bartenoura) : on se retrouve dans le Saint, face aux parokhot.
+    function leaveInner() { sound('playCardSlideSound'); through(() => { kippur = calm(); kippur.prayed = C.OUT; toHouse(C.OUT[0], C.OUT[1]); moving(true); visitNote(); }); }
+    function moving(on) { if (ui.pad) [ui.pad].concat(ui.moves).forEach(n => { n.style.display = on ? '' : 'none'; }); }
+    function toHouse(x, z) { stand(x, z, -Math.PI / 2, true); walker.kohen = true; }
 
     function walk(dt) {
         dark = clamp(dark + (passing ? dt : -dt) / 0.6, 0, 1);
         if (passing && dark === 1) { const go = passing; passing = null; go(); return; }
         if (look) { let e = look[0] - walker.yaw; e = Math.atan2(Math.sin(e), Math.cos(e)); walker.yaw += e * near(2.2, dt); walker.pitch += (look[1] - walker.pitch) * near(2.2, dt); }
+        if (kippur.path) { follow(dt); return; }
         if (!walking()) return;
         const side = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0), fwd = clamp((keys.ArrowUp || keys.KeyW || keys.KeyZ ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0) - stick[1], -1, 1);
         if (side || fwd || stick[0]) { pilot = null; look = null; }
-        const max = walker.up ? 15 : 9.5, field = mode === 'play' && game.phase === 'field', h = mode === 'play' ? C.halt(game) : null;
+        const max = C.inHoly(walker) ? 4.6 : walker.kohen && walker.x < -73 ? 8 : walker.up ? 15 : 9.5, field = mode === 'play' && game.phase === 'field', h = mode === 'play' ? C.halt(game) : null;
         const stop = field ? 851 : h && h.at && h.at[1] > 0 ? h.at[1] - 1 : undefined;
         let dx, dz;
         if (pilot) {
@@ -152,7 +173,7 @@ const AliyaGame = (function () {
             let e = want - walker.yaw; e = Math.atan2(Math.sin(e), Math.cos(e));
             walker.yaw += e * near(2.6, dt); walker.pitch += (0.02 - walker.pitch) * near(1.2, dt);
             const v = Math.min(d, max * dt * clamp(1.25 - Math.abs(e), 0.15, 1));
-            if (d < 0.6 && to === pilot) { pilot = null; return; }
+            if (d < 0.6 && (to === pilot || (mode === 'visit' && walker.up))) { pilot = null; return; }
             dx = (to[0] - walker.x) / (d || 1) * v; dz = (to[1] - walker.z) / (d || 1) * v;
         } else {
             walker.yaw += (side * 1.7 + stick[0] * Math.abs(stick[0]) * 1.5) * dt;
@@ -168,7 +189,7 @@ const AliyaGame = (function () {
     // --- La partie ---------------------------------------------------------------------------------------------------------------------------------------------------------------
     function showTitle() {
         clearTimers(); clearSpots();
-        mode = 'title'; game = null; goal = null; passing = null; dark = 0; hour = hourGoal = 3; carry = 'none'; convoy = []; look = null; placed = false; shiftGoal = 0; turn = [0, 0];
+        mode = 'title'; game = null; goal = null; passing = null; dark = 0; kippur = calm(); hour = hourGoal = 3; carry = 'none'; convoy = []; look = null; placed = false; shiftGoal = 0; turn = [0, 0];
         const box = el('div', 'mg-title'), row = el('div', 'mg-row'), top = el('div', 'mg-top');
         box.append(hebrew('עֲלִיָּה לָרֶגֶל', 'p'), el('h1', '', T('title')), el('p', '', T('subtitle')));
         row.append(button('mg-btn', T('start'), start), button('mg-btn is-quiet', T('visit'), () => { wide(); visit(); }));
@@ -178,7 +199,7 @@ const AliyaGame = (function () {
     }
     function start() {
         wide(); clearTimers(); clearSpots();
-        mode = 'play'; game = C.createGame(); hour = hourGoal = 0; carry = 'none'; camp = true; placed = false; dark = 1; turn = [0, 0]; tune = 0;
+        mode = 'play'; kippur = calm(); game = C.createGame(); hour = hourGoal = 0; carry = 'none'; camp = true; placed = false; dark = 1; turn = [0, 0]; tune = 0;
         gather();
         stand(-8, 902, -0.4);
         controls();
@@ -289,15 +310,23 @@ const AliyaGame = (function () {
     // --- La promenade ------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function visit() {
         clearTimers(); clearSpots();
-        mode = 'visit'; game = null; goal = null; carry = 'none'; convoy = []; placed = false; hour = hourGoal = 3; dark = 1; turn = [0, 0]; tune = 0;
+        mode = 'visit'; kippur = calm(); game = null; goal = null; carry = 'none'; convoy = []; placed = false; hour = hourGoal = 3; dark = 1; turn = [0, 0]; tune = 0;
         stand(16, 424, -0.1);
         const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-        controls([-23, AX]);
+        // Sans refaire tout le chemin : droit au pied du Sanctuaire.
+        const temple = button('mg-icon', T('temple'), () => { if (passing || kippur.path || kippur.at) return; sound('playCardSlideSound'); through(() => { kippur = calm(); toHouse(-76, AX); walker.pitch = 0.3; }); });
+        controls([-26.5, AX], [temple]);
         say('hint', plain(coarse ? T('hint_touch') : T('hint_keys')));
     }
     function visitNote() {
         if (!walker.up && walker.z < 5) { const to = pilot; enterMount(() => { pilot = to; }); return; }
-        if (walker.step < 4) return;
+        if (walker.step < 4 && !walker.up) return;
+        const N = C.NOTES, act = (id, label, fn) => say(id, titled(N[id], label && button('mg-btn', label, fn)));
+        if (kippur.path) return act('between');
+        if (kippur.at) return kippur.since < 0 ? act('inner', T('incense'), burn) : act('incense', T('backward'), leaveInner);
+        if (kippur.prayed) { if (Math.hypot(walker.x - kippur.prayed[0], walker.z - kippur.prayed[1]) < 3) return act('prayer'); kippur.prayed = null; }
+        if (C.atLine(walker)) return act('line', T('kohanim'), () => { walker.kohen = true; sound('playCorrectSound', 1); say('', null); if (!pilot) pilot = C.OUT; });
+        if (C.atVeil(walker)) return act('parokhet', T('kippur'), enterInner);
         const v = C.near(walker);
         say(v ? v.id : '', v && titled(v));
     }
@@ -332,11 +361,13 @@ const AliyaGame = (function () {
         const size = mode === 'title' || mode === 'end' ? 250 : walker.up ? 135 : 62, grid = size / 16, center = focus.map(v => Math.round(v / grid) * grid), key = center.join() + size;
         const shadows = key !== snap || frames % 2 === 0 || Math.abs(hour - hourGoal) > 0.01;
         snap = key;
-        exposure += (light.exp - exposure) * near(3, dt);
+        const hall = walker.up && (mode === 'visit') && c.eye[0] < C.HOUSE.holy, dim = hall && (kippur.path && c.eye[0] < C.HOUSE.veil + 1.5 || kippur.at);
+        exposure += ((dim ? 1.15 : hall ? 1.25 : light.exp) - exposure) * near(2.2, dt);
         const parts = [], add = (f, place, gait) => { const q = V.sub([place[0], place[1] + 1.5, place[2]], c.eye), d = V.len(q); if (d > 330) return; const shade = Math.hypot(place[0] - center[0], place[2] - center[2]) < size; if (V.dot(q, fwd) < -4 && !shade) return; parts.push({ mesh: f, t: 9, place, gait, noShadow: !shade || d > 120 }); };
         Object.keys(chunks).forEach(id => {
             const h = chunks[id], q = V.sub(h.center, c.eye), shade = Math.hypot(h.center[0] - center[0], h.center[2] - center[2]) < h.r + size;
             if (id === 'mats' && !(mode === 'play' && camp)) return;
+            if (id === 'interior' && !(walker.up && walker.x < 0 && mode !== 'title')) return;
             // Le premier jour, Jérusalem est encore loin : on ne la voit pas.
             if (mode === 'play' && camp && CITY.indexOf(id) >= 0) return;
             if (V.dot(q, fwd) < -h.r && !shade) return;
@@ -348,15 +379,26 @@ const AliyaGame = (function () {
             game.tied.forEach(id => { const f = S.FRUIT[id]; add(forms.reed, [f[0], f[1], f[2], Math.PI], [0, 0, 1.15, 0]); });
             carried(c, fwd, add);
         }
+        if (walker.up && walker.x < 0 && mode !== 'title') S.VESSELS.forEach(v => parts.push({ mesh: forms[v.id], t: 9, place: v.place, noShadow: true }));
+        // Un cohen s'occupe de la ménorah ; le jour de Kippour, il n'y a personne d'autre dans la maison (Lévitique 16:17).
+        if (hall && !kippur.path && !kippur.at && !kippur.prayed) add(forms.kohen, [C.THINGS.step[0] - 0.25, L.ulam + 1.2, C.THINGS.step[1], -E], [0, 0, 1, 0]);
+        if (kippur.path || kippur.at) {
+            const y = Math.atan2(fwd[0], -fwd[2]), s = Math.sin(y), k = Math.cos(y), at = (f, r, u) => [c.eye[0] + s * f + k * r, c.eye[1] + u, c.eye[2] - k * f + s * r];
+            const down = kippur.since >= 0, p = down ? [C.THINGS.stone[0], L.ulam + 0.13, C.THINGS.stone[1]] : at(1.35, 0.5, -0.95 + 0.03 * Math.sin(walker.step * 2)), q = at(1.3, -0.5, -0.85 + 0.03 * Math.sin(walker.step * 2 + 1));
+            parts.push({ mesh: forms.pan, t: 9, place: S.panAt(p[0], p[1], p[2], down ? 0.5 : y + E, down ? 1 : 0.6), gait: [0, 0, down ? 1 : 0.6, 0], noShadow: true });
+            if (!down) parts.push({ mesh: forms.spoon, t: 9, place: [q[0], q[1], q[2], y], gait: [0, 0, 0.7, 0], noShadow: true });
+        }
         if (placed) { const s = C.HALTS[C.HALTS.length - 1].spots[0]; basketParts([s.x, L.priests, s.z, 0.4], 1).forEach(p => parts.push(p)); }
         const marks = [];
         if (mode === 'play' && game.phase === 'field') C.PLANTS.forEach(p => { if (game.tied.indexOf(p.id) < 0) { const f = S.FRUIT[p.id]; marks.push([f[0], f[1] - 1.6, f[2] + 0.3, 0.8]); } });
         if (mode === 'play' && game.phase === 'walk' && C.halt(game).at) { const a = C.halt(game).at; marks.push([a[0], (a[1] < 0 ? C.mountY(a[0], a[1]) : S.ground(a[0], a[1])) + 0.4, a[1], 1.5]); }
         if (mode === 'play' && game.phase === 'ask' && C.halt(game).spots) game.choices.forEach(id => { const s = C.halt(game).spots.find(q => q.id === id); marks.push([s.x, L.priests + 0.4, s.z, 1.6]); });
         const A = C.ALTAR, flick = 1 + 0.06 * Math.sin(clock * 11) + 0.04 * Math.sin(clock * 17.3);
+        // La lumière du dedans : la ménorah ; derrière les parokhot, les braises de la pelle, dans la main puis sur la pierre.
+        const lamp = !dim ? [[C.THINGS.menorah[0], L.ulam + 3.4, C.THINGS.menorah[1]], [7, 4.5, 2]] : kippur.since < 0 ? [[walker.x + Math.sin(walker.yaw) * 1.2, L.ulam + 2.9, walker.z - Math.cos(walker.yaw) * 1.2], [2.1, 0.86, 0.24]] : [[C.THINGS.stone[0], L.ulam + 1.1, C.THINGS.stone[1]], V.mul([2.5, 1.02, 0.28], 1 + 0.4 * smooth(0, 3, clock - kippur.since))];
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, high || walker.z < 460, marks), shadows, light: { dir: light.sun, center, size, reach: high ? 420 : 200 },
-            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: 0, uWind: 1, uFog: 0.00042, uFireP: [(A.x0 + A.x1) / 2, L.priests + 13, (A.z0 + A.z1) / 2], uFireC: V.mul([5, 2.1, 0.6], flick), uLampP: [0, -99, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0] },
+            ms, camera: c, parts, puffs: S.puffs(clock, high || walker.z < 460, marks, walker.up && walker.x < 0 && mode !== 'title' ? { lit: !dim, smoke: kippur.since < 0 ? -1 : clock - kippur.since } : null), shadows, light: { dir: light.sun, center, size, reach: high ? 420 : 200 },
+            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: 0, uWind: 1, uFog: 0.00042, uFireP: [(A.x0 + A.x1) / 2, L.priests + 13, (A.z0 + A.z1) / 2], uFireC: V.mul([5, 2.1, 0.6], flick), uKippur: dim ? 1 : 0, uSmoke: kippur.since < 0 ? 0 : smooth(1, 13, clock - kippur.since), uLampP: lamp[0], uLampC: V.mul(lamp[1], flick),  uPillarC: [0, 0, 0] },
             post: { cut: 1.15, uniforms: { uExposure: exposure * (1 - dark), uBloom: 0.13, uFlash: 0 } }
         });
         const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -469,6 +511,7 @@ const AliyaGame = (function () {
         const work = Object.keys(S.CHUNKS).map(id => () => { const m = S.CHUNKS[id][0](); chunks[id] = Object.assign({ mesh: engine.upload(m) }, bounds(m)); });
         work.push(() => Object.keys(S.LOOKS).forEach(id => { forms[id] = engine.upload(S.person(S.LOOKS[id])); }));
         work.push(() => { ['ox', 'basket', 'reed'].forEach(id => { forms[id] = engine.upload(S[id]()); }); Object.keys(S.LAYERS).forEach(id => { forms['layer_' + id] = engine.upload(S.LAYERS[id]()); }); });
+        work.push(() => { S.VESSELS.forEach(v => { forms[v.id] = engine.upload(v.make()); }); ['pan', 'spoon'].forEach(id => { forms[id] = engine.upload(S[id]()); }); });
         const step = () => {
             if (canvas !== mine) return;
             const job = work.shift();
@@ -484,7 +527,7 @@ const AliyaGame = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
-    return { open, close, debug: { draw, start, visit, tie: id => tie(C.plant(id)), fillBasket, answer, go, stand, view, showTitle, pilot: p => { pilot = p; }, set: o => { if ('hour' in o) hour = hourGoal = o.hour; if ('carry' in o) carry = o.carry; }, pause, resume, info: () => ({ mode, game, walker, cam, clock, hour, dark, convoy, quality: engine && engine.quality }) } };
+    return { open, close, debug: { draw, start, visit, tie: id => tie(C.plant(id)), fillBasket, answer, go, stand, view, showTitle, pilot: p => { pilot = p; }, kohen: (x, z) => toHouse(x, z), enterInner, burn, leaveInner, set: o => { if ('hour' in o) hour = hourGoal = o.hour; if ('carry' in o) carry = o.carry; }, pause, resume, info: () => ({ kippur, mode, game, walker, cam, clock, hour, dark, convoy, quality: engine && engine.quality }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).
