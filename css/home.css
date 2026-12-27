@@ -702,6 +702,7 @@ div.home-card:active { background: var(--surface); }
 .home-games { display: grid; gap: 10px; }
 /* Les mêmes couleurs servent aux cartes d'Étude et d'Explorer (les textes, les outils, les lois) : une couleur a le même sens dans toute l'app. */
 [data-sec="daily"] { --gx: #a16207; }
+[data-sec="aventures"] { --gx: #a8327d; }
 [data-sec="hebreu"] { --gx: #2456a6; }
 [data-sec="tanakh"] { --gx: #6d3fa0; }
 [data-sec="geographie"] { --gx: #2f7d5b; }

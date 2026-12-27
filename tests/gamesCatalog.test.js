@@ -51,7 +51,9 @@ test('catalogue : rayons de l\'accueil, dans l\'ordre, sans jeu en double', () =
     C.SECTIONS.forEach(s => C.inSection(s.id).forEach(g => seen.push(g.id)));
     assert.strictEqual(new Set(seen).size, seen.length);
     assert.deepStrictEqual(C.inSection('tanakh').map(g => g.id), ['pquiz', 'parashagame', 'nakhgame', 'mitsvagame']);
-    assert.deepStrictEqual(C.inSection('ordre').map(g => g.id), ['scrgame', 'ordergame', 'wallgame', 'exodusgame', 'mishkangame', 'aliyagame', 'kippurgame']);
+    assert.deepStrictEqual(C.inSection('ordre').map(g => g.id), ['scrgame', 'ordergame', 'wallgame', 'exodusgame']);
+    assert.deepStrictEqual(C.inSection('aventures').map(g => g.id), ['mishkangame', 'aliyagame', 'kippurgame']);
+    assert.strictEqual(C.SECTIONS.findIndex(s => s.id === 'aventures'), C.SECTIONS.findIndex(s => s.id === 'daily') + 1);
     assert.ok(!seen.includes('frise'));
 });
 
