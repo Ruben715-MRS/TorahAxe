@@ -495,17 +495,48 @@ function exodusgameCloudPillar(ctx, alpha) {
     ctx.restore();
 }
 
+// La colonne de feu, qui éclaire la nuit et va devant Israël (Rachi sur Exode 14:20).
+function exodusgameFirePillar(ctx, alpha) {
+    if (alpha <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const x = 316, glow = ctx.createRadialGradient(x, 150, 10, x, 150, 150);
+    glow.addColorStop(0, 'rgba(255,190,90,0.6)');
+    glow.addColorStop(1, 'rgba(255,170,60,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(x - 150, 0, 300, 300);
+    // Trois flammes l'une dans l'autre, larges en bas, en pointe en haut, qui ondulent.
+    [[15, 34, '#f0812c'], [9.5, 60, '#ffb84a'], [4.5, 92, '#ffe9a8']].forEach(layer => {
+        const top = layer[1], left = [], right = [];
+        for (let k = 0; k <= 16; k++) {
+            const f = k / 16, y = 330 - (330 - top) * f, wide = layer[0] * Math.pow(1 - f, 0.55) * (1 + 0.16 * Math.sin(exodusgameClock * 7 - k * 1.3)), sway = Math.sin(exodusgameClock * 3.2 - k * 0.55) * 5 * f;
+            left.push((x + sway - wide).toFixed(1) + ' ' + y.toFixed(1));
+            right.unshift((x + sway + wide).toFixed(1) + ' ' + y.toFixed(1));
+        }
+        exodusgameShape(ctx, 'M' + left.concat(right).join('L') + 'Z', layer[2]);
+    });
+    ctx.restore();
+}
+
 // Le décor des scènes de la mer, derrière l'enfant : le ciel, puis, l'image relevée, les Égyptiens, la nuée, les murailles, l'eau et le sable.
 function exodusgameSeaScene(ctx, g) {
     const W = ExodusGameCore.W, G = ExodusGameCore.GROUND, scene = g.scene, t = g.t;
     const surface = G + EXODUSGAME_SURFACE, high = G - 142;
-    // La nuit du vent d'est : le ciel s'assombrit quand la mer s'ouvre, et s'éclaircit pendant la traversée.
-    const night = scene === 'split' ? exodusgameEase(t / 1.5) : scene === 'cross' ? 1 - exodusgameEase(t / 3) : 0;
-    ctx.fillStyle = 'rgb(' + Math.round(exodusgameMix(191, 74, night)) + ',' + Math.round(exodusgameMix(224, 90, night)) + ',' + Math.round(exodusgameMix(245, 134, night)) + ')';
+    // Les heures du récit : on arrive de jour (Exode 14:10), la nuit tombe quand la nuée passe derrière le camp (14:19-20), la mer s'ouvre et l'on traverse de nuit (14:21-24),
+    // et le jour se lève à la sortie de l'eau (14:27).
+    const night = scene === 'command' ? exodusgameEase(t / 0.8) : scene === 'wade' || scene === 'split' || scene === 'cross' ? 1 : scene === 'climb' ? 1 - exodusgameEase((t - 0.6) / 3) : 0;
+    const dawn = scene === 'climb' ? 1 - night : scene === 'song' ? 1 - exodusgameEase(t / 3) : 0;
+    const sky = [[191, 74, 246], [224, 90, 196], [245, 134, 160]].map(c => Math.round(exodusgameMix(exodusgameMix(c[0], c[2], dawn), c[1], night)));
+    ctx.fillStyle = 'rgb(' + sky.join(',') + ')';
     ctx.fillRect(0, 0, W, ExodusGameCore.H);
-    if (scene === 'song') exodusgameDisc(ctx, 318, 110, 20, '#ffd25a');
-    else if (night < 0.5) exodusgameDisc(ctx, 310, 70, 20, '#ffd25a');
-    else exodusgameDisc(ctx, 310, 70, 16, '#f4f1de');
+    ctx.save();
+    ctx.globalAlpha = 1 - night;
+    if (scene === 'climb' || scene === 'song') exodusgameDisc(ctx, 318, exodusgameMix(200, 110, scene === 'song' ? 1 : dawn), 20, '#ffd25a');
+    else exodusgameDisc(ctx, 310, 70, 20, '#ffd25a');
+    ctx.globalAlpha = night;
+    exodusgameDisc(ctx, 128, 62, 14, '#f4f1de');
+    for (let k = 0; k < 26; k++) exodusgameDisc(ctx, exodusgameRandom(k + 60) * W, 14 + exodusgameRandom(k + 90) * 130, 0.8 + exodusgameRandom(k + 120) * 0.8, '#fdf6d8');
+    ctx.restore();
     ctx.translate(0, -exodusgameCam(g));
     if (scene === 'leave') {
         // Le désert s'arrête où la mer commence.
@@ -529,9 +560,11 @@ function exodusgameSeaScene(ctx, g) {
         exodusgameCloudPillar(ctx, 1 - exodusgameEase((t - 3) / 1.5));
     } else if (scene === 'cross') {
         exodusgameWall(ctx, g, high, EXODUSGAME_SHORE - 6 - 240 * exodusgameEase(t / 1.4), W);
+        exodusgameFirePillar(ctx, exodusgameEase((t - 0.4) / 1.2));
     } else if (scene === 'climb') {
         // Une fois l'enfant sur l'autre rive, la mer se referme derrière et redevient plate.
         exodusgameWall(ctx, g, exodusgameMix(high, surface, exodusgameEase((t - 2.4) / 1.4)), -40, exodusgameBank(g) + 90);
+        exodusgameFirePillar(ctx, 1 - exodusgameEase(t / 1.4));
     }
     exodusgameWater(ctx, g, false);
     exodusgameSand(ctx, g);

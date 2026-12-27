@@ -108,3 +108,8 @@ test('La mer s’ouvre : on arrive de jour, la mer s’ouvre et l’on traverse 
     const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
     assert.match(code, /if \(place === 'run'\) \{[^}]*\}; hour = 1; \}/);
 });
+
+test('« Sortie d’Égypte » : la traversée reste de nuit, et le jour ne se lève qu’à la sortie de l’eau (Exode 14:20-27)', () => {
+    const line = fs.readFileSync(path.join(__dirname, '..', 'js/app/exodus-game.js'), 'utf8').split('\n').find(l => /const night = scene/.test(l));
+    assert.match(line, /scene === 'wade' \|\| scene === 'split' \|\| scene === 'cross' \? 1 : scene === 'climb'/);
+});
