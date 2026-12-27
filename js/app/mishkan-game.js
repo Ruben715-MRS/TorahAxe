@@ -348,14 +348,14 @@ const MishkanGame = (function () {
         window.addEventListener('keyup', e => { keys[e.code] = false; });
         window.addEventListener('blur', () => Object.keys(keys).forEach(k => { keys[k] = false; }));
     }
-    function turnHint() {
+    function turnHint(text) {
         const box = el('div', 'mg-turn'), query = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
         const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
         svg.setAttribute('viewBox', '0 0 48 48'); svg.setAttribute('aria-hidden', 'true');
         [['rect', { x: 5, y: 15, width: 38, height: 20, rx: 4, fill: 'none', stroke: '#f2c14e', 'stroke-width': 2.5 }], ['path', { d: 'M16 9a14 14 0 0 1 16 0M32 9l.6-4.6M32 9l-4.6.4', fill: 'none', stroke: '#fff7e6', 'stroke-width': 2.2, 'stroke-linecap': 'round' }]]
             .forEach(q => { const n = document.createElementNS(ns, q[0]); Object.keys(q[1]).forEach(k => n.setAttribute(k, q[1][k])); svg.append(n); });
         const update = () => { box.hidden = turnSkipped || !query.matches; };
-        box.append(svg, el('p', '', T('turn')), button('mg-btn is-quiet', T('anyway'), () => { turnSkipped = true; update(); }));
+        box.append(svg, el('p', '', text || T('turn')), button('mg-btn is-quiet', T('anyway'), () => { turnSkipped = true; update(); }));
         query.addEventListener('change', update);
         update();
         return box;
@@ -413,7 +413,8 @@ const MishkanGame = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
-    return { open, close, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { sky = v; }, pause, resume }) } };
+    // `ui` : ce que « La montée à Jérusalem » (js/app/aliya-game.js) partage avec ce jeu.
+    return { open, close, ui: { el, button, hebrew, sound, buzz, wide, turnHint }, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { sky = v; }, pause, resume }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).

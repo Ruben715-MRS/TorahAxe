@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — PETIT MOTEUR 3D (WebGL2, sans bibliothèque) ===
 // =========================================================================
-// Écrit pour les jeux en 3D de l'application (prototype : « Bâtis le Michkan »). Trois morceaux :
+// Écrit pour les jeux en 3D de l'application (« Bâtis le Michkan », « La montée à Jérusalem »). Trois morceaux :
 //  - Gl3d.mat : les matrices 4 × 4 (en colonnes) et les vecteurs ;
 //  - Gl3d.Mesh : fabrique des formes (boîtes aux arêtes adoucies, tubes, formes tournées, étoffes) ;
 //  - Gl3d.create(canvas, shaders) : le rendu, dans cet ordre : ombres du soleil, scène, ciel, fumées et flammes, halo lumineux, couleurs finales.
@@ -270,7 +270,7 @@
             if (quality.fast > 600 && quality.scale < 1 && quality.retries > 0) { quality.scale = Math.min(1, quality.scale / 0.85); quality.fast = 0; quality.retries--; }
         }
 
-        // Dessine une image. `f` : { ms, camera: { eye, target, fov }, parts: [{ mesh, t, mode, fade, far }], uniforms, light: { dir, center, size }, puffs: [[…10 nombres]], shadows, post }.
+        // Dessine une image. `f` : { ms, camera: { eye, target, fov }, parts: [{ mesh, t, mode, fade, far, place, gait }], uniforms, light: { dir, center, size, reach }, puffs: [[…10 nombres]], shadows, post }.
         function frame(f) {
             adapt(f.ms);
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -283,8 +283,8 @@
             const proj = perspective(f.camera.fov, aspect, f.camera.near || 0.25, 5200), view = lookAt(f.camera.eye, f.camera.target);
             proj[9] = -(f.camera.shift || 0);        // décale l'image vers le haut, pour laisser la place aux panneaux du bas
             const vp = multiply(proj, view);
-            const L = f.light, eye = V.add(L.center, V.mul(L.dir, 200));
-            const lightVp = multiply(ortho(-L.size, L.size, -L.size, L.size, 20, 420), lookAt(eye, L.center, Math.abs(L.dir[1]) > 0.98 ? [1, 0, 0] : [0, 1, 0]));
+            const L = f.light, reach = L.reach || 200, eye = V.add(L.center, V.mul(L.dir, reach));
+            const lightVp = multiply(ortho(-L.size, L.size, -L.size, L.size, reach * 0.1, reach * 2.1), lookAt(eye, L.center, Math.abs(L.dir[1]) > 0.98 ? [1, 0, 0] : [0, 1, 0]));
             const forward = V.norm(V.sub(f.camera.target, f.camera.eye)), right = V.norm(V.cross(forward, [0, 1, 0])), upv = V.cross(right, forward);
             const tan = Math.tan(f.camera.fov / 2);
             const shared = Object.assign({ uVP: vp, uLightVP: lightVp, uEye: f.camera.eye, uRight: right, uUp: upv, uForward: forward, uTan: [tan * aspect, tan], uShift: f.camera.shift || 0, uShadow: 1, uTexel: 1 / SHADOW }, f.uniforms);
@@ -293,7 +293,9 @@
             gl.disable(gl.CULL_FACE);
             gl.disable(gl.BLEND);
             gl.depthMask(true);
-            const drawParts = (prog, list) => list.forEach(p => { set(prog, { uT: p.t, uMode: p.mode || 0, uFade: p.fade || 0 }); gl.bindVertexArray(p.mesh.vao); gl.drawElements(gl.TRIANGLES, p.mesh.count, gl.UNSIGNED_INT, 0); });
+            // `place` : où poser la forme [x, y, z, cap] ; `gait` : comment elle marche (lus par les programmes qui les connaissent).
+            const STILL = [0, 0, 0, 0];
+            const drawParts = (prog, list) => list.forEach(p => { set(prog, { uT: p.t, uMode: p.mode || 0, uFade: p.fade || 0, uPlace: p.place || STILL, uGait: p.gait || STILL }); gl.bindVertexArray(p.mesh.vao); gl.drawElements(gl.TRIANGLES, p.mesh.count, gl.UNSIGNED_INT, 0); });
             if (f.shadows) {
                 gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
                 gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb);
@@ -303,7 +305,7 @@
                 gl.polygonOffset(1.5, 3);
                 gl.useProgram(depth.p);
                 set(depth, Object.assign({}, shared, { uVP: lightVp }));
-                drawParts(depth, f.parts.filter(p => !p.far));
+                drawParts(depth, f.parts.filter(p => !p.far && !p.noShadow));
                 gl.disable(gl.POLYGON_OFFSET_FILL);
             }
 
