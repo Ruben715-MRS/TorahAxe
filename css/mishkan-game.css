@@ -143,3 +143,26 @@
 .sg-drum i { position: absolute; inset: -4px; border: 3px solid #fff; border-radius: 50%; pointer-events: none; }
 .mg-veil .mg-row { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .sg-verse.is-wrong { animation: none; } }
+
+/* « Le don de la Torah » : les endroits à toucher, les phrases de la grande scène, les deux Tables */
+.dt-pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dt-pin { position: absolute; left: 0; top: 0; width: 52px; height: 52px; padding: 0; border: 3px solid var(--gold); border-radius: 50%; background: #131a2e59; pointer-events: auto; will-change: transform; }
+.dt-pin::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; background: #fff7e6; box-shadow: 0 0 12px #f2c14e; }
+.dt-pin::after { content: ''; position: absolute; inset: -3px; border: 2px solid #fff; border-radius: 50%; animation: dt-ring 1.8s ease-out infinite; pointer-events: none; }
+@keyframes dt-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
+.dt-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dt-caption { width: fit-content; max-width: min(680px, 100%); margin: 0 auto; padding: 8px 18px 10px; border-radius: 16px; background: #0b1020b8; text-align: center; animation: dt-in .8s ease-out; }
+.dt-caption p { font-size: 20px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.dt-caption small { color: var(--soft); font-size: 13px; }
+@keyframes dt-in { from { opacity: 0; transform: translateY(8px); } }
+.dt-tables { display: flex; justify-content: center; gap: 14px; margin: auto; }
+.dt-table { width: 176px; margin: 0; padding: 6px 12px; list-style: none; border-radius: 6px; background: linear-gradient(160deg, #cfdcea, #9fb6cf 60%, #86a0bd); box-shadow: 0 6px 24px #0008, inset 0 2px 0 #ffffff80, inset 0 -3px 0 #0003; }
+.dt-table li { height: 31px; line-height: 31px; text-align: center; border-bottom: 1px solid #20304a2e; color: #16243c; }
+.dt-table li:last-child { border: 0; }
+.dt-table .mg-he { font-size: 22px; line-height: 31px; }
+.dt-table .is-now { border-radius: 4px; box-shadow: inset 0 0 0 2px #b3701a; background: #fff6d980; }
+.dt-table .is-new { animation: dt-carve .7s ease-out; }
+@keyframes dt-carve { from { color: #d9600a; text-shadow: 0 0 14px #ffb14a; } }
+@media (orientation: portrait) { .dt-chapters { grid-template-columns: minmax(0, 1fr); } .dt-table { width: 150px; } }
+@media (max-height: 420px) { .dt-table li, .dt-table .mg-he { height: 28px; line-height: 28px; } .dt-table .mg-he { font-size: 20px; } .dt-caption p { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .dt-pin::after, .dt-caption, .dt-table .is-new { animation: none; } }

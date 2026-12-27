@@ -52,7 +52,7 @@ test('catalogue : rayons de l\'accueil, dans l\'ordre, sans jeu en double', () =
     assert.strictEqual(new Set(seen).size, seen.length);
     assert.deepStrictEqual(C.inSection('tanakh').map(g => g.id), ['pquiz', 'parashagame', 'nakhgame', 'mitsvagame']);
     assert.deepStrictEqual(C.inSection('ordre').map(g => g.id), ['scrgame', 'ordergame', 'wallgame', 'exodusgame']);
-    assert.deepStrictEqual(C.inSection('aventures').map(g => g.id), ['seagame', 'mishkangame', 'aliyagame', 'kippurgame']);
+    assert.deepStrictEqual(C.inSection('aventures').map(g => g.id), ['seagame', 'sinaigame', 'mishkangame', 'aliyagame', 'kippurgame']);
     assert.strictEqual(C.SECTIONS.findIndex(s => s.id === 'aventures'), C.SECTIONS.findIndex(s => s.id === 'daily') + 1);
     assert.ok(!seen.includes('frise'));
 });
@@ -110,5 +110,5 @@ test('accueil : les frises, les récits et la progression ont aussi leur exemple
 
 test('catalogue : les jeux de l\'onglet « Enfants »', () => {
     const G = require('../js/gamesCatalog.js');
-    assert.deepStrictEqual(G.GAMES.filter(g => g.kids).map(g => g.id).sort(), ['aliyagame', 'arkgame', 'basketgame', 'exodusgame', 'kippurgame', 'letgame', 'mishkangame', 'scribegame', 'seagame', 'snakegame', 'wallgame']);
+    assert.deepStrictEqual(G.GAMES.filter(g => g.kids).map(g => g.id).sort(), ['aliyagame', 'arkgame', 'basketgame', 'exodusgame', 'kippurgame', 'letgame', 'mishkangame', 'scribegame', 'seagame', 'sinaigame', 'snakegame', 'wallgame']);
 });

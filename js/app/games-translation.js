@@ -32,6 +32,9 @@ if (UI_LANG !== LanguageCore.BASE) {
     translateGameData('seaGame', crossing.VERSES, ['note']);
     crossing.CHAPTERS.forEach(c => c.steps.forEach(s => { s.ref = translationCite(s.ref).replace('Sota ', 'Sotah '); }));
     crossing.VERSES.forEach(v => { v.ref = translationCite(v.ref); });
+    const giving = SinaiGameCore;
+    translateGameData('sinaiGame', [giving.CHAPTERS, giving.GIFT, giving.TEN, giving.TRIBES], ['name', 'text', 'title', 'ask', 'hint', 'act', 'choices']);
+    giving.CHAPTERS.forEach(c => c.steps.concat(c.id === 'morning' ? giving.GIFT : []).forEach(s => { s.ref = translationCite(s.ref).replace('Midrach, ', 'Midrash, ').replace('Pirkei deRabbi Eliézer', 'Pirkei deRabbi Eliezer').replace(/^Sota /, 'Sotah '); }));
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
     translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);
