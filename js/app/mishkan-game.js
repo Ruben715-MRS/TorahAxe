@@ -1,0 +1,357 @@
+// =========================================================================
+// === « BÂTIS LE MICHKAN » : LE JEU EN 3D (prototype, page michkan.html) ===
+// =========================================================================
+// Les étapes et les règles sont dans js/mishkanGameCore.js, les formes et la lumière dans js/mishkanGameScene.js, le rendu dans js/gl3d.js. Ici : les panneaux, la caméra, le
+// toucher, la boucle d'animation et la visite. Tout est monté dans un seul élément (`mount`) : le jeu pourra passer de sa page à un écran de l'application sans être réécrit.
+// Les textes restent ici et dans js/mishkanGameCore.js tant que c'est un prototype ; ils iront dans ui/fr.json quand le jeu entrera dans l'onglet « Jouer ».
+const MishkanGame = (function () {
+    'use strict';
+    const C = MishkanGameCore, S = MishkanGameScene, V = Gl3d.V;
+    const rad = d => d * Math.PI / 180;
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const EYE = 3.3;          // la hauteur des yeux pendant la visite : un peu plus d'un mètre cinquante
+
+    let root, canvas, engine, land, camp, meshes = {};
+    let ui = {};
+    let mode = 'title';       // 'title', 'play', 'end', 'visit'
+    let game = null;
+    let clock = 0, last = 0, running = false;
+    let builtAt = {};         // étape → moment de la pose
+    let cloud = 1, cloudGoal = 1, night = 0, nightGoal = 0, exposure = 1, flash = 0;
+    let shift = 0;            // l'image remonte quand un panneau occupe le bas de l'écran
+    let cam = { eye: [120, 26, 70], target: [45, 4, 25], fov: 42 }, goal = null, camSpeed = 1.6;
+    let turn = [0, 0];        // le regard ajouté par le doigt, pendant la construction
+    let spotNodes = [], dust = [], vp = null, shadowUntil = 1;
+    let walker = { x: 114, z: 25, yaw: 0, pitch: 0, step: 0 }, sky = false, veilUntil = 0;
+    let stick = [0, 0];
+    const keys = {};
+
+    function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+    function button(cls, text, fn) { const b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+    function hebrew(text, tag) { const n = el(tag || 'span', 'mg-he', text); n.lang = 'he'; n.dir = 'rtl'; return n; }
+    function sound(name, arg) { try { if (typeof window[name] === 'function') window[name](arg); } catch (e) { /* le jeu continue sans son */ } }
+    function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* sans vibration */ } }
+    const built = id => (builtAt[id] === undefined ? -1 : clock - builtAt[id]);
+
+    // --- Les panneaux ---------------------------------------------------------------------------------------------------------------------------------
+    function layer(...nodes) { ui.layer.replaceChildren(...nodes); }
+    function clearSpots() { spotNodes.forEach(s => s.node.remove()); spotNodes = []; }
+
+    function showTitle() {
+        mode = 'title';
+        game = null;
+        clearSpots();
+        C.STEPS.forEach(s => { builtAt[s.id] = clock - 99; });
+        cloud = cloudGoal = 1; nightGoal = 0; shadowUntil = clock + 1;
+        const box = el('div', 'mg-title');
+        box.append(hebrew('מִשְׁכָּן', 'p'), el('h1', '', 'Bâtis le Michkan'), el('p', '', 'Dresse-le pièce par pièce, dans l’ordre de la Torah. Ensuite, tu pourras t’y promener.'));
+        const row = el('div', 'mg-row');
+        row.append(button('mg-btn', 'Commencer', start), button('mg-btn is-quiet', 'Visiter', () => { wide(); visit(); }));
+        box.append(row);
+        layer(box);
+    }
+
+    // Plein écran et paysage là où le téléphone l'accepte (Android) ; ailleurs, on invite à le tourner.
+    function wide() {
+        const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (!touch || !document.documentElement.requestFullscreen) return;
+        document.documentElement.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+    }
+
+    function start() {
+        wide();
+        mode = 'play';
+        game = C.createGame();
+        builtAt = {};
+        dust = [];
+        cloud = cloudGoal = 0; nightGoal = 0; shadowUntil = clock + 1;
+        view(S.VIEWS.start);
+        ask();
+    }
+
+    function topBar(right) {
+        const top = el('div', 'mg-top');
+        top.append(button('mg-icon', 'Quitter', showTitle));
+        if (game && mode === 'play') {
+            const steps = el('div', 'mg-steps');
+            steps.setAttribute('role', 'img');
+            steps.setAttribute('aria-label', 'Étape ' + Math.min(game.i + 1, C.STEPS.length) + ' sur ' + C.STEPS.length);
+            C.STEPS.forEach((s, k) => { const r = game.results[k]; steps.append(el('i', r ? (r.right ? 'is-right' : 'is-late') : k === game.i ? 'is-now' : '')); });
+            top.append(steps, el('b', '', (Math.min(game.i + 1, C.STEPS.length)) + ' / ' + C.STEPS.length));
+        } else { const gap = el('span'); gap.style.flex = '1'; top.append(gap); }
+        (right || []).forEach(b => top.append(b));
+        return top;
+    }
+
+    function ask(note) {
+        const s = C.current(game);
+        const bottom = el('div', 'mg-bottom');
+        const question = el('p', 'mg-ask' + (note ? ' is-wrong' : ''), note || (game.i ? 'Et maintenant, qu’est-ce que Moché met en place ?' : 'Le sol est prêt. Par quoi commence-t-on ?'));
+        question.setAttribute('role', 'status');
+        bottom.append(question);
+        if (game.phase === 'choose') {
+            const cards = el('div', 'mg-cards');
+            cards.style.gridTemplateColumns = 'repeat(' + game.choices.length + ', minmax(0, 1fr))';
+            game.choices.forEach(id => { const c = C.step(id), b = button('mg-card', '', () => pick(id)); b.append(hebrew(c.he), document.createTextNode(c.name)); cards.append(b); });
+            bottom.append(cards);
+        } else if (!note) question.textContent = s.ask;
+        layer(topBar(), bottom);
+    }
+
+    function pick(id) {
+        const s = C.current(game), r = C.choose(game, id);
+        if (r === 'wrong') { sound('playWrongSound'); buzz(40); ask('Pas encore. ' + s.hint); }
+        else if (r === 'place') { sound('playCardSlideSound'); view(S.VIEWS[id].place); ask(); spots(); }
+        else if (r === 'built') put(id);
+    }
+    function spots() {
+        clearSpots();
+        game.spots.forEach(p => { const node = button('mg-spot', p.label, () => where(p.id)); node.style.visibility = 'hidden'; root.append(node); spotNodes.push({ node, spot: p }); });
+    }
+    function where(spotId) {
+        const s = C.current(game), r = C.place(game, spotId);
+        if (r === 'wrong') { sound('playWrongSound'); buzz(40); spots(); ask(s.where); }
+        else if (r === 'built') { clearSpots(); put(s.id); }
+    }
+
+    // La pièce arrive : la caméra s'approche, la poussière se lève, puis on lit ce que c'est.
+    function put(id) {
+        const s = C.step(id), time = S.PARTS[id].time;
+        builtAt[id] = clock;
+        shadowUntil = clock + time + 0.6;
+        view(S.VIEWS[id].show);
+        S.dustOf(id).forEach((d, k) => dust.push({ x: d.x, y: 0.3, z: d.z, dx: Math.sin(k * 2.4) * 1.2, dz: Math.cos(k * 2.4) * 1.2, born: clock + d.delay, size: 1.3, seed: (k * 0.137) % 1 }));
+        const knocks = { sockets: 8, planks: 14, bars: 5, pillars: 8, altar: 1, laver: 1, ark: 2, table: 4, goldAltar: 1, menorah: 1, court: 6 }[id] || 0;
+        for (let k = 0; k < knocks; k++) later(() => { sound('playArcadeSfx', 'drop'); if (k % 3 === 0) buzz(12); }, 450 + k * (time - 1) * 1000 / Math.max(1, knocks));
+        if (!knocks) sound('playCardSlideSound');
+        later(() => sound('playCorrectSound', 1 + game.i * 0.04), 200);
+        if (id === 'menorah') later(() => sound('playCorrectSound', 1.6), 1700);
+        const card = el('div', 'mg-info'), head = el('div', 'mg-info-head');
+        head.append(el('h2', '', s.name), hebrew(s.he), el('small', '', s.ref));
+        const end = game.i === C.STEPS.length - 1;
+        card.append(head, el('p', '', s.text), button('mg-btn', end ? 'Regarde…' : 'Continuer', () => { C.next(game); turn = [0, 0]; if (game.phase === 'done') finish(); else ask(); }));
+        const bottom = el('div', 'mg-bottom');
+        bottom.append(card);
+        layer(topBar(), bottom);
+    }
+    const timers = new Set();
+    function later(fn, ms) { const id = setTimeout(() => { timers.delete(id); if (mode === 'play') fn(); }, ms); timers.add(id); }
+
+    // Exode 40:34 : la nuée descend sur la Tente. Puis la nuit, où elle devient feu (40:38).
+    function finish() {
+        mode = 'end';
+        view(S.VIEWS.end, 0.7);
+        cloudGoal = 1;
+        sound('playVictorySound');
+        layer(topBar());
+        setTimeout(() => {
+            if (mode !== 'end') return;
+            const box = el('div', 'mg-verse'), row = el('div', 'mg-row');
+            const n = C.found(game);
+            box.append(hebrew(C.END.he, 'p'), el('p', '', '« ' + C.END.text + ' » (' + C.END.ref + ')'), el('p', '', 'Tu as trouvé ' + n + (n > 1 ? ' étapes' : ' étape') + ' sur ' + C.STEPS.length + ' du premier coup.'));
+            row.append(button('mg-btn', 'Visiter', visit), nightButton('mg-btn is-quiet'), button('mg-btn is-quiet', 'Recommencer', start));
+            box.append(row);
+            const bottom = el('div', 'mg-bottom');
+            bottom.append(box);
+            layer(topBar(), bottom);
+        }, 3800);
+    }
+    function nightButton(cls) {
+        const label = () => (nightGoal ? 'Voir le jour' : 'Voir la nuit');
+        const b = button(cls, label(), () => { nightGoal = nightGoal ? 0 : 1; shadowUntil = clock + 6; b.textContent = label(); });
+        return b;
+    }
+
+    // --- La visite ---------------------------------------------------------------------------------------------------------------------------------------
+    function visit() {
+        mode = 'visit';
+        cloudGoal = 1;
+        sky = false;
+        stick = [0, 0];
+        walker = { x: 114, z: 25, yaw: 0, pitch: 0.04, step: 0 };
+        const pad = el('div', 'mg-stick'), knob = el('i');
+        pad.append(knob);
+        pad.setAttribute('aria-hidden', 'true');
+        const move = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1, l = Math.max(1, Math.hypot(x, y)); stick = [x / l, y / l]; knob.style.transform = 'translate(' + stick[0] * 38 + 'px,' + stick[1] * 38 + 'px)'; };
+        pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); });
+        pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
+        ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { stick = [0, 0]; knob.style.transform = ''; }));
+        const up = button('mg-icon', 'Vue du ciel', () => { sky = !sky; up.textContent = sky ? 'Redescendre' : 'Vue du ciel'; pad.hidden = sky; ui.note.hidden = true; });
+        const bottom = el('div', 'mg-bottom');
+        ui.note = el('div', 'mg-visit-note');
+        ui.note.setAttribute('role', 'status');
+        ui.noteKey = '';
+        const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        ui.hint = coarse ? 'Avance avec le rond, à gauche. Glisse le doigt sur l’écran pour regarder autour de toi.' : 'Avance avec les flèches ou le rond, à gauche. Glisse sur l’image pour regarder autour de toi.';
+        ui.note.textContent = ui.hint;
+        bottom.append(ui.note);
+        layer(topBar([up, nightButton('mg-icon')]), bottom);
+        ui.layer.append(pad);
+        pad.style.pointerEvents = 'auto';
+    }
+
+    function visitNote() {
+        const inside = C.inHoly(walker);
+        const key = clock < veilUntil ? 'parokhet' : C.near(walker) || (inside ? 'holy' : walker.x > 104 ? 'hint' : '');
+        if (key === ui.noteKey) return;
+        ui.noteKey = key;
+        ui.note.hidden = !key;
+        if (!key) return;
+        if (key === 'hint') { ui.note.textContent = ui.hint; return; }
+        const s = C.step(key), title = el('b', '', s ? s.name : 'Le Saint');
+        title.append(hebrew(s ? s.he : 'הַקֹּדֶשׁ'));
+        ui.note.replaceChildren(title, document.createTextNode(C.NOTES[key] || s.text));
+    }
+
+    function walk(dt) {
+        const side = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0);
+        const ahead = (keys.ArrowUp || keys.KeyW || keys.KeyZ ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0);
+        const fx = clamp(ahead - stick[1], -1, 1);
+        // Le manche tourne un peu le regard : on se promène d'un seul pouce.
+        walker.yaw += (side * 1.7 + stick[0] * Math.abs(stick[0]) * 1.5) * dt;
+        const sx = stick[0] * 0.45, speed = (C.inHoly(walker) ? 3.6 : 9) * dt;
+        const c = Math.cos(walker.yaw), s = Math.sin(walker.yaw);
+        const next = C.walk(walker, (-c * fx + s * sx) * speed, (-s * fx - c * sx) * speed);
+        walker.step += Math.hypot(next.x - walker.x, next.z - walker.z);
+        walker.x = next.x; walker.z = next.z;
+        if (next.veil) veilUntil = clock + 5;
+        visitNote();
+    }
+
+    // --- La caméra ----------------------------------------------------------------------------------------------------------------------------------------
+    function view(v, speed) { goal = { eye: v[0], target: v[1], fov: v[2] }; camSpeed = speed || 1.6; turn = [0, 0]; }
+    function camera(dt) {
+        let g = goal, k = 1 - Math.exp(-dt * camSpeed);
+        if (mode === 'title') { const a = clock * 0.05 + 0.55; g = { eye: [48 + Math.cos(a) * 92, 21 + 5 * Math.sin(clock * 0.09), 25 + Math.sin(a) * 74], target: [44, 8, 25], fov: 42 }; k = 1 - Math.exp(-dt * 1.2); }
+        if (mode === 'visit') {
+            if (sky) { g = { eye: [78, 88, 96], target: [48, 0, 24], fov: 44 }; k = 1 - Math.exp(-dt * 2); }
+            else {
+                const y = EYE + Math.sin(walker.step * 1.5) * 0.05, cp = Math.cos(walker.pitch), eye = [walker.x, y, walker.z];
+                g = { eye, target: [eye[0] - Math.cos(walker.yaw) * cp * 10, y + Math.sin(walker.pitch) * 10, eye[2] - Math.sin(walker.yaw) * cp * 10], fov: 62 };
+                k = V.len(V.sub(cam.eye, eye)) > 4 ? 1 - Math.exp(-dt * 3) : 1 - Math.exp(-dt * 22);
+            }
+        }
+        cam.eye = V.mix(cam.eye, g.eye, k); cam.target = V.mix(cam.target, g.target, k); cam.fov += (g.fov - cam.fov) * k;
+        // Le doigt : dehors, on tourne autour de la scène ; dedans, on tourne la tête.
+        let eye = cam.eye, target = cam.target;
+        if (mode === 'play' || mode === 'end') {
+            const inside = C.inHoly({ x: eye[0], z: eye[2] }) || eye[1] < 7.5 && V.len(V.sub(eye, target)) < 24;
+            const d = inside ? V.sub(target, eye) : V.sub(eye, target), c = Math.cos(turn[0]), s = Math.sin(turn[0]), q = [d[0] * c - d[2] * s, d[1] + turn[1] * V.len(d) * (inside ? 1 : -1), d[0] * s + d[2] * c];
+            if (inside) target = V.add(eye, q); else { eye = V.add(target, q); eye[1] = Math.max(1.5, eye[1]); }
+        }
+        shift += ((mode === 'play' ? 0.24 : mode === 'end' ? 0.5 : 0) - shift) * (1 - Math.exp(-dt * 2));
+        const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+        const wideK = clamp(1.6 / aspect, 1, 2.1);
+        return { eye, target, fov: 2 * Math.atan(Math.tan(rad(cam.fov) / 2) * wideK), near: 0.2, shift: shift };
+    }
+
+    // --- Une image -------------------------------------------------------------------------------------------------------------------------------------------
+    const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+    function draw(ms) {
+        const dt = Math.min(0.05, ms / 1000);
+        clock += dt;
+        if (mode === 'visit' && !sky) walk(dt);
+        const step = (v, g, s) => (v < g ? Math.min(g, v + dt * s) : Math.max(g, v - dt * s));
+        cloud = step(cloud, cloudGoal, 0.17); night = step(night, nightGoal, 0.28);
+        const c = camera(dt), L = S.light(ease(0, 1, night));
+        const roof = built('tent') < 0 ? 0 : ease(0.4, 2, built('tent')), shut = built('massakh') < 0 ? 0 : ease(0.2, 1.8, built('massakh'));
+        const lamps = built('menorah') < 0 ? 0 : ease(1.6, 3.2, built('menorah')), fire = built('altar') < 0 ? 0 : ease(1.6, 2.6, built('altar'));
+        const flick = 1 + 0.05 * Math.sin(clock * 11) + 0.04 * Math.sin(clock * 17.3);
+        const inside = roof * (C.inHoly({ x: c.eye[0], z: c.eye[2] }) && c.eye[1] < 10 ? 1 : 0);
+        const wanted = inside ? 1.95 - 1.1 * lamps + 0.45 * shut : 0.7 + 0.9 * night;
+        exposure += (wanted - exposure) * (1 - Math.exp(-dt * 1.8));
+        const parts = [];
+        Object.keys(meshes).forEach(id => { const t = built(id); if (t >= 0) meshes[id].forEach(p => parts.push({ mesh: p.mesh, t: t, mode: t > S.PARTS[id].time + 6 ? 0 : p.mode, fade: p.fade && mode === 'visit' && !sky ? 1 : 0 })); });
+        parts.push({ mesh: camp, t: 9, far: true }, { mesh: land, t: 9, far: true });
+        dust = dust.filter(d => clock - d.born < 1.5);
+        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, dust });
+        if (game && game.phase === 'place' && mode === 'play') game.spots.forEach(p => { for (let k = 0; k < 4; k++) puffs.push([p.x, 0.25 + k * 0.55, p.z, 1.1 - k * 0.18, 1.6, 1.0, 0.25, 0.42 + 0.14 * Math.sin(clock * 4 - k), 3, 0]); });
+        const pillar = ease(0, 1, night) * cloud;
+        vp = engine.frame({
+            ms, camera: c, parts, puffs, shadows: clock < shadowUntil || night !== nightGoal,
+            light: { dir: L.sun, center: [50, 3, 25], size: 74 },
+            uniforms: {
+                uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: ease(0, 1, night), uWind: 1, uFog: 0.00036,
+                uRoof: roof, uDoor: 1 - 0.93 * shut, uVeil: built('parokhet') > 1 ? 30 : 20, uLampP: [34, 3.3, 27.4], uLampC: V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: [65, 4.6, 25],
+                uFireC: V.mul([9, 3.9, 1.1], fire * flick), uPillarP: [32, 30, 25], uPillarC: V.mul([4.4, 1.75, 0.42], pillar * flick)
+            },
+            post: { cut: 1.1, uniforms: { uExposure: exposure, uBloom: 0.16, uFlash: flash } }
+        });
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        spotNodes.forEach(s => {
+            const q = Gl3d.project(vp, [s.spot.x, 2.2, s.spot.z]);
+            s.node.style.visibility = q ? '' : 'hidden';
+            if (!q) return;
+            const half = s.node.offsetWidth / 2;
+            s.node.style.transform = 'translate(' + (clamp(q[0] * w, half + 8, w - half - 8) - half).toFixed(1) + 'px,' + clamp(q[1] * h - 66, 58, h - 130).toFixed(1) + 'px)';
+        });
+    }
+    function loop(now) {
+        if (!running) return;
+        requestAnimationFrame(loop);
+        const ms = last ? now - last : 16;
+        last = now;
+        if (engine.lost()) return;
+        draw(ms);
+    }
+    function resume() { if (running || !engine) return; running = true; last = 0; requestAnimationFrame(loop); }
+    function pause() { running = false; }
+
+    // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------
+    function look() {
+        let id = null, x = 0, y = 0;
+        canvas.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; x = e.clientX; y = e.clientY; canvas.setPointerCapture(id); });
+        canvas.addEventListener('pointermove', e => {
+            if (e.pointerId !== id) return;
+            const dx = (e.clientX - x) / canvas.clientHeight, dy = (e.clientY - y) / canvas.clientHeight;
+            x = e.clientX; y = e.clientY;
+            if (mode === 'visit') { walker.yaw -= dx * 2.2; walker.pitch = clamp(walker.pitch + dy * 1.6, -1.1, 1.2); }
+            else turn = [clamp(turn[0] + dx * 1.6, -0.75, 0.75), clamp(turn[1] + dy * 0.8, -0.35, 0.35)];
+        });
+        ['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, e => { if (e.pointerId === id) id = null; }));
+        window.addEventListener('keydown', e => { keys[e.code] = true; if (mode === 'visit' && /^Arrow/.test(e.code)) e.preventDefault(); });
+        window.addEventListener('keyup', e => { keys[e.code] = false; });
+        window.addEventListener('blur', () => Object.keys(keys).forEach(k => { keys[k] = false; }));
+    }
+    function turnHint() {
+        const box = el('div', 'mg-turn'), query = window.matchMedia('(orientation: portrait) and (pointer: coarse)');
+        const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 48 48'); svg.setAttribute('aria-hidden', 'true');
+        [['rect', { x: 5, y: 15, width: 38, height: 20, rx: 4, fill: 'none', stroke: '#f2c14e', 'stroke-width': 2.5 }], ['path', { d: 'M16 9a14 14 0 0 1 16 0M32 9l.6-4.6M32 9l-4.6.4', fill: 'none', stroke: '#fff7e6', 'stroke-width': 2.2, 'stroke-linecap': 'round' }]]
+            .forEach(q => { const n = document.createElementNS(ns, q[0]); Object.keys(q[1]).forEach(k => n.setAttribute(k, q[1][k])); svg.append(n); });
+        let skipped = false;
+        const update = () => { box.hidden = skipped || !query.matches; };
+        box.append(svg, el('p', '', 'Tourne ton téléphone : le Michkan est bien plus beau en grand.'), button('mg-btn is-quiet', 'Continuer comme ça', () => { skipped = true; update(); }));
+        query.addEventListener('change', update);
+        update();
+        return box;
+    }
+
+    function mount(node) {
+        root = node;
+        canvas = el('canvas', 'mg-canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        ui.layer = el('div', 'mg-safe');
+        ui.veil = el('div', 'mg-veil', 'Le désert se prépare…');
+        root.append(canvas, ui.layer, turnHint(), ui.veil);
+        // Un instant pour afficher la phrase d'attente avant le calcul des formes.
+        requestAnimationFrame(() => setTimeout(build, 30));
+    }
+    function build() {
+        try { engine = Gl3d.create(canvas, S.shaders); } catch (e) { console.error(e); engine = null; }
+        if (!engine) { ui.veil.textContent = 'Ce téléphone ne peut pas afficher le jeu en 3D.'; return; }
+        land = engine.upload(S.land());
+        camp = engine.upload(S.camp());
+        Object.keys(S.PARTS).forEach(id => { meshes[id] = S.PARTS[id].make.map(m => ({ mesh: engine.upload(m[0]()), mode: m[1], fade: !!m[2] })); });
+        look();
+        canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); ui.veil.classList.remove('is-off'); ui.veil.textContent = 'Le jeu redémarre…'; });
+        canvas.addEventListener('webglcontextrestored', () => location.reload());
+        document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+        showTitle();
+        resume();
+        setTimeout(() => ui.veil.classList.add('is-off'), 200);
+    }
+
+    // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
+    return { mount, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { sky = v; }, pause, resume }) } };
+})();
