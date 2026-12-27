@@ -95,7 +95,10 @@
 .kg-title .mg-he { font-size: clamp(26px, 8vh, 46px); }
 .kg-title h1 { font-size: clamp(24px, 7vh, 38px); margin: 4px 0; }
 .kg-title p { margin-bottom: 4px; }
-.kg-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* En boîtes souples, et non en grille : quand on tourne un iPhone, Safari garde pour la grille la hauteur des textes d'une colonne étroite, et les cases sortent de l'écran. */
+.kg-chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+.kg-chapters > * { flex: 1 1 30%; min-width: 0; }
+.dt-chapters > * { flex-basis: 22%; }
 .kg-chapter { display: flex; flex-direction: column; justify-content: center; min-height: 62px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); text-align: left; line-height: 1.25; }
 .kg-chapter span { font-weight: 700; font-size: 16px; }
 .kg-chapter small { color: var(--soft); font-size: 13px; }
@@ -109,13 +112,16 @@
 .kg-big .mg-he { display: block; font-size: 24px; line-height: 1.2; }
 .mg-cards.is-many { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; max-width: 900px; }
 @media (orientation: portrait) {
-    .kg-chapters { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .kg-chapters { flex-flow: column; gap: 6px; }
+    .kg-chapters > * { flex: none; }
     .kg-chapter { min-height: 48px; }
     .mg-cards.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
 @media (max-height: 420px) {
     .kg-chapter { min-height: 54px; padding: 5px 12px; }
     .kg-chapter span { font-size: 15px; }
+    .kg-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+    .kg-title > :not(h1):not(.mg-he) { flex: 0 0 100%; }
     .mg-info { padding: 9px 14px; }
 }
 
@@ -133,6 +139,16 @@
 .sg-verse .is-now.is-hidden { border-color: var(--gold); }
 .sg-verse.is-wrong { animation: sg-shake .4s; }
 @keyframes sg-shake { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
+/* La consigne de la course, sous le verset : le chemin reste libre */
+.mg-ask.sg-hint { margin: 8px auto 0 !important; }
+/* Les vies de la course */
+.mg .sg-lives { flex: none; align-self: center; padding: 3px 12px 5px; border-radius: 14px; background: var(--panel); font-size: 24px; line-height: 1.4; color: #ff6b6b; white-space: nowrap; }
+@media (orientation: portrait) { .sg-top { flex-wrap: wrap; justify-content: space-between; } .sg-top .kg-mid { order: 3; flex: 0 0 100%; } }
+.sg-lives i { display: inline-block; font-style: normal; margin: 0 1px; }
+.sg-lives .is-lost { color: #ffffff38; }
+.sg-lives .is-now { animation: sg-lose .5s ease-out; }
+@keyframes sg-lose { from { color: #ff6b6b; transform: scale(1.9); } }
+.mg .sg-retry { display: block; margin: 0 auto; }
 .sg-card small { color: var(--soft); font-size: 13px; }
 .mg .sg-note { margin-top: 4px; color: var(--gold); }
 .mg .sg-line { width: fit-content; margin: 0 auto; padding: 2px 18px 6px; border-radius: 14px; background: var(--panel); font-size: 30px; line-height: 1.35; color: #ffffff73; }
@@ -142,7 +158,7 @@
 .sg-beat .mg-ask { max-width: 340px; margin: 0 !important; }
 .sg-drum i { position: absolute; inset: -4px; border: 3px solid #fff; border-radius: 50%; pointer-events: none; }
 .mg-veil .mg-row { justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .sg-verse.is-wrong { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sg-verse.is-wrong, .sg-lives .is-now { animation: none; } }
 
 /* « Le don de la Torah » : les endroits à toucher, les phrases de la grande scène, les deux Tables */
 .dt-pins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -150,7 +166,6 @@
 .dt-pin::before { content: ''; position: absolute; inset: 13px; border-radius: 50%; background: #fff7e6; box-shadow: 0 0 12px #f2c14e; }
 .dt-pin::after { content: ''; position: absolute; inset: -3px; border: 2px solid #fff; border-radius: 50%; animation: dt-ring 1.8s ease-out infinite; pointer-events: none; }
 @keyframes dt-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
-.dt-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .dt-caption { width: fit-content; max-width: min(680px, 100%); margin: 0 auto; padding: 8px 18px 10px; border-radius: 16px; background: #0b1020b8; text-align: center; animation: dt-in .8s ease-out; }
 .dt-caption p { font-size: 20px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
 .dt-caption small { color: var(--soft); font-size: 13px; }
@@ -163,6 +178,9 @@
 .dt-table .is-now { border-radius: 4px; box-shadow: inset 0 0 0 2px #b3701a; background: #fff6d980; }
 .dt-table .is-new { animation: dt-carve .7s ease-out; }
 @keyframes dt-carve { from { color: #d9600a; text-shadow: 0 0 14px #ffb14a; } }
-@media (orientation: portrait) { .dt-chapters { grid-template-columns: minmax(0, 1fr); } .dt-table { width: 150px; } }
+@media (orientation: portrait) { .dt-table { width: 150px; } }
 @media (max-height: 420px) { .dt-table li, .dt-table .mg-he { height: 28px; line-height: 28px; } .dt-table .mg-he { font-size: 20px; } .dt-caption p { font-size: 18px; } }
 @media (prefers-reduced-motion: reduce) { .dt-pin::after, .dt-caption, .dt-table .is-new { animation: none; } }
+@media (max-height: 330px) { .kg-title > p:not(.mg-he), .kg-chapter:not(.is-done) small { display: none; } .kg-chapter { min-height: 44px; } .sg-options { margin-top: 4px; } }
+/* Plus de quatre chapitres sur un écran court, tenu debout : une ligne par chapitre. */
+@media (orientation: portrait) and (max-height: 800px) { .kg-chapters:has(> :nth-child(5)) .kg-chapter { flex-direction: row; align-items: center; justify-content: space-between; } .kg-chapters:has(> :nth-child(5)) .kg-chapter:not(.is-done) small { display: none; } }

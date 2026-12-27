@@ -1,11 +1,11 @@
 // =========================================================================
-// === TORAHAXE — « LA MER S'OUVRE » : LE DÉCOR EN 3D (la mer, les murs d'eau, le peuple) ===
+// === TORAHAXE — « LA MER S'OUVRE » : LE DÉCOR EN 3D (la mer, les murs d'eau, le peuple) ===
 // =========================================================================
-// En coudées ; y = 0 est le niveau de la mer. Le rivage d'Égypte est en z = 0 et l'on va vers -z, vers l'est : le soleil se lève droit devant, quand on sort de l'eau. L'autre rive est en z = uEnd, que l'écran
-// fixe quand les versets sont finis : la mer est aussi longue qu'il le faut. Le fond et l'eau sont deux nappes qui suivent la caméra ; leur forme est calculée par la carte graphique
+// En coudées ; y = 0 est le niveau de la mer. Le rivage d'Égypte est en z = 0 et l'on va vers -z, vers l'est : le soleil se lève droit devant, quand on sort de l'eau. L'autre rive est en z = uEnd, que l'écran
+// fixe quand les versets sont finis : la mer est aussi longue qu'il le faut. Le fond et l'eau sont deux nappes qui suivent la caméra ; leur forme est calculée par la carte graphique
 // (`ground`, `water` plus bas), et `ground` existe aussi ici en JavaScript, pour poser les personnes et les rochers. Les deux doivent rester pareilles.
-// La mer s'ouvre avec uOpen : à 0 les deux nappes se touchent, puis elles s'écartent du rivage vers le large, et leur bord devient un mur.
-// Elle se referme avec uShut : tout ce qui est à l'ouest de cette ligne est refermé, et la ligne avance vers l'autre rive.
+// La mer s'ouvre avec uOpen : à 0 les deux nappes se touchent, puis elles s'écartent du rivage vers le large, et leur bord devient un mur.
+// Elle se referme avec uShut : tout ce qui est à l'ouest de cette ligne est refermé, et la ligne avance vers l'autre rive.
 // Les personnes, le ciel, les bouffées et les couleurs finales viennent de « Bâtis le Michkan » et de « La montée à Jérusalem ».
 (function (root) {
     'use strict';
@@ -25,7 +25,7 @@ float ground(vec2 p){float q=min(-p.y,p.y-uEnd),a=abs(p.x),land=smoothstep(0.,-4
  return h;}
 float shut(float z){return 1.-smoothstep(-45.,45.,z-uShut);}
 float opened(float z){return smoothstep(0.,1.,(uOpen*620.+z-2.)/70.)*shut(z);}
-// a : le côté (-1 ou 1), la hauteur dans le mur (0 à 1), l'éloignement du bord sur la mer.
+// a : le côté (-1 ou 1), la hauteur dans le mur (0 à 1), l'éloignement du bord sur la mer.
 vec3 water(vec3 a,float z){float o=opened(z),s=a.x,v=a.y,d=a.z;
  float w=${HALF}.*o+o*(.9*sin(z*.09+v*2.+uTime*.35)+.5*sin(z*.23-uTime*.6+v*4.)+1.6*(1.-v)*(1.-v)-2.6*v*v*v);
  float x=s*(w+d),t=uTime,g=ground(vec2(x,z)),k=(1.+2.2*uWind)*(.35+.65*smoothstep(0.,25.,d+20.*(1.-o)))*mix(.25,1.,smoothstep(0.,9.,-g));
@@ -48,7 +48,7 @@ void main(){
   if(uGait.y>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.y*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
   if(uGait.z>0.)p*=uGait.z;
   float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);
-  // Le vent : il ne touche que le bas des robes et des voiles. Les coiffures, les ceintures et les sacs ne bougent jamais.
+  // Le vent : il ne touche que le bas des robes et des voiles. Les coiffures, les ceintures et les sacs ne bougent jamais.
   if(vMat==7&&aUv.y>=0.&&aUv.y<=1.)p+=n*.03*sin(uTime*3.+p.y*2.+p.x*3.)*smoothstep(1.4,.3,aPos.y);
  }
  vNor=n;vWorld=p;gl_Position=uVP*vec4(p,1.);
@@ -61,12 +61,12 @@ float shadowAt(vec3 P,vec3 N){vec4 q=uLightVP*vec4(P+N*.16,1.);vec3 s=q.xyz*.5+.
  float a=0.;s.z-=.0008;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
 float shut(float z){return 1.-smoothstep(-45.,45.,z-uShut);}
 float opened(float z){return smoothstep(0.,1.,(uOpen*620.+z-2.)/70.)*shut(z);}
-// La couleur de l'eau à travers un mur : claire et verte près de la surface, sombre au fond, dorée du côté du soleil.
+// La couleur de l'eau à travers un mur : claire et verte près de la surface, sombre au fond, dorée du côté du soleil.
 vec3 deep(float y,vec3 d){float k=smoothstep(1.,-22.,y);vec3 c=mix(vec3(.10,.52,.50),vec3(.012,.12,.21),k);vec3 l=uHor*.45+uZen*.75+uSunC*.10;float s=max(dot(d,uSun),0.);
  return c*l+uSunC*vec3(.30,.55,.40)*(pow(s,4.)*.30+pow(s,24.)*.5)*(1.-.6*k);}
 // Des lignes de lumière qui bougent, comme au fond d'une piscine.
 float caustic(vec2 p){p+=.6*vec2(noise(vec3(p*.7,uTime*.35)),noise(vec3(p*.7+9.,uTime*.3)));float a=abs(noise(vec3(p*1.1,uTime*.45))-.5),b=abs(noise(vec3(p*1.7+4.,uTime*.4))-.5);return pow(1.-min(1.,min(a,b)*5.),3.);}
-// Un poisson par case, parfois : un corps, une queue, et le chemin qu'il suit.
+// Un poisson par case, parfois : un corps, une queue, et le chemin qu'il suit.
 vec2 fish(vec2 p,float seed,float way){p.x+=uTime*way;p/=vec2(13.,5.);vec2 i=floor(p);float h=hash(vec3(i,seed));if(h<.52)return vec2(0.);vec2 f=(fract(p)-.5)*vec2(13.,5.);float s=mix(.8,1.7,fract(h*37.));f.y+=(fract(h*91.)-.5)*2.4+.25*sin(uTime*1.1+h*40.);f.x+=(fract(h*53.)-.5)*5.;f/=s;f.x*=sign(way);
  f.y+=.10*sin(f.x*2.+uTime*7.+h*30.)*smoothstep(-.5,1.6,f.x);float body=length(f*vec2(.8,2.1))-.8;float tail=max(abs(f.y)-(f.x-.75)*.55,max(.75-f.x,f.x-1.75));return vec2(smoothstep(.10,-.12,min(body,tail)),fract(h*17.));}
 void main(){
@@ -83,7 +83,7 @@ void main(){
   vec3 D=refract(-Vw,N,.75);if(dot(D,D)<.01)D=-Vw;
   // La mer vue d'en haut.
   vec3 top=mix(vec3(.02,.13,.17),vec3(.05,.30,.31),clamp(r1*.7+.2,0.,1.))*(uHor*.5+uZen*.8+uSunC*.12)+uSunC*vec3(.05,.16,.13)*pow(max(dot(-Vw,uSun),0.),3.);
-  // Le mur : la lumière qui traverse, les poissons, les filets d'eau qui coulent.
+  // Le mur : la lumière qui traverse, les poissons, les filets d'eau qui coulent.
   vec3 body=deep(P.y,D);float side=sign(P.x);
   vec3 D0=refract(-Vw,G0,.75);vec3 T=D0/max(abs(D0.x),.2);vec3 q1=P+T*2.5,q2=P+T*7.;
   if(wall>.05&&dist<170.){vec2 f1=fish(q1.zy,side+2.,-2.2*side);float f2=fish(q2.zy*1.15+31.,side+7.,1.5*side).x;float seen=smoothstep(-1.,-4.,P.y)*smoothstep(-23.,-18.,P.y)*smoothstep(170.,70.,dist);
@@ -96,7 +96,7 @@ void main(){
   col=mix(col,env,fr*mix(.95,.55,wall));
   vec3 H=normalize(uSun+Vw);float nh=max(dot(N,H),0.);col+=uSunC*(pow(nh,260.)*4.+pow(nh,40.)*.16)*mix(1.,.55,wall);
   col+=uFireC*fire*(pow(max(dot(N,normalize(fL+Vw)),0.),60.)*1.6+.03);
-  // L'écume : au bord du mur, à son pied, dans les filets les plus épais ; et la ligne du rivage.
+  // L'écume : au bord du mur, à son pied, dans les filets les plus épais ; et la ligne du rivage.
   float crest=smoothstep(-3.4,.6,P.y)*wall+smoothstep(7.,0.,vUv.y)*vCol.x*(1.-wall);float foot=smoothstep(vCol.y+3.2,vCol.y+.2,P.y)*wall;
   float shore=smoothstep(-1.3,-.1,vCol.y-P.y)*(1.-wall);float run=smoothstep(.60,.80,st*.65+fi*.35+.14*crest)*wall;
   float seam=vCol.x*(1.-vCol.x)*4.*smoothstep(10.,0.,abs(P.x));
@@ -124,7 +124,7 @@ void main(){
   else if(vMat==6){float w=noise(P*vec3(2.,7.,2.));base*=.65+.55*w;}
   else if(vMat==22){thin=.35;rough=.5;}
   float NL=dot(N,uSun),sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4)),NV=clamp(dot(N,Vw),.03,1.);
-  // Au fond du chemin, le ciel n'est qu'une bande : le reste de la lumière vient de l'eau.
+  // Au fond du chemin, le ciel n'est qu'une bande : le reste de la lumière vient de l'eau.
   float low=opened(P.z)*smoothstep(-2.,-16.,P.y);vec3 amb=mix(uGnd,mix(uHor,uZen,.42),N.y*.5+.5);amb=mix(amb,amb*.62+vec3(.10,.30,.30)*(uHor*.5+uZen*.7+uSunC*.05),low)*ao;
   vec3 diff=amb+uSunC*max(NL,0.)*sh*.9+uSunC*thin*(max(-NL,0.)*.6*mix(.4,1.,sh)+.05)+uFireC*fire*(max(dot(N,fL),0.)*.9+.08);
   vec3 H=normalize(uSun+Vw);float s=pow(max(dot(N,H),0.),mix(60.,10.,rough))*(1.-rough*.7);
@@ -133,8 +133,8 @@ void main(){
  float fog=1.-exp(-pow(dist*uFog,1.4));col=mix(col,skyLite(fd)*.92,fog);
  o=vec4(min(col,vec3(30.)),1.);
 }`;
-    // La colonne : ici, la nuée bouillonne et le feu monte.
-    const swap = (s, a, b) => { if (!s.includes(a)) throw new Error('bouffées : ' + a); return s.replace(a, b); };
+    // La colonne : ici, la nuée bouillonne et le feu monte.
+    const swap = (s, a, b) => { if (!s.includes(a)) throw new Error('bouffées : ' + a); return s.replace(a, b); };
     const puffFs = swap(swap(S.shaders.puffFs, 'vec3(vQ*1.25,vK.y*41.+uTime*.05)', 'vec3(vQ*1.25-vec2(0.,uTime*mix(.16,.42,uNight)),vK.y*41.+uTime*.12)'), 'vec3(vQ*3.1,vK.y*17.-uTime*.09)', 'vec3(vQ*3.1-vec2(0.,uTime*mix(.3,1.1,uNight)),vK.y*17.-uTime*.2)');
     const shaders = Object.assign({}, S.shaders, { sceneVs, sceneFs, puffFs });
 
@@ -146,13 +146,13 @@ void main(){
         let h = prof(q) + 0.18 * sin(x * 0.31 + z * 0.23) * sin(z * 0.17 - 1) * smooth(2, 14, Math.abs(q));
         h += smooth(7, 16, a) * 1.1 * (0.6 + 0.4 * sin(z * 0.13)) * smooth(14, 50, q);
         h += land * smooth(20, 90, a) * (7 + 5 * sin(x * 0.031 + z * 0.021) + 3 * sin(x * 0.07 - z * 0.05));
-        // Le désert se referme sur le campement (Exode 14:3) : des hauteurs de chaque côté, et une vallée d'où viennent les chars.
+        // Le désert se referme sur le campement (Exode 14:3) : des hauteurs de chaque côté, et une vallée d'où viennent les chars.
         h += smooth(8, 70, z) * smooth(48, 150, a) * (17 + 9 * sin(x * 0.033 + 2) + 6 * sin(z * 0.041 + x * 0.02)) + smooth(90, 230, z) * smooth(26, 130, a) * (24 + 12 * sin(x * 0.027 + z * 0.013) + 8 * sin(z * 0.037 - x * 0.03));
         const far = smooth(end - 60, end - 320, z);
         return h + far * smooth(18, 170, a) * (38 + 22 * sin(x * 0.021 + 1) + 12 * sin(z * 0.03 + x * 0.05)) + smooth(end - 260, end - 520, z) * (34 + 12 * sin(x * 0.017));
     }
 
-    // --- Les deux nappes. Serrées près de la caméra, lâches au loin ; l'écran les déplace par pas de STEP. ---------------------------------------------------------------------
+    // --- Les deux nappes. Serrées près de la caméra, lâches au loin ; l'écran les déplace par pas de STEP. ---------------------------------------------------------------------
     const STEP = 4;
     const LINES = (() => { const z = []; for (let k = 26; k > 0; k--) z.push(k * STEP + (k > 16 ? Math.pow(k - 16, 2.4) * 1.6 : 0)); z.push(0); for (let k = 1; k <= 84; k++) z.push(-(k * STEP + (k > 46 ? Math.pow(k - 46, 2.25) * 0.75 : 0))); return z; })();
     function sheetOf(columns, vertex) {
@@ -173,6 +173,9 @@ void main(){
         const m = new M().style(color, MAT.rock), a = seed * 1.7;
         return m.sheet((u, v) => { const t = u * Math.PI * 2, f = (v - 0.5) * Math.PI, r = 1 + 0.2 * sin(t * 3 + a) * Math.cos(f) + 0.14 * sin(t * 5 + f * 4 + a * 2) + 0.12 * sin(f * 5 + a); return [Math.cos(t) * Math.cos(f) * r, 0.25 + sin(f) * 0.72 * r, sin(t) * Math.cos(f) * r * 0.85]; }, 18, 11);
     }
+    // Les rochers de la course. Bas et roux, larges d'un chemin : on les saute. Hauts et sombres, en aiguille : on les contourne.
+    function hurdle(seed) { const m = new M(); [[-1.5, 0.95], [0.1, 1.12], [1.55, 0.9]].forEach(([x, s], k) => m.style(lin(k === 1 ? '#b0623c' : '#96502f'), MAT.rock).sheet((u, v) => { const t = u * Math.PI * 2, f = (v - 0.5) * Math.PI, a = seed * 2.1 + k, r = s * (1 + 0.12 * sin(t * 3 + a) * Math.cos(f) + 0.1 * sin(t * 5 + f * 4 + a)); return [x + Math.cos(t) * Math.cos(f) * r * 1.05, 0.2 + sin(f) * 0.72 * r, sin(t) * Math.cos(f) * r * 0.8]; }, 14, 9)); return m; }
+    function spire(seed) { const m = new M(); [[0, 0, 1.55, 5.4], [-1.35, 0.4, 0.95, 3.1], [1.3, 0.2, 1.05, 3.9]].forEach(([x, z, w, h], k) => m.style(lin('#5d5668'), MAT.rock).sheet((u, v) => { const t = u * Math.PI * 2, a = seed * 1.9 + k * 2, r = w * (1 - Math.pow(v, 1.7) * 0.86) * (1 + 0.14 * sin(t * 3 + a + v * 2) + 0.09 * sin(t * 5 + v * 9 + a)); return [x + Math.cos(t) * r + 0.3 * v * sin(a), -0.3 + v * h, z + sin(t) * r * 0.85]; }, 16, 12)); return m; }
     function coral(seed, color) {
         const m = new M().style(color, MAT.coral), r = rand(seed * 971 + 3);
         const grow = (p, d, len, w, n) => { const e = V.add(p, V.mul(V.norm(d), len)); m.tube([p, V.add(V.mix(p, e, 0.5), [r() * 0.1 - 0.05, 0, r() * 0.1 - 0.05]), e], t => w * (1 - 0.35 * t), 6); if (!n) { m.ball(e[0], e[1], e[2], w * 0.8, 6); return; } for (let k = 0; k < 2 + (r() > 0.6 ? 1 : 0); k++) grow(e, V.add(d, [r() * 1.7 - 0.85, 0.25 + r() * 0.3, r() * 1.7 - 0.85]), len * 0.78, w * 0.68, n - 1); };
@@ -192,7 +195,7 @@ void main(){
     }
     const withDrum = o => drum(S.person(Object.assign({ arms: 'shoulder' }, o)), 0.62, 3.36, -0.2, 0.42);
     function pack(m, color) { return m.style(color, 7).ball(0.02, 2.05, 0.42, 0.34, 12, 1.15).tube([[-0.2, 2.5, 0.22], [0, 2.42, 0.5], [0.24, 2.5, 0.22]], 0.05, 6); }
-    // Les enfants : la même forme, plus petite à l'écran.
+    // Les enfants : la même forme, plus petite à l'écran.
     function boy() { return pack(S.person({ robe: lin('#1f8a92'), head: 'cap', headColor: lin('#f3eee2'), hair: lin('#3a2416'), belt: lin('#f2c14e') }), lin('#b5793e')); }
     function girl() {
         const m = S.person({ robe: lin('#c8503f'), head: 'none', hair: lin('#4a2b18'), belt: lin('#f2c14e'), wide: 1.05 });
@@ -205,18 +208,18 @@ void main(){
     }
 
     // --- Le campement et ce qui l'entoure (Exode 14:2, avec Rachi) ---------------------------------------------------------------------------------------------------------------
-    // Un des deux rochers dressés de Pi-ha'Hirot : haut de 1, agrandi à l'écran.
+    // Un des deux rochers dressés de Pi-ha'Hirot : haut de 1, agrandi à l'écran.
     function crag(seed) {
         const a = seed * 2.3;
         return new M().style(lin('#a9693f'), MAT.rock).sheet((u, v) => {
             const t = u * Math.PI * 2 + Math.PI / 2, y = Math.min(1, v * 1.12), cap = v > 0.88 ? Math.sqrt(Math.max(0, 1 - Math.pow((v - 0.88) / 0.12, 2))) : 1;
-            // Des pans cassés, des failles et des bancs de pierre ; la couture de la nappe est du côté caché.
+            // Des pans cassés, des failles et des bancs de pierre ; la couture de la nappe est du côté caché.
             const saw = (q, s) => Math.abs(((q * s / (Math.PI * 2) + 10) % 1) - 0.5) * 2, bank = sin(y * 13 + 1.4 * sin(t * 2 + a)) + 0.6 * sin(y * 31 + 2 * sin(t * 3 + a));
             const r = (0.34 - 0.15 * Math.pow(y, 0.7)) * (1 + 0.15 * sin(t * 2 + a) + 0.13 * (saw(t, 5) - 0.5) + 0.09 * (saw(t + y * 0.35 + 0.12 * sin(y * 9 + a), 11) - 0.5) + 0.02 * sin(t * 17 + y * 19) + 0.028 * bank) * cap;
             return [Math.cos(t) * r + 0.05 * y * sin(a), y * (0.93 + 0.07 * sin(t * 2 + a)) - 0.04, sin(t) * r];
         }, 88, 72);
     }
-    // Baal-Tsefon : une grande statue de pierre, sans visage. Trente coudées, socle compris.
+    // Baal-Tsefon : une grande statue de pierre, sans visage. Trente coudées, socle compris.
     function idol() {
         const m = new M(), stone = lin('#b88f62'), dark = lin('#8d6a48');
         m.style(dark, MAT.rock).box(-5.4, -2, -5.4, 5.4, 1.6, 5.4, 0.25).box(-4.5, 1.6, -4.5, 4.5, 3.4, 4.5, 0.2);
@@ -225,13 +228,13 @@ void main(){
         m.lathe(0, 0.2, [[1.6, 9.2], [1.95, 9.4], [1.75, 12], [1.55, 13.4], [1.7, 15], [2.05, 17.4], [1.9, 18.6], [0.8, 19.4], [0.72, 20.2]], 22, 1.45);
         [-1, 1].forEach(s => { m.ball(s * 2.85, 18, 0.2, 0.95, 12); m.tube([[s * 2.95, 18, 0.2], [s * 3.2, 15, 0.2], [s * 3.1, 12.2, -0.1], [s * 2.95, 10.6, -0.4]], t => 0.72 - 0.14 * t, 10).ball(s * 2.93, 10.4, -0.45, 0.68, 10); });
         m.ball(0, 21.5, 0.1, 1.35, 18, 1.2);
-        // La coiffe, les deux cornes et la haute couronne ; un collier et une ceinture peints.
+        // La coiffe, les deux cornes et la haute couronne ; un collier et une ceinture peints.
         m.style(dark, MAT.rock).lathe(0, 0.35, [[1.62, 19.4], [1.72, 20.6], [1.6, 22.2], [1.3, 23], [1.1, 24.2], [0.85, 26.4], [0.5, 27.8], [0.62, 28.4], [0.4, 29], [0, 29.1]], 20);
         [-1, 1].forEach(s => m.tube([[s * 1.2, 22.8, 0], [s * 2.2, 23.1, -0.3], [s * 2.75, 24.2, -0.5], [s * 2.6, 25.4, -0.5]], t => 0.34 * (1 - 0.75 * t), 8));
         m.style(lin('#b9862f'), MAT.rock).lathe(0, 0.2, [[1.93, 17.9], [2.12, 17.7], [2.1, 17.1], [1.95, 16.9]], 22, 1.47).lathe(0, 0.2, [[1.62, 13], [1.74, 13.1], [1.74, 13.7], [1.62, 13.8]], 22, 1.47);
         return m;
     }
-    // Migdol, « la tour » : un poste de guet sur une hauteur.
+    // Migdol, « la tour » : un poste de guet sur une hauteur.
     function tower() {
         const m = new M().style(lin('#c39a68'), MAT.rock);
         m.box(-5, -4, -5, 5, 13, 5, 0.3).box(-5.7, 13, -5.7, 5.7, 14.2, 5.7, 0.2);
@@ -249,7 +252,7 @@ void main(){
     }
     function bush() { const m = new M().style(lin('#7c7a45'), 9), r = rand(77); for (let k = 0; k < 26; k++) { const a = k * 2.399, l = 0.7 + r() * 0.6, w = 0.35 + r() * 0.6; m.tube([[0, 0, 0], [Math.cos(a) * w * 0.5, l * 0.6, sin(a) * w * 0.5], [Math.cos(a) * w, l, sin(a) * w]], t => 0.035 * (1 - 0.6 * t), 4); } return m; }
 
-    // --- L'armée d'Égypte : vue de loin, donc en formes simples, par rangées. -----------------------------------------------------------------------------------------------------------
+    // --- L'armée d'Égypte : vue de loin, donc en formes simples, par rangées. -----------------------------------------------------------------------------------------------------------
     const linen = lin('#eee6d2'), tan = lin('#9a6238');
     function soldier(m, x, y, z, o) {
         const p = (a, q, c) => [x + a, y + q, z + c];
@@ -301,10 +304,10 @@ void main(){
         miriam: () => withDrum({ robe: lin('#6b3f86'), head: 'veil', headColor: lin('#f0e4c8'), wide: 1.06, belt: lin('#e0b04a') }), danceA: () => withDrum({ robe: lin('#b8433f'), head: 'veil', headColor: lin('#f0d9a0'), wide: 1.06 }), danceB: () => withDrum({ robe: lin('#2f7f86'), head: 'veil', headColor: lin('#f3eee2'), wide: 1.06 }), danceC: () => withDrum({ robe: lin('#c78a2f'), head: 'veil', headColor: lin('#c9d9d6'), wide: 1.06 }),
         lamb: K.FORMS.lamb, goat: K.FORMS.goat,
         crag1: () => crag(1), crag2: () => crag(3), idol, tower, tent1: () => tent(lin('#4a3526')), tent2: () => tent(lin('#a58a62')), bush, chariots1: () => chariots(0), chariots2: () => chariots(2), troop, pharaoh,
-        rock1: () => rock(1, lin('#8d8375')), rock2: () => rock(4, lin('#6f6a66')), coral1: () => coral(2, lin('#d8543f')), coral2: () => coral(5, lin('#d98a3a')), coral3: () => coral(9, lin('#a8478f')), shell, star
+        low1: () => hurdle(1), low2: () => hurdle(2), tall1: () => spire(1), tall2: () => spire(2), rock1: () => rock(1, lin('#8d8375')), rock2: () => rock(4, lin('#6f6a66')), coral1: () => coral(2, lin('#d8543f')), coral2: () => coral(5, lin('#d98a3a')), coral3: () => coral(9, lin('#a8478f')), shell, star
     };
 
-    // --- Les heures, de -1 à 4 : l'après-midi de l'arrivée, la nuit, la fin de la nuit (la lune est passée à l'ouest), avant l'aube, l'aube, le matin ---------------------------------------------------------------------------------------------------------------
+    // --- Les heures, de -1 à 4 : l'après-midi de l'arrivée, la nuit, la fin de la nuit (la lune est passée à l'ouest), avant l'aube, l'aube, le matin ---------------------------------------------------------------------------------------------------------------
     const HOURS = [
         { sun: [0.62, 0.46, 0.62], sunC: [3.2, 2.35, 1.45], zen: [0.15, 0.32, 0.64], hor: [0.68, 0.62, 0.56], gnd: [0.24, 0.18, 0.13], exp: 0.7, night: 0 },
         { sun: [-0.35, 0.62, -0.7], sunC: [0.13, 0.17, 0.27], zen: [0.008, 0.014, 0.042], hor: [0.022, 0.036, 0.075], gnd: [0.012, 0.014, 0.022], exp: 1.75, night: 1 },
@@ -317,8 +320,8 @@ void main(){
         const k = Math.max(0, Math.min(4.999, h + 1)), i = Math.floor(k), f = k - i, a = HOURS[i], b = HOURS[i + 1], v = q => V.mix(a[q], b[q], f), n = q => a[q] + (b[q] - a[q]) * f;
         return { sun: V.norm(v('sun')), sunC: v('sunC'), zen: v('zen'), hor: v('hor'), gnd: v('gnd'), exp: n('exp'), night: n('night') };
     }
-    // La colonne : de nuée le jour, de feu la nuit (le programme des bouffées le sait par uNight).
-    // Avec `t`, elle vit : les bouffées montent en tournant, et celles qui s'effacent en haut renaissent en bas.
+    // La colonne : de nuée le jour, de feu la nuit (le programme des bouffées le sait par uNight).
+    // Avec `t`, elle vit : les bouffées montent en tournant, et celles qui s'effacent en haut renaissent en bas.
     function pillar(x, y, z, size, t) {
         const out = [], q = t || 0;
         for (let k = 0; k < 26; k++) {

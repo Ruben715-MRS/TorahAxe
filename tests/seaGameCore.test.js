@@ -112,7 +112,7 @@ test('La mer s’ouvre : on arrive de jour, la mer s’ouvre et l’on traverse 
 test('La mer s’ouvre : au bord de la mer, les gens et la colonne bougent ; l’armée arrive après le campement (Exode 14:2-10)', () => {
     assert.deepStrictEqual(C.CHAPTERS[0].steps.map(s => s.id), ['camp', 'army', 'cloud', 'go', 'wade']);
     const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
-    assert.strictEqual((code.match(/S\.pillar\(/g) || []).length, (code.match(/, (?:8|5|3\.4), clock\)/g) || []).length, 'une colonne sans le temps serait immobile');
+    assert.strictEqual((code.match(/S\.pillar\(/g) || []).length, (code.match(/, (?:8|5|3\.4|mix\(8, 12, smooth\(70, GATE, post\[2\]\)\)), clock\)/g) || []).length, 'une colonne sans le temps serait immobile');
     assert.match(code, /living\(k, form/);
 });
 
@@ -126,4 +126,55 @@ test('La mer s’ouvre : après la traversée on se retourne, l’armée est dan
 test('« Sortie d’Égypte » : la traversée reste de nuit, et le jour ne se lève qu’à la sortie de l’eau (Exode 14:20-27)', () => {
     const line = fs.readFileSync(path.join(__dirname, '..', 'js/app/exodus-game.js'), 'utf8').split('\n').find(l => /const night = scene/.test(l));
     assert.match(line, /scene === 'wade' \|\| scene === 'split' \|\| scene === 'cross' \? 1 : scene === 'climb'/);
+});
+
+test('les rochers : toujours un passage, jamais collés aux mots ni les uns aux autres', () => {
+    [false, true].forEach(hard => {
+        for (let n = 0; n < 60; n++) {
+            const r = C.run(hard), kinds = new Set();
+            while (r.phase !== 'end') {
+                if (r.phase === 'verse') C.nextVerse(r);
+                const at = {}; r.rocks.filter(k => k.at > r.dist).forEach(k => { (at[k.at] = at[k.at] || []).push(k); kinds.add(k.kind); });
+                const spots = Object.keys(at).map(Number).sort((a, b) => a - b);
+                assert.ok(spots.length >= 1);
+                spots.forEach((z, k) => {
+                    assert.strictEqual(new Set(at[z].map(q => q.lane)).size, at[z].length);
+                    assert.ok(at[z].filter(q => q.kind === 'tall').length < 3, 'il reste un chemin sans rocher trop haut');
+                    assert.ok(r.row.at - z >= 14 && z - r.dist >= 14);
+                    if (k) assert.ok(z - spots[k - 1] >= C.speed(r) * 0.7, 'le temps de retomber');
+                });
+                C.advance(r, 60, r.row.words.find(w => w.right).lane);
+            }
+            assert.ok(kinds.has('low') && kinds.has('tall'));
+        }
+    });
+});
+
+test('un rocher bas se saute, un rocher haut s’évite, un choc coûte une vie', () => {
+    const only = kind => { const r = C.run(false); r.rocks = [{ at: 20, lane: 0, kind }]; r.dist = 21; return r; };
+    assert.strictEqual(C.bump(only('low'), 2, 0, C.JUMP.high), null);
+    assert.strictEqual(C.bump(only('low'), 2, 1, 0), null);
+    assert.strictEqual(C.bump(only('tall'), 2, -1, 0), null);
+    assert.deepStrictEqual(C.bump(only('tall'), 2, 0, C.JUMP.high), { kind: 'tall', lives: 2, down: false });
+    const r = only('low');
+    assert.strictEqual(C.bump(r, 2, 0, 0).lives, 2);
+    r.rocks.push({ at: 22, lane: 0, kind: 'low' }); r.dist = 23;
+    assert.strictEqual(C.bump(r, 2, 0, 0), null, 'un répit après chaque choc');
+    assert.strictEqual(C.height(0), 0); assert.strictEqual(C.height(C.JUMP.time), 0); assert.ok(C.height(C.JUMP.time / 2) > C.CLEAR);
+});
+
+test('sans vie, on reprend le verset au début ; un verset terminé rend une vie', () => {
+    const r = C.run(false);
+    while (r.phase === 'run') C.advance(r, 60, r.row.words.find(w => w.right).lane);
+    const before = r.found; r.lives = 1; C.nextVerse(r);
+    C.advance(r, 60, r.row.words.find(w => w.right).lane);
+    assert.ok(r.found > before);
+    r.rocks = [{ at: r.dist, lane: 0, kind: 'low' }];
+    assert.strictEqual(C.bump(r, 1, 0, 0).down, true);
+    assert.strictEqual(r.phase, 'down'); assert.strictEqual(C.advance(r, 60, 0), null);
+    C.retry(r);
+    assert.deepStrictEqual([r.phase, r.lives, r.verse, r.k, r.found], ['run', C.LIVES, 1, 0, before]);
+    r.lives = 1;
+    while (r.phase === 'run') C.advance(r, 60, r.row.words.find(w => w.right).lane);
+    assert.strictEqual(r.lives, 2);
 });

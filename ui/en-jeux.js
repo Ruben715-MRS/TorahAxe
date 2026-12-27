@@ -1787,7 +1787,7 @@ window.TORAHAXE_UI.games = {
   "L’eau comme une muraille": "Water like a wall",
   "En pleine nuit, les enfants d’Israël entrent dans la mer à pied sec. La colonne de feu les éclaire, et l’eau se dresse comme une muraille à leur droite et à leur gauche. Le Midrach raconte qu’il y avait douze chemins, un par tribu, et que l’eau était devenue dure comme du verre (Tan’houma, Bechala’h 10).": "In the middle of the night, the children of Israel walk into the sea on dry ground. The pillar of fire gives them light, and the water stands like a wall on their right and on their left. The Midrash tells that there were twelve paths, one for each tribe, and that the water became as hard as glass (Tanchuma, Beshalach 10).",
   "La traversée et le chant": "The crossing and the song",
-  "Cours entre les murs d’eau, ramasse les mots de la Chira, puis chante !": "Run between the walls of water, gather the words of the Song, then sing!",
+  "Cours, saute par-dessus les rochers, ramasse les mots de la Chira, puis chante !": "Run, jump over the rocks, gather the words of the Song, then sing!",
   "À pied sec": "On dry ground",
   "Se retourner": "Turn around",
   "Tu as traversé la mer et tu as trouvé tous les mots ! Mais derrière toi, le sol gronde… Les Égyptiens sont entrés dans la mer, eux aussi.": "You have crossed the sea and found all the words! But behind you, the ground is rumbling… The Egyptians have gone into the sea too.",
