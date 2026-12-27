@@ -163,6 +163,11 @@
             { text: 'La Torah le dit trois fois : on ne cuit pas, on ne mange pas et on ne tire aucun profit d’un mélange de viande et de lait. Pour la volaille, l’interdit vient des Sages.', ref: 'Exode 23:19 ; 34:26 ; Deutéronome 14:21 ; Yoré Déa 87' },
             { text: 'Après la viande, on attend avant de prendre du lait, et chaque famille a sa vaisselle.', ref: 'Yoré Déa 89' }
         ] },
+        // À RELIRE PAR UN RAV : le lait chamour (les positions et les références).
+        { id: 'chamour', title: 'Le lait chamour', hint: 'Un lait dont la traite a été surveillée', items: [
+            { text: 'Le « halav Israël » est un lait dont la traite a été surveillée par un Juif. Les Sages l’ont demandé de peur qu’on y mêle le lait d’un animal interdit.', ref: 'Yoré Déa 115:1' },
+            { text: 'Là où la loi et les contrôles empêchent ce mélange, des décisionnaires permettent le lait ordinaire, comme Rav Moché Feinstein, qui recommande toutefois aux plus scrupuleux d’être stricts. D’autres exigent toujours la surveillance. Suivez l’usage de votre famille et demandez à votre rav.', ref: 'Igrot Moshé, Yoré Déa 1:47' }
+        ] },
         { id: 'vegetal', title: 'Fruits, légumes et œufs', hint: 'Permis, mais à vérifier', items: [
             { text: 'Les insectes sont interdits : on lave et on examine les légumes à feuilles, les herbes, les choux, certains fruits secs et les légumineuses.', ref: 'Yoré Déa 84' },
             { text: 'Œuf avec une tache de sang : beaucoup le jettent en entier ; des autorités permettent, pour les œufs d’élevage non fécondés, de retirer seulement la tache.', ref: 'Yoré Déa 66:3' },
@@ -172,7 +177,7 @@
         { id: 'produits', title: 'Les produits du commerce', hint: 'La liste des ingrédients ne suffit pas', items: [
             { text: 'Présure, gélatine, émulsifiants (E471), arômes, vinaigre de vin, chaînes de fabrication partagées : « sans porc » ou « végétarien » ne veut pas dire casher. On se fie à une surveillance reconnue (« hekhsher ») ou aux listes d’un Beth Din.', ref: '' },
             { text: 'Vin et jus de raisin : seulement sous surveillance. Un vin « mévouchal » (chauffé) reste permis même servi par un non-Juif.', ref: 'Yoré Déa 123' },
-            { text: 'Le fromage demande une surveillance juive ; beaucoup ne prennent aussi que du lait surveillé (« halav Israël »).', ref: 'Yoré Déa 115' },
+            { text: 'Le fromage demande une surveillance juive particulière, même pour qui boit du lait ordinaire.', ref: 'Yoré Déa 115:2' },
             { text: 'Les Sages ont encadré le pain et certains plats cuits par un non-Juif (« pat Israël », « bichoul Israël »). Pour la cuisson, il faut selon le Choulhan Aroukh qu’un Juif pose le plat sur le feu ; selon le Rema (Ashkénazes), allumer le feu suffit.', ref: 'Yoré Déa 112 et 113' }
         ] },
         { id: 'cuisine', title: 'La vaisselle et la cuisine', hint: 'Le goût passe d’un aliment à l’ustensile', items: [
