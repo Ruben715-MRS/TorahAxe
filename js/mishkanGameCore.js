@@ -9,6 +9,7 @@
 //    (Rachi sur Exode 26:35 ; Yoma 33b) ;
 //  - l'arche en travers, du nord au sud, ses barres d'est en ouest ; les autres ustensiles dans la longueur, d'est en ouest (Mena'hot 98a ; pour la ménorah, 98b rapporte aussi
 //    l'avis du nord au sud) ;
+//  - l'autel de cuivre à dix coudées de la Tente (Baraïta de Melekhet haMichkan 5) ;
 //  - la cuve entre la Tente et l'autel, tirée vers le sud pour ne pas s'interposer (Rachi sur Exode 30:18 ; Zevahim 59a) ;
 //  - les branches de la ménorah montent droit, en diagonale (Rachi sur Exode 25:32) ; d'autres les disent arrondies.
 // À RELIRE PAR UN RAV : tous les textes et toutes les places de ce fichier.
@@ -24,9 +25,9 @@
         table: { x: 34, z: 23, w: 2, d: 1 },
         menorah: { x: 34, z: 27.5, w: 1.8, d: 0.6 },
         goldAltar: { x: 37, z: 25, w: 1, d: 1 },
-        altar: { x: 65, z: 25, w: 5, d: 5 },
-        ramp: { x: 65, z: 34.5, w: 3.6, d: 14 },
-        laver: { x: 56, z: 31.6, w: 2.6, d: 2.6 }
+        altar: { x: 62.5, z: 25, w: 5, d: 5 },
+        ramp: { x: 62.5, z: 34.5, w: 3.6, d: 14 },
+        laver: { x: 55.3, z: 32, w: 2.6, d: 2.6 }
     };
 
     // Les étapes, dans l'ordre d'Exode 40. `spots` : les endroits proposés, le premier est le bon. `hint` : l'aide après une erreur de choix ; `where` : après une erreur de place.
@@ -70,7 +71,7 @@
 
     // Pendant la visite : ce qu'on lit en s'approchant. `r` : à quelle distance du milieu. Les ustensiles reprennent le texte de leur étape.
     var VISIT = [
-        { id: 'court', x: 97, z: 25, r: 9 }, { id: 'altar', x: 65, z: 25, r: 8 }, { id: 'laver', x: 56, z: 31.6, r: 5 }, { id: 'table', x: 34, z: 23, r: 3.6 },
+        { id: 'court', x: 97, z: 25, r: 9 }, { id: 'altar', x: 62.5, z: 25, r: 8 }, { id: 'laver', x: 55.3, z: 32, r: 5 }, { id: 'table', x: 34, z: 23, r: 3.6 },
         { id: 'menorah', x: 34, z: 27.5, r: 3.6 }, { id: 'goldAltar', x: 37, z: 25, r: 2.6 }, { id: 'massakh', x: 51, z: 25, r: 4.5 }
     ];
     var NOTES = {

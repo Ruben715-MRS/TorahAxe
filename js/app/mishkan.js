@@ -301,7 +301,7 @@ function mknPlanSvg(view) {
     draw('menorah', 'mkn-gold', (g, r) => mknSvg('circle', { cx: r.x + r.w / 2, cy: r.y + r.h / 2, r: r.w / 2, class: 'mkn-gold' }, g));
     draw('goldAltar', 'mkn-gold');
     // Les numéros, à côté de chaque élément.
-    const at = { holyOfHolies: [26, 28.3], holy: [43, 25], ark: [25, 22.9], table: [41.3, 21.5], menorah: [41, 28.6], goldAltar: [33.5, 27.2], parokhet: [30, 18.9], massakh: [50, 18.9] };
+    const at = { holyOfHolies: [26, 28.3], holy: [43, 25], ark: [25, 22.2], table: [34, 21.1], menorah: [36.2, 28.4], goldAltar: [38.9, 25], parokhet: [30, 18.9], massakh: [50, 18.9] };
     Object.keys(at).forEach(id => mknBadge(svg, num(id), at[id][0], at[id][1], 1.15));
     mknDim(svg, 20, 34.2, 50, 34.2, t('tools.mkn_dim_cubits', { n: 30 }), 1.7);
     mknDim(svg, 20, 16.5, 30, 16.5, '10', 1.5);
@@ -647,7 +647,9 @@ function mknLayersSvg() {
     mknSvg('rect', { x: right, y: base - 40, width: 1.5, height: 40, class: 'mkn-plank' }, svg);
     M.LAYERS.forEach((l, i) => {
         const o = 3 + i * 3.2;
-        mknSvg('path', { d: 'M' + (left - o) + ' ' + base + ' V' + (base - 40 - o) + ' H' + (right + o) + ' V' + base, class: 'mkn-layer-line is-' + l.color, fill: 'none' }, svg);
+        // Sur les côtés : le lin laisse deux coudées découvertes, le poil de chèvre une ; les peaux ne couvrent que le toit (Rachi sur Exode 26:5, 13, 14).
+        const roofOnly = i > 1, foot = base - (i === 0 ? 8 : 4);
+        mknSvg('path', { d: roofOnly ? 'M' + left + ' ' + (base - 40 - o) + ' H' + right : 'M' + (left - o) + ' ' + foot + ' V' + (base - 40 - o) + ' H' + (right + o) + ' V' + foot, class: 'mkn-layer-line is-' + l.color, fill: 'none' }, svg);
     });
     mknSvg('text', { x: 50, y: 64.5, class: 'mkn-dim-text', 'font-size': 3, 'text-anchor': 'middle' }, svg, t('tools.mkn_layers_caption'));
     return svg;

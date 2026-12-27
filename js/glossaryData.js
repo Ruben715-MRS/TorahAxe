@@ -373,7 +373,7 @@
 "olah|עולה|Olah|olah,holocauste|L'holocauste : le sacrifice entièrement brûlé sur l'autel, sans que l'on en mange rien. Le sacrifice quotidien (tamid) en est un.|korban,mizbeah|korbanot",
 "ketoret|קטורת|Kétoret|ketoret,encens,encens du temple|L'encens du Temple, composé de onze substances (Kritout 6a), brûlé chaque matin et chaque soir sur l'autel d'or. Certaines communautés lisent sa composition après Chaharit.|korban,mizbeah|korbanot",
 "kohen-gadol|כהן גדול|Cohen gadol|kohen gadol,grand pretre,grand-pretre|Le grand prêtre : le chef des prêtres, revêtu de huit vêtements particuliers (dont le pectoral). À Yom Kippour, il entrait dans le Saint des saints.|cohen,kodech-hakodachim,yom-kippour|mishkan",
-"mizbeah|מזבח|Mizbéa'h|mizbeach,mizbeah,autel|L'autel des sacrifices, au centre de la cour du Temple. Un petit autel d'or servait pour l'encens, à l'intérieur du Sanctuaire.|korban,olah,ketoret|",
+"mizbeah|מזבח|Mizbéa'h|mizbeach,mizbeah,autel|L'autel des sacrifices, dans la cour du Temple. Un petit autel d'or servait pour l'encens, à l'intérieur du Sanctuaire.|korban,olah,ketoret|",
 
 '# alimentation',
 "cacherout|כשרות|Cacherout|kashrut,kasherout,kashrout|Les règles alimentaires juives : quels animaux, comment les abattre, quels mélanges éviter (viande et lait), quelle supervision.|casher,chehita,halav-basar|foodlaws",

@@ -355,7 +355,7 @@
     var COLORS = {
         skin: [
             { t: 'Blanc vif comme la neige', he: 'בַּהֶרֶת', derived: false },
-            { t: 'Comme la chaux du Tabernacle', he: 'בַּהֶרֶת', derived: true },
+            { t: 'Comme la chaux du Sanctuaire', he: 'בַּהֶרֶת', derived: true },
             { t: 'Comme la laine blanche', he: 'שְׂאֵת', derived: false },
             { t: 'Comme la coquille d\'œuf', he: 'שְׂאֵת', derived: true }
         ],

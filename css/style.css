@@ -16577,7 +16577,7 @@ select.tool-input:focus-visible { outline: 2px solid var(--home-gold, #96621a); 
 .mkn-key-post { background: var(--mkn-gold); border-radius: 50% !important; }
 .mkn-plank { fill: var(--mkn-wood); stroke-width: .8px; }
 .mkn-plank.is-corner { fill: var(--mkn-gold); }
-.mkn-layer.is-linen, .mkn-layer-line.is-linen { background: var(--mkn-linen); stroke: var(--mkn-purple); }
+.mkn-layer.is-linen, .mkn-layer-line.is-linen { background: var(--mkn-purple); stroke: var(--mkn-purple); }
 .mkn-layer.is-goat, .mkn-layer-line.is-goat { background: var(--mkn-goat); stroke: var(--mkn-goat); }
 .mkn-layer.is-rams, .mkn-layer-line.is-rams { background: var(--mkn-scarlet); stroke: var(--mkn-scarlet); }
 .mkn-layer.is-tachash, .mkn-layer-line.is-tachash { background: var(--mkn-tachash); stroke: var(--mkn-tachash); }

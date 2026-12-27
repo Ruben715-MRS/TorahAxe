@@ -4,7 +4,7 @@
 // Le Tabernacle (Michkan), sa cour, ses ustensiles, les vêtements des prêtres, et la suite : les Temples. Tout ce qui est chiffré vient du texte
 // de la Torah (Exode 25 à 31, 35 à 40 ; Lévitique 8 et 16), vérifié sur data/tanakh (Bible du Rabbinat) ; les avis des Sages sont signalés comme
 // des avis. Les mesures sont en coudées ; js/measuresCore.js les convertit en mètres selon l'avis choisi (Rav Naé, Rav Feinstein, 'Hazon Ich).
-// Les emplacements du plan sont ceux de la tradition rabbinique (le plan de la cour : Zevachim 58-62 ; Yoma 37) ; ceux qui ne sont pas précisés
+// Les emplacements du plan sont ceux de la tradition rabbinique (la cour : Zevachim 58-62 ; le Saint : Yoma 33b, Menahot 98-99) ; ceux qui ne sont pas précisés
 // par le texte sont marqués `approx` et dessinés sans cote. Les schémas sont dessinés par l'application (js/app/mishkan.js), aucune image de livre.
 // Contenu écrit à la main en français seulement : **à relire par une personne compétente**. Testé dans tests/mishkanCore.test.js.
 
@@ -40,17 +40,21 @@
 
     // Le plan de la cour : les rectangles en coudées (x vers l'est, y vers le sud, l'origine est l'angle nord-ouest de la cour).
     // `approx` : l'emplacement n'est pas donné par le texte ; il suit la tradition, sans mesure. `view` : où l'élément est dessiné.
+    // Les places : l'arche en travers, du nord au sud, les autres ustensiles dans la longueur (Menahot 98a) ; la table et la ménorah à 2 coudées et demie des
+    // murs, l'autel d'or entre elles, tiré un peu vers l'est, tous les trois dans la moitié intérieure du Saint (Yoma 33b ; Rachi sur Exode 26:35) ; l'autel de
+    // cuivre à 10 coudées de la Tente (Baraïta de Melekhet haMichkan 5) ; la cuve entre les deux, au sud de l'entrée (Zevachim 59a ; Rachi sur 30:18).
+    // Les mêmes places servent au jeu en 3D (PLACES de js/mishkanGameCore.js) : tests/mishkanCore.test.js vérifie qu'elles s'accordent.
     var PLAN = [
         { id: 'tabernacle', x: 20, y: 20, w: 30, h: 10, view: 'court' },
         { id: 'holyOfHolies', x: 20, y: 20, w: 10, h: 10, view: 'tabernacle' },
         { id: 'holy', x: 30, y: 20, w: 20, h: 10, view: 'tabernacle' },
-        { id: 'ark', x: 23.75, y: 24.25, w: 2.5, h: 1.5, view: 'tabernacle' },
-        { id: 'table', x: 38, y: 21, w: 2, h: 1, view: 'tabernacle' },
-        { id: 'menorah', x: 38, y: 28, w: 1.5, h: 1.5, view: 'tabernacle' },
-        { id: 'goldAltar', x: 32, y: 24.5, w: 1, h: 1, view: 'tabernacle' },
-        { id: 'altar', x: 62.5, y: 22.5, w: 5, h: 5, view: 'court' },
-        { id: 'laver', x: 54, y: 27, w: 3, h: 3, view: 'court', approx: true },
-        { id: 'ramp', x: 62.5, y: 27.5, w: 5, h: 14, view: 'court', approx: true }
+        { id: 'ark', x: 24.25, y: 23.75, w: 1.5, h: 2.5, view: 'tabernacle' },
+        { id: 'table', x: 33, y: 22.5, w: 2, h: 1, view: 'tabernacle' },
+        { id: 'menorah', x: 33.25, y: 26.75, w: 1.5, h: 1.5, view: 'tabernacle' },
+        { id: 'goldAltar', x: 36.5, y: 24.5, w: 1, h: 1, view: 'tabernacle' },
+        { id: 'altar', x: 60, y: 22.5, w: 5, h: 5, view: 'court' },
+        { id: 'laver', x: 53.8, y: 30.5, w: 3, h: 3, view: 'court', approx: true },
+        { id: 'ramp', x: 60, y: 27.5, w: 5, h: 14, view: 'court', approx: true }
     ];
     // Les tailles en coudées (longueur, largeur, hauteur) des éléments dont le texte donne la mesure : pour l'affichage en mètres.
     var SIZES = {
@@ -58,8 +62,8 @@
         ark: [2.5, 1.5, 1.5], table: [2, 1, 1.5], goldAltar: [1, 1, 2], altar: [5, 5, 3], menorah: [3]
     };
     // Les douze pierres du pectoral, rangée par rangée (Exode 28:17-20) : le nom hébreu et sa transcription. L'identification des pierres est discutée.
-    // La tribu de chaque pierre : le texte dit seulement « chacune selon son nom » (28:21) ; l'attribution est celle de la tradition (Midrash,
-    // Bamidbar Rabba 2:7), dans l'ordre de naissance des fils de Jacob (Lévi compris, Joseph pour une seule tribu). Noms français comme dans la généalogie.
+    // La tribu de chaque pierre : le texte dit seulement « chacune selon son nom » (28:21) ; l'attribution suit Chemot Rabba 38:9, mot pour mot. Bamidbar Rabba 2:7
+    // donne la même liste, sauf Gad sur chevo et Naphtali sur a'hlama ; Rachi (28:21) et le Rambam (Klei HaMikdash 9:7) suivent l'ordre de naissance.
     var HOSHEN_STONES = [
         [{ he: 'אדם', fr: 'Odem', color: '#E0115F', hint: 'rouge rubis', tribe: { fr: 'Ruben', he: 'ראובן' } },
             { he: 'פטדה', fr: 'Pitda', color: '#E4D00A', hint: 'jaune topaze', tribe: { fr: 'Siméon', he: 'שמעון' } },
@@ -109,33 +113,34 @@
             text: "La pièce du fond, à l'ouest, derrière la parokhet : elle ne contient que l'arche. Seul le grand prêtre y entre, une fois par an, à Yom Kippour (Lévitique 16)." },
         holy: { he: 'הקדש', fr: 'Le Saint', ref: 'Exode 26:33-35',
             dims: '20 × 10 coudées',
-            text: "La pièce d'entrée : la table au nord, la ménorah au sud, l'autel d'or devant la parokhet. Les prêtres y entrent chaque jour pour allumer les lampes, offrir l'encens et renouveler le pain." },
+            text: "La pièce d'entrée : la table au nord, la ménorah au sud, l'autel d'or au milieu, devant la parokhet, un peu plus vers l'entrée ; tous les trois dans la moitié la plus proche de la parokhet (Yoma 33b ; Rachi sur 26:35). Les prêtres y entrent chaque jour pour allumer les lampes, offrir l'encens et renouveler le pain." },
         ark: { he: 'ארון', fr: "L'arche de l'alliance", ref: 'Exode 25:10-22 ; 37:1-9',
             dims: '2,5 × 1,5 × 1,5 coudées',
-            text: "Un coffre de bois d'acacia (chittim) plaqué d'or dedans et dehors, avec une couronne d'or. Quatre anneaux d'or et deux barres de bois plaquées d'or, qui n'en sortent jamais (25:15). Elle contient les Tables de l'alliance (25:16). Son couvercle (kapporet) est d'or pur, surmonté de deux kerouvim d'or battu, ailes déployées, face à face. C'est la première pièce que Betsalel fabrique (37:1).",
+            text: "Un coffre de bois d'acacia (chittim) plaqué d'or dedans et dehors, avec une couronne d'or. Quatre anneaux d'or et deux barres de bois plaquées d'or, qui n'en sortent jamais (25:15). Elle contient les Tables de l'alliance (25:16). Son couvercle (kapporet) est d'or pur, surmonté de deux kerouvim d'or battu, ailes déployées, face à face. C'est le premier ustensile que Betsalel fabrique (37:1). Dans le Saint des saints, sa longueur va du nord au sud, et ses barres d'est en ouest (Menahot 98a).",
             facts: ['Couvercle (kapporet) : 2,5 × 1,5 coudées, or pur', 'Deux kerouvim, d\'une seule pièce avec le couvercle (25:18-19)', 'Quatre anneaux et deux barres : « elles ne s\'en écarteront pas »'] },
         table: { he: 'שלחן', fr: 'La table', ref: 'Exode 25:23-30 ; Lévitique 24:5-9',
             dims: '2 × 1 × 1,5 coudées',
-            text: "Table de bois d'acacia plaquée d'or, avec une couronne d'or et un encadrement d'une palme tout autour. Elle porte le pain de proposition (lehem hapanim) : douze gâteaux en deux rangées de six, renouvelés chaque chabbat. Elle se tient au nord du Saint (26:35).",
+            text: "Table de bois d'acacia plaquée d'or, avec une couronne d'or et un encadrement d'une palme tout autour. Elle porte le pain de proposition (lehem hapanim) : douze gâteaux en deux rangées de six, renouvelés chaque chabbat. Elle se tient au nord du Saint (26:35), à deux coudées et demie du mur, sa longueur d'est en ouest (Yoma 33b ; Menahot 98a).",
             facts: ['Ses ustensiles : plats, cuillères, tubes-supports et piliers (25:29)', 'Le pain : 12 gâteaux, deux rangées de six (Lévitique 24:5-6)', 'Au nord du Saint, en dehors de la parokhet'] },
         menorah: { he: 'מנורה', fr: 'La ménorah', ref: 'Exode 25:31-40 ; 37:17-24',
             dims: '18 palmes de haut (3 coudées)',
-            text: "Un candélabre d'or pur battu d'une seule pièce, d'un talent d'or (kikkar). Une tige centrale et six branches, trois de chaque côté, soit sept lampes, tournées vers l'avant (Nombres 8:2). Chaque branche porte trois coupes en forme d'amande, avec pommeau et fleur ; la tige en porte quatre. Elle se tient au sud du Saint (26:35). Les Sages précisent que sa hauteur était de 18 palmes.",
+            text: "Un candélabre d'or pur battu d'une seule pièce, d'un talent d'or (kikkar). Une tige centrale et six branches, trois de chaque côté, soit sept lampes ; celles des six branches sont tournées vers celle du milieu (Rachi sur 25:37 ; Nombres 8:2). Chaque branche porte trois coupes en forme d'amande, avec pommeau et fleur ; la tige en porte quatre. Elle se tient au sud du Saint (26:35), à deux coudées et demie du mur, en face de la table (Yoma 33b). Les Sages précisent que sa hauteur était de 18 palmes.",
             facts: ['6 branches + la tige : 7 lampes', 'Coupes : 3 par branche, 4 sur la tige', 'Un talent d\'or pur, d\'un seul bloc', 'Le dessin des branches (arrondies ou droites) est discuté'] },
         goldAltar: { he: 'מזבח הקטרת', fr: "L'autel d'or (de l'encens)", ref: 'Exode 30:1-10 ; 37:25-28',
             dims: '1 × 1 × 2 coudées',
-            text: "Petit autel carré de bois d'acacia plaqué d'or, avec des cornes d'une pièce, une bordure d'or, des anneaux et des barres. On y brûle l'encens (ketoret) chaque matin et chaque soir, en préparant les lampes. Il se tient devant la parokhet (30:6). Une fois par an, à Yom Kippour, on y met du sang (30:10).",
+            text: "Petit autel carré de bois d'acacia plaqué d'or, avec des cornes d'une pièce, une bordure d'or, des anneaux et des barres. On y brûle l'encens (ketoret) chaque matin et chaque soir, en préparant les lampes. Il se tient devant la parokhet (30:6), dans l'axe de l'arche (Rachi), un peu plus à l'est que la table et la ménorah, pour qu'elles restent face à face (Yoma 33b). Une fois par an, à Yom Kippour, on y met du sang (30:10).",
             facts: ['Aucun sacrifice d\'animal ni d\'offrande de farine dessus (30:9)', 'Encens : matin et soir (30:7-8)', 'Voir l\'onglet « Kétoret » pour la composition de l\'encens'] },
         altar: { he: 'מזבח העולה', fr: "L'autel de cuivre (des holocaustes)", ref: 'Exode 27:1-8 ; 38:1-7',
             dims: '5 × 5 × 3 coudées',
             text: "L'autel du plein air, devant l'entrée du Tabernacle : un coffre creux de planches d'acacia (27:8) plaqué de cuivre, carré, avec des cornes aux quatre angles faites d'une pièce avec lui (27:2). À mi-hauteur : un contour (karkov) et une grille de cuivre en réseau (mikhbar) ; quatre anneaux et deux barres. On y offre les sacrifices (korbanot). Pas de marches : « tu ne monteras pas par des degrés à mon autel » (Exode 20:23), donc une rampe.",
-            facts: ['Ses ustensiles : pots (cendres), pelles, vases (sang), fourches, encensoirs (27:3)', 'Le feu y brûle sans cesse (Lévitique 6:5-6)', 'Voir « Offrandes et sacrifices »'] },
+            facts: ['Ses ustensiles : pots (cendres), pelles, vases (sang), fourches, encensoirs (27:3)', 'Le feu y brûle sans cesse (Lévitique 6:5-6)',
+                'Hauteur : 3 coudées selon Rabbi Yehouda, 10 selon Rabbi Yossé (Zevachim 59b-60a ; Rachi sur 27:1)', 'Voir « Offrandes et sacrifices »'] },
         laver: { he: 'כיור', fr: 'La cuve', ref: 'Exode 30:17-21 ; 38:8',
             dims: 'Mesures non données par le texte',
-            text: "Une cuve de cuivre sur un support de cuivre, faite des miroirs des femmes qui servaient à l'entrée de la Tente d'assignation (38:8). Elle se trouve entre la Tente et l'autel, remplie d'eau : Aaron et ses fils s'y lavent les mains et les pieds avant d'entrer ou d'approcher de l'autel, « afin de ne pas mourir » (30:20). Les Sages la placent un peu au sud de l'axe." },
+            text: "Une cuve de cuivre sur un support de cuivre, faite des miroirs des femmes qui servaient à l'entrée de la Tente d'assignation (38:8). Elle se trouve entre la Tente et l'autel, remplie d'eau : Aaron et ses fils s'y lavent les mains et les pieds avant d'entrer ou d'approcher de l'autel, « afin de ne pas mourir » (30:20). Elle est tirée vers le sud, pour ne pas s'interposer entre la Tente et l'autel (Zevachim 59a ; Rachi sur 30:18)." },
         ramp: { he: 'כבש', fr: "La rampe", ref: 'Exode 20:23 ; Zevachim 62a',
             dims: 'Mesures non données par le texte',
-            text: "Le texte interdit les marches vers l'autel (Exode 20:23), pour ne pas découvrir la nudité des prêtres. Les Sages en déduisent une rampe de terre ou de pierre, placée du côté sud de l'autel (Zevachim 62a)." },
+            text: "Le texte interdit les marches vers l'autel (Exode 20:23), pour ne pas découvrir la nudité des prêtres. On y monte donc par une rampe en pente, sans marches (Rachi sur 20:23), placée au sud de l'autel (Zevachim 62b)." },
         parokhet: { he: 'פרכת', fr: 'La parokhet (le rideau du Saint des saints)', ref: 'Exode 26:31-33',
             dims: '4 piliers plaqués d\'or sur 4 socles d\'argent',
             text: "Un rideau de bleu, de pourpre, d'écarlate et de lin retors, tissé avec des kerouvim, suspendu à quatre piliers d'acacia plaqués d'or, à crochets d'or, sur quatre socles d'argent (26:31-32). Il sépare le Saint du Saint des saints." },
@@ -151,7 +156,7 @@
     var STRUCTURE = {
         planks: { he: 'קרשים', fr: 'Les planches', ref: 'Exode 26:15-25',
             text: "Des planches d'acacia de 10 coudées de haut sur 1 coudée et demie de large, chacune avec deux tenons (yadot) enfoncés dans deux socles d'argent. Il y en a 20 au sud, 20 au nord et 6 à l'ouest, plus 2 pour les angles : 48 planches et 96 socles. Les 6 planches de l'ouest font 9 coudées ; les planches d'angle complètent à 10 (Rachi sur 26:23).",
-            facts: ['20 + 20 + 6 + 2 = 48 planches', '48 × 2 = 96 socles d\'argent', 'Avec les 4 socles de la parokhet : 100 socles, un talent d\'argent chacun (38:27)', 'Les tenons sont écartés d\'une demi-coudée selon Rachi (Chabbat 95b)'] },
+            facts: ['20 + 20 + 6 + 2 = 48 planches', '48 × 2 = 96 socles d\'argent', 'Avec les 4 socles de la parokhet : 100 socles, un talent d\'argent chacun (38:27)', 'Entre les deux tenons d\'une planche : un vide de la moitié de sa largeur (Rachi sur 26:17)'] },
         bars: { he: 'בריחים', fr: 'Les barres', ref: 'Exode 26:26-29',
             text: "Cinq barres de bois d'acacia sur chaque côté (nord, sud, ouest), passées dans des anneaux d'or ; les planches et les barres sont plaquées d'or. La barre du milieu court d'un bout à l'autre (26:28)." },
         inner: { he: 'יריעות', fr: 'Les tentures de lin (le Tabernacle)', ref: 'Exode 26:1-6',
@@ -159,7 +164,7 @@
         goat: { he: 'אהל', fr: 'Les tentures de poil de chèvre (la tente)', ref: 'Exode 26:7-13',
             text: "Onze tentures de poil de chèvre, de 30 × 4 coudées : par cinq et par six, réunies par 50 agrafes de cuivre. La sixième est repliée sur le devant de la Tente (26:9). L'excédent pend à l'arrière, et une coudée de chaque côté descend sur les parois (26:12-13)." },
         rams: { he: 'מכסה', fr: 'La couverture : peaux de béliers rouges et de tahach', ref: 'Exode 26:14',
-            text: "Des peaux de béliers teintes en rouge, et par-dessus une couverture de peaux de tahach. Les Sages se partagent : pour Rabbi Né'hémia, deux couvertures superposées ; pour Rabbi Yehouda, une seule, moitié peaux de béliers rouges et moitié peaux de tahach." },
+            text: "Des peaux de béliers teintes en rouge, et par-dessus une couverture de peaux de tahach. Elles couvrent seulement le toit. Les Sages se partagent : deux couvertures superposées (Rabbi Né'hémia), ou une seule, moitié peaux de béliers rouges et moitié peaux de tahach (Rabbi Yehouda). C'est la version de Rachi (sur 26:14) ; dans le Talmud imprimé, les deux noms sont inversés (Chabbat 28a)." },
         courtHangings: { he: 'קלעים', fr: 'Les toiles de la cour', ref: 'Exode 27:9-19',
             text: "Des toiles de lin retors hautes de 5 coudées, accrochées à des crochets d'argent fixés aux piliers et reliées par des tringles d'argent ; les socles sont de cuivre (27:10, 17)." }
     };
@@ -266,13 +271,13 @@
         { id: 'juda', fr: 'Juda', he: 'יהודה', side: 'east', pos: 0, nb1: 74600, nb26: 76500, color: '#5DADE2', colorFr: 'bleu ciel', sign: 'le lion' },
         { id: 'issakhar', fr: 'Issakhar', he: 'יששכר', side: 'east', pos: 1, nb1: 54400, nb26: 64300, color: '#1B2A5C', colorFr: 'bleu nuit', sign: 'le soleil et la lune' },
         { id: 'zabulon', fr: 'Zabulon', he: 'זבולון', side: 'east', pos: 2, nb1: 57400, nb26: 60500, color: '#F1F1F1', colorFr: 'blanc', sign: 'le navire' },
-        { id: 'gad', fr: 'Gad', he: 'גד', side: 'south', pos: 0, nb1: 45650, nb26: 40500, color: '#808080', colorFr: 'gris', sign: 'le bataillon' },
+        { id: 'gad', fr: 'Gad', he: 'גד', side: 'south', pos: 0, nb1: 45650, nb26: 40500, color: '#808080', colorFr: 'gris', sign: 'un campement' },
         { id: 'simeon', fr: 'Siméon', he: 'שמעון', side: 'south', pos: 1, nb1: 59300, nb26: 22200, color: '#2E7D4F', colorFr: 'vert', sign: 'Chékhem' },
         { id: 'ruben', fr: 'Ruben', he: 'ראובן', side: 'south', pos: 2, nb1: 46500, nb26: 43730, color: '#C0392B', colorFr: 'rouge', sign: 'les doudaïm (mandragores)' },
         { id: 'ephraim', fr: 'Éphraïm', he: 'אפרים', side: 'west', pos: 0, nb1: 40500, nb26: 32500, color: '#1C1C1C', colorFr: 'noir comme le jais', sign: 'le taureau' },
         { id: 'manasse', fr: 'Manassé', he: 'מנשה', side: 'west', pos: 1, nb1: 32200, nb26: 52700, color: '#2E2E2E', colorFr: 'noir comme le jais', sign: 'le réem' },
         { id: 'benjamin', fr: 'Benjamin', he: 'בנימין', side: 'west', pos: 2, nb1: 35400, nb26: 45600, color: '#9B7E64', colorFr: 'mélange de couleurs', sign: 'le loup' },
-        { id: 'naphtali', fr: 'Naphtali', he: 'נפתלי', side: 'north', pos: 0, nb1: 53400, nb26: 45400, color: '#E8A0A8', colorFr: 'rouge pâle', sign: 'la gazelle' },
+        { id: 'naphtali', fr: 'Naphtali', he: 'נפתלי', side: 'north', pos: 0, nb1: 53400, nb26: 45400, color: '#E8A0A8', colorFr: 'rouge pâle', sign: 'la biche' },
         { id: 'acher', fr: 'Acher', he: 'אשר', side: 'north', pos: 1, nb1: 41500, nb26: 53400, color: '#D8B64A', colorFr: 'pierre précieuse', sign: "l'olivier" },
         { id: 'dan', fr: 'Dan', he: 'דן', side: 'north', pos: 2, nb1: 62700, nb26: 64400, color: '#2D4B9A', colorFr: 'bleu saphir', sign: 'le serpent' }
     ];
@@ -300,15 +305,15 @@
     // --- Les lieux, du plus large au plus saint (Michna, Kélim 1:6-9) -------------------------------------------------------------
     var HOLINESS = [
         { id: 'israel', he: 'ארץ ישראל', fr: "La terre d'Israël", text: "Le Omer, les prémices et les deux pains de Chavouot ne s'offrent qu'à partir de ses récoltes." },
-        { id: 'walled', he: 'ערים מוקפות חומה', fr: 'Les villes fortifiées depuis Josué', text: "On en écarte le métsora, et on n'y fait pas entrer un mort." },
+        { id: 'walled', he: 'ערים מוקפות חומה', fr: 'Les villes fortifiées depuis Josué', text: "On en écarte le métsora, et un mort qui en est sorti n'y est plus ramené." },
         { id: 'jerusalem', he: 'ירושלים', fr: "L'intérieur des murailles de Jérusalem", text: "On y mange les kodachim kalim (sacrifices de moindre sainteté) et le maasser chéni." },
         { id: 'mount', he: 'הר הבית', fr: 'Le mont du Temple', text: "Celui qui a un écoulement (zav), la femme nidda ou l'accouchée n'y pénètrent pas." },
         { id: 'hel', he: 'חיל', fr: "Le 'hel", text: "Le non-juif et celui qui s'est rendu impur au contact d'un mort n'y entrent pas." },
         { id: 'women', he: 'עזרת נשים', fr: 'Le parvis des femmes', text: "Le tevoul yom n'y pénètre pas. La personne impure qui y est entrée n'est pas tenue d'apporter un sacrifice." },
         { id: 'israelites', he: 'עזרת ישראל', fr: "Le parvis d'Israël", text: "Le mé'houssar kippourim n'y entre pas. La personne impure qui y est entrée doit apporter un sacrifice." },
         { id: 'priests', he: 'עזרת כהנים', fr: 'Le parvis des Cohanim', text: "Le simple juif n'y pénètre que pour les besoins de son offrande (semikha, abattage et balancement)." },
-        { id: 'between', he: 'בין האולם ולמזבח', fr: "Entre l'entrée du Tabernacle et l'autel", text: "Un cohen qui porte un défaut ou qui laisse pousser ses cheveux n'y entre pas." },
-        { id: 'sanctuary', he: 'היכל', fr: 'Le Tabernacle (Saint) et son entrée', text: "Un cohen n'y entre qu'après l'ablution de ses mains et de ses pieds." },
+        { id: 'between', he: 'בין האולם ולמזבח', fr: "Entre le portique (oulam) et l'autel", text: "Un cohen qui porte un défaut ou qui laisse pousser ses cheveux n'y entre pas." },
+        { id: 'sanctuary', he: 'היכל', fr: 'Le Sanctuaire (heikhal)', text: "Un cohen n'y entre qu'après l'ablution de ses mains et de ses pieds." },
         { id: 'holies', he: 'קדש הקדשים', fr: 'Le Saint des saints', text: "Seul le grand prêtre y pénètre, le jour de Yom Kippour, au cours du service." }
     ];
 

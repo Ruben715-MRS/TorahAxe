@@ -272,7 +272,7 @@ const MishkanGame = (function () {
             light: { dir: L.sun, center: [50, 3, 25], size: 74 },
             uniforms: {
                 uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: ease(0, 1, night), uWind: 1, uFog: 0.00036,
-                uRoof: roof, uDoor: 1 - 0.93 * shut, uVeil: built('parokhet') > 1 ? 30 : 20, uLampP: [34, 3.3, 27.4], uLampC: V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: [65, 4.6, 25],
+                uRoof: roof, uDoor: 1 - 0.93 * shut, uVeil: built('parokhet') > 1 ? 30 : 20, uLampP: [34, 3.3, 27.4], uLampC: V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: [C.PLACES.altar.x, 4.6, C.PLACES.altar.z],
                 uFireC: V.mul([9, 3.9, 1.1], fire * flick), uPillarP: [32, 30, 25], uPillarC: V.mul([4.4, 1.75, 0.42], pillar * flick)
             },
             post: { cut: 1.1, uniforms: { uExposure: exposure, uBloom: 0.16, uFlash: flash } }

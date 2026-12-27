@@ -52,8 +52,8 @@ test('la visite : on entre par la porte de l\'est, on s\'arrête à la parokhet,
     p = G.walk(p, -30, 0);
     assert.ok(p.x < 81, 'la porte de la cour laisse passer');
     p = G.walk(p, -40, 0);
-    assert.ok(p.x > 67.5, 'l\'autel arrête');
-    p = G.walk({ x: 60, z: 25 }, -18, 0);
+    assert.ok(p.x > 65, 'l\'autel arrête');
+    p = G.walk({ x: 58, z: 25 }, -16, 0);
     assert.ok(Math.abs(p.x - 42) < 0.01, 'l\'entrée du Michkan laisse passer');
     p = G.walk({ x: 40, z: 25.9 }, 0, 0);
     p = G.walk({ x: 32.5, z: 25 }, -20, 0);
@@ -69,6 +69,6 @@ test('la visite : on entre par la porte de l\'est, on s\'arrête à la parokhet,
 test('la visite : ce qu\'on lit en s\'approchant', () => {
     assert.strictEqual(G.near({ x: 35, z: 26 }), 'menorah');
     assert.strictEqual(G.near({ x: 35, z: 24.4 }), 'table');
-    assert.strictEqual(G.near({ x: 71, z: 25 }), 'altar');
+    assert.strictEqual(G.near({ x: 68.5, z: 25 }), 'altar');
     assert.strictEqual(G.near({ x: 80, z: 45 }), null);
 });
