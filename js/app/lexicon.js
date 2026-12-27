@@ -28,6 +28,9 @@ let lexiconIndexOpen = false;
 const LEXICON_SUGGEST = 6;
 let lexiconPicked = null;
 let lexiconInputBound = false;
+// La liste des mots de même guématria : sa valeur (0 = fermée), et l'endroit d'où l'on vient, pour y revenir.
+let lexiconValue = 0;
+let lexiconValueFrom = null;
 
 function toolLexiconInit() {
     lexiconBindInput();
@@ -36,6 +39,7 @@ function toolLexiconInit() {
     lexiconPicked = null;
     toolEl('tool-lexicon-input').value = '';
     lexiconLetter = '';
+    lexiconValue = 0;
     lexiconView = 'words';
     lexiconLevel = 'all';
     lexiconIndexOpen = false;
@@ -56,6 +60,7 @@ function lexiconWantedLevel() { return lexiconLevel === 'all' ? undefined : lexi
 // Ce qu'il faut afficher : les mots de la lettre ouverte, ou le résultat de la recherche (la famille d'une racine n'est jamais filtrée).
 function lexiconCompute() {
     const level = lexiconWantedLevel();
+    if (lexiconValue) return { kind: 'value', value: lexiconValue, results: LexiconCore.byValue(lexiconValue, lexiconGematria, level) };
     if (lexiconLetter) return { kind: 'letter', letter: lexiconLetter, results: LexiconCore.byInitial(lexiconLetter, level) };
     const found = LexiconCore.search(toolEl('tool-lexicon-input').value);
     if (level !== undefined && found.kind !== 'root') found.results = LexiconCore.filterByLevel(found.results, level);
@@ -111,6 +116,7 @@ function toolLexiconIndexToggle() {
 // La grille se replie, pour que les résultats soient visibles aussitôt.
 function toolLexiconLetter(letter) {
     lexiconLetter = letter === lexiconLetter ? '' : letter;
+    lexiconValue = 0;
     lexiconIndexOpen = false;
     lexiconPicked = null;
     toolEl('tool-lexicon-input').value = '';
@@ -277,13 +283,14 @@ function lexiconCard(entry) {
         foot.appendChild(rootBtn);
     }
 
-    // La valeur du mot en guématria (mode standard) : un clic ouvre l'outil avec ce mot.
-    const gem = GematriaCore.compute(entry.he, 'standard').total;
+    // La valeur du mot en guématria (mode standard) : un clic liste les mots de même valeur (dans cette liste, la pastille ne servirait à rien).
+    if (lexiconValue) { card.appendChild(foot); return card; }
+    const gem = lexiconGematria(entry.he);
     const gemBtn = document.createElement('button');
     gemBtn.type = 'button';
     gemBtn.className = 'tool-history-chip lex-chip lex-chip-gem';
     gemBtn.textContent = t('tools.lexicon_gematria', { n: gem });
-    gemBtn.onclick = () => toolLexiconToGematria(entry);
+    gemBtn.onclick = () => toolLexiconShowValue(entry);
     foot.appendChild(gemBtn);
 
     card.appendChild(foot);
@@ -298,6 +305,44 @@ function toolLexiconSearch(text) {
     if (screen) screen.scrollTop = 0;
 }
 
+function lexiconGematria(he) { return GematriaCore.compute(he, 'standard').total; }
+
+// Tous les mots de même guématria que `entry` (quel que soit leur niveau de fréquence), le mot touché en tête.
+function toolLexiconShowValue(entry) {
+    const screen = toolEl('screen-tool-lexicon');
+    lexiconValueFrom = {
+        entry: entry, input: toolEl('tool-lexicon-input').value, letter: lexiconLetter, view: lexiconView,
+        level: lexiconLevel, picked: lexiconPicked, shown: lexiconShown, scroll: screen.scrollTop
+    };
+    toolEl('tool-lexicon-input').value = '';
+    lexiconLetter = '';
+    lexiconPicked = null;
+    lexiconLevel = 'all';
+    lexiconValue = lexiconGematria(entry.he);
+    lexiconShown = LEXICON_PAGE;
+    lexiconLast = lexiconCompute();
+    lexiconLast.results.sort((a, b) => (b === entry) - (a === entry));
+    toolLexiconRender();
+    screen.scrollTop = 0;
+    // Le message et la liste passent en haut de l'écran, sous le bouton « Retour » qui flotte.
+    screen.scrollTop = toolEl('tool-lexicon-msg').getBoundingClientRect().top - screen.getBoundingClientRect().top - 80;
+}
+
+// Retour à ce qu'on lisait avant d'ouvrir la liste d'une guématria.
+function toolLexiconValueBack() {
+    const from = lexiconValueFrom;
+    lexiconValue = 0;
+    toolEl('tool-lexicon-input').value = from.input;
+    lexiconLetter = from.letter;
+    lexiconView = from.view;
+    lexiconLevel = from.level;
+    lexiconPicked = from.picked;
+    lexiconShown = from.shown;
+    lexiconLast = lexiconCompute();
+    toolLexiconRender();
+    toolEl('screen-tool-lexicon').scrollTop = from.scroll;
+}
+
 // L'outil Guématria, avec le mot ; « Retour » ramène au dictionnaire.
 function toolLexiconToGematria(entry) {
     openTool('gematria', 'screen-tool-lexicon');
@@ -308,6 +353,7 @@ function toolLexiconToGematria(entry) {
 function toolLexiconUpdate() {
     lexiconShown = LEXICON_PAGE;
     lexiconLetter = '';
+    lexiconValue = 0;
     lexiconPicked = null;
     lexiconLast = lexiconCompute();
     if (lexiconTyping()) { toolLexiconSuggestRender(); return; }
@@ -397,6 +443,24 @@ function toolLexiconRender() {
         more.classList.add('hidden');
         return;
     }
+    // La liste d'une guématria : revenir, ou ouvrir le mot dans le calculateur.
+    if (found.kind === 'value') {
+        const actions = document.createElement('div');
+        actions.className = 'tool-history-chips';
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'tool-history-chip lex-chip lex-value-back';
+        back.textContent = t('tools.lexicon_value_back');
+        back.onclick = toolLexiconValueBack;
+        actions.appendChild(back);
+        const calc = document.createElement('button');
+        calc.type = 'button';
+        calc.className = 'tool-history-chip lex-chip lex-value-calc';
+        calc.textContent = t('tools.lexicon_value_calc');
+        calc.onclick = () => toolLexiconToGematria(lexiconValueFrom.entry);
+        actions.appendChild(calc);
+        list.appendChild(actions);
+    }
     // Un mot choisi dans les suggestions : sa seule fiche, et un bouton pour voir tous les résultats.
     if (lexiconPicked && found.results.length > 1) {
         msg.textContent = t('tools.lexicon_picked', { n: found.results.length.toLocaleString(uiLocale()) });
@@ -410,7 +474,10 @@ function toolLexiconRender() {
         more.classList.add('hidden');
         return;
     }
-    if (found.kind === 'letter') {
+    if (found.kind === 'value') {
+        const n = found.results.length;
+        msg.textContent = t(n === 1 ? 'tools.lexicon_value_one' : 'tools.lexicon_value', { value: found.value, n: n });
+    } else if (found.kind === 'letter') {
         msg.textContent = t('tools.lexicon_letter_words', { letter: '\u2068' + found.letter + '\u2069', name: lexiconLetterName(found.letter), n: found.results.length });
     } else if (found.kind === 'root') {
         msg.textContent = t('tools.lexicon_family', { root: '\u2068' + found.root + '\u2069', n: found.family.length });

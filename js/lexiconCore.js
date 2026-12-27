@@ -203,6 +203,9 @@
         return Object.keys(groups).sort().map(function (k) { return groups[k]; });
     }
 
+    // Les mots d'une même valeur (guématria), du plus fréquent au moins fréquent. Le calcul d'un mot est fourni par l'appelant (js/gematriaCore.js).
+    function byValue(value, valueOf, level) { return ENTRIES.filter(function (e) { return wantsLevel(e, level) && valueOf(e.he) === value; }); }
+
     // Garde, parmi des résultats de recherche, les mots d'un niveau (voir levelOf).
     function filterByLevel(list, level) { return list.filter(function (e) { return wantsLevel(e, level); }); }
 
@@ -278,7 +281,7 @@
     return {
         ENTRIES: ENTRIES, normalizeHebrew: normalizeHebrew, normalizeFrench: normalizeFrench, hasHebrew: hasHebrew,
         LEVEL_HIGH: LEVEL_HIGH, LEVEL_MID: LEVEL_MID, levelOf: levelOf, tanakhLevelOf: tanakhLevelOf, filterByLevel: filterByLevel,
-        ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf,
+        ALPHABET: ALPHABET, initialStats: initialStats, byInitial: byInitial, rootsOf: rootsOf, byValue: byValue,
         entryById: entryById, family: family, search: search, lookup: lookup, verseTarget: verseTarget, BOOK_PLACES: BOOK_PLACES
     };
 });
