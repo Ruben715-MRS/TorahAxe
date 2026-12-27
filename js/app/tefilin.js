@@ -110,11 +110,13 @@ function tfBlessing(key) {
 function tfRenderPose(body) {
     // Le guide en 3D suit l'usage séfarade : on ne le montre pas aux autres rites.
     if (tfRite() === 'sefarade' && typeof openTefilinArm === 'function') {
-        const open3d = tfEl('button', 'action-btn-wide', 'Voir la téfila du bras en 3D');
-        open3d.type = 'button';
-        open3d.id = 'tf-open-3d';
-        open3d.onclick = openTefilinArm;
-        body.appendChild(open3d);
+        const guides = uiList();
+        [['Téfila du bras', TefilinArmCore.STEPS, openTefilinArm, 'tf-open-3d'], ['Téfila de la tête', TefilinHeadCore.WEAR, openTefilinHead, 'tf-open-head'], ['Régler le nœud de la tête', TefilinHeadCore.KNOT_BIG, openTefilinKnot, 'tf-open-knot']].forEach(([title, steps, onClick, id]) => {
+            const row = uiLinkRow({ title: tx(title), onClick, id });
+            row.appendChild(uiNode('span', 'ui-row-value', tx('{n} étapes', { n: steps.length })));
+            guides.appendChild(row);
+        });
+        body.append(uiListHead(tx('Pas à pas, en 3D')), guides);
     }
     const list = tfEl('ol', 'tf-steps');
     TefilinCore.steps(tfRite()).forEach((s, i) => {

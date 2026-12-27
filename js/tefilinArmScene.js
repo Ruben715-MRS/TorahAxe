@@ -13,7 +13,8 @@
 in vec3 aPos;in vec3 aNor;in vec3 aCol;in float aMat;in vec2 aAnim;in vec2 aUv;
 uniform mat4 uVP;out vec3 vWorld;out vec3 vNor;out vec3 vCol;out vec2 vUv;out float vAppear;out vec2 vAnim;flat out int vMat;
 void main(){vWorld=aPos;vNor=aNor;vCol=aCol;vUv=aUv;vMat=int(aMat+.5);vAnim=aAnim;vAppear=1.;gl_Position=uVP*vec4(aPos,1.);}`;
-    const sceneFs = `
+    // Le programme en trois morceaux : la tête en 3D (js/tefilinHeadScene.js) reprend le premier et le dernier autour de sa propre peau.
+    const fsTop = `
 in vec3 vWorld;in vec3 vNor;in vec3 vCol;in vec2 vUv;in float vAppear;in vec2 vAnim;flat in int vMat;out vec4 o;
 uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uT;uniform float uFade;
 vec3 bump(vec3 N,vec3 P,float h){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g+N*1e-9);}
@@ -27,7 +28,7 @@ void main(){
  if(vMat==2&&vAnim.y>.7&&hash(vec3(gl_FragCoord.xy,1.))<(vAnim.y-.7)/.3)discard;
  vec3 P=vWorld,E=uEye-P,Vw=normalize(E),N=normalize(vNor);vec3 G0=N;
  vec3 base=vCol;float gloss=.1,shine=28.,soft=0.;
- if(vMat==1){
+ if(vMat==1){`, fsSkin = `
   soft=1.;float up=smoothstep(.1,.6,vNor.y),c=0.,s=vUv.x,x=vUv.y;
   float hand=step(WRIST-.4,s);
   float lat=mix(cos(radians(vUv.y))*4.,x,hand);
@@ -50,6 +51,7 @@ void main(){
   base=mix(base,base*vec3(1.05,.84,.8),.55*smoothstep(WRIST-2.,WRIST+4.,s)*smoothstep(.45,.75,noise(P*.55)));
   up=max(up,d>6.?.25:0.);base*=1.-.42*c*up*vec3(.75,1.,1.05);
   N=bump(N,P,-.05*c*up+.006*noise(P*11.));gloss=.13;shine=22.;
+`, fsEnd = `
  }else if(vMat==2){
   float n=noise(P*17.);base*=.85+.3*n;N=bump(N,P,.004*n);gloss=vCol.r>.1?.08:.75;shine=36.;
  }else if(vMat==4){
@@ -81,7 +83,7 @@ void main(){
     // Les jointures des doigts, écrites dans le programme.
     const vec = q => 'vec3(' + q.map(x => x.toFixed(4)).join(',') + ')', list = C.joints(), many = 'vec3[JOINTS](';
     const hand = 'const int JOINTS=' + list.length + ';const vec3 HANDN=' + vec(C.HAND.n) + ';const vec3 JP[JOINTS]=' + many + list.map(q => vec(q[0])).join(',') + ');const vec3 JD[JOINTS]=' + many + list.map(q => vec(q[1])).join(',') + ');\n';
-    const shaders = Object.assign({}, B, { common: B.common + 'const float ELBOW=' + C.ELBOW.toFixed(1) + ',WRIST=' + C.WRIST.toFixed(1) + ';\n' + hand, sceneVs, sceneFs, skyFs });
+    const shaders = Object.assign({}, B, { common: B.common + 'const float ELBOW=' + C.ELBOW.toFixed(1) + ',WRIST=' + C.WRIST.toFixed(1) + ';\n' + hand, sceneVs, sceneFs: fsTop + fsSkin + fsEnd, skyFs });
     const light = { sun: V.norm([-0.55, 1, 0.12]), sunC: [2.3, 2.2, 2.05], zen: [0.62, 0.68, 0.78], hor: [0.62, 0.64, 0.68], gnd: [0.34, 0.27, 0.24] };
 
     function skin() {
@@ -156,7 +158,8 @@ void main(){
     // Le dessus est un peu bombé et ses bords adoucis. Un point du profil : [largeur, épaisseur, normale en largeur, normale en épaisseur, noir ?].
     const w = C.WIDTH / 2, h = C.THICK / 2;
     const EDGE = [[-w, -h * 0.3, -0.9, 0.3, 1], [-w * 0.93, h * 0.75, -0.45, 0.9, 1], [-w * 0.6, h, -0.06, 1, 1], [w * 0.6, h, 0.06, 1, 1], [w * 0.93, h * 0.75, 0.45, 0.9, 1], [w, -h * 0.3, 0.9, 0.3, 1], [w, -h * 0.3, 0.7, -0.7, 0], [w * 0.9, -h, 0, -1, 0], [-w * 0.9, -h, 0, -1, 0], [-w, -h * 0.3, -0.7, -0.7, 0]];
-    function ribbon() {
+    // `color` : une autre couleur pour la face noire, quand il faut suivre une lanière des yeux.
+    function ribbon(color) {
         const m = EDGE.length; let v = null, i = null;
         return points => {
             if (!v) {
@@ -165,7 +168,7 @@ void main(){
             }
             let o = 0;
             points.forEach(q => EDGE.forEach(e => {
-                const c = e[4] ? BLACK : LEATHER;
+                const c = e[4] ? color || BLACK : LEATHER;
                 for (let k = 0; k < 3; k++) { v[o + k] = q.p[k] + q.w[k] * e[0] + q.n[k] * e[1]; v[o + 3 + k] = q.w[k] * e[2] + q.n[k] * e[3]; v[o + 6 + k] = c[k]; }
                 v[o + 9] = MAT.strap; v[o + 11] = q.end;
                 o += 14;
@@ -174,5 +177,5 @@ void main(){
         };
     }
 
-    root.TefilinArmScene = { shaders, light, skin, sleeve, box, ribbon, arrow: root.TsitsitKnotScene.arrow };
+    root.TefilinArmScene = { shaders, light, skin, sleeve, box, ribbon, moved, MAT, SKIN, CASE, CLOTH, lin, glsl: { vs: sceneVs, top: fsTop, end: fsEnd, sky: skyFs }, arrow: root.TsitsitKnotScene.arrow };
 }(self));

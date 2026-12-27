@@ -364,5 +364,6 @@
     ];
 
     return { ELBOW: ELBOW, WRIST: WRIST, WIDTH: WIDTH, THICK: THICK, BOX: BOX, TILT: TILT, BASE: BASE, BASE_H: BASE_H, SOCKET: SOCKET, HOUSE: HOUSE, HOUSE_H: HOUSE_H, RING: RING, KNOT: KNOT, TURNS: TURNS, FINGER_TURNS: FINGER_TURNS, COUNT: COUNT, LAST: LAST, STOP: STOP, HANG: HANG, OPEN: OPEN, STEP: STEP, POINTS: COUNT_POINTS, STEPS: STEPS,
-        clamp: clamp, smooth: smooth, frame: frame, place: place, radius: radius, skinGap: skinGap, armSkin: armSkin, handSkin: handSkin, joints: joints, nails: nails, boxFrame: boxFrame, indexOf: indexOf, lay: lay, strap: strap, hand: hand, hold: hold, fingerGap: fingerGap, toHand: toHand, HAND: HAND };
+        clamp: clamp, smooth: smooth, frame: frame, place: place, radius: radius, skinGap: skinGap, armSkin: armSkin, handSkin: handSkin, joints: joints, nails: nails, boxFrame: boxFrame, indexOf: indexOf, lay: lay, strap: strap, hand: hand, hold: hold, fingerGap: fingerGap, toHand: toHand, HAND: HAND,
+        tools: { add: add, sub: sub, dot: dot, cross: cross, unit: unit, curve: curve, blend: blend, bone: bone, make: make } };
 }));
