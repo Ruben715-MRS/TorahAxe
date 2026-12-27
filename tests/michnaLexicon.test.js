@@ -140,3 +140,11 @@ test('Michna : un mot du glossaire derrière un préfixe passe avant un verbe bi
     // Des voyelles différentes : וְחָלָה (« il est tombé malade ») n'est pas la halla (חַלָּה).
     assert.strictEqual(first('וְחָלָה').he, 'חָלָה');
 });
+
+test('Michna : des voyelles qui contredisent la fiche biblique la corrigent (שֶׁיַּעֲלֶה « monter », pas le bouquetin)', () => {
+    for (const w of ['שֶׁיַּעֲלֶה', 'וְיַעֲלֶה', 'יַעֲלֶה']) assert.strictEqual(first(w).he, 'עָלָה', w);
+    assert.strictEqual(first('מִזֶּבַח').he, 'זֶבַח');
+    // Sans daguesh ni gutturale, le préfixe n'est pas certain : בָּטַל n'est pas « dans la rosée ».
+    assert.strictEqual(first('בָּטַל').fr[0].indexOf('cesser'), 0);
+    assert.strictEqual(first('מִעֵט').fr[0], 'peu');
+});

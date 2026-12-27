@@ -12,6 +12,8 @@
 //   2. une forme du glossaire en écriture consonantique EXACTE (sans י/ו retirés, sans préfixes), si une voyelle de l'entrée se retrouve dans le mot ;
 //   3. le dictionnaire biblique, comme avant. Mais s'il n'a trouvé le mot qu'en le découpant ou en le fléchissant, un mot du glossaire précédé d'un ou deux préfixes passe avant
 //      lui quand ses voyelles sont EXACTEMENT celles de la fiche : מִשָּׁעָה est « de l'heure » (שָׁעָה), pas le verbe biblique « regarder » ; וְחָלָה reste « il est tombé malade » (חַלָּה a d'autres voyelles) ;
+//      La fiche biblique est aussi corrigée quand ses voyelles CONTREDISENT le mot touché : un autre mot du dictionnaire a exactement ces voyelles (הָאִשָּׁה est אִשָּׁה « femme »,
+//      pas אֶשָּׁה « feu »), ou le mot finit en ־ֶה et la fiche est un nom en ־ָה (שֶׁיַּעֲלֶה est le verbe « monter », pas יַעֲלָה « chèvre sauvage ») ;
 //   4. le pluriel en -ין (יוֹשְׁבִין) lu comme le pluriel en -ים (יוֹשְׁבִים) du dictionnaire biblique ;
 //   5. le reste du glossaire : préfixes retirés, puis écriture défective (voir plus bas) ;
 //   6. le mot sans ses préfixes collés (וְהַ, מִבַּ…), cherché dans le dictionnaire biblique ;
@@ -182,6 +184,43 @@
         return [];
     }
 
+    // Les mots du dictionnaire biblique par écriture vocalisée exacte.
+    var LVOC = null;
+    function letterVowels(word) { return vocKey(word).replace(/[^א-ת\u05B0-\u05BB]/g, ''); }
+    // Le préfixe retiré de `whole` pour donner `rest` est-il certain ?
+    function provenPrefix(whole, rest) {
+        if (/^[א-ת][\u0591-\u05C7]*\u05BC/.test(rest) && !/^ו/.test(rest)) return true;
+        return /^[^א-ת]*מ\u05B5/.test(whole) && /^[אהחער]/.test(rest);
+    }
+    // La fiche biblique que les voyelles du mot contredisent, remplacée par celle qui leur convient ; null s'il n'y a rien à corriger ou rien de sûr à proposer.
+    function sameVocalisation(word, bib) {
+        var first = bib.direct[0];
+        var rests = [String(word)];
+        for (var n = 1; n <= 2; n++) {
+            var m = /^[^א-ת]*([א-ת])[\u0591-\u05C7]*/.exec(rests[n - 1]);
+            if (!m || PREFIX_LETTERS.indexOf(m[1]) < 0 || !Common.prefixOk(word, n)) break;
+            rests.push(rests[n - 1].slice(m[0].length));
+        }
+        // Ce qui reste du mot une fois retirés les préfixes qui mènent à la fiche trouvée (une forme fléchie n'est pas jugée).
+        var rest = rests.filter(function (r) { return norm(r) === first.key; })[0];
+        if (!rest || Common.compare(rest, first.he) !== 'other') return null;
+        if (bib.direct.some(function (e) { return rests.some(function (r) { return letterVowels(r) === letterVowels(e.he); }); })) return null;
+        if (!LVOC) { LVOC = {}; Lexicon.ENTRIES.forEach(function (e) { addTo(LVOC, letterVowels(e.he), e); }); }
+        // Le même mot, ou le mot derrière un préfixe de plus, mais seulement quand l'écriture le prouve : daguesh après le préfixe (מִזֶּבַח), ou מֵ devant une gutturale
+        // (מֵאוֹר). Sans cela בָּטַל « annulé » deviendrait « dans la rosée » (טַל).
+        for (var i = rests.indexOf(rest); i < rests.length; i++) {
+            if (rests[i] !== rest && !provenPrefix(rests[i - 1], rests[i])) break;
+            if (norm(rests[i]).length >= 2 && LVOC[letterVowels(rests[i])]) return LVOC[letterVowels(rests[i])];
+        }
+        // ־ֶה à la fin du mot : un verbe (inaccompli, participe), jamais le nom en ־ָה de mêmes lettres.
+        if (/\u05B6ה$/.test(letterVowels(rest)) && /\u05B8ה$/.test(letterVowels(first.he)) && !/^verbe/.test(first.pos)) {
+            var found = Lexicon.lookup(rest);
+            var verbs = found ? found.direct.filter(function (e) { return /^verbe/.test(e.pos); }) : [];
+            if (verbs.length) return verbs;
+        }
+        return null;
+    }
+
     // Le pluriel en -ין de l'hébreu rabbinique (יוֹשְׁבִין) est le pluriel en -ים de la Bible (יוֹשְׁבִים) : on cherche celui-ci si le mot tel quel n'a rien donné.
     function pluralAsBiblical(word) {
         var re = /(י[\u0591-\u05C7]*)ן([\u0591-\u05C7]*)$/;
@@ -225,7 +264,10 @@
             var prefixed = prefixedGlossary(word);
             if (prefixed.length) return { word: word, key: key, direct: prefixed.slice(0, MAX), moreDirect: Math.max(0, prefixed.length - MAX), near: [] };
         }
-        if (bib && bib.direct.length) return bib;
+        if (bib && bib.direct.length) {
+            var right = sameVocalisation(word, bib);
+            return right ? { word: word, key: key, direct: right.slice(0, MAX), moreDirect: Math.max(0, right.length - MAX), near: [] } : bib;
+        }
         var plural = pluralAsBiblical(word);
         if (plural) return { word: word, key: key, direct: plural.direct, moreDirect: plural.moreDirect, near: [] };
         var mine = glossaryOwn(key, word);
