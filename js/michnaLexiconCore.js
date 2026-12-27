@@ -10,7 +10,8 @@
 //   1. une FORME VOCALISÉE du glossaire : le mot exact, voyelles comprises, avec un ou deux préfixes collés retirés. C'est la seule étape qui voit les voyelles ;
 //      elle sert à corriger un homographe ou un faux ami sans toucher aux autres mots de même écriture (רֻבָּן « leur majorité » / רַבָּן « Rabban ») ;
 //   2. une forme du glossaire en écriture consonantique EXACTE (sans י/ו retirés, sans préfixes), si une voyelle de l'entrée se retrouve dans le mot ;
-//   3. le dictionnaire biblique, comme avant ;
+//   3. le dictionnaire biblique, comme avant. Mais s'il n'a trouvé le mot qu'en le découpant ou en le fléchissant, un mot du glossaire précédé d'un ou deux préfixes passe avant
+//      lui quand ses voyelles sont EXACTEMENT celles de la fiche : מִשָּׁעָה est « de l'heure » (שָׁעָה), pas le verbe biblique « regarder » ; וְחָלָה reste « il est tombé malade » (חַלָּה a d'autres voyelles) ;
 //   4. le pluriel en -ין (יוֹשְׁבִין) lu comme le pluriel en -ים (יוֹשְׁבִים) du dictionnaire biblique ;
 //   5. le reste du glossaire : préfixes retirés, puis écriture défective (voir plus bas) ;
 //   6. le mot sans ses préfixes collés (וְהַ, מִבַּ…), cherché dans le dictionnaire biblique ;
@@ -165,6 +166,22 @@
         return [];
     }
 
+    // Un mot du glossaire derrière un ou deux préfixes collés, voyelles exactement identiques à celles de la fiche (patah et qamats distingués) ; [] sinon.
+    function prefixedGlossary(word) {
+        var rest = String(word);
+        for (var n = 1; n <= 2; n++) {
+            var m = /^[^א-ת]*([א-ת])[\u0591-\u05C7]*/.exec(rest);
+            if (!m || PREFIX_LETTERS.indexOf(m[1]) < 0 || !Common.prefixOk(word, n)) return [];
+            rest = rest.slice(m[0].length);
+            var key = norm(rest);
+            if (key.length < 3) return [];
+            var voc = vocKey(rest).replace(/[^א-ת\u05B0-\u05BB]/g, '');
+            var hit = (GEXACT[key] || []).filter(function (e) { return vocKey(e.he) === voc; });
+            if (hit.length) return hit;
+        }
+        return [];
+    }
+
     // Le pluriel en -ין de l'hébreu rabbinique (יוֹשְׁבִין) est le pluriel en -ים de la Bible (יוֹשְׁבִים) : on cherche celui-ci si le mot tel quel n'a rien donné.
     function pluralAsBiblical(word) {
         var re = /(י[\u0591-\u05C7]*)ן([\u0591-\u05C7]*)$/;
@@ -203,6 +220,10 @@
         if (!(bib && bib.direct.some(function (e) { return e.key === key && Common.compare(word, e.he) === 'same'; }))) {
             usual = Common.peeled(word);
             if (usual.length) return { word: word, key: key, direct: usual, moreDirect: 0, near: [] };
+        }
+        if (!(bib && bib.direct.some(function (e) { return e.key === key; }))) {
+            var prefixed = prefixedGlossary(word);
+            if (prefixed.length) return { word: word, key: key, direct: prefixed.slice(0, MAX), moreDirect: Math.max(0, prefixed.length - MAX), near: [] };
         }
         if (bib && bib.direct.length) return bib;
         var plural = pluralAsBiblical(word);

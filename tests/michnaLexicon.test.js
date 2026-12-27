@@ -130,3 +130,13 @@ test('le premier mot de la Michna : « à partir de quand », pas אֵימָה
     assert.strictEqual(first('אֵימָתַי').fr[0], 'quand ?');
     assert.ok(first('אֵימָה').fr[0].includes('terreur'));
 });
+
+test('Michna : un mot du glossaire derrière un préfixe passe avant un verbe biblique de mêmes lettres (מִשָּׁעָה « de l’heure »)', () => {
+    for (const w of ['מִשָּׁעָה', 'בְּשָׁעָה', 'לְשָׁעָה', 'הַשָּׁעָה', 'כְּשָׁעָה']) {
+        const e = first(w);
+        assert.strictEqual(e.he, 'שָׁעָה', w);
+        assert.ok(e.fr.indexOf('heure') >= 0, w + ' : ' + e.fr.join(', '));
+    }
+    // Des voyelles différentes : וְחָלָה (« il est tombé malade ») n'est pas la halla (חַלָּה).
+    assert.strictEqual(first('וְחָלָה').he, 'חָלָה');
+});
