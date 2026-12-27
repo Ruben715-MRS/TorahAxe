@@ -1138,6 +1138,26 @@ function homeFitTachanun(hero, row, pill) {
     if (document.fonts) document.fonts.ready.then(fit);
 }
 
+// Le signe de la pastille du Omer, dessiné ici : les caractères ☀ et ☾ changent d'allure d'un téléphone à l'autre.
+function homeOmerSign(night) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'home-omer-sign ' + (night ? 'is-night' : 'is-day'));
+    svg.setAttribute('aria-hidden', 'true');
+    const add = (tag, attrs) => {
+        const el = document.createElementNS(ns, tag);
+        Object.keys(attrs).forEach(k => el.setAttribute(k, attrs[k]));
+        svg.appendChild(el);
+    };
+    if (night) add('path', { d: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z', fill: 'currentColor' });
+    else {
+        add('circle', { cx: 12, cy: 12, r: 4.5, fill: 'currentColor' });
+        add('path', { d: 'M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M19.100 4.900L17 7M7 17l-2.100 2.100', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', fill: 'none' });
+    }
+    return svg;
+}
+
 function homeHero(content, day, countdown) {
     const hero = hEl('section', 'home-hero');
     hero.setAttribute('aria-label', tx('À cette heure'));
@@ -1153,7 +1173,19 @@ function homeHero(content, day, countdown) {
     const kicker = hEl('div', 'home-hero-kicker');
     kicker.appendChild(hEl('small', 'home-hero-label', !service ? tx('La prière du moment') : havdala ? outLabel : countdown && countdown.phase === 'upcoming' ? tx('La prochaine prière') : tx('À cette heure')));
     // Le jour du Omer : à côté du libellé, tous les jours du compte (fêtes comprises, avec ou sans ville), sans ligne à lui.
-    if (ctx.omer > 0) kicker.appendChild(hEl('span', 'home-chip home-hero-omer', tx('Omer {n}', { n: ctx.omer })));
+    // ☀ : le compte du jour hébraïque en cours ; ☾ : celui de la nuit, dès le coucher du soleil (déjà celui du lendemain). Même chiffre que la carte Omer.
+    // Sans ville, on ignore l'heure du coucher : pas de signe.
+    const omer = typeof omerToday === 'function' ? omerToday() : { n: ctx.omer || 0, mode: 'morning' };
+    if (omer.n > 0) {
+        const night = omer.mode === 'evening';
+        const badge = hEl('span', 'home-chip home-hero-omer', tx('Omer {n}', { n: omer.n }));
+        if (day.place) {
+            badge.prepend(homeOmerSign(night));
+            badge.setAttribute('role', 'note');
+            badge.setAttribute('aria-label', night ? tx('Omer, compte de la nuit : jour {n}', { n: omer.n }) : tx('Omer, compte du jour : jour {n}', { n: omer.n }));
+        }
+        kicker.appendChild(badge);
+    }
     top.appendChild(kicker);
     const compass = hButton('home-hero-compass', homeTool('kotel'));
     compass.setAttribute('aria-label', tx('Boussole vers le Kotel'));

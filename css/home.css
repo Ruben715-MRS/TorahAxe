@@ -175,6 +175,7 @@ body > #screen-main {
 
 .home-hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .home-hero-kicker .home-hero-omer { padding-block: 2px; white-space: nowrap; }
+.home-omer-sign { display: inline-block; width: 12px; height: 12px; margin-inline-end: 5px; vertical-align: -1px; color: #f0c75e; }
 .home-hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .home-hero-name { font-size: 30px; font-weight: 800; line-height: 1.1; }
 .home-hero-name.is-long { font-size: 23px; line-height: 1.2; }

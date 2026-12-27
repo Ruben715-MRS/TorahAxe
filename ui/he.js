@@ -4398,6 +4398,8 @@ window.TORAHAXE_UI = {
   "À cette heure": "עכשיו",
   "La prière du moment": "התפילה של עכשיו",
   "Omer {n}": "עומר {n}",
+  "Omer, compte de la nuit : jour {n}": "ספירת העומר של הלילה: יום {n}",
+  "Omer, compte du jour : jour {n}": "ספירת העומר של היום: יום {n}",
   "La fête est sortie": "יצא החג",
   "Kippour est sorti": "יצא יום הכיפורים",
   "Le jeûne est sorti": "יצא הצום",
