@@ -1,0 +1,24 @@
+/* Le premier double nœud des tsitsit en 3D (js/app/tsitsit-knot.js, écran #screen-tsitsitknot). Le cadre et les boutons sont ceux des jeux en 3D (css/mishkan-game.css). */
+.tk .mg-top { width: 100%; }
+.tk .mg-top b { padding: 4px 10px; border-radius: 10px; background: var(--panel); font-size: 15px; white-space: nowrap; }
+.tk .mg-steps { padding: 6px 8px; border-radius: 9px; background: var(--panel); }
+.tk-panel { display: grid; gap: 10px; width: 100%; max-width: 560px; margin: auto auto 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); pointer-events: auto; }
+.tk-panel h2 { font-size: 20px; line-height: 1.25; }
+.tk-panel p { margin-top: 4px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.tk-panel .tk-note { margin-top: 0; color: var(--soft); font-size: 14px; }
+.tk-bar { display: flex; align-items: center; gap: 12px; }
+.tk-play { flex: none; width: 48px; height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #ffffff14; }
+.tk-play::before { content: ''; display: block; width: 16px; height: 18px; margin: 0 auto; background: var(--ink); clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+.tk-play.is-playing::before { clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0); }
+.tk-bar input { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--gold); touch-action: none; }
+.tk-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.tk-row .mg-btn { min-height: 54px; padding: 10px 8px; }
+.tk-row .mg-btn:disabled { opacity: .4; cursor: default; }
+/* Téléphone couché : le nœud à gauche, le texte et les boutons à droite. */
+@media (orientation: landscape) and (max-height: 520px) {
+    .tk { --side: min(44vw, 360px); }
+    .tk .mg-canvas { width: calc(100% - var(--side)); }
+    .tk .mg-top { width: calc(100% - var(--side) - 6px); }
+    .tk-panel { position: absolute; top: max(10px, env(safe-area-inset-top)); bottom: max(10px, env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); width: calc(var(--side) - 10px - env(safe-area-inset-right)); align-content: end; overflow: auto; }
+    .tk-panel p { font-size: 16px; }
+}

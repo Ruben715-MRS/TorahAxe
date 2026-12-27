@@ -83,6 +83,20 @@
         ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 10:5, 14:1 ; Kitsour 9:6', review: true }
     ];
 
+    // Le premier double nœud, pas à pas, en 3D (js/app/tsitsit-knot.js). Chaque étape va d'un repère du mouvement au suivant (js/tsitsitKnotData.js, `marks`).
+    // À RELIRE PAR UN RAV : le second nœud simple croisé dans l'autre sens (nœud plat). Le Choulhan Aroukh (11:14) dit de nouer deux fois, sans préciser le sens ;
+    // et la répartition « quatre brins de dessus contre quatre de dessous » (Michna Beroura sur 11:13-14, à vérifier), qui laisse un bout de chaque fil de chaque côté.
+    var KNOT_STEPS = [
+        { id: 'split', title: 'Séparez les brins', text: 'Les quatre fils sont passés dans le trou et pliés : huit brins. Mettez à gauche les quatre qui sortent au-dessus du tissu, à droite les quatre du dessous.' },
+        { id: 'cross', title: 'Croisez', text: 'Passez le groupe violet par-dessus le jaune.' },
+        { id: 'under', title: 'Passez dessous', text: 'Rabattez le violet sous le jaune, puis faites-le ressortir vers le haut, par la boucle.' },
+        { id: 'pull', title: 'Serrez', text: 'Tirez les deux groupes, chacun de son côté, jusqu\'à ce que le nœud arrive au bord du tissu, sans le froncer.' },
+        { id: 'cross2', title: 'Croisez dans l\'autre sens', text: 'Le violet est maintenant à droite. Ramenez-le vers la gauche, encore par-dessus le jaune.' },
+        { id: 'under2', title: 'Passez dessous', text: 'De nouveau, rabattez le violet sous le jaune et faites-le ressortir par la boucle.' },
+        { id: 'pull2', title: 'Serrez', text: 'Tirez les deux groupes : le second nœud vient se poser contre le premier.' },
+        { id: 'done', title: 'Le double nœud est fait', text: 'Quatre brins de chaque côté. Le chamach, plus long, est prêt pour les premiers tours.' }
+    ];
+
     // --- Fil abîmé ---------------------------------------------------------------------------------------------------------------------------
     // Un tsitsit a huit brins pendants (quatre fils pliés en deux). On demande : une coupure au passage du trou ? combien de brins coupés ? reste-t-il à chacun
     // de quoi faire une boucle (kedé aniva, environ 8 cm) ? sinon, sont-ils sûrement de deux fils différents ?
@@ -153,5 +167,5 @@
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 21:1-4', review: true }
     ];
 
-    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, MAKE: MAKE, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
+    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, MAKE: MAKE, KNOT_STEPS: KNOT_STEPS, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
 }));

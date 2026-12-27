@@ -126,6 +126,13 @@ function tzRenderMake(body) {
         v => { tzCustom = v; tzRender(); }, 'tz-custom'));
     card.appendChild(tzKnotArt(current));
     card.appendChild(tzEl('p', 'tf-intro', current.note));
+    if (typeof openTsitsitKnot === 'function') {
+        const open3d = tzEl('button', 'action-btn-wide', 'Voir le premier nœud en 3D');
+        open3d.type = 'button';
+        open3d.id = 'tz-open-3d';
+        open3d.onclick = openTsitsitKnot;
+        card.appendChild(open3d);
+    }
     card.appendChild(tzEl('p', 'tf-src', 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:14 ; torah-box.com'));
     body.appendChild(card);
     TsitsitCore.MAKE.forEach(x => body.appendChild(tzCard(x)));
