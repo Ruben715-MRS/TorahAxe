@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — « LA MER S'OUVRE » : LE DÉCOR EN 3D (la mer, les murs d'eau, le peuple) ===
 // =========================================================================
-// En coudées ; y = 0 est le niveau de la mer. Le rivage d'Égypte est en z = 0 et l'on va vers -z, vers l'est : le soleil se lève droit devant. L'autre rive est en z = uEnd, que l'écran
+// En coudées ; y = 0 est le niveau de la mer. Le rivage d'Égypte est en z = 0 et l'on va vers -z, vers l'est : le soleil se lève droit devant, quand on sort de l'eau. L'autre rive est en z = uEnd, que l'écran
 // fixe quand les versets sont finis : la mer est aussi longue qu'il le faut. Le fond et l'eau sont deux nappes qui suivent la caméra ; leur forme est calculée par la carte graphique
 // (`ground`, `water` plus bas), et `ground` existe aussi ici en JavaScript, pour poser les personnes et les rochers. Les deux doivent rester pareilles.
 // La mer s'ouvre avec uOpen : à 0 les deux nappes se touchent, puis elles s'écartent du rivage vers le large, et leur bord devient un mur.
@@ -202,15 +202,17 @@ void main(){
         rock1: () => rock(1, lin('#8d8375')), rock2: () => rock(4, lin('#6f6a66')), coral1: () => coral(2, lin('#d8543f')), coral2: () => coral(5, lin('#d98a3a')), coral3: () => coral(9, lin('#a8478f')), shell, star
     };
 
-    // --- Les heures : la nuit, avant l'aube, l'aube, le matin ---------------------------------------------------------------------------------------------------------------
+    // --- Les heures, de -1 à 4 : l'après-midi de l'arrivée, la nuit, la fin de la nuit (la lune est passée à l'ouest), avant l'aube, l'aube, le matin ---------------------------------------------------------------------------------------------------------------
     const HOURS = [
+        { sun: [-0.5, 0.42, 0.85], sunC: [3.2, 2.35, 1.45], zen: [0.15, 0.32, 0.64], hor: [0.68, 0.62, 0.56], gnd: [0.24, 0.18, 0.13], exp: 0.7, night: 0 },
         { sun: [-0.35, 0.62, -0.7], sunC: [0.13, 0.17, 0.27], zen: [0.008, 0.014, 0.042], hor: [0.022, 0.036, 0.075], gnd: [0.012, 0.014, 0.022], exp: 1.75, night: 1 },
+        { sun: [0.4, 0.62, 0.62], sunC: [0.2, 0.27, 0.42], zen: [0.012, 0.022, 0.06], hor: [0.034, 0.056, 0.115], gnd: [0.02, 0.022, 0.03], exp: 1.7, night: 1 },
         { sun: [0.1, 0.02, -1], sunC: [0.35, 0.2, 0.16], zen: [0.05, 0.09, 0.21], hor: [0.42, 0.24, 0.22], gnd: [0.06, 0.055, 0.07], exp: 1.15, night: 0.35 },
         { sun: [0.13, 0.17, -1], sunC: [3.1, 1.75, 0.92], zen: [0.17, 0.29, 0.54], hor: [0.86, 0.55, 0.38], gnd: [0.2, 0.16, 0.14], exp: 0.74, night: 0 },
         { sun: [0.45, 0.42, -1], sunC: [3.3, 2.65, 1.85], zen: [0.14, 0.32, 0.66], hor: [0.6, 0.67, 0.72], gnd: [0.24, 0.19, 0.14], exp: 0.7, night: 0 }
     ];
     function light(h) {
-        const k = Math.max(0, Math.min(2.999, h)), i = Math.floor(k), f = k - i, a = HOURS[i], b = HOURS[i + 1], v = q => V.mix(a[q], b[q], f), n = q => a[q] + (b[q] - a[q]) * f;
+        const k = Math.max(0, Math.min(4.999, h + 1)), i = Math.floor(k), f = k - i, a = HOURS[i], b = HOURS[i + 1], v = q => V.mix(a[q], b[q], f), n = q => a[q] + (b[q] - a[q]) * f;
         return { sun: V.norm(v('sun')), sunC: v('sunC'), zen: v('zen'), hor: v('hor'), gnd: v('gnd'), exp: n('exp'), night: n('night') };
     }
     // La colonne : de nuée le jour, de feu la nuit (le programme des bouffées le sait par uNight).

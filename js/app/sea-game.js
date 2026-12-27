@@ -14,8 +14,9 @@ const SeaGame = (function () {
     let root, canvas, engine, forms = {}, meshes = {}, ui = {};
     let mode = 'title', game = null, race = null, clock = 0, last = 0, running = false, frames = 0;
     let scene = 'title', cam, goal = null, turn = [0, 0], cut = true, dark = 0, passing = null, shift = 0, shiftGoal = 0, vp = null, snap = '', exposure = 0.7, tune = 0, beatAt = 0;
-    // La mer : ouverte jusqu'où (`open`), où est l'autre rive (`end`), le vent, le niveau de l'eau ; et l'heure (0 la nuit, 2 l'aube, 3 le matin).
-    let sea = { open: OPEN, end: FAR, wind: 0, level: 0 }, hour = 2;
+    // La mer : ouverte jusqu'où (`open`), où est l'autre rive (`end`), le vent, le niveau de l'eau ; et l'heure (S.light : -1 l'arrivée, de jour ; 0 la nuit ; 1 la traversée ; 3 l'aube ; 4 le matin).
+    let sea = { open: OPEN, end: FAR, wind: 0, level: 0 }, hour = 1;
+    const HOUR = { day: -1, night: 0, morning: 3.9 };
     let me = { x: 0, z: 0, lane: 0, v: 0, step: 0, hop: -9, y: 0 }, crowd = [], words = [], sparks = [], prefs = { done: {} };
     let act = {};              // l'étape en cours : `at` (son début), `wade`, `song`, `landing` (depuis quand l'autre rive est en vue), `hit` (le dernier coup de tambourin)
     // Ce qui doit arriver plus tard suit l'horloge du jeu : quand il est en pause, tout attend.
@@ -126,7 +127,7 @@ const SeaGame = (function () {
     }
     function showTitle() {
         clearTimers(); clearWords();
-        mode = 'title'; game = race = null; passing = null; dark = 0; act = {}; turn = [0, 0]; hour = 2.15; prefs = loadPrefs();
+        mode = 'title'; game = race = null; passing = null; dark = 0; act = {}; turn = [0, 0]; hour = 1; prefs = loadPrefs();
         sea = { open: OPEN, end: FAR, wind: 0, level: 0 }; me = { x: 0, z: -300, lane: 0, v: 9, step: 0, hop: -9, y: floor(0, -300) }; gather(-300);
         see('title');
         const box = el('div', 'mg-title kg-title'), list = el('div', 'kg-chapters'), first = Math.max(0, C.CHAPTERS.findIndex(c => !(c.id in prefs.done))), row = el('div', 'mg-row sg-options');
@@ -156,13 +157,13 @@ const SeaGame = (function () {
     function enter() {
         const s = step(), place = placeOf(s.view);
         act = { at: clock, hit: -9 };
-        if (place === 'shore') { sea = { open: 0, end: SHORE_END, wind: 0, level: 0 }; hour = s.type === 'wade' ? 0.22 : 0; }
-        if (place === 'run') { sea = { open: OPEN, end: FAR, wind: 0, level: 0 }; hour = 2; }
-        if (place === 'beach') { sea = { open: 0, end: SHORE_END, wind: 0, level: 0 }; hour = 2.9; }
+        if (place === 'shore') { sea = { open: 0, end: SHORE_END, wind: 0, level: 0 }; hour = HOUR[s.time] + (s.type === 'wade' ? 0.22 : 0); }
+        if (place === 'run') { sea = { open: OPEN, end: FAR, wind: 0, level: 0 }; hour = 1; }
+        if (place === 'beach') { sea = { open: 0, end: SHORE_END, wind: 0, level: 0 }; hour = HOUR[s.time]; }
         see(s.view);
         GAMES[s.type](s);
     }
-    function done() { C.next(game); if (game.phase === 'done') { finish(); return; } const a = scene, b = step().view; if (placeOf(a) !== placeOf(b) || b === 'wade') through(enter); else enter(); }
+    function done() { const before = step(); C.next(game); if (game.phase === 'done') { finish(); return; } const a = scene, b = step().view; if (placeOf(a) !== placeOf(b) || b === 'wade' || before.time !== step().time) through(enter); else enter(); }
     function reveal() { layer(topBar(), info(step(), T('continue'), done)); }
     const GAMES = {
         tell: s => layer(topBar(), info(s, s.act, () => { C.finish(game, true); done(); })),
@@ -245,8 +246,9 @@ const SeaGame = (function () {
         crowd.forEach(p => { const v = p.v * (act.stop ? 0.4 : 1); p.z -= v * dt; p.step += v * dt * 1.7; if (p.z > me.z + 13) { p.z -= 158; p.v = 3.4 + 1.4 * near01(p.z); } });
         if (!playing) return;
         if (act.landing !== undefined) {
-            const k = smooth(0, 2.5, clock - act.landing); sea.end = act.shore - 230 * (1 - k);
-            if (!act.stop && me.z < act.shore - 30) { act.stop = true; hour = 2.3; game.words = race.found; C.finish(game, true); later(reveal, 1300); }
+            const k = smooth(0, 2.5, clock - act.landing); hour = 1 + 2.3 * smooth(0, 10, clock - act.landing);      // le jour se lève à la sortie de l'eau (Exode 14:27)
+            sea.end = act.shore - 230 * (1 - k);
+            if (!act.stop && me.z < act.shore - 30) { act.stop = true; game.words = race.found; C.finish(game, true); later(reveal, 1300); }
             return;
         }
         const e = C.advance(race, d, me.lane);
@@ -292,7 +294,7 @@ const SeaGame = (function () {
             const w = C.wave(clock); sea.level = (w - 0.5) * 0.5; act.nz += (act.goalZ - act.nz) * near(2.4, dt);
             if (ui.bar) { ui.bar.style.transform = 'scaleX(' + (0.04 + 0.96 * w).toFixed(3) + ')'; ui.bar.classList.toggle('is-low', w > C.WAVE.low); }
         }
-        if (act.split !== undefined) { const q = clock - act.split; sea.wind = smooth(0, 1.5, q) * (1 - 0.8 * smooth(8, 11, q)); sea.open = Math.pow(clamp((q - 1.8) / 9, 0, 1), 1.5) * 1.6; hour = 2 * smooth(1.5, 10.5, q); }
+        if (act.split !== undefined) { const q = clock - act.split; sea.wind = smooth(0, 1.5, q) * (1 - 0.8 * smooth(8, 11, q)); sea.open = Math.pow(clamp((q - 1.8) / 9, 0, 1), 1.5) * 1.6; hour = smooth(1.5, 10.5, q); }
         else if (s && s.id === 'wind') sea.wind = 0.5 * smooth(0, 3, clock - act.at);
         if (act.song && ui.ring) {
             const b = (clock - act.beat0) / C.REFRAIN.beat, f = b - Math.floor(b);
@@ -350,15 +352,21 @@ const SeaGame = (function () {
         });
         const puffs = [], flick = 1 + 0.06 * Math.sin(clock * 9) + 0.04 * Math.sin(clock * 15.3);
         if (place === 'shore') puffs.push(...S.pillar(-6, 6, 88, 8));
+        // Pendant la traversée, la colonne de feu va devant (Rachi sur Exode 14:20).
+        if (place === 'run' && light.night > 0.02) puffs.push(...S.pillar(0, floor(0, me.z - 78), me.z - 78, 3.4).map(p => { p[7] *= light.night; return p; }));
         // Les embruns, au bord des murs ; le vent de sable et d'eau pendant la nuit.
         if (opened && place !== 'beach') for (let k = 0; k < 30; k++) { const a = (clock * 0.22 + k * 0.37) % 1, s = k % 2 ? 1 : -1, z = c.eye[2] - 14 - k * 6 - (k * 3.7 % 5); if (Math.min(-z, z - sea.end) < 60) continue; puffs.push([s * (15 - a * 3.5), 1.5 - a * 9, z, 1.6 + a * 2.6, 0.95, 1, 1, 0.13 * Math.sin(a * Math.PI), 0, k * 0.31]); }
         if (sea.wind > 0.05 && place === 'shore') for (let k = 0; k < 34; k++) { const a = (clock * (0.35 + 0.2 * near01(k)) + near01(k + 9)) % 1; puffs.push([(near01(k + 3) - 0.5) * 70, 1 + near01(k + 5) * 12, -110 + a * 150, 3 + 4 * a, 0.8, 0.9, 1, 0.1 * sea.wind * Math.sin(a * Math.PI), 0, k * 0.29]); }
         words.forEach((w, k) => { if (passing || w.z > me.z + 2) return; const p = wordAt(w); puffs.push([p[0], p[1], p[2], 3.4 + 0.3 * Math.sin(clock * 4 + k), 0.45, 0.8, 1.1, 0.5, 3, 0]); });
-        sparks.forEach(q => { const a = clock - q.at, f = 1 - a / 0.9; puffs.push([q.p[0] + q.v[0] * a, q.p[1] + q.v[1] * a - 5 * a * a, q.p[2] + q.v[2] * a, 0.5 * f + 0.15, 2.4, 1.6, 0.5, f, 3, 0]); });
-        const fire = light.night * (place === 'shore' ? 1 : 0);
+        const soft = 1 - 0.72 * light.night;      // la nuit, l'œil est plus sensible : l'éclat est plus doux
+        sparks.forEach(q => { const a = clock - q.at, f = 1 - a / 0.9; puffs.push([q.p[0] + q.v[0] * a, q.p[1] + q.v[1] * a - 5 * a * a, q.p[2] + q.v[2] * a, 0.5 * f + 0.15, 2.4 * soft, 1.6 * soft, 0.5 * soft, f, 3, 0]); });
+        // Quand la mer s'ouvre, la colonne de feu paraît au bout du passage.
+        const lead = act.split === undefined ? 0 : smooth(3, 8, clock - act.split);
+        if (lead > 0) puffs.push(...S.pillar(0, floor(0, -88), -88, 5).map(p => { p[7] *= lead; return p; }));
+        const fire = light.night * (place === 'beach' ? 0 : 1);
         vp = engine.frame({
             ms, camera: c, parts, puffs, shadows: center.join() !== snap || frames % 2 === 0, light: { dir: light.sun, center, size, reach: 160 },
-            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: light.night, uWind: sea.wind, uFog: place === 'run' ? 0.0058 : opened ? 0.0032 : 0.0016, uFireP: [-6, 26, 80], uFireC: V.mul([5.2, 2.5, 0.85], fire * flick), uOpen: sea.open, uEnd: sea.end, uLevel: sea.level, uLampP: [0, 0, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0], uKippur: 0, uSmoke: 0 },
+            uniforms: { uSun: light.sun, uSunC: light.sunC, uZen: light.zen, uHor: light.hor, uGnd: light.gnd, uTime: clock, uNight: light.night, uWind: sea.wind, uFog: place === 'run' ? 0.0058 : opened ? 0.0032 : 0.0016, uFireP: place === 'run' ? [0, me.y + 15, me.z - 34] : V.mix([-6, 26, 80], [0, 12, -38], lead), uFireC: V.mul([5.2, 2.5, 0.85], fire * flick * (1 + 0.5 * lead)), uOpen: sea.open, uEnd: sea.end, uLevel: sea.level, uLampP: [0, 0, 0], uLampC: [0, 0, 0], uPillarC: [0, 0, 0], uKippur: 0, uSmoke: 0 },
             post: { cut: 1.15, uniforms: { uExposure: exposure * (1 - dark), uBloom: 0.13, uFlash: 0 } }
         });
         snap = center.join();

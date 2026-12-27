@@ -99,3 +99,12 @@ test('La mer s’ouvre : rien, à l’écran, ne trahit le bon mot ; le vent ne 
     const wind = read('js/seaGameScene.js').split('\n').find(l => /vMat==7&&aUv/.test(l));
     assert.ok(/aUv\.y<=1\./.test(wind) && /smoothstep\(1\.4,\.3,aPos\.y\)/.test(wind));
 });
+
+test('La mer s’ouvre : on arrive de jour, la mer s’ouvre et l’on traverse de nuit, on chante au matin (Exode 14:10, 14:20-22, 14:27-30)', () => {
+    const time = id => C.CHAPTERS.flatMap(c => c.steps).find(s => s.id === id).time;
+    assert.strictEqual(time('camp'), 'day');
+    ['cloud', 'go', 'wade', 'wind', 'open', 'run'].forEach(id => assert.strictEqual(time(id), 'night', id));
+    ['drums', 'sing'].forEach(id => assert.strictEqual(time(id), 'morning', id));
+    const code = fs.readFileSync(path.join(__dirname, '..', 'js/app/sea-game.js'), 'utf8');
+    assert.match(code, /if \(place === 'run'\) \{[^}]*\}; hour = 1; \}/);
+});
