@@ -1,0 +1,123 @@
+// =========================================================================
+// === « LA MER S'OUVRE » : LES RÈGLES ET LES TEXTES (jeu en 3D) ===
+// =========================================================================
+// Bechala’h, du campement devant la mer jusqu’au chant sur l’autre rive (Exode 14:9 à 15:21), en trois moments : les pas de Nahchon, l’ouverture de la mer, la traversée et la Chira.
+// Sans écran ici : les étapes, leurs textes, leurs sources, les versets découpés en mots, la course (les chemins, les mots, les réussites) et les petites règles des gestes.
+// Les formes : js/seaGameScene.js ; l’écran : js/app/sea-game.js. Le repli sans 3D, et la même scène en 2D : js/app/exodus-game.js.
+//
+// Les partis pris : le Nom divin n’est jamais un mot à ramasser (`name: true` : il se pose tout seul, écrit ה׳) ; la noyade des Égyptiens n’est ni montrée ni racontée, et les
+// versets choisis n’en parlent pas ; dans la Torah, la Chira est chantée sur l’autre rive : pendant la traversée, l’enfant en ramasse les mots, il ne la chante qu’à la fin.
+// Le texte hébreu est celui de data/tanakh/exode.json ; les traductions, la Bible du Rabbinat (1899) en français et la JPS (1917) en anglais : tests/seaGameCore.test.js les compare.
+//
+// À RELIRE PAR UN RAV (notes pour le développeur, jamais affichées) :
+//  - Nahchon entré le premier : Rabbi Yéhouda, Sota 37a ; Rabbi Méir y dit que ce fut la tribu de Benjamin (le jeu cite les deux avis) ;
+//  - l’eau jusqu’au cou : la Guemara cite le psaume 69:2 (« les eaux sont venues jusqu’à l’âme ») ; les chevilles, les genoux et la taille sont une mise en scène du jeu ;
+//  - les douze chemins et l’eau dure comme du verre : Tan’houma, Bechala’h 10 ; le jeu ne montre qu’un seul chemin, le nôtre ;
+//  - la nuée qui éclaire d’un côté et obscurcit de l’autre : Exode 14:20 et Rachi ; les bébés qui chantent : Sota 30b ; les tambourins emportés d’Égypte : Rachi sur 15:20 ;
+//  - le lieu, la profondeur de la mer, les rochers, les poissons et les habits sont des choix de dessin, sans source ; Moché est montré de dos ou de loin, comme dans « Sortie d’Égypte ».
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory();
+    else root.SeaGameCore = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+    'use strict';
+
+    // Les étapes. `type` : 'tell' on lit ; 'ask' une question (la bonne réponse d'abord) puis on lit ; 'wade' les pas dans l'eau ; 'split' la mer s'ouvre ; 'run' la course et ses
+    // versets ; 'song' le tambourin. `view` : la vue (js/app/sea-game.js).
+    var CHAPTERS = [
+        { id: 'shore', name: 'Les pas de Nahchon', he: 'נַחְשׁוֹן', text: 'La mer devant, l’armée derrière : qui osera avancer ?', steps: [
+            { id: 'camp', type: 'tell', view: 'camp', title: 'Devant la mer', he: 'עַל הַיָּם', ref: 'Exode 14:9-10', act: 'Que faire ?', text: 'Tu es sorti d’Égypte. Le peuple campe au bord de la mer. Mais au loin, Pharaon arrive avec ses chars ! Tout le monde a peur et crie vers Hachem.' },
+            { id: 'cloud', type: 'ask', view: 'cloud', title: 'La colonne de nuée', he: 'עַמּוּד הֶעָנָן', ref: 'Exode 14:19-20', ask: 'La colonne de nuée passe derrière le camp. Que fait-elle pendant la nuit ?', choices: ['Elle éclaire Israël et cache les Égyptiens dans le noir', 'Elle fait tomber la pluie', 'Elle ramène le peuple en Égypte'], hint: 'Elle est placée juste entre les deux camps.', text: 'D’un côté, la lumière ; de l’autre, l’obscurité. De toute la nuit, les deux camps ne se sont pas approchés l’un de l’autre.' },
+            { id: 'go', type: 'ask', view: 'edge', title: '« Qu’ils avancent ! »', he: 'וְיִסָּעוּ', ref: 'Exode 14:15', ask: 'La mer est encore fermée. Que dit Hachem à Moché ?', choices: ['« Dis aux enfants d’Israël d’avancer »', '« Construisez des bateaux »', '« Faites demi-tour »'], hint: 'Il leur demande d’avoir confiance.', text: 'Avancer… dans l’eau ? Chaque tribu disait : « Ce n’est pas moi qui entrerai le premier ! » Alors un homme de la tribu de Yéhouda s’est élancé : Nahchon ben Aminadav.' },
+            { id: 'wade', type: 'wade', view: 'wade', title: 'Jusqu’au cou', he: 'קָפַץ נַחְשׁוֹן', ref: 'Sota 37a', text: 'Pendant ce temps, Moché priait longuement. Hachem lui dit : « Mes bien-aimés sont en danger dans la mer, et toi, tu prolonges ta prière ? Lève ton bâton ! » Ainsi raconte Rabbi Yéhouda ; pour Rabbi Méir, c’est la tribu de Benjamin qui est entrée la première.' }
+        ] },
+        { id: 'split', name: 'La mer s’ouvre', he: 'קְרִיעַת יַם סוּף', text: 'Toute une nuit de vent, puis un chemin au milieu de l’eau.', steps: [
+            { id: 'wind', type: 'ask', view: 'rock', title: 'Le vent de la nuit', he: 'רוּחַ קָדִים', ref: 'Exode 14:21', ask: 'Moché étend la main sur la mer. Que fait souffler Hachem toute la nuit ?', choices: ['Un très fort vent d’est', 'Une petite brise du soir', 'Une tempête de sable'], hint: 'Il vient du côté où le soleil se lève.', text: 'Un vent d’est, le plus fort des vents, a soufflé toute la nuit. Regarde bien la mer !' },
+            { id: 'open', type: 'split', view: 'rock', title: 'L’eau comme une muraille', he: 'חוֹמָה', ref: 'Exode 14:22', text: 'Les enfants d’Israël entrent dans la mer à pied sec, et l’eau se dresse comme une muraille à leur droite et à leur gauche. Le Midrach raconte qu’il y avait douze chemins, un par tribu, et que l’eau était devenue dure comme du verre (Tan’houma, Bechala’h 10).' }
+        ] },
+        { id: 'song', name: 'La traversée et le chant', he: 'שִׁירַת הַיָּם', text: 'Cours entre les murs d’eau, ramasse les mots de la Chira, puis chante !', steps: [
+            { id: 'run', type: 'run', view: 'run', title: 'À pied sec', he: 'בַּיַּבָּשָׁה', ref: 'Exode 14:29', text: 'Tu as traversé la mer et tu as trouvé tous les mots ! Le peuple a vu la grande main de Hachem. « Ils eurent foi en Hachem et en Moché, son serviteur. » (Exode 14:31)' },
+            { id: 'drums', type: 'ask', view: 'miriam', title: 'Myriam la prophétesse', he: 'מִרְיָם הַנְּבִיאָה', ref: 'Exode 15:20 ; Rachi', ask: 'Myriam et les femmes prennent des tambourins. Pourquoi en avaient-elles emporté d’Égypte ?', choices: ['Elles étaient sûres que Hachem ferait des miracles', 'Pour les vendre dans le désert', 'Pour faire peur aux animaux'], hint: 'Elles les ont pris avant même de voir la mer s’ouvrir.', text: 'Avant de partir, elles savaient déjà qu’il y aurait des miracles, et qu’il faudrait chanter. Quelle confiance !' },
+            { id: 'sing', type: 'song', view: 'dance', title: 'Chantez pour Hachem !', he: 'שִׁירוּ', ref: 'Exode 15:21', text: 'Moché a chanté avec les hommes, Myriam avec les femmes. Le Talmud raconte que même les bébés ont levé la tête pour chanter : « Voilà mon Dieu, je Lui rends hommage ! » (Sota 30b)' }
+        ] }
+    ];
+
+    // Les versets, dans l'ordre de la Chira. `words` : ce que l'on ramasse, dans l'ordre ; `name` : le Nom, posé tout seul avec le mot d'avant (ou au départ du verset).
+    var VERSES = [
+        { ref: 'Exode 15:1', part: true, words: ['אָשִׁירָה', { name: 'לַה׳' }, 'כִּי', 'גָאֹה', 'גָּאָה'], text: 'Chantons l’Éternel, il est souverainement grand.', en: 'I will sing unto the LORD, for He is highly exalted.', note: 'Quand Moché a vu le miracle, son cœur lui a dit de chanter (Rachi).' },
+        { ref: 'Exode 15:8', words: ['וּבְרוּחַ', 'אַפֶּיךָ', 'נֶעֶרְמוּ מַיִם', 'נִצְּבוּ', 'כְמוֹ נֵד', 'נֹזְלִים', 'קָפְאוּ', 'תְהֹמֹת', 'בְּלֶב יָם'], text: 'Au souffle de ta face les eaux s’amoncellent, les ondes se dressent comme une digue, les flots se figent au sein de la mer.', en: 'And with the blast of Thy nostrils the waters were piled up— The floods stood upright as a heap; The deeps were congealed in the heart of the sea.', note: 'Regarde à droite et à gauche : ce sont ces murs d’eau !' },
+        { ref: 'Exode 15:11', words: ['מִי כָמֹכָה', 'בָּאֵלִם', { name: 'ה׳' }, 'מִי כָּמֹכָה', 'נֶאְדָּר', 'בַּקֹּדֶשׁ', 'נוֹרָא', 'תְהִלֹּת', 'עֹשֵׂה פֶלֶא'], text: 'Qui t’égale parmi les forts, Éternel ? Qui est, comme toi, paré de sainteté ; inaccessible à la louange, fécond en merveilles ?', en: 'Who is like unto Thee, O LORD, among the mighty? Who is like unto Thee, glorious in holiness, Fearful in praises, doing wonders?', note: 'On dit ce verset chaque matin et chaque soir, dans la prière, après le Chema.' },
+        { ref: 'Exode 15:13', words: ['נָחִיתָ', 'בְחַסְדְּךָ', 'עַם זוּ', 'גָּאָלְתָּ', 'נֵהַלְתָּ', 'בְעָזְּךָ', 'אֶל נְוֵה', 'קָדְשֶׁךָ'], text: 'Tu guides, par ta grâce, ce peuple que tu viens d’affranchir ; tu le diriges, par ta puissance, vers ta sainte demeure.', en: 'Thou in Thy love hast led the people that Thou hast redeemed; Thou hast guided them in Thy strength to Thy holy habitation.', note: '« Affranchir », c’est rendre libre. Tu n’es plus esclave !' },
+        { ref: 'Exode 15:18', words: [{ name: 'ה׳' }, 'יִמְלֹךְ', 'לְעֹלָם', 'וָעֶד'], text: 'L’Éternel régnera à tout jamais !', en: 'The LORD shall reign for ever and ever.', note: 'Dans la prière du matin, on répète ce verset à la fin de la Chira.' }
+    ];
+    var TOTAL = VERSES.reduce(function (n, v) { return n + v.words.filter(function (w) { return typeof w === 'string'; }).length; }, 0);
+
+    // Le refrain de Myriam, au tambourin : un coup par mot (le Nom suit le premier). Deux fois.
+    var REFRAIN = { words: ['שִׁירוּ לַה׳', 'כִּי', 'גָאֹה', 'גָּאָה'], times: 2, beat: 0.9, text: 'Chantez l’Éternel, il est souverainement grand !', en: 'Sing ye to the LORD, for He is highly exalted.' };
+
+    // Les pas dans l'eau : la profondeur (en coudées) après chaque pas.
+    var WADE = [{ depth: 0.35, name: 'Les chevilles' }, { depth: 0.95, name: 'Les genoux' }, { depth: 1.65, name: 'La taille' }, { depth: 2.2, name: 'Les épaules' }, { depth: 2.62, name: 'Le cou !' }];
+
+    var bare = function (s) { return s.replace(/[\u0591-\u05c7]/g, ''); };
+    var same = function (a, b) { return bare(a) === bare(b); };      // « גאה » et « גאה », « מי כמכה » deux fois : l'un vaut l'autre
+    var isName = function (w) { return typeof w !== 'string'; };
+
+    function create(chapter, options) { return { chapter: chapter, i: 0, phase: 'do', wrong: false, results: [], hard: !!(options && options.hard) }; }
+    function step(g) { return CHAPTERS[g.chapter].steps[g.i]; }
+    function finish(g, right) { g.results.push({ id: step(g).id, right: right }); g.phase = 'show'; }
+    // Une réponse : juste (et du premier coup ou non), ou à refaire.
+    function answer(g, n) { if (g.phase !== 'do') return null; if (n !== 0) { g.wrong = true; return false; } finish(g, !g.wrong); return true; }
+    function next(g) { g.i++; g.wrong = false; g.phase = g.i >= CHAPTERS[g.chapter].steps.length ? 'done' : 'do'; return g.phase; }
+
+    // --- La course ------------------------------------------------------------------------------------------------------------------------------------------------
+    // Trois chemins : -1, 0, 1. Une rangée de mots à la fois ; `at` : à quelle distance du départ. Le bon mot manqué ou un mauvais mot attrapé : le bon revient à la rangée suivante.
+    var GAP = 46, FIRST = 58;
+    function run(hard, random) { var r = { hard: !!hard, random: random || Math.random, verse: 0, k: 0, dist: 0, row: null, found: 0, missed: 0, clean: true, phase: 'run', last: 0 }; settle(r); row(r, FIRST); return r; }
+    function settle(r) { while (r.k < VERSES[r.verse].words.length && isName(VERSES[r.verse].words[r.k])) r.k++; }
+    function wanted(r) { var v = VERSES[r.verse]; return v && r.k < v.words.length ? v.words[r.k] : null; }
+    function row(r, ahead) {
+        var good = wanted(r), pool = [], add = function (w) { if (!isName(w) && !same(w, good) && !pool.some(function (p) { return same(p, w); })) pool.push(w); };
+        // D'abord les mots qui viendront ensuite dans le verset, puis ceux des autres versets.
+        VERSES[r.verse].words.slice(r.k + 1).forEach(add);
+        VERSES.forEach(function (v, n) { if (n !== r.verse) v.words.forEach(add); });
+        var lanes = [-1, 0, 1], out = [], take = function () { return lanes.splice(Math.floor(r.random() * lanes.length), 1)[0]; };
+        // Jamais trois fois de suite le même chemin : on a toujours une raison de bouger.
+        var lane = take(); if (lane === r.last && r.random() < 0.7) { var other = take(); lanes.push(lane); lane = other; }
+        r.last = lane;
+        out.push({ word: good, lane: lane, right: true });
+        for (var n = 0; n < (r.hard ? 2 : 1); n++) out.push({ word: pool[Math.min(pool.length - 1, Math.floor(r.random() * Math.min(4, pool.length - n)) + n)], lane: take(), right: false });
+        if (out[2] && same(out[1].word, out[2].word)) out.pop();
+        r.row = { at: r.dist + ahead, words: out };
+    }
+    // Avance de `d` ; si une rangée est atteinte, ce que l'enfant attrape sur son chemin. Rend null, ou { type: 'good' | 'bad' | 'miss', word, verse (verset fini), end }.
+    function advance(r, d, lane) {
+        if (r.phase !== 'run') { r.dist += d; return null; }
+        r.dist += d;
+        if (!r.row || r.dist < r.row.at) return null;
+        var hit = r.row.words.filter(function (w) { return w.lane === lane; })[0], v = VERSES[r.verse], event;
+        if (hit && hit.right) {
+            if (r.clean) r.found++;
+            r.clean = true; r.k++; settle(r);
+            event = { type: 'good', word: hit.word };
+            if (r.k >= v.words.length) { event.verse = r.verse; event.end = r.verse === VERSES.length - 1; r.phase = event.end ? 'end' : 'verse'; r.row = null; } else row(r, GAP);
+        } else { r.clean = false; r.missed++; event = { type: hit ? 'bad' : 'miss', word: hit ? hit.word : null }; row(r, GAP); }
+        return event;
+    }
+    function nextVerse(r) { if (r.phase !== 'verse') return; r.verse++; r.k = 0; r.phase = 'run'; settle(r); row(r, FIRST); }
+    // Plus vite de verset en verset.
+    function speed(r) { return (r.hard ? 15.5 : 12.5) + r.verse * 0.6; }
+
+    // --- Les pas dans l'eau ------------------------------------------------------------------------------------------------------------------------------------------
+    // La vague monte et descend ; on ne peut faire un pas que quand elle est basse. `wave(t)` : de 0 (basse) à 1 (haute).
+    var WAVE = { period: 3.2, low: 0.38 };
+    function wave(t) { return 0.5 - 0.5 * Math.cos(t / WAVE.period * Math.PI * 2); }
+    function wade() { return { k: 0, wrong: 0 }; }
+    function wadeStep(w, t) { if (w.k >= WADE.length) return null; if (wave(t) > WAVE.low) { w.wrong++; return false; } w.k++; return true; }
+
+    // --- Le tambourin ---------------------------------------------------------------------------------------------------------------------------------------------------
+    // Un coup est bon s'il tombe assez près du battement (`t` depuis le début du chant). Un même battement ne compte qu'une fois.
+    function song() { return { k: 0, beat: -1 }; }
+    function strike(s, t) { var n = Math.round(t / REFRAIN.beat), off = Math.abs(t / REFRAIN.beat - n) * REFRAIN.beat; if (songDone(s) || n === s.beat) return null; if (off > 0.24) return false; s.beat = n; s.k++; return true; }
+    function songDone(s) { return s.k >= REFRAIN.words.length * REFRAIN.times; }
+
+    return { CHAPTERS: CHAPTERS, VERSES: VERSES, TOTAL: TOTAL, REFRAIN: REFRAIN, WADE: WADE, WAVE: WAVE, bare: bare, same: same, isName: isName, create: create, step: step, finish: finish, answer: answer, next: next, run: run, wanted: wanted, advance: advance, nextVerse: nextVerse, speed: speed, wave: wave, wade: wade, wadeStep: wadeStep, song: song, strike: strike, songDone: songDone };
+}));

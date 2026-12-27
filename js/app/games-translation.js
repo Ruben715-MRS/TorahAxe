@@ -26,6 +26,12 @@ if (UI_LANG !== LanguageCore.BASE) {
     translateGameData('kippurGame', [kippur.CHAPTERS, kippur.MOVES, kippur.COUNT, kippur.PARADE, kippur.LOTS], ['name', 'text', 'end', 'title', 'ask', 'hint', 'act', 'go', 'choices', 'items', 'source']);
     translateGameData('kippurGame', [kippur.MOVE_HINTS], Object.keys(kippur.MOVE_HINTS));
     kippur.CHAPTERS.forEach(c => c.steps.forEach(s => { if (s.ref) s.ref = translationCite(s.ref); }));
+    const crossing = SeaGameCore;
+    crossing.VERSES.concat(crossing.REFRAIN).forEach(v => { v.text = v.en; });      // les versets : la JPS, déjà dans les règles du jeu
+    translateGameData('seaGame', [crossing.CHAPTERS, crossing.WADE], ['name', 'text', 'title', 'ask', 'hint', 'act', 'choices']);
+    translateGameData('seaGame', crossing.VERSES, ['note']);
+    crossing.CHAPTERS.forEach(c => c.steps.forEach(s => { s.ref = translationCite(s.ref).replace('Sota ', 'Sotah '); }));
+    crossing.VERSES.forEach(v => { v.ref = translationCite(v.ref); });
     translateGameData('who', WhoGameCore.PEOPLE.filter(p => p.section === 'bible'), ['fr', 'clues']);
     translateGameData('sages', WhoGameCore.PEOPLE.filter(p => p.section !== 'bible'), ['fr', 'clues']);
     translateGameData('library', [AuthorGameCore.AUTHORS, LibraryCore.ERAS, LibraryCore.WORKS], ['name', 'fr', 'author', 'place', 'desc']);

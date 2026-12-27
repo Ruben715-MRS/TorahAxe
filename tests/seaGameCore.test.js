@@ -1,0 +1,92 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const C = require('../js/seaGameCore.js');
+const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+const HE = read('data/tanakh/exode.json'), EN = read('data/en/tanakh/exode.json');
+const letters = s => s.normalize('NFC').replace(/<[^>]+>/g, '').replace(/[\u0591-\u05af\u05bd]/g, '').replace(/\u05be/g, ' ').replace(/[^\u05b0-\u05ea ]/g, '').replace(/[\u05c0\u05c3]/g, '').replace(/\s+/g, ' ').trim();
+const full = s => s.replace('לַה׳', 'לַיהוָה').replace('ה׳', 'יְהוָה');
+const plain = s => s.replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+
+test('les versets sont ceux de la Torah, mot pour mot, avec leur traduction', () => {
+    C.VERSES.forEach(v => {
+        const n = +v.ref.split(':')[1] - 1, verse = letters(HE.chapters[14][n]);
+        const ours = letters(v.words.map(w => (C.isName(w) ? full(w.name) : w)).join(' '));
+        if (v.part) assert.ok(verse.includes(ours), v.ref); else assert.strictEqual(ours, verse, v.ref);
+        const end = s => plain(s).replace(/[.;!?"”]+$/, '').trim();
+        assert.ok(plain(HE.french[14][n]).includes(end(v.text)), v.ref + ' (français)');
+        assert.ok(plain(EN.chapters[14][n]).includes(end(v.en)), v.ref + ' (anglais)');
+    });
+    const refrain = letters(full(C.REFRAIN.words.join(' ')));
+    assert.ok(letters(HE.chapters[14][20]).includes(refrain));
+});
+
+test('le Nom n’est jamais un mot à ramasser, et n’est jamais écrit en entier', () => {
+    const NAMES = /יהוה|^יה$|אלהי|^אלי$|אדני/;
+    C.VERSES.forEach(v => v.words.forEach(w => { if (C.isName(w)) assert.match(w.name, /ה׳$/); else w.split(' ').forEach(x => { assert.doesNotMatch(C.bare(x), NAMES); assert.ok(!x.includes('׳'), x); }); }));
+    for (let seed = 1; seed < 40; seed++) {
+        let s = seed * 7919; const r = C.run(seed % 2, () => { s = s * 16807 % 2147483647; return s / 2147483647; });
+        for (let k = 0; k < 400 && r.phase !== 'end'; k++) { if (r.phase === 'verse') C.nextVerse(r); r.row.words.forEach(w => assert.strictEqual(typeof w.word, 'string')); C.advance(r, 60, r.row.words.find(w => w.right).lane); }
+        assert.strictEqual(r.phase, 'end');
+        assert.strictEqual(r.found, C.TOTAL);
+    }
+});
+
+test('aucun texte ne raconte la noyade', () => {
+    assert.doesNotMatch(JSON.stringify([C.CHAPTERS, C.VERSES, C.REFRAIN]), /noy|englouti|drown|coursier|horse|טבע/i);
+});
+
+test('une rangée : un seul bon mot, des chemins différents, des mots différents', () => {
+    [false, true].forEach(hard => {
+        const r = C.run(hard), lanes = new Set();
+        for (let k = 0; k < 300; k++) {
+            const row = r.row.words, good = row.filter(w => w.right);
+            assert.strictEqual(good.length, 1);
+            assert.strictEqual(new Set(row.map(w => w.lane)).size, row.length);
+            assert.strictEqual(new Set(row.map(w => C.bare(w.word))).size, row.length);
+            assert.ok(row.length >= 2 && row.length <= (hard ? 3 : 2));
+            lanes.add(good[0].lane);
+            C.advance(r, 60, 5);      // hors des chemins : tout est manqué, le même mot revient
+        }
+        assert.strictEqual(lanes.size, 3);
+        assert.strictEqual(r.verse, 0); assert.strictEqual(r.k, 0); assert.strictEqual(r.missed, 300);
+    });
+});
+
+test('un mauvais mot ne fait pas avancer le verset, et ne compte plus comme trouvé du premier coup', () => {
+    const r = C.run(true), bad = r.row.words.find(w => !w.right);
+    assert.strictEqual(C.advance(r, 60, bad.lane).type, 'bad');
+    assert.strictEqual(C.wanted(r), 'אָשִׁירָה');
+    assert.strictEqual(C.advance(r, 60, r.row.words.find(w => w.right).lane).type, 'good');
+    assert.strictEqual(r.found, 0);
+    assert.strictEqual(C.wanted(r), 'כִּי', 'le Nom s’est posé tout seul');
+});
+
+test('les étapes : une question par bonne réponse, trois moments', () => {
+    assert.deepStrictEqual(C.CHAPTERS.map(c => c.id), ['shore', 'split', 'song']);
+    C.CHAPTERS.forEach((c, n) => {
+        const g = C.create(n);
+        while (g.phase !== 'done') {
+            const s = C.step(g);
+            assert.ok(s.title && s.he && s.text && s.ref && s.view, s.id);
+            if (s.type === 'ask') { assert.strictEqual(s.choices.length, 3); assert.strictEqual(C.answer(g, 1), false); assert.strictEqual(C.answer(g, 0), true); assert.strictEqual(g.results[g.results.length - 1].right, false); } else C.finish(g, true);
+            C.next(g);
+        }
+        assert.strictEqual(g.results.length, c.steps.length);
+    });
+});
+
+test('la vague : on n’avance que quand elle est basse ; le tambourin : un coup par battement', () => {
+    const w = C.wade();
+    assert.strictEqual(C.wadeStep(w, C.WAVE.period / 2), false);
+    C.WADE.forEach((_, k) => assert.strictEqual(C.wadeStep(w, C.WAVE.period * k), true));
+    assert.strictEqual(C.wadeStep(w, 0), null);
+    const s = C.song(), b = C.REFRAIN.beat;
+    assert.strictEqual(C.strike(s, b * 1.5), false);
+    assert.strictEqual(C.strike(s, b * 2 + 0.1), true);
+    assert.strictEqual(C.strike(s, b * 2 + 0.15), null);
+    for (let k = 3; !C.songDone(s); k++) assert.strictEqual(C.strike(s, b * k - 0.1), true);
+    assert.strictEqual(s.k, C.REFRAIN.words.length * C.REFRAIN.times);
+});
