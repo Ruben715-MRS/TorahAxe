@@ -83,6 +83,39 @@
         ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 10:5, 14:1 ; Kitsour 9:6', review: true }
     ];
 
+    // Le premier double nœud, pas à pas, en 3D (js/app/tsitsit-knot.js). Chaque étape va d'un repère du mouvement au suivant (js/tsitsitKnotData.js, `marks`).
+    // À RELIRE PAR UN RAV : le second nœud simple croisé dans l'autre sens (nœud plat). Le Choulhan Aroukh (11:14) dit de nouer deux fois, sans préciser le sens ;
+    // et la répartition « quatre brins de dessus contre quatre de dessous » (Michna Beroura sur 11:13-14, à vérifier), qui laisse un bout de chaque fil de chaque côté.
+    var KNOT_STEPS = [
+        { id: 'split', title: 'Séparez les brins', text: 'Les quatre fils sont passés dans le trou et pliés : huit brins. Mettez à gauche les quatre qui sortent au-dessus du tissu, à droite les quatre du dessous.' },
+        { id: 'cross', title: 'Croisez', text: 'Passez le groupe violet par-dessus le jaune.' },
+        { id: 'under', title: 'Passez dessous', text: 'Rabattez le violet sous le jaune, puis faites-le ressortir vers le haut, par la boucle.' },
+        { id: 'pull', title: 'Serrez', text: 'Tirez les deux groupes, chacun de son côté, jusqu\'à ce que le nœud arrive au bord du tissu, sans le froncer.' },
+        { id: 'cross2', title: 'Croisez dans l\'autre sens', text: 'Le violet est maintenant à droite. Ramenez-le vers la gauche, encore par-dessus le jaune.' },
+        { id: 'under2', title: 'Passez dessous', text: 'De nouveau, rabattez le violet sous le jaune et faites-le ressortir par la boucle.' },
+        { id: 'pull2', title: 'Serrez', text: 'Tirez les deux groupes : le second nœud vient se poser contre le premier.' },
+        { id: 'done', title: 'Le double nœud est fait', text: 'Quatre brins de chaque côté. Le chamach, plus long, est prêt pour les premiers tours.' }
+    ];
+    // La suite : les tours, puis les doubles nœuds 2 à 5 (js/tsitsitWindCore.js). À RELIRE PAR UN RAV : le sens des tours (par-dessus, puis de gauche à droite),
+    // et le chamach remis à chaque fois avec le même groupe de quatre.
+    var WIND_TEXTS = {
+        wind: { title: 'Enroulez le chamach : {n} tours', text: 'Mettez le chamach à part et rassemblez les sept autres brins. Enroulez-le autour d\'eux, bien serré, puis remettez-le avec son groupe.' },
+        groups: { title: 'Enroulez le chamach : {n} tours', text: 'Enroulez le chamach autour des sept autres brins, avec un petit espace entre les groupes de tours, puis remettez-le avec son groupe.' },
+        knots: ['Deuxième double nœud', 'Troisième double nœud', 'Quatrième double nœud', 'Cinquième double nœud'],
+        knot: 'Les mêmes gestes que pour le premier, quatre brins contre quatre, tout contre les tours.',
+        end: { title: 'Le tsitsit est terminé', text: 'Cinq doubles nœuds et, entre eux, {a} tours. En vrai, la partie nouée fait environ un tiers de la longueur.' }
+    };
+    // Toutes les étapes, pour un usage de nouage.
+    function guide(c) {
+        var list = KNOT_STEPS.map(function (s) { return { id: s.id, kind: 'first', title: s.title, text: s.text }; });
+        c.windings.forEach(function (n, i) {
+            var w = c.groups ? WIND_TEXTS.groups : WIND_TEXTS.wind;
+            list.push({ id: 'wind' + i, kind: 'wind', i: i, n: n, title: w.title, text: w.text });
+            list.push({ id: 'knot' + i, kind: 'knot', i: i + 1, title: WIND_TEXTS.knots[i], text: WIND_TEXTS.knot });
+        });
+        return list.concat({ id: 'end', kind: 'end', title: WIND_TEXTS.end.title, text: WIND_TEXTS.end.text, a: c.windings.join(', ') });
+    }
+
     // --- Fil abîmé ---------------------------------------------------------------------------------------------------------------------------
     // Un tsitsit a huit brins pendants (quatre fils pliés en deux). On demande : une coupure au passage du trou ? combien de brins coupés ? reste-t-il à chacun
     // de quoi faire une boucle (kedé aniva, environ 8 cm) ? sinon, sont-ils sûrement de deux fils différents ?
@@ -153,5 +186,5 @@
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 21:1-4', review: true }
     ];
 
-    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, MAKE: MAKE, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
+    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, MAKE: MAKE, KNOT_STEPS: KNOT_STEPS, WIND_TEXTS: WIND_TEXTS, guide: guide, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
 }));

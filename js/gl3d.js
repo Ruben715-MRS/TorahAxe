@@ -232,14 +232,20 @@
         function upload(mesh) {
             const vao = gl.createVertexArray();
             gl.bindVertexArray(vao);
-            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            const points = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, points);
             gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.v), gl.STATIC_DRAW);
-            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+            const faces = gl.createBuffer();
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, faces);
             gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(mesh.i), gl.STATIC_DRAW);
             [[0, 3, 0], [1, 3, 3], [2, 3, 6], [3, 1, 9], [4, 2, 10], [5, 2, 12]].forEach(a => { gl.enableVertexAttribArray(a[0]); gl.vertexAttribPointer(a[0], a[1], gl.FLOAT, false, STRIDE * 4, a[2] * 4); });
             gl.bindVertexArray(null);
-            return { vao, count: mesh.i.length };
+            return { vao, count: mesh.i.length, points, faces };
         }
+        // Remplace les sommets d'une forme déjà envoyée (même nombre, mêmes triangles) : pour une forme qui bouge, comme les fils des tsitsit.
+        function refresh(part, v) { gl.bindBuffer(gl.ARRAY_BUFFER, part.points); gl.bufferSubData(gl.ARRAY_BUFFER, 0, v); gl.bindBuffer(gl.ARRAY_BUFFER, null); }
+        // Rend la mémoire d'une forme dont on n'a plus besoin.
+        function release(part) { if (part) { gl.deleteVertexArray(part.vao); gl.deleteBuffer(part.points); gl.deleteBuffer(part.faces); } }
 
         // Les bouffées (fumée, flammes, nuée, poussière) : des carrés tournés vers la caméra. Dix nombres chacune : x, y, z, taille, r, g, b, opacité, genre, hasard.
         const MAX_PUFFS = 700;
@@ -358,7 +364,7 @@
             return vp;
         }
 
-        return { gl, upload, frame, quality, lost: () => gl.isContextLost() };
+        return { gl, upload, refresh, release, frame, quality, lost: () => gl.isContextLost() };
     }
 
     root.Gl3d = { V, multiply, perspective, lookAt, project, Mesh, create };
