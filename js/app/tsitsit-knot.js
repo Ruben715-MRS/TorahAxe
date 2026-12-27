@@ -22,6 +22,9 @@ const TsitsitKnot = (function () {
         pull2: { secs: 3.4, at: [0, 0.8, 2.2], w: 7.8, h: 7.5, yaw: 0, pitch: 0.95, arrows: [[[-2.8, 1.6, 3.2], [-4.6, 1.5, 3.3]], [[2.6, 1.4, 3.9], [4.5, 1.4, 4.1]]] },
         done: { secs: 2.6, at: [0, 0.7, 2.4], w: 7.2, h: 9, yaw: 0.25, pitch: 0.85, once: true }
     };
+    // Un tour à arête : tourner, passer dessous, serrer. Les premiers vont lentement, pour qu'on voie le geste.
+    const slow = (s, m) => (m < (s.i ? 1 : 3) ? 4.6 : 1.7);
+    const windSecs = (s, m) => { let t = 0; for (let k = 0; k < m; k++) t += custom.ridge ? slow(s, k) : TURN; return t; };
     // Les tours : rassembler, tourner (par tour), reposer, en secondes. Les nœuds suivants : la durée de chacun des gestes du premier, et la pause entre deux.
     const GATHER = 1.8, TURN = 0.85, REST = 1.4, BEATS = [2.2, 4.6, 2.4, 2.8, 4.6, 2.4, 1.6], PAUSE = 0.3;
     const KNOT_SECS = BEATS.reduce((s, b) => s + b + PAUSE, -PAUSE);
@@ -34,8 +37,9 @@ const TsitsitKnot = (function () {
     const play = () => STEPS[step].play;
     // Ce qu'il faut voir pour la suite du premier nœud.
     function plan(s) {
+        if (s.kind === 'intent') return PLAY.split;
         if (s.kind === 'first') return PLAY[s.id];
-        if (s.kind === 'wind') { const p = whole.parts[s.i]; return { secs: GATHER + s.n * TURN + REST, at: [0, 1.4, (p.w0 + p.w1) / 2 - 0.4], w: 8, h: p.w1 - p.w0 + 6.5, yaw: 0.25, pitch: 0.8 }; }
+        if (s.kind === 'wind') { const p = whole.parts[s.i]; return { secs: GATHER + windSecs(s, s.n) + REST, at: [0, 1.4, (p.w0 + p.w1) / 2 - (custom.ridge ? 1 : 0.4)], w: custom.ridge ? 6.5 : 8, h: p.w1 - p.w0 + (custom.ridge ? 5.4 : 6.5), yaw: 0.25, pitch: custom.ridge ? 0.95 : 0.8 }; }
         if (s.kind === 'knot') return { secs: KNOT_SECS, at: [0, 0.8, whole.parts[s.i - 1].next + 2.4], w: 9, h: 10, yaw: 0, pitch: 0.95 };
         // À la fin, la vue descend le long du tsitsit, puis le montre en entier.
         return { secs: 9, once: true, w: 8, h: 11, yaw: 0, pitch: 1, at: [0, 0.8, 2], path: k => {
@@ -46,11 +50,18 @@ const TsitsitKnot = (function () {
     // Les huit brins au moment k de l'étape, et ce que l'on est en train de faire (affiché au-dessus du texte).
     function moment(k) {
         const s = STEPS[step], t = k * play().secs;
-        if (s.kind === 'first') { const f = frameAt(k), fan = fanAt(k); return { key: f + ':' + fan.k, live: '', make: () => K.strands(K.pose(frames, f), fan) }; }
+        if (s.kind === 'first' || s.kind === 'intent') { const f = frameAt(k), fan = fanAt(k); return { key: f + ':' + fan.k, live: '', make: () => K.strands(K.pose(frames, f), fan) }; }
         if (s.kind === 'wind') {
-            const g = ease(clamp(t / GATHER, 0, 1)), w = clamp((t - GATHER) / TURN, 0, s.n), out = ease(clamp((t - GATHER - s.n * TURN) / REST, 0, 1));
+            const g = ease(clamp(t / GATHER, 0, 1)), out = ease(clamp((t - GATHER - windSecs(s, s.n)) / REST, 0, 1));
+            let w = 0, act = '';
+            while (w < s.n && t - GATHER >= windSecs(s, w + 1)) w++;
+            if (w < s.n) {
+                const u = clamp((t - GATHER - windSecs(s, w)) / (windSecs(s, w + 1) - windSecs(s, w)), 0, 1);
+                if (custom.ridge && u > 0 && slow(s, w) > 2) act = ' · ' + tx(u < 0.5 ? 'Tournez' : u < 0.8 ? 'Passez dessous' : 'Serrez');
+                w += u;
+            }
             const open = s.i || k > 0 ? 0 : 1 - ease(clamp(time / (WAIT * 0.8), 0, 1));
-            return { key: [g, w, out, open].join(), live: w > 0 ? tx('Tour {a} sur {n}').replace('{a}', Math.ceil(w)).replace('{n}', s.n) : '', make: () => whole.winding(s.i, g, w, out, { k: open, from: 17, to: 22 }) };
+            return { key: [g, w, out, open].join(), live: w > 0 ? tx('Tour {a} sur {n}').replace('{a}', Math.ceil(w)).replace('{n}', s.n) + act : '', make: () => whole.winding(s.i, g, w, out, { k: open, from: 17, to: 22 }) };
         }
         if (s.kind === 'knot') {
             let b = 0, u = t;
@@ -66,8 +77,8 @@ const TsitsitKnot = (function () {
     // Où en est le geste (0 à 1), d'après le temps passé dans l'étape.
     const progress = () => { const p = play(); return p.secs ? clamp((time - WAIT) / p.secs, 0, 1) : 1; };
     // Les bouts étalés : au départ, jusqu'à ce qu'on croise ; et à la fin, une fois le nœud fait.
-    const fanAt = k => { const id = STEPS[step].id; return id === 'split' ? { k: 1, from: 6, to: 14 } : id === 'cross' && k <= 0 ? { k: 1 - ease(clamp(time / (WAIT * 0.8), 0, 1)), from: 6, to: 14 } : id === 'done' ? { k: K.smooth(0.55, 1, k), from: 17, to: 22 } : { k: 0 }; };
-    const frameAt = k => { const b = DATA.marks[step], a = step ? DATA.marks[step - 1] : 0; return a + (b - a) * ease(k); };
+    const fanAt = k => { const id = STEPS[step].id; return id === 'split' || id === 'intent' ? { k: 1, from: 6, to: 14 } : id === 'cross' && k <= 0 ? { k: 1 - ease(clamp(time / (WAIT * 0.8), 0, 1)), from: 6, to: 14 } : id === 'done' ? { k: K.smooth(0.55, 1, k), from: 17, to: 22 } : { k: 0 }; };
+    const frameAt = k => { const n = STEPS[step].mark || 0, b = DATA.marks[n], a = n ? DATA.marks[n - 1] : 0; return a + (b - a) * ease(k); };
 
     function go(n) {
         step = clamp(n, 0, STEPS.length - 1);
@@ -76,7 +87,8 @@ const TsitsitKnot = (function () {
         lay(s);
         ui.title.textContent = tx(s.title).replace('{n}', s.n);
         ui.text.textContent = tx(s.text).replace('{a}', s.a);
-        ui.note.hidden = step > 0;
+        ui.say.hidden = s.kind !== 'intent';
+        ui.note.hidden = s.id !== 'split';
         ui.count.textContent = (step + 1) + ' / ' + STEPS.length;
         Array.from(ui.steps.children).forEach((n2, k) => { n2.className = k < step ? 'is-right' : k === step ? 'is-now' : ''; });
         ui.bar.hidden = !play().secs;
@@ -130,7 +142,7 @@ const TsitsitKnot = (function () {
             if (ui.live.textContent !== now.live) { ui.live.textContent = now.live; ui.live.hidden = !now.live; }
             if (!ui.dragging) ui.range.value = String(Math.round(k * 1000));
         }
-        const camera = view(dt), list = [{ mesh: parts.table, t: 1 }, { mesh: parts.cloth, t: 1 }, { mesh: parts.threads, t: 1 }].concat(parts.done.map(mesh => ({ mesh, t: 1 })));
+        const camera = view(dt), list = [{ mesh: parts.table, t: 1 }, { mesh: parts.cloth, t: 1 }, { mesh: parts.threads, t: 1 }].filter(q => STEPS[step].kind !== 'intent' || q.mesh !== parts.threads).concat(parts.done.map(mesh => ({ mesh, t: 1 })));
         // La flèche se dessine pendant l'attente, puis s'efface à mesure que le fil la suit.
         const lead = p.secs ? clamp(time / (WAIT * 0.8), 0, 1) : 0, tail = clamp(ease(k) * 1.02, 0, 1);
         if (lead > 0 && k < 1) { dirty = 2; arrows[STEPS[step].id].forEach(a => { const gone = clamp((tail - a.from) / (a.to - a.from), 0, 1); if (gone < 1) list.push({ mesh: a.mesh, t: lead, fade: gone, noShadow: true }); }); }
@@ -207,7 +219,12 @@ const TsitsitKnot = (function () {
         const words = el('div');
         words.setAttribute('role', 'status');
         ui.title = el('h2'); ui.text = el('p');
-        words.append(ui.title, ui.text);
+        // La phrase à dire avant de commencer.
+        ui.say = el('div', 'tk-say');
+        const he = el('b', '', TsitsitCore.INTENT.he);
+        he.lang = 'he'; he.dir = 'rtl';
+        ui.say.append(he, el('em', '', tx(TsitsitCore.INTENT.tr)));
+        words.append(ui.title, ui.say, ui.text);
         ui.note = el('p', 'tk-note', tx('Fils grossis et colorés pour l\'explication ; le chamach est en rouge. Faites glisser l\'image pour tourner autour du nœud.'));
         ui.live = el('b', 'tk-live');
         ui.live.setAttribute('aria-hidden', 'true');
@@ -236,7 +253,7 @@ const TsitsitKnot = (function () {
         STEPS.forEach(s => { s.play = plan(s); });
         parts = { table: engine.upload(S.table()), cloth: engine.upload(S.cloth()), threads: null, done: [], before: 0 };
         arrows = {};
-        STEPS.forEach((s, n) => {
+        STEPS.forEach(s => {
             if (s.kind === 'wind') {      // par-dessus les sept brins, de gauche à droite
                 const at = whole.parts[s.i].w0, over = [0.95, 0.75, 0.5, 0.25, 0.02].map(a => [Math.cos(a * Math.PI) * 2.3, 0.9 + Math.sin(a * Math.PI) * 1.9, at]);
                 arrows[s.id] = [{ mesh: engine.upload(S.arrow(over)), from: 0, to: 0.06 }];
@@ -244,7 +261,7 @@ const TsitsitKnot = (function () {
             }
             arrows[s.id] = (s.play.arrows || []).map(a => {
                 if (typeof a[0] !== 'string') return { mesh: engine.upload(S.arrow(a)), from: 0, to: 0.7 };
-                const i = K.NB + (a[0] === 'A' ? 1 : -1) * Math.round(a[1] / K.STEP), m0 = DATA.marks[n - 1], m1 = DATA.marks[n], path = [];
+                const i = K.NB + (a[0] === 'A' ? 1 : -1) * Math.round(a[1] / K.STEP), m0 = DATA.marks[s.mark - 1], m1 = DATA.marks[s.mark], path = [];
                 for (let k = 0; k <= 9; k++) { const q = K.pose(frames, m0 + (m1 - m0) * (a[2] + (a[3] - a[2]) * k / 9))[i]; path.push([q[0], a[4] && q[1] < 1.3 ? 0.14 : q[1] + 0.12, q[2]]); }
                 return { mesh: engine.upload(S.arrow(path)), from: a[2], to: a[3] };
             });

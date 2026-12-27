@@ -16,6 +16,13 @@ test('les nouages : quatre intervalles, les groupes \'Habad redonnent les mêmes
     assert.equal(T.customFor('habad'), 'habad');
     assert.equal(T.customFor('ashkenaze'), 'ari');
     assert.equal(T.custom('inconnu').id, 'ari');
+    // L'arête : d'office pour le rite séfarade et pour 10-5-6-5, jamais avec les groupes 'Habad.
+    assert.equal(T.ridgeFor('sefarade', T.custom('ari')), true);
+    assert.equal(T.ridgeFor('ashkenaze', T.custom('ari')), false);
+    assert.equal(T.ridgeFor('ashkenaze', T.custom('sefarade')), true);
+    assert.equal(T.ridgeFor('sefarade', T.custom('habad')), false);
+    assert.equal(T.withRidge(T.custom('habad'), true).ridge, undefined);
+    assert.equal(T.custom('ari').ridge, undefined);
 });
 
 test('le fil abîmé : rien tant qu\'une réponse manque, et le doute renvoie à un rav', () => {

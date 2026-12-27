@@ -57,6 +57,11 @@
             note: 'Les mêmes 7-8-11-13 tours, resserrés par groupes de trois (les « houlyot ») tout au long du tsitsit.' }
     ];
     function customFor(rite) { return rite === 'habad' ? 'habad' : 'ari'; }
+    // L'arête en spirale (usage séfarade) : à chaque tour, le chamach repasse sous le tour qu'il vient de faire. Avec 7-8-11-13 comme avec 10-5-6-5 (jewishlink.news, article sur les nouages ashkénaze, séfarade, 'Habad et yéménite,
+    // et ajudaica.com, lus le 27 décembre 2026) ; 'Habad garde ses groupes. À RELIRE PAR UN RAV : l'arête, et son choix d'office pour le rite séfarade.
+    function ridgeFor(rite, c) { return c.id !== 'habad' && (rite === 'sefarade' || c.id === 'sefarade'); }
+    function withRidge(c, on) { return on && !c.groups ? Object.assign({}, c, { ridge: true }) : c; }
+    var RIDGE_NOTE = 'Usage séfarade : à chaque tour, le chamach repasse sous le tour qu\'il vient de faire. Ces boucles forment une arête qui tourne autour du tsitsit.';
     function custom(id) { return CUSTOMS.filter(function (c) { return c.id === id; })[0] || CUSTOMS[0]; }
 
     var MAKE = [
@@ -70,18 +75,23 @@
             'On renforce souvent le coin et le trou par une pièce ou une surpiqûre.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 11:9-10 ; chabad.org', review: true },
         { id: 'tie', title: 'Nouer', items: [
-            'Pensez, en nouant, que vous le faites pour la mitsva des tsitsit.',
+            'Avant de passer les fils dans le trou, dites à voix haute « Léchem mitsvat tsitsit » (pour la mitsva des tsitsit), et gardez cette intention en nouant.',
             'Passez les quatre fils dans le trou et pliez-les : vous avez huit brins. Ils doivent être huit séparés avant de commencer à enrouler.',
             'Faites un double nœud, quatre brins contre quatre.',
             'Enroulez le chamach autour des sept autres (premier nombre de tours), puis refaites un double nœud. Recommencez trois fois : cinq doubles nœuds, quatre intervalles.',
             'La partie nouée fait environ un tiers de la longueur, les fils libres deux tiers. Après les nœuds, le tsitsit mesure au moins 12 largeurs de pouce (environ 24 cm).'
-        ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:4, 11:12-14, 14:2 ; Kitsour 9:5-6', review: true },
+        ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 11:4, 11:12-14, 14:2 ; Michna Beroura 14:8 ; Kitsour 9:5-6', review: true },
         { id: 'tiers', title: 'Qui peut les attacher ?', items: [
             'Un Juif ; des tsitsit attachés par un non-Juif ne sont pas valables.',
             'Une femme peut les attacher selon le Choulhan Aroukh ; le Rema rapporte que certains demandent que ce soit un homme, et qu\'il est bon de le faire d\'emblée.',
             'On les attache sur un vêtement déjà terminé, à quatre coins : on ne prépare pas un tsitsit d\'avance sur un vêtement dispensé.'
         ], src: 'Choulhan Aroukh et Rema, Ora\'h \'Haïm 10:5, 14:1 ; Kitsour 9:6', review: true }
     ];
+
+    // À dire avant de commencer. Michna Beroura 14:8 : d'emblée, avant de mettre les fils au vêtement, dire de sa bouche qu'on met tous ces tsitsit "léchem tsitsit".
+    // À RELIRE PAR UN RAV : la formule "léchem mitsvat tsitsit", et une seule fois pour les quatre coins ("tous ces tsitsit").
+    var INTENT = { id: 'intent', title: 'Dites votre intention', he: 'לְשֵׁם מִצְוַת צִיצִית', tr: 'Léchem mitsvat tsitsit',
+        text: 'À dire à voix haute avant de passer les fils dans le trou : « Pour la mitsva des tsitsit ». Dites-le en pensant aux quatre coins.' };
 
     // Le premier double nœud, pas à pas, en 3D (js/app/tsitsit-knot.js). Chaque étape va d'un repère du mouvement au suivant (js/tsitsitKnotData.js, `marks`).
     // À RELIRE PAR UN RAV : le second nœud simple croisé dans l'autre sens (nœud plat). Le Choulhan Aroukh (11:14) dit de nouer deux fois, sans préciser le sens ;
@@ -101,19 +111,20 @@
     var WIND_TEXTS = {
         wind: { title: 'Enroulez le chamach : {n} tours', text: 'Mettez le chamach à part et rassemblez les sept autres brins. Enroulez-le autour d\'eux, bien serré, puis remettez-le avec son groupe.' },
         groups: { title: 'Enroulez le chamach : {n} tours', text: 'Enroulez le chamach autour des sept autres brins, avec un petit espace entre les groupes de tours, puis remettez-le avec son groupe.' },
+        ridge: { title: 'Enroulez le chamach : {n} tours', text: 'Faites un tour avec le chamach, passez son bout sous le début de ce tour, puis serrez. De tour en tour, l\'arête se forme en spirale. À la fin, remettez-le avec son groupe.' },
         knots: ['Deuxième double nœud', 'Troisième double nœud', 'Quatrième double nœud', 'Cinquième double nœud'],
         knot: 'Les mêmes gestes que pour le premier, quatre brins contre quatre, tout contre les tours.',
         end: { title: 'Le tsitsit est terminé', text: 'Cinq doubles nœuds et, entre eux, {a} tours. En vrai, la partie nouée fait environ un tiers de la longueur.' }
     };
     // Toutes les étapes, pour un usage de nouage.
     function guide(c) {
-        var list = KNOT_STEPS.map(function (s) { return { id: s.id, kind: 'first', title: s.title, text: s.text }; });
+        var list = KNOT_STEPS.map(function (s, k) { return { id: s.id, kind: 'first', mark: k, title: s.title, text: s.text }; });
         c.windings.forEach(function (n, i) {
-            var w = c.groups ? WIND_TEXTS.groups : WIND_TEXTS.wind;
+            var w = c.groups ? WIND_TEXTS.groups : c.ridge ? WIND_TEXTS.ridge : WIND_TEXTS.wind;
             list.push({ id: 'wind' + i, kind: 'wind', i: i, n: n, title: w.title, text: w.text });
             list.push({ id: 'knot' + i, kind: 'knot', i: i + 1, title: WIND_TEXTS.knots[i], text: WIND_TEXTS.knot });
         });
-        return list.concat({ id: 'end', kind: 'end', title: WIND_TEXTS.end.title, text: WIND_TEXTS.end.text, a: c.windings.join(', ') });
+        return [Object.assign({ kind: 'intent' }, INTENT)].concat(list, { id: 'end', kind: 'end', title: WIND_TEXTS.end.title, text: WIND_TEXTS.end.text, a: c.windings.join(', ') });
     }
 
     // --- Fil abîmé ---------------------------------------------------------------------------------------------------------------------------
@@ -186,5 +197,5 @@
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 21:1-4', review: true }
     ];
 
-    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, MAKE: MAKE, KNOT_STEPS: KNOT_STEPS, WIND_TEXTS: WIND_TEXTS, guide: guide, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
+    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, ridgeFor: ridgeFor, withRidge: withRidge, RIDGE_NOTE: RIDGE_NOTE, INTENT: INTENT, MAKE: MAKE, KNOT_STEPS: KNOT_STEPS, WIND_TEXTS: WIND_TEXTS, guide: guide, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
 }));

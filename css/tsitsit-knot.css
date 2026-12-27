@@ -6,6 +6,10 @@
 .tk-panel h2 { font-size: 20px; line-height: 1.25; }
 .tk-panel p { margin-top: 4px; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
 .tk-panel .tk-note { margin-top: 0; color: var(--soft); font-size: 14px; }
+.tk-say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 6px; color: var(--gold); }
+.tk-say[hidden] { display: none; }
+.tk-say b { font-family: 'HX Frank', 'Times New Roman', serif; font-size: 28px; line-height: 1.35; }
+.tk-say em { font-size: 18px; }
 .tk-panel { position: relative; }
 /* Le tour ou le geste en cours, en grand, juste au-dessus du texte. */
 .tk-live { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 6px 16px; border-radius: 14px; background: var(--panel); color: var(--gold); font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }

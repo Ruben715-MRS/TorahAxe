@@ -8,6 +8,7 @@
 const TZ_SVG = 'http://www.w3.org/2000/svg';
 let tzTab = 'porter';
 let tzCustom = null;      // null : l'usage du rite
+let tzRidge = null;       // null : l'arête selon le rite et l'usage
 let tzAnswers = {};
 
 function tzEl(tag, className, text) {
@@ -118,14 +119,18 @@ function tzChoice(label, options, value, onPick, id) {
 }
 
 function tzRenderMake(body) {
-    const current = TsitsitCore.custom(tzCustom || TsitsitCore.customFor(typeof riteFull === 'function' ? riteFull() : 'sefarade'));
+    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade', chosen = TsitsitCore.custom(tzCustom || TsitsitCore.customFor(rite));
+    const current = TsitsitCore.withRidge(chosen, tzRidge === null ? TsitsitCore.ridgeFor(rite, chosen) : tzRidge);
     const card = tzEl('section', 'tf-card');
     card.id = 'tz-knots';
     card.appendChild(tzEl('h3', 'tf-card-title', 'Les nœuds'));
     card.appendChild(tzChoice('Usage de nouage', TsitsitCore.CUSTOMS.map(c => ({ value: c.id, label: c.label })), current.id,
         v => { tzCustom = v; tzRender(); }, 'tz-custom'));
+    if (!current.groups) card.appendChild(tzChoice('Façon d\'enrouler', [{ value: true, label: 'Arête en spirale' }, { value: false, label: 'Tours lisses' }], !!current.ridge,
+        v => { tzRidge = v; tzRender(); }, 'tz-ridge'));
     card.appendChild(tzKnotArt(current));
     card.appendChild(tzEl('p', 'tf-intro', current.note));
+    if (current.ridge) card.appendChild(tzEl('p', 'tf-intro', TsitsitCore.RIDGE_NOTE));
     if (typeof openTsitsitKnot === 'function') {
         const open3d = tzEl('button', 'action-btn-wide', 'Nouer pas à pas, en 3D');
         open3d.type = 'button';
@@ -215,11 +220,12 @@ function tzKnotArt(c) {
     knot();
     c.windings.forEach((n, i) => {
         const groups = c.groups ? c.groups[i] : [n];
-        const top = y;
+        const top = y, marks = [];
         groups.forEach((size, g) => {
             if (g) y += GAP;
-            for (let t = 0; t < size; t++) { shapes.push(['path', { d: 'M68.5 ' + (y + 2.4) + 'l13 -1.6', class: 'tz-turn' }]); y += TURN; }
+            for (let t = 0; t < size; t++) { shapes.push(['path', { d: 'M68.5 ' + (y + 2.4) + 'l13 -1.6', class: 'tz-turn' }]); if (c.ridge && t % 8 < 5) marks.push(['circle', { cx: 69 + (t % 8) * 3, cy: y + 2, r: 2.1, class: 'tz-bump' }]); y += TURN; }
         });
+        shapes.push(...marks);      // l'arête : visible devant, cachée derrière
         shapes.push(['text', { x: 96, y: (top + y) / 2 + 3.5, class: 'tf-label' }, String(n)]);
         y += 1.5;
         knot();

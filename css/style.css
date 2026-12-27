@@ -20829,6 +20829,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .tf-art .tz-string { fill: none; stroke: var(--text-dark); stroke-width: 1.1; stroke-linecap: round; }
 .tf-art .tz-knot { fill: var(--text-dark); }
 .tf-art .tz-turn { fill: none; stroke: var(--tf-gold); stroke-width: 2.4; stroke-linecap: round; }
+.tf-art .tz-bump { fill: var(--text-dark); }
 .tf-art.tz-knot-art { max-width: 210px; }
 .tz-q { margin-top: 12px; }
 .tz-q-label { margin: 0 0 6px; font-size: 14px; font-weight: 600; }

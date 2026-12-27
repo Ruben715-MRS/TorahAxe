@@ -16,6 +16,13 @@
     var LIFT = 1.3;                     // pendant qu'on enroule, on soulève le tsitsit de la table
     // La place de chaque brin autour du milieu (0 : au milieu ; 1 à 6 : autour), choisie pour qu'aucun ne se croise en se rassemblant ni en se séparant ; et l'angle du premier.
     var SLOTS = [4, -1, 5, 3, 6, 0, 1, 2], ANGLE = Math.PI / 18;
+    // Les tours à arête (usage séfarade) : chaque tour finit par une boucle, par-dessus le début du tour puis dessous. Des points de passage [angle en radians, descente et écart au rayon en R],
+    // trouvés par une recherche qui éloigne les fils les uns des autres. HOOK : autour du milieu de la boucle. RISE : le début du tour, soulevé, autour de l'endroit où la boucle suivante passera dessous.
+    // La boucle prend un peu de place : la suivante se forme donc un peu plus loin, et l'arête tourne autour du tsitsit.
+    var HOOK = [[-0.446, 0.173, 1.402], [-0.392, -1.071, 2.013], [-0.235, -2.393, 1.727], [0.049, -2.473, 0.706], [0.207, -1.393, -0.084], [0.358, 0.124, -0.1]];
+    var RISE = [[-0.117, 1.545, 0.837], [0.071, 1.423, 1.731], [0.285, 0.28, 1.998], [0.466, -0.139, 1.398]];
+    var WIDE = [[0, 0, 0], [0, -0.35, 0.9], [0.05, -1.5, 2.6], [0.05, -1.5, 1.5], [0, -0.15, 0.1], [0, 0, 0]];     // la même boucle encore ouverte, en cm : ce qui s'ajoute avant de serrer
+    var RIDGE_LIFT = 2, FIRST = 0.8, OPEN = 1, TAU = 2 * Math.PI, REACH = 0.5;     // plus de place dessous, de combien on soulève en plus le tour pour y passer, et la part du temps où l'on tourne avant la boucle
 
     function mix(a, b, t) { return a.map(function (v, k) { return v + (b[k] - v) * t; }); }
     function slot(j) { var q = SLOTS[j]; if (!q) return [0, AXIS]; var a = ANGLE + (q - 1) * Math.PI / 3; return [Math.cos(a) * 2 * R, AXIS + Math.sin(a) * 2 * R]; }
@@ -54,12 +61,14 @@
                 return { head: s.points.slice(0, cut + 1), tail: reader(s.points.slice(cut, common)) };
             });
         }
-        var knot = tied(), parts = [], z = 0;
+        var knot = tied(), parts = [], z = 0, raise = custom.ridge ? RIDGE_LIFT : LIFT;
         custom.windings.forEach(function (n, i) {
             var gaps = [], c = 0;
             ((custom.groups && custom.groups[i]) || [n]).forEach(function (g, k, all) { c += g; if (k < all.length - 1) gaps.push(c); });
             var p = { n: n, gaps: gaps, z: z };
-            p.w0 = z + CUT + GATHER + EASE; p.w1 = p.w0 + n * PITCH + gaps.length * GROUP;
+            // Avec l'arête, les boucles avancent de `drift` à chaque tour : une ou deux fois autour du tsitsit, pour que le chamach finisse à gauche.
+            if (custom.ridge) { p.round = Math.ceil((41 / 360 * (n - 1) * TAU + FIRST + 0.4) / TAU); p.drift = (TAU * p.round - FIRST - 0.4) / (n - 1); }
+            p.w0 = z + CUT + GATHER + EASE; p.w1 = p.w0 + (n + (p.round || 0)) * PITCH + gaps.length * GROUP;
             p.next = p.w1 + EASE + SPLIT - base; parts.push(p); z = p.next;
         });
 
@@ -79,7 +88,9 @@
             var h = Math.sin(Math.PI * t), first = mid[0] > 0, k = 1 + (first || j > SH ? 0.45 : 0.2) * h, q = mix(a, b, t);
             return [mid[0] + (q[0] - mid[0]) * k - (j === SH && first ? 0.15 * h : 0), Math.max(R, mid[1] + (q[1] - mid[1]) * k)];
         }
-        function lifted(p, k, q) { return [q[0], q[1] + LIFT * k * smooth(p.z + 0.4, p.w0 - 0.6, q[2]) * (1 - smooth(p.w1 + 1.7, p.w1 + 7, q[2])), q[2]]; }
+        // Avec l'arête, le tsitsit repose sur elle : le milieu est un peu plus haut (set : 0 à 1).
+        function rested(p, set, q) { return custom.ridge ? [q[0], q[1] + (2 * R - 0.02) * set * smooth(p.z + 2.2, p.w0 - 0.6, q[2]) * (1 - smooth(p.w1 - 0.4, p.w1 + 1.7, q[2])), q[2]] : q; }
+        function lifted(p, k, q) { return [q[0], q[1] + raise * k * smooth(p.z + 0.4, p.w0 - 0.6, q[2]) * (1 - smooth(p.w1 + 1.7, p.w1 + (custom.ridge ? 9 : 7), q[2])), q[2]]; }
         function down(p, fn, a, b, step) { var n = Math.max(2, Math.ceil((b - a) / step)), o = []; for (var i = 0; i <= n; i++) { var z = a + (b - a) * i / n, q = fn(z); o.push([q[0], q[1], z]); } return o; }
 
         // Le chamach enroulé de w tours, et son bout : à gauche avant le premier tour et après le dernier, sinon il tourne autour des autres.
@@ -99,10 +110,80 @@
             }
             return line;
         }
+        // --- Les tours à arête -------------------------------------------------------------------------------------------------------------------------
+        // En coordonnées [angle depuis la gauche, rayon, z] : le milieu de la boucle m (1 à n), la descente régulière, et un point de passage.
+        function centre(p, m) { return FIRST - p.drift + m * (TAU + p.drift); }
+        function slope(p, f) { var a = Math.max(0, 1 - f / 0.4); return p.w0 + PITCH * f / TAU - EASE * a * a; }
+        function via(p, f, h, lift) { return [f + h[0], RW + R * h[2] * lift, slope(p, f + h[0]) + R * h[1] * Math.min(1, lift)]; }
+        function flat(q) { return [Math.cos(Math.PI - q[0]) * q[1], AXIS + Math.sin(Math.PI - q[0]) * q[1], q[2]]; }
+        // L'inverse de flat, le long d'une ligne : en passant d'une forme à l'autre dans ces coordonnées, le fil reste hors des tours.
+        function polar(line) {
+            var f = 0;
+            return line.map(function (q, i) { var a = Math.PI - Math.atan2(q[1] - AXIS, q[0]); if (!i) f = a; else f += Math.atan2(Math.sin(a - f), Math.cos(a - f)); return [f, Math.hypot(q[0], q[1] - AXIS), q[2]]; });
+        }
+        function curve(points, step) { var o = []; if (points.length < 2) return points; for (var i = 0, n = (points.length - 1) * step; i <= n; i++) o.push(K.spline(points, i / step)); return o; }
+        function length(line) { for (var i = 1, d = 0; i < line.length; i++) d += Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1], line[i][2] - line[i - 1][2]); return d; }
+        // Le début d'une ligne, sur la longueur voulue, en n points réguliers.
+        function begin(line, size, n) {
+            for (var i = 1, d = 0; i < line.length; i++) {
+                var l = Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1], line[i][2] - line[i - 1][2]);
+                if (d + l >= size) return resample(line.slice(0, i).concat([mix(line[i - 1], line[i], (size - d) / (l || 1))]), n);
+                d += l;
+            }
+            return resample(line, n);
+        }
+        // Les points de passage du chamach serré, du départ jusqu'à l'angle `front`. now : la boucle en cours ; open : de combien est soulevé le tour sous lequel elle passera.
+        function track(p, now, open, front) {
+            var o = [0, 0.12, 0.25, 0.4].map(function (f) { return [f, RW, slope(p, f)]; });
+            for (var m = 0; m <= p.n; m++) {
+                var c = centre(p, m), next = centre(p, m + 1), f;
+                if (m) HOOK.forEach(function (h) { o.push(via(p, c, h, 1)); });
+                if (m === p.n) break;
+                var up = m + 1 < now ? 1 : m + 1 === now ? open : 0, spot = c + p.drift;
+                for (f = c + HOOK[5][0] + 0.25; m && f < spot + RISE[0][0] - 0.2; f += 0.25) o.push([f, RW, slope(p, f)]);
+                RISE.forEach(function (h) { o.push(via(p, spot, h, up)); });
+                for (f = spot + RISE[3][0] + 0.3; f < next + HOOK[0][0] - 0.2; f += 0.4) o.push([f, RW, slope(p, f)]);
+            }
+            for (var k = 0; k < o.length && o[k][0] < front - 0.12; ) k++;
+            // Dans une boucle l'angle revient un peu en arrière : on coupe après la dernière boucle faite.
+            return o.slice(0, k).concat([[front, RW, slope(p, front)]]);
+        }
+        // Le bout libre du chamach, au départ de l'angle f, quand w tours sont faits.
+        function free(p, f, w) {
+            var busy = smooth(0, 0.5, w) * smooth(0, 0.25, p.n - w), lead = 0.13 + 0.3 * busy, far = 5 - 1.7 * busy, o = [], z = slope(p, f);
+            for (var i = 0; i <= 50; i++) { var u = i / 50; o.push(flat([f + TAU * lead * u, RW + (far - RW) * Math.pow(u, 1.5), z + 0.5 * u])); }
+            return o;
+        }
+        // Rien ne passe sous la table.
+        function calm(q, room) { var y = q[1] - AXIS; return y < -RW - 2 * R ? [q[0], AXIS - RW - 2 * R - room * (1 - Math.exp((y + RW + 2 * R) / room)), q[2]] : q; }
+        function ridge(p, K1, w, k, leave, last) {
+            var line = down(p, function (z) { return gathered(p, K1, SH, z); }, p.z + CUT + 0.08, p.w0 - EASE - 0.05, 0.12), room = Math.max(0.01, raise * k - 0.05);
+            var m = Math.min(p.n, Math.floor(w + 1e-9)), u = Math.max(0, w - m), out = m ? centre(p, m) + HOOK[5][0] : 0, c = centre(p, m + 1), tail, front = out, open = 0;
+            if (m === p.n || u === 0) tail = free(p, front, w);
+            else {
+                var a = Math.min(1, u / REACH), b = Math.max(0, (u - REACH) / (1 - REACH)), shut = smooth(0.1, 1, b), into = c + HOOK[0][0] - 0.25;
+                front = out + (into - out) * a;
+                // La boucle, ouverte puis de plus en plus serrée, et le bout qui la suit : il passe dessous quand elle devient plus courte que lui.
+                var turned = function (q) { return [q[0] + front - into, q[1], q[2] + slope(p, front) - slope(p, into)]; };      // tant qu'on tourne, la boucle à venir suit
+                var hook = curve([[into, RW, slope(p, into)]].concat(HOOK.map(function (h, i) { var q = via(p, c, h, 1), g = WIDE[i], x = 1 - shut; return [q[0] + g[0] * x, q[1] + g[2] * x, q[2] + g[1] * x * (m ? 1 : 0.3)]; })), 12).map(turned).map(flat);
+                var rest = free(p, c + HOOK[5][0] + front - into, w), size = length(rest), tight = curve([[into, RW, slope(p, into)]].concat(HOOK.map(function (h) { return via(p, c, h, 1); })), 12).map(flat);
+                open = b > 0 ? smooth(0, 0.3, b) * (1 + OPEN * (1 - smooth(0.5, 1, b))) : 0;
+                tail = begin(hook.concat(rest.slice(1)), size + length(tight) * shut, 51);
+                if (a < 1) { var swing = free(p, front, w), t = smooth(0.35, 1, a); var away = polar(swing), loop = polar(tail); tail = away.map(function (q, i) { return flat(mix(q, loop[i], t)); }); }
+            }
+            tail = tail.map(function (q) { return calm(q, room); });
+            line = line.concat(curve(track(p, m + 1, open, front), 8).map(flat));
+            if (leave > 0) {
+                var put = resample(down(p, function (z) { return gathered(p, K1, SH, z); }, p.w1 + EASE, last, 0.12), 51);
+                tail = tail.map(function (q, i) { var o = mix(q, put[i], leave); o[0] -= 0.6 * Math.sin(Math.PI * leave) * smooth(0, 6, i); return o; });
+            }
+            return line.concat(tail.slice(1));
+        }
         // Le chamach une fois les tours faits, rangé avec son groupe.
         function wound(p, K1, tail) {
             var line = down(p, function (z) { return gathered(p, K1, SH, z); }, p.z + CUT + 0.08, p.w0 - EASE - 0.05, 0.12), n = p.n * 30;
-            for (var i = 0; i <= n; i++) { var t = i / 30, a = Math.PI * (1 - 2 * t); line.push([Math.cos(a) * RW, AXIS + Math.sin(a) * RW, drop(p, t)]); }
+            if (custom.ridge) line = line.concat(curve(track(p, p.n + 1, 0, centre(p, p.n) + HOOK[5][0]), 8).map(flat));
+            else for (var i = 0; i <= n; i++) { var t = i / 30, a = Math.PI * (1 - 2 * t); line.push([Math.cos(a) * RW, AXIS + Math.sin(a) * RW, drop(p, t)]); }
             return line.concat(down(p, function (z) { return gathered(p, K1, SH, z); }, p.w1 + EASE + 0.1, tail, 0.12));
         }
         function place(p, list) { return list.map(function (q) { return [q[0], q[1], q[2] + p.z]; }); }
@@ -119,18 +200,18 @@
                     var late = gather * gather;
                     body = down(p, function (z) { return gather < 1 ? mix(loose(z), gathered(p, K1, j, z), late) : gathered(p, K1, j, z); }, a, last, (last - a) / 170);
                 } else {
-                    var n = Math.ceil((p.n * 4.1 + 20) / 0.15);
-                    body = resample(helix(p, K1, w, k, leave, last), n);
+                    var n = custom.ridge ? Math.ceil((p.n * 6 + 24) / 0.1) : Math.ceil((p.n * 4.1 + 20) / 0.15);
+                    body = resample((custom.ridge ? ridge : helix)(p, K1, w, k, leave, last), n);
                     if (gather < 1) { var rest = resample(down(p, loose, a, last, 0.12), n); var wide = 0.4 * Math.sin(Math.PI * Math.sqrt(gather)); body = body.map(function (q, m) { q = mix(rest[m], q, gather); q[0] -= wide * smooth(0, 6, m); return q; }); }
                 }
-                return strand(j, h.concat(body).map(function (q) { return lifted(p, k, q); }));
+                return strand(j, h.concat(body).map(function (q) { return rested(p, gather, lifted(p, k, q)); }));
             });
         }
         // Le morceau i terminé, sans les bouts : le nœud, ses tours, jusqu'au départ du nœud suivant.
         function segment(i) {
             var p = parts[i], stop = p.next + base;
             return knot.map(function (s, j) {
-                return more(j, head(i, knot, j).concat(j === SH ? wound(p, knot, stop) : down(p, function (z) { return gathered(p, knot, j, z); }, p.z + CUT + 0.08, stop, 0.14)));
+                return more(j, head(i, knot, j).concat(j === SH ? wound(p, knot, stop) : down(p, function (z) { return gathered(p, knot, j, z); }, p.z + CUT + 0.08, stop, 0.14)).map(function (q) { return rested(p, 1, q); }));
             });
         }
         // Un brin qui continue dans le morceau suivant : le dessin ne l'amincit pas au bout.
