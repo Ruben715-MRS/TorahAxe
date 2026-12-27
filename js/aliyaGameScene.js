@@ -468,7 +468,12 @@ void main(){
         if (head === 'scarf') { m.style(hc, MAT.cloth).sheet((u, v) => { const a = mix(-2.2, 2.2, u), t = v * 1.75; if (v < 0.55) { const q = v / 0.55 * 1.5; return [Math.sin(a) * 0.262 * Math.sin(q), 3.05 + 0.285 * Math.cos(q), Math.cos(a) * 0.262 * Math.sin(q)]; } const q = (v - 0.55) / 0.45; return [Math.sin(a) * (0.262 + 0.1 * q), 3.07 - q * 0.62, Math.cos(a) * (0.262 + 0.06 * q) + 0.02 + t * 0]; }, 16, 10); m.style(o.belt || robe.map(q => q * 0.5), MAT.cloth).lathe(0, 0, [[0.272, 3.14], [0.285, 3.18], [0.262, 3.22]], 14); }
         else if (head === 'veil') m.style(hc, MAT.cloth).sheet((u, v) => { const a = mix(-2.35, 2.35, u); if (v < 0.4) { const q = v / 0.4 * 1.5; return [Math.sin(a) * 0.285 * Math.sin(q), 3.05 + 0.3 * Math.cos(q), Math.cos(a) * 0.285 * Math.sin(q)]; } const q = (v - 0.4) / 0.6; return [Math.sin(a) * (0.285 + 0.2 * q), 3.07 - q * 1.5, Math.cos(a) * (0.285 + 0.08 * q) + 0.02]; }, 18, 12);
         else if (head === 'turban') { m.style(hc, MAT.cloth); [0, 1, 2, 3].forEach(k => m.lathe(0, 0.01, [[0.2, 3.1 + k * 0.075], [0.285 - k * 0.018, 3.13 + k * 0.075], [0.28 - k * 0.02, 3.18 + k * 0.075], [0.18, 3.2 + k * 0.075]], 14)); m.ball(0, 3.38, 0, 0.19, 10, 0.6); }
-        else if (head === 'cap') m.style(hc, MAT.cloth).ball(0, 3.13, 0.02, 0.25, 12, 0.85);
+        else if (head === 'cap') {
+            // La calotte : posée sur les cheveux, un peu en arrière, elle laisse voir le front et les tempes.
+            const tilt = 0.4, on = (a, q) => { const x = Math.sin(a) * Math.sin(q), y = Math.cos(q), z = Math.cos(a) * Math.sin(q); return [x * 0.258, 3.08 + (y * Math.cos(tilt) - z * Math.sin(tilt)) * 0.272, 0.05 + (z * Math.cos(tilt) + y * Math.sin(tilt)) * 0.258]; }, rim = [];
+            for (let k = 0; k <= 20; k++) rim.push(on(k / 20 * Math.PI * 2, 0.98));
+            m.style(hc, MAT.cloth).sheet((u, v) => on(mix(Math.PI, -Math.PI, u), v * 0.98), 20, 6).tube(rim, 0.016, 6);
+        }
         // Les bras.
         const sleeve = (pts, swing) => { m.style(robe, MAT.cloth, swing || 0, 2.4).tube(pts.slice(0, 3), t => 0.125 + 0.05 * t, 8); m.style(skin, MAT.skin, swing || 0, 2.4).tube(pts.slice(2), 0.06, 7); const e = pts[pts.length - 1]; m.ball(e[0], e[1], e[2], 0.085, 8); };
         const down = s => sleeve([[s * 0.36, 2.48, 0], [s * 0.47, 2.05, 0.02], [s * 0.48, 1.66, -0.05], [s * 0.47, 1.45, -0.1]], -s * 0.9);
