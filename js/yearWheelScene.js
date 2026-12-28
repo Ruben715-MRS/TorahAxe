@@ -22,7 +22,12 @@ uniform mat4 uVP;uniform float uTime;uniform vec4 uPlace;uniform vec4 uGait;
 out vec3 vWorld;out vec3 vNor;out vec3 vCol;out vec2 vUv;out float vAppear;flat out int vMat;
 void main(){
  vec3 p=aPos,n=aNor;vCol=aCol;vUv=aUv;vMat=int(aMat+.5);vAppear=1.;
- if(uGait.y>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.y*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+ if(uGait.y>0.){
+  // La marche. Une jambe (pivot à 1.5) se plie au genou pendant qu'elle revient vers l'avant ; l'étoffe a les mêmes nombres, elle suit la jambe qu'elle couvre.
+  if(aAnim.y>1.&&aAnim.y<1.7){float k=max(0.,cos(uGait.x)*aAnim.x)*uGait.y*1.5*smoothstep(1.,.62,p.y),c=cos(-k),s=sin(-k);p.y-=.82;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=.82;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+  if(aAnim.x!=0.){float a=sin(uGait.x)*uGait.y*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+  p.y-=(1.-cos(uGait.y*1.1*sin(uGait.x)));
+ }
  if(uGait.z>0.)p*=uGait.z;
  // La mer : la houle sur le dessus, un tremblement le long des murs.
  if(vMat==30){float k=smoothstep(0.,14.,p.y);p.y+=k*(.55*sin(p.x*.21+uTime*1.1)+.4*sin(p.z*.27-uTime*1.4));p.x+=k*.35*sin(p.z*.33+p.y*.3-uTime*1.7);}
@@ -256,7 +261,9 @@ void main(){
         10(m) { put(m, s => { s.style(S.COL.bark, MAT.wood).tube([[0, -1, 0], [1.5, 10, 0], [-1, 20, 1], [0, 28, 0]], t => 4 - 2.2 * t, 10); for (let k = 0; k < 9; k++) { const a = k * 2.399, r = 11 + (k % 3) * 4, y = 27 + (k % 4) * 4; s.style(S.COL.bark, MAT.wood).tube([[0, 18, 0], [cos(a) * r * 0.5, y - 5, sin(a) * r * 0.5], [cos(a) * r, y, sin(a) * r]], t => 1.5 - t, 7); s.style(lin(k % 3 ? '#f1cdd6' : '#fbeef0'), MAT.leaf).ball(cos(a) * r, y + 2, sin(a) * r, 7 + (k % 2) * 2, 14, 0.8); } }, [0, 0, -366]); },   // Chevat : l'amandier en fleur
         11(m) { put(m, s => { s.style(COL.wood, MAT.wood).box(-32, 0, -10, 32, 4, 10, 0.4); put(s, q => scroll(q, 5.2), [0, 26, 0], { tilt: -0.12 }); }, [0, 0, -370]); put(m, s => { stand(s, 10, 4); put(s, q => crown(q, 1.9), [0, 4, 0]); }, [0, 0, -236]); }   // Adar : la méguila et la couronne
     };
-    function month(i) { const m = soil(new M(), i); if (DRAW[i]) DRAW[i](m); return m; }
+    // `hard` : à partir d'où la forme arrête le marcheur (le sol, lui, est dans YearWheelCore) ; `soft` : ce que l'on traverse, comme l'herbe.
+    function month(i) { const m = soil(new M(), i); m.hard = m.i.length; if (DRAW[i]) DRAW[i](m); return m; }
+    function soft(m, draw) { const from = m.i.length; draw(m); (m.soft = m.soft || []).push([from, m.i.length]); return m; }
 
     // --- Nissan, fini ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     // Le mur d'eau d'un côté du passage : il se dresse, déferle vers l'intérieur, puis redescend en houle jusqu'au bord du mois.
@@ -354,8 +361,10 @@ void main(){
         food: () => { const m = new M(), N = C.NISAN; put(m, basket, at(N.basket)); put(m, sederTable, at(N.table)); put(m, hearth, at(N.fire)); return m; },
         houses: () => { const m = new M(), N = C.NISAN; N.houses.forEach(h => put(m, s => house(s, h.w, h.d, h.h), at(h), { yaw: h.yaw + PI })); put(m, court, at(N.court)); put(m, seaDoor, [0, 0, -(N.door.u + 6)]);
             // Des roseaux et des pierres au bord de l'eau, un peu d'herbe ailleurs.
+            soft(m, () => {
             for (let k = 0; k < 90; k++) { const s = k % 2 ? 1 : -1, v = s * (14 + noise(k, 1) * 58), u = 322 + noise(k, 4) * 13, y = C.monthGround(0, u, v); if (k % 5 === 0) m.style(lin('#a08f76'), MAT.plaster).ball(v, y, -u, 0.6 + noise(k, 8) * 1.1, 8, 0.6); else for (let q = 0; q < 4; q++) { const a = q * 1.7 + k, t = 3.4 + noise(k, q) * 3; m.style(lin(q % 2 ? '#7f9448' : '#5f7a3a'), MAT.straw).tube([[v + cos(a) * 0.4, y - 0.3, -u + sin(a) * 0.4], [v + cos(a) * 0.7, y + t * 0.6, -u + sin(a) * 0.7], [v + cos(a) * 1.4, y + t, -u + sin(a) * 1.4]], z => 0.13 - 0.08 * z, 4); } }
             for (let k = 0; k < 120; k++) { const u = 178 + noise(k, 21) * 100, v = (noise(k, 33) - 0.5) * u * 0.48, y = C.monthGround(0, u, v); if (hypot(u - 194, v + 2) < 19 || hypot(u - 232, v + 33) < 16 || hypot(u - 226, v - 31) < 19 || hypot(u - 264, v) < 6) continue; m.style(lin(k % 3 ? '#8f9a4c' : '#6f8740'), MAT.straw); for (let q = 0; q < 3; q++) { const a = q * 2.1 + k; m.tube([[v, y - 0.1, -u], [v + cos(a) * 0.5, y + 0.9, -u + sin(a) * 0.5]], z => 0.12 - 0.09 * z, 4); } if (k % 6 === 0) m.style(lin(['#c33b32', '#e8d9c4', '#d9a93a'][k % 3]), MAT.fruit).ball(v, y + 1, -u, 0.28, 6); }
+            });
             return m; }
     };
 
@@ -407,7 +416,23 @@ void main(){
     }
 
     // --- Les personnes, la lumière, les bouffées ---------------------------------------------------------------------------------------------------------------------------------------------------------
-    const F = root.SeaGameScene.FORMS, PEOPLE = {}; ['boy', 'girl', 'manA', 'womanA', 'kid', 'manB', 'womanB', 'manC'].forEach(id => { PEOPLE[id] = F[id]; });
+    const F = root.SeaGameScene.FORMS, PEOPLE = {}; ['boy', 'girl', 'manA', 'womanA', 'kid', 'manB', 'womanB', 'manC'].forEach(id => { PEOPLE[id] = () => dress(F[id](), id === 'boy' || id === 'kid'); });
+    // Les habits qui marchent. Le bas d'une robe suit la jambe qu'il couvre ; un garçon porte une tunique courte sur un pantalon.
+    function dress(m, trousers) {
+        const v = m.v, SHORT = 1.06;
+        for (let k = 0; k < v.length; k += 14) {
+            if (v[k + 10] || v[k + 11]) continue;
+            // Le pan de la ceinture : court, il pend sans suivre les jambes.
+            if (abs(v[k]) < 0.11 && v[k + 2] < -0.325 && v[k + 1] < 1.72) { v[k + 1] = max(v[k + 1], 1.28); v[k + 2] -= 0.05; continue; }
+            if (trousers && v[k + 1] < 1.55) { v[k + 1] = max(SHORT, v[k + 1]); const w = 1 + 0.2 * smooth(1.55, 1.3, v[k + 1]); v[k] *= w; v[k + 2] *= w * 1.06; }
+            const y = v[k + 1]; if (y < 1.5) { v[k + 10] = 1.1 * max(-1, min(1, v[k] / 0.15)) * smooth(1.5, 1.15, y); v[k + 11] = 1.5; }
+        }
+        if (trousers) [-1, 1].forEach(s => {
+            m.style(lin('#3a4668'), MAT.cloth, s * 1.1, 1.5).tube([1.52, 1.4, 1.25, 1.1, 0.98, 0.88, 0.78, 0.68, 0.55, 0.4, 0.26, 0.16].map(y => [s * (0.14 + 0.06 * smooth(1.4, 0.7, y)), y, 0.01]), t => (t > 0.97 ? 0.15 : 0.16 + 0.05 * smooth(0, 0.35, t) - 0.06 * t), 12);
+            m.style(lin('#5b3a22'), MAT.plain, s * 1.1, 1.5).box(s * 0.2 - 0.125, -0.02, -0.33, s * 0.2 + 0.125, 0.2, 0.17, 0.09);
+        });
+        return m;
+    }
     const palm = k => root.SinaiGameScene.FORMS['palm' + k] || root.SinaiGameScene.FORMS.palm;
     // Un matin clair. Le soleil est à l'est, un peu au nord : il éclaire la porte de la tour, et traverse la mer par derrière.
     const LIGHT = { sun: V.norm([0.74, 0.86, -0.3]), sunC: [4.9, 3.9, 2.65], zen: [0.09, 0.3, 0.78], hor: [0.62, 0.72, 0.86], gnd: [0.4, 0.32, 0.21], exp: 0.6 };

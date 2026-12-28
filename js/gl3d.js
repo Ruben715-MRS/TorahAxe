@@ -105,9 +105,13 @@
         // Un tube le long d'une suite de points. `radius` : un nombre, ou une fonction de l'avancement (0 à 1).
         tube(points, radius, segments) {
             const sg = segments || 8, first = this.n, m = points.length;
+            let last = null;
             points.forEach((p, k) => {
                 const dir = V.norm(V.sub(points[Math.min(m - 1, k + 1)], points[Math.max(0, k - 1)]));
-                const side = V.norm(V.cross(dir, Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), up = V.cross(side, dir);
+                // Le repère du premier anneau suit la courbe jusqu'au bout : s'il tournait d'un coup, le tube se pincerait.
+                const kept = last && V.sub(last, V.mul(dir, V.dot(last, dir)));
+                const side = kept && V.len(kept) > 0.05 ? V.norm(kept) : V.norm(V.cross(dir, Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), up = V.cross(side, dir);
+                last = side;
                 const r = typeof radius === 'function' ? radius(k / (m - 1)) : radius;
                 for (let s = 0; s <= sg; s++) {
                     const a = s / sg * Math.PI * 2, n = V.add(V.mul(side, Math.cos(a)), V.mul(up, Math.sin(a)));

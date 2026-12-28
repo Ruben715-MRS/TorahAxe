@@ -98,7 +98,7 @@
     // Le plateau du Séder, celui qui le lit étant du côté de la place : les trois du haut puis les trois du bas (ordre du Ari zal). [aliment, droite, haut]
     const PLATE = [['zeroa', 0.62, 0.52], ['beitsa', -0.62, 0.52], ['maror', 0, 0.12], ['harosset', 0.62, -0.32], ['karpas', -0.62, -0.32], ['hazeret', 0, -0.72]];
     // Les dix morceaux de 'hamets, cachés dans Nissan : c'est l'usage de poser dix morceaux avant la recherche (Rama, Ora'h 'Haïm 432:2).
-    const HAMETS = [[281, -66], [280, 64], [190, 6], [214, -44], [204, 34], [322, -62], [323, 47], [380, 4], [246, -14], [292, 70]].map((p, k) => ({ id: k, u: p[0], v: p[1] }));
+    const HAMETS = [[281, -66], [280, 64], [189, -2], [214, -44], [204, 34], [322, -62], [323, 47], [380, 4], [246, -14], [292, 70]].map((p, k) => ({ id: k, u: p[0], v: p[1] }));
     // Ce que l'on peut regarder de près dans Nissan : [identifiant, u, v, rayon].
     const PLACES = [['sea', 334, 0, 16], ['door', NISAN.door.u, 0, 10], ['basket', 232, -33, 23], ['plate', 226, 31, 25], ['house', 194, -2, 14], ['fire', 264, 0, 9], ['doorpost', 281, -59, 11]];
 
@@ -121,40 +121,19 @@
     }
 
     // --- Ce qui arrête le marcheur ----------------------------------------------------------------------------------------------------------------------
-    // Des ronds { x, z, r, top } et des rectangles { x, z, w, d, yaw, top } (demi-largeurs). On peut sauter sur ce qui est bas.
-    function solids(leap) {
-        const out = [], round = (i, u, v, r, top) => { const p = toWorld(i, u, v); out.push({ x: p[0], z: p[1], r, top }); };
-        const box = (i, u, v, w, d, yaw, top) => { const p = toWorld(i, u, v); out.push({ x: p[0], z: p[1], w: w / 2, d: d / 2, yaw: axisOf(i) + (yaw || 0), top }); };
-        for (let i = 0; i < 12; i++) [-13, 13].forEach(q => { const a = i * SECTOR; out.push({ x: Math.sin(a) * (R.path + q), z: -Math.cos(a) * (R.path + q), r: 1.9, top: 24 }); });
-        const N = NISAN;
-        [N.basket, N.table, N.fire].forEach(o => round(0, o.u, o.v, o.r, o.top));
-        N.houses.forEach(h => box(0, h.u, h.v, h.w, h.d, h.yaw, h.h));
-        const c = N.court;
-        box(0, c.u - c.d / 2, c.v, c.w, 1.2, 0, c.h); [-1, 1].forEach(s => box(0, c.u, c.v + s * c.w / 2, 1.2, c.d, 0, c.h));
-        N.palms.forEach(p => round(0, p[0], p[1], 0.8, 11));
-        SKETCH.forEach(s => (s.length > 5 ? box(s[0], s[1], s[2], s[3], s[4], s[6] || 0, s[5]) : round(s[0], s[1], s[2], s[3], s[4])));
-        if (leap) { const p = [0, -BALCONY.u - 12]; out.push({ x: p[0], z: p[1], r: 6, top: 9 }); }
-        return out;
-    }
-    // Les volumes simples des autres mois : [mois, u, v, rayon, hauteur] pour un rond, [mois, u, v, largeur, profondeur, hauteur, cap] pour un rectangle.
-    const SKETCH = [
-        [1, 240, 0, 7, 9], [2, 324, -24, 9, 6, 14],
-        [3, 372, -38, 52, 7, 26], [3, 372, 38, 52, 7, 26],
-        [4, 372, 0, 60, 34, 7],
-        [5, 366, 0, 15, 5], [5, 236, 0, 24, 16, 5],
-        [6, 372, -44, 30, 24, 22], [6, 372, 40, 9, 5], [6, 236, 0, 13, 5],
-        [8, 368, 0, 78, 12, 5],
-        [9, 372, 0, 120, 8, 24], [10, 366, 0, 4, 30],
-        [11, 370, 0, 64, 20, 5], [11, 236, 0, 10, 5]
-    ];
+    // Les objets ne sont pas décrits deux fois : `world.bake(forme, cap)` lit les triangles dessinés (js/yearWheelScene.js) et note, par carreau de CELL coudée, les
+    // hauteurs qu'ils occupent. Tout ce que l'on voit est donc solide, sauf ce que le décor déclare souple (`soft` : l'herbe, les roseaux, les étoffes légères).
     // La mer : deux masses d'eau, de part et d'autre du passage.
     // Le pied du mont Sinaï : une limite que l'on ne franchit pas (Chemot 19:12).
     const onSinai = (u, v) => Math.hypot(u - 374, v) < 42;
     function inSea(u, v) { return u > SEA.u0 + 2 && Math.abs(v) > SEA.half - 1.5 && Math.abs(v) < SEA.wide; }
 
+    const CELL = 0.5, SIDE = 2048, STEP_UP = 1.05, TALL = 2.8, WIDE = 0.75;
+    const cellKey = (x, z) => (Math.floor(x / CELL) + SIDE / 2) * SIDE + Math.floor(z / CELL) + SIDE / 2;
+    const RING = [0, 1, 2, 3, 4, 5, 6, 7].map(k => [Math.sin(k * TAU / 8) * WIDE, Math.cos(k * TAU / 8) * WIDE]);
     function world(leap) {
-        const list = solids(!!leap);
-        // La hauteur sur laquelle on se pose à cet endroit.
+        const cells = new Map();
+        // Le relief seul, sans les objets.
         function heightAt(x, z) {
             const r = Math.hypot(x, z);
             if (r > R.edge) {
@@ -164,40 +143,90 @@
             let h = ground(x, z);
             if (r > R.plaza && r <= R.edge && monthAt(x, z) === 0) { const p = toLocal(0, x, z); if (inSea(p[0], p[1])) h = SEA.high; }
             if (r > R.path && r <= R.edge && monthAt(x, z) === 2) { const p = toLocal(2, x, z); if (onSinai(p[0], p[1])) h = Math.max(h, 40); }
-            for (let k = 0; k < list.length; k++) {
-                const s = list[k], dx = x - s.x, dz = z - s.z;
-                if (s.top <= h) continue;
-                if (s.r) { if (dx * dx + dz * dz < s.r * s.r) h = s.top; continue; }
-                const c = Math.cos(s.yaw), q = Math.sin(s.yaw);
-                if (Math.abs(dx * c + dz * q) < s.w && Math.abs(dz * c - dx * q) < s.d) h = s.top;
-            }
             return h;
         }
-        // Peut-on aller là ? Pas plus haut qu'une marche ; et sur la tour, pas de chute dans le vide.
-        function free(w, dx, dz, len) {
-            const k = (len + 0.9) / len;
-            for (let n = 0; n < 2; n++) {
-                const x = w.x + dx * (n ? k : 1), z = w.z + dz * (n ? k : 1), h = heightAt(x, z);
-                if (h - w.y > 1.05) return false;
-                if (w.y - h > 1.6 && Math.hypot(w.x, w.z) < TOWER.r1 + 1) return false;
+        // Note une forme : tournée de `yaw` et posée en `at` : `mesh.v` (14 nombres par sommet), `mesh.i` ; `mesh.hard` : le premier indice qui compte (avant, c'est le sol) ; `mesh.soft` : [[début, fin], …].
+        function bake(mesh, yaw, at) {
+            const s = Math.sin(yaw || 0), c = Math.cos(yaw || 0), v = mesh.v, o3 = at || [0, 0, 0], soft = mesh.soft || [], p = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+            const len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+            let n = 0;
+            for (let k = mesh.hard || 0; k < mesh.i.length; k += 3) {
+                if (n < soft.length && k >= soft[n][0]) { k = soft[n++][1] - 3; continue; }
+                for (let q = 0; q < 3; q++) { const o = mesh.i[k + q] * 14; p[q][0] = v[o] * c - v[o + 2] * s + o3[0]; p[q][1] = v[o + 1] + o3[1]; p[q][2] = v[o] * s + v[o + 2] * c + o3[2]; }
+                const low = Math.min(p[0][1], p[1][1], p[2][1]), r = Math.hypot(p[0][0], p[0][2]), lid = (r < TOWER.r1 + 4 ? TOWER.top : 0) + 13;
+                if (low > lid || Math.max(p[0][1], p[1][1], p[2][1]) < 0) continue;
+                // On part du plus petit côté, puis on tire des traits vers le sommet d'en face.
+                const d = [len(p[0], p[1]), len(p[1], p[2]), len(p[2], p[0])], f = d[0] <= d[1] && d[0] <= d[2] ? 0 : d[1] <= d[2] ? 1 : 2, a = p[f], b = p[(f + 1) % 3], e = p[(f + 2) % 3], nu = Math.ceil(d[f] / 0.4), nv = Math.ceil(Math.max(d[(f + 1) % 3], d[(f + 2) % 3]) / 0.4);
+                for (let i = 0; i <= nu; i++) {
+                    const t = nu ? i / nu : 0, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, z = a[2] + (b[2] - a[2]) * t;
+                    for (let j = 0; j <= nv; j++) { const q = nv ? j / nv : 0, h = y + (e[1] - y) * q; if (h > 0 && h < lid) note(x + (e[0] - x) * q, h, z + (e[2] - z) * q); }
+                }
             }
-            return true;
+        }
+        // Un carreau : [bas, haut, bas, haut…]. Deux morceaux séparés de moins d'une coudée n'en font qu'un.
+        function note(x, y, z) {
+            const key = cellKey(x, z), list = cells.get(key);
+            if (!list) { cells.set(key, [y, y]); return; }
+            for (let k = 0; k < list.length; k += 2) if (y > list[k] - 1 && y < list[k + 1] + 1) { if (y < list[k]) list[k] = y; else if (y > list[k + 1]) list[k + 1] = y; return; }
+            list.push(y, y);
+        }
+        // Le sol sous les pieds, objets compris : le plus haut que l'on puisse atteindre d'un pas depuis la hauteur y.
+        function floorAt(x, z, y) {
+            let h = heightAt(x, z);
+            for (let a = -1; a < 2; a += 2) for (let b = -1; b < 2; b += 2) { const list = cells.get(cellKey(x + a * 0.2, z + b * 0.2)); if (list) for (let k = 1; k < list.length; k += 2) if (list[k] > h && list[k] <= y + STEP_UP) h = list[k]; }
+            return h;
+        }
+        // Les objets que toucherait un corps large de deux WIDE et haut de TALL : { n : combien de carreaux, x, z : vers où s'écarter }.
+        const touch = { n: 0, x: 0, z: 0 };
+        function touching(x, z, y) {
+            touch.n = touch.x = touch.z = 0;
+            for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) {
+                const cx = (Math.floor(x / CELL) + a + 0.5) * CELL, cz = (Math.floor(z / CELL) + b + 0.5) * CELL, dx = x - cx, dz = z - cz, d = Math.hypot(dx, dz);
+                if (d > WIDE + 0.15) continue;
+                const list = cells.get(cellKey(cx, cz)); if (!list) continue;
+                for (let k = 0; k < list.length; k += 2) if (list[k + 1] > y + STEP_UP && list[k] < y + TALL) { touch.n++; touch.x += dx / (d + 0.1); touch.z += dz / (d + 0.1); break; }
+            }
+            return touch.n;
+        }
+        // Y a-t-il un objet à ce point ? Pour la caméra.
+        function solidAt(x, y, z) { const list = cells.get(cellKey(x, z)); if (list) for (let k = 0; k < list.length; k += 2) if (y > list[k] - 0.5 && y < list[k + 1] + 0.5) return true; return false; }
+        // Les murs et les garde-corps de la tour, avec la largeur des épaules.
+        function rail(x, z, y) {
+            const r = Math.hypot(x, z); if (r > TOWER.r1 + 4) return false;
+            const a = rampAngle(x, z), up = a > TOWER.span - 0.2 && a < TOWER.span - 0.03;
+            if (r > TOWER.r0 - 1.6 && r < TOWER.r0 + 1) return y < TOWER.top - 1.2 || !up;
+            if (a < TOWER.span && r > TOWER.r1 - 1.7 && r < TOWER.r1 + 1.5) return true;
+            if (r > TOWER.r0 && r < TOWER.r1 && Math.abs(a - TOWER.span) * r < 1.4) return true;
+            return [0, TOWER.span].some(q => { const g = q + TOWER.start; return Math.hypot(x - Math.sin(g) * TOWER.r1, z + Math.cos(g) * TOWER.r1) < 3.4; });
+        }
+        const rises = (x, z, y) => RING.some(q => heightAt(x + q[0], z + q[1]) - y > 1.5);
+        // Sur une marche, le corps monte ou descend en douceur (w.y) ; les pieds, eux, y sont déjà.
+        const feetAt = (w, x, z) => { if (!w.landed) return w.y; const f = floorAt(x, z, w.y); return w.y - f > 1.1 ? w.y : f; }, feet = w => feetAt(w, w.x, w.z);
+        // Peut-on aller là ? Pas plus haut qu'une marche, pas dans un objet ; et sur la tour, pas de chute dans le vide. `now` : ce que l'on touche déjà, si l'on est coincé.
+        function free(w, x, z, now) {
+            const y = feetAt(w, x, z);
+            if (heightAt(x, z) - w.y > STEP_UP || (rail(x, z, w.y) && !now.rail) || (rises(x, z, w.y) && !now.rises)) return false;
+            if (touching(x, z, y) > now.n) return false;
+            return !(Math.hypot(w.x, w.z) < TOWER.r1 + 1 && w.y - floorAt(x, z, w.y) > 1.6);
         }
         // Un pas de `dt` secondes. `dir` : [x, z] de longueur 0 à 1 dans le repère du monde ; `jump` : on vient de demander un saut.
         function step(w, dir, dt, jump) {
             const push = Math.hypot(dir[0], dir[1]);
             let moved = 0;
+            const now = { n: touching(w.x, w.z, feet(w)), rail: rail(w.x, w.z, w.y), rises: rises(w.x, w.z, w.y) };
+            // Pris dans un objet (en retombant d'un saut) : on s'en écarte.
+            if (now.n) { const d = Math.hypot(touch.x, touch.z) || 1, x = w.x + touch.x / d * 9 * dt, z = w.z + touch.z / d * 9 * dt; if (heightAt(x, z) - w.y < STEP_UP && !rail(x, z, w.y)) { w.x = x; w.z = z; now.n = touching(x, z, feet(w)); } }
             if (push > 0.05) {
                 const speed = WALK + (RUN - WALK) * smooth(0.55, 0.95, push), len = speed * Math.min(1, push * 1.6) * dt, a = Math.atan2(dir[0], -dir[1]);
                 // Devant un obstacle, on le longe.
-                const turns = [0, 0.4, -0.4, 0.8, -0.8, 1.25, -1.25];
+                const turns = [0, 0.4, -0.4, 0.8, -0.8, 1.15, -1.15, 1.45, -1.45];
                 for (let k = 0; k < turns.length && !moved; k++) {
-                    const l = len * Math.cos(turns[k] * 0.9), dx = Math.sin(a + turns[k]) * l, dz = -Math.cos(a + turns[k]) * l;
-                    if (l > 1e-5 && free(w, dx, dz, l)) { w.x += dx; w.z += dz; moved = l; }
+                    const l = len * Math.max(0.2, Math.cos(turns[k] * 0.9)), x = w.x + Math.sin(a + turns[k]) * l, z = w.z - Math.cos(a + turns[k]) * l;
+                    if (free(w, x, z, now)) { w.x = x; w.z = z; moved = l; }
                 }
                 w.yaw += Math.atan2(Math.sin(a - w.yaw), Math.cos(a - w.yaw)) * (1 - Math.exp(-11 * dt));
             }
-            const floor = heightAt(w.x, w.z);
+            const floor = floorAt(w.x, w.z, w.y);
             if (jump && w.landed) { w.vy = JUMP; w.landed = false; }
             if (!w.landed || w.y - floor > 1.1) {
                 w.landed = false; w.vy -= GRAVITY * dt; w.y += w.vy * dt;
@@ -206,7 +235,12 @@
             w.moved = moved; w.walked += moved;
             return w;
         }
-        return { heightAt, step, leap: !!leap };
+        // Une personne se tient là : on s'en écarte au lieu de passer au travers.
+        function nudge(w, x, z, r) {
+            const dx = w.x - x, dz = w.z - z, d = Math.hypot(dx, dz); if (d >= r || d < 1e-6) return;
+            const nx = x + dx / d * r, nz = z + dz / d * r; if (free(w, nx, nz, { n: 0 })) { w.x = nx; w.z = nz; }
+        }
+        return { heightAt, floorAt, touching, inside: w => touching(w.x, w.z, feet(w)) > 0, solidAt, step, nudge, bake, cells, leap: !!leap };
     }
     const WALK = 7, RUN = 13, JUMP = 14, GRAVITY = 28;
     const walker = (x, z, yaw, y) => ({ x, z, y: y || 0, yaw: yaw || 0, vy: 0, landed: true, moved: 0, walked: 0 });
@@ -242,5 +276,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, PLATE, HAMETS, PLACES, SKETCH, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, sheafAngle, omerAt, omerParts, monthGround, ground, solids, world, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, sheafAngle, omerAt, omerParts, monthGround, ground, world, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

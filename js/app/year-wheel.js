@@ -13,9 +13,9 @@ const YearWheel = (function () {
     // Les écrans en 3D : on rend d'abord la mémoire de la carte graphique.
     const IN_3D = ['openSeaGame', 'openSinaiGame', 'openKippurGame'];
 
-    let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, forms = {}, jobs = [];
+    let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, baked = {}, forms = {}, jobs = [];
     let mode = 'title', me, search = C.search(), clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
-    let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', gait = 0;
+    let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', gait = 0, stride = 0, spy = null;
     const keys = {};
 
     // --- Le jour -------------------------------------------------------------------------------------------------------------------------------------------------
@@ -125,14 +125,18 @@ const YearWheel = (function () {
         const s = Math.sin(cam.yaw), c = Math.cos(cam.yaw), f = -y / l, r = x / l;
         const dir = mode === 'play' && !passing ? [s * f + c * r, -c * f + s * r] : [0, 0];
         world.step(me, dir, dt, jump); jump = false;
-        gait += ((me.landed ? Math.min(0.62, me.moved / dt * 0.052) : 0.3) - gait) * near(10, dt);
+        // En courant, les pas s'allongent plus qu'ils ne se pressent.
+        const pace = me.moved / dt / C.RUN; stride += me.moved * mix(1.75, 1.12, smooth(0.4, 1, pace));
+        gait += ((me.landed ? Math.min(0.68, pace * 1.05) : 0.35) - gait) * near(10, dt);
+        if (Math.abs(turnTo(C.axisOf(0), C.angleAt(me.x, me.z))) < 0.4) CROSSING.forEach((q, k) => { const p = crossing(q); world.nudge(me, p[0], p[1], 1.5); });
         // La caméra revient doucement derrière le personnage, sauf si l'on vient de la tourner.
         if (me.moved && clock - dragged > 1.1) cam.yaw += Math.sin(turnTo(cam.yaw, me.yaw)) * near(1.25, dt);
     }
     // La hauteur sous la caméra : le bord de la roue ne la gêne pas.
-    const under = (x, z) => { const r = Math.hypot(x, z); if (r <= C.R.edge) return world.heightAt(x, z); const h = world.heightAt(x, z); return h < 50 ? h : r < C.R.out ? 7 : -40; };
+    const under = (x, z, y) => { const r = Math.hypot(x, z); if (world.solidAt(x, y, z)) return 99; if (r <= C.R.edge) return world.heightAt(x, z); const h = world.heightAt(x, z); return h < 50 ? h : r < C.R.out ? 7 : -40; };
     function camera(dt) {
         const tall = canvas.clientHeight > canvas.clientWidth;
+        if (spy) return spy(me);
         if (mode === 'title') {
             const a = clock * 0.045 - 0.35, k = tall ? 1.55 : 1;
             return { eye: [Math.sin(a) * 640 * k, 300 * k + 16 * Math.sin(clock * 0.13), Math.cos(a) * 640 * k], target: [0, tall ? 70 : 34, 0], fov: 0.82, near: 2, shift: tall ? -0.18 : 0 };
@@ -140,7 +144,7 @@ const YearWheel = (function () {
         const base = [me.x, me.y + 3.7, me.z], cp = Math.cos(cam.pitch), dir = [-Math.sin(cam.yaw) * cp, -Math.sin(cam.pitch), Math.cos(cam.yaw) * cp], want = tall ? 17 : 14;
         // Rien entre la caméra et le personnage : on avance le long du rayon tant que la voie est libre.
         let free = want;
-        for (let k = 1; k <= 14; k++) { const d = want * k / 14, x = base[0] + dir[0] * d, z = base[2] + dir[2] * d; if (under(x, z) > base[1] + dir[1] * d - 0.8) { free = Math.max(2.6, d - want / 14); break; } }
+        for (let k = 1; k <= 14; k++) { const d = want * k / 14, x = base[0] + dir[0] * d, z = base[2] + dir[2] * d; if (under(x, z, base[1] + dir[1] * d) > base[1] + dir[1] * d - 0.8) { free = Math.max(2.6, d - want / 14); break; } }
         if (!cam.ready) { cam.dist = free; cam.y = base[1]; cam.ready = true; }
         cam.dist += (free - cam.dist) * near(free < cam.dist ? 14 : 2.4, dt); cam.y += (base[1] - cam.y) * near(9, dt); base[1] = cam.y;
         return { eye: V.add(base, V.mul(dir, cam.dist)), target: V.add(base, [0, 0.5, 0]), fov: tall ? 1.12 : 0.94, near: 0.4, shift: tall ? 0.16 : little() ? 0.2 : 0 };
@@ -152,13 +156,14 @@ const YearWheel = (function () {
         const a = Math.abs(turnTo(C.axisOf(0), C.angleAt(me.x, me.z))), r = Math.hypot(me.x, me.z), close2 = mode === 'title' || r < C.TOWER.r1 + 2 || a < (r < C.R.plaza ? 1.5 : 1), far = mode !== 'title' && r > C.TOWER.r1 + 2 && a > 1.6;
         Object.keys(S.NISAN).forEach(id => {
             if (/^water/.test(id)) return;   // la mer se voit de partout : elle reste
-            if (close2 && !detail[id]) { detail[id] = { wait: true }; jobs.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }); }
+            if (close2 && !detail[id]) { detail[id] = { wait: true }; jobs.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0), id); }); }
             else if (far && detail[id] && detail[id].mesh) { engine.release(detail[id].mesh); delete detail[id]; }
         });
         if (jobs.length && frames % 2 === 0) jobs.shift()();
     }
     // Envoie une forme : `turn`, le cap de son mois. On garde la boule qui la contient, pour savoir si elle est dans l'image.
-    function make(m, turn) {
+    function make(m, turn, solid) {
+        if (solid && !baked[solid]) { baked[solid] = true; world.bake(m, turn || 0); }
         const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < m.v.length; k += 14) for (let q = 0; q < 3; q++) { const v = m.v[k + q]; if (v < lo[q]) lo[q] = v; if (v > hi[q]) hi[q] = v; }
         const c = V.mix(lo, hi, 0.5), s = Math.sin(turn || 0), k = Math.cos(turn || 0);
         return { mesh: engine.upload(m), place: [0, 0, 0, turn || 0], center: [c[0] * k - c[2] * s, c[1], c[0] * s + c[2] * k], r: V.len(V.sub(hi, lo)) / 2, faces: m.i.length / 3 };
@@ -180,10 +185,10 @@ const YearWheel = (function () {
         if (detail.houses && detail.houses.mesh) {
             C.NISAN.palms.forEach((p, k) => { const w = C.toWorld(0, p[0], p[1]), y = C.ground(w[0], w[1]), f = forms['palm' + (1 + k % 2)]; add(f.mesh, [w[0], y + 7, w[1]], 10, [w[0], y, w[1], k * 1.3], [0, 0, 0.92 + (k % 3) * 0.1, 0], f.faces); });
             // Israël traverse la mer : ils entrent par la plage, et disparaissent dans la lumière de l'autre rive.
-            if (close2) CROSSING.forEach((q, k) => { const u = 312 + (clock * 5.2 + q[2]) % 98, w = C.toWorld(0, u, q[1]), s = (q[3] || 1) * smooth(311.9, 312.9, u) * smooth(410, 408.5, u); living(q[0], w[0], C.ground(w[0], w[1]), w[1], C.axisOf(0), u * 1.65 + k, 0.46, s); });
+            if (close2) CROSSING.forEach((q, k) => { const w = crossing(q), u = w[2], s = (q[3] || 1) * smooth(311.9, 312.9, u) * smooth(410, 408.5, u); living(q[0], w[0], C.ground(w[0], w[1]), w[1], C.axisOf(0), u * 1.65 + k, 0.46, s); });
             C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0 || over) return; const w = C.toWorld(0, h.u, h.v); add(forms.hamets.mesh, [w[0], C.ground(w[0], w[1]) + 0.5, w[1]], 2, [w[0], C.ground(w[0], w[1]) + 0.05, w[1], h.id * 2], [0, 0, 1.15, 0], forms.hamets.faces); });
         }
-        if (!over) living(hero, me.x, me.y, me.z, me.yaw, me.walked * 1.62, gait, 0.86);
+        if (!over) living(hero, me.x, me.y, me.z, me.yaw, stride, gait, 0.86);
         // Une lueur sur les morceaux tout proches ; avec un indice, une colonne de lumière sur le plus proche.
         const marks = [], hinted = clock < hintUntil && C.nearest(search, me);
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z), y = C.ground(w[0], w[1]); if (hinted && hinted.hamets.id === h.id) for (let k = 0; k < 7; k++) marks.push([w[0], y + 1 + k * 5, w[1], 2.6]); else if (d < 24) marks.push([w[0], y + 0.6, w[1], 0.75]); });
@@ -194,6 +199,7 @@ const YearWheel = (function () {
             post: { cut: 1.2, uniforms: { uExposure: L.exp * (over ? 1.25 : 1) * (1 - dark), uBloom: 0.12, uFlash: 0 } }
         });
     }
+    const crossing = q => { const u = 312 + (clock * 5.2 + q[2]) % 98; return C.toWorld(0, u, q[1]).concat(u); };
     const CROSSING = [['manA', -2.6, 0], ['womanA', 2.4, 4], ['kid', 0.2, 9, 0.7], ['manB', 3.6, 17], ['womanB', -3.4, 24], ['manC', 1, 33], ['kid', -1.6, 38, 0.68], ['womanA', 3, 47], ['manA', -3, 55], ['manB', 0.6, 64], ['womanB', 3.4, 72], ['kid', 2, 80, 0.72], ['manC', -2.4, 89]];
     function loop(now) {
         if (!running) return;
@@ -257,12 +263,14 @@ const YearWheel = (function () {
         canvas.addEventListener('webglcontextlost', e => { if (canvas !== mine) return; e.preventDefault(); ui.veil.classList.remove('is-off'); ui.veil.textContent = T('restarting'); if (mode === 'play') back = { me, search, yaw: cam.yaw }; });
         canvas.addEventListener('webglcontextrestored', () => { if (canvas === mine) open(node, onLeft); });
         const date = hebrewToday(), leap = HebrewCalendarCore.leap ? HebrewCalendarCore.leap(date.year) : !!date.leap; today = C.placeOfDate(date); world = C.world(leap);
-        const keep = (f, turn) => () => fixed.push(make(f(), turn)), work = [keep(S.clouds), keep(S.plaza), keep(() => S.balcony(leap))];
-        for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a), keep(() => S.rimPart(i), a), keep(() => S.gate(i), i * C.SECTOR)); }
-        Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id])));
+        baked = {}; const keep = (f, turn, solid) => () => fixed.push(make(f(), turn, solid)), work = [keep(S.clouds), keep(S.plaza), keep(() => S.balcony(leap), 0, 'balcony')];
+        for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), i * C.SECTOR, 'gate' + i)); }
+        // Les murs et les garde-corps de la tour sont dans YearWheelCore ; ses objets se lisent sur les formes.
+        Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'signs' || id === 'omer' ? id : '')));
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { forms[id] = make(S.PEOPLE[id]()); }));
-        work.push(() => { forms.palm1 = make(S.palm(1)()); }, () => { forms.palm2 = make(S.palm(2)()); }, () => { forms.hamets = make(S.hamets()); });
+        [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
+        work.push( () => { forms.hamets = make(S.hamets()); });
         const next = () => {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
@@ -277,7 +285,7 @@ const YearWheel = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller quelque part, regarder l'état.
-    return { open, close, debug: { draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.heightAt(p[0], p[1]); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.heightAt(x, z); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, info: () => ({ mode, me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
+    return { open, close, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, info: () => ({ mode, me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
 })();
 
 // Le prototype n'est pas dans l'onglet « Jouer » : on y entre par l'adresse index.html#roue (js/app/home.js).

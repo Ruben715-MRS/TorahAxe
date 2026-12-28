@@ -1,6 +1,7 @@
 // « La roue de l'année » (prototype) : la géographie, la marche, la tour et la recherche du 'hamets.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const C = require('../js/yearWheelCore.js'), H = require('../js/hebrewCalendarCore.js');
+const { world: solid } = require('./yearWheelWorld.js')();   // le monde avec ses objets, tirés des formes dessinées
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 test('douze mois, dans l’ordre de la Torah, avec les noms du calendrier de l’application', () => {
@@ -62,13 +63,13 @@ test('le compte de l’Omer : semaines et jours', () => {
 
 // Tout ce que l'on atteint à pied dans Nissan, sans sauter, depuis l'entrée du mois.
 function reach() {
-    const world = C.world(false), e = C.entry(0), s = 1.5, key = (a, b) => a + ',' + b, seen = new Map(), start = [Math.round(e.x / s), Math.round(e.z / s)], todo = [start];
+    const world = solid, e = C.entry(0), s = 1.5, key = (a, b) => a + ',' + b, seen = new Map(), start = [Math.round(e.x / s), Math.round(e.z / s)], todo = [start];
     seen.set(key(...start), true);
     while (todo.length) {
         const [a, b] = todo.pop(), h = world.heightAt(a * s, b * s);
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
             const p = [a + d[0], b + d[1]], x = p[0] * s, z = p[1] * s;
-            if (seen.has(key(...p)) || Math.hypot(x, z) > C.R.edge || Math.hypot(x, z) < 150 || C.monthAt(x, z) !== 0 || Math.abs(world.heightAt(x, z) - h) > 1) return;
+            if (seen.has(key(...p)) || Math.hypot(x, z) > C.R.edge || Math.hypot(x, z) < 150 || C.monthAt(x, z) !== 0 || Math.abs(world.heightAt(x, z) - h) > 1 || world.touching(x, z, world.heightAt(x, z))) return;
             seen.set(key(...p), true); todo.push(p);
         });
     }
@@ -88,7 +89,7 @@ test('la recherche : on ramasse chaque morceau une fois, puis on brûle', () => 
     assert.strictEqual(C.nearest(s, C.entry(0)), null);
 });
 test('les murs arrêtent, et l’on ne monte pas sur le mont Sinaï, même en sautant', () => {
-    const world = C.world(false);
+    const world = solid;
     [[374, 0, 2], [372, -38, 3], [372, 0, 9]].forEach(([u, v, i]) => {
         const top = C.toWorld(i, u, v), from = C.toWorld(i, 306, v * 0.9), w = C.walker(from[0], from[1]);
         for (let n = 0; n < 900; n++) { const d = Math.hypot(top[0] - w.x, top[1] - w.z) || 1; world.step(w, [(top[0] - w.x) / d, (top[1] - w.z) / d], 1 / 30, n % 30 === 0); }
@@ -96,8 +97,25 @@ test('les murs arrêtent, et l’on ne monte pas sur le mont Sinaï, même en sa
     });
 });
 test('on saute sur la table du Séder, on n’y monte pas en marchant', () => {
-    const world = C.world(false), t = C.NISAN.table, go = jump => { const c = C.toWorld(0, t.u, t.v), p = C.toWorld(0, t.u + 24, t.v), w = C.walker(p[0], p[1]); let top = 0; for (let n = 0; n < 60; n++) { const d = Math.hypot(c[0] - w.x, c[1] - w.z) || 1; world.step(w, [(c[0] - w.x) / d, (c[1] - w.z) / d], 1 / 30, jump && n % 10 === 0); if (w.landed) top = Math.max(top, w.y); } return top; };
-    assert.ok(go(false) < 1.5); assert.ok(Math.abs(go(true) - t.top) < 0.1);
+    const world = solid, t = C.NISAN.table, go = jump => { const c = C.toWorld(0, t.u, t.v), p = C.toWorld(0, t.u + 24, t.v), w = C.walker(p[0], p[1]); let top = 0; for (let n = 0; n < 60; n++) { const d = Math.hypot(c[0] - w.x, c[1] - w.z) || 1; world.step(w, [(c[0] - w.x) / d, (c[1] - w.z) / d], 1 / 30, jump && n % 10 === 0); if (w.landed) top = Math.max(top, w.y); } return top; };
+    assert.ok(go(false) < 1.5); { const y = go(true); assert.ok(y > t.top - 0.1, 'sur la table : ' + y); }
+});
+// Des promeneurs au hasard, partout, en sautant ou non : personne n'entre dans un objet, personne ne reste coincé.
+test('tout ce que l’on voit est solide : cent trente promeneurs, aucun dans un objet', () => {
+    let seed = 7, inside = 0, steps = 0; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 130; k++) {
+        const w = C.entry(k % 13 === 12 ? 'tower' : k % 13), x0 = w.x, z0 = w.z; let a = rnd() * C.TAU, far = 0, still = 0;
+        for (let n = 0; n < 900; n++) {
+            if (n % 40 === 0) a += (rnd() - 0.5) * 3;
+            solid.step(w, [Math.sin(a), -Math.cos(a)], 1 / 30, k % 2 === 1 && n % 45 === 0);
+            if (w.moved) still = 0; else { a += 1; still++; }
+            assert.ok(still < 25, 'coincé : ' + [k, w.x, w.z, w.y]);
+            steps++; if (solid.inside(w)) { inside++; assert.ok(k % 2, 'sans sauter : ' + [k, w.x, w.z, w.y]); }
+            far = Math.max(far, Math.hypot(w.x - x0, w.z - z0));
+        }
+        assert.ok(far > 20, 'enfermé : ' + k);
+    }
+    assert.ok(inside / steps < 0.001, inside + ' pas dans un objet sur ' + steps);
 });
 test('Adar II : le balcon ne s’ouvre que les années de treize mois', () => {
     assert.ok(C.world(true).heightAt(0, -C.BALCONY.u) < 1);
