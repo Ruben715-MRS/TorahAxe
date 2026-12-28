@@ -198,8 +198,14 @@
 .yw-bottom .mg-visit-note.is-small .yw-text, .yw-bottom .mg-visit-note.is-small .yw-small { display: none; }
 .yw-bottom .mg-visit-note.is-small b { margin: 0; }
 .yw-bottom .mg-visit-note.is-small .mg-btn { width: auto; margin: 0; }
+.yw-acts { display: flex; gap: 8px; }
+.yw-acts .mg-btn { flex: 1; }
+.yw-bottom .mg-visit-note.is-small .is-quiet { display: none; }
 .yw-map { margin: auto; width: 100%; max-width: 900px; max-height: 100%; overflow-y: auto; padding: 14px 16px 16px; border-radius: 18px; background: #0b1020e8; border: 1px solid var(--line); pointer-events: auto; }
 .yw-map-title { flex: 1; font-size: 20px; }
+.yw-total { color: var(--gold); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.yw-grid .is-done { position: relative; border-color: var(--gold); }
+.yw-grid .is-done::after { content: '✓'; position: absolute; top: 6px; right: 10px; color: var(--gold); font-weight: 700; }
 .yw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
 .yw-grid .mg-he { font-size: 21px; line-height: 1.15; color: var(--gold); text-align: left; }
 .yw-grid .yw-tower { grid-column: span 2; }

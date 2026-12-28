@@ -598,5 +598,5 @@ void main(){
     const CHUNKS = { land: [land, true], plants: [plants, true], table: [table, true], town: [town, true], mats: [mats, true], wild1: [() => wild(975, 830, 5), true], wild2: [() => wild(830, 640, 6), true], wild3: [() => wild(640, 450, 7), true], wild4: [() => wild(450, 268, 9), true],
         cityWalls: [cityWalls, true], street: [street, true], east: [() => quarter(38, 70, 13), true], west: [() => quarter(-222, -28, 14), true], mount: [mount, true], porticos: [porticos, true], soreg: [soregPart, true], courts: [courts, true], altar: [altar, true], sanctuary: [sanctuary, true], interior: [interior, true] };
 
-    root.AliyaGameScene = { shaders, COL, MAT, lin, CHUNKS, FRUIT, LAYERS, LOOKS, BR, VESSELS, panAt, pan: K.pan, spoon, person, ox, basket, reed, ground, light, puffs };
+    root.AliyaGameScene = { shaders, COL, MAT, lin, CHUNKS, FRUIT, LAYERS, LOOKS, BR, VESSELS, panAt, pan: K.pan, spoon, person, ox, basket, reed, oliveTree, blob, trunk, hang, ground, light, puffs };
 }(self));

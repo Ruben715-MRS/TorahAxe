@@ -1,0 +1,208 @@
+// =========================================================================
+// === TORAHAXE — « LA ROUE DE L'ANNÉE » : LE DÉCOR DES ONZE MOIS, D'IYAR À ADAR ===
+// =========================================================================
+// Les quêtes et leurs positions sont dans js/yearWheelQuests.js ; les grands objets que l'on voit de loin, dans js/yearWheelScene.js (`month`). Ici, ce que l'on regarde de près :
+//  - NEAR[mois]() : le détail du mois, fabriqué à l'approche ; tout y est solide, sauf ce qui est déclaré souple (`soft`).
+//  - ITEMS[nom]() : un objet à ramasser, ou ce qui s'allume.  - AFTER[mois]() : ce qui apparaît quand le mois est accompli (on passe au travers).
+// Chaque mois est dessiné au nord : x = v, z = -u ; +z regarde vers la place.
+(function (root) {
+    'use strict';
+    const G = root.Gl3d, M = G.Mesh, C = root.YearWheelCore, Q = root.YearWheelQuests, S = root.YearWheelScene, A = root.AliyaGameScene, K = S.KIT, lin = A.lin;
+    const { put, plate, scroll, goblet, candle, flame, tablets, crown, sheaf, matsa, soft, COL, MAT } = K, { sin, cos, PI, abs, min, max, hypot } = Math, TAU = PI * 2, noise = C.noise, smooth = C.smooth;
+    const mix = (a, b, k) => a + (b - a) * k, COLS = { bark: A.COL.bark, wool: lin('#c9b79c'), blue: lin('#2f5f9e'), grass: lin('#7f9a45'), earth: lin('#6b4a2e'), night: [0.02, 0.013, 0.01] };
+    const rank = id => C.MONTHS.findIndex(m => m.id === id), random = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+
+    // --- Des objets qui servent partout ----------------------------------------------------------------------------------------------------------------------------------
+    // Une stèle : la dalle, son nom gravé, quelques lignes, et une coupe en haut pour la lumière.
+    const TOP = { stele: 6.5, lantern: 5.35 };
+    function stele(m, name) {
+        m.style(COL.pale, MAT.plaster).box(-2.7, -1, -1.3, 2.7, 0.9, 1.3, 0.2).box(-2.05, 0.8, -0.5, 2.05, 5.6, 0.5, 0.25);
+        put(m, s => plate(s, name, 3.5), [0, 4.55, 0.58], {});
+        m.style(lin('#6d604c'), MAT.plain); [3.3, 2.8, 2.3, 1.8].forEach((y, k) => m.box(-1.45, y, 0.48, k === 3 ? 0.5 : 1.45, y + 0.16, 0.54));
+        return m.style(COL.brass, MAT.gold).lathe(0, 0, [[0.5, 5.5], [0.3, 5.8], [0.9, 6.2], [1, 6.5], [0.8, 6.45], [0, 6.2]], 14);
+    }
+    function lantern(m) {
+        m.style(COL.dark, MAT.wood).lathe(0, 0, [[0.9, 0], [0.8, 0.5], [0.28, 0.8], [0.24, 4.6], [0, 4.7]], 10).style(COL.brass, MAT.gold).lathe(0, 0, [[0, 4.6], [0.95, 4.7], [0.95, 4.95], [0.7, 5]], 12).lathe(0, 0, [[0.8, 6.9], [1.05, 7], [0.5, 7.7], [0.15, 8.1], [0, 8.2]], 12);
+        for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; m.rod([cos(a) * 0.8, 4.9, sin(a) * 0.8], [cos(a) * 0.8, 7, sin(a) * 0.8], 0.07, 5); }
+        return m;
+    }
+    // La grande lampe où se fait le geste final des mois de jeûne.
+    function greatLamp(m) {
+        m.style(COL.pale, MAT.paving).lathe(0, 0, [[0, 0.35], [7.5, 0.35], [7.7, 0]].reverse(), 26); m.style(COL.pale, MAT.stone).lathe(0, 0, [[2.6, 0], [2.6, 1], [1.2, 1.5], [1, 3.6], [1.9, 4.2], [1.9, 4.7], [0, 4.8]], 18);
+        return m.style(COL.brass, MAT.gold).lathe(0, 0, [[0.9, 4.7], [0.6, 5.1], [2.2, 5.8], [2.7, 6.5], [2.4, 6.5], [1.8, 6], [0, 5.8]], 22);
+    }
+    function table(m, w, d, h, cloth) {
+        m.style(COL.wood, MAT.wood); [-1, 1].forEach(a => [-1, 1].forEach(b => m.box(a * (w / 2 - 0.5) - 0.25, 0, b * (d / 2 - 0.5) - 0.25, a * (w / 2 - 0.5) + 0.25, h, b * (d / 2 - 0.5) + 0.25, 0.05))); m.box(-w / 2, h - 0.3, -d / 2, w / 2, h, d / 2, 0.08);
+        if (cloth) { m.style(cloth, MAT.cloth).box(-w / 2 - 0.08, h - 0.02, -d / 2 - 0.08, w / 2 + 0.08, h + 0.07, d / 2 + 0.08, 0.04); [-1, 1].forEach(b => m.sheet((u, v) => [mix(-w / 2 - 0.1, w / 2 + 0.1, u), h + 0.05 - v * 1.3, b * (d / 2 + 0.1 + 0.08 * v * sin(u * 26))], 24, 2)); }
+        return m;
+    }
+    function tuft(m, x, y, z, h, color, seed) { m.style(color, MAT.straw); for (let q = 0; q < 4; q++) { const a = q * 1.7 + seed; m.sheet((u, v) => { const w = (v - 0.5) * 0.24 * (1 - u * 0.9), r = 0.08 + u * u * 0.5; return [x + cos(a) * r - sin(a) * w, y - 0.1 + u * h, z + sin(a) * r + cos(a) * w]; }, 2, 1); } }
+    // Une fleur, une perle : très peu de triangles, il y en a des centaines.
+    const bead = (m, x, y, z, r, tall) => { const h = r * (tall || 1); return m.lathe(x, z, [[0, y - h], [r * 0.9, y - h * 0.45], [r * 0.9, y + h * 0.45], [0, y + h]], 6); };
+    const daisy = (m, x, y, z, color, s) => { const h = y + 0.75 * s; m.style(COLS.grass, MAT.straw).tube([[x, y - 0.1, z], [x + 0.05, h, z]], 0.05, 3); m.style(color, MAT.cloth); for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; m.sheet((u, v) => { const w = (v - 0.5) * 0.26 * s, q = u * 0.34 * s; return [x + cos(a) * q - sin(a) * w, h + u * 0.1 * s, z + sin(a) * q + cos(a) * w]; }, 1, 1); } bead(m.style(lin('#e0b030'), MAT.fruit), x, h + 0.04, z, 0.1 * s); };
+    // De l'herbe, des fleurs et des cailloux partout où il n'y a rien.
+    function wild(m, i, n, leaf, flowers, keep) {
+        soft(m, () => {
+            const rnd = random(31 + i * 977);
+            for (let k = 0; k < n; k++) {
+                const u = 176 + rnd() * 240, v = (rnd() - 0.5) * u * 0.49, y = C.monthGround(i, u, v), q = rnd(); if (abs(u - 300) < 11 || (keep && !keep(u, v))) continue;
+                if (q < 0.62) tuft(m, v, y, -u, 0.7 + rnd() * 0.8, leaf[k % leaf.length], k); else if (q < 0.86 && flowers.length) daisy(m, v, y, -u, flowers[k % flowers.length], 0.9 + rnd() * 0.5); else m.style(lin('#a39580'), MAT.plaster).ball(v, y + 0.05, -u, 0.25 + rnd() * 0.4, 7, 0.6);
+            }
+        });
+    }
+    // Une coupole sur quatre murs, comme sur le tombeau de Ra'hel.
+    function dome(m, w, h) {
+        m.style(COL.linen, MAT.plaster).box(-w / 2, -1, -w / 2, w / 2, h, w / 2, 0.3).box(-w / 2 - 0.5, h - 0.4, -w / 2 - 0.5, w / 2 + 0.5, h + 0.5, w / 2 + 0.5, 0.2); const p = []; for (let k = 0; k <= 10; k++) { const a = k / 10 * PI / 2; p.push([cos(a) * w * 0.43, h + 0.5 + sin(a) * w * 0.4]); } m.lathe(0, 0, p, 26);
+        m.style(COLS.night, MAT.plain).box(-1.7, 0, w / 2, 1.7, 5, w / 2 + 0.1).style(COL.pale, MAT.stone).box(-2.4, 0, w / 2 - 0.1, -1.7, 5, w / 2 + 0.5, 0.1).box(1.7, 0, w / 2 - 0.1, 2.4, 5, w / 2 + 0.5, 0.1).box(-2.6, 5, w / 2 - 0.1, 2.6, 5.9, w / 2 + 0.6, 0.1);
+        return m;
+    }
+    // Un arbre rond, avec ses fruits.
+    function roundTree(m, x, y, z, leaf, seed, fruit, n) {
+        m.style(COLS.bark, MAT.wood); A.trunk(m, x, y, z, 2.8, 0.38, 0.3, seed); m.style(leaf, MAT.leaf); for (let k = 0; k < 6; k++) { const a = k * 1.05 + 0.3; A.blob(m, x + cos(a) * 1.7, y + 4.4 + (k % 3) * 0.8, z + sin(a) * 1.7, 1.75, k * 0.37 + seed); }
+        if (fruit) A.hang(m, x, y + 4.8, z, 3.25, n || 22, fruit);
+    }
+    const FRUITS = {
+        grape: (m, x, y, z, s) => { m.style(lin('#4b1f4a'), MAT.fruit); for (let k = 0; k < 22; k++) { const q = k / 22, a = k * 2.399; bead(m, x + cos(a) * 0.3 * s * (1 - q * 0.8), y - q * 1.05 * s, z + sin(a) * 0.3 * s * (1 - q * 0.8), 0.15 * s); } },
+        fig: (m, x, y, z, s) => m.style(lin('#5a2b52'), MAT.fruit).lathe(x, z, [[0, y - 0.3 * s], [0.2 * s, y - 0.24 * s], [0.27 * s, y - 0.06 * s], [0.2 * s, y + 0.14 * s], [0.07 * s, y + 0.32 * s], [0, y + 0.42 * s]], 9),
+        pomegranate: (m, x, y, z, s) => m.style(lin('#c22a1e'), MAT.fruit).ball(x, y, z, 0.36 * s, 8).lathe(x, z, [[0.1 * s, y + 0.32 * s], [0.09 * s, y + 0.42 * s], [0.16 * s, y + 0.55 * s]], 7),
+        olive: (m, x, y, z, s) => bead(m.style(lin('#5b6b2a'), MAT.fruit), x, y, z, 0.16 * s, 1.35), date: (m, x, y, z, s) => bead(m.style(lin('#8a4216'), MAT.fruit), x, y, z, 0.17 * s, 1.6)
+    };
+    function ears(m, cx, cz, i, color, beard, spread, n) {
+        const rnd = random(7 + cx * 3 + n); for (let k = 0; k < n; k++) { const a = k * 2.399, r = spread * Math.sqrt(k / n), x = cx + cos(a) * r, z = cz + sin(a) * r, y = C.monthGround(i, -z, x), h = 2.1 + rnd() * 0.6, lx = (rnd() - 0.5) * 0.5, lz = (rnd() - 0.5) * 0.5;
+            m.style(color, MAT.straw).tube([[x, y - 0.1, z], [x + lx * 0.4, y + h * 0.6, z + lz * 0.4], [x + lx, y + h, z + lz]], 0.04, 3).tube([[x + lx, y + h, z + lz], [x + lx * 1.2, y + h + 0.3, z + lz * 1.2], [x + lx * 1.5, y + h + 0.6, z + lz * 1.5]], t => 0.11 * sin(PI * min(0.98, 0.15 + t * 0.85)), 4); if (beard) for (let q = -1; q < 2; q += 2) m.tube([[x + lx * 1.1, y + h + 0.3, z + lz * 1.1], [x + lx * 1.7 + q * 0.16, y + h + 1.1, z + lz * 1.7]], 0.015, 3); }
+    }
+    function wicker(m, r, h) { m.style(lin('#c08a4a'), MAT.wicker).sheet((u, v) => { const a = u * TAU, q = v < 0.5 ? v * 2 : 2 - v * 2, rr = mix(r * 0.7, r, q) - (v > 0.5 ? 0.12 : 0); return [cos(a) * rr, q * h, sin(a) * rr]; }, 26, 8, (u, v) => [u * 22, v * 8]); return m; }
+
+    // --- Le détail de chaque mois ------------------------------------------------------------------------------------------------------------------------------------------
+    const NEAR = {
+        Iyar(m, on) {
+            on(s => { s.style(COL.pale, MAT.stone); for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; s.ball(cos(a) * 8.6, 0.3, sin(a) * 8.6, 0.95 + 0.3 * noise(k, 3), 8, 0.7); } }, 240, 0);
+            on(s => { table(s, 6, 3.4, 2.3, COL.linen); put(s, q => matsa(q, 1.25, 3), [-1.4, 2.35, 0]); goblet(s, 1.6, 2.35, 0, 0.42); put(s, q => { q.style(COL.pale, MAT.stone).box(-2.6, -1, -0.4, 2.6, 6.4, 0.4, 0.2); plate(q, 'פסח שני', 4.6); }, [0, 0, -3.4]); put(s, q => plate(q, 'פסח שני', 4.6), [0, 5.2, -2.9]); }, 322, -24);
+            on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ל״ג בעומר', 7), [0, 6, 0.5]); }, 252, 13);
+            on(s => tent(s, lin('#b99b78')), 206, 12, 0.4); on(s => tent(s, lin('#a08263')), 210, -8, -0.3);
+            wild(m, 1, 230, [lin('#9a9a45'), lin('#8fa24e')], [lin('#c33b32'), lin('#e0b030')], (u, v) => hypot(u - 240, v) > 10);
+        },
+        Sivan(m, on) {
+            Q.QUESTS.Sivan.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'][k]), q.u, q.v, Math.atan2(q.v, 374 - q.u) * 0.7));
+            soft(m, () => ears(m, -45, -204, 2, lin('#d59f3e'), false, 8, 150)); [[-33, -196], [-30, -210], [-36, -222]].forEach((p, k) => sheaf(m, p[0], C.monthGround(2, -p[1], p[0]), p[1], 0.85, k)); on(s => { s.style(COL.wood, MAT.wood).box(-0.3, 0, -0.3, 0.3, 5, 0.3, 0.05); put(s, q => plate(q, 'רות', 4), [0, 4.6, 0.45]); }, 213, -30);
+            on(s => { table(s, 8, 4, 2.3, COL.linen); [[-2.5, 'grape'], [0, 'fig'], [2.5, 'pomegranate']].forEach(q => put(s, b => { wicker(b, 1.05, 0.9); for (let k = 0; k < 7; k++) { const a = k * 2.399, r = 0.55 * Math.sqrt(k / 7); if (q[1] === 'grape') { if (k < 3) FRUITS.grape(b, cos(k * 2) * 0.45, 1.6, sin(k * 2) * 0.45, 0.8); } else FRUITS[q[1]](b, cos(a) * r, 1.05, sin(a) * r, 1); } }, [q[0], 2.35, 0])); put(s, q => { q.style(COL.wood, MAT.wood).box(-0.3, 0, -0.3, 0.3, 6.4, 0.3, 0.05); plate(q, 'ביכורים', 5); }, [0, 0, -2.9]); put(s, q => plate(q, 'ביכורים', 5), [0, 5.7, -2.5]); }, 208, 34);
+            [[332, 74], [336, -76], [206, 6], [258, -58], [256, 60]].forEach((p, k) => on(s => roundTree(s, 0, 0, 0, lin(k % 2 ? '#5d8a3a' : '#4f8037'), k), p[0], p[1]));
+            wild(m, 2, 380, [lin('#6f9a40'), lin('#8aa84c')], [lin('#e8d9c4'), lin('#c86a9a'), lin('#e0b030')], (u, v) => hypot(u - 374, v) > 45 && hypot(u - 204, v + 45) > 9);
+        },
+        Tamuz(m, on) {
+            Q.QUESTS.Tamuz.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'י״ז בתמוז', 6), [0, 2, 0.72]); }, 254, -9);
+            // Derrière la brèche, des maisons de Jérusalem.
+            [[398, -46, 0.2], [402, 40, -0.2], [404, -10, 0.05], [396, 78, -0.3], [398, -80, 0.3]].forEach(p => on(s => home(s, 11, 9, 8 + noise(p[1], 2) * 4), p[0], p[1], p[2]));
+            [[206, -30], [210, 34], [262, -54], [258, 56]].forEach((p, k) => on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(k + 3)), p[0], p[1])); wild(m, 3, 170, [lin('#a08f4a'), lin('#8a7a3c')], []);
+        },
+        Av(m, on) {
+            Q.QUESTS.Av.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'ט׳ באב', 6), [0, 2, 0.72]); }, 254, -9);
+            // Un escalier vers l'esplanade, et des pierres tombées.
+            m.style(COL.brick, MAT.stone); for (let k = 0; k < 8; k++) m.box(-7, -1, -359.2, 7, 0.87 * (k + 1), -355 + (8 - k) * 1.5, 0.08);
+            const rnd = random(5); for (let k = 0; k < 40; k++) { const a = rnd() * TAU, r = 27 + rnd() * 22, u = 372 + cos(a) * r * 0.8, v = sin(a) * r * 1.5; if (abs(v) < 34 && u > 350 && u < 392 || u < 344 || u > 414 || abs(v) < 9) continue; const t = 0.7 + rnd() * 1.4; on(s => s.style(COL.pale, MAT.stone).box(-t * 1.3, -0.4, -t, t * 1.3, t * 1.1, t, 0.15), u, v, rnd() * 3); }
+            [[206, -32], [208, 34], [262, 52], [260, -54]].forEach((p, k) => on(s => cypress(s, k), p[0], p[1])); wild(m, 4, 130, [lin('#8d7d52'), lin('#75683f')], []);
+        },
+        Elul(m, on) {
+            Q.QUESTS.Elul.items.forEach(q => on(lantern, q.u, q.v));
+            // La synagogue : trois fenêtres éclairées, la porte ouverte.
+            on(s => { s.style(COL.pale, MAT.stone).box(-13, -1, -9, 13, 14, 9, 0.2).style(COL.brick, MAT.stone).box(-13.8, 13.4, -9.8, 13.8, 14.8, 9.8, 0.2); const p = []; for (let k = 0; k <= 10; k++) { const a = k / 10 * PI / 2; p.push([cos(a) * 7, 14.6 + sin(a) * 6]); } s.style(lin('#b98f60'), MAT.plaster).lathe(0, 0, p, 28); s.style([2.4, 1.5, 0.6], MAT.glow); [-8.5, 8.5].forEach(x => s.box(x - 1.5, 5, 9, x + 1.5, 9.4, 9.08).lathe(x, 9.02, [[1.5, 9.4], [0, 9.41]], 16)); s.box(-2.2, 0, 9, 2.2, 7, 9.08); s.style(COL.wood, MAT.wood).box(-3, 0, 8.9, -2.2, 7.6, 9.6, 0.1).box(2.2, 0, 8.9, 3, 7.6, 9.6, 0.1).box(-3.2, 7, 8.9, 3.2, 7.9, 9.7, 0.1); put(s, q => plate(q, 'סליחות', 9), [0, 10.6, 9.2]); s.style(COL.pale, MAT.paving).box(-5, -1, 9, 5, 0.3, 13, 0.1); }, 374, -62, 0.12);
+            [[206, -32], [210, 36], [262, 56], [398, 62], [330, 70], [398, 18]].forEach((p, k) => on(s => A.oliveTree(s, 0, 0, 0, 1.4 + (k % 2) * 0.3, random(k + 11)), p[0], p[1])); wild(m, 5, 230, [lin('#a3843f'), lin('#8f8a45')], [lin('#e8d9c4')], (u, v) => hypot(u - 366, v) > 16);
+        },
+        Tishri(m, on) {
+            // Le cédrat, le palmier, le myrte et le saule, là où l'on trouve chaque espèce.
+            on(s => roundTree(s, 0, 0, 0, lin('#3f7a34'), 2, (x, y, z) => s.style(lin('#e6cf3a'), MAT.fruit).ball(x, y, z, 0.3, 9, 1.35), 14), 206, -40.5); on(s => { const p = S.palm(1)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 208, 42);
+            on(s => { s.style(lin('#3c6b2f'), MAT.leaf); [0, 1, 2, 3, 4].forEach(k => A.blob(s, cos(k * 1.3) * 1.5, 1.4 + (k % 2) * 0.8, sin(k * 1.3) * 1.3, 1.5, k * 0.3)); }, 338, 9);
+            on(s => { s.style(COLS.bark, MAT.wood); A.trunk(s, 0, 0, 0, 5.5, 0.5, 0.4, 2); soft(s, () => { s.style(lin('#7f9a55'), MAT.straw); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 1.2 + (k % 5) * 0.5; s.tube([[0.4, 5.6, 0], [cos(a) * r, 7.2, sin(a) * r], [cos(a) * r * 1.5, 5, sin(a) * r * 1.5], [cos(a) * r * 1.6, 1.6 + (k % 4) * 0.5, sin(a) * r * 1.6]], 0.13, 4); } }); }, 406, 80); on(s => s.style([0.06, 0.2, 0.24], MAT.gem).lathe(0, 0, [[0, 0.16], [6, 0.16]], 26, 1.4), 402, 86);
+            on(s => { table(s, 6, 3, 2.4, COL.linen); }, 374, -44); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5, 0.35, 0.05); put(s, q => plate(q, 'כיפור', 6), [0, 5.4, 0.4]); }, 360, 52);
+            on(s => { s.style(COL.wood, MAT.wood).lathe(0, 0, [[4.2, 0], [4, 0.8], [1.2, 1.4], [1, 3.4], [2.8, 4], [0, 4.1]], 18); put(s, q => scroll(q, 0.95), [0, 7.6, 0]); put(s, q => plate(q, 'שמחת תורה', 7), [0, 2.4, 4.1], { tilt: -0.25 }); }, 406, 0);
+            wild(m, 6, 250, [lin('#8f9a45'), lin('#7d8a3a')], [lin('#e0b030'), lin('#c9702a')], (u, v) => hypot(u - 372, v + 44) > 17 && hypot(u - 236, v) > 14);
+        },
+        Heshvan(m, on) {
+            on(s => { dome(s, 11, 8); put(s, q => plate(q, 'רחל', 5), [0, 7, 5.75]); }, 205, -36, 0.1); on(s => A.oliveTree(s, 0, 0, 0, 1.7, random(4)), 214, -50); on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(6)), 204, -20);
+            on(ark, 264, 50, 0.25);
+            on(s => { s.style(COL.pale, MAT.stone).lathe(0, 0, [[5, -0.5], [5, 2.4], [3.9, 2.5], [3.8, 0.8]], 26).style([0.05, 0.22, 0.28], MAT.gem).lathe(0, 0, [[0, 1.4], [3.9, 1.4]], 24); s.style(COL.wood, MAT.wood); [-1, 1].forEach(a => s.box(a * 4.4 - 0.3, 2.2, -0.3, a * 4.4 + 0.3, 8, 0.3, 0.05)); s.rod([-4.8, 7.6, 0], [4.8, 7.6, 0], 0.35, 8).rod([0, 7.4, 0], [0, 4.2, 0], 0.07, 5); s.style(lin('#a8713f'), MAT.wood).lathe(0, 0, [[0.6, 3], [0.8, 4.2], [0.7, 4.2], [0.55, 3.1]], 12); }, 240, 0);
+            wild(m, 7, 170, [lin('#7c6a3c'), lin('#8a7a48')], [], (u, v) => u < 328);
+        },
+        Kislev(m, on) {
+            on(s => { K.stand(s, 5.4, 1.6); put(s, q => jug(q, true), [0, 1.6, 0], { size: 4.2 }); }, 238, 0);
+            on(s => { K.stand(s, 5, 1.2); s.style(COL.wood, MAT.wood).box(-2.6, 5, -2.6, 2.6, 10.2, 2.6, 0.35).lathe(0, 0, [[0, 1.2], [0.35, 1.7], [3.1, 5.1]], 4).lathe(0, 0, [[0.55, 10.2], [0.5, 13], [0, 13.1]], 12); ['נ', 'ג', 'ה', 'ש'].forEach((l, k) => { const a = k * PI / 2; put(s, q => plate(q, l, 4.9), [sin(a) * 2.7, 7.6, cos(a) * 2.7], { yaw: -a }); }); }, 254, -34, 0.35);
+            // Des maisons aux fenêtres éclairées, un peu de neige sur les toits.
+            [[208, -14, 0.2], [206, 18, -0.2], [262, 34, -0.4], [330, 52, -0.5], [330, -50, 0.5], [404, 74, -0.4], [404, -74, 0.4]].forEach(p => on(s => { home(s, 10, 8, 8); s.style([2.2, 1.3, 0.45], MAT.glow).box(1.8, 3.4, 4, 3.6, 5.6, 4.1); s.style(lin('#eef2f6'), MAT.plaster).box(-5.3, 8.3, -4.3, 5.3, 8.9, 4.3, 0.25); }, p[0], p[1], p[2]));
+            [[258, 8], [336, 34], [336, -30], [212, 56], [398, 20]].forEach((p, k) => on(s => cypress(s, k + 4), p[0], p[1])); wild(m, 8, 150, [lin('#6f8296'), lin('#8496a6')], [lin('#dfe8f0')]);
+        },
+        Tevet(m, on) {
+            Q.QUESTS.Tevet.items.forEach((q, k) => on(s => stele(s, ['ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת'][k]), q.u, q.v)); on(greatLamp, 240, 0);
+            on(s => { s.style(COL.brass, MAT.gold).box(-6.4, 0, -1.4, 6.4, 0.8, 1.4, 0.15).lathe(0, 0, [[0.4, 0.8], [0.35, 5.4], [0.6, 5.6], [0, 5.7]], 12); [1, 2, 3, 4].forEach(k => { const r = k * 1.35, p = []; for (let q = 0; q <= 14; q++) { const a = PI * q / 14; p.push([-cos(a) * r, 5 - sin(a) * r * 0.62, 0]); } s.tube(p, 0.2, 7); [-1, 1].forEach(c => candle(s, c * r, 5, 0, 0.42, true)); }); candle(s, 0, 5.6, 0, 0.46, true); }, 206, -32);
+            // Le palais où l'on conduit Esther : quatre colonnes, un voile, un trône.
+            on(s => { s.style(COL.linen, MAT.paving).box(-9, -1, -6, 9, 0.7, 6, 0.1); [-7.6, -3, 3, 7.6].forEach(x => { s.style(COL.linen, MAT.plaster).lathe(x, 4.6, [[1, 0.7], [0.75, 1.3], [0.7, 9], [1.1, 9.8]], 14); }); s.style(COL.brass, MAT.gold).box(-9, 9.8, -6, 9, 11, 6, 0.2); s.style(lin('#7b2f6b'), MAT.cloth).sheet((u, v) => [mix(-8.6, 8.6, u), 9.8 - v * 9, -5.4 + 0.4 * sin(u * 40)], 60, 3); s.style(COL.brass, MAT.gold).box(-1.6, 0.7, -3.6, 1.6, 2.5, -0.8, 0.15).box(-1.6, 0.7, -4.2, 1.6, 6.4, -3.6, 0.15); s.style(COL.red, MAT.cloth).box(-1.3, 2.5, -3.6, 1.3, 2.8, -1, 0.1); put(s, q => plate(q, 'אסתר', 6), [0, 10.4, 6.1]); }, 210, 34);
+            // Le camp : des feux éteints, des boucliers et des lances.
+            on(s => { s.style(COL.dark, MAT.wood); for (let k = 0; k < 5; k++) { const a = k * 1.25; s.rod([cos(a) * 1.8, 0, sin(a) * 1.8], [-cos(a) * 0.5, 8, -sin(a) * 0.5], 0.14, 6); } s.style(lin('#8a5a34'), MAT.copper); [-1, 1].forEach(c => s.ball(c * 2.4, 1.4, 1.2, 1.4, 14, 1)); }, 328, 18); on(s => { s.style(COL.dark, MAT.wood); for (let k = 0; k < 5; k++) { const a = k * 1.25; s.rod([cos(a) * 1.8, 0, sin(a) * 1.8], [-cos(a) * 0.5, 8, -sin(a) * 0.5], 0.14, 6); } }, 328, -20);
+            wild(m, 9, 130, [lin('#8c989e'), lin('#a3aeb4')], []);
+        },
+        Shevat(m, on) {
+            const e = [lin('#d59f3e'), lin('#d8bd72')]; soft(m, () => { ears(m, -44, -200, 10, e[0], false, 7.5, 170); ears(m, 46, -200, 10, e[1], true, 7.5, 150); });
+            on(s => { s.style(COL.wood, MAT.wood); [-4, 0, 4].forEach(d => s.rod([d, -0.4, 0], [d, 5.6, 0], 0.2, 6)); s.rod([-4.8, 5.4, 0], [4.8, 5.4, 0], 0.16, 6); s.style(COLS.bark, MAT.wood).tube([[-3.4, 0, -0.3], [-3.2, 2.4, 0], [-2, 5, 0], [3.8, 5.6, 0]], 0.2, 6); s.style(lin('#5e8f34'), MAT.leaf); for (let k = 0; k < 9; k++) A.blob(s, -4.2 + k * 1.05, 5.7 + sin(k * 2) * 0.25, cos(k * 3) * 0.4, 1, k * 0.71); [-3, -1.6, 0, 1.5, 3].forEach((d, k) => FRUITS.grape(s, d, 4.8, 0.7 * (k % 2 ? 1 : -1), 1.1)); }, 263, -52, 0.2);
+            on(s => roundTree(s, 0, 0, 0, lin('#4f8037'), 4, (x, y, z) => FRUITS.fig(s, x, y, z, 1.3)), 264, 58); on(s => roundTree(s, 0, 0, 0, lin('#5d8a3a'), 6, (x, y, z) => FRUITS.pomegranate(s, x, y, z, 1.15)), 336, -66);
+            on(s => { A.oliveTree(s, 0, 0, 0, 1.75, random(8)); A.hang(s, 0, 6, 0, 3.4, 40, (x, y, z) => FRUITS.olive(s, x, y, z, 1.1)); }, 337, 66); on(s => { const p = S.palm(2)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 398, 70);
+            on(s => { table(s, 11, 5, 2.3, COL.linen); goblet(s, -4.4, 2.35, 0, 0.5); goblet(s, 4.4, 2.35, 0, 0.5, COL.brass); }, 240, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, 12);
+            [[206, 0], [398, -60], [400, 26]].forEach((p, k) => on(s => blossom(s, 0.62, k + 2), p[0], p[1])); wild(m, 10, 340, [lin('#8fb05a'), lin('#a3bd68')], [lin('#f1cdd6'), lin('#e8e2f0'), lin('#c33b32')]);
+        },
+        Adar(m, on) {
+            Q.QUESTS.Adar.items.forEach(q => on(lantern, q.u, q.v));
+            on(s => { table(s, 5, 3, 2.4, lin('#7b2f6b')); put(s, q => scroll(q, 0.42), [0, 3.4, 0], { tilt: 0.9 }); }, 356, 6); on(s => { table(s, 7, 3.6, 2.3, COL.linen); [-1.8, 1.6].forEach((x, n) => put(s, b => { wicker(b, 1.2, 0.8); if (n) { FRUITS.grape(b, 0, 1.7, 0, 0.9); FRUITS.pomegranate(b, 0.6, 1.1, 0.3, 1); b.style(lin('#7a4a86'), MAT.plaster).lathe(-0.5, -0.2, [[0, 0.4], [0.32, 0.4], [0.32, 1.7], [0.12, 2.1], [0.12, 2.6], [0, 2.6]], 10); } else for (let k = 0; k < 7; k++) { const a = k * 2.399, r = 0.6 * Math.sqrt(k / 7); hamantash(b, cos(a) * r, 0.7 + (k % 2) * 0.2, sin(a) * r, a); } }, [x, 2.35, 0])); }, 336, -46);
+            on(s => { s.style(COL.pale, MAT.stone).box(-2, -1, -2, 2, 2.4, 2, 0.2).style(COL.brass, MAT.gold).lathe(0, 0, [[1.3, 2.4], [1.5, 2.8], [1.5, 4.8], [1.1, 5.4], [0, 5.5]], 20); s.style(COLS.night, MAT.plain).box(-0.6, 5.42, -0.12, 0.6, 5.54, 0.12); s.style(COL.brass, MAT.gold); for (let k = 0; k < 9; k++) s.lathe(cos(k * 2.4) * 1.7, sin(k * 2.4) * 1.7, [[0, 2.42], [0.32, 2.42], [0.32, 2.52], [0, 2.52]], 10); }, 334, 46);
+            on(s => { table(s, 13, 4.6, 2.3, COL.linen); [-4.6, -1.6, 1.6, 4.6].forEach((x, k) => { goblet(s, x, 2.35, 1.2, 0.42, k % 2 ? COL.brass : COL.silver); s.style(COL.silver, MAT.gold).lathe(x, -0.7, [[0, 2.4], [1, 2.42], [1.2, 2.6]], 16); s.style(lin(['#b8702e', '#8a4a22', '#5f9a3c', '#c9702a'][k]), MAT.fruit).ball(x, 2.8, -0.7, 0.6, 9, 0.7); }); }, 270, 60);
+            on(s => { K.stand(s, 5, 1.4); put(s, q => tablets(q, 0.8), [0, 1.4, 0]); s.style(COL.wood, MAT.wood).box(4.6, 0, -0.3, 5.2, 5, 0.3, 0.05); put(s, q => plate(q, 'ז׳ באדר', 5), [4.9, 4.8, 0.45]); }, 262, -52);
+            on(s => { s.style(COL.wood, MAT.wood); [-1, 1].forEach(c => s.box(c * 17 - 0.5, 0, -0.5, c * 17 + 0.5, 15, 0.5, 0.1)); soft(s, () => { for (let k = 0; k < 15; k++) { const x = -16 + k * 2.28, y = 14 - 3.4 * sin(PI * (k + 0.5) / 15); s.style(lin(['#c33b32', '#e0b030', '#2f7f9e', '#7b2f6b', '#4f8f3a'][k % 5]), MAT.cloth).sheet((u, v) => [x + (u - 0.5) * 1.9 * (1 - v), y - v * 2.2, 0.1 * sin(u * 5 + k)], 2, 2); } }); }, 322, 0);
+            on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'פורים', 7), [0, 6, 0.5]); }, 250, 12);
+            wild(m, 11, 260, [lin('#8fa850'), lin('#9a8f52')], [lin('#c86a9a'), lin('#e0b030'), lin('#c33b32'), lin('#7a6ac0')]);
+        }
+    };
+    function cypress(m, k) { m.style(COLS.bark, MAT.wood); A.trunk(m, 0, 0, 0, 2.4, 0.3, 0, k); m.style(lin(k % 2 ? '#35572f' : '#2f4f2c'), MAT.leaf); A.blob(m, 0, 5, 0, 1.7, k * 0.37, 2.2); A.blob(m, 0, 7.6, 0, 1.05, k * 0.53 + 1, 2.8); return m; }
+    function tent(m, color) { m.style(color, MAT.cloth); const W = 5, H = 6, D = 5; [-1, 1].forEach(c => m.sheet((u, v) => [c * W * v, H * (1 - v) - 0.3 * sin(v * PI), mix(-D, D, u) + 0], 8, 6)); m.sheet((u, v) => [mix(-W, W, u) * (1 - v), H * v, -D], 6, 4); return m.style(COL.dark, MAT.wood).rod([0, 0, D - 0.2], [0, H + 0.5, D - 0.2], 0.16, 6).rod([0, H, -D], [0, H, D], 0.12, 6); }
+    function home(m, w, d, h) { m.style(COL.pale, MAT.stone).box(-w / 2, -1, -d / 2, w / 2, h, d / 2, 0.2).style(COL.brick, MAT.plaster).box(-w / 2 - 0.3, h - 0.2, -d / 2 - 0.3, w / 2 + 0.3, h + 0.6, d / 2 + 0.3, 0.15); return m.style(COL.dark, MAT.wood).box(-2.6, 0, d / 2, 0, 5.4, d / 2 + 0.15, 0.03).style(COLS.night, MAT.plain).box(w / 2 - 3.6, 3.2, d / 2, w / 2 - 1.8, 5.4, d / 2 + 0.05); }
+    // L'arche : une grande caisse de bois, avec sa fenêtre en haut (Béréchit 6:14-16).
+    function ark(m) { m.style(lin('#8a5a30'), MAT.wood); for (let k = 0; k < 7; k++) m.box(-13 - 0.12 * (k % 2), k * 1.35 - 0.4, -5.5 - 0.12 * (k % 2), 13 + 0.12 * (k % 2), k * 1.35 + 0.9, 5.5 + 0.12 * (k % 2), 0.12); m.style(COL.dark, MAT.wood).box(-13.8, 9, -6.3, 13.8, 9.8, 6.3, 0.15).box(-8, 9.8, -3.2, 8, 12.4, 3.2, 0.2).box(-8.8, 12.4, -4, 8.8, 13, 4, 0.15).box(2, 0, 5.5, 7, 6.4, 5.8, 0.1); m.style([1.8, 1.1, 0.4], MAT.glow).box(-1.2, 10.6, 3.2, 1.2, 11.9, 3.28); put(m, s => plate(s, 'נח', 5), [-5.5, 6, 5.75]); return m; }
+    function jug(m, seal) { m.style(lin('#b06a40'), MAT.plaster).lathe(0, 0, [[0, 0], [0.32, 0.02], [0.62, 0.45], [0.66, 0.8], [0.42, 1.22], [0.2, 1.4], [0.2, 1.62], [0.32, 1.74], [0.24, 1.74], [0, 1.6]], 20); m.tube([[0.2, 1.56, 0], [0.62, 1.5, 0], [0.62, 1.05, 0]], 0.07, 7); if (seal) m.style(COL.red, MAT.plain).ball(0, 1.74, 0, 0.25, 12, 0.35); return m; }
+    function hamantash(m, x, y, z, turn) { m.style(lin('#d9a85c'), MAT.fruit); const p = k => [x + cos(turn + k * TAU / 3) * 0.4, z + sin(turn + k * TAU / 3) * 0.4]; m.lathe(x, z, [[0, y], [0.34, y], [0.3, y + 0.16], [0, y + 0.14]], 9); for (let k = 0; k < 3; k++) { const a = p(k), b = p(k + 1); m.tube([[a[0], y + 0.14, a[1]], [(a[0] + b[0]) / 2, y + 0.2, (a[1] + b[1]) / 2], [b[0], y + 0.14, b[1]]], 0.1, 5); } m.style(lin('#3a2030'), MAT.fruit).ball(x, y + 0.15, z, 0.16, 6, 0.6); return m; }
+    function blossom(m, s, seed) { m.style(COLS.bark, MAT.wood).tube([[0, -0.5, 0], [0.6 * s, 4 * s, 0], [-0.4 * s, 8 * s, 0.4 * s]], t => (1 - 0.5 * t) * s, 8); m.style(lin('#f1cdd6'), MAT.leaf); for (let k = 0; k < 7; k++) { const a = k * 2.399 + seed; A.blob(m, cos(a) * 2.6 * s, (8.4 + (k % 3) * 1.3) * s, sin(a) * 2.6 * s, 2.5 * s, k * 0.4 + seed); } return m; }
+
+    // On arrive par le chemin rond : ce qui est entre lui et la place se tourne vers lui.
+    const R0 = C.R.path;
+    function near(id) { const m = new M(), i = rank(id); NEAR[id](m, (draw, u, v, yaw) => { const from = m.i.length, sub = new M(); draw(sub); put(m, s => { s.v = sub.v; s.i = sub.i; s.n = sub.n; }, [v, C.monthGround(i, u, v) - 0.05, -u], { yaw: (yaw || 0) + (u < R0 ? PI : 0) }); (sub.soft || []).forEach(q => { (m.soft = m.soft || []).push([from + q[0], from + q[1]]); }); }); return m; }
+
+    // --- Ce que l'on ramasse, ce qui s'allume ---------------------------------------------------------------------------------------------------------------------------------
+    const heap = (fruit, n, s) => () => { const m = wicker(new M(), 1.05, 0.85); for (let k = 0; k < n; k++) { const a = k * 2.399, r = 0.62 * Math.sqrt(k / n); FRUITS[fruit](m, cos(a) * r, 0.95 + (1 - r) * 0.35, sin(a) * r, s); } return m; };
+    const spikes = (color, beard) => () => { const m = wicker(new M(), 1, 0.85); for (let k = 0; k < 14; k++) { const a = k * 2.399, r = 0.6 * Math.sqrt(k / 14), x = cos(a) * r, z = sin(a) * r; m.style(color, MAT.straw).tube([[x * 0.6, 0.3, z * 0.6], [x * 1.2, 1.6, z * 1.2]], 0.04, 4).tube([[x * 1.2, 1.6, z * 1.2], [x * 1.4, 1.95, z * 1.4], [x * 1.6, 2.3, z * 1.6]], t => 0.11 * sin(PI * min(0.98, 0.15 + t * 0.85)), 5); if (beard) m.tube([[x * 1.4, 2, z * 1.4], [x * 2, 2.8, z * 2]], 0.02, 3); } return m; };
+    const twig = (color, w, l, n, h) => () => { const m = new M(); for (let q = 0; q < 3; q++) { const o = (q - 1) * 0.24; m.style(COLS.bark, MAT.wood).tube([[o * 0.4, 0, 0], [o, h * 0.5, 0], [o * 1.8, h, 0]], 0.045, 5); m.style(color, MAT.straw); for (let k = 0; k < n; k++) { const t = 0.16 + k / n * 0.84, a = k * 2.1, x = o * (0.4 + 1.4 * t), y = h * t; m.sheet((u, v) => { const z = (v - 0.5) * w * sin(PI * min(1, u + 0.08)); return [x + cos(a) * u * l - sin(a) * z, y + u * l * 0.7, sin(a) * u * l + cos(a) * z]; }, 3, 1); } } return m; };
+    const ITEMS = {
+        wood: () => { const m = new M(); for (let k = 0; k < 7; k++) { const a = k / 6 * TAU, r = k === 6 ? 0 : 0.42; m.style(k % 2 ? COL.wood : COL.dark, MAT.wood).rod([-1.7 + 0.2 * (k % 3), 0.62 + sin(a) * r, cos(a) * r], [1.7 - 0.15 * (k % 2), 0.62 + sin(a) * r, cos(a) * r], 0.23, 7); } m.style(lin('#d9b46c'), MAT.straw); [-0.8, 0.8].forEach(x => { const p = []; for (let k = 0; k <= 16; k++) { const a = k / 16 * TAU; p.push([x, 0.62 + sin(a) * 0.72, cos(a) * 0.72]); } m.tube(p, 0.08, 5); }); return m; },
+        jug: () => jug(new M(), true),
+        etrog: () => new M().style(lin('#e6cf3a'), MAT.fruit).lathe(0, 0, [[0, 0.1], [0.3, 0.16], [0.62, 0.6], [0.66, 1.05], [0.42, 1.55], [0.16, 1.8], [0.13, 2], [0.2, 2.1], [0, 2.14]], 18),
+        loulav: () => { const m = new M().style(lin('#8fa24a'), MAT.straw); for (let k = 0; k < 7; k++) { const a = k * 0.9; m.tube([[cos(a) * 0.12, 0, sin(a) * 0.12], [cos(a) * 0.13, 2.2, sin(a) * 0.13], [cos(a) * 0.04, 3.9 - (k % 3) * 0.2, sin(a) * 0.04]], t => 0.12 - 0.09 * t, 5); } return m; },
+        hadass: twig(lin('#3f7034'), 0.24, 0.42, 26, 2.4), arava: twig(lin('#86a65a'), 0.16, 0.85, 16, 2.5),
+        wheat: spikes(lin('#d59f3e')), barley: spikes(lin('#d8bd72'), true), grape: () => { const m = wicker(new M(), 1.05, 0.85); [0, 1, 2].forEach(k => FRUITS.grape(m, cos(k * 2.1) * 0.4, 1.7, sin(k * 2.1) * 0.4, 1)); return m; }, fig: heap('fig', 9, 1.15), pomegranate: heap('pomegranate', 6, 1), olive: heap('olive', 26, 1), date: heap('date', 26, 1),
+        flame: () => flame(new M(), 0, 0, 0, 1.5),
+        sprout: () => { const m = new M().style(COLS.earth, MAT.plaster).ball(0, 0, 0, 1.3, 10, 0.3); m.style(lin('#6fa53a'), MAT.straw); for (let k = 0; k < 9; k++) { const a = k * 2.399, r = 0.25 + (k % 3) * 0.3; m.sheet((u, v) => { const w = (v - 0.5) * 0.36 * sin(PI * min(1, u + 0.12)), q = r + u * 0.7; return [cos(a) * q - sin(a) * w, 0.25 + sin(u * 2.2) * 1.5, sin(a) * q + cos(a) * w]; }, 5, 1); } return m; }
+    };
+
+    // --- Quand le mois est accompli --------------------------------------------------------------------------------------------------------------------------------------------
+    const AFTER = {
+        // Le mont Sinaï reverdit : de l'herbe et des fleurs sur ses pentes.
+        Sivan: () => { const m = new M(), rnd = random(77), c = [lin('#e8d9c4'), lin('#c86a9a'), lin('#e0b030'), lin('#c33b32'), lin('#8a7ad0')]; for (let k = 0; k < 480; k++) { const a = rnd() * TAU, r = 12 + Math.sqrt(rnd()) * 33, u = 374 - cos(a) * r, v = sin(a) * r, y = C.monthGround(2, u, v); if (k % 5 < 2) A.blob(m.style([lin('#5f9a3c'), lin('#4d8a34'), lin('#79a845')][k % 3], MAT.leaf), v, y + 0.2, -u, 1.8 + rnd() * 1.7, k * 0.13, 0.6); else daisy(m, v, y + 0.4, -u, c[k % 5], 2 + rnd()); } return m; },
+        // La brèche se remplit de verdure et de fleurs.
+        Tamuz: () => { const m = new M(), rnd = random(9); for (let k = 0; k < 230; k++) { const u = 350 + rnd() * 30, v = (rnd() - 0.5) * 38, y = C.monthGround(3, u, v); daisy(m, v, y, -u, [lin('#e8d9c4'), lin('#e0b030'), lin('#c86a9a')][k % 3], 1.3 + rnd()); } return m; },
+        // Le Temple que l'on espère : un dessin de lumière au-dessus de l'esplanade.
+        Av: () => { const m = new M().style([2.6, 1.8, 0.75], MAT.glow), y = 9, line = (a, b, r) => m.rod(a, b, r || 0.28, 6), z = -372, W = 19, H = 40; [[-W, 5], [W, 5], [-W, -11], [W, -11]].forEach(p => line([p[0], y, z + p[1]], [p[0], y + H, z + p[1]], 0.36)); [y, y + H].forEach(h => { line([-W, h, z + 5], [W, h, z + 5], 0.36); line([-W, h, z - 11], [W, h, z - 11]); [-W, W].forEach(x => line([x, h, z + 5], [x, h, z - 11])); }); [-13, -7.5, 7.5, 13].forEach(x => line([x, y, z + 5], [x, y + 30, z + 5])); line([-W, y + 30, z + 5], [W, y + 30, z + 5]); [-4.5, 4.5].forEach(x => line([x, y, z + 5], [x, y + 20, z + 5], 0.36)); line([-4.5, y + 20, z + 5], [4.5, y + 20, z + 5], 0.36); for (let k = 0; k <= 12; k++) line([mix(-W, W, k / 12), y + H, z + 5], [mix(-W, W, k / 12), y + H + 2.4, z + 5], 0.16); return m; },
+        // Les quatre espèces, posées sur la table de la soucca.
+        Tishri: () => { const m = new M(), y = C.monthGround(6, 374, -44) + 2.45; ['loulav', 'hadass', 'arava'].forEach((id, k) => put(m, s => { const q = ITEMS[id](); s.v = q.v; s.i = q.i; s.n = q.n; }, [-45.4 + (k ? (k - 1.5) * 0.5 : 0), y, -374], { size: 0.85 })); put(m, s => { const q = ITEMS.etrog(); s.v = q.v; s.i = q.i; s.n = q.n; }, [-42.6, y, -374], { size: 0.7 }); return m; },
+        // La pluie est venue : le blé lève dans tous les sillons.
+        Heshvan: () => { const m = new M(), rnd = random(3); for (let k = 0; k < 620; k++) { const row = k % 9, u = 338.5 + row * 9 + (rnd() - 0.5) * 2, v = -70 + rnd() * 138; tuft(m, v, C.monthGround(7, u, v), -u, 1.1 + rnd() * 1.1, lin(k % 2 ? '#6fa53a' : '#88b84a'), k); } return m; },
+        // La date écrite, comme Ye'hezkel l'a reçu : « écris la date de ce jour ».
+        Tevet: () => { const m = new M(), y = C.monthGround(9, 258, 0); put(m, s => { [0, PI].forEach(a => put(s, q => plate(q, 'י׳ בטבת', 15), [0, 11, a ? -0.5 : 0.5], { yaw: a })); s.style(COL.wood, MAT.wood); [-9, 9].forEach(x => s.box(x - 0.45, -1, -0.45, x + 0.45, 16, 0.45, 0.1)); s.box(-10, 15.4, -0.6, 10, 16.4, 0.6, 0.1); s.style(COL.brass, MAT.gold); [-6.6, 6.6].forEach(x => s.rod([x, 13, 0], [x, 15.6, 0], 0.14, 6)); }, [0, y, -258]); return m; },
+        // La table est servie : les sept espèces.
+        Shevat: () => { const m = new M(), y = C.monthGround(10, 240, 0) + 2.3; Q.QUESTS.Shevat.items.forEach((q, k) => put(m, s => { const f = ITEMS[q.id](); s.v = f.v; s.i = f.i; s.n = f.n; }, [-3.3 + k * 1.1, y, -240 + (k % 2 ? 1.2 : -1)], { size: 0.62 })); return m; }
+    };
+
+    Object.assign(S, { NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
+}(self));

@@ -1,7 +1,7 @@
 // « La roue de l'année » (prototype) : la géographie, la marche, la tour et la recherche du 'hamets.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const C = require('../js/yearWheelCore.js'), H = require('../js/hebrewCalendarCore.js');
-const { world: solid } = require('./yearWheelWorld.js')();   // le monde avec ses objets, tirés des formes dessinées
+const { world: solid, S, Q } = require('./yearWheelWorld.js')();   // le monde avec ses objets, tirés des formes dessinées
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 test('douze mois, dans l’ordre de la Torah, avec les noms du calendrier de l’application', () => {
@@ -131,4 +131,69 @@ test('les textes existent en français et en anglais, pour chaque mois et chaque
     C.MONTHS.map(m => m.id).concat('AdarII').forEach(id => { assert.ok(fr['name_' + id] && fr['month_' + id], id); });
     C.PLACES.forEach(p => assert.ok(fr['at_' + p[0]] && fr['text_' + p[0]], p[0]));
     Object.keys(fr).forEach(k => assert.ok(block.includes('"' + k + '":'), 'anglais : ' + k));
+});
+
+// --- Les quêtes des onze autres mois (js/yearWheelQuests.js) ---
+const rank = id => C.MONTHS.findIndex(m => m.id === id), ids = Object.keys(Q.QUESTS);
+// Où l'on va à pied, sans sauter, depuis l'entrée d'un mois, dans le décor tel qu'il est dessiné.
+function onFoot(i) {
+    const s = 1.2, e = C.entry(i), key = (a, b) => a + ',' + b, start = [Math.round(e.x / s), Math.round(e.z / s)], ys = new Map([[key(...start), 0]]), todo = [start], at = [];
+    while (todo.length) {
+        const [a, b] = todo.pop(), y = ys.get(key(a, b)); at.push([a * s, b * s]);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
+            const p = [a + d[0], b + d[1]], x = p[0] * s, z = p[1] * s, r = Math.hypot(x, z); if (ys.has(key(...p)) || r > C.R.edge || r < C.R.plaza + 2 || C.monthAt(x, z) !== i) return;
+            const f = solid.floorAt(x, z, y); if (Math.abs(f - y) > 1.05 || solid.touching(x, z, f)) return; ys.set(key(...p), f); todo.push(p);
+        });
+    }
+    return (u, v, r) => { const p = C.toWorld(i, u, v); return at.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < r); };
+}
+test('chaque mois a sa quête, et tout s’y atteint à pied', () => {
+    assert.deepStrictEqual(ids, C.MONTHS.slice(1).map(m => m.id));
+    ids.forEach(id => {
+        const q = Q.QUESTS[id], ok = onFoot(rank(id));
+        q.items.forEach(t => assert.ok(ok(t.u, t.v, (q.reach || 2.8) * 0.8), id + ' : objet ' + t.id));
+        q.places.forEach(p => assert.ok(ok(p[1], p[2], p[3] * 0.9), id + ' : lieu ' + p[0]));
+        assert.ok(ok(q.end[0], q.end[1], q.end[2] * 0.9), id + ' : la fin');
+    });
+});
+test('les gens des mois ne sont pas dans les objets', () => {
+    ids.forEach(id => Q.FOLK[id].forEach((f, n) => [0, 3, 7, 11].forEach(t => { const p = Q.folkAt(rank(id), f, t, t); assert.strictEqual(solid.touching(p[0], p[1], C.ground(p[0], p[1])), 0, id + ' ' + n + ' à ' + t + ' s'); })));
+});
+test('une quête : on prend chaque chose une fois, et les Dix Paroles se suivent dans l’ordre', () => {
+    ids.forEach(id => {
+        const q = Q.QUESTS[id], s = Q.fresh();
+        q.items.forEach(t => { assert.strictEqual(Q.ready(id, s), false); const n = Q.touch(id, s, [t.u, t.v]); assert.deepStrictEqual([n.item.id, n.state], [t.id, 'new'], id); Q.take(Q.take(s, t), t); });
+        assert.strictEqual(Q.ready(id, s), true); assert.strictEqual(s.got.length, q.items.length);
+    });
+    const w = Q.QUESTS.Sivan.items, s = Q.fresh(); assert.strictEqual(w.length, 10);
+    assert.strictEqual(Q.touch('Sivan', s, [w[4].u, w[4].v]).state, 'wait'); assert.ok(w[0].v > 0 && w[9].v < 0, 'de droite à gauche');
+});
+test('l’indice mène à ce qui manque, puis au geste final ; les années de treize mois, Pourim est au balcon', () => {
+    ids.forEach(id => {
+        const s = Q.fresh(), me = C.entry(rank(id)); let n = 0;
+        while (!Q.ready(id, s)) { const g = Q.goal(id, s, me, false), p = C.toLocal(rank(id), g[0], g[1]); Q.take(s, Q.touch(id, s, p).item); assert.ok(++n <= 10); }
+        const g = Q.goal(id, s, me, false); assert.ok(Q.atEnd(id, { x: g[0], z: g[1] }, false));
+    });
+    const b = C.entry('adar2'); assert.ok(Q.atEnd('Adar', b, true)); assert.ok(!Q.atEnd('Adar', b, false));
+});
+test('ce qui est gardé sur l’appareil est relu sans confiance', () => {
+    [null, 3, 'x', { Iyar: 4 }, { Iyar: { got: 'a' } }].forEach(v => assert.deepStrictEqual(Q.load(v).Iyar, { got: [], done: false }));
+    assert.deepStrictEqual(Q.load({ Iyar: { got: ['2', '2', 'zz'], done: true } }).Iyar, { got: ['2'], done: false });
+    assert.deepStrictEqual(Q.load({ Sivan: { got: ['1', '2', '5'] } }).Sivan.got, ['1', '2']);
+    assert.strictEqual(Q.load({ Tevet: { got: ['8', '9', '10'], done: true } }).Tevet.done, true);
+});
+test('chaque quête a ses textes, ses formes, et ses écrans existent', () => {
+    const fr = JSON.parse(read('ui/fr.json')).yearwheel, has = k => assert.ok(fr[k], k), apps = fs.readdirSync(path.join(__dirname, '../js/app')).map(f => read('js/app/' + f)).join('\n');
+    ids.forEach(id => {
+        const q = Q.QUESTS[id]; ['count_', 'all_', 'end_', 'wait_', 'ready_', 'act_', 'done_', 'month_'].forEach(k => has(k + id)); if (!q.told) has('found_' + id); if (q.ordered) has('order_' + id); if (q.open) { has('to_end_' + id); assert.match(apps, new RegExp('function ' + q.open + '\\b')); }
+        q.items.forEach(t => { if (q.told) { has('item_' + id + '_' + t.id); has('says_' + id + '_' + t.id); } if (q.kind === 'gather') assert.ok(S.ITEMS[q.form === 'fruit' || !q.form ? t.id : q.form], id + ' ' + t.id); else if (!q.form) assert.ok(S.FLAME_AT[id], id); });
+        q.places.forEach(p => { has('at_' + p[0]); has('text_' + p[0]); if (p[4]) { has('to_' + p[0]); assert.match(apps, new RegExp('function ' + p[4] + '\\b')); } });
+        Q.FOLK[id].forEach(f => assert.ok(S.PEOPLE[f[0]], f[0]));
+    });
+});
+test('un tube ne se pince pas quand sa courbe devient verticale', () => {
+    const m = new globalThis.Gl3d.Mesh(), pts = [], n = 24; for (let k = 0; k <= n; k++) { const a = Math.PI * k / n; pts.push([-Math.cos(a) * 8, -Math.sin(a) * 5, 0]); }
+    m.tube(pts, 1, 8);
+    // D'un anneau au suivant, chaque point reste près de la ligne tirée depuis le précédent.
+    for (let k = 1; k < n; k++) for (let s = 0; s < 8; s++) { const p = j => { const o = (j * 9 + s) * 14; return [0, 1, 2].map(q => m.v[o + q] - pts[j][q]); }, a = p(k), b = p(k + 1); assert.ok(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] > 0.9, 'anneau ' + k); }
 });

@@ -1,0 +1,114 @@
+// =========================================================================
+// === TORAHAXE — « LA ROUE DE L'ANNÉE » : LA QUÊTE DE CHAQUE MOIS (calculs purs, sans DOM) ===
+// =========================================================================
+// Nissan a la sienne (la recherche du 'hamets, js/yearWheelCore.js) ; ici, les onze autres. Partout la même règle : on trouve les `items` du mois, puis on fait le geste final à l'endroit `end`.
+//  - `kind: 'gather'` : on ramasse ; l'objet disparaît du sol. `kind: 'light'` : on s'approche et l'on lit ; l'endroit s'allume et reste.
+//  - `ordered` : un seul est le bon à chaque fois (les Dix Paroles). `told` : chaque objet a son texte (`item_…` et `says_…`).
+//  - `open` : l'écran de l'application proposé une fois la quête finie, si ce n'est pas celui du mois.
+//  - Positions dans le repère du mois : u, la distance au centre ; v, l'écart à l'axe. `places` : [identifiant, u, v, rayon, écran de l'application].
+// Les formes : js/yearWheelMonths.js. Les textes : ui/fr.json et ui/en.js (`yearwheel`).
+//
+// Sources : Omer, Lag BaOmer (Choul'han Aroukh, Ora'h 'Haïm 493) ; Pessa'h Chéni (Bamidbar 9:9-12) ; verdure de Chavouot (Rama 494:3) ; prémices (Bamidbar 28:26) ; les malheurs du 17 Tamouz
+// et du 9 Av (Michna Taanit 4:6) ; Zacharie 8:19 ; la haine gratuite (Yoma 9b) ; le deuil et la joie de Jérusalem (Taanit 30b) ; les étapes de la techouva (Rambam, Hilkhot Techouva 2:2 et 2:9) ;
+// les quatre espèces (Vayikra 23:40) ; la pluie dès le 7 'Hechvan (Michna Taanit 1:3) ; le déluge (Béréchit 7:11, Roch Hachana 11b) ; la fiole (Chabbat 21b) ; la date du siège (Ye'hezkel 24:1-2) ;
+// les 8 et 9 Tévet (Meguilat Taanit, dernier chapitre) ; Esther en Tévet (Esther 2:16) ; les sept espèces (Devarim 8:8) ; les mitsvot de Pourim (Esther 9:22, Méguila 7a-b) ; le 7 Adar (Méguila 13b).
+// À RELIRE PAR UN RAV : tous les textes de ces quêtes, l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne.
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./yearWheelCore.js'));
+    else root.YearWheelQuests = factory(root.YearWheelCore);
+}(typeof self !== 'undefined' ? self : this, function (C) {
+    'use strict';
+
+    const spots = (ids, at) => ids.map((id, k) => ({ id: String(id), u: at[k][0], v: at[k][1] }));
+    // Les Dix Paroles : dix pierres au pied du mont Sinaï, de droite à gauche, hors de la limite.
+    const WORDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], arc = WORDS.map((n, k) => { const a = (1 - 2 * k / 9) * 1.38; return [374 - 53 * Math.cos(a), 53 * Math.sin(a)]; });
+    const QUESTS = {
+        Iyar: {
+            kind: 'gather', form: 'wood', end: [240, 0, 15],
+            items: spots([1, 2, 3, 4, 5, 6, 7], [[204, -34], [212, 40], [270, -56], [268, 58], [330, -70], [402, 6], [334, 64]]),
+            places: [['second', 322, -24, 10], ['sheaves', 370, 0, 36]]
+        },
+        Sivan: {
+            kind: 'light', ordered: true, told: true, reach: 6, end: [240, 0, 14], items: spots(WORDS, arc),
+            places: [['ruth', 208, -34, 12], ['bikourim', 208, 34, 12]]
+        },
+        Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18]] },
+        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[332, -60], [338, -31], [332, 0], [338, 31], [332, 60]]), places: [['ruins', 370, 0, 27]] },
+        Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 14], ['selihot', 366, -62, 21]] },
+        Tishri: {
+            kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
+            places: [['rosh', 236, 0, 18, 'openRochHachana'], ['kippour', 370, 40, 17, 'openKippurGame'], ['simha', 404, 0, 13]]
+        },
+        Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, -34, 15], ['ark', 262, 50, 18, 'openArkGame']] },
+        Kislev: {
+            kind: 'gather', form: 'jug', end: [360, 0, 20], items: spots([1, 2, 3, 4, 5, 6, 7, 8], [[204, -36], [212, 40], [262, -56], [268, 58], [328, -72], [332, 74], [398, -46], [402, 48]]),
+            places: [['oil', 238, 0, 13], ['sevivon', 254, -34, 12]]
+        },
+        Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, -46], [354, 0]]), places: [['last', 206, -32, 13, 'openHanouka'], ['esther', 210, 34, 15], ['camp', 336, 18, 13]] },
+        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, -34], [203, 36], [258, -50], [258, 54], [330, -62], [330, 62], [392, 66]]), places: [['almond', 366, 0, 19]] },
+        Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[352, 0], [330, -52], [330, 52], [264, 54]]), places: [['seven', 262, -52, 13]] }
+    };
+    // Les années de treize mois, Pourim se fête en Adar II : le geste final est au bout du balcon.
+    const BALCONY_END = { x: 0, z: -(C.BALCONY.u + 4), r: 20 };
+
+    // --- Où l'on en est ------------------------------------------------------------------------------------------------------------------------------------------
+    // Un état : { got: [identifiants], done }. `load` accepte n'importe quoi (ce qui est gardé sur l'appareil) et n'en garde que le vrai.
+    const fresh = () => ({ got: [], done: false });
+    function load(saved) {
+        const out = {}; Object.keys(QUESTS).forEach(id => {
+            const s = saved && saved[id], q = QUESTS[id]; out[id] = fresh(); if (!s || !Array.isArray(s.got)) return;
+            out[id].got = q.items.map(i => i.id).filter(i => s.got.indexOf(i) >= 0); if (q.ordered) out[id].got = out[id].got.filter((i, k) => q.items[k].id === i);
+            out[id].done = s.done === true && out[id].got.length === q.items.length;
+        }); return out;
+    }
+    const ready = (id, s) => s.got.length === QUESTS[id].items.length;
+    const left = (id, s) => QUESTS[id].items.filter(i => s.got.indexOf(i.id) < 0);
+    // L'objet que l'on touche : { item, state: 'new' | 'known' | 'wait' } ou null. `p` : [u, v].
+    function touch(id, s, p) {
+        const q = QUESTS[id], r = q.reach || 2.8, all = q.kind === 'gather' ? left(id, s) : q.items;
+        const near = all.map(i => ({ item: i, d: Math.hypot(i.u - p[0], i.v - p[1]) })).filter(i => i.d < r).sort((a, b) => a.d - b.d)[0];
+        if (!near) return null;
+        if (s.got.indexOf(near.item.id) >= 0) return { item: near.item, state: 'known' };
+        return { item: near.item, state: q.ordered && near.item !== q.items[s.got.length] ? 'wait' : 'new' };
+    }
+    function take(s, item) { if (s.got.indexOf(item.id) < 0) s.got.push(item.id); return s; }
+    // Où mène l'indice, en coordonnées du monde : l'objet le plus proche (ou le suivant), puis l'endroit du geste final.
+    function goal(id, s, w, leap) {
+        const i = C.MONTHS.findIndex(m => m.id === id), p = C.toLocal(i, w.x, w.z), todo = left(id, s), q = QUESTS[id];
+        if (!todo.length) { const e = endOf(id, leap); return [e.x, e.z]; }
+        const t = q.ordered ? todo[0] : todo.slice().sort((a, b) => Math.hypot(a.u - p[0], a.v - p[1]) - Math.hypot(b.u - p[0], b.v - p[1]))[0];
+        return C.toWorld(i, t.u, t.v);
+    }
+    function endOf(id, leap) { if (id === 'Adar' && leap) return BALCONY_END; const e = QUESTS[id].end, p = C.toWorld(C.MONTHS.findIndex(m => m.id === id), e[0], e[1]); return { x: p[0], z: p[1], r: e[2] }; }
+    const atEnd = (id, w, leap) => { const e = endOf(id, leap); return Math.hypot(w.x - e.x, w.z - e.z) < e.r; };
+    function placeAt(id, p) { const n = QUESTS[id].places.map(q => [q, Math.hypot(q[1] - p[0], q[2] - p[1]) / q[3]]).filter(q => q[1] < 1).sort((a, b) => a[1] - b[1])[0]; return n ? n[0] : null; }
+
+    // Les gens du mois : [forme, 'ring', u, v, rayon, départ] (ils dansent une fois le mois fini), [forme, 'at', u, v, cap], [forme, 'line', u0, v0, u1, v1, départ].
+    const ring = (ids, u, v, r) => ids.map((id, k) => [id, 'ring', u, v, r, k / ids.length * C.TAU]);
+    const FOLK = {
+        Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5),
+        Sivan: [['manA', 'at', 268, -34, 0], ['womanA', 'at', 264, -28, 0.1], ['kid', 'at', 270, -25, 0], ['manB', 'at', 272, 25, 0], ['womanB', 'at', 266, 31, -0.1], ['manC', 'at', 270, 37, 0], ['kid', 'at', 264, 25, 0]],
+        Tamuz: [['manC', 'at', 350, -16, 0.4], ['womanB', 'at', 346, 17, -0.4]],
+        Av: [['manB', 'at', 343, -15, 0.2], ['womanA', 'at', 343, 16, -0.2]],
+        Elul: [['manA', 'line', 288, 40, 350, -46, 0], ['manB', 'line', 288, 40, 350, -46, 24], ['kid', 'line', 288, 40, 350, -46, 28], ['manC', 'line', 288, 40, 350, -46, 56]],
+        Tishri: [['manA', 'at', 372, -50, 2.6], ['kid', 'at', 367, -36, -2.4], ['womanA', 'at', 356, -58, 0.4], ['manC', 'at', 398, -8, 0.3], ['manB', 'at', 398, 8, -0.3]],
+        Heshvan: [['manB', 'line', 401.5, -62, 401.5, 62, 0]],
+        Kislev: [['manA', 'at', 352, -9, 0.2], ['womanA', 'at', 351, 10, -0.2], ['kid', 'at', 349, -5, 0], ['kid', 'at', 348, 5, 0]],
+        Tevet: [['manC', 'at', 358, 14, 0.4], ['womanB', 'at', 223, 29, Math.PI]],
+        Shevat: ring(['kid', 'womanB', 'kid', 'manA', 'kid'], 366, 0, 13),
+        Adar: ring(['kid', 'manB', 'womanA', 'kid', 'manC', 'kid'], 236, 0, 16)
+    };
+    // Où est cette personne : [x, z, cap, chemin parcouru, taille]. `dance` : secondes de danse depuis la fin de la quête (0 : elle attend).
+    function folkAt(i, f, clock, dance) {
+        const kid = f[0] === 'kid' ? 0.72 : 1;
+        if (f[1] === 'at') { const p = C.toWorld(i, f[2], f[3]); return [p[0], p[1], C.axisOf(i) + f[4], 0, kid]; }
+        if (f[1] === 'ring') { const a = f[5] + dance * 0.3, p = C.toWorld(i, f[2] - Math.cos(a) * f[4], f[3] + Math.sin(a) * f[4]); return [p[0], p[1], C.axisOf(i) + (dance ? Math.PI / 2 - a : -a), dance * 0.3 * f[4], kid]; }
+        const du = f[4] - f[2], dv = f[5] - f[3], len = Math.hypot(du, dv), s = (clock * 4 + f[6]) % len, p = C.toWorld(i, f[2] + du * s / len, f[3] + dv * s / len);
+        return [p[0], p[1], C.axisOf(i) + Math.atan2(dv, du), s, kid * C.smooth(0, 2, s) * C.smooth(len, len - 2, s)];
+    }
+
+    // La ronde de Pourim, sur le balcon d'Adar II, autour de la méguila.
+    const balconyAt = (f, dance) => { const a = f[5] + dance * 0.3; return [Math.sin(a) * 12, -(C.BALCONY.u + 12) - Math.cos(a) * 12, a + Math.PI / 2, dance * 3.6, f[0] === 'kid' ? 0.72 : 1]; };
+
+    return { balconyAt, QUESTS, FOLK, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
+}));

@@ -1,20 +1,20 @@
 // =========================================================================
 // === « LA ROUE DE L'ANNÉE » : LA PROMENADE EN 3D (prototype, hors du menu : index.html#roue) ===
 // =========================================================================
-// La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les formes dans js/yearWheelScene.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
+// La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les quêtes des autres mois dans js/yearWheelQuests.js, les formes dans js/yearWheelScene.js et js/yearWheelMonths.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
 // qui le suit, les panneaux et les portes vers le reste de l'application. Les textes : ui/fr.json et ui/en.js (yearwheel).
-// Pour que le téléphone suive : on ne dessine que ce qui est dans l'image (Gl3d.frustum), et les objets de Nissan ne sont fabriqués que lorsqu'on s'en approche.
+// Pour que le téléphone suive : on ne dessine que ce qui est dans l'image (Gl3d.frustum), et le détail d'un mois n'est fabriqué que lorsqu'on s'en approche.
 const YearWheel = (function () {
     'use strict';
-    const C = YearWheelCore, S = YearWheelScene, V = Gl3d.V, { el, button, hebrew, sound, buzz } = MishkanGame.ui;
+    const C = YearWheelCore, Q = YearWheelQuests, S = YearWheelScene, V = Gl3d.V, { el, button, hebrew, sound, buzz } = MishkanGame.ui;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, near = (rate, dt) => 1 - Math.exp(-rate * dt), smooth = C.smooth;
     const turnTo = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
     const T = (key, vars) => t('yearwheel.' + key, vars), PREFS_KEY = 'torahaxe_yearwheel_v1', SELF = 'screen-yearwheel';
     // Les écrans en 3D : on rend d'abord la mémoire de la carte graphique.
-    const IN_3D = ['openSeaGame', 'openSinaiGame', 'openKippurGame'];
+    const IN_3D = ['openSeaGame', 'openSinaiGame', 'openKippurGame', 'openArkGame'];
 
-    let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, baked = {}, forms = {}, jobs = [];
-    let mode = 'title', me, search = C.search(), clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
+    let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, after = {}, baked = {}, forms = {}, jobs = [];
+    let mode = 'title', me, search = C.search(), quests = Q.load(), doneAt = {}, told = null, clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
     let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', gait = 0, stride = 0, spy = null;
     const keys = {};
 
@@ -24,15 +24,25 @@ const YearWheel = (function () {
     }
     const monthId = p => (p === 'adar2' ? 'AdarII' : C.MONTHS[p].id), monthHe = p => (p === 'adar2' ? 'אדר ב׳' : C.MONTHS[p].he);
 
+    // --- Ce qui est gardé sur l'appareil : le personnage, et où l'on en est dans chaque mois -------------------------------------------------------------------------------------
+    const stored = () => QuizUI.loadPrefs(PREFS_KEY) || {};
+    function save() { const got = {}; Object.keys(quests).forEach(id => { if (quests[id].got.length) got[id] = quests[id]; }); QuizUI.savePrefs(PREFS_KEY, { hero, quests: got, nisan: { found: search.found, burnt: search.burnt } }); }
+    function restore() {
+        const p = stored(), n = p.nisan || {}; hero = p.hero === 'girl' ? 'girl' : 'boy'; quests = Q.load(p.quests); doneAt = {}; Object.keys(quests).forEach(id => { if (quests[id].done) doneAt[id] = -99; });
+        search = C.search(); if (Array.isArray(n.found)) search.found = C.HAMETS.map(h => h.id).filter(id => n.found.indexOf(id) >= 0); search.burnt = n.burnt === true && C.complete(search);
+    }
+    // `p` : le rang d'un mois, ou 'adar2', dont la quête est celle d'Adar.
+    const questOf = p => { const id = p === 'adar2' ? 'Adar' : typeof p === 'number' ? C.MONTHS[p].id : ''; return Q.QUESTS[id] ? id : ''; };
+    const finished = p => (p === 0 ? search.burnt : !!questOf(p) && quests[questOf(p)].done), total = () => C.MONTHS.filter((m, i) => finished(i)).length;
+
     // --- Les panneaux ----------------------------------------------------------------------------------------------------------------------------------------------
     function layer(...nodes) { ui.layer.replaceChildren(...nodes); ui.note = ui.where = ui.count = null; noteKey = ''; }
     function showTitle() {
         mode = 'title'; passing = null; stick = [0, 0];
-        const p = QuizUI.loadPrefs(PREFS_KEY); hero = p && p.hero === 'girl' ? 'girl' : 'boy';
-        const top = el('div', 'mg-top'), box = el('div', 'mg-title'), row = el('div', 'mg-row'), who = el('div', 'sg-toggle');
+                const top = el('div', 'mg-top'), box = el('div', 'mg-title'), row = el('div', 'mg-row'), who = el('div', 'sg-toggle');
         top.append(button('mg-icon mg-quit', T('quit'), () => leave()));
         who.setAttribute('role', 'group'); who.setAttribute('aria-label', T('hero'));
-        ['boy', 'girl'].forEach(id => { const b = button(hero === id ? 'is-on' : '', T(id), () => { hero = id; QuizUI.savePrefs(PREFS_KEY, { hero: id }); [...who.children].forEach(n => { n.classList.toggle('is-on', n === b); n.setAttribute('aria-pressed', n === b); }); }); b.setAttribute('aria-pressed', hero === id); who.append(b); });
+        ['boy', 'girl'].forEach(id => { const b = button(hero === id ? 'is-on' : '', T(id), () => { hero = id; save(); [...who.children].forEach(n => { n.classList.toggle('is-on', n === b); n.setAttribute('aria-pressed', n === b); }); }); b.setAttribute('aria-pressed', hero === id); who.append(b); });
         row.append(button('mg-btn', T('enter', { month: T('name_' + monthId(today)) }), () => arrive(today)));
         if (today !== 0) row.append(button('mg-btn is-quiet', T('to_nisan'), () => arrive(0)));
         box.append(hebrew('גַּלְגַּל הַשָּׁנָה', 'p'), el('h1', '', T('title')), el('p', '', T('subtitle')), who, row);
@@ -62,14 +72,14 @@ const YearWheel = (function () {
         return box => {
             const b = el('b', '', name); if (he) b.append(hebrew(he)); box.append(b, el('span', 'yw-text', text)); box.classList.add('is-card');
             if (small) { const s = el('small', 'yw-small', small); box.append(s); }
-            (acts || []).forEach(a => { if (a) { box.classList.add('is-act'); box.append(a); } });
+            const go2 = (acts || []).filter(Boolean); if (go2.length) { const row = el('div', 'yw-acts'); row.append(...go2); box.classList.add('is-act'); box.append(row); }
         };
     }
     function showMap() {
         const box = el('div', 'yw-map'), grid = el('div', 'yw-grid'), at = C.placeOf(me), spots = C.MONTHS.map((m, i) => i).concat(world.leap ? ['adar2'] : []);
-        spots.forEach(i => { const b = button('kg-chapter' + (i === at ? ' is-next' : ''), '', () => go(i)); b.append(hebrew(monthHe(i)), el('span', '', T('name_' + monthId(i))), el('small', '', T('feast_' + monthId(i)))); grid.append(b); });
+        spots.forEach(i => { const b = button('kg-chapter' + (i === at ? ' is-next' : '') + (finished(i) ? ' is-done' : ''), '', () => go(i)); b.append(hebrew(monthHe(i)), el('span', '', T('name_' + monthId(i))), el('small', '', T('feast_' + monthId(i)))); grid.append(b); });
         const tower = button('kg-chapter yw-tower', '', () => go('tower')); tower.append(el('span', '', T('tower')), el('small', '', T('tower_small'))); grid.append(tower);
-        const head = el('div', 'mg-top'); head.append(el('h2', 'yw-map-title', T('map_title')), button('mg-icon mg-quit', T('close'), play));
+        const head = el('div', 'mg-top'); head.append(el('h2', 'yw-map-title', T('map_title')), el('span', 'yw-total', T('map_done', { n: total() })), button('mg-icon mg-quit', T('close'), play));
         box.append(head, grid); stick = [0, 0]; mode = 'map'; layer(box);
     }
     const go = place => { sound('playCardSlideSound'); through(() => arrive(place)); };
@@ -89,11 +99,49 @@ const YearWheel = (function () {
     const door = (name, label) => (typeof window[name] === 'function' ? button('mg-btn', label, () => visit(name)) : null);
 
     // --- Ce que l'on a devant soi ---------------------------------------------------------------------------------------------------------------------------------------
-    function hint() { hintUntil = clock + 9; noteKey = ''; const n = C.nearest(search, me); if (n) say('hint', box => box.append(document.createTextNode(T('hint')))); }
-    function burn() { search.burnt = true; burnAt = clock; sound('playVictorySound'); buzz(20); noteKey = ''; count(); }
-    function count() { if (!ui.count) return; ui.count.hidden = !(here === 0 && !search.burnt); ui.count.textContent = T('count', { n: search.found.length, total: C.HAMETS.length }); ui.count.disabled = C.complete(search); }
+    // L'indice : une colonne de lumière sur ce qu'il reste à trouver, puis sur l'endroit du geste final.
+    function target() {
+        const id = questOf(here);
+        if (id) return quests[id].done ? null : Q.goal(id, quests[id], me, world.leap);
+        if (here !== 0 || search.burnt) return null;
+        const n = C.nearest(search, me), F = C.NISAN.fire; return n ? C.toWorld(0, n.hamets.u, n.hamets.v) : C.toWorld(0, F.u, F.v);
+    }
+    function hint() { if (!target()) return; hintUntil = clock + 9; told = null; noteKey = ''; say('hint', box => box.append(document.createTextNode(T('hint')))); }
+    function burn() { search.burnt = true; burnAt = clock; sound('playVictorySound'); buzz(20); noteKey = ''; count(); save(); }
+    function count() {
+        if (!ui.count) return; const id = questOf(here), n = id ? quests[id].got.length : search.found.length, of = id ? Q.QUESTS[id].items.length : C.HAMETS.length;
+        ui.count.hidden = finished(here) || !(id || here === 0); ui.count.textContent = T(id ? 'count_' + id : 'count', { n, total: of });
+    }
+    // Le geste final d'un mois.
+    const FINAL_SOUND = { Elul: 'playShofarSound', Adar: 'playTambourineSound', Heshvan: 'playThunderSound' };
+    function finish(id) {
+        quests[id].done = true; doneAt[id] = clock; hintUntil = -1; told = null; sound(FINAL_SOUND[id] || 'playVictorySound'); buzz(20); noteKey = ''; count(); save();
+        if (id === 'Adar') [0.25, 0.5, 0.75, 1].forEach(s => setTimeout(() => sound('playTambourineSound'), s * 1000));
+        if (S.AFTER[id] && !after[id]) jobs.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); });
+    }
+    function again(p) { const id = questOf(p); if (id) { quests[id] = Q.fresh(); delete doneAt[id]; if (after[id]) { engine.release(after[id].mesh); delete after[id]; } } else { search = C.search(); burnAt = -99; } noteKey = ''; told = null; count(); save(); }
     function omerText(n) { const p = C.omerParts(n), w = p.weeks ? T(p.weeks > 1 ? 'weeks' : 'week', { n: p.weeks }) : '', d = p.days ? T(p.days > 1 ? 'days' : 'day', { n: p.days }) : ''; return w && d ? T('and', { a: w, b: d }) : w || d; }
     let foundAt = -99, saidAt = 0, notedAt = 0;
+    // Une quête : on ramasse ou l'on lit ce que l'on touche, puis vient le geste final. Rend vrai si elle a quelque chose à dire.
+    function quest(p) {
+        const id = questOf(p), q = Q.QUESTS[id], s = quests[id], at = p === 'adar2' ? [-99, -99] : C.toLocal(rank(id), me.x, me.z), n = Q.touch(id, s, at), all = () => T(id === 'Adar' && world.leap ? 'all_Adar_leap' : 'all_' + id);
+        if (n && n.state === 'new') {
+            Q.take(s, n.item); hintUntil = -1; sound('playCorrectSound', 1 + s.got.length * 0.04); buzz(12); count(); save(); noteKey = '';
+            const full = Q.ready(id, s); told = { key: 'got' + id + n.item.id, until: clock + (q.told ? 7 : full ? 6 : 3), fill: q.told ? card(T('item_' + id + '_' + n.item.id), '', T('says_' + id + '_' + n.item.id), full ? all() : '') : box => box.append(document.createTextNode(full ? all() : T('found_' + id, { n: q.items.length - s.got.length }))) };
+        }
+        if (n && n.state === 'known' && q.told) { say('got' + id + n.item.id, card(T('item_' + id + '_' + n.item.id), '', T('says_' + id + '_' + n.item.id), Q.ready(id, s) && !s.done ? all() : '')); return true; }
+        if (n && n.state === 'wait') { say('wait' + id + s.got.length, box => box.append(document.createTextNode(T('order_' + id, { n: s.got.length + 1 })))); return true; }
+        if (told && clock < told.until) { say(told.key, told.fill); return true; }
+        told = null; if (clock < hintUntil - 5) return true;
+        const m = p === 'adar2' ? { open: 'openPourim' } : C.MONTHS[p];
+        if (Q.atEnd(id, me, world.leap)) { const go2 = Q.ready(id, s); say('end' + id + go2 + s.done, card(T('end_' + id), '', T((s.done ? 'done_' : go2 ? 'ready_' : 'wait_') + id), '', s.done ? [q.open ? door(q.open, T('to_end_' + id)) : m.open && door(m.open, T('open_' + monthId(p))), button('mg-btn is-quiet', T('again'), () => again(p))] : [go2 ? button('mg-btn', T('act_' + id), () => finish(id)) : button('mg-btn', T('give_hint'), hint)])); return true; }
+        if (p === 'adar2') return false;
+        const here2 = Q.placeAt(id, at);
+        if (here2) { say(id + here2[0], card(T('at_' + here2[0]), '', T('text_' + here2[0]), '', [here2[4] && door(here2[4], T('to_' + here2[0]))])); return true; }
+        // La couronne d'Adar, quand la fête est au balcon.
+        if (id === 'Adar' && world.leap && Math.hypot(at[0] - q.end[0], at[1] - q.end[1]) < q.end[2]) { say('leap', card(T('end_Adar'), '', T('leap_Adar'))); return true; }
+        return false;
+    }
     function notice() {
         const p = C.placeOf(me);
         if (p !== here) {
@@ -103,20 +151,21 @@ const YearWheel = (function () {
         }
         if (here === 0 && mode === 'play') {
             const h = C.pick(search, me);
-            if (h) { foundAt = clock; hintUntil = -1; sound('playCorrectSound', 1 + search.found.length * 0.04); buzz(12); count(); noteKey = ''; say('found' + h.id, box => box.append(document.createTextNode(C.complete(search) ? T('all_found') : T('found', { n: C.HAMETS.length - search.found.length })))); }
+            if (h) { foundAt = clock; hintUntil = -1; sound('playCorrectSound', 1 + search.found.length * 0.04); buzz(12); count(); save(); noteKey = ''; say('found' + h.id, box => box.append(document.createTextNode(C.complete(search) ? T('all_found') : T('found', { n: C.HAMETS.length - search.found.length })))); }
         }
         if (clock - foundAt < (C.complete(search) ? 6 : 3) || clock < hintUntil - 5) return;
         const day = C.omerAt(me);
-        if (day === 50) return say('chavouot', card(T('shavuot'), 'שבועות', T('text_shavuot')));
+        if (day === 50) return say('chavouot', card(T('shavuot'), 'שבועות', T(total() === 12 ? 'year_done' : 'text_shavuot')));
         if (day) return say('omer' + day, card(T('omer', { n: day }), 'ספירת העומר', omerText(day)));
-        if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < 128 ? say('tower', card(T('tower'), '', T('text_tower'))) : say('', null);
+        if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < 128 ? say('tower', card(T('tower'), '', T(total() === 12 ? 'year_done' : 'text_tower'))) : say('', null);
+        if (questOf(p) && quest(p)) return;
         const at = C.lookAt(me);
-        if (at === 'fire') { const ready = C.complete(search) && !search.burnt; return say('fire' + ready + search.burnt, card(T('at_fire'), '', T(search.burnt ? 'text_burnt' : ready ? 'text_ready' : 'text_fire'), '', [ready && button('mg-btn', T('burn'), burn), search.burnt && button('mg-btn', T('to_path'), toPath)])); }
+        if (at === 'fire') { const ready = C.complete(search) && !search.burnt; return say('fire' + ready + search.burnt, card(T('at_fire'), '', T(search.burnt ? 'text_burnt' : ready ? 'text_ready' : 'text_fire'), '', [ready && button('mg-btn', T('burn'), burn), search.burnt && button('mg-btn', T('to_path'), toPath), search.burnt && button('mg-btn is-quiet', T('again'), () => again(0))])); }
         if (at) return say(at, card(T('at_' + at), at === 'sea' || at === 'door' ? 'ים סוף' : at === 'basket' ? 'מצה' : '', T('text_' + at), '', [at === 'door' && door('openSeaGame', T('enter_sea')), at === 'basket' && button('mg-btn', T('to_path'), toPath), at === 'plate' && door('openPessah', T('to_pessah')), at === 'house' && !C.complete(search) && button('mg-btn', T('give_hint'), hint)]));
-        // La phrase du mois : à l'arrivée ; dans une esquisse, elle reste là avec sa porte.
+        // La phrase du mois : à l'arrivée seulement.
         const m = p === 'adar2' ? { open: 'openPourim' } : C.MONTHS[p];
-        if (p === 0 && clock - saidAt > 9) return say('', null);
-        say('month' + p, card(T('name_' + monthId(p)), monthHe(p), T('month_' + monthId(p)), m.done ? '' : T('sketch'), [m.open && door(m.open, T('open_' + monthId(p)))]));
+        if (clock - saidAt > 10) return say('', null);
+        say('month' + p + finished(p), card(T('name_' + monthId(p)), monthHe(p), T(questOf(p) && finished(p) ? 'done_' + questOf(p) : p === 0 && finished(0) ? 'text_burnt' : 'month_' + monthId(p)), '', [m.open && door(m.open, T('open_' + monthId(p)))]));
     }
 
     // --- Le personnage et la caméra ---------------------------------------------------------------------------------------------------------------------------------------
@@ -129,6 +178,7 @@ const YearWheel = (function () {
         const pace = me.moved / dt / C.RUN; stride += me.moved * mix(1.75, 1.12, smooth(0.4, 1, pace));
         gait += ((me.landed ? Math.min(0.68, pace * 1.05) : 0.35) - gait) * near(10, dt);
         if (Math.abs(turnTo(C.axisOf(0), C.angleAt(me.x, me.z))) < 0.4) CROSSING.forEach((q, k) => { const p = crossing(q); world.nudge(me, p[0], p[1], 1.5); });
+        folk().forEach(q => { if (Math.abs(q[1] - me.x) < 2 && Math.abs(q[2] - me.z) < 2) world.nudge(me, q[1], q[2], 1.4); });
         // La caméra revient doucement derrière le personnage, sauf si l'on vient de la tourner.
         if (me.moved && clock - dragged > 1.1) cam.yaw += Math.sin(turnTo(cam.yaw, me.yaw)) * near(1.25, dt);
     }
@@ -151,15 +201,25 @@ const YearWheel = (function () {
     }
 
     // --- Une image ------------------------------------------------------------------------------------------------------------------------------------------------------------
-    // Nissan : ses objets se fabriquent un par un, à l'approche, et sont rendus quand on est loin.
+    // Le détail d'un mois se fabrique morceau par morceau à l'approche, et se rend quand on est loin.
+    const rank = id => C.MONTHS.findIndex(m => m.id === id), PIECES = [];
+    Object.keys(S.NISAN).forEach(id => { if (!/^water/.test(id)) PIECES.push([id, 0, () => S.NISAN[id]()]); });   // la mer se voit de partout : elle reste
+    Object.keys(S.NEAR).forEach(id => PIECES.push([id, rank(id), () => S.near(id)]));
     function stream() {
-        const a = Math.abs(turnTo(C.axisOf(0), C.angleAt(me.x, me.z))), r = Math.hypot(me.x, me.z), close2 = mode === 'title' || r < C.TOWER.r1 + 2 || a < (r < C.R.plaza ? 1.5 : 1), far = mode !== 'title' && r > C.TOWER.r1 + 2 && a > 1.6;
-        Object.keys(S.NISAN).forEach(id => {
-            if (/^water/.test(id)) return;   // la mer se voit de partout : elle reste
-            if (close2 && !detail[id]) { detail[id] = { wait: true }; jobs.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0), id); }); }
+        const at = C.angleAt(me.x, me.z), r = Math.hypot(me.x, me.z), tower = r < C.TOWER.r1 + 2;
+        PIECES.forEach(p => {
+            const id = p[0], a = Math.abs(turnTo(C.axisOf(p[1]), at)), close2 = mode === 'title' || tower ? p[1] === 0 : a < 0.62 || (r < C.R.plaza && a < 0.75), far = mode !== 'title' && (tower ? p[1] !== 0 : a > 1.1);
+            if (close2 && !detail[id]) { detail[id] = { wait: true }; jobs.push(() => { if (detail[id]) detail[id] = make(p[2](), C.axisOf(p[1]), id); }); }
             else if (far && detail[id] && detail[id].mesh) { engine.release(detail[id].mesh); delete detail[id]; }
         });
         if (jobs.length && frames % 2 === 0) jobs.shift()();
+    }
+    // Les gens des mois que l'on voit de près : [forme, x, z, cap, pas, élan, taille].
+    let seenFolk = [], folkFrame = -1;
+    function folk() {
+        if (folkFrame === frames) return seenFolk; folkFrame = frames; seenFolk = [];
+        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'line' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4]]); }); });
+        return seenFolk;
     }
     // Envoie une forme : `turn`, le cap de son mois. On garde la boule qui la contient, pour savoir si elle est dans l'image.
     function make(m, turn, solid) {
@@ -179,7 +239,7 @@ const YearWheel = (function () {
         const shadows = over ? frames < 4 || frames % 6 === 0 : key !== snap || frames % 2 === 0; snap = key;
         const seen = Gl3d.frustum(c, canvas.clientWidth / Math.max(1, canvas.clientHeight)), parts = []; drawn.parts = drawn.faces = 0;
         const add = (f, at, r, place, pace, tris) => { const shade = shadows && Math.hypot(at[0] - center[0], at[2] - center[2]) < r + size, inside = seen(at, r); if (!inside && !shade) return; parts.push({ mesh: f, place, gait: pace, noShadow: !shade, hidden: !inside }); drawn.parts++; drawn.faces += tris || 0; };
-        fixed.concat(Object.values(detail)).forEach(p => { if (p.mesh) add(p.mesh, p.center, p.r, p.place, undefined, p.faces); });
+        fixed.concat(Object.values(detail), Object.values(after)).forEach(p => { if (p.mesh) add(p.mesh, p.center, p.r, p.place, undefined, p.faces); });
         const living = (id, x, y, z, yaw, step, g, s) => { if (forms[id] && s > 0.05) add(forms[id].mesh, [x, y + 1.8, z], 3, [x, y, z, yaw], [step, g, s, 0], forms[id].faces); };
         const close2 = Math.abs(turnTo(C.axisOf(0), C.angleAt(me.x, me.z))) < 1 || over;
         if (detail.houses && detail.houses.mesh) {
@@ -188,16 +248,44 @@ const YearWheel = (function () {
             if (close2) CROSSING.forEach((q, k) => { const w = crossing(q), u = w[2], s = (q[3] || 1) * smooth(311.9, 312.9, u) * smooth(410, 408.5, u); living(q[0], w[0], C.ground(w[0], w[1]), w[1], C.axisOf(0), u * 1.65 + k, 0.46, s); });
             C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0 || over) return; const w = C.toWorld(0, h.u, h.v); add(forms.hamets.mesh, [w[0], C.ground(w[0], w[1]) + 0.5, w[1]], 2, [w[0], C.ground(w[0], w[1]) + 0.05, w[1], h.id * 2], [0, 0, 1.15, 0], forms.hamets.faces); });
         }
+        folk().forEach(q => living(q[0], q[1], C.ground(q[1], q[2]), q[2], q[3], q[4], q[5], q[6]));
+        const fx = effects(add, over);
         if (!over) living(hero, me.x, me.y, me.z, me.yaw, stride, gait, 0.86);
         // Une lueur sur les morceaux tout proches ; avec un indice, une colonne de lumière sur le plus proche.
-        const marks = [], hinted = clock < hintUntil && C.nearest(search, me);
-        if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z), y = C.ground(w[0], w[1]); if (hinted && hinted.hamets.id === h.id) for (let k = 0; k < 7; k++) marks.push([w[0], y + 1 + k * 5, w[1], 2.6]); else if (d < 24) marks.push([w[0], y + 0.6, w[1], 0.75]); });
-        const F = C.NISAN.fire, fp = C.toWorld(0, F.u, F.v), heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
+        const marks = fx.marks, goal = mode === 'play' && clock < hintUntil && target();
+        if (goal) { const y = C.ground(goal[0], goal[1]); for (let k = 0; k < 7; k++) marks.push([goal[0], y + 1 + k * 5, goal[1], 2.6]); }
+        if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
+        const F = C.NISAN.fire, fp = fx.light || C.toWorld(0, F.u, F.v), heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, rain: fx.rain, clouds: fx.clouds, party: fx.party }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
             uniforms: { uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: [fp[0], 6, fp[1]], uFireC: V.mul([5, 2.2, 0.7], flick * (0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2 },
             post: { cut: 1.2, uniforms: { uExposure: L.exp * (over ? 1.25 : 1) * (1 - dark), uBloom: 0.12, uFlash: 0 } }
         });
+    }
+    // Ce qui bouge dans les quêtes : les objets à trouver, les flammes, le grand feu, la pluie, la fête. `light` : la lumière qui éclaire les alentours.
+    function effects(add, over) {
+        const out = { marks: [], fires: [], clouds: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
+        C.MONTHS.forEach((m, i) => { if (over && finished(i)) { const p = C.toWorld(i, 443, 0); for (let k = 0; k < 4; k++) out.marks.push([p[0], 12 + k * 9, p[1], 9 - k]); } });
+        Object.keys(Q.QUESTS).forEach(id => {
+            const q = Q.QUESTS[id], s = quests[id], i = rank(id), a = Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z))), since = s.done ? clock - doneAt[id] : -1; if (a > 0.9 && !over) return;
+            if (id === 'Heshvan') [[-40, 384, 17], [34, 372, 20], [4, 244, 14], [-6, 404, 15]].forEach((n, k) => { const w = C.toWorld(i, n[1], n[0] + 6 * Math.sin(clock * 0.05 + k)); out.clouds.push([w[0], 44 + k * 2, w[1], n[2]]); });
+            if (!over) q.items.forEach(t => {
+                const w = C.toWorld(i, t.u, t.v), y = C.ground(w[0], w[1]), got = s.got.indexOf(t.id) >= 0, d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d > 170) return;
+                if (q.kind === 'gather') { if (!got) { put(q.form === 'fruit' || !q.form ? t.id : q.form, w, y + 0.15 + 0.12 * Math.sin(clock * 2 + t.u), clock * 0.7 + t.u, 1.15); if (d < 26) out.marks.push([w[0], y + 0.6, w[1], 0.8]); } }
+                else if (q.form === 'sprout') { if (got) put('sprout', w, y, t.v, since >= 0 ? 1.6 : 1); else if (d < 60) out.marks.push([w[0], y + 0.3, w[1], 0.8]); }
+                else if (got) { const h = y + S.FLAME_AT[id]; put('flame', w, h, 0, 1 + 0.08 * Math.sin(clock * 9 + t.v)); out.marks.push([w[0], h + 0.4, w[1], 0.8]); }
+                else if (d < 30) out.marks.push([w[0], y + S.FLAME_AT[id], w[1], 0.55]);
+            });
+            if (since < 0) return;
+            const e = C.toWorld(i, q.end[0], q.end[1]), grow = smooth(0, 3, since);
+            if (id === 'Iyar') { out.fires.push([e[0], 5, e[1], 3.4 * grow]); out.light = [e[0], 9, e[1]]; }
+            if (id === 'Tamuz' || id === 'Av' || id === 'Tevet') { out.fires.push([e[0], 6.4, e[1], 0.8 * grow]); if (!over) out.light = [e[0], 9, e[1]]; }
+            // Kislev : la nouvelle lumière d'abord, à gauche, puis vers la droite.
+            if (id === 'Kislev') [-32, -24, -16, -8, 8, 16, 24, 32].forEach((v, k) => { const on = smooth(k * 0.8, k * 0.8 + 0.4, since); if (on <= 0.05) return; const w = C.toWorld(i, 368, v); put('flame', w, 36.1, 0, 1.75 * on * (1 + 0.06 * Math.sin(clock * 9 + k * 2))); out.marks.push([w[0], 37.6, w[1], 3 * on]); });
+            if (id === 'Heshvan' && here === i && !over) { out.rain = { x: me.x, z: me.z, much: grow }; for (let k = 0; k < 7; k++) out.clouds.push([me.x + Math.sin(k * 0.9) * 62, 40 + (k % 3) * 4, me.z + Math.cos(k * 0.9) * 62, 21 * grow]); }
+            if (id === 'Adar') { const z = Q.endOf(id, world.leap); if (since < 25 || !over) out.party = { x: z.x, z: z.z, much: since < 25 ? 1 : 0.35 }; }
+        });
+        return out;
     }
     const crossing = q => { const u = 312 + (clock * 5.2 + q[2]) % 98; return C.toWorld(0, u, q[1]).concat(u); };
     const CROSSING = [['manA', -2.6, 0], ['womanA', 2.4, 4], ['kid', 0.2, 9, 0.7], ['manB', 3.6, 17], ['womanB', -3.4, 24], ['manC', 1, 33], ['kid', -1.6, 38, 0.68], ['womanA', 3, 47], ['manA', -3, 55], ['manB', 0.6, 64], ['womanB', 3.4, 72], ['kid', 2, 80, 0.72], ['manC', -2.4, 89]];
@@ -230,7 +318,7 @@ const YearWheel = (function () {
     let leave = () => {};
     function open(node, onLeave) {
         close();
-        root = node; onLeft = onLeave; leave = () => { back = null; search = C.search(); burnAt = -99; close(); onLeave(); };
+        root = node; onLeft = onLeave; leave = () => { back = null; burnAt = -99; close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas'); canvas.setAttribute('aria-hidden', 'true');
         ui = { layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')) };
         root.replaceChildren(canvas, ui.layer, ui.veil);
@@ -241,7 +329,7 @@ const YearWheel = (function () {
         if (!root) return;
         pause(); mode = 'title'; jobs = []; Object.keys(keys).forEach(k => { keys[k] = false; });
         const gl = engine && canvas.getContext('webgl2'), lose = gl && gl.getExtension('WEBGL_lose_context');
-        engine = canvas = null; fixed = []; detail = {}; forms = {};
+        engine = canvas = null; fixed = []; detail = {}; after = {}; forms = {};
         if (lose) lose.loseContext();
         root.replaceChildren(); root = null;
     }
@@ -270,12 +358,14 @@ const YearWheel = (function () {
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { forms[id] = make(S.PEOPLE[id]()); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
-        work.push( () => { forms.hamets = make(S.hamets()); });
+        work.push(() => { forms.hamets = make(S.hamets()); });
+        Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
+        restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
         const next = () => {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
-            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; if (burnAt > 0) burnAt = -99;
+            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; });
             cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false }; me = C.entry(today); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
@@ -285,7 +375,7 @@ const YearWheel = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller quelque part, regarder l'état.
-    return { open, close, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, info: () => ({ mode, me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
+    return { open, close, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, reset: () => { C.MONTHS.forEach((m, i) => again(i)); }, all2: id => { quests[id].got = Q.QUESTS[id].items.map(i => i.id); count(); }, finish, info: () => ({ mode, quests, after: Object.keys(after), me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
 })();
 
 // Le prototype n'est pas dans l'onglet « Jouer » : on y entre par l'adresse index.html#roue (js/app/home.js).

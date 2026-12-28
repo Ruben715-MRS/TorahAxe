@@ -2,8 +2,8 @@
 // === TORAHAXE — « LA ROUE DE L'ANNÉE » : LE DÉCOR EN 3D (la roue, Nissan, la tour) ===
 // =========================================================================
 // PROTOTYPE. Même repère que js/yearWheelCore.js. Une grande maquette de bois et de laiton, posée au-dessus des nuages : tout est calculé, rien à télécharger.
-// Chaque mois est dessiné comme s'il était au nord (x = v, z = -u), puis tourné à sa place : `month(i)` donne ses volumes simples. Nissan, lui, est fini : `NISAN`
-// donne ses morceaux, que l'écran ne fabrique que lorsqu'on s'en approche, et rend quand on s'en éloigne.
+// Chaque mois est dessiné comme s'il était au nord (x = v, z = -u), puis tourné à sa place : `month(i)` donne son sol et ses grands objets. Le détail est à part, `NISAN` pour
+// Nissan et js/yearWheelMonths.js pour les autres : des morceaux que l'écran ne fabrique que lorsqu'on s'en approche, et rend quand on s'en éloigne.
 // Les personnes, les palmiers et la lumière viennent de « La montée à Jérusalem », de « La mer s'ouvre » et du « Don de la Torah ».
 (function (root) {
     'use strict';
@@ -123,7 +123,8 @@ void main(){
 
     // --- Les noms gravés ----------------------------------------------------------------------------------------------------------------------------------------------
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
-    const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף']);
+    const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר']);
     const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160 };
     // Une plaque de largeur w, face vers +z ; ses clous et son cadre.
     function plate(m, name, w) {
@@ -232,16 +233,15 @@ void main(){
         [-1, 1].forEach(s => m.style(COL.brick, MAT.stone).box(s * w / 2 - 5, -2, -d / 2 - 1.5, s * w / 2 + 5, h + 6, d / 2 + 1.5, 0.2)); return m;
     }
 
-    // --- Les onze mois en volumes simples ----------------------------------------------------------------------------------------------------------------------------------------------
-    // Un socle de bois sous l'objet principal : on comprend que c'est encore une maquette.
+    // --- Les onze mois : leurs grands objets, vus de toute la roue. Ce que l'on regarde de près est dans js/yearWheelMonths.js ----------------------------------------------------------------------------------------------------------------------------------------------
+    // Un socle de bois sous l'objet principal, comme sur une maquette.
     const stand = (m, r, y) => m.style(COL.wood, MAT.wood).lathe(0, 0, [[0, 0], [r, 0], [r, y * 0.6], [r * 0.93, y], [0, y]], 28).style(COL.brass, MAT.gold).lathe(0, 0, [[r + 0.05, y * 0.3], [r + 0.3, y * 0.42], [r + 0.05, y * 0.54]], 28);
     const DRAW = {
         1(m) {   // Iyar : les gerbes de l'Omer, et le feu de Lag BaOmer
             for (let k = 0; k < 33; k++) { const row = k % 3, u = 348 + row * 20, v = -58 + Math.floor(k / 3) * 11.6 + (row % 2) * 5; sheaf(m, v, C.monthGround(1, u, v), -u, 1.7, k); }
             put(m, s => { for (let k = 0; k < 9; k++) { const a = k * 0.7; s.style(COL.dark, MAT.wood).rod([cos(a) * 6, 0, sin(a) * 6], [cos(a) * -1, 9, sin(a) * -1], 0.7, 7); } }, [0, 0, -240]);
-            put(m, s => { s.style(COL.pale, MAT.stone).box(-4.5, -1, -3, 4.5, 11, 3, 0.2); }, [-24, 0, -324]);
         },
-        2(m) { put(m, s => { stand(s, 9, 1.6); put(s, q => tablets(q, 2), [0, 1.6, 0]); }, [0, 0, -240]); },   // Sivan : le Sinaï est dans le relief, les tables devant
+        2(m) { put(m, s => { stand(s, 9, 1.6); put(s, q => tablets(q, 2), [0, 1.6, 0]); }, [0, 0, -240], { yaw: PI }); },   // Sivan : le Sinaï est dans le relief, les tables devant
         3(m) { put(m, s => cityWall(s, 128, 26, 7, [0.4, 0.6], 4), [0, 0, -372]); for (let k = 0; k < 16; k++) { const v = (noise(k, 7) - 0.5) * 34, u = 352 + noise(k, 3) * 14; m.style(COL.brick, MAT.stone).box(v - 2, -1, -u - 1.6, v + 2, 0.7 + 1.6 * noise(k, 1), -u + 1.6, 0.3, k); } },   // Tamouz : la brèche
         4(m) {   // Av : l'esplanade et les colonnes abattues
             m.style(COL.brick, MAT.stone).box(-30, -2, -389, 30, 3.4, -355, 0.3).box(-25, 3.4, -385, 25, 7, -359, 0.3);
@@ -253,9 +253,9 @@ void main(){
             put(m, s => { stand(s, 9, 3); s.style(COL.brass, MAT.gold).lathe(0, 0, [[2.2, 3], [0.9, 5], [0.8, 26], [1.6, 27], [0, 29]], 14).tube([[-13, 24.4, 0], [0, 26, 0], [13, 24.4, 0]], 0.6, 8); [-1, 1].forEach(c => { [0, 2.1, 4.2].forEach(a => s.rod([c * 13, 24.4, 0], [c * 13 + cos(a) * 4.6, 12, sin(a) * 4.6], 0.12, 4)); s.lathe(c * 13, 0, [[0, 10.4], [3.4, 10.9], [5, 12.2], [4.8, 12.3], [3, 11.3], [0, 10.8]], 20); }); }, [40, 0, -372]);
             put(m, s => { stand(s, 13, 4); put(s, q => crown(q, 1.9), [0, 4, 0]); }, [0, 0, -236]);
         },
-        7(m) { for (let k = 0; k < 9; k++) m.style(lin('#6b4a2e'), MAT.plaster).tube([0, 1, 2, 3, 4, 5, 6].map(q => [-70 + q * 23, 0.2, -(334 + k * 9)]), 1.3, 6); [[-34, 382, 11], [30, 366, 13], [2, 236, 9]].forEach((q, n) => { for (let k = 0; k < 7; k++) { const a = k * 0.9; m.style(lin('#b9bfca'), MAT.plaster).ball(q[0] + cos(a) * q[2] * 0.9, 42 + sin(k * 2) * 2, -q[1] + sin(a) * q[2] * 0.55, q[2] * (0.62 + 0.2 * noise(k, n)), 12, 0.75); } m.style([0.35, 0.55, 0.8], MAT.gem); for (let k = 0; k < 16; k++) { const x = q[0] + (noise(k, n + 2) - 0.5) * q[2] * 2.2, z = -q[1] + (noise(k, n + 6) - 0.5) * q[2] * 1.4, y = 8 + noise(k, n + 9) * 24; m.rod([x, y, z], [x + 0.3, y + 3, z], 0.16, 4); } }); },   // 'Hechvan : les pluies et les labours
+        7(m) { for (let k = 0; k < 9; k++) m.style(lin('#6b4a2e'), MAT.plaster).tube([0, 1, 2, 3, 4, 5, 6].map(q => [-70 + q * 23, 0.2, -(334 + k * 9)]), 0.8, 6); },   // 'Hechvan : les pluies et les labours
         8(m) {   // Kislev : une 'hanoukia, les huit lumières sur une même ligne et le chamach plus haut
-            put(m, s => { s.style(COL.wood, MAT.wood).box(-39, 0, -6, 39, 3.6, 6, 0.4).style(COL.brass, MAT.gold).lathe(0, 0, [[7, 3.6], [6, 5], [1.7, 7], [1.5, 34], [2.6, 35], [0, 35.2]], 18); [1, 2, 3, 4].forEach(k => { const r = k * 8, pts = []; for (let q = 0; q <= 20; q++) { const a = PI * q / 20; pts.push([-cos(a) * r, 28 - sin(a) * r * 0.62, 0]); } s.tube(pts, 0.9, 9); [-1, 1].forEach(c => { s.lathe(c * r, 0, [[0.9, 27.6], [2.1, 29], [2.1, 29.6], [0, 29.7]], 12); }); }); [1, 2, 3, 4].forEach(k => [-1, 1].forEach(c => candle(s, c * k * 8, 29.6, 0, 1.7, true))); candle(s, 0, 35, 0, 1.9, true); }, [0, 0, -368]);
+            put(m, s => { s.style(COL.wood, MAT.wood).box(-39, 0, -6, 39, 3.6, 6, 0.4).style(COL.brass, MAT.gold).lathe(0, 0, [[7, 3.6], [6, 5], [1.7, 7], [1.5, 34], [2.6, 35], [0, 35.2]], 18); [1, 2, 3, 4].forEach(k => { const r = k * 8, pts = []; for (let q = 0; q <= 20; q++) { const a = PI * q / 20; pts.push([-cos(a) * r, 28 - sin(a) * r * 0.62, 0]); } s.tube(pts, 0.9, 9); [-1, 1].forEach(c => { s.lathe(c * r, 0, [[0.9, 27.6], [2.1, 29], [2.1, 29.6], [0, 29.7]], 12); }); }); [1, 2, 3, 4].forEach(k => [-1, 1].forEach(c => candle(s, c * k * 8, 29.6, 0, 1.7))); candle(s, 0, 35, 0, 1.9, true); }, [0, 0, -368]);
         },
         9(m) { put(m, s => cityWall(s, 120, 22, 8, null, 9), [0, 0, -372]); for (let k = 0; k < 9; k++) { const v = -56 + k * 14; m.style(lin('#6e5b48'), MAT.cloth).lathe(v, -(336 + 5 * sin(k * 2)), [[4.4, 0], [0.4, 7], [0, 7.4]], 8); } },   // Tévet : Jérusalem assiégée, les tentes devant
         10(m) { put(m, s => { s.style(S.COL.bark, MAT.wood).tube([[0, -1, 0], [1.5, 10, 0], [-1, 20, 1], [0, 28, 0]], t => 4 - 2.2 * t, 10); for (let k = 0; k < 9; k++) { const a = k * 2.399, r = 11 + (k % 3) * 4, y = 27 + (k % 4) * 4; s.style(S.COL.bark, MAT.wood).tube([[0, 18, 0], [cos(a) * r * 0.5, y - 5, sin(a) * r * 0.5], [cos(a) * r, y, sin(a) * r]], t => 1.5 - t, 7); s.style(lin(k % 3 ? '#f1cdd6' : '#fbeef0'), MAT.leaf).ball(cos(a) * r, y + 2, sin(a) * r, 7 + (k % 2) * 2, 14, 0.8); } }, [0, 0, -366]); },   // Chevat : l'amandier en fleur
@@ -448,9 +448,22 @@ void main(){
             { const p = w(N.fire.u, N.fire.v), b = 0.55 + s.burn; for (let k = 0; k < 5; k++) out.push([p[0] + cos(k * 2.4) * 0.8, 4.2 + 0.7 * b, p[1] + sin(k * 2.4) * 0.8, 1.5 * b + 0.25 * k % 1, 3, 2.4, 1.8, 0.95, 1, k * 0.21 + 0.05]); for (let k = 0; k < 12; k++) { const a = (t * 0.09 + k / 12) % 1; out.push([p[0] + a * 4, 5.5 + a * 26, p[1] + sin(a * 6 + k) * 0.8, 1 + a * 3.4, 0.55, 0.52, 0.5, (0.16 + 0.2 * s.burn) * (1 - a) * min(1, a * 8), 0, k * 0.19]); } }
             { const p = w(N.court.u + 4.6 - 9.2, -10.6); out.push([p[0], 5.2, p[1], 1.6, 1.2, 0.5, 0.15, 0.5, 3, 0]); }
         }
+        // Un feu : ses flammes, puis sa fumée. `fires` : [[x, y, z, taille], …].
+        (s.fires || []).forEach((p, n) => {
+            const z = p[3]; if (z < 0.05) return;
+            for (let k = 0; k < 9; k++) out.push([p[0] + cos(k * 2.4) * z * 0.75, p[1] + (0.4 + (k % 3) * 0.55) * z, p[2] + sin(k * 2.4) * z * 0.75, z * (1.35 - (k % 3) * 0.25), 3, 2.4, 1.8, 0.95, 1, k * 0.21 + 0.05 + n * 0.3]);
+            out.push([p[0], p[1] + z, p[2], z * 3.4, 1.4, 0.7, 0.2, 0.45 + 0.05 * sin(t * 7), 3, 0]);
+            if (z > 1.5) for (let k = 0; k < 14; k++) { const a = (t * 0.08 + k / 14) % 1; out.push([p[0] + a * 5, p[1] + (1.5 + a * 9) * z, p[2] + sin(a * 6 + k), z * (0.5 + a * 1.4), 0.55, 0.52, 0.5, 0.2 * (1 - a) * min(1, a * 8), 0, k * 0.19]); }
+        });
+        // Les nuages de 'Hechvan : [[x, y, z, taille], …].
+        (s.clouds || []).forEach((p, n) => { for (let k = 0; k < 11; k++) { const a = k * 2.399, r = Math.sqrt(k / 11) * p[3]; out.push([p[0] + cos(a) * r * 1.3, p[1] + sin(k * 2) * p[3] * 0.12, p[2] + sin(a) * r * 0.8, p[3] * (0.75 - 0.3 * k / 11), 0.86, 0.9, 0.97, 0.8, 2, k * 0.13 + n * 0.3]); } });
+        // La pluie, tout autour du personnage.
+        if (s.rain) for (let k = 0; k < 150 * s.rain.much; k++) { const a = k * 2.399, r = 2.5 + Math.sqrt(k / 150) * 30, q = (t * 1.5 + k * 0.618) % 1; for (let j = 0; j < 3; j++) out.push([s.rain.x + cos(a) * r, 26 * (1 - q) + j * 0.24, s.rain.z + sin(a) * r, 0.2, 0.8, 0.92, 1.1, 0.75, 3, 0]); }
+        // Pourim : des confettis.
+        if (s.party) for (let k = 0; k < 130 * s.party.much; k++) { const a = k * 2.399 + sin(t + k) * 0.05, r = 2 + Math.sqrt(k / 130) * 17, q = (t * 0.16 + k * 0.618) % 1, c = [[1.9, 0.3, 0.3], [1.9, 1.3, 0.2], [0.3, 1, 1.9], [1.3, 0.4, 1.7], [0.4, 1.6, 0.5]][k % 5]; out.push([s.party.x + cos(a) * r + sin(t * 2 + k), 21 * (1 - q), s.party.z + sin(a) * r, 0.34, c[0], c[1], c[2], 0.95, 3, 0]); }
         (s.marks || []).forEach(p => { for (let k = 0; k < 5; k++) out.push([p[0], p[1] + k * 0.6, p[2], (1 - k * 0.12) * p[3], 1.5, 0.98, 0.28, 0.34 + 0.1 * sin(t * 4 - k), 3, 0]); });
         return out;
     }
 
-    root.YearWheelScene = { shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, TOWER: { base: towerBase, signs: towerSigns, omer, top: towerTop }, PEOPLE, palm, hamets, light, puffs };
+    root.YearWheelScene = { KIT: { put, plate, stand, scroll, shofar, goblet, candle, flame, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, TOWER: { base: towerBase, signs: towerSigns, omer, top: towerTop }, PEOPLE, palm, hamets, light, puffs };
 }(self));

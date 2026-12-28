@@ -20,7 +20,7 @@
     const R = { plaza: 170, path: 300, edge: 424, rim: 430, out: 456 };
     // Les identifiants sont ceux de js/hebrewCalendarCore.js. `open` : l'écran ou le jeu de l'application qui prolonge le mois.
     const MONTHS = [
-        { id: 'Nisan', he: 'ניסן', done: true },
+        { id: 'Nisan', he: 'ניסן' },
         { id: 'Iyar', he: 'אייר', open: 'openLagBaomer' },
         { id: 'Sivan', he: 'סיון', open: 'openSinaiGame' },
         { id: 'Tamuz', he: 'תמוז', open: 'openTroisSemaines' },
@@ -107,7 +107,7 @@
     function monthGround(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
         const free = smooth(9, 30, Math.abs(u - R.path)) * smooth(0, 14, u - R.plaza) * smooth(0, 14, R.edge - u) * smooth(0, 22, half - Math.abs(v));
-        let h = free * noise(u / 21 + i * 7, v / 21 + i * 3) * (i === 0 ? 0.7 : 2.4);
+        let h = free * noise(u / 21 + i * 7, v / 21 + i * 3) * (i === 0 ? 0.7 : 1);
         // Le mont Sinaï : assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
         if (i === 2) { const d = Math.hypot(u - 374, v), k = Math.max(0, 1 - d / 46); if (k > 0) h += Math.min(1, k * 6) * 5 + 62 * Math.pow(k, 0.92) * (0.72 + 0.5 * noise(u / 9, v / 9)); }
         return h;
