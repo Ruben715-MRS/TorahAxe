@@ -32013,6 +32013,7 @@ window.TORAHAXE_UI.glossary = {
 "kislev":["Kislev",["kisleiv"],"The third month: that of Chanukah, which begins on 25 Kislev."],
 "tevet":["Tevet",["teveth"],"The tenth month: Chanukah ends in it, and the fast of 10 Tevet falls in it."],
 "chevat":["Shevat",["shvat"],"The eleventh month: Tu BiShvat, the New Year of the trees, falls on the 15th."],
+"chovavim":["Shovavim",["shovevim","shovavim tat","chovavim"],"The weeks when the Torah portions from Shemot to Mishpatim are read (in winter), considered favourable for teshuvah, especially for sins against purity. The name is made of the initials of the six portions and recalls Jeremiah 3:14: “Return, wayward children”. Some fast or add selichot; in thirteen-month years, Terumah and Tetzaveh are often included (“Shovavim Tat”)."],
 "iyar":["Iyar",["iyyar"],"The second month counting from Nisan, between Pesach and Shavuot: Lag BaOmer, Yom HaAtzmaut and Yom Yerushalayim fall in it."],
 "sivan":["Sivan",["siwan"],"The third month counting from Nisan: Shavuot falls in it, on the 6th (the 6th and 7th in the diaspora)."],
 "tamouz":["Tammuz",["tamuz"],"The fourth month counting from Nisan: the fast of 17 Tammuz, which opens the Three Weeks, falls in it."],

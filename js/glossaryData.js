@@ -49,6 +49,7 @@
 "kislev|כסלו|Kislev|kislev|Le troisième mois : celui de Hanouka, qui commence le 25 Kislev.|hanouka,tevet|hebrewCalendar",
 "tevet|טבת|Tévet|tevet,teveth|Le dixième mois : Hanouka s'y termine, et le jeûne du 10 Tévet y tombe.|kislev,asara-betevet|hebrewCalendar",
 "chevat|שבט|Chevat|shevat,shvat|Le onzième mois : Tou Bichevat, le Nouvel An des arbres, y tombe le 15.|tou-bichevat,adar|hebrewCalendar",
+"chovavim|שובבים|Chovavim|shovavim,shovevim,chovevim,shovavim tat,chovavim tat|Les semaines de lecture de Chemot à Michpatim (en hiver), jugées propices à la techouva, surtout pour les fautes contre la pureté. Le nom réunit les initiales des six parachiot et évoque Jérémie 3:14 : « Revenez, enfants égarés ». Certains jeûnent ou ajoutent des sélihot ; les années de treize mois, on y joint souvent Terouma et Tetsavé (« Chovavim Tat »).|techouva,selihot,tsom,paracha,ibour|hebrewCalendar",
 "iyar|אייר|Iyar|iyar|Le deuxième mois à partir de Nissan, entre Pessah et Chavouot : Lag BaOmer, Yom Haatsmaout et Yom Yérouchalaïm y tombent.|nissan,sivan,omer|hebrewCalendar",
 "sivan|סיון|Sivan|sivan|Le troisième mois à partir de Nissan : Chavouot y tombe, le 6 (les 6 et 7 en diaspora).|chavouot,iyar,tamouz|hebrewCalendar",
 "tamouz|תמוז|Tamouz|tammuz,tamuz|Le quatrième mois à partir de Nissan : le jeûne du 17 Tamouz, qui ouvre les Trois Semaines, y tombe.|chiva-assar-betamouz,av,sivan|hebrewCalendar",
