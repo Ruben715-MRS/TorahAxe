@@ -231,11 +231,14 @@ function tzAtifa() {
     const scarf = ['path', { d: 'M27 86C40 100 62 98 80 80L88 92C70 114 40 116 26 104Z', class: 'tz-cloth' }];
     const behind = [['path', { d: 'M74 88C88 92 93 100 94 138H80Z', class: 'tz-cloth' }], ['path', { d: 'M80 124h14M80 130h14', class: 'tz-stripe' }], ...tzFringe(87, 138, 12)];
     const back = ['path', { d: 'M58 104Q76 102 88 78M80 80l8-3 2 9', class: 'tf-arrow' }];
+    // En 4, c'est le pan de gauche, encore devant en 3, qu'on soulève vers l'épaule gauche.
+    const lifted = [['path', { d: 'M66 112L78 84L96 70L100 78L86 92L80 116Z', class: 'tz-cloth' }], ['path', { d: 'M84 80l6 9M89 76l6 9', class: 'tz-stripe' }], ...tzFringe(98, 76, 14)];
+    const backLeft = ['path', { d: 'M78 136Q110 112 100 46M94 53l6-8 5 8', class: 'tf-arrow' }];
     const frames = [
         [...body, ...face, ...kippa, ['path', { d: 'M8 98h84v42H8z', class: 'tz-cloth' }], ['path', { d: 'M16 98v42M21 98v42M79 98v42M84 98v42', class: 'tz-stripe' }], hand(12, 98), hand(88, 98), ...tzFringe(12, 140, 12), ...tzFringe(88, 140, 12)],
         [...body, ...hood, ...face, ...kippa, ...end(30, 15), ...end(55, 15), hand(40, 108), hand(60, 108)],
         [...behind, ...body, ...hood, ...face, ...kippa, ...end(55, 15), scarf, back],
-        [...behind, ...body, ...hood, ...face, ...kippa, scarf, ['path', { d: 'M30 92C46 104 64 102 82 84', class: 'tz-stripe' }], back],
+        [...behind, ...body, ...hood, ...face, ...kippa, scarf, ['path', { d: 'M30 92C46 104 64 102 82 84', class: 'tz-stripe' }], ...lifted, hand(72, 108), backLeft],
         [...body, ...hood, ...face, ...kippa, ['path', { d: 'M26 96C10 102 6 116 6 144H36C38 126 38 108 34 96Z', class: 'tz-cloth' }], ['path', { d: 'M74 96C90 102 94 116 94 144H64C62 126 62 108 66 96Z', class: 'tz-cloth' }], ['path', { d: 'M7 130h30M7 136h30M63 130h30M63 136h30', class: 'tz-stripe' }], ...tzFringe(30, 144, 12), ...tzFringe(70, 144, 12)]
     ];
     const at = [[4, 0], [112, 0], [220, 0], [58, 164], [166, 164]];
