@@ -9176,6 +9176,7 @@ window.TORAHAXE_UI = {
   "Le Siddour": "The Siddur",
   "Chabbat": "Shabbat",
   "Pas encore l’heure": "Not time yet",
+  "Après avoir reçu Chabbat": "After accepting Shabbat",
   "Avec un minyan seulement · seul, dès {time}": "With a minyan only · on your own, from {time}",
   "Commencer": "Start",
   "Tout le Siddour": "Full Siddur",

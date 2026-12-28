@@ -1258,7 +1258,11 @@ function homeHero(content, day, countdown) {
     // Arvit avant la sortie des étoiles : avec un minyan seulement (la mention ne s’adresse pas au profil « Femme », voir homePrayerCountdown).
     const early = service.base === 'arvit' && !special && !havdala && !(typeof profileGender === 'function' && profileGender() === 'f') ? homeZmanimOf(day, 0) : null;
     const shkia = early ? ZmanimCore.rounded(early, 'shkia') : null, tzeit = early ? ZmanimCore.rounded(early, 'tzeit') : null;
-    if (shkia !== null && tzeit !== null && day.now >= shkia && day.now < tzeit) hero.appendChild(hEl('p', 'home-hero-minyan', tx('Avec un minyan seulement · seul, dès {time}', { time: homeTime(day, tzeit) })));
+    if (shkia !== null && tzeit !== null && day.now >= shkia && day.now < tzeit) {
+        // Vendredi soir : une fois Chabbat reçu, on peut dire Arvit sans attendre les étoiles (Choul'han Aroukh, O.H. 267:2 ; à relire par un rav). L'app ignore si Chabbat est reçu : la mention le pose en condition.
+        const friday = HebrewCalendarCore.weekdayOf(day.fixed) === 5;
+        hero.appendChild(hEl('p', 'home-hero-minyan', friday ? tx('Après avoir reçu Chabbat') : tx('Avec un minyan seulement · seul, dès {time}', { time: homeTime(day, tzeit) })));
+    }
     homeCountdown(hero, day, countdown);
     // « Commencer » (la prière de l'heure) à gauche, « Tout le Siddour » à droite. Roch Hachana et Yom Kippour : un seul bouton, qui ouvre tout le Siddour.
     const btns = hEl('div', 'home-hero-btns');
