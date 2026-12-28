@@ -79,6 +79,7 @@
             on(s => { s.style(COL.pale, MAT.stone); for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; s.ball(cos(a) * 8.6, 0.3, sin(a) * 8.6, 0.95 + 0.3 * noise(k, 3), 8, 0.7); } }, 240, 0);
             on(s => { table(s, 6, 3.4, 2.3, COL.linen); put(s, q => matsa(q, 1.25, 3), [-1.4, 2.35, 0]); goblet(s, 1.6, 2.35, 0, 0.42); put(s, q => { q.style(COL.pale, MAT.stone).box(-2.6, -1, -0.4, 2.6, 6.4, 0.4, 0.2); plate(q, 'פסח שני', 4.6); }, [0, 0, -3.4]); put(s, q => plate(q, 'פסח שני', 4.6), [0, 5.2, -2.9]); }, 322, -24);
             on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ל״ג בעומר', 7), [0, 6, 0.5]); }, 252, 13);
+            on(s => put(s, q => plate(q, 'יום העצמאות', 6.4), [0, 1.35, 5.3], { tilt: -0.35 }), 326, 26);
             on(s => tent(s, lin('#b99b78')), 206, 12, 0.4); on(s => tent(s, lin('#a08263')), 210, -8, -0.3);
             wild(m, 1, 230, [lin('#9a9a45'), lin('#8fa24e')], [lin('#c33b32'), lin('#e0b030')], (u, v) => hypot(u - 240, v) > 10);
         },

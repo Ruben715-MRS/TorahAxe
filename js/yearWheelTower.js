@@ -247,8 +247,10 @@
         const m = new M(), X = SEFER.w / 2, Y = SEFER.h / 2, A = S.ATLAS, wave = u => 0.8 * cos(u * TAU) - 0.8;
         m.style([1, 1, 1], MAT.letters).sheet((u, v) => [mix(-X, X, u), mix(-Y, Y, v), 0.15 + wave(u)], 40, 2, (u, v) => [mix(0.001, 0.999, u), 1 - (1 - A.names) * v]);
         m.sheet((u, v) => [mix(X, -X, u), mix(-Y, Y, v), -0.15 + wave(1 - u)], 40, 2, () => [-1, 0]);
+        // Le parchemin s'enroule le texte vers l'intérieur : les deux rouleaux sont donc devant la page, du côté du lecteur, et la page les rejoint par-derrière. Au début de la Torah, celui de droite est le plus mince.
         [[-1, 3.5], [1, 1.35]].forEach(q => {
-            const c = q[0], r = q[1], x = c * (X + r * 0.75), z = -r * 0.62, reach = max(r, 2) + 0.75;
+            const c = q[0], r = q[1], x = c * (X + r * 0.85), z = r - 0.15, reach = max(r, 2) + 0.75;
+            [0.15, -0.15].forEach(d => m.style([1, 1, 1], MAT.letters).sheet((u, v) => [d > 0 ? mix(min(c * X, x), max(c * X, x), u) : mix(max(c * X, x), min(c * X, x), u), mix(-Y, Y, v), d], 2, 1, () => [-1, 0]));
             m.style([1, 1, 1], MAT.letters).sheet((u, v) => { const a = u * TAU; return [x + cos(a) * r, mix(-Y, Y, v), z + sin(a) * r]; }, 34, 1, () => [-1, 0]);
             [-1, 1].forEach(s => {
                 // La tranche du parchemin enroulé, puis le disque, son cercle d'argent, et la poignée tournée.

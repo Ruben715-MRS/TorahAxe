@@ -219,8 +219,9 @@ const YearWheel = (function () {
         nextRoar = clock + 2.6; const close = smooth(150, 25, Math.hypot(me.x - porch[0], me.z - porch[1])) * fire.burn; SinaiGame.whoosh(4.2, 0.012 + 0.05 * close, 60, 260); SinaiGame.whoosh(3.4, 0.004 + 0.016 * close, 500, 1500);
     }
 
-    // En Av, quand on regarde vers le Temple, l'image se relève aussi : on voit le toit en feu. De tout près, non : le visage est déjà contre la façade.
-    const temple = () => { const x = house[0] - me.x, z = house[1] - me.z, d = Math.hypot(x, z) || 1; return 1.5 * smooth(0.55, 0.95, (Math.sin(cam.yaw) * x - Math.cos(cam.yaw) * z) / d) * smooth(30, 60, d) * smooth(190, 130, d) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch); };
+    // En Av, quand on regarde vers le Temple, l'image se relève aussi : on voit le toit en feu. En Iyar, de même devant le drapeau. De tout près, non. `lo`, `hi` : de quelle distance à quelle distance.
+    const pole = C.toWorld(1, 326, 32);
+    function raised(p, lo, hi, much) { const x = p[0] - me.x, z = p[1] - me.z, d = Math.hypot(x, z) || 1; return much * smooth(0.55, 0.95, (Math.sin(cam.yaw) * x - Math.cos(cam.yaw) * z) / d) * smooth(lo, lo * 2, d) * smooth(hi, hi * 0.7, d) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch); }
 
     // La hauteur sous la caméra, socles et tables compris (elle n'entre pas dessous) ; le bord de la roue ne la gêne pas.
     const under = (x, z, y) => { const r = Math.hypot(x, z); if (world.solidAt(x, y, z)) return 99; if (r <= C.R.edge) return world.floorAt(x, z, y + 0.9); const h = world.heightAt(x, z); return h < 50 ? h : r < C.R.out ? 7 : -40; };
@@ -239,7 +240,7 @@ const YearWheel = (function () {
         cam.dist += (free - cam.dist) * near(free < cam.dist ? 14 : 2.4, dt); cam.y += (base[1] - cam.y) * near(9, dt); base[1] = cam.y;
         const q = calm() ? 0 : quake() * 0.09; if (q) { base[0] += q * Math.sin(clock * 23 + 2); base[1] += q * Math.sin(clock * 29); }
         // Au sommet de la tour, quand on regarde vers la table, l'image se relève : le Séfer Torah, au-dessus, entre dans le cadre.
-        const r = Math.hypot(me.x, me.z), look = C.summitAt(me) && r > 4 ? smooth(-0.1, 0.7, -(Math.sin(cam.yaw) * me.x - Math.cos(cam.yaw) * me.z) / r) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch) : here === AV ? temple() : 0;
+        const r = Math.hypot(me.x, me.z), look = C.summitAt(me) && r > 4 ? smooth(-0.1, 0.7, -(Math.sin(cam.yaw) * me.x - Math.cos(cam.yaw) * me.z) / r) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch) : here === AV ? raised(house, 30, 190, 1.5) : here === 1 ? raised(pole, 7, 95, 1.6) : 0;
         cam.lift += (look - cam.lift) * near(2, dt);
         return { eye: V.add(base, V.mul(dir, cam.dist)), target: V.add(base, [0, 0.5 + cam.lift * 0.2 * cam.dist, 0]), fov: (tall ? 1.12 : 0.94) + 0.2 * cam.lift, near: 0.4, shift: tall ? 0.16 : little() ? 0.2 : 0 };
     }

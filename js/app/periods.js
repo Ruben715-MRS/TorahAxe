@@ -83,6 +83,9 @@ function openPeriod(id, from) {
     perPick(id);
 }
 
+// Les jours de mémoire et d'indépendance d'Israël, ouverts depuis le drapeau de « La roue de l'année ».
+function openIsraelDays(from) { openPeriod('yomimisrael', from); }
+
 function periodsBack() {
     if (perState.id && !perState.direct) { perShowList(); return; }
     toolBack('periods');

@@ -27,7 +27,7 @@
         Iyar: {
             kind: 'gather', form: 'wood', end: [240, 0, 15],
             items: spots([1, 2, 3, 4, 5, 6, 7], [[204, -34], [212, 40], [270, -56], [268, 58], [330, -70], [402, 6], [334, 64]]),
-            places: [['second', 322, -24, 10], ['sheaves', 370, 0, 36]]
+            places: [['second', 322, -24, 10], ['atsmaout', 326, 26, 13, 'openIsraelDays'], ['sheaves', 370, 0, 36]]
         },
         Sivan: {
             kind: 'light', ordered: true, told: true, reach: 6, end: [240, 0, 14], items: spots(WORDS, arc),
@@ -87,7 +87,7 @@
     // Les gens du mois : [forme, 'ring', u, v, rayon, départ] (ils dansent une fois le mois fini), [forme, 'at', u, v, cap], [forme, 'line', u0, v0, u1, v1, départ].
     const ring = (ids, u, v, r) => ids.map((id, k) => [id, 'ring', u, v, r, k / ids.length * C.TAU]);
     const FOLK = {
-        Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5),
+        Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5).concat([['manA', 'at', 317, 13, 0.95], ['kid', 'at', 315, 16.5, 0.7], ['womanB', 'at', 317, 38, -0.9]]),
         Sivan: [['manA', 'at', 268, -34, 0], ['womanA', 'at', 264, -28, 0.1], ['kid', 'at', 270, -25, 0], ['manB', 'at', 272, 25, 0], ['womanB', 'at', 266, 31, -0.1], ['manC', 'at', 270, 37, 0], ['kid', 'at', 264, 25, 0]],
         Tamuz: [['manC', 'at', 350, -16, 0.4], ['womanB', 'at', 346, 17, -0.4]],
         Av: [['manB', 'at', 329, -16, 0.2], ['womanA', 'at', 328, 16, -0.2]],

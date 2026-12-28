@@ -8,7 +8,7 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, V = G.V, C = root.YearWheelCore, S = root.AliyaGameScene, W = root.YearWheelWonders, B = S.shaders, lin = S.lin;
-    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, carved: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46 }, W.MAT);
+    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, carved: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49 }, W.MAT);
     const { sin, cos, PI, max, min, abs, hypot } = Math, TAU = PI * 2, R = C.R, T = C.TOWER;
     const mix = (a, b, k) => a + (b - a) * k, smooth = C.smooth, noise = C.noise;
     const COL = { wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
@@ -31,6 +31,9 @@ void main(){
  if(uGait.z>0.)p*=uGait.z;
  // La mer : la houle sur le dessus, un tremblement le long des murs.
  if(vMat==30){float k=smoothstep(0.,14.,p.y);p.y+=k*(.55*sin(p.x*.21+uTime*1.1)+.4*sin(p.z*.27-uTime*1.4));p.x+=k*.35*sin(p.z*.33+p.y*.3-uTime*1.7);}
+ // Un drapeau au vent : aUv.x va du mât (0) au bord libre (1). L'onde court vers le bord, s'y amplifie, et le vent souffle par bouffées.
+ if(vMat==49){float x=aUv.x,g=.75+.25*sin(uTime*.7)+.12*sin(uTime*1.9),w=x*9.5-uTime*5.2+aUv.y*.9,a=smoothstep(0.,.3,x)*(.8+1.1*x)*g,b=x*17.-uTime*8.3-aUv.y*1.6;
+  p.z+=a*(sin(w)+.28*sin(b));p.y-=x*x*(1.5-.8*g)+.16*a*sin(w*.6+2.);p.x-=x*x*.9;float d=a*(9.5*cos(w)+4.8*cos(b))/19.25;n=normalize(vec3(-d,-a*(.9*cos(w)-.45*cos(b))/14.,1.));}
  float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);
  if(vMat==4)p+=vec3(.06,.02,.05)*sin(uTime*1.4+p.x*.7+p.z*.5+p.y*.9);
  vNor=n;vWorld=p;gl_Position=uVP*vec4(p,1.);
@@ -94,6 +97,11 @@ ${W.glsl.top}void main(){
   float t=uTime*.6;vec3 q=vec3(P.x*.0052+t*.004,0.,P.z*.0052);float n=fbm(q),n2=fbm(q*3.3+vec3(0.,t*.01,0.));float h=n+.32*n2,l=clamp((h-fbm(q+vec3(uSun.x,0.,uSun.z)*.12)-.32*n2)*3.2+.55,0.,1.);
   base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));o=vec4(mix(base,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.95,fogc),1.);return;}
  else if(vMat==46){float g=texture(uAtlas,vUv).r;base=mix(base*(.8+.3*noise(P*5.)),vec3(.86,.6,.25),g);metal=g*.8;rough=mix(.85,.4,g);N=bump(N,P,g*.05*near);}
+ else if(vMat==49){
+  // Le drapeau d'Israël, aux mesures officielles (220 sur 160) : deux bandes, et l'étoile faite de deux triangles.
+  vec2 q=vec2(vUv.x*220.,vUv.y*160.),c=vec2(abs(q.x-110.),q.y-80.);float w=max(fwidth(q.y),fwidth(q.x))*.7+.05,t=abs(abs(c.y)-52.5)-12.5;
+  float u=abs(max(-c.y,.866*c.x+.5*c.y)-14.57)-2.75,d=abs(max(c.y,.866*c.x-.5*c.y)-14.57)-2.75,ink=smoothstep(w,-w,min(t,min(u,d)));
+  float f=noise(P*3.);base=mix(vec3(.93,.94,.96),vec3(.0,.055,.62),ink)*(.93+.1*f);thin=.45;rough=.8;}
  else if(vMat==36){rough=.08;extra=base*(.25+.35*pow(1.-clamp(dot(N,Vw),0.,1.),2.));}
 ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4),vMat==5?.3:.16);
  vec3 amb=mix(uGnd*.8,mix(uHor,uZen,.42),N.y*.5+.5)*ao;
@@ -139,7 +147,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // --- Les noms gravés ----------------------------------------------------------------------------------------------------------------------------------------------
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
-        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר']);
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות']);
     const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, page: 980 };
     // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.
     ATLAS.high = ATLAS.rows * ATLAS.h + ATLAS.page; ATLAS.names = ATLAS.rows * ATLAS.h / ATLAS.high;
@@ -229,8 +237,9 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     }
     // Un parchemin ouvert sur ses deux rouleaux, face vers +z.
     function scroll(m, s) {
-        m.style(COL.parchment, MAT.cloth).sheet((u, v) => [mix(-4.4, 4.4, u) * s, mix(-2.6, 2.6, v) * s, 0.35 * s * cos(u * TAU)], 14, 2);
-        m.style(lin('#3a2a1c'), MAT.plain); for (let k = 0; k < 9; k++) [-1, 1].forEach(c => m.box((c * 2 - 1.5) * s, (1.95 - k * 0.45) * s, 0.42 * s, (c * 2 + (k % 3 === 2 ? 0.9 : 1.5)) * s, (2.1 - k * 0.45) * s, 0.46 * s));
+        // Le texte est du côté des rouleaux, comme sur un vrai Séfer Torah : la page passe derrière eux.
+        const back = x => -0.62 - 0.14 * cos(x / 4.7 * PI / 2); m.style(COL.parchment, MAT.cloth).sheet((u, v) => { const x = mix(-4.7, 4.7, u); return [x * s, mix(-2.6, 2.6, v) * s, back(x) * s]; }, 14, 2);
+        m.style(lin('#3a2a1c'), MAT.plain); for (let k = 0; k < 9; k++) [-1, 1].forEach(c => m.box((c * 2 - 1.5) * s, (1.95 - k * 0.45) * s, -0.8 * s, (c * 2 + (k % 3 === 2 ? 0.9 : 1.5)) * s, (2.1 - k * 0.45) * s, -0.57 * s));
         [-1, 1].forEach(c => { const x = c * 4.7 * s; m.style(COL.parchment, MAT.cloth).tube([[x, -2.6 * s, 0], [x, 2.6 * s, 0]], 0.75 * s, 12); m.style(COL.wood, MAT.wood).tube([[x, -4.3 * s, 0], [x, -3.3 * s, 0], [x, -2.7 * s, 0]], t => (t > 0.6 ? 1.05 : 0.36) * s, 10).tube([[x, 2.7 * s, 0], [x, 3.3 * s, 0], [x, 4.3 * s, 0]], t => (t < 0.4 ? 1.05 : 0.36) * s, 10); });
         return m;
     }
@@ -258,9 +267,17 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         for (let k = 0; k < q.i.length; k += 3) if (id !== 'sanctuary' || !(vine(q.i[k]) && vine(q.i[k + 1]) && vine(q.i[k + 2]))) s.i.push(q.i[k], q.i[k + 1], q.i[k + 2]);
         return s;
     }
+    function flagpole(m) {
+        m.style(COL.pale, MAT.stone).lathe(0, 0, [[5.4, -1], [5.4, 0.7], [4.2, 0.7], [4.2, 1.4], [3, 1.4], [3, 2.1], [0, 2.1]], 8);
+        m.style(lin('#e9ecef'), MAT.plaster).lathe(0, 0, [[0.6, 2.1], [0.52, 14], [0.34, 34.4], [0, 34.5]], 14).style(COL.brass, MAT.gold).lathe(0, 0, [[1.1, 2.1], [1.1, 2.6], [0.7, 3.2]], 16).ball(0, 35.1, 0, 0.8, 14);
+        [19.8, 33].forEach(y => m.style(COL.brass, MAT.gold).rod([0, y, 0], [0.9, y, 0], 0.13, 6)); m.style(COL.linen, MAT.plain).rod([0.72, 3, 0.1], [0.62, 34, 0.1], 0.06, 4);
+        return m.style([1, 1, 1], MAT.flag).sheet((u, v) => [0.85 + u * 19.25, 19.4 + v * 14, 0], 44, 12, (u, v) => [u, v]);
+    }
     const DRAW = {
         1(m) {   // Iyar : les gerbes de l'Omer, et le feu de Lag BaOmer
             for (let k = 0; k < 33; k++) { const row = k % 3, u = 348 + row * 20, v = -58 + Math.floor(k / 3) * 11.6 + (row % 2) * 5; sheaf(m, v, C.monthGround(1, u, v), -u, 1.7, k); }
+            // Le 5 Iyar : le drapeau d'Israël, en haut d'un mât. C'est la carte graphique qui le fait bouger (MAT.flag).
+            put(m, flagpole, [26, C.monthGround(1, 326, 26), -326]);
             put(m, s => { for (let k = 0; k < 9; k++) { const a = k * 0.7; s.style(COL.dark, MAT.wood).rod([cos(a) * 6, 0, sin(a) * 6], [cos(a) * -1, 9, sin(a) * -1], 0.7, 7); } }, [0, 0, -240]);
         },
         2(m) { put(m, s => { stand(s, 9, 1.6); put(s, q => tablets(q, 2), [0, 1.6, 0]); }, [0, 0, -240], { yaw: PI }); },   // Sivan : le Sinaï est dans le relief, les tables devant
@@ -301,12 +318,16 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         }, 54, 40, (a, t) => [t, mix(Q.u0, R.rim, a)]);
     }
     const bubbles = (m, n, f) => { for (let k = 0; k < n; k++) f(k, k * 2.399, Math.sqrt((k + 0.5) / n)); return m; };
-    function matsa(m, r, seed) {
-        const n = 30, first = m.n, wave = (a, q) => 0.34 * sin(a * 3 + seed) * q + 0.3 * noise(cos(a) * q * 3 + seed * 5, sin(a) * q * 3) * q, edge = a => r * (1 + 0.035 * sin(a * 5 + seed) + 0.03 * sin(a * 11 + seed * 2));
-        m.style([1, 1, 1], MAT.matsa); [0, 0.55, 0.92, 1].forEach((q, k) => { for (let j = 0; j <= n; j++) { const a = j / n * TAU; m.vertex([cos(a) * edge(a) * q, (k === 3 ? 0.18 : 0.42) + wave(a, q), sin(a) * edge(a) * q], k === 3 ? [cos(a), 0.3, sin(a)] : [0, 1, 0], q, a); } });
+    // Une matsa ronde de rayon r. `seed` : ses creux et ses bosses ; `rim` : son bord. Dans une pile, elles ont toutes les mêmes creux : elles s'emboîtent sans se traverser.
+    function matsa(m, r, seed, rim) {
+        const n = 30, first = m.n, k0 = min(1, 0.3 + r * 0.1), hem = rim === undefined ? seed : rim, wave = (a, q) => k0 * (0.34 * sin(a * 3 + seed) * q + 0.3 * noise(cos(a) * q * 3 + seed * 5, sin(a) * q * 3) * q), edge = a => r * (1 + 0.035 * sin(a * 5 + hem) + 0.03 * sin(a * 11 + hem * 2));
+        m.style([1, 1, 1], MAT.matsa); [0, 0.55, 0.92, 1].forEach((q, k) => { for (let j = 0; j <= n; j++) { const a = j / n * TAU; m.vertex([cos(a) * edge(a) * q, (k === 3 ? 0.18 : 0.42) * k0 + wave(a, q), sin(a) * edge(a) * q], k === 3 ? [cos(a), 0.3, sin(a)] : [0, 1, 0], q, a); } });
         for (let k = 0; k < 3; k++) for (let j = 0; j < n; j++) { const q = first + k * (n + 1) + j; m.quad(q, q + 1, q + n + 2, q + n + 1); }
-        return m.sheet((a, b) => { const q = a * TAU; return [cos(q) * edge(q) * b, wave(q, b) - 0.02, sin(q) * edge(q) * b]; }, 24, 2);
+        return m.sheet((a, b) => { const q = a * TAU; return [cos(q) * edge(q) * b, wave(q, b) - 0.02 * k0, sin(q) * edge(q) * b]; }, 24, 2);
     }
+    // Les matsot de la corbeille, une par une : cinq à plat, puis trois qui s'appuient sur la pile, en étoile, le pied sur le linge.
+    const MATSOT = [0, 1, 2, 3, 4].map(k => m => put(m, s => matsa(s, 7.3 - 0.12 * (k % 3), 2, k * 1.7), [0.14 * sin(k * 2.1), 7.25 + k * 0.56, 0.14 * cos(k * 2.1)]))
+        .concat([0.45, 0.45 + TAU / 3, 0.45 + TAU * 2 / 3].map((a, k) => m => put(m, s => put(s, q => matsa(q, 6.5, k * 3 + 1), [7.3, 12.3, 0], { roll: -PI / 4 }), [0, 0, 0], { yaw: a })));
     function basket(m) {
         const r = 14.4, H = 7.2, prof = [[0, 0.3], [r * 0.82, 0.3], [r * 0.95, H * 0.5], [r, H], [r * 0.93, H], [r * 0.87, H * 0.5], [r * 0.76, 0.8]];
         m.style(lin('#d9a35c'), MAT.wicker).sheet((u, v) => { const a = u * TAU, q = v * (prof.length - 1), k = min(prof.length - 2, Math.floor(q)), f = q - k, rr = mix(prof[k][0], prof[k + 1][0], f); return [cos(a) * rr, mix(prof[k][1], prof[k + 1][1], f), sin(a) * rr]; }, 44, 18, (u, v) => [u * 72, v * 26]);
@@ -314,8 +335,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         [0, PI].forEach(o => { const pts = []; for (let k = 0; k <= 150; k++) { const a = k / 150 * TAU, q = a * 24 + o; pts.push([cos(a) * (r - 0.4 + 0.55 * cos(q)), H + 0.5 + 0.55 * sin(q), sin(a) * (r - 0.4 + 0.55 * cos(q))]); } m.style(lin(o ? '#c08a4a' : '#8e5d2c'), MAT.straw).tube(pts, 0.55, 6); });
         // Un linge blanc, puis les matsot rondes, faites à la main.
         m.style(COL.linen, MAT.cloth).sheet((u, v) => { const a = u * TAU, k = 0.9 + 0.1 * sin(a * 9) * v; return v < 0.75 ? [cos(a) * r * 0.9 * v / 0.75, 5.4 + 2 * v, sin(a) * r * 0.9 * v / 0.75] : [cos(a) * r * (0.9 + (v - 0.75) * 0.75) * (0.96 + 0.04 * k), 7 + 1.6 * sin((v - 0.75) * 4 * PI) - (v - 0.75) * 11 * (0.7 + 0.5 * noise(cos(a) * 3 + 4, sin(a) * 3)), sin(a) * r * (0.9 + (v - 0.75) * 0.75)]; }, 60, 14);
-        for (let k = 0; k < 6; k++) put(m, s => matsa(s, 10.6 - (k % 3) * 0.5, k * 1.7), [(k % 2 ? 0.8 : -0.7), 7.2 + k * 0.62, (k % 3 - 1) * 0.8], { yaw: k * 1.1, tilt: 0.03 * (k % 3 - 1) });
-        [[-7, 0.95, 0.4], [6.5, 1.05, -0.5]].forEach((q, k) => put(m, s => matsa(s, 7.6, k * 3 + 1), [q[0] * 1.06, 11.2, 3 * (k ? -1 : 1)], { roll: q[0] < 0 ? q[1] : -q[1], yaw: q[2] }));
+        MATSOT.forEach(q => put(m, q, [0, 0, 0]));
         return m;
     }
     // Le plateau : zeroa, œuf, maror, 'harosset, karpas et 'hazeret, à leur place (YearWheelCore.PLATE). `reader` : du côté de la place, vers +z.
@@ -358,7 +378,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         wall(-w / 2 - 0.6, d / 2 - 0.6, w / 2 + 0.6, d / 2 + 0.6); wall(-w / 2 - 0.6, -d / 2, -w / 2 + 0.6, d / 2); wall(w / 2 - 0.6, -d / 2, w / 2 + 0.6, d / 2);
         m.style(lin('#d3b184'), MAT.plaster).box(-w / 2, -1, -d / 2 - 2, w / 2, 0.05, d / 2, 0.05); m.style(lin('#a5302a'), MAT.cloth).box(-7, 0.02, -5, 7, 0.16, 4, 0.05); m.style(COL.brass, MAT.gold).box(-7, 0.03, -5.4, 7, 0.17, -5, 0.02).box(-7, 0.03, 4, 7, 0.17, 4.4, 0.02);
         m.style(lin('#b06a40'), MAT.plaster).lathe(-8.6, 4.6, [[2.8, 0], [3, 1.6], [2.5, 3.6], [1.5, 4.7], [1.2, 4.7], [1.3, 3.4]], 18); m.style([5, 1.5, 0.3], MAT.glow).lathe(-8.6, 4.6, [[0, 3.6], [1.3, 3.6]], 12);
-        m.style(lin('#a8713f'), MAT.wood).box(5.4, 0, 3, 11.4, 2.2, 6.6, 0.2); put(m, s => matsa(s, 1.5, 2), [7.2, 2.2, 4.8]); put(m, s => matsa(s, 1.5, 5), [7.5, 2.6, 4.7]); candle(m, 10.2, 2.2, 4.8, 0.45, true);
+        m.style(lin('#a8713f'), MAT.wood).box(5.4, 0, 3, 11.4, 2.2, 6.6, 0.2); put(m, s => matsa(s, 1.5, 2), [7.2, 2.3, 4.8]); put(m, s => matsa(s, 1.5, 2, 5), [7.4, 2.54, 4.72]); candle(m, 10.2, 2.2, 4.8, 0.45, true);
         m.style(COL.dark, MAT.wood); [-8, 0, 8].forEach(x => m.box(x - 0.3, h - 1.6, d / 2 - 1, x + 0.3, h - 1.1, d / 2 - 0.5)); m.style(lin('#d8c9a4'), MAT.cloth).sheet((u, v) => [mix(-9, 9, u), h - 1.3 - 2.4 * v - 0.7 * sin(u * PI * 2) * sin(u * PI * 2), d / 2 - 1.1 + 0.15 * sin(u * 30)], 24, 4);
         return m;
     }
@@ -448,5 +468,5 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         return out;
     }
 
-    root.YearWheelScene = { KIT: { put, plate, spot, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
+    root.YearWheelScene = { KIT: { put, plate, spot, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, MATSOT, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
 }(self));

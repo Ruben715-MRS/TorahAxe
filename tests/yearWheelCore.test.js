@@ -296,3 +296,20 @@ test('en Av, le Beth Hamikdach brûle : on va jusqu’à sa façade, pas dans le
     const full = W.blaze(12, { burn: 1, smoke: 1, much: 1 }), far = W.blaze(12, { burn: 1, smoke: 1, much: 0 }); assert.ok(full.length > 100 && full.length < 180, full.length); assert.ok(far.length < 80, far.length);
     full.forEach(p => assert.ok(p.length === 10 && p.every(Number.isFinite))); assert.deepStrictEqual(W.blaze(12, { burn: 0, smoke: 0, much: 1 }), []);
 });
+test('le Séfer Torah s’enroule le texte à l’intérieur, et le rouleau de droite est le plus mince', () => {
+    // Le lecteur est du côté +z : la page est derrière les deux rouleaux, qui sont tout entiers de son côté.
+    const m = S.sefer(), page = [], rolls = { left: [], right: [] }; for (let k = 0; k < m.v.length; k += 14) { if (m.v[k + 9] !== S.KIT.MAT.letters) continue; const x = m.v[k], z = m.v[k + 2]; if (m.v[k + 12] > 0 || m.v[k + 13] > 0) page.push([x, z]); else if (z > 0.3) (x < 0 ? rolls.left : rolls.right).push([x, z]); }
+    assert.ok(page.length > 80); page.forEach(p => assert.ok(p[1] <= 0.151, 'page : ' + p)); const deep = r => Math.max(...r.map(p => p[1])); assert.ok(deep(rolls.left) > 6 && deep(rolls.right) > 2 && deep(rolls.right) < 3);
+});
+test('les matsot de la corbeille ne se traversent pas', () => {
+    const tris = S.MATSOT.map(draw => { const m = new globalThis.Gl3d.Mesh(); draw(m); const p = k => m.v.slice(m.i[k] * 14, m.i[k] * 14 + 3), out = []; for (let k = 0; k < m.i.length; k += 3) { const t = [p(k), p(k + 1), p(k + 2)]; out.push({ t, lo: [0, 1, 2].map(a => Math.min(t[0][a], t[1][a], t[2][a])), hi: [0, 1, 2].map(a => Math.max(t[0][a], t[1][a], t[2][a])) }); } return out; });
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    // Un côté [p, q] perce-t-il le triangle t ?
+    const pierce = (p, q, t) => { const d = sub(q, p), e1 = sub(t[1], t[0]), e2 = sub(t[2], t[0]), h = cross(d, e2), a = dot(e1, h); if (Math.abs(a) < 1e-9) return false; const s = sub(p, t[0]), u = dot(s, h) / a, c = cross(s, e1), v = dot(d, c) / a, w = dot(e2, c) / a; return u >= 0 && v >= 0 && u + v <= 1 && w >= 0 && w <= 1; };
+    const hit = (a, b) => a.lo.every((l, k) => l <= b.hi[k] && b.lo[k] <= a.hi[k]) && [0, 1, 2].some(k => pierce(a.t[k], a.t[(k + 1) % 3], b.t) || pierce(b.t[k], b.t[(k + 1) % 3], a.t));
+    assert.strictEqual(tris.length, 8); for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) assert.ok(!tris[a].some(x => tris[b].some(y => hit(x, y))), 'matsot ' + a + ' et ' + b);
+});
+test('en Iyar, le drapeau d’Israël : aux mesures officielles, plus haut que les têtes', () => {
+    const m = S.month(1), pts = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.flag) pts.push([m.v[k], m.v[k + 1]]);
+    const span = a => Math.max(...pts.map(p => p[a])) - Math.min(...pts.map(p => p[a])); assert.ok(Math.abs(span(0) / span(1) - 220 / 160) < 1e-6); assert.ok(Math.min(...pts.map(p => p[1])) > 15);
+});
