@@ -103,13 +103,24 @@
     const PLACES = [['sea', 334, 0, 16], ['door', NISAN.door.u, 0, 10], ['basket', 232, -33, 23], ['plate', 226, 31, 25], ['house', 194, -2, 14], ['fire', 264, 0, 9], ['doorpost', 281, -59, 11]];
 
     // --- Le relief ----------------------------------------------------------------------------------------------------------------------------------------------
+    // Le mont Sinaï : une montagne ravinée, en gradins, au sommet arrondi, et assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
+    // `edge` : son pied, dans chaque direction. `sinaiRise` : sa hauteur au-dessus du sol, 0 en dehors.
+    const SINAI = { u: 374, v: 0, high: 66, edge: a => 46 * (1 + 0.035 * Math.sin(a * 3 + 1.2) + 0.022 * Math.sin(a * 7 + 0.4)) };
+    const ridge = (x, y) => { let s = 0, a = 0.55; for (let k = 0; k < 4; k++) { s += a * (1 - Math.abs(2 * noise(x, y) - 1)); const q = x * 1.62 - y * 1.21; y = x * 1.21 + y * 1.62 + 3.7; x = q + 5.1; a *= 0.5; } return s; };
+    function sinaiRise(u, v) {
+        const x = u - SINAI.u, y = v - SINAI.v, a = Math.atan2(y, x), q = Math.hypot(x, y) / SINAI.edge(a); if (q >= 1) return 0;
+        const k = ridge(x * 0.056 + 12.3, y * 0.056 + 17.9), side = Math.min(1, 4 * q * (1 - q)), S0 = 8.5;
+        let h = SINAI.high * (0.93 * Math.pow(1 - Math.pow(q, 1.35), 1.12) + 0.5 * (k - 0.5) * side + 0.08 * side * Math.sin(a * 2 + 2.2));
+        const n = Math.floor(h / S0), f = h / S0 - n; h += ((n + smooth(0.2, 0.75, f)) * S0 - h) * 0.55 * smooth(0, 0.15, q);
+        return Math.max(0, h * smooth(1, 0.93, q));
+    }
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function monthGround(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
         const free = smooth(9, 30, Math.abs(u - R.path)) * smooth(0, 14, u - R.plaza) * smooth(0, 14, R.edge - u) * smooth(0, 22, half - Math.abs(v));
         let h = free * noise(u / 21 + i * 7, v / 21 + i * 3) * (i === 0 ? 0.7 : 1);
         // Le mont Sinaï : assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
-        if (i === 2) { const d = Math.hypot(u - 374, v), k = Math.max(0, 1 - d / 46); if (k > 0) h += Math.min(1, k * 6) * 5 + 62 * Math.pow(k, 0.92) * (0.72 + 0.5 * noise(u / 9, v / 9)); }
+        if (i === 2) h += sinaiRise(u, v);
         return h;
     }
     function ground(x, z) {
@@ -125,7 +136,7 @@
     // hauteurs qu'ils occupent. Tout ce que l'on voit est donc solide, sauf ce que le décor déclare souple (`soft` : l'herbe, les roseaux, les étoffes légères).
     // La mer : deux masses d'eau, de part et d'autre du passage.
     // Le pied du mont Sinaï : une limite que l'on ne franchit pas (Chemot 19:12).
-    const onSinai = (u, v) => Math.hypot(u - 374, v) < 42;
+    const onSinai = (u, v) => Math.hypot(u - SINAI.u, v - SINAI.v) < 42;
     function inSea(u, v) { return u > SEA.u0 + 2 && Math.abs(v) > SEA.half - 1.5 && Math.abs(v) < SEA.wide; }
 
     const CELL = 0.5, SIDE = 2048, STEP_UP = 1.05, TALL = 2.8, WIDE = 0.75;
@@ -207,11 +218,17 @@
             const y = feetAt(w, x, z);
             if (heightAt(x, z) - w.y > STEP_UP || (rail(x, z, w.y) && !now.rail) || (rises(x, z, w.y) && !now.rises)) return false;
             if (touching(x, z, y) > now.n) return false;
-            return !(Math.hypot(w.x, w.z) < TOWER.r1 + 1 && w.y - floorAt(x, z, w.y) > 1.6);
+            // Le vide se mesure de sol à sol : en l'air, on continue d'avancer.
+            return !(Math.hypot(w.x, w.z) < TOWER.r1 + 1 && floorAt(w.x, w.z, w.y) - floorAt(x, z, w.y) > 1.6);
         }
-        // Un pas de `dt` secondes. `dir` : [x, z] de longueur 0 à 1 dans le repère du monde ; `jump` : on vient de demander un saut.
-        function step(w, dir, dt, jump) {
-            const push = Math.hypot(dir[0], dir[1]);
+        // Un pas de `dt` secondes. `wish` : [x, z] de longueur 0 à 1 dans le repère du monde ; `jump` : on vient de demander un saut.
+        // L'élan : en l'air, on garde sa course même si l'on lâche la manette ; et l'on saute encore vers l'avant juste après l'avoir lâchée (une main, ou une souris, ne peut pas tenir
+        // la manette et toucher « Sauter » en même temps).
+        function step(w, wish, dt, jump) {
+            const held = Math.hypot(wish[0], wish[1]) > 0.05;
+            if (held) { w.run = [wish[0], wish[1]]; w.idle = 0; } else w.idle += dt;
+            if (w.landed) w.leap = !!jump && !!w.run && w.idle < GRACE; else if (held) w.leap = true;
+            const dir = !held && w.leap ? w.run : wish, push = Math.hypot(dir[0], dir[1]);
             let moved = 0;
             const now = { n: touching(w.x, w.z, feet(w)), rail: rail(w.x, w.z, w.y), rises: rises(w.x, w.z, w.y) };
             // Pris dans un objet (en retombant d'un saut) : on s'en écarte.
@@ -242,8 +259,8 @@
         }
         return { heightAt, floorAt, touching, inside: w => touching(w.x, w.z, feet(w)) > 0, solidAt, step, nudge, bake, cells, leap: !!leap };
     }
-    const WALK = 7, RUN = 13, JUMP = 14, GRAVITY = 28;
-    const walker = (x, z, yaw, y) => ({ x, z, y: y || 0, yaw: yaw || 0, vy: 0, landed: true, moved: 0, walked: 0 });
+    const WALK = 7, RUN = 13, JUMP = 14, GRAVITY = 28, GRACE = 1.2;
+    const walker = (x, z, yaw, y) => ({ x, z, y: y || 0, yaw: yaw || 0, vy: 0, landed: true, moved: 0, walked: 0, run: null, idle: 9, leap: false });
     // Où l'on arrive en choisissant un mois sur la carte : sur le chemin rond, à l'entrée du mois, tourné vers la suite.
     function entry(place) {
         if (place === 'tower') { const p = toWorld(0, 122, 0); return walker(p[0], p[1], axisOf(0) + Math.PI); }
@@ -276,5 +293,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, sheafAngle, omerAt, omerParts, monthGround, ground, world, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, sheafAngle, omerAt, omerParts, monthGround, sinaiRise, ground, world, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

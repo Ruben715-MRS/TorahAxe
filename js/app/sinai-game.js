@@ -577,7 +577,8 @@ const SinaiGame = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller à une étape, regarder l'état.
-    return { open, close, debug: { draw, start, showTitle, pause, resume, jump: (k, id) => { start(k); passing = null; while (C.step(game).id !== id) { C.finish(game, 1); C.next(game); } dark = 1; enter(); }, info: () => ({ mode, game, scene, act, clock, life, dark, passing: !!passing, pins, fx, lift, sky, cam, quality: engine && engine.quality }) } };
+    // `chofar` et `whoosh` : aussi pour le Sinaï de « La roue de l'année ».
+    return { open, close, chofar, whoosh, debug: { draw, start, showTitle, pause, resume, jump: (k, id) => { start(k); passing = null; while (C.step(game).id !== id) { C.finish(game, 1); C.next(game); } dark = 1; enter(); }, info: () => ({ mode, game, scene, act, clock, life, dark, passing: !!passing, pins, fx, lift, sky, cam, quality: engine && engine.quality }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).

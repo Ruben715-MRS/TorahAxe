@@ -197,3 +197,39 @@ test('un tube ne se pince pas quand sa courbe devient verticale', () => {
     // D'un anneau au suivant, chaque point reste près de la ligne tirée depuis le précédent.
     for (let k = 1; k < n; k++) for (let s = 0; s < 8; s++) { const p = j => { const o = (j * 9 + s) * 14; return [0, 1, 2].map(q => m.v[o + q] - pts[j][q]); }, a = p(k), b = p(k + 1); assert.ok(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] > 0.9, 'anneau ' + k); }
 });
+
+// --- Le saut, la pluie et le Sinaï ---
+// Un saut lancé à la course : { sol, air } en coudées par pas, et le marcheur. `hold` : combien de pas on tient encore la manette après le saut ; `rest` : combien de pas on l'a lâchée avant.
+function leap(w, dir, hold, rest) {
+    const go = (n, f) => { const x = w.x, z = w.z; let k = 0; while (k < n && (!f || !f())) { solid.step(w, k < hold || !f ? dir() : [0, 0], 1 / 60, !!f && k === 0); k++; } return Math.hypot(w.x - x, w.z - z) / k; };
+    const sol = go(30); for (let k = 0; k < rest; k++) solid.step(w, [0, 0], 1 / 60, false);
+    solid.step(w, hold ? dir() : [0, 0], 1 / 60, true); const x = w.x, z = w.z; let k = 0; while (!w.landed && k < 200) { solid.step(w, k < hold ? dir() : [0, 0], 1 / 60, false); k++; }
+    return { sol, air: Math.hypot(w.x - x, w.z - z) / k };
+}
+test('en sautant, on continue d’avancer : sur le chemin, et sur la rampe de la tour', () => {
+    const T = C.TOWER, r = (T.r0 + T.r1) / 2;
+    [1, -1].forEach(way => [0.25, 0.5, 0.75].forEach(f => {
+        const a = T.start + T.span * f, w = C.walker(Math.sin(a) * r, -Math.cos(a) * r, 0); w.y = solid.floorAt(w.x, w.z, 60);
+        const q = leap(w, () => { const b = Math.atan2(w.x, -w.z); return [Math.cos(b) * way, Math.sin(b) * way]; }, 999, 0); assert.ok(q.air > 0.9 * q.sol, 'rampe ' + f + ' ' + way + ' : ' + q.air + ' / ' + q.sol);
+    }));
+    [1, 5, 7, 9].forEach(i => { const e = C.entry(i), a = C.axisOf(i) + Math.PI / 2, w = C.walker(e.x, e.z, 0), q = leap(w, () => [Math.sin(a), -Math.cos(a)], 999, 0); assert.ok(q.air > 0.9 * q.sol, 'mois ' + i); });
+});
+test('l’élan : on saute vers l’avant juste après avoir lâché la manette, et sur place si l’on était arrêté', () => {
+    const jump = (hold, rest) => { const e = C.entry(1), a = C.axisOf(1) + Math.PI / 2; return leap(C.walker(e.x, e.z, 0), () => [Math.sin(a), -Math.cos(a)], hold, rest); };
+    [[0, 0], [5, 0], [0, 40]].forEach(q => { const g = jump(...q); assert.ok(g.air > 0.9 * g.sol, q.join()); });
+    assert.strictEqual(jump(0, 100).air, 0);
+});
+test('le mont Sinaï : au-dessus de la limite partout, et les Dix Paroles restent dehors', () => {
+    const P = C.SINAI; for (let k = 0; k < 90; k++) { const a = k / 90 * C.TAU, at = r => C.sinaiRise(P.u + Math.cos(a) * r, P.v + Math.sin(a) * r); assert.ok(P.edge(a) > 42 && P.edge(a) < 50, 'pied ' + k); assert.strictEqual(at(50), 0); assert.ok(at(20) > 15, 'pente ' + k); }
+    Q.QUESTS.Sivan.items.forEach(t => assert.strictEqual(C.sinaiRise(t.u, t.v), 0));
+});
+test('la pluie et le Sinaï bougent, sans dépasser ce que le moteur dessine', () => {
+    const near = { burn: 1, cloud: 1, column: 1, wave: 0.4, much: 1, bolt: { age: 0.02, seed: 7 } }, a = S.puffs(3, { sinai: near }), b = S.puffs(3.05, { sinai: near });
+    assert.ok(a.length < 600, 'bouffées : ' + a.length); assert.notDeepStrictEqual(a, b); a.forEach(p => { assert.strictEqual(p.length, 10); p.forEach(v => assert.ok(Number.isFinite(v))); });
+    assert.ok(S.puffs(3, { sinai: Object.assign({}, near, { much: 0, column: 0, wave: 0, bolt: null }) }).length < 150);
+    assert.match(S.shaders.sceneVs, /vMat==42\)\{[^}]*uTime/); const d = S.drops(50); assert.strictEqual(d.i.length, 300);
+});
+test('la couronne et le chofar : des formes entières, posées sur leur socle, assez légères', () => {
+    const W = globalThis.YearWheelWonders, M = globalThis.Gl3d.Mesh;
+    [['crown', 26000, -0.4], ['shofar', 12000, -1.6]].forEach(q => { const m = new M(); W[q[0]](m, 1); assert.ok(m.i.length / 3 < q[1], q[0] + ' : ' + m.i.length / 3); let low = 9; m.v.forEach((v, k) => { assert.ok(Number.isFinite(v)); if (k % 14 === 1) low = Math.min(low, v); }); assert.ok(low > q[2] && low < 0.3, q[0] + ' : ' + low); });
+});
