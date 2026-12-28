@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), wait = () => new Promise(r => setTimeout(r, 20));
 function room(sound) {
-    const log = [], gain = () => ({ gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {} }, connect() {}, disconnect() {} });
+    const log = [], gain = () => ({ gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {}, setTargetAtTime() {} }, connect() {}, disconnect() {} });
     const ctx = { currentTime: 0, state: 'running', destination: {}, createGain: gain, createBufferSource: () => ({ connect() {}, start: (at, from, long) => log.push(['start', from, +long.toFixed(2)]), stop: () => log.push(['stop']) }) };
     const box = { console, setTimeout, Date, appSettings: { sound }, fetch: u => { log.push(['fetch', u]); return Promise.resolve({ ok: true, arrayBuffer: () => ({}) }); }, AudioContext: function () { return ctx; }, OfflineAudioContext: function () { this.decodeAudioData = (d, ok) => ok({}); } };
     box.window = box; vm.runInNewContext(read('js/audio.js') + ';this.calls = SHOFAR_CALLS;', box); return { box, log };
@@ -19,4 +19,8 @@ test('un chofar demandé puis coupé avant d’être chargé ne sonne pas ; son
 test('tous les jeux où il sonne le préparent, et l’arrêtent avec la partie', () => {
     fs.readdirSync(path.join(__dirname, '../js/app')).filter(f => /playShofarSound/.test(read('js/app/' + f))).forEach(f => { const s = read('js/app/' + f); assert.match(s, /loadShofarSound/, f); assert.match(s, /stopShofarSound/, f); });
     assert.doesNotMatch(read('js/app/sinai-game.js'), /sawtooth/);
+});
+test('La roue de l’année : le chofar du Sinaï s’entend, avant comme après le don de la Torah', () => {
+    const s = read('js/app/year-wheel.js'), line = s.slice(s.indexOf('const u = given(), storm'), s.indexOf("sound('levelShofarSound'"));
+    assert.match(line, /storm \|\| \(u > 12/); [...line.matchAll(/(0\.\d+)(?: \+ 0\.06| \}\))/g)].forEach(m => assert.ok(+m[1] >= 0.5, m[0]));
 });

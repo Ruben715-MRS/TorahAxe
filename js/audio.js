@@ -163,10 +163,12 @@ function playShofarSound(o) {
         source.start(at, from, long); const mine = shofarOn = { ctx, source, out }; source.onended = () => { if (shofarOn === mine) shofarOn = null; out.disconnect(); };
     } catch (e) {}
 }
+// La sonnerie en cours, plus ou moins forte (0 à 1) : on s'approche ou l'on s'éloigne pendant qu'elle dure.
+function levelShofarSound(level) { const on = shofarOn; if (on) try { on.out.gain.setTargetAtTime(level, on.ctx.currentTime, 0.2); } catch (e) {} }
 // Le chofar se tait en douceur : la partie est en pause, l'écran est quitté, ou le monde entier fait silence.
 function stopShofarSound(fade) {
     shofarAsked++; const on = shofarOn; if (!on) return; shofarOn = null;
-    try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3; on.out.gain.setValueAtTime(1, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
+    try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3; const held = on.out.gain.value; on.out.gain.cancelScheduledValues(now); on.out.gain.setValueAtTime(held, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
 }
 
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.

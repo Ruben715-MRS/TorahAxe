@@ -223,7 +223,13 @@ const YearWheel = (function () {
             const seed = Math.floor(clock * 10); bolt = { at: clock, seed }; nextBolt = clock + 2.4 + 3.2 * (Math.sin(seed * 12.9) * 0.5 + 0.5); const mine = canvas;
             setTimeout(() => { if (canvas === mine && running && here === SIVAN) sound('playThunderSound'); }, 200 + d * 3);
         }
-        if (given() < 0 && clock > nextHorn) { nextHorn = clock + 15.5; SinaiGame.chofar((0.03 + 0.012 * quests.Sivan.got.length) * (0.5 + 0.5 * close)); SinaiGame.whoosh(7, 0.05 + 0.07 * close, 45, 170); }
+        // Le chofar : sans arrêt pendant l'orage, de plus en plus fort (Chemot 19:19) ; une fois la Torah donnée, quand on revient près de la montagne, avec un silence entre deux sonneries.
+        const u = given(), storm = u < 0;
+        if (clock > nextHorn && (storm || (u > 12 && close > 0.4))) {
+            nextHorn = clock + (storm ? 15.5 : 24); sound('playShofarSound', { call: 'gedola', volume: storm ? Math.min(0.95, 0.65 + 0.06 * quests.Sivan.got.length) : 0.65 });
+            if (storm) SinaiGame.whoosh(7, 0.05 + 0.07 * close, 45, 170);
+        }
+        if (frames % 6 === 0 && (storm || u > 12)) sound('levelShofarSound', 0.3 + 0.7 * close);
     }
 
     // Adar : la musique, du mois entier jusqu'au balcon d'Adar II, et les canons à confettis, chacun son tour.
@@ -416,7 +422,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; sound('stopShofarSound'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar'].forEach(q => sound('play' + q + 'Band', 0)); }
+    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar'].forEach(q => sound('play' + q + 'Band', 0)); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
