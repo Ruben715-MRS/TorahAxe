@@ -184,3 +184,31 @@
 @media (max-height: 330px) { .kg-title > p:not(.mg-he), .kg-chapter:not(.is-done) small { display: none; } .kg-chapter { min-height: 44px; } .sg-options { margin-top: 4px; } }
 /* Plus de quatre chapitres sur un écran court, tenu debout : une ligne par chapitre. */
 @media (orientation: portrait) and (max-height: 800px) { .kg-chapters:has(> :nth-child(5)) .kg-chapter { flex-direction: row; align-items: center; justify-content: space-between; } .kg-chapters:has(> :nth-child(5)) .kg-chapter:not(.is-done) small { display: none; } }
+
+/* « La roue de l'année » (prototype) : où l'on est, le saut, la carte des mois */
+.yw-where { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px; font-weight: 700; font-size: 18px; text-shadow: 0 1px 8px #000c, 0 1px 2px #000a; white-space: nowrap; overflow: hidden; }
+.yw-where .mg-he { font-size: 25px; line-height: 1.2; color: #ffd873; }
+.yw-count { border-color: var(--gold); }
+.yw-count:disabled { color: var(--gold); opacity: 1; }
+.yw-small { display: block; margin-top: 4px; color: var(--soft); font-size: 13px; }
+.mg .yw-jump { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); width: 84px; height: 84px; padding: 0; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.yw-bottom .mg-visit-note { max-width: min(460px, calc(100% - 290px)); margin-right: 108px; }
+.yw-bottom .mg-visit-note.is-card { pointer-events: auto; }
+.yw-bottom .mg-visit-note.is-small { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.yw-bottom .mg-visit-note.is-small .yw-text, .yw-bottom .mg-visit-note.is-small .yw-small { display: none; }
+.yw-bottom .mg-visit-note.is-small b { margin: 0; }
+.yw-bottom .mg-visit-note.is-small .mg-btn { width: auto; margin: 0; }
+.yw-map { margin: auto; width: 100%; max-width: 900px; max-height: 100%; overflow-y: auto; padding: 14px 16px 16px; border-radius: 18px; background: #0b1020e8; border: 1px solid var(--line); pointer-events: auto; }
+.yw-map-title { flex: 1; font-size: 20px; }
+.yw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+.yw-grid .mg-he { font-size: 21px; line-height: 1.15; color: var(--gold); text-align: left; }
+.yw-grid .yw-tower { grid-column: span 2; }
+.mg-title .sg-toggle { margin-bottom: 14px; }
+@media (orientation: portrait) {
+    .yw-bottom .mg-visit-note { max-width: 100%; margin: 0 0 142px; width: 100%; }
+    .yw-where { font-size: 16px; }
+    .yw-where .mg-he { font-size: 21px; }
+    .yw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .yw-grid .yw-tower:nth-child(even) { grid-column: auto; }
+}
+@media (max-width: 480px) { .yw-where span:not(.mg-he) { display: none; } .yw-count { padding: 0 9px; } }

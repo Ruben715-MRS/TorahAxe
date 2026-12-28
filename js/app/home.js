@@ -2154,6 +2154,7 @@ window.onload = async () => {
     // Lien direct de partage/test : la boussole n'a pas besoin du profil de prière.
     if (window.location.hash === '#boussole') { openTool('kotel'); return; }
     if (window.location.hash === '#michkan') { openMishkanGame('screen-main'); return; }   // l'ancienne page michkan.html
+    if (window.location.hash === '#roue') { openYearWheel('screen-main'); return; }        // « La roue de l'année », prototype hors du menu
     // Premier lancement : la fiche d'accueil (profil et rite, js/app/first-profile.js).
     profileWelcomeMaybeShow();
 };

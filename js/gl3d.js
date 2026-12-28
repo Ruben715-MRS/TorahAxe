@@ -43,6 +43,12 @@
         return [(vp[0] * p[0] + vp[4] * p[1] + vp[8] * p[2] + vp[12]) / w * 0.5 + 0.5, 0.5 - (vp[1] * p[0] + vp[5] * p[1] + vp[9] * p[2] + vp[13]) / w * 0.5, w];
     }
 
+    // Ce qui est dans l'image : rend une fonction (centre, rayon) → vrai si cette boule peut se voir. `cam` : la caméra de `frame`.
+    function frustum(cam, aspect) {
+        const f = V.norm(V.sub(cam.target, cam.eye)), r = V.norm(V.cross(f, cam.up || [0, 1, 0])), u = V.cross(r, f), ty = Math.tan(cam.fov / 2) * (1 + Math.abs(cam.shift || 0)), tx = Math.tan(cam.fov / 2) * aspect, ky = Math.hypot(1, ty), kx = Math.hypot(1, tx);
+        return (c, radius) => { const d = V.sub(c, cam.eye), z = V.dot(d, f); return z > -radius && Math.abs(V.dot(d, r)) - z * tx < radius * kx && Math.abs(V.dot(d, u)) - z * ty < radius * ky; };
+    }
+
     // --- Les formes ----------------------------------------------------------------------------------------------------------------------------
     // Un sommet : position (3), normale (3), couleur (3), matière (1), retard d'arrivée (1), hauteur ou longueur de tombée (1), coordonnées d'étoffe (2).
     const STRIDE = 14;
@@ -247,6 +253,15 @@
         // Rend la mémoire d'une forme dont on n'a plus besoin.
         function release(part) { if (part) { gl.deleteVertexArray(part.vao); gl.deleteBuffer(part.points); gl.deleteBuffer(part.faces); } }
 
+        // Une image fixe (les noms gravés de « La roue de l'année »), sur la troisième place : le rendu ne se sert que des deux premières.
+        function texture(source) {
+            gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D);
+            [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(q => gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]));
+            const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+            gl.activeTexture(gl.TEXTURE0);
+        }
+
         // Les bouffées (fumée, flammes, nuée, poussière) : des carrés tournés vers la caméra. Dix nombres chacune : x, y, z, taille, r, g, b, opacité, genre, hasard.
         const MAX_PUFFS = 700;
         const puffData = new Float32Array(MAX_PUFFS * 10), puffBuffer = gl.createBuffer(), puffVao = gl.createVertexArray();
@@ -321,7 +336,7 @@
             gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
             gl.useProgram(scene.p);
             set(scene, shared);
-            drawParts(scene, f.parts);
+            drawParts(scene, f.parts.filter(p => !p.hidden));   // `hidden` : hors de l'image, la forme ne sert qu'aux ombres
             gl.bindVertexArray(empty);
             gl.depthFunc(gl.LEQUAL);
             gl.depthMask(false);
@@ -364,8 +379,8 @@
             return vp;
         }
 
-        return { gl, upload, refresh, release, frame, quality, lost: () => gl.isContextLost() };
+        return { gl, upload, refresh, release, texture, frame, quality, lost: () => gl.isContextLost() };
     }
 
-    root.Gl3d = { V, multiply, perspective, lookAt, project, Mesh, create };
+    root.Gl3d = { V, multiply, perspective, lookAt, project, frustum, Mesh, create };
 }(self));
