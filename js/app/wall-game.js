@@ -132,7 +132,10 @@ function wallgameRender() {
             he.dir = 'rtl';
             he.textContent = item.he;
             btn.append(name, he);
-            btn.onclick = () => wallgameChoose(item.id);
+            // Toucher le bouton Poser le remplace par les noms, sous le doigt : le clic de ce geste arrive sur un nom et ne compte pas.
+            let pressed = false;
+            btn.addEventListener('pointerdown', () => { pressed = true; });
+            btn.onclick = e => { if (pressed || e.detail === 0) wallgameChoose(item.id); };
             box.appendChild(btn);
         });
     } else {
