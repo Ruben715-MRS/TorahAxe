@@ -130,7 +130,7 @@ const YearWheel = (function () {
     const FINAL_SOUND = { Sivan: 'playThunderSound', Elul: 'playShofarSound', Adar: 'playTambourineSound', Heshvan: 'playThunderSound' };
     function finish(id) {
         quests[id].done = true; doneAt[id] = clock; hintUntil = -1; told = null; sound(FINAL_SOUND[id] || 'playVictorySound'); buzz(20); noteKey = ''; count(); save();
-        if (id === 'Sivan') { SinaiGame.chofar(7, 0.2); setTimeout(() => sound('playVictorySound'), 6500); }
+        if (id === 'Sivan') { sound('playShofarSound', { volume: 0.5 }); setTimeout(() => sound('playVictorySound'), 8600); }
         if (id === 'Adar') [0.25, 0.5, 0.75, 1].forEach(s => setTimeout(() => sound('playTambourineSound'), s * 1000));
         if (S.AFTER[id] && !after[id]) jobs.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); });
     }
@@ -216,13 +216,14 @@ const YearWheel = (function () {
     function blazeState() { const u = quests.Av.done ? clock - doneAt.Av : -1; return u < 0 ? { burn: 1, smoke: 1, soot: 1 } : { burn: 1 - smooth(0, 5, u), smoke: 1 - smooth(1, 9, u), soot: 1 - smooth(2, 10, u) }; }
     const quake = () => (mode === 'play' && here === SIVAN ? sinaiState().shake * smooth(130, 55, Math.hypot(me.x - peak[0], me.z - peak[1])) : 0);
     function thunderstorm(st) {
+        if (here !== SIVAN && nextHorn > clock) { nextHorn = 0; sound('stopShofarSound', 1.2); }      // on quitte le mois : le chofar du Sinaï s'éteint
         if (mode !== 'play' || here !== SIVAN || passing || document.hidden) return;
         const d = Math.hypot(me.x - peak[0], me.z - peak[1]), close = smooth(220, 55, d);
         if (st.storm > 0.6 && clock > nextBolt) {
             const seed = Math.floor(clock * 10); bolt = { at: clock, seed }; nextBolt = clock + 2.4 + 3.2 * (Math.sin(seed * 12.9) * 0.5 + 0.5); const mine = canvas;
             setTimeout(() => { if (canvas === mine && running && here === SIVAN) sound('playThunderSound'); }, 200 + d * 3);
         }
-        if (given() < 0 && clock > nextHorn) { nextHorn = clock + 7.5; SinaiGame.chofar(4.6, (0.03 + 0.012 * quests.Sivan.got.length) * (0.5 + 0.5 * close)); SinaiGame.whoosh(7, 0.05 + 0.07 * close, 45, 170); }
+        if (given() < 0 && clock > nextHorn) { nextHorn = clock + 15.5; SinaiGame.chofar((0.03 + 0.012 * quests.Sivan.got.length) * (0.5 + 0.5 * close)); SinaiGame.whoosh(7, 0.05 + 0.07 * close, 45, 170); }
     }
 
     // Adar : la musique, du mois entier jusqu'au balcon d'Adar II, et les canons à confettis, chacun son tour.
@@ -237,13 +238,13 @@ const YearWheel = (function () {
 
     // Éloul : « Adon HaSeli'hot », dans tout le mois ; plus bas quand le chofar sonne.
     const ELUL = C.MONTHS.findIndex(m => m.id === 'Elul');
-    function selihot() { const there = mode !== 'play' || document.hidden ? 0 : inMonth(ELUL); if (frames % 6 === 0 || !there) sound('playElulBand', passing || (quests.Elul.done && clock - doneAt.Elul < 5) ? there * 0.3 : there); }
+    function selihot() { const there = mode !== 'play' || document.hidden ? 0 : inMonth(ELUL); if (frames % 6 === 0 || !there) sound('playElulBand', passing || (quests.Elul.done && clock - doneAt.Elul < 8.6) ? there * 0.3 : there); }
 
     // Tichri : les dix jours de techouva. Chaque case où l'on passe allume ses deux lampes ; quand les dix brûlent, le chofar sonne, comme à la fin de Kippour.
     const TISHRI = C.MONTHS.findIndex(m => m.id === 'Tishri'), lit = {}; let lastLit = 0;
     function tenDays() {
         const n = C.dayAt(C.toLocal(TISHRI, me.x, me.z)); if (!n || me.y > 3) return false;
-        if (!lit[n]) { lit[n] = clock + 0.01; lastLit = n; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound'); }
+        if (!lit[n]) { lit[n] = clock + 0.01; lastLit = n; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound', { call: 'gedola' }); }
         const all = Object.keys(lit).length === 10; say('ten' + n + all, card(T('ten_' + n), '', T('ten_text_' + n), all ? T('ten_all') : '', [n === 10 && door('openKippurGame', T('to_kippour'))])); return true;
     }
     function dayLamps(out) {
@@ -256,7 +257,7 @@ const YearWheel = (function () {
     function airs() {
         const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), low = passing ? 0.3 : 1;
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
-        const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] + 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 5 ? 0.25 : 1;
+        const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] + 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
         const all = { playSouccaBand: inHut, playSimhaBand: on && !inHut ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
@@ -415,7 +416,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar'].forEach(q => sound('play' + q + 'Band', 0)); }
+    function pause() { running = false; sound('stopShofarSound'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar'].forEach(q => sound('play' + q + 'Band', 0)); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
@@ -435,7 +436,7 @@ const YearWheel = (function () {
     }
     let leave = () => {};
     function open(node, onLeave) {
-        close();
+        close(); sound('loadShofarSound');
         root = node; onLeft = onLeave; leave = () => { back = null; burnAt = -99; close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas'); canvas.setAttribute('aria-hidden', 'true');
         ui = { layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')) };

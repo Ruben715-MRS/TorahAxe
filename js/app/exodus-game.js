@@ -47,6 +47,7 @@ function openExodusGame(fromScreen) {
     if (raw && ExodusGameCore.LEVELS.indexOf(raw.level) >= 0) exodusgameLevel = raw.level;
     if (raw && ExodusGameArt.KINDS.indexOf(raw.hero) >= 0) exodusgameHero = raw.hero;
     exodusgameWire();
+    if (typeof loadShofarSound === 'function') loadShofarSound();
     exodusgameSetup();
 }
 
@@ -55,6 +56,7 @@ function exodusgameBack() { exodusgameStop(); gamesBackTo(exodusgameReturn); }
 function exodusgameStop() {
     cancelAnimationFrame(exodusgameFrame);
     clearTimeout(exodusgameTimer);
+    if (typeof stopShofarSound === 'function') stopShofarSound();
     exodusgameFrame = 0;
 }
 
@@ -188,6 +190,7 @@ function exodusgamePause() {
     if (!exodusgame || exodusgame.over || exodusgameState === 'ready') return;
     if (exodusgameState === 'paused') { exodusgameRun(); return; }
     exodusgameState = 'paused';
+    if (typeof stopShofarSound === 'function') stopShofarSound();
     cancelAnimationFrame(exodusgameFrame);
     exodusgameNote(t('exodusgame.paused'));
     exodusgamePauseLabel();

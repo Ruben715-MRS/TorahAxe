@@ -138,34 +138,35 @@ function playThunderSound() {
     } catch (e) {}
 }
 
-// Le son du chofar : une note tenue qui monte, au timbre de corne.
-function playShofarSound() {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
+// --- LE CHOFAR ---
+// Un vrai chofar, et non un son fabriqué : l'enregistrement des sonneries de l'Admor de Sitré Haïm, remis par Ruben (assets/sounds/chofar.m4a). C'est le seul chofar de l'application.
+// Chaque sonnerie est jouée entière : [début, fin] en secondes dans l'enregistrement.
+const SHOFAR_CALLS = { tekia: [0.42, 8.95], shevarim: [9.5, 12.98], terua: [12.97, 15.7], gedola: [16.88, 30.8] };
+let shofarBuffer = null, shofarLoading = null, shofarOn = null, shofarAsked = 0;
+// À l'ouverture d'un jeu où il sonne, pour qu'il parte à l'heure.
+function loadShofarSound() {
+    if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
+    if (!shofarLoading) shofarLoading = fetch('assets/sounds/chofar.m4a').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(data => new Promise((ok, no) => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(data, ok, no)))
+        .then(buffer => { shofarBuffer = buffer; }).catch(() => { shofarLoading = null; });
+    return shofarLoading;
+}
+// `call` : la sonnerie (la tékia par défaut) ; `volume` : sa force ; `to` : la force à la fin, quand elle grandit. Une seule sonnerie à la fois.
+function playShofarSound(o) {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const { call = 'tekia', volume = 0.5, to = volume } = o || {}, ask = ++shofarAsked, since = Date.now();
+    if (!shofarBuffer) { loadShofarSound().then(() => { if (shofarBuffer && ask === shofarAsked && Date.now() - since < 2500) playShofarSound(o); }); return; }
+    stopShofarSound(0.15);
     try {
-        const now = ctx.currentTime + 0.01;
-        const horn = ctx.createBiquadFilter();
-        horn.type = 'bandpass';
-        horn.frequency.value = 900;
-        horn.Q.value = 1.1;
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.32, now + 0.12);
-        gain.gain.setValueAtTime(0.32, now + 1.7);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
-        horn.connect(gain);
-        gain.connect(ctx.destination);
-        [1, 1.006].forEach(detune => {
-            const osc = ctx.createOscillator();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(233 * detune, now);
-            osc.frequency.linearRampToValueAtTime(247 * detune, now + 0.6);
-            osc.frequency.exponentialRampToValueAtTime(370 * detune, now + 0.8);
-            osc.connect(horn);
-            osc.start(now);
-            osc.stop(now + 2.15);
-        });
+        const [from, end] = SHOFAR_CALLS[call], long = end - from, at = ctx.currentTime + 0.02, source = ctx.createBufferSource(), swell = ctx.createGain(), out = ctx.createGain();
+        source.buffer = shofarBuffer; swell.gain.setValueAtTime(volume, at); swell.gain.linearRampToValueAtTime(to, at + long); source.connect(swell); swell.connect(out); out.connect(ctx.destination);
+        source.start(at, from, long); const mine = shofarOn = { ctx, source, out }; source.onended = () => { if (shofarOn === mine) shofarOn = null; out.disconnect(); };
     } catch (e) {}
+}
+// Le chofar se tait en douceur : la partie est en pause, l'écran est quitté, ou le monde entier fait silence.
+function stopShofarSound(fade) {
+    shofarAsked++; const on = shofarOn; if (!on) return; shofarOn = null;
+    try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3; on.out.gain.setValueAtTime(1, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
 }
 
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.

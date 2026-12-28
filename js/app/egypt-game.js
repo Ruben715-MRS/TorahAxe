@@ -67,7 +67,7 @@ const EgyptGame = (function () {
     const group = id => id.replace(/\d+$/, ''), MANY = ['drink', 'straw', 'door', 'frog'], plague = id => E.PLAGUES.indexOf(id) + 1;
     const START_SOUND = { dam: 'playThunderSound', barad: 'playThunderSound', exodus: 'playVictorySound' };
     function begin() {
-        const s = E.current(game); if (!E.begin(game)) return; begun = clock; told = null; noteKey = ''; nextSound = clock + 0.4; bolt = -9; buzz(20); sound(START_SOUND[s.id] || (s.he ? 'playShofarSound' : 'playCorrectSound')); if (s.he && SinaiGame.whoosh) SinaiGame.whoosh(3.5, 0.1, 60, 320);
+        const s = E.current(game); if (!E.begin(game)) return; begun = clock; told = null; noteKey = ''; nextSound = clock + 0.4; bolt = -9; buzz(20); const start = START_SOUND[s.id] || (s.he ? 'playShofarSound' : 'playCorrectSound'); sound(start, start === 'playShofarSound' ? { call: 'shevarim' } : undefined); if (s.he && SinaiGame.whoosh) SinaiGame.whoosh(3.5, 0.1, 60, 320);
     }
     // Un but vient d'être atteint.
     function reached(r) {
@@ -209,7 +209,7 @@ const EgyptGame = (function () {
     let flames = [];
     function loop(now) { if (!running) return; if (!root.getClientRects().length) { pause(); return; } requestAnimationFrame(loop); const ms = last ? now - last : 16; last = now; if (!engine.lost()) draw(ms); }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; }
+    function pause() { running = false; sound('stopShofarSound'); }
 
     // --- Le montage ------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
@@ -228,7 +228,7 @@ const EgyptGame = (function () {
     // `onWheel` : rouvrir la roue, quand on n'en vient pas.
     let leave = () => {}, wheel = () => {}, toWheel = null;
     function open(node, onLeave, onWheel) {
-        close(); root = node; toWheel = onWheel; wheel = () => { if (!onWheel) return leave(); back = null; close(); onWheel(); }; onLeft = onLeave; leave = () => { back = null; close(); onLeave(); };
+        close(); sound('loadShofarSound'); root = node; toWheel = onWheel; wheel = () => { if (!onWheel) return leave(); back = null; close(); onWheel(); }; onLeft = onLeave; leave = () => { back = null; close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas'); canvas.setAttribute('aria-hidden', 'true'); ui = { layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')) }; root.replaceChildren(canvas, ui.layer, ui.veil);
         if (!wired) { wired = true; wire(node); } const mine = canvas; requestAnimationFrame(() => setTimeout(() => { if (canvas === mine) build(); }, 30));
     }

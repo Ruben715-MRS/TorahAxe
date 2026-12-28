@@ -15,7 +15,7 @@ const SinaiGame = (function () {
     let root, canvas, engine, forms = {}, land = null, ui = {};
     // `clock` : le temps du jeu ; `life` : celui du monde, qui se fige quand tout se tait.
     let mode = 'title', game = null, clock = 0, life = 0, last = 0, running = false, frames = 0;
-    let scene = 'title', cam, goal = null, turn = [0, 0], cut = true, dark = 0, passing = null, shift = 0, shiftGoal = 0, vp = null, snap = '', exposure = 0.7, tune = 0;
+    let scene = 'title', cam, goal = null, turn = [0, 0], cut = true, dark = 0, passing = null, shift = 0, shiftGoal = 0, vp = null, snap = '', exposure = 0.7, tune = 0, horn = 0;
     let sky = S.SKIES.fire, skyGoal = 'fire', prefs = { done: {} }, act = {}, pins = [], sparks = [], letters = {};
     // La montagne : le feu dans la roche, la nuée, le tremblement, la colonne de feu, la clarté du ciel ; `lift` : soulevée (0 à 1) ; `bolt` : l'éclair en cours.
     let fx = { burn: 1, cloud: 1, shake: 0, column: 0, halo: 0 }, speak = 0, lift = 0, bolt = null, nextBolt = 0;
@@ -197,15 +197,9 @@ const SinaiGame = (function () {
         gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + len * 0.4); gain.gain.linearRampToValueAtTime(0.0001, at + len);
         src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start(at); src.stop(at + len + 0.05);
     }
-    // Le chofar : une note tenue, au timbre de corne, qui monte à la fin. `volume` grandit d'un son à l'autre (Exode 19:19).
-    function chofar(len, volume) {
-        const ctx = ctxNow(); if (!ctx) return;
-        const at = ctx.currentTime + 0.02, horn = ctx.createBiquadFilter(), gain = ctx.createGain();
-        horn.type = 'bandpass'; horn.frequency.value = 880; horn.Q.value = 1;
-        gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume * 0.55, at + 0.2); gain.gain.linearRampToValueAtTime(volume, at + len - 0.5); gain.gain.exponentialRampToValueAtTime(0.0001, at + len);
-        horn.connect(gain); gain.connect(ctx.destination);
-        [1, 1.005, 2.003].forEach((k, n) => { const o = ctx.createOscillator(), g = ctx.createGain(); g.gain.value = n === 2 ? 0.25 : 1; o.type = 'sawtooth'; o.frequency.setValueAtTime(220 * k, at); o.frequency.linearRampToValueAtTime(233 * k, at + 0.5); o.frequency.setValueAtTime(233 * k, at + len - 0.9); o.frequency.exponentialRampToValueAtTime(349 * k, at + len - 0.6); o.connect(g); g.connect(horn); o.start(at); o.stop(at + len + 0.05); });
-    }
+    // Le chofar : une longue tékia guédola (js/audio.js). Sa force va de `volume` à `to`, et grandit d'une sonnerie à l'autre (Exode 19:19). BLAST : le temps d'une sonnerie, et un souffle.
+    const BLAST = 14.8;
+    function chofar(volume, to) { sound('playShofarSound', { call: 'gedola', volume: volume * 2.4, to: (to || volume) * 2.4 }); }
     function chord(list, len, volume) { const ctx = ctxNow(); if (ctx && typeof playNote === 'function') list.forEach((f, k) => playNote(ctx, f, ctx.currentTime + 0.02 + k * 0.12, len, { type: 'sine', volume, attack: len * 0.3 })); }
     function strike() {
         const a = near01(Math.floor(clock * 7)) * 6.283, m = mountAt(); bolt = { at: clock, x: m[0] + Math.cos(a) * 70, z: m[2] + 30 + Math.sin(a) * 45, seed: Math.floor(clock * 10) };
@@ -214,10 +208,12 @@ const SinaiGame = (function () {
     const roaring = () => { const id = idOf(); return !passing && mode === 'play' && (id === 'storm' || id === 'walk' || id === 'lift' || id === 'gift' && since() < C.GIFT[1].at - 0.8); };
     function ambience() {
         if (roaring() && clock > nextBolt) { const early = idOf() === 'storm' ? 1 - smooth(0, 9, since()) : 0; nextBolt = clock + 2.1 + 2.4 * near01(Math.floor(clock * 3)) + 1.6 * early; strike(); }
+        if (!roaring() && horn > clock) { horn = 0; sound('stopShofarSound', 0.8); }      // et le chofar se tait avec le monde
+        if (roaring() && clock >= horn && clock > act.at + 0.5) { const force = at => 0.05 + 0.17 * (idOf() === 'storm' ? smooth(0, 15, at) : 1); horn = clock + BLAST; chofar(force(since()), force(since() + BLAST)); }
         if (mode !== 'play' || clock < tune) return;
         const id = idOf(), place = placeOf(scene);
         if (id === 'gift' && since() > C.GIFT[1].at - 1) return;      // le silence
-        if (roaring()) { const k = id === 'storm' ? smooth(0, 15, since()) : 1; tune = clock + 5.2; chofar(4.6, 0.05 + 0.17 * k); whoosh(5.5, 0.1 + 0.08 * fx.shake, 45, 190); }
+        if (roaring()) { tune = clock + 5.2; whoosh(5.5, 0.1 + 0.08 * fx.shake, 45, 190); }
         else { tune = clock + 3.6 + near01(Math.floor(clock)) * 2; whoosh(4, place === 'mara' || place === 'elim' ? 0.016 : 0.012, 180, 560); }
     }
 
@@ -326,7 +322,7 @@ const SinaiGame = (function () {
         const k = C.giftAt(since()), g = C.GIFT[k]; if (k === act.part) return; act.part = k; act.partAt = clock;
         const line = el('div', 'dt-caption'), p = el('p', '', g.text); p.setAttribute('role', 'status'); line.append(p, el('small', '', g.ref));
         layer(topBar(button('mg-icon', T('skip'), endGift)), bottomOf(line));
-        if (g.kind === 'fire') { whoosh(9, 0.24, 40, 260); chofar(6.2, 0.26); }
+        if (g.kind === 'fire') { whoosh(9, 0.24, 40, 260); horn = clock + BLAST; chofar(0.26); }
         if (g.kind === 'all') { see('letters'); chord([130.8, 196, 261.6, 392], 5, 0.05); }
         if (g.kind === 'word') chord(k === 3 ? [130.8, 196, 329.6] : [146.8, 220, 370], 6, 0.045);
         if (g.kind === 'voices') { see('faces'); chord([261.6, 329.6, 392, 523.3], 6, 0.04); }
@@ -521,7 +517,7 @@ const SinaiGame = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; }
+    function pause() { running = false; horn = 0; sound('stopShofarSound'); }
 
     // --- Le montage --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
@@ -536,7 +532,7 @@ const SinaiGame = (function () {
         new MutationObserver(() => root && resume()).observe(root, { attributes: true, attributeFilter: ['class'] });
     }
     function open(node, onLeave) {
-        close();
+        close(); sound('loadShofarSound');
         root = node; onLeft = onLeave; leave = () => { close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas'); canvas.setAttribute('aria-hidden', 'true');
         ui = { pins: el('div', 'dt-pins'), layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')), turn: turnHint(T('turn')) };
@@ -569,7 +565,7 @@ const SinaiGame = (function () {
         const next = () => {
             if (canvas !== mine) return;
             const job = work.shift(); if (job) { job(); setTimeout(next, 0); return; }
-            clock = life = 0; tune = 0; shift = 0; cam = { eye: [0, 0, 0], target: [0, 0, -1], fov: 56 }; ui.ready = true;
+            clock = life = 0; tune = horn = 0; shift = 0; cam = { eye: [0, 0, 0], target: [0, 0, -1], fov: 56 }; ui.ready = true;
             touch(); showTitle(); resume();
             const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 200);
         };
