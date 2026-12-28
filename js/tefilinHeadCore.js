@@ -401,6 +401,6 @@
 
     return { WIDTH: WIDTH, THICK: THICK, BASE: BASE, BASE_H: BASE_H, SOCKET: SOCKET, HOUSE: HOUSE, HOUSE_H: HOUSE_H, HAIR: HAIR, FIT: FIT, HIGH: HIGH, LOW: LOW, START: START, PULL: PULL, POINTS: POINTS, LOOP_POINTS: LOOP_POINTS, KNOT_POINTS: KNOT_POINTS, TAIL_POINTS: TAIL_POINTS, BOX: BOX, SHIN: SHIN, FRONT: FRONT, RING: RING,
         WEAR: WEAR, KNOT_BIG: knotSteps('big'), KNOT_SMALL: knotSteps('small'), INTENTION: { he: 'לְשֵׁם קְדֻשַּׁת תְּפִלִּין', tr: 'Léchem kedouchat téfilin' },
-        clamp: clamp, smooth: smooth, worn: worn, head: head, shirt: shirt, around: around, hairline: hairline, slope: slope, cast: cast, collarAt: collarAt, headSkin: headSkin, shirtSkin: shirtSkin, inBox: inBox, knotKeys: knotKeys, knotLines: knotLines, knotFrame: knotFrame, outOf: outOf, turned: turned,
+        clamp: clamp, smooth: smooth, worn: worn, head: head, shirt: shirt, around: around, hairline: hairline, slope: slope, cast: cast, collarAt: collarAt, headSkin: headSkin, shirtSkin: shirtSkin, collar: collar, nets: nets, inBox: inBox, knotKeys: knotKeys, knotLines: knotLines, knotFrame: knotFrame, outOf: outOf, turned: turned,
         loop: loop, pose: worn3, between: between, forward: forward, tuning: tuning, alone: alone };
 }));

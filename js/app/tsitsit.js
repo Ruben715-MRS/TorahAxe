@@ -55,6 +55,14 @@ function tzCard(x) {
     card.appendChild(tzEl('h3', 'tf-card-title', x.title));
     const art = x.art ? tzArt(x.art) : null;
     if (art) card.appendChild(art);
+    // Les cinq étapes dessinées sont aussi celles du guide en 3D (js/app/talit.js).
+    if (x.art === 'atifa' && typeof openTalit === 'function') {
+        const open3d = tzEl('button', 'action-btn-wide', 'S\'envelopper pas à pas, en 3D');
+        open3d.type = 'button';
+        open3d.id = 'tz-talit-3d';
+        open3d.onclick = openTalit;
+        card.appendChild(open3d);
+    }
     const ul = tzEl('ul', 'tf-items');
     x.items.forEach(text => ul.appendChild(tzEl('li', '', text)));
     card.appendChild(ul);

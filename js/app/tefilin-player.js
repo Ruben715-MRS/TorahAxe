@@ -6,6 +6,7 @@
 //  - steps() : les étapes { id, title, text, … } ; view(étape) : { secs, at, w, h, yaw, pitch, once } — la durée du geste, le milieu, la largeur et la hauteur à voir, d'où l'on regarde ;
 //  - shaders, light, loading (le mot d'attente), note (sous la première étape), say(étape) : les mots à dire { he, tr } ou rien ; extra(étape, aller) : un bouton ou un choix de plus ;
 //  - build(engine) : { moment(étape, k) → { live, list, meshes, on }, labels, arrows } : au moment k du geste, le mot en grand, les formes à dessiner, celles à refaire, les repères à montrer ;
+//  - reach : la distance du soleil (cm), pour les ombres d'un grand sujet ;
 //  - basis(cam), sun(cam, vue) : facultatifs, un autre repère pour la vue, une autre lumière.
 const TefilinPlayer = function (spec) {
     'use strict';
@@ -89,7 +90,7 @@ const TefilinPlayer = function (spec) {
         // Quand le geste recommence, un bref fondu évite le saut.
         const cut = p.secs && !p.once ? Math.min(clamp(time / 0.25, 0, 1), clamp((WAIT + p.secs + HOLD - time) / 0.25, 0, 1)) : 1, L = spec.light, sun = spec.sun ? spec.sun(cam, camera) : L.sun;
         const vp = engine.frame({
-            ms, camera, parts: all, puffs: [], shadows: true, light: { dir: sun, center: camera.target, size: Math.max(16, p.h * 0.62), reach: 60 },
+            ms, camera, parts: all, puffs: [], shadows: true, light: { dir: sun, center: camera.target, size: Math.max(16, p.h * 0.62), reach: spec.reach || 60 },
             uniforms: { uSun: sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock },
             post: { cut: 3, uniforms: { uExposure: 0.62 * (playing ? 0.35 + 0.65 * cut : 1), uBloom: 0.02, uFlash: 0 } }
         });
