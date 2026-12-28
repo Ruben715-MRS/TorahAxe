@@ -336,6 +336,13 @@ function playConfettiSound(volume) {
     const now = ctx.currentTime + 0.01; playNote(ctx, 420, now, 0.13, { type: 'sine', glideTo: 90, volume: 0.32 * volume, attack: 0.003 }); playNoiseBurst(ctx, now, 0.5, { type: 'highpass', from: 2500, volume: 0.14 * volume });
 }
 
+// Une grenouille : deux petits coassements qui râpent.
+function playFrogSound(volume) {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const now = ctx.currentTime + 0.01, v = Math.min(1, volume === undefined ? 1 : volume), low = 150 + 90 * Math.random();
+    [0, 0.19].forEach(s => { for (let k = 0; k < 6; k++) playNote(ctx, low * (1 + 0.05 * k), now + s + k * 0.02, 0.022, { type: 'sawtooth', volume: 0.1 * v, attack: 0.002 }); });
+}
+
 let chompToggle = false;
 
 // `kind` : 'shoot' (tir du vaisseau), 'explosion' (une carte touchée), 'chomp' (un pas de Pac-Man, en « ouaka-ouaka »), 'flap' (un battement

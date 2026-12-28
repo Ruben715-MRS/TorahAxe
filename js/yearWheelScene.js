@@ -149,7 +149,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // --- Les noms gravés ----------------------------------------------------------------------------------------------------------------------------------------------
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
-        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב']);
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב',
+        'מצרים', 'גושן', 'פיתום', 'רעמסס', 'פרעה']);   // les cinq derniers : le pays d'Égypte (js/egyptGameScene.js)
     const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, page: 980 };
     // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.
     ATLAS.high = ATLAS.rows * ATLAS.h + ATLAS.page; ATLAS.names = ATLAS.rows * ATLAS.h / ATLAS.high;
@@ -513,5 +514,5 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         return out;
     }
 
-    root.YearWheelScene = { KIT: { put, plate, spot, cannon, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, MATSOT, PEOPLE, thin, BURST, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
+    root.YearWheelScene = { KIT: { dress, put, plate, spot, cannon, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, MATSOT, PEOPLE, thin, BURST, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
 }(self));

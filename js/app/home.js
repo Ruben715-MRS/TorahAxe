@@ -2155,6 +2155,7 @@ window.onload = async () => {
     if (window.location.hash === '#boussole') { openTool('kotel'); return; }
     if (window.location.hash === '#michkan') { openMishkanGame('screen-main'); return; }   // l'ancienne page michkan.html
     if (window.location.hash === '#roue') { openYearWheel('screen-main'); return; }        // « La roue de l'année », prototype hors du menu
+    if (window.location.hash === '#egypte') { openEgyptGame('screen-main'); return; }      // « L'Égypte », derrière la porte de Pessah de la roue
     // Premier lancement : la fiche d'accueil (profil et rite, js/app/first-profile.js).
     profileWelcomeMaybeShow();
 };

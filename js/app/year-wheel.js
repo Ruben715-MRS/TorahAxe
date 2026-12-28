@@ -11,7 +11,7 @@ const YearWheel = (function () {
     const turnTo = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
     const T = (key, vars) => t('yearwheel.' + key, vars), PREFS_KEY = 'torahaxe_yearwheel_v1', SELF = 'screen-yearwheel';
     // Les écrans en 3D : on rend d'abord la mémoire de la carte graphique.
-    const IN_3D = ['openSeaGame', 'openSinaiGame', 'openKippurGame', 'openArkGame'];
+    const IN_3D = ['openEgyptGame', 'openSeaGame', 'openSinaiGame', 'openKippurGame', 'openArkGame'];
 
     let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, after = {}, baked = {}, forms = {}, jobs = [];
     let mode = 'title', me, search = C.search(), quests = Q.load(), doneAt = {}, told = null, clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
@@ -98,6 +98,16 @@ const YearWheel = (function () {
         else pause();
         fn(SELF);
     }
+    // La porte de Pessah, au pied de la tour, mène en Égypte (js/app/egypt-game.js). Elle s'ouvre quand on s'approche ; on entre en la franchissant, ou par le bouton.
+    // `gateAt` : où l'on est devant elle, [à sa gauche ou à sa droite, à quelle distance].
+    const FRONT = C.axisOf(0), GATE = C.toWorld(0, C.TOWER.r0 + 0.6, 0); let ajar = 0;
+    const gateAt = () => { const p = C.toLocal(0, me.x, me.z); return [p[1], p[0] - C.TOWER.r0 - 0.6]; }, atGate = far => { const q = gateAt(); return me.y < 3 && Math.abs(q[0]) < far * 0.8 && q[1] > -1 && q[1] < far; };
+    function toEgypt() { sound('playCardSlideSound'); through(() => { const p = C.toWorld(0, C.TOWER.r0 + 17, 0); me = C.walker(p[0], p[1], FRONT); cam.yaw = FRONT; ajar = 0; visit('openEgyptGame'); }); }
+    function gate(add, dt) {
+        const open = mode === 'play' && atGate(24) ? 1 : 0; if (open && ajar < 0.02) sound('playCardPlaceSound'); ajar += (open - ajar) * near(open ? 2.6 : 1.6, dt); const y = FRONT + Math.PI, a = 1.8 * smooth(0, 1, ajar);
+        [-1, 1].forEach(c => { const f = forms['leaf' + c], x = c * 7, z = 1.05; if (f) add(f.mesh, [GATE[0], 9, GATE[1]], 16, [GATE[0] + x * Math.cos(y) - z * Math.sin(y), 0, GATE[1] + x * Math.sin(y) + z * Math.cos(y), y - c * a], undefined, f.faces); });
+        if (mode === 'play' && !passing && ajar > 0.6) { const q = gateAt(); if (me.y < 3 && Math.abs(q[0]) < 5.5 && q[1] < 3.2) toEgypt(); }
+    }
     // Le monde de Pessah dans le Chemin : la carte s'ouvre à sa hauteur.
     function toPath() { visit('openPath'); setTimeout(() => { const w = document.querySelector('#screen-path [data-world="pessah"]'); if (w) w.scrollIntoView({ block: 'start' }); }, 350); }
     const door = (name, label) => (typeof window[name] === 'function' ? button('mg-btn', label, () => visit(name)) : null);
@@ -166,6 +176,7 @@ const YearWheel = (function () {
         const feast = C.feastOf(C.tishriAt(me)), top = C.summitAt(me);
         if (feast) return say('tishri' + feast, card(T('tishri_' + feast), '', T('text_' + feast)));
         if (top) return say(top, card(T('at_' + top), 'שבת', T('text_' + top)));
+        if (atGate(20)) return say('egypt', card(T('at_egypt'), 'מצרים', T('text_egypt'), '', [button('mg-btn', T('enter_egypt'), toEgypt)]));
         if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < 128 ? say('tower', card(T('tower'), '', T(total() === 12 ? 'year_done' : 'text_tower'))) : say('', null);
         if (questOf(p) && quest(p)) return;
         const at = C.lookAt(me);
@@ -289,7 +300,7 @@ const YearWheel = (function () {
         const dt = clamp(ms / 1000, 0.001, 0.05); clock += dt; frames++;
         walk(dt); stream(); if (mode === 'play') { notice(); shrink(); }
         dark = clamp(dark + (passing ? 4 : -2.2) * dt, 0, 1);
-        if (passing && dark >= 1) { const fn = passing; passing = null; fn(); }
+        if (passing && dark >= 1) { const fn = passing; passing = null; fn(); if (!engine) return; }
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
         const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
@@ -316,6 +327,7 @@ const YearWheel = (function () {
         if (detail.mount) add(detail.mount.mesh, detail.mount.center, detail.mount.r, [shake * 0.16 * Math.sin(clock * 37), shake * 0.12 * Math.sin(clock * 43 + 1), shake * 0.12 * Math.sin(clock * 31 + 2), detail.mount.place[3]], undefined, detail.mount.faces);
         const sinai = seen([peak[0], 60, peak[1]], 75) ? Object.assign({ much: smooth(420, 170, far), bolt: bolt && { age: clock - bolt.at, seed: bolt.seed } }, st) : null;
         const blaze = fire.smoke > 0.03 && seen([house[0], 60, house[1]], 95) ? { much: smooth(420, 190, Math.hypot(c.eye[0] - house[0], c.eye[2] - house[1])), burn: fire.burn, smoke: fire.smoke } : null, inAv = over ? 0 : inMonth(AV) * fire.burn, hope = over ? 0 : inMonth(AV) * (1 - fire.soot);   // `hope` : après le feu, une lumière douce sur la façade
+        gate(add, dt); if (!engine) return;
         // Le Séfer Torah est en lévitation : il monte et descend lentement, et tourne sur lui-même, un tour en trois quarts de minute.
         if (forms.sefer) { const y = C.TOWER.scroll + (calm() ? 0 : 1.1 * Math.sin(clock * 0.7)); add(forms.sefer.mesh, [0, y, 0], forms.sefer.r + 1, [0, y, 0, C.axisOf(0) + Math.PI + (calm() ? 0 : clock * 0.14)], undefined, forms.sefer.faces); }
         const high = !over && C.summitAt(me) ? 1 : 0; summit += (high - summit) * near(2, dt);
@@ -411,6 +423,7 @@ const YearWheel = (function () {
         root.replaceChildren(); root = null;
     }
     // Les noms des mois, dessinés avec la police hébraïque de l'application, pour les plaques gravées ; dessous, la page du Séfer Torah, avec la police des sofrim.
+    const fonts = () => { const set = document.fonts; return (set && set.load ? Promise.race([Promise.all([set.load('700 100px "Frank Ruhl Libre"', 'ניסן'), set.load('100px "' + S.PAGE.font + '"', 'בראשית').catch(() => {})]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).catch(() => {}); };
     function atlas() {
         const A = S.ATLAS, sheet = document.createElement('canvas'), g = sheet.getContext('2d'); sheet.width = A.cols * A.w; sheet.height = A.high;
         g.fillStyle = '#000'; g.fillRect(0, 0, sheet.width, sheet.height); g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
@@ -436,7 +449,7 @@ const YearWheel = (function () {
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { const m = S.PEOPLE[id](); forms[id] = make(m); forms[id + '~'] = make(S.thin(m, 0.12)); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
-        work.push(() => { forms.sefer = make(S.sefer()); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
+        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
         restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
         const next = () => {
@@ -448,12 +461,11 @@ const YearWheel = (function () {
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
         };
-        const font = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('700 100px "Frank Ruhl Libre"', 'ניסן'), document.fonts.load('100px "' + S.PAGE.font + '"', 'בראשית').catch(() => {})]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
-        font.catch(() => {}).then(() => { if (canvas !== mine) return; engine.texture(atlas()); next(); });
+        fonts().then(() => { if (canvas !== mine) return; engine.texture(atlas()); next(); });
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller quelque part, regarder l'état.
-    return { open, close, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, reset: () => { C.MONTHS.forEach((m, i) => again(i)); }, all2: id => { quests[id].got = Q.QUESTS[id].items.map(i => i.id); count(); }, finish, info: () => ({ mode, bolt, gloom, quests, after: Object.keys(after), me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
+    return { open, close, atlas, fonts, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, reset: () => { C.MONTHS.forEach((m, i) => again(i)); }, all2: id => { quests[id].got = Q.QUESTS[id].items.map(i => i.id); count(); }, finish, info: () => ({ mode, bolt, gloom, quests, after: Object.keys(after), me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
 })();
 
 // Le prototype n'est pas dans l'onglet « Jouer » : on y entre par l'adresse index.html#roue (js/app/home.js).

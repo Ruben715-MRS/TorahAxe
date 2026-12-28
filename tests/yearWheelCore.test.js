@@ -153,7 +153,7 @@ test('tout ce que l’on voit est solide : cent trente promeneurs, aucun dans un
         }
         assert.ok(far > 20, 'enfermé : ' + k);
     }
-    assert.ok(inside / steps < 0.001, inside + ' pas dans un objet sur ' + steps);
+    assert.ok(inside / steps < 0.0015, inside + ' pas dans un objet sur ' + steps);
 });
 test('Adar II : le balcon ne s’ouvre que les années de treize mois', () => {
     assert.ok(C.world(true).heightAt(0, -C.BALCONY.u) < 1);

@@ -189,6 +189,18 @@
 .yw-where { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px; font-weight: 700; font-size: 18px; text-shadow: 0 1px 8px #000c, 0 1px 2px #000a; white-space: nowrap; overflow: hidden; }
 .yw-where .mg-he { font-size: 25px; line-height: 1.2; color: #ffd873; }
 .yw-count { border-color: var(--gold); }
+/* « L’Égypte » : la flèche vers le but, et la liste du récit. */
+.eg-way { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 14px; background: #0b1020c9; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.eg-way[hidden] { display: none; }
+.eg-way i { width: 13px; height: 18px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); }
+.is-watching .mg-stick, .is-watching .yw-jump { display: none !important; }
+.eg-list { display: flex; flex-direction: column; margin-top: 8px; }
+.mg .eg-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 4px 10px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.mg .eg-row.is-next { background: #ffd8731f; }
+.eg-n { width: 22px; color: var(--gold); font-weight: 700; text-align: center; }
+.eg-name { flex: 1; font-weight: 700; }
+.eg-row .mg-he { color: var(--gold); font-size: 20px; line-height: 1.2; }
+.eg-row.is-done::after { content: '✓'; color: var(--gold); font-weight: 700; }
 .yw-count:disabled { color: var(--gold); opacity: 1; }
 .yw-small { display: block; margin-top: 4px; color: var(--soft); font-size: 13px; }
 .mg .yw-jump { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); width: 84px; height: 84px; padding: 0; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; }

@@ -54,8 +54,15 @@
     function signs() {
         const m = new M(), on = (r, a, y, w, name) => put(m, s => plate(s, name, w), at(a, r, y), { yaw: a + PI });
         on(T.r0 + 1, front, 27, 34, 'פסח');
-        // La porte de Pessah, au pied : deux battants, encadrés de pierre.
-        put(m, s => { s.style(COL.dark, MAT.wood).box(-7, 0, -1, 7, 17, 0.6, 0.2).style(COL.pale, MAT.stone).box(-9.4, 0, -1, -7, 18.6, 1.6, 0.2).box(7, 0, -1, 9.4, 18.6, 1.6, 0.2).box(-10, 17, -1, 10, 20, 1.9, 0.2).style(COL.brass, MAT.gold).box(-0.25, 0.2, 0.6, 0.25, 16.8, 0.9, 0.05); [-1, 1].forEach(c => { [3, 8.5, 14].forEach(y => s.box(c * 3.6 - 3, y - 0.35, 0.6, c * 3.6 + 3, y + 0.35, 0.95, 0.1)); s.ball(c * 1.2, 8.5, 1.2, 0.6, 9); }); }, at(front, T.r0 + 0.6, 0), { yaw: front + PI });
+        // La porte de Pessah, au pied : l'encadrement de pierre, et derrière, l'Égypte que l'on aperçoit. Les deux battants (`leaf`) sont posés par l'écran, qui les ouvre quand on s'approche.
+        put(m, s => {
+            s.style(COL.pale, MAT.stone).box(-9.4, 0, -1, -7, 18.6, 1.6, 0.2).box(7, 0, -1, 9.4, 18.6, 1.6, 0.2).box(-10, 17, -1, 10, 20, 1.9, 0.2);
+            const paint = (c, z, pts) => { s.style(c, MAT.glow); const f = s.n; pts.forEach(p => { if (p[2]) s.color = p[2]; s.vertex([p[0], p[1], z], [0, 0, 1], 0, 0); }); for (let k = 1; k < pts.length - 1; k++) s.i.push(f, f + k, f + k + 1); };
+            const sky = q => [mix(1.7, 0.2, q), mix(1.02, 0.42, q), mix(0.42, 0.95, q)]; for (let k = 0; k < 8; k++) { const y0 = 5 + k * 1.5, a = sky(k / 8), b = sky((k + 1) / 8); paint(a, 0.3, [[-7, y0, a], [7, y0, a], [7, y0 + 1.5, b], [-7, y0 + 1.5, b]]); }
+            paint([2.6, 2.1, 1.2], 0.34, Array.from({ length: 16 }, (q, k) => [3.6 + 1.1 * cos(k / 16 * TAU), 12.4 + 1.1 * sin(k / 16 * TAU)]));
+            [[-2.6, 4.4, 5.4], [3, 3.1, 3.9]].forEach((p, k) => { paint([1.25, 0.78, 0.36], 0.38 + k * 0.03, [[p[0] - p[1], 5], [p[0] + p[1] * 0.25, 5], [p[0], 5 + p[2]]]); paint([0.62, 0.35, 0.17], 0.38 + k * 0.03, [[p[0] + p[1] * 0.25, 5], [p[0] + p[1], 5], [p[0], 5 + p[2]]]); });
+            paint([1.15, 0.78, 0.4], 0.46, [[-7, 0], [7, 0], [7, 5.2], [-7, 5.2]]); paint([1.5, 1.1, 0.6], 0.5, [[-3.4, 0], [3.4, 0], [0.8, 5.2], [-0.2, 5.2]]);
+        }, at(front, T.r0 + 0.6, 0), { yaw: front + PI });
         [0.36, 0.6, 0.84].forEach(k => on(T.r1 + 1.6, T.start + T.span * k, ramp(T.start + T.span * k) * 0.5, 30, 'ספירת העומר'));
         // Au premier étage, face à Nissan : Chavouot, ses tables, et, tout en haut du mur, le nom de Chabbat.
         on(T.inner + 1, front, 74, 20, 'שבועות'); on(T.inner + 1, front, 96, 24, 'שבת');
@@ -64,6 +71,11 @@
         [[0.34, 'ראש השנה'], [0.5, 'כיפור'], [0.7, 'סוכות'], [0.88, 'שמחת תורה']].forEach(q => { const a = T.start + T.span * q[0]; on(T.r2 + 1.6, a, mix(T.top, ramp2(a), 0.52), 13 + 14 * q[0], q[1]); });
         [0.12, 0.2, 0.42, 0.6, 0.79].forEach((k, n) => { const a = T.start + T.span * k; [-1, 1].forEach(s => sheaf(m, ...[at(a + s * 0.03, T.r2 + 3.4, 0)].flatMap(p => [p[0], T.top, p[2]]), 1, n * 2 + s)); });
         return m;
+    }
+    // Un battant, son gond en x = 0 ; `c` : -1, celui de gauche ; 1, celui de droite.
+    function leaf(c) {
+        const s = new M(), x = (a, b) => [min(-c * a, -c * b), max(-c * a, -c * b)], q = x(0, 6.95); s.style(COL.dark, MAT.wood).box(q[0], 0.1, -0.3, q[1], 16.9, 0.3, 0.1); s.style(COL.brass, MAT.gold);
+        [3, 8.5, 14].forEach(y => { const e = x(0.4, 6.6); s.box(e[0], y - 0.35, 0.3, e[1], y + 0.35, 0.55, 0.1); }); const e = x(6.6, 6.95); s.box(e[0], 0.2, 0.28, e[1], 16.8, 0.52, 0.05); return s.ball(-c * 5.8, 8.5, 0.85, 0.6, 9);
     }
     function omer() { const m = new M(); for (let n = 1; n <= 49; n++) { const a = T.start + C.sheafAngle(n), p = at(a, T.r1 - 3.4, ramp(a)); sheaf(m, p[0], p[1], p[2], n % 7 ? 0.82 : 1.15, n); } return m; }
 
@@ -264,5 +276,5 @@
     }
 
     S.TOWER = { base, signs, omer, tishri, feast };
-    S.sefer = sefer; S.PAGE = { lines: PAGE, column: COLUMN, font: FONT, draw: drawPage };
+    S.leaf = leaf; S.sefer = sefer; S.PAGE = { lines: PAGE, column: COLUMN, font: FONT, draw: drawPage };
 }(self));
