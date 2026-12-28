@@ -142,13 +142,14 @@ function playThunderSound() {
 // Un vrai chofar, et non un son fabriqué : l'enregistrement des sonneries de l'Admor de Sitré Haïm, remis par Ruben (assets/sounds/chofar.m4a). C'est le seul chofar de l'application.
 // Chaque sonnerie est jouée entière : [début, fin] en secondes dans l'enregistrement.
 const SHOFAR_CALLS = { tekia: [0.42, 8.95], shevarim: [9.5, 12.98], terua: [12.97, 15.7], gedola: [16.88, 30.8] };
-let shofarBuffer = null, shofarLoading = null, shofarOn = null, shofarAsked = 0;
+let shofarBuffer = null, shofarLoading = null, shofarDecoder = null, shofarOn = null, shofarAsked = 0;
 // À l'ouverture d'un jeu où il sonne, pour qu'il parte à l'heure.
 function loadShofarSound() {
     if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
-    if (!shofarLoading) shofarLoading = fetch('assets/sounds/chofar.m4a').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-        .then(data => new Promise((ok, no) => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100).decodeAudioData(data, ok, no)))
-        .then(buffer => { shofarBuffer = buffer; }).catch(() => { shofarLoading = null; });
+    // Dans l'application iPhone, Capacitor livre les fichiers audio sans code de réponse (status 0, ok faux) : ce n'est pas une erreur.
+    if (!shofarLoading) shofarLoading = fetch('assets/sounds/chofar.m4a').then(r => { if (!r.ok && r.status !== 0) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(data => new Promise((ok, no) => { shofarDecoder = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100); shofarDecoder.decodeAudioData(data, ok, no); }))
+        .then(buffer => { shofarBuffer = buffer; shofarDecoder = null; }).catch(e => { shofarLoading = null; console.warn('chofar', e); });
     return shofarLoading;
 }
 // `call` : la sonnerie (la tékia par défaut) ; `volume` : sa force ; `to` : la force à la fin, quand elle grandit. Une seule sonnerie à la fois.
