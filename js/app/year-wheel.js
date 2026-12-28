@@ -1,7 +1,7 @@
 // =========================================================================
 // === « LA ROUE DE L'ANNÉE » : LA PROMENADE EN 3D (prototype, hors du menu : index.html#roue) ===
 // =========================================================================
-// La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les quêtes des autres mois dans js/yearWheelQuests.js, les formes dans js/yearWheelScene.js et js/yearWheelMonths.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
+// La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les quêtes des autres mois dans js/yearWheelQuests.js, les formes dans js/yearWheelScene.js, js/yearWheelMonths.js et js/yearWheelTower.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
 // qui le suit, les panneaux et les portes vers le reste de l'application. Les textes : ui/fr.json et ui/en.js (yearwheel).
 // Pour que le téléphone suive : on ne dessine que ce qui est dans l'image (Gl3d.frustum), et le détail d'un mois n'est fabriqué que lorsqu'on s'en approche.
 const YearWheel = (function () {
@@ -15,7 +15,7 @@ const YearWheel = (function () {
 
     let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, after = {}, baked = {}, forms = {}, jobs = [];
     let mode = 'title', me, search = C.search(), quests = Q.load(), doneAt = {}, told = null, clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
-    let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', gait = 0, stride = 0, spy = null, gloom = 0, ember = 0;
+    let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', gait = 0, stride = 0, spy = null, gloom = 0, ember = 0, summit = 0;
     // Le Sinaï : l'éclair en cours, le prochain, et le prochain son de chofar.
     let bolt = null, nextBolt = 0, nextHorn = 0;
     const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,7 +81,8 @@ const YearWheel = (function () {
     function showMap() {
         const box = el('div', 'yw-map'), grid = el('div', 'yw-grid'), at = C.placeOf(me), spots = C.MONTHS.map((m, i) => i).concat(world.leap ? ['adar2'] : []);
         spots.forEach(i => { const b = button('kg-chapter' + (i === at ? ' is-next' : '') + (finished(i) ? ' is-done' : ''), '', () => go(i)); b.append(hebrew(monthHe(i)), el('span', '', T('name_' + monthId(i))), el('small', '', T('feast_' + monthId(i)))); grid.append(b); });
-        const tower = button('kg-chapter yw-tower', '', () => go('tower')); tower.append(el('span', '', T('tower')), el('small', '', T('tower_small'))); grid.append(tower);
+        const tower = button('kg-chapter', '', () => go('tower')); tower.append(el('span', '', T('tower')), el('small', '', T('tower_small'))); grid.append(tower);
+        const peak2 = button('kg-chapter', '', () => go('peak')); peak2.append(el('span', '', T('peak')), el('small', '', T('peak_small'))); grid.append(peak2);
         const head = el('div', 'mg-top'); head.append(el('h2', 'yw-map-title', T('map_title')), el('span', 'yw-total', T('map_done', { n: total() })), button('mg-icon mg-quit', T('close'), play));
         box.append(head, grid); stick = [0, 0]; mode = 'map'; layer(box);
     }
@@ -161,6 +162,10 @@ const YearWheel = (function () {
         const day = C.omerAt(me);
         if (day === 50) return say('chavouot', card(T('shavuot'), 'שבועות', T(total() === 12 ? 'year_done' : 'text_shavuot')));
         if (day) return say('omer' + day, card(T('omer', { n: day }), 'ספירת העומר', omerText(day)));
+        // La montée de Tichri, puis le sommet.
+        const feast = C.feastOf(C.tishriAt(me)), top = C.summitAt(me);
+        if (feast) return say('tishri' + feast, card(T('tishri_' + feast), '', T('text_' + feast)));
+        if (top) return say(top, card(T('at_' + top), 'שבת', T('text_' + top)));
         if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < 128 ? say('tower', card(T('tower'), '', T(total() === 12 ? 'year_done' : 'text_tower'))) : say('', null);
         if (questOf(p) && quest(p)) return;
         const at = C.lookAt(me);
@@ -213,14 +218,17 @@ const YearWheel = (function () {
             const a = clock * 0.045 - 0.35, k = tall ? 1.55 : 1;
             return { eye: [Math.sin(a) * 640 * k, 300 * k + 16 * Math.sin(clock * 0.13), Math.cos(a) * 640 * k], target: [0, tall ? 70 : 34, 0], fov: 0.82, near: 2, shift: tall ? -0.18 : 0 };
         }
-        const base = [me.x, me.y + 3.7, me.z], cp = Math.cos(cam.pitch), dir = [-Math.sin(cam.yaw) * cp, -Math.sin(cam.pitch), Math.cos(cam.yaw) * cp], want = tall ? 17 : 14;
+        const base = [me.x, me.y + 3.7, me.z], cp = Math.cos(cam.pitch), dir = [-Math.sin(cam.yaw) * cp, -Math.sin(cam.pitch), Math.cos(cam.yaw) * cp], want = Math.min(tall ? 17 : 14, dir[1] < 0 ? 2.9 / -dir[1] : 99);   // le regard levé : la caméra se rapproche, sans descendre sous les pieds
         // Rien entre la caméra et le personnage : on avance le long du rayon tant que la voie est libre.
         let free = want;
         for (let k = 1; k <= 14; k++) { const d = want * k / 14, x = base[0] + dir[0] * d, z = base[2] + dir[2] * d; if (under(x, z, base[1] + dir[1] * d) > base[1] + dir[1] * d - 0.8) { free = Math.max(2.6, d - want / 14); break; } }
         if (!cam.ready) { cam.dist = free; cam.y = base[1]; cam.ready = true; }
         cam.dist += (free - cam.dist) * near(free < cam.dist ? 14 : 2.4, dt); cam.y += (base[1] - cam.y) * near(9, dt); base[1] = cam.y;
         const q = calm() ? 0 : quake() * 0.09; if (q) { base[0] += q * Math.sin(clock * 23 + 2); base[1] += q * Math.sin(clock * 29); }
-        return { eye: V.add(base, V.mul(dir, cam.dist)), target: V.add(base, [0, 0.5, 0]), fov: tall ? 1.12 : 0.94, near: 0.4, shift: tall ? 0.16 : little() ? 0.2 : 0 };
+        // Au sommet de la tour, quand on regarde vers la table, l'image se relève : le Séfer Torah, au-dessus, entre dans le cadre.
+        const r = Math.hypot(me.x, me.z), look = C.summitAt(me) && r > 4 ? smooth(-0.1, 0.7, -(Math.sin(cam.yaw) * me.x - Math.cos(cam.yaw) * me.z) / r) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch) : 0;
+        cam.lift += (look - cam.lift) * near(2, dt);
+        return { eye: V.add(base, V.mul(dir, cam.dist)), target: V.add(base, [0, 0.5 + cam.lift * 0.2 * cam.dist, 0]), fov: (tall ? 1.12 : 0.94) + 0.2 * cam.lift, near: 0.4, shift: tall ? 0.16 : little() ? 0.2 : 0 };
     }
 
     // --- Une image ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -282,16 +290,19 @@ const YearWheel = (function () {
         const fx = effects(add, over), far = Math.hypot(c.eye[0] - peak[0], c.eye[2] - peak[1]), shake = calm() ? 0 : quake();
         if (detail.mount) add(detail.mount.mesh, detail.mount.center, detail.mount.r, [shake * 0.16 * Math.sin(clock * 37), shake * 0.12 * Math.sin(clock * 43 + 1), shake * 0.12 * Math.sin(clock * 31 + 2), detail.mount.place[3]], undefined, detail.mount.faces);
         const sinai = seen([peak[0], 60, peak[1]], 75) ? Object.assign({ much: smooth(420, 170, far), bolt: bolt && { age: clock - bolt.at, seed: bolt.seed } }, st) : null;
+        // Le Séfer Torah est en lévitation : il monte et descend lentement, et tourne sur lui-même, un tour en trois quarts de minute.
+        if (forms.sefer) { const y = C.TOWER.scroll + (calm() ? 0 : 1.1 * Math.sin(clock * 0.7)); add(forms.sefer.mesh, [0, y, 0], forms.sefer.r + 1, [0, y, 0, C.axisOf(0) + Math.PI + (calm() ? 0 : clock * 0.14)], undefined, forms.sefer.faces); }
+        const high = !over && C.summitAt(me) ? 1 : 0; summit += (high - summit) * near(2, dt);
         fx.rains.forEach(q => { if (forms.drops) add(forms.drops.mesh, [q[0], q[1] + q[3] / 2, q[2]], Math.hypot(q[4], q[3]), [q[0], q[1], q[2], q[3]], [q[5], 0, 0, q[4]], forms.drops.faces, true); });
         if (!over) living(hero, me.x, me.y, me.z, me.yaw, stride, gait, 0.86);
         // Une lueur sur les morceaux tout proches ; avec un indice, une colonne de lumière sur le plus proche.
         const marks = fx.marks, goal = mode === 'play' && clock < hintUntil && target();
         if (goal) { const y = C.ground(goal[0], goal[1]); for (let k = 0; k < 7; k++) marks.push([goal[0], y + 1 + k * 5, goal[1], 2.6]); }
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
-        const F = C.NISAN.fire, fp = fx.light || C.toWorld(0, F.u, F.v), heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
+        const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
-            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: [fp[0], 6, fp[1]], uFireC: V.mul([5, 2.2, 0.7], flick * (0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
+            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : V.mul([5, 2.2, 0.7], flick * (0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
                 uStorm: gloom, uBurn: st.burn * flick, uBlaze: Math.min(1, st.burn) * mix(0.35, 0.62, ember), uHalo: V.norm(V.sub([peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(st.halo * (over ? 0.25 : inMonth(SIVAN))), uHaloC: given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
             post: { cut: 1.2, uniforms: { uExposure: L.exp * (over ? 1.25 : 1) * (1 - dark), uBloom: 0.12, uFlash: 0.1 * flash * flash * gloom } }
         });
@@ -341,7 +352,7 @@ const YearWheel = (function () {
     function touch() {
         let id = null, x = 0, y = 0;
         canvas.addEventListener('pointerdown', e => { if (id !== null) return; id = e.pointerId; x = e.clientX; y = e.clientY; canvas.setPointerCapture(id); });
-        canvas.addEventListener('pointermove', e => { if (e.pointerId !== id || mode !== 'play') return; const h = Math.min(canvas.clientHeight, canvas.clientWidth), dx = (e.clientX - x) / h, dy = (e.clientY - y) / h; x = e.clientX; y = e.clientY; cam.yaw += dx * 3; cam.pitch = clamp(cam.pitch - dy * 2, -1.15, 0.3); dragged = clock; });
+        canvas.addEventListener('pointermove', e => { if (e.pointerId !== id || mode !== 'play') return; const h = Math.min(canvas.clientHeight, canvas.clientWidth), dx = (e.clientX - x) / h, dy = (e.clientY - y) / h; x = e.clientX; y = e.clientY; cam.yaw += dx * 3; cam.pitch = clamp(cam.pitch - dy * 2, -1.15, 0.8); dragged = clock; });
         ['pointerup', 'pointercancel'].forEach(n => canvas.addEventListener(n, e => { if (e.pointerId === id) id = null; }));
     }
     function wire(node) {
@@ -371,15 +382,16 @@ const YearWheel = (function () {
         if (lose) lose.loseContext();
         root.replaceChildren(); root = null;
     }
-    // Les noms des mois, dessinés avec la police hébraïque de l'application, pour les plaques gravées.
+    // Les noms des mois, dessinés avec la police hébraïque de l'application, pour les plaques gravées ; dessous, la page du Séfer Torah, avec la police des sofrim.
     function atlas() {
-        const A = S.ATLAS, sheet = document.createElement('canvas'), g = sheet.getContext('2d'); sheet.width = A.cols * A.w; sheet.height = A.rows * A.h;
+        const A = S.ATLAS, sheet = document.createElement('canvas'), g = sheet.getContext('2d'); sheet.width = A.cols * A.w; sheet.height = A.high;
         g.fillStyle = '#000'; g.fillRect(0, 0, sheet.width, sheet.height); g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         S.NAMES.forEach((name, k) => {
             const x = (k % A.cols) * A.w, y = Math.floor(k / A.cols) * A.h; g.lineWidth = 3; g.strokeRect(x + 12, y + 12, A.w - 24, A.h - 24);
             let px = 128; g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; const w = g.measureText(name).width; if (w > A.w - 70) { px = px * (A.w - 70) / w; g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; }
             g.fillText(name, x + A.w / 2, y + A.h / 2 + px * 0.04);
         });
+        S.PAGE.draw(g, A.rows * A.h, sheet.width, A.page);
         return sheet;
     }
     function build() {
@@ -392,23 +404,23 @@ const YearWheel = (function () {
         baked = {}; const keep = (f, turn, solid) => () => fixed.push(make(f(), turn, solid)), work = [keep(S.clouds), keep(S.plaza), keep(() => S.balcony(leap), 0, 'balcony')];
         for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), i * C.SECTOR, 'gate' + i)); }
         // Les murs et les garde-corps de la tour sont dans YearWheelCore ; ses objets se lisent sur les formes.
-        Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'signs' || id === 'omer' ? id : '')));
+        Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'base' ? '' : 'tower-' + id)));
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { forms[id] = make(S.PEOPLE[id]()); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
-        work.push(() => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
+        work.push(() => { forms.sefer = make(S.sefer()); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
         restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
         const next = () => {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
-            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; nextBolt = 2; nextHorn = 1; gloom = 0;
-            cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false }; me = C.entry(today); ui.ready = true; touch();
+            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; nextBolt = 2; nextHorn = 1; gloom = summit = 0;
+            cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
         };
-        const font = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('700 100px "Frank Ruhl Libre"', 'ניסן'), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
+        const font = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('700 100px "Frank Ruhl Libre"', 'ניסן'), document.fonts.load('100px "' + S.PAGE.font + '"', 'בראשית').catch(() => {})]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
         font.catch(() => {}).then(() => { if (canvas !== mine) return; engine.texture(atlas()); next(); });
     }
 

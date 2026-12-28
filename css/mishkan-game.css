@@ -208,13 +208,12 @@
 .yw-grid .is-done::after { content: '✓'; position: absolute; top: 6px; right: 10px; color: var(--gold); font-weight: 700; }
 .yw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
 .yw-grid .mg-he { font-size: 21px; line-height: 1.15; color: var(--gold); text-align: left; }
-.yw-grid .yw-tower { grid-column: span 2; }
 .mg-title .sg-toggle { margin-bottom: 14px; }
 @media (orientation: portrait) {
     .yw-bottom .mg-visit-note { max-width: 100%; margin: 0 0 142px; width: 100%; }
     .yw-where { font-size: 16px; }
     .yw-where .mg-he { font-size: 21px; }
     .yw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .yw-grid .yw-tower:nth-child(even) { grid-column: auto; }
+    .yw-grid > :last-child:nth-child(odd) { grid-column: span 2; }
 }
 @media (max-width: 480px) { .yw-where span:not(.mg-he) { display: none; } .yw-count { padding: 0 9px; } }

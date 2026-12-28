@@ -1,14 +1,14 @@
 // =========================================================================
-// === TORAHAXE — « LA ROUE DE L'ANNÉE » : LE DÉCOR EN 3D (la roue, Nissan, la tour) ===
+// === TORAHAXE — « LA ROUE DE L'ANNÉE » : LE DÉCOR EN 3D (la roue, Nissan) ===
 // =========================================================================
 // PROTOTYPE. Même repère que js/yearWheelCore.js. Une grande maquette de bois et de laiton, posée au-dessus des nuages : tout est calculé, rien à télécharger.
 // Chaque mois est dessiné comme s'il était au nord (x = v, z = -u), puis tourné à sa place : `month(i)` donne son sol et ses grands objets. Le détail est à part, `NISAN` pour
-// Nissan et js/yearWheelMonths.js pour les autres : des morceaux que l'écran ne fabrique que lorsqu'on s'en approche, et rend quand on s'en éloigne.
+// Nissan et js/yearWheelMonths.js pour les autres (la tour est dans js/yearWheelTower.js) : des morceaux que l'écran ne fabrique que lorsqu'on s'en approche, et rend quand on s'en éloigne.
 // Les personnes, les palmiers et la lumière viennent de « La montée à Jérusalem », de « La mer s'ouvre » et du « Don de la Torah ».
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, V = G.V, C = root.YearWheelCore, S = root.AliyaGameScene, W = root.YearWheelWonders, B = S.shaders, lin = S.lin;
-    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, carved: 33, cloud: 34, gem: 36, glow: 39, wing: 40 }, W.MAT);
+    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, carved: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46 }, W.MAT);
     const { sin, cos, PI, max, min, abs, hypot } = Math, TAU = PI * 2, R = C.R, T = C.TOWER;
     const mix = (a, b, k) => a + (b - a) * k, smooth = C.smooth, noise = C.noise;
     const COL = { wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
@@ -48,6 +48,11 @@ ${W.glsl.top}void main(){
  vec2 face=abs(N.y)>.6?P.xz:abs(N.x)>abs(N.z)?P.zy:P.xy;
  if(vMat==42){o=vec4(uHor*.85+uZen*.35+uSunC*.05+.05,1.);return;}
  if(vMat==39){o=vec4(base*(vUv.x>0.?1.+.12*sin(uTime*7.+P.x*3.):1.),1.);return;}
+ if(vMat==45){
+  // Le parchemin du Séfer Torah : une clarté qui bouge lentement, et des lettres noires (« feu noir sur feu blanc »). vUv.x < 0 : le dos, sans lettres.
+  float g=vUv.x<0.?0.:smoothstep(.2,.65,texture(uAtlas,vUv).r),f=fbm(P*.16+vec3(0.,-uTime*.22,0.));
+  vec3 c=mix(vec3(3.1,2.3,1.25),vec3(5.2,4.4,3.),smoothstep(.25,.75,f))*(.86+.14*abs(dot(N,Vw)))*mix(.62,1.15,smoothstep(20.,170.,dist));c=mix(c,vec3(.035,.014,.006),g);
+  float w=1.-exp(-pow(dist*uFog,1.35));o=vec4(mix(c,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.92,w*.6),1.);return;}
  if(vMat==1||vMat==15){metal=1.;float g=noise(P*2.);rough=.3+.16*g;base*=.82+.25*g;N=bump(N,P,g*.03*near);}
  else if(vMat==2||vMat==14||vMat==11||vMat==16){vec2 size=vMat==14?vec2(5.2,3.6):vMat==16?vec2(2.2,1.1):vec2(4.6,2.1);vec2 b=blocks(vMat==14?vUv:face,size);float far=smoothstep(420.,90.,dist),g=fbm(P*.8);
   base*=mix(1.,.8+.34*b.y,far)*(.82+.34*g);base*=mix(1.,mix(.58,1.,b.x),far);N=bump(N,P,(b.x*.09+g*.06)*near);rough=vMat==11?.4:.85;}
@@ -88,6 +93,7 @@ ${W.glsl.top}void main(){
   // La mer de nuages, sous la roue.
   float t=uTime*.6;vec3 q=vec3(P.x*.0052+t*.004,0.,P.z*.0052);float n=fbm(q),n2=fbm(q*3.3+vec3(0.,t*.01,0.));float h=n+.32*n2,l=clamp((h-fbm(q+vec3(uSun.x,0.,uSun.z)*.12)-.32*n2)*3.2+.55,0.,1.);
   base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));o=vec4(mix(base,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.95,fogc),1.);return;}
+ else if(vMat==46){float g=texture(uAtlas,vUv).r;base=mix(base*(.8+.3*noise(P*5.)),vec3(.86,.6,.25),g);metal=g*.8;rough=mix(.85,.4,g);N=bump(N,P,g*.05*near);}
  else if(vMat==36){rough=.08;extra=base*(.25+.35*pow(1.-clamp(dot(N,Vw),0.,1.),2.));}
 ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4),vMat==5?.3:.16);
  vec3 amb=mix(uGnd*.8,mix(uHor,uZen,.42),N.y*.5+.5)*ao;
@@ -134,12 +140,15 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
         'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר']);
-    const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160 };
+    const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, page: 980 };
+    // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.
+    ATLAS.high = ATLAS.rows * ATLAS.h + ATLAS.page; ATLAS.names = ATLAS.rows * ATLAS.h / ATLAS.high;
+    const spot = (name, a, b) => { const k = NAMES.indexOf(name); return [(k % ATLAS.cols + 0.004 + a * 0.992) / ATLAS.cols, (Math.floor(k / ATLAS.cols) + 0.99 - b * 0.98) / ATLAS.rows * ATLAS.names]; };
     // Une plaque de largeur w, face vers +z ; ses clous et son cadre.
     function plate(m, name, w) {
-        const k = NAMES.indexOf(name), h = w * ATLAS.h / ATLAS.w, u0 = (k % ATLAS.cols) / ATLAS.cols, v0 = Math.floor(k / ATLAS.cols) / ATLAS.rows;
+        const h = w * ATLAS.h / ATLAS.w;
         m.style(COL.brass, MAT.gold).box(-w / 2 - h * 0.06, -h * 0.56, -h * 0.1, w / 2 + h * 0.06, h * 0.56, -0.02, h * 0.05);
-        m.style([1, 1, 1], MAT.sign).sheet((a, b) => [mix(-w / 2, w / 2, a), mix(-h / 2, h / 2, b), 0.03], 1, 1, (a, b) => [u0 + (0.004 + a * 0.992) / ATLAS.cols, v0 + (0.99 - b * 0.98) / ATLAS.rows]);
+        m.style([1, 1, 1], MAT.sign).sheet((a, b) => [mix(-w / 2, w / 2, a), mix(-h / 2, h / 2, b), 0.03], 1, 1, (a, b) => spot(name, a, b));
         m.style(COL.brass, MAT.gold); [-1, 1].forEach(s => m.ball(s * w * 0.47, 0, 0.05, h * 0.055, 8));
         return m;
     }
@@ -374,53 +383,6 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
             return m; }
     };
 
-    // --- La tour ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-    // Le pied est fini : la porte de Pessah, la rampe de l'Omer et la terrasse de Chavouot. Au-dessus, Tichri, Souccot et Chabbat ne sont encore que des volumes.
-    const ramp = a => C.rampY(a - T.start), end = T.start + T.span;
-    function towerBase() {
-        const m = new M(), wood = MAT.carved;
-        const wall = (r, a0, a1, low, high, mat, color, n, reps) => { m.style(color, mat); around(m, a0, a1, (a, t) => [r, mix(low(a), high(a), t)], n, reps ? 6 : 1, (q, t) => { const a = mix(a0, a1, q); return [a * r, reps ? mix(low(a), high(a), t) / 11.2 : t * 0.998 + 0.001]; }); };
-        const zero = () => -1, floor = a => ramp(a);
-        // La rampe, son parement et ses garde-corps.
-        m.style(COL.pale, MAT.paving); around(m, T.start, end, (a, t) => [mix(T.r0, T.r1, t), ramp(a)], 150, 3, (q, t) => [q * 380, mix(T.r0, T.r1, t)]);
-        wall(T.r1, T.start, end, zero, floor, wood, COL.wood, 150, true);
-        wall(T.r1 + 0.7, T.start, end, a => ramp(a) - 1.6, a => ramp(a) + 2, wood, COL.wood, 150); wall(T.r1 - 0.7, T.start, end, a => ramp(a) - 0.2, a => ramp(a) + 2, MAT.wood, COL.wood, 150);
-        [[2.1, 0.55], [-1.7, 0.45]].forEach(q => { const pts = []; for (let k = 0; k <= 180; k++) { const a = mix(T.start, end, k / 180); pts.push([sin(a) * T.r1, ramp(a) + q[0], -cos(a) * T.r1]); } m.style(COL.brass, MAT.gold).tube(pts, q[0] > 0 ? 0.95 : 0.6, 8); });
-        [T.start, end].forEach((a, k) => { const s = sin(a), c = -cos(a), y = ramp(a); m.style(COL.wood, MAT.wood).sheet((u, v) => { const r = mix(T.r0, T.r1, u); return [s * r, mix(-1, y, v), c * r]; }, 2, 2); m.style(COL.pale, MAT.stone).lathe(s * T.r1, c * T.r1, [[2.2, y - 1.5], [2.2, y + 3.6], [2.7, y + 4], [2.7, y + 4.6], [0, y + 4.7]], 14).style(COL.gem, MAT.gem).ball(s * T.r1, y + 6, c * T.r1, 1.6, 12); if (k) m.style(COL.brass, MAT.gold).tube([[s * T.r0, y + 2.2, c * T.r0], [s * T.r1, y + 2.2, c * T.r1]], 0.7, 8).style(COL.wood, MAT.wood).tube([[s * T.r0, y + 0.9, c * T.r0], [s * T.r1, y + 0.9, c * T.r1]], 0.9, 6); });
-        // Le premier étage : le bois sculpté, des ceintures de laiton, des pierres vertes.
-        wall(T.r0, 0, TAU, zero, () => T.top - 0.05, wood, lin('#9c6735'), 120, true);
-        [0.4, 33.6, 44.8, 54.6].forEach(y => { const p = []; for (let k = 0; k <= 120; k++) { const a = k / 120 * TAU; p.push([sin(a) * T.r0, y, -cos(a) * T.r0]); } m.style(COL.brass, MAT.gold).tube(p, 0.8, 8); });
-        for (let k = 0; k < 24; k++) { const a = k / 24 * TAU; m.style(COL.gem, MAT.gem).ball(sin(a) * T.r0, 49.6, -cos(a) * T.r0, 1.5, 10); }
-        m.style(COL.pale, MAT.paving); around(m, 0, TAU, (a, t) => [mix(T.inner - 2, T.r0, t), T.top], 90, 2, (q, t) => [q * 290, mix(T.inner, T.r0, t)]);
-        // Le garde-corps de la terrasse, ouvert là où la rampe arrive.
-        const a0 = end + 0.02, a1 = end + TAU - 0.24; wall(T.r0 - 0.5, a0, a1, () => T.top, () => T.top + 2.2, MAT.wood, COL.wood, 110); { const p = []; for (let k = 0; k <= 120; k++) { const a = mix(a0, a1, k / 120); p.push([sin(a) * (T.r0 - 0.4), T.top + 2.4, -cos(a) * (T.r0 - 0.4)]); } m.style(COL.brass, MAT.gold).tube(p, 0.7, 8); }
-        return m;
-    }
-    function towerSigns() {
-        const m = new M(), f = C.axisOf(0), on = (r, a, y, w, name) => put(m, s => plate(s, name, w), [sin(a) * r, y, -cos(a) * r], { yaw: a + PI });
-        on(T.r0 + 1, f, 27, 34, 'פסח');
-        // La porte de Pessah, au pied : deux battants, encadrés de pierre.
-        put(m, s => { s.style(COL.dark, MAT.wood).box(-7, 0, -1, 7, 17, 0.6, 0.2).style(COL.pale, MAT.stone).box(-9.4, 0, -1, -7, 18.6, 1.6, 0.2).box(7, 0, -1, 9.4, 18.6, 1.6, 0.2).box(-10, 17, -1, 10, 20, 1.9, 0.2).style(COL.brass, MAT.gold).box(-0.25, 0.2, 0.6, 0.25, 16.8, 0.9, 0.05); [-1, 1].forEach(c => { [3, 8.5, 14].forEach(y => s.box(c * 3.6 - 3, y - 0.35, 0.6, c * 3.6 + 3, y + 0.35, 0.95, 0.1)); s.ball(c * 1.2, 8.5, 1.2, 0.6, 9); }); }, [sin(f) * (T.r0 + 0.6), 0, -cos(f) * (T.r0 + 0.6)], { yaw: f + PI });
-        [0.36, 0.6, 0.84].forEach(k => on(T.r1 + 1.6, T.start + T.span * k, ramp(T.start + T.span * k) * 0.5, 30, 'ספירת העומר'));
-        [0, PI * 2 / 3, PI * 4 / 3].forEach(a => on(T.inner + 1, f + a, 73, 27, 'שבועות'));
-        put(m, s => { stand(s, 4.6, 1); put(s, q => tablets(q, 1.05), [0, 1, 0]); }, [sin(f) * 42.5, T.top, -cos(f) * 42.5], { yaw: f + PI });
-        [PI / 2, -PI / 2, PI].forEach(a => { const q = f + a; [0, 1, 2].forEach(k => sheaf(m, sin(q + (k - 1) * 0.12) * 40, T.top, -cos(q + (k - 1) * 0.12) * 40, 1, k)); });
-        return m;
-    }
-    function omer() { const m = new M(); for (let n = 1; n <= 49; n++) { const a = T.start + C.sheafAngle(n); sheaf(m, sin(a) * 72.6, ramp(a), -cos(a) * 72.6, n % 7 ? 0.82 : 1.15, n); } return m; }
-    function towerTop() {
-        const m = new M(), f = C.axisOf(0), drum = (r0, r1, y0, y1, mat, color) => m.style(color, mat).lathe(0, 0, [[r0, y0], [r1, y1]], 48), band = (r, y) => m.style(COL.brass, MAT.gold).lathe(0, 0, [[r, y - 0.9], [r + 1, y - 0.4], [r + 1, y + 0.4], [r, y + 0.9]], 48);
-        const top = (r, y, c) => m.style(c || COL.wood, MAT.wood).lathe(0, 0, [[0, y], [r, y]], 48), sign = (r, y, w, name) => [0, PI * 2 / 3, PI * 4 / 3].forEach(a => put(m, s => plate(s, name, w), [sin(f + a) * r, y, -cos(f + a) * r], { yaw: f + a + PI }));
-        // Chavouot : le Sinaï ; Tichri : les nuées et le chofar ; Souccot : la cabane ; Chabbat : la table, deux lumières et les pains sous leur linge.
-        m.style(lin('#8f7758'), MAT.plaster).sheet((u, v) => { const a = u * TAU, r = mix(T.inner, 27, v) + 3.4 * noise(cos(a) * 4 + 9, sin(a) * 4 + v * 5) * v * (1 - v) * 4; return [sin(a) * r, 56 + v * 32, -cos(a) * r]; }, 60, 14); band(27, 88); top(27, 88);
-        drum(22, 21, 88, 112, MAT.wood, COL.wood); for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; m.style(lin('#d9dde4'), MAT.plaster).ball(sin(a) * 24.5, 91.5 + 1.6 * sin(k * 2.2), -cos(a) * 24.5, 4.6 + noise(k, 3) * 1.6, 11, 0.8); } sign(23.6, 105, 18, 'ראש השנה'); put(m, s => shofar(s, 1.1), [sin(f) * 27, 96.2, -cos(f) * 27], { yaw: f }); band(21, 112); top(25, 112.8);
-        for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; m.style(COL.wood, MAT.wood).rod([sin(a) * 19, 112, -cos(a) * 19], [sin(a) * 19, 132, -cos(a) * 19], 1.1, 8); } drum(15, 15, 112, 132, MAT.cloth, COL.linen); sign(20.6, 118, 14, 'סוכות');
-        for (let k = 0; k < 60; k++) { const a = k / 60 * TAU + noise(k, 2), r = 15 + noise(k, 6) * 5; m.style(lin(k % 2 ? '#5f8a3c' : '#486f30'), MAT.straw).sheet((u, v) => { const q = r + u * 8, w = (v - 0.5) * 2.6 * sin(PI * min(1, u + 0.12)); return [sin(a) * q + cos(a) * w, 133 + 1.6 * sin(u * 2.6) - u * u * 3.4, -cos(a) * q + sin(a) * w]; }, 5, 1); } for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; m.style(lin(['#a52422', '#d6a92c', '#5a2b52', '#c9702a'][k % 4]), MAT.fruit).ball(sin(a) * 20, 128.6, -cos(a) * 20, 1.1, 8); }
-        m.style(COL.linen, MAT.cloth).sheet((u, v) => { const a = u * TAU; return v < 0.6 ? [sin(a) * 19 * v / 0.6, 140, -cos(a) * 19 * v / 0.6] : [sin(a) * (19 + 0.9 * sin(a * 14) * (v - 0.6) * 2), 140 - (v - 0.6) * 17, -cos(a) * (19 + 0.9 * sin(a * 14) * (v - 0.6) * 2)]; }, 80, 10); sign(20.4, 136.4, 14, 'שבת');
-        put(m, s => { [-1, 1].forEach(c => { s.style(COL.silver, MAT.gold).lathe(c * 11, 0, [[3, 0], [2.6, 0.8], [0.7, 1.6], [1.2, 4], [0.6, 6], [1.6, 7.4], [1.6, 8], [0, 8.1]], 16); candle(s, c * 11, 8, 0, 1.5, true); s.style(lin('#b8702e'), MAT.fruit); [0, 1, 2, 3].forEach(k => s.ball(c * 2.6, 1.6 + 0.3 * sin(k * PI / 3), -3.6 + k * 2.4, 1.9, 11, 0.75)); }); s.style(lin('#efe6d2'), MAT.cloth).sheet((u, v) => { const x = mix(-6.4, 6.4, u), z = mix(-6.4, 2.6, v); return [x, 0.4 + 3.2 * smooth(6.4, 3.4, abs(x)) * smooth(-6.4, -4.4, z), z]; }, 20, 14); goblet(s, 0, 0, 8.4, 1.5); }, [0, 140, 0], { yaw: f + PI });
-        return m;
-    }
-
     // --- Les personnes, la lumière, les bouffées ---------------------------------------------------------------------------------------------------------------------------------------------------------
     const F = root.SeaGameScene.FORMS, PEOPLE = {}; ['boy', 'girl', 'manA', 'womanA', 'kid', 'manB', 'womanB', 'manC'].forEach(id => { PEOPLE[id] = () => dress(F[id](), id === 'boy' || id === 'kid'); });
     // Les habits qui marchent. Le bas d'une robe suit la jambe qu'il couvre ; un garçon porte une tunique courte sur un pantalon.
@@ -445,10 +407,12 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
 // Un ciel couvert : `gloom` de 0 (le matin clair) à 1 ; `fire` : l'orage du Sinaï, plus sombre et plus chaud que celui de la pluie.
     const RAINY = { sunC: [1.5, 1.4, 1.25], zen: [0.1, 0.15, 0.24], hor: [0.36, 0.41, 0.48], gnd: [0.22, 0.19, 0.15], exp: 0.74 }, STORMY = { sunC: [1.15, 0.86, 0.68], zen: [0.05, 0.06, 0.11], hor: [0.24, 0.2, 0.22], gnd: [0.12, 0.09, 0.075], exp: 0.95 };
     function light(gloom, fire) { if (!gloom) return LIGHT; const out = { sun: LIGHT.sun }; ['sunC', 'zen', 'hor', 'gnd'].forEach(k => { out[k] = V.mix(LIGHT[k], V.mix(RAINY[k], STORMY[k], fire), gloom); }); out.exp = mix(LIGHT.exp, mix(RAINY.exp, STORMY.exp, fire), gloom); return out; }
-    // `s` : { near : on voit Nissan de près, burn (0 à 1), marks : [[x, y, z, taille]], top : la lueur de Chabbat }.
+    // `s` : { near : on voit Nissan de près, burn (0 à 1), marks : [[x, y, z, taille]], peak (0 à 1 : on est au sommet de la tour) }.
     function puffs(t, s) {
         const out = [], N = C.NISAN, w = (u, v) => C.toWorld(0, u, v);
-        out.push([0, 153, 0, 34, 0.9, 0.55, 0.2, 0.3 + 0.03 * sin(t * 2), 3, 0]);
+        // La clarté du Séfer Torah, au sommet de la tour, la lueur sous lui, dans le vide où il flotte, et des étincelles qui montent en tournant.
+        out.push([0, T.scroll, 0, 78, 1.5, 0.98, 0.42, (0.6 - 0.54 * (s.peak || 0)) + 0.03 * sin(t * 0.9), 3, 0], [0, T.scroll - 19, 0, 20, 1.5, 1.05, 0.5, 0.2 + 0.05 * sin(t * 0.7), 3, 0]);
+        for (let k = 0; k < 28; k++) { const q = (t * 0.045 + k * 0.618) % 1, a = k * 2.399 + t * 0.16, r = 25 + 5 * sin(k * 1.7); out.push([cos(a) * r, T.scroll - 18 + q * 44, sin(a) * r, 0.45 + 0.25 * sin(k * 3 + t * 2), 1.9, 1.35, 0.55, 0.85 * sin(q * PI), 3, 0]); }
         if (s.near) {
             // La colonne de nuée, à l'entrée de la mer, puis l'embrun au pied des murs.
             for (let k = 0; k < 26; k++) { const h = k / 25, a = k * 2.4 + t * 0.12, p = w(400 + cos(a) * (3 + h * 5), 28 + sin(a) * (3 + h * 5)); out.push([p[0], 30 + h * 58, p[1], 6 + h * 5, 1, 1, 1, 0.75, 2, k * 0.13]); }
@@ -476,5 +440,5 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
         return out;
     }
 
-    root.YearWheelScene = { KIT: { put, plate, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, TOWER: { base: towerBase, signs: towerSigns, omer, top: towerTop }, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
+    root.YearWheelScene = { KIT: { put, plate, spot, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
 }(self));

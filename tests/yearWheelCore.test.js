@@ -41,18 +41,56 @@ test('on fait le tour de l’année en courant : entre deux minutes et demie et 
     assert.ok(seconds > 140 && seconds < 300, seconds + ' s');
 });
 test('la rampe de l’Omer : 49 gerbes à la suite, puis la terrasse, sans jamais tomber', () => {
-    const world = C.world(true), T = C.TOWER, a0 = T.start, pts = [], seen = new Set();
-    const w = C.walker(Math.sin(a0 - 0.1) * 66, -Math.cos(a0 - 0.1) * 66, 0);
-    for (let k = 1; k <= 60; k++) { const a = a0 + (T.span - 0.1) * k / 60; pts.push([Math.sin(a) * 65, -Math.cos(a) * 65]); }
+    const world = C.world(true), T = C.TOWER, a0 = T.start, pts = [], seen = new Set(), r = (T.r0 + T.r1) / 2 - 1, r2 = (T.r0 + T.r2) / 2;
+    const w = C.walker(Math.sin(a0 - 0.1) * r, -Math.cos(a0 - 0.1) * r, 0);
+    for (let k = 1; k <= 60; k++) { const a = a0 + (T.span - 0.1) * k / 60; pts.push([Math.sin(a) * r, -Math.cos(a) * r]); }
     for (const p of pts) { assert.ok(walk(world, w, [p])); }
     assert.ok(Math.abs(w.y - T.top) < 0.5, 'en haut : ' + w.y);
     const a = a0 + T.span - 0.1;
-    assert.ok(walk(world, w, [[Math.sin(a) * 46, -Math.cos(a) * 46]]));
+    assert.ok(walk(world, w, [[Math.sin(a) * r2, -Math.cos(a) * r2]]));
     assert.strictEqual(C.omerAt(w), 50);
-    for (let k = 0; k <= 2000; k++) { const q = a0 + (T.span - 0.22) * k / 2000; seen.add(C.omerAt({ x: Math.sin(q) * 65, z: -Math.cos(q) * 65, y: Math.max(0.6, C.rampY(q - a0)) })); }
+    for (let k = 0; k <= 2000; k++) { const q = a0 + (T.span - T.flat) * k / 2000; seen.add(C.omerAt({ x: Math.sin(q) * r, z: -Math.cos(q) * r, y: Math.max(0.6, C.rampY(q - a0)) })); }
     for (let n = 1; n <= 49; n++) assert.ok(seen.has(n), 'jour ' + n);
     // Du haut de la terrasse et de la rampe, on ne tombe pas, même en courant vers le bord.
     for (let k = 0; k < 24; k++) { const v = Object.assign(C.walker(w.x, w.z, 0, T.top)), dir = [Math.sin(k / 24 * C.TAU), -Math.cos(k / 24 * C.TAU)]; for (let n = 0; n < 200; n++) world.step(v, dir, 1 / 30, n % 40 === 0); assert.ok(v.y > 20 || Math.hypot(v.x, v.z) < T.r1, 'tombé : ' + v.y); }
+});
+// Des points de la tour : `a`, l'angle depuis le départ des rampes ; `r`, la distance au centre. Et, au sommet, dans le repère de la table (x de côté, z vers Nissan).
+const onTower = (a, r) => { const q = C.TOWER.start + a; return [Math.sin(q) * r, -Math.cos(q) * r]; }, onPeak = (x, z) => C.toWorld(0, z, x);
+test('du pied de la tour jusque sur la table de Chabbat, en marchant, sans un saut', () => {
+    const T = C.TOWER, B = C.TABLE, e = C.entry('tower'), w = C.walker(e.x, e.z, 0), days = new Set(), go = p => assert.ok(walk(solid, w, [p]), 'bloqué à ' + [w.x, w.y, w.z].map(v => v.toFixed(1)).join() + ' vers ' + p.map(v => v.toFixed(1)).join());
+    go(onTower(-0.3, 100)); go(onTower(-0.12, 77)); for (let k = 0; k <= 60; k++) go(onTower((T.span - 0.11) * k / 60, 75));
+    assert.ok(Math.abs(w.y - T.top) < 0.3); go(onTower(T.span - 0.11, 60)); go(onTower(T.span + 0.3, 59)); go(onTower(-0.1, 50));
+    for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat2 / 2) * k / 80, 46.5)); days.add(C.tishriAt(w)); }
+    for (let n = 1; n <= 22; n++) assert.ok(days.has(n), n + ' Tichri');
+    assert.ok(Math.abs(w.y - T.peak) < 0.3, 'au sommet : ' + w.y); go(onTower(T.span - T.flat2 / 2, 33)); assert.strictEqual(C.summitAt(w), 'peak');
+    go(onPeak(0, B.z + B.steps * B.step + 3)); go(onPeak(0, B.z + 1)); go(onPeak(0, 5)); assert.strictEqual(C.summitAt(w), 'table'); assert.ok(Math.abs(w.y - T.peak - B.high) < 0.15, 'sur la table : ' + w.y);
+    // On fait le tour de la table, entre les assiettes et les 'hallot.
+    [[12, 6], [19, 2], [19, -8], [-0.1, -9.4], [-19, -8], [-19, 2], [-12, 6]].forEach(p => go(onPeak(...p))); assert.strictEqual(C.summitAt(w), 'table');
+});
+test('au sommet : on peut sauter de la table, mais pas tomber de la tour', () => {
+    const T = C.TOWER, top = C.entry('peak'); assert.strictEqual(C.summitAt(top), 'peak'); assert.strictEqual(solid.touching(top.x, top.z, T.peak), 0);
+    let down = 0; for (let k = 0; k < 48; k++) {
+        const p = onPeak(0, 4), on = k % 2, w = on ? C.walker(p[0], p[1], 0, T.peak + C.TABLE.high) : C.walker(top.x, top.z, 0, T.peak), a = k / 48 * C.TAU;
+        for (let n = 0; n < 400; n++) solid.step(w, [Math.sin(a), -Math.cos(a)], 1 / 30, n % 25 === 0);
+        assert.ok(w.y > T.top - 0.5, 'tombé : ' + [w.x, w.y, w.z].join()); if (on && Math.abs(w.y - T.peak) < 0.2) down++;
+    }
+    assert.ok(down > 6, 'descendus de la table : ' + down);
+});
+test('les jours de Tichri : chacun a son nom et sa phrase', () => {
+    for (let n = 1; n <= 22; n++) assert.ok(C.feastOf(n), n); assert.strictEqual(C.feastOf(0), ''); assert.strictEqual(C.feastOf(10), 'kippur'); assert.strictEqual(C.feastOf(15), 'sukkot');
+    const fr = JSON.parse(read('ui/fr.json')).yearwheel, en = read('ui/en.js'); C.TISHRI.flatMap(f => ['tishri_' + f[0], 'text_' + f[0]]).concat('at_peak', 'text_peak', 'at_table', 'text_table', 'peak', 'peak_small').forEach(k => { assert.ok(fr[k], k); assert.ok(en.includes('"' + k + '":'), 'anglais : ' + k); });
+});
+test('le Séfer Torah : le texte du Tikkoun, de Béréchit au premier Chabbat, lettre pour lettre', () => {
+    const plain = q => q.normalize('NFD').replace(/\u05be/g, ' ').replace(/[^\u05d0-\u05ea ]/g, '').replace(/ +/g, ' ').trim(), book = JSON.parse(read('data/torah/torah.json')), P = S.PAGE;
+    assert.deepStrictEqual(P.lines.map(l => l.replace('.', '')), book.t.split('\n').slice(0, 62).map(plain)); assert.strictEqual(P.lines[61], 'אשר ברא אלהים לעשות.'); assert.strictEqual(Math.ceil(62 / P.column), 3);
+    // Les parachiot ouvertes : la ligne s'arrête là où le Tikkoun va à la ligne.
+    assert.deepStrictEqual(P.lines.map((l, k) => (l.endsWith('.') ? k : -1)).filter(k => k >= 0).slice(0, 6), book.p.slice(0, 6));
+});
+test('le Séfer Torah est en lévitation : rien ne le touche, et l’on ne peut pas l’atteindre', () => {
+    const T = C.TOWER, m = S.sefer(); let low = 99, wide = 0; for (let k = 0; k < m.v.length; k += 14) { low = Math.min(low, m.v[k + 1]); wide = Math.max(wide, Math.hypot(m.v[k], m.v[k + 2])); }
+    assert.ok(T.scroll + low - 1.1 > T.peak + C.TABLE.high + 4.6 + 2.8, 'au-dessus d’un saut : ' + low); assert.ok(wide < T.inner - 8, 'large : ' + wide);
+    let high = 0; const f = S.TOWER.feast(); for (let k = 1; k < f.v.length; k += 14) high = Math.max(high, f.v[k]); assert.ok(high < T.scroll - 11 - 1.1, 'les bougies : ' + high);
+    assert.ok(S.ATLAS.high <= 4096);
 });
 test('le compte de l’Omer : semaines et jours', () => {
     assert.deepStrictEqual(C.omerParts(6), { weeks: 0, days: 6 });
@@ -239,7 +277,7 @@ test('les bougies allumées gardent la place de leur flamme, une fois posées da
     const of = m => m.flames || [], kislev = of(S.month(8)), tevet = of(S.near('Tevet'));
     assert.strictEqual(kislev.length, 1, 'au départ, le chamach seul'); assert.ok(Math.abs(kislev[0][0]) < 0.01 && Math.abs(kislev[0][2] + 368) < 0.01 && kislev[0][1] > 41 && kislev[0][1] < 43, kislev[0].join());
     assert.strictEqual(tevet.length, 9, 'la petite hanoukia de Tévet'); tevet.forEach(f => assert.ok(Math.hypot(f[0] + 32, f[2] + 206) < 7, f.join()));
-    assert.strictEqual(of(S.TOWER.top()).length, 2, 'la table de Chabbat'); S.TOWER.top().flames.forEach(f => assert.ok(f[1] > 150 && f[1] < 156, f.join()));
+    assert.strictEqual(of(S.TOWER.feast()).length, 2, 'la table de Chabbat'); S.TOWER.feast().flames.forEach(f => assert.ok(f[1] > C.TOWER.peak + 14 && f[1] < C.TOWER.peak + 19, f.join()));
 });
 test('une flamme : un feu dessiné et sa lueur, qui vacille ; rien pour une bougie éteinte', () => {
     const at = t => S.puffs(t, { candles: [[1, 2, 3, 1.5], [9, 2, 3, 0]] }).slice(S.puffs(t, {}).length), a = at(1), b = at(1.1);
