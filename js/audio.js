@@ -316,20 +316,55 @@ function playAdarBar(ctx, out, n, t) {
         hiss(on, 0.07, beat % 2 ? 0.16 : 0.08, 6500); hiss(off, 0.05, 0.07, 7500);
     }
 }
-// Appelée à chaque image, avec la force voulue (0 à 1) : la musique avance tant qu'on l'appelle, s'éteint en douceur, et reprend au début quand on revient.
-let adarBand = null;
-function playAdarBand(level) {
-    if (!level && !adarBand) return;
-    const ctx = getAudioCtx(); if (!ctx) { adarBand = null; return; }
+// --- LES SELI'HOT D'ÉLOUL (« La roue de l'année ») ---
+// « Adon HaSeli'hot », sur l'air séfarade de Jérusalem, le plus répandu aujourd'hui : relevé n° 58 d'Isaac Levy (« Antología de liturgia judeo-española »), comparé au n° 59, tous deux reproduits
+// dans l'étude de N. Cohen-Musai (Yuval 13, Université hébraïque de Jérusalem). Il existe d'autres airs (Turquie) et des variantes (Irak, Alep, Bulgarie, Égypte, Maroc). L'accompagnement est à nous.
+// Même écriture que pour Adar, en demi-tons au-dessus du mi. L'officiant chante deux phrases, puis l'assemblée répond deux fois : « 'Hatanou lefanékha, ra'hem alénou ».
+const ELUL_SONG = (function () {
+    const Em = [0, 1], E = [0], Am = [5, 1], B = [-5];
+    const adon = [[[0, 2], [2, 2], [0, 3], [-5, 1]], Em, Em], selihot = [[[0, 2], [2, 2], [2, 4]], Em, B], bohen = [[[2, 1], [0, 1], [2, 1], [3, 1], [5, 1], [3, 1], [2, 1], [0, 1]], [-2], Am], levavot = [[[2, 2], [3, 1], [2, 1], [0, 4]], B, Em];
+    const hatanou = [[[7, 3], [4, 1], [5, 3], [4, 1]], E, Am], lefanekha = [[[5, 1], [4, 1], [7, 1], [4, 1], [2, 2], [2, 2]], E, B];
+    return [adon, selihot, bohen, levavot, adon, selihot, bohen, levavot, hatanou, lefanekha, bohen, levavot, hatanou, lefanekha, bohen, levavot];
+})(), ELUL_BEAT = 60 / 100;
+// Une voix chaude pour l'officiant, plusieurs pour l'assemblée ; un oud qui égrène l'accord ; un tambour sourd, très discret.
+function playElulBar(ctx, out, n, t) {
+    const k = n % ELUL_SONG.length, bar = ELUL_SONG[k], eighth = ELUL_BEAT / 2, hz = q => 329.63 * Math.pow(2, q / 12), choir = k >= 8;
+    const sing = (q, at, long, volume, detune, cut) => {
+        const osc = ctx.createOscillator(), sway = ctx.createOscillator(), depth = ctx.createGain(), soft = ctx.createBiquadFilter(), gain = ctx.createGain(), full = at + Math.min(0.07, long * 0.4), end = at + long;
+        osc.type = 'sawtooth'; osc.frequency.value = hz(q); osc.detune.value = detune; sway.frequency.value = 5.1; depth.gain.setValueAtTime(0, at); depth.gain.linearRampToValueAtTime(long > 0.5 ? 14 : 4, end); sway.connect(depth); depth.connect(osc.detune);
+        soft.type = 'lowpass'; soft.frequency.value = cut; gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, full); gain.gain.setValueAtTime(volume, Math.max(full, end - 0.05)); gain.gain.linearRampToValueAtTime(0.0001, end + 0.05);
+        osc.connect(soft); soft.connect(gain); gain.connect(out); osc.start(at); sway.start(at); osc.stop(end + 0.07); sway.stop(end + 0.07);
+    };
+    const pluck = (q, at, volume, long) => { const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = 'triangle'; osc.frequency.value = hz(q); gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + 0.006); gain.gain.exponentialRampToValueAtTime(0.0001, at + long); osc.connect(gain); gain.connect(out); osc.start(at); osc.stop(at + long + 0.02); };
+    let at = t; bar[0].forEach(([q, l]) => {
+        const long = l * eighth * 0.96;
+        if (choir) { sing(q, at, long, 0.1, -7, 1500); sing(q, at, long, 0.1, 6, 1300); sing(q - 12, at, long, 0.12, 2, 900); sing(q - 12, at, long, 0.09, -11, 1100); } else { sing(q, at, long, 0.2, 0, 1400); sing(q - 12, at, long, 0.05, 3, 800); }
+        at += l * eighth;
+    });
+    [0, 1].forEach(half => {
+        const c = bar[1 + half], on = t + half * 2 * ELUL_BEAT, third = c[1] ? 3 : 4, root = c[0] > 0 ? c[0] - 24 : c[0] - 12;
+        pluck(root, on, 0.34, 1.1); [7, 12, 12 + third].forEach((q, j) => pluck(root + q, on + (j + 1) * eighth, 0.15, 0.7));
+        const drum = ctx.createOscillator(), hit = ctx.createGain(); drum.frequency.setValueAtTime(110, on); drum.frequency.exponentialRampToValueAtTime(58, on + 0.12); hit.gain.setValueAtTime(half ? 0.09 : 0.16, on); hit.gain.exponentialRampToValueAtTime(0.0001, on + 0.3); drum.connect(hit); hit.connect(out); drum.start(on); drum.stop(on + 0.32);
+    });
+}
+
+// Les musiques de la roue : pour chacune, comment jouer une mesure, sa durée et sa force.
+// `playWheelBand` est appelée à chaque image, avec la force voulue (0 à 1) : la musique avance tant qu'on l'appelle, s'éteint en douceur, et reprend au début quand on revient.
+const WHEEL_BANDS = { adar: { bar: playAdarBar, long: ADAR_BEAT * 4, loud: 0.34, on: null }, elul: { bar: playElulBar, long: ELUL_BEAT * 4, loud: 0.42, on: null } };
+function playWheelBand(id, level) {
+    const band = WHEEL_BANDS[id]; if (!level && !band.on) return;
+    const ctx = getAudioCtx(); if (!ctx) { band.on = null; return; }
     try {
         const now = ctx.currentTime;
-        if (!level) { const old = adarBand.out; old.gain.cancelScheduledValues(now); old.gain.setTargetAtTime(0, now, 0.12); setTimeout(() => old.disconnect(), 1200); adarBand = null; return; }
-        if (!adarBand || adarBand.ctx !== ctx) { const out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); adarBand = { ctx, out, bar: 0, next: now + 0.15 }; }
-        adarBand.out.gain.setTargetAtTime(level * 0.34, now, 0.3);
-        if (adarBand.next < now) adarBand.next = now + 0.1;
-        while (adarBand.next < now + 0.35) { playAdarBar(ctx, adarBand.out, adarBand.bar++, adarBand.next); adarBand.next += ADAR_BEAT * 4; }
+        if (!level) { const old = band.on.out; old.gain.cancelScheduledValues(now); old.gain.setTargetAtTime(0, now, 0.12); setTimeout(() => old.disconnect(), 1200); band.on = null; return; }
+        if (!band.on || band.on.ctx !== ctx) { const out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); band.on = { ctx, out, bar: 0, next: now + 0.15 }; }
+        const on = band.on; on.out.gain.setTargetAtTime(level * band.loud, now, 0.3);
+        if (on.next < now) on.next = now + 0.1;
+        while (on.next < now + 0.35) { band.bar(ctx, on.out, on.bar++, on.next); on.next += band.long; }
     } catch (e) {}
 }
+function playAdarBand(level) { playWheelBand('adar', level); }
+function playElulBand(level) { playWheelBand('elul', level); }
 // Un canon à confettis : un « pop » rond, puis un petit souffle de papier.
 function playConfettiSound(volume) {
     const ctx = getAudioCtx(); if (!ctx || !(volume > 0.01)) return;

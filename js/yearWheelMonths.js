@@ -100,7 +100,7 @@
     const BERRY = { olive: ['#5b6b2a', '#707f35', '#33283a'].map(lin), date: ['#8a4216', '#6e3212', '#a5601f'].map(lin), grape: ['#4b1f4a', '#5d2a58', '#3a1838'].map(lin) };
     // `less` : moins de fruits, un peu plus gros, pour les paniers posés sur une table.
     // Un panier plein : l'osier et son fond, puis les fruits, tassés jusqu'au bord et bombés au milieu. Sous eux, le reste du tas ; on ne voit jamais à travers. Renvoie la place de chaque fruit.
-    const FILL = { olive: [0.135, 54, 0.3], date: [0.135, 44, 0.32], grape: [0.15, 50, 0.38], fig: [0.27, 15, 0.36], pomegranate: [0.36, 10, 0.36], hamantash: [0.36, 15, 0.42] };
+    const FILL = { olive: [0.135, 54, 0.3], date: [0.135, 44, 0.32], grape: [0.15, 72, 0.38], fig: [0.27, 15, 0.36], pomegranate: [0.36, 10, 0.36], hamantash: [0.36, 15, 0.42] };
     function basket(m, kind, r, h, less) {
         wicker(m, r, h); const f = FILL[kind].slice(); if (less) { f[1] = Math.round(f[1] * less); f[0] /= Math.sqrt(less); } const wide = r - 0.14 - f[0] * 0.75, top = q => h - f[0] * 0.35 + f[2] * (1 - q * q), under = [], at = [], tone = { fig: lin('#3a1b36'), pomegranate: lin('#6d1610'), hamantash: lin('#9a6a34') }[kind] || BERRY[kind][0].map(q => q * 0.55);
         for (let k = 0; k <= 6; k++) under.push([k / 6 * (r - 0.15), top(k / 6) - f[0] * 0.7]); m.style(tone, MAT.fruit).lathe(0, 0, under, 22).lathe(0, 0, [[r * 0.72, 0.14], [r - 0.15, h - f[0] * 0.9]], 22);
@@ -111,7 +111,6 @@
             else if (kind === 'pomegranate') put(m, s => FRUITS.pomegranate(s, 0, 0, 0, 1), [x, y, z], { yaw: k * 2.3, tilt: 0.9 * q });
             else put(m, s => hamantash(s, 0, 0, 0, k), [x, y - 0.12, z], { yaw: k * 2.1, tilt: 0.35 * q });
         }
-        if (kind === 'grape') [[r + 0.1, 0.1, 26], [-0.5, r - 0.12, 18]].forEach(b => { for (let k = 0; k < b[2]; k++) { const q = k / b[2], a = k * 2.399; nut(m.style(BERRY.grape[k % 3], MAT.fruit), b[0] + cos(a) * 0.24 * (1 - q * 0.8), h + 0.08 - q * 0.8, b[1] + sin(a) * 0.24 * (1 - q * 0.8), 0.13, 1.05, k, 0.3); } });
         return at;
     }
 
@@ -147,6 +146,19 @@
     }
 
     // --- Le détail de chaque mois ------------------------------------------------------------------------------------------------------------------------------------------
+    // Les dix jours de techouva : dix dalles, de la couronne de Roch Hachana à la balance de Kippour, avec la lettre de chaque jour. Elles passent du rouge au blanc :
+    // « même rouges comme l'écarlate, vos fautes deviendront blanches comme la neige » (Yechaya 1:18). De chaque côté, une lampe qui s'allume quand on passe (js/app/year-wheel.js).
+    function tenDays(m) {
+        const D = C.DAY, red = lin('#8c2420'), white = [0.9, 0.88, 0.84];
+        soft(m, () => m.style(COL.pale, MAT.paving).sheet((a, b) => { const p = C.dayLine(a * 1.12 - 0.06), w = 1.7 * (b * 2 - 1); return [p.v + w * cos(p.yaw), 0.08, -p.u + w * sin(p.yaw)]; }, 60, 1));
+        C.DAYS.forEach((d, k) => put(m, s => {
+            const w = D.wide, l = D.deep, h = D.high, tone = [0, 1, 2].map(q => red[q] + (white[q] - red[q]) * Math.pow(k / 9, 1.3));
+            s.style(tone, MAT.stone).box(-w, -0.6, -l, w, h, l, 0.12);
+            s.style(COL.brass, MAT.gold); [-1, 1].forEach(c => s.box(c * (w - 0.55) - 0.09, h - 0.1, -l + 0.46, c * (w - 0.55) + 0.09, h + 0.05, l - 0.46, 0.02).box(-w + 0.46, h - 0.1, c * (l - 0.55) - 0.09, w - 0.46, h + 0.05, c * (l - 0.55) + 0.09, 0.02));
+            put(s, q => q.style(lin('#1d2c5e'), MAT.stitched).sheet((a, b) => [(a - 0.5) * 5.4, (b - 0.5) * 5.4, 0], 1, 1, (a, b) => K.spot(C.DAY_NAMES[k], 0.375 + a * 0.25, 0.11 + b * 0.78)), [0, h + 0.03, 0], { tilt: -PI / 2 });
+            [-1, 1].forEach(c => s.style(COL.brass, MAT.gold).lathe(c * D.lamp, 0, [[0.62, -0.4], [0.62, 0.2], [0.2, 0.45], [0.16, 2], [0.3, 2.15], [0.62, 2.5], [0.56, 2.52], [0, 2.3]], 14));
+        }, [d.v, 0, -d.u], { yaw: d.yaw }));
+    }
     const NEAR = {
         Iyar(m, on) {
             on(s => { s.style(COL.pale, MAT.stone); for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; s.ball(cos(a) * 8.6, 0.3, sin(a) * 8.6, 0.95 + 0.3 * noise(k, 3), 8, 0.7); } }, 240, 0);
@@ -199,7 +211,8 @@
             on(s => { s.style(COLS.bark, MAT.wood); A.trunk(s, 0, 0, 0, 5.5, 0.5, 0.4, 2); soft(s, () => { s.style(lin('#7f9a55'), MAT.straw); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 1.2 + (k % 5) * 0.5; s.tube([[0.4, 5.6, 0], [cos(a) * r, 7.2, sin(a) * r], [cos(a) * r * 1.5, 5, sin(a) * r * 1.5], [cos(a) * r * 1.6, 1.6 + (k % 4) * 0.5, sin(a) * r * 1.6]], 0.13, 4); } }); }, 406, 80); on(s => s.style([0.06, 0.2, 0.24], MAT.gem).lathe(0, 0, [[0, 0.16], [6, 0.16]], 26, 1.4), 402, 86);
             on(s => { table(s, 6, 3, 2.4, COL.linen); }, 374, -44); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5, 0.35, 0.05); put(s, q => plate(q, 'כיפור', 6), [0, 5.4, 0.4]); }, 360, 52);
             on(s => { s.style(COL.wood, MAT.wood).lathe(0, 0, [[4.2, 0], [4, 0.8], [1.2, 1.4], [1, 3.4], [2.8, 4], [0, 4.1]], 18); put(s, q => scroll(q, 0.95), [0, 7.6, 0]); put(s, q => plate(q, 'שמחת תורה', 7), [0, 2.4, 4.1], { tilt: -0.25 }); }, 406, 0);
-            wild(m, 6, 250, [lin('#8f9a45'), lin('#7d8a3a')], [lin('#e0b030'), lin('#c9702a')], (u, v) => hypot(u - 372, v + 44) > 17 && hypot(u - 236, v) > 14);
+            wild(m, 6, 250, [lin('#8f9a45'), lin('#7d8a3a')], [lin('#e0b030'), lin('#c9702a')], (u, v) => hypot(u - 372, v + 44) > 17 && hypot(u - 236, v) > 14 && !C.DAYS.some(d => hypot(u - d.u, v - d.v) < 8));
+            tenDays(m);
         },
         Heshvan(m, on) {
             on(s => { dome(s, 11, 8); put(s, q => plate(q, 'רחל', 5), [0, 7, 5.75]); }, 205, -36, 0.1); on(s => A.oliveTree(s, 0, 0, 0, 1.7, random(4)), 214, -50); on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(6)), 204, -20);

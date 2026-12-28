@@ -64,8 +64,8 @@ test('du pied de la tour jusque sur la table de Chabbat, en marchant, sans un sa
     for (let n = 1; n <= 22; n++) assert.ok(days.has(n), n + ' Tichri');
     assert.ok(Math.abs(w.y - T.peak) < 0.3, 'au sommet : ' + w.y); go(onTower(T.span - T.flat2 / 2, 33)); assert.strictEqual(C.summitAt(w), 'peak');
     go(onPeak(0, B.z + B.steps * B.step + 3)); go(onPeak(0, B.z + 1)); go(onPeak(0, 5)); assert.strictEqual(C.summitAt(w), 'table'); assert.ok(Math.abs(w.y - T.peak - B.high) < 0.15, 'sur la table : ' + w.y);
-    // On fait le tour de la table, entre les assiettes et les 'hallot.
-    [[12, 6], [19, 2], [19, -8], [-0.1, -9.4], [-19, -8], [-19, 2], [-12, 6]].forEach(p => go(onPeak(...p))); assert.strictEqual(C.summitAt(w), 'table');
+    // On va d'un bout à l'autre de la table, devant les assiettes et les 'hallot (derrière, le linge descend jusqu'au bord).
+    [[12, 6], [19, 2], [19, -8], [19, 2], [12, 6], [-12, 6], [-19, 2], [-19, -8], [-19, 2], [-12, 6]].forEach(p => go(onPeak(...p))); assert.strictEqual(C.summitAt(w), 'table');
 });
 test('au sommet : on peut sauter de la table, mais pas tomber de la tour', () => {
     const T = C.TOWER, top = C.entry('peak'); assert.strictEqual(C.summitAt(top), 'peak'); assert.strictEqual(solid.touching(top.x, top.z, T.peak), 0);
@@ -379,9 +379,42 @@ test('les confettis partent d’un canon, montent, redescendent, et tiennent dan
     assert.match(S.shaders.puffFs, /vK\.x>3\.5&&vK\.x<4\.5/); assert.strictEqual(Q.CANNONS.length, 4);
 });
 test('la musique d’Adar : seize mesures pleines, l’air de « Michénikhnas Adar », et le réglage du son est respecté', () => {
-    const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.song = ADAR_SONG; this.band = playAdarBand; this.state = () => adarBand; this.appSettings = appSettings;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
+    const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.song = ADAR_SONG; this.band = playAdarBand; this.state = () => WHEEL_BANDS.adar.on; this.appSettings = appSettings;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
     assert.strictEqual(box.song.length, 16); box.song.forEach((b, n) => assert.strictEqual(b[0].reduce((s, q) => s + q[1], 0), 8, 'mesure ' + n));
     // Sol mi do do do do do do… sol mi ré do ré do mi (ici en ré).
     assert.deepStrictEqual(JSON.parse(JSON.stringify(box.song[0][0].map(q => q[0]))), [-5, 4, 0, 0, 0, 0, 0, 0]); assert.deepStrictEqual(JSON.parse(JSON.stringify(box.song[2][0].map(q => q[0]))), [7, 4, 2, 0, 2, 0]);
-    box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien'); assert.match(read('js/app/year-wheel.js'), /function pause\(\) \{ running = false; sound\('playAdarBand', 0\); \}/);
+    box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien'); assert.match(read('js/app/year-wheel.js'), /function pause\(\) \{ running = false; sound\('playAdarBand', 0\); sound\('playElulBand', 0\); \}/);
+});
+
+// --- Éloul, le linge des 'hallot, et les dix jours de Tichri ---
+test('la musique d’Éloul : « Adon HaSeli’hot », note pour note, et le réglage du son est respecté', () => {
+    const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.song = ELUL_SONG; this.band = playElulBand; this.state = () => WHEEL_BANDS.elul.on;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
+    assert.strictEqual(box.song.length, 16); box.song.forEach((b, n) => assert.strictEqual(b[0].reduce((s, q) => s + q[1], 0), 8, 'mesure ' + n));
+    const notes = n => box.song[n][0].map(q => 'mi fa fa# sol sol# la la# si do do# ré ré#'.split(' ')[(q[0] + 12) % 12]).join(' ');
+    assert.strictEqual([0, 1, 2, 3].map(notes).join(' | '), 'mi fa# mi si | mi fa# fa# | fa# mi fa# sol la sol fa# mi | fa# sol fa# mi'); assert.strictEqual([8, 9].map(notes).join(' | '), 'si sol# la sol# | la sol# si sol# fa# fa#');
+    [4, 5, 6, 7].forEach(n => assert.strictEqual(notes(n), notes(n - 4))); [10, 11, 14, 15].forEach(n => assert.strictEqual(notes(n), notes(n % 4)));
+    box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien'); assert.match(read('js/app/year-wheel.js'), /inMonth\(ELUL\)/);
+});
+test('le linge des ’hallot : on marche dessus, sans s’y enfoncer', () => {
+    const T = C.TOWER, m = S.TOWER.feast(), cloth = []; let seen = 0, deep = 0;
+    // Les points de l'étoffe bleue, dans le repère de la table.
+    for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.cloth && m.v[k + 8] > m.v[k + 6] * 3 && m.v[k + 1] > T.peak + C.TABLE.high + 0.5) { const p = C.toLocal(0, m.v[k], m.v[k + 2]); if (p[1] > -2.4 && p[1] < 8) cloth.push([m.v[k], m.v[k + 1], m.v[k + 2]]); }
+    assert.ok(cloth.length > 2000, cloth.length + ' points');
+    cloth.forEach(p => { const y = solid.floorAt(p[0], p[2], T.peak + C.TABLE.high + 5); seen++; if (y < p[1] - 0.12) deep++; }); assert.strictEqual(deep, 0, deep + ' sur ' + seen);
+    // En retombant d'un saut au milieu du linge, puis en y marchant.
+    const at = C.toWorld(0, -6.5, 3), w = C.walker(at[0], at[1], 0, T.peak + C.TABLE.high + 7); w.landed = false; for (let n = 0; n < 60; n++) solid.step(w, [0, 0], 1 / 30); assert.ok(w.landed && w.y > T.peak + C.TABLE.high + 3.9, 'debout sur le linge : ' + (w.y - T.peak - C.TABLE.high));
+});
+test('les paniers de raisin : pas un grain ne dépasse', () => {
+    const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
+});
+test('Tichri : dix cases de la couronne à la balance, dans l’ordre, sans rien au milieu', () => {
+    const i = rank('Tishri'), D = C.DAYS, P = Q.QUESTS.Tishri.places, crown = P.find(p => p[0] === 'crown'), scales = P.find(p => p[0] === 'kippour'), fr = JSON.parse(read('ui/fr.json')).yearwheel, en = read('ui/en.js');
+    assert.strictEqual(D.length, 10); D.forEach((d, k) => { assert.strictEqual(C.dayAt([d.u, d.v]), k + 1); if (k) { const l = Math.hypot(d.u - D[k - 1].u, d.v - D[k - 1].v); assert.ok(l > 10.5 && l < 13, 'écart ' + l); assert.strictEqual(C.dayAt([(d.u + D[k - 1].u) / 2, (d.v + D[k - 1].v) / 2]), 0); } });
+    assert.ok(Math.hypot(D[0].u - crown[1], D[0].v - crown[2]) < 21 && Math.hypot(D[9].u - scales[1], D[9].v - scales[2]) < 15);
+    D.forEach((d, k) => { assert.ok(S.NAMES.includes(C.DAY_NAMES[k])); ['ten_' + (k + 1), 'ten_text_' + (k + 1)].forEach(t => { assert.ok(fr[t] && fr[t].length < 125, t); assert.ok(en.includes('"' + t + '":'), t); }); }); assert.ok(fr.ten_all && fr.at_crown && fr.text_crown && fr.to_crown);
+    // On les suit toutes, tout droit ; les pieds sont sur la dalle.
+    const at = C.toWorld(i, D[0].u, D[0].v), w = C.walker(at[0], at[1], 0, 0.3), got = []; D.forEach(d => { assert.ok(walk(solid, w, [C.toWorld(i, d.u, d.v)]), 'bloqué avant ' + d.u); got.push(C.dayAt(C.toLocal(i, w.x, w.z))); assert.ok(Math.abs(w.y - C.DAY.high) < 0.12, 'hauteur ' + w.y); });
+    assert.deepStrictEqual(got, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    // Du premier au dernier pas, la largeur d'une case reste libre.
+    for (let t = 0; t <= 1; t += 0.01) { const d = C.dayLine(t); [-3, 0, 3].forEach(o => { const q = C.toWorld(i, d.u - o * Math.sin(d.yaw), d.v + o * Math.cos(d.yaw)); assert.strictEqual(solid.touching(q[0], q[1], 0.3), 0, 'un objet à ' + d.u); }); }
 });

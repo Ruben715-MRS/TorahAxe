@@ -134,8 +134,23 @@
         const n = Math.floor(h / S0), f = h / S0 - n; h += ((n + smooth(0.2, 0.75, f)) * S0 - h) * 0.55 * smooth(0, 0.15, q);
         return Math.max(0, h * smooth(1, 0.93, q));
     }
+    // Tichri : les dix cases, de la couronne (Roch Hachana) à la balance (Kippour). `dayLine(t)` : le tracé, de 0 (la première case) à 1 (la dixième), à pas égaux : { u, v, yaw }.
+    // `DAY` : la moitié de la largeur et de la profondeur d'une case, sa hauteur, et l'écart de ses deux lampes.
+    const DAY = { wide: 4.7, deep: 4.5, high: 0.3, lamp: 5.7 }, DAY_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'];
+    const dayLine = (function () {
+        const u0 = 255.5, u1 = 356.5, side = u => 40 * smooth(u0 + 4, u1 - 6, u), pts = [[u0, 0]], N = 400; let all = 0; const run = [0];
+        for (let k = 1; k <= N; k++) { const u = u0 + (u1 - u0) * k / N, v = side(u); all += Math.hypot(u - pts[k - 1][0], v - pts[k - 1][1]); pts.push([u, v]); run.push(all); }
+        return t => {
+            if (t < 0 || t > 1) { const e = t < 0 ? 0 : N, far = (t < 0 ? t : t - 1) * all; return { u: pts[e][0] + far, v: pts[e][1], yaw: 0 }; }
+            let k = 1; while (k < N && run[k] < t * all) k++; const a = pts[k - 1], b = pts[k], f = (t * all - run[k - 1]) / (run[k] - run[k - 1]);
+            return { u: a[0] + (b[0] - a[0]) * f, v: a[1] + (b[1] - a[1]) * f, yaw: Math.atan2(b[1] - a[1], b[0] - a[0]) };
+        };
+    })();
+    const DAYS = DAY_NAMES.map((q, k) => dayLine(k / 9));
+    // Le jour, de 1 à 10, de la case où l'on se tient ; 0 à côté. `p` : [u, v].
+    function dayAt(p) { return 1 + DAYS.findIndex(d => { const u = p[0] - d.u, v = p[1] - d.v, c = Math.cos(d.yaw), s = Math.sin(d.yaw); return Math.abs(u * c + v * s) < DAY.deep + 0.3 && Math.abs(v * c - u * s) < DAY.wide + 0.3; }); }
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
-    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10]];
+    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function monthGround(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
@@ -327,5 +342,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DAY, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

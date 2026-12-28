@@ -178,6 +178,7 @@ const YearWheel = (function () {
         if (top) return say(top, card(T('at_' + top), 'שבת', T('text_' + top)));
         if (atGate(20)) return say('egypt', card(T('at_egypt'), 'מצרים', T('text_egypt'), '', [button('mg-btn', T('enter_egypt'), toEgypt)]));
         if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < 128 ? say('tower', card(T('tower'), '', T(total() === 12 ? 'year_done' : 'text_tower'))) : say('', null);
+        if (p === TISHRI && tenDays()) return;
         if (questOf(p) && quest(p)) return;
         const at = C.lookAt(me);
         if (at === 'fire') { const ready = C.complete(search) && !search.burnt; return say('fire' + ready + search.burnt, card(T('at_fire'), '', T(search.burnt ? 'text_burnt' : ready ? 'text_ready' : 'text_fire'), '', [ready && button('mg-btn', T('burn'), burn), search.burnt && button('mg-btn', T('to_path'), toPath), search.burnt && button('mg-btn is-quiet', T('again'), () => again(0))])); }
@@ -231,6 +232,22 @@ const YearWheel = (function () {
         if (there < 0.3 || passing || clock < nextPop) return;
         const two = here === 'adar2' ? Q.CANNONS2 : shots, w = two[popped % two.length], d = Math.hypot(w[0] - me.x, w[1] - me.z); popped++; nextPop = clock + (calm() ? 7 : 2.8);
         pops.push({ x: w[0], y: C.ground(w[0], w[1]) + Q.CANNON_MOUTH, z: w[1], at: clock, seed: popped, much: calm() ? 0.25 : 1 }); sound('playConfettiSound', smooth(150, 10, d));
+    }
+
+    // Éloul : « Adon HaSeli'hot », dans tout le mois ; plus bas quand le chofar sonne.
+    const ELUL = C.MONTHS.findIndex(m => m.id === 'Elul');
+    function selihot() { const there = mode !== 'play' || document.hidden ? 0 : inMonth(ELUL); if (frames % 6 === 0 || !there) sound('playElulBand', passing || (quests.Elul.done && clock - doneAt.Elul < 5) ? there * 0.3 : there); }
+
+    // Tichri : les dix jours de techouva. Chaque case où l'on passe allume ses deux lampes ; quand les dix brûlent, le chofar sonne, comme à la fin de Kippour.
+    const TISHRI = C.MONTHS.findIndex(m => m.id === 'Tishri'), lit = {};
+    function tenDays() {
+        const n = C.dayAt(C.toLocal(TISHRI, me.x, me.z)); if (!n || me.y > 3) return false;
+        if (!lit[n]) { lit[n] = clock + 0.01; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound'); }
+        const all = Object.keys(lit).length === 10; say('ten' + n + all, card(T('ten_' + n), '', T('ten_text_' + n), all ? T('ten_all') : '', [n === 10 && door('openKippurGame', T('to_kippour'))])); return true;
+    }
+    function dayLamps(out) {
+        if (Math.abs(turnTo(C.axisOf(TISHRI), C.angleAt(me.x, me.z))) > 0.6) return;
+        C.DAYS.forEach((d, k) => { const w = C.toWorld(TISHRI, d.u, d.v), on = lit[k + 1]; if (on) [-1, 1].forEach(c => { const p = C.toWorld(TISHRI, d.u - c * C.DAY.lamp * Math.sin(d.yaw), d.v + c * C.DAY.lamp * Math.cos(d.yaw)); out.candles.push([p[0], 2.4, p[1], 1.5 * smooth(0, 0.5, clock - on)]); }); else if (Math.hypot(w[0] - me.x, w[1] - me.z) < 30) out.marks.push([w[0], 0.9, w[1], 0.6]); });
     }
 
     // Le grondement du feu, plus fort quand on s'approche.
@@ -303,7 +320,7 @@ const YearWheel = (function () {
         if (passing && dark >= 1) { const fn = passing; passing = null; fn(); if (!engine) return; }
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
-        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
+        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel(); selihot();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
         gloom += (Math.max(stormy, rainy, smoky) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
         const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;
@@ -357,6 +374,7 @@ const YearWheel = (function () {
         C.MONTHS.forEach((m, i) => { if (over && finished(i)) { const p = C.toWorld(i, 443, 0); for (let k = 0; k < 4; k++) out.marks.push([p[0], 12 + k * 9, p[1], 9 - k]); } });
         Object.keys(Q.QUESTS).forEach(id => {
             const q = Q.QUESTS[id], s = quests[id], i = rank(id), a = Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z))), since = s.done ? clock - doneAt[id] : -1; if (a > 0.9 && !over) return;
+            if (id === 'Tishri' && !over) dayLamps(out);
             if (id === 'Heshvan') [[-40, 384, 17], [34, 372, 20], [4, 244, 14], [-6, 404, 15]].forEach((n, k) => { const w = C.toWorld(i, n[1], n[0] + 6 * Math.sin(clock * 0.05 + k)); out.clouds.push([w[0], 44 + k * 2, w[1], n[2]]); if (a < 0.5 && !over) out.rains.push([w[0], C.ground(w[0], w[1]), w[1], 41 + k * 2, n[2] * 0.8, 0.45]); });
             if (!over) q.items.forEach(t => {
                 const w = C.toWorld(i, t.u, t.v), y = C.ground(w[0], w[1]), got = s.got.indexOf(t.id) >= 0, d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d > 170) return;
@@ -386,7 +404,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; sound('playAdarBand', 0); }
+    function pause() { running = false; sound('playAdarBand', 0); sound('playElulBand', 0); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {

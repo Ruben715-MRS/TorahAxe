@@ -12,7 +12,9 @@
 // et du 9 Av (Michna Taanit 4:6) ; Zacharie 8:19 ; le feu mis au Temple le 9 Av vers le soir (Taanit 29a) ; les 410 et 420 ans (Yoma 9a) ; la haine gratuite (Yoma 9b) ; le deuil et la joie de Jérusalem (Taanit 30b) ; Tou BéAv, les jeunes filles en habits blancs empruntés, qui dansent dans les vignes (Michna Taanit 4:8 ; Taanit 31a) ; les étapes de la techouva (Rambam, Hilkhot Techouva 2:2 et 2:9) ;
 // les quatre espèces (Vayikra 23:40) ; la pluie dès le 7 'Hechvan (Michna Taanit 1:3) ; le déluge (Béréchit 7:11, Roch Hachana 11b) ; la fiole (Chabbat 21b) ; la date du siège (Ye'hezkel 24:1-2) ;
 // les 8 et 9 Tévet (Meguilat Taanit, dernier chapitre) ; Esther en Tévet (Esther 2:16) ; les sept espèces (Devarim 8:8) ; les mitsvot de Pourim (Esther 9:22, Méguila 7a-b) ; le 7 Adar (Méguila 13b).
-// À RELIRE PAR UN RAV : tous les textes de ces quêtes, l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne
+// les dix jours de techouva (js/yearWheelMonths.js, `tenDays`) : jeûne de Guedalia (Zacharie 8:19, Roch Hachana 18b) ; « cherchez Hachem » (Yechaya 55:6, Roch Hachana 18a) ; la techouva, la prière et la tsedaka (Roch Hachana 16b, Ounetané Tokef) ;
+// Chabbat Chouva (Hochéa 14:2) ; le repas de la veille de Kippour (Yoma 81b), le pardon demandé aux autres (Michna Yoma 8:9) ; « vous serez purs » (Vayikra 16:30) ; du rouge au blanc (Yechaya 1:18).
+// À RELIRE PAR UN RAV : tous les textes de ces quêtes et ceux des dix cases (`ten_text_…`), l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne
 // (en Av : la phrase sur l'incendie, et le Temple montré en feu avec les mesures de la Michna Middot, donc celles du second Temple).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./yearWheelCore.js'));
@@ -38,7 +40,7 @@
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 14], ['selihot', 366, -62, 21]] },
         Tishri: {
             kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
-            places: [['rosh', 236, 0, 18, 'openRochHachana'], ['kippour', 370, 40, 17, 'openKippurGame'], ['simha', 404, 0, 13]]
+            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, 40, 17, 'openKippurGame'], ['simha', 404, 0, 13]]
         },
         Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, -34, 15], ['ark', 262, 50, 18, 'openArkGame']] },
         Kislev: {

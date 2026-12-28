@@ -139,6 +139,11 @@
         const X = B.x + grow, Z = B.z + grow, r = 0.5 + grow, sides = [2 * (X - r), PI * r / 2, 2 * (Z - r), PI * r / 2], all = 2 * (sides[0] + sides[1] + sides[2] + sides[3]); let d = ((t % 1) + 1) % 1 * all, s = 1; if (d > all / 2) { d -= all / 2; s = -1; }
         if (d < sides[0]) return [s * (d - X + r), s * Z]; d -= sides[0]; if (d < sides[1]) { const a = d / r; return [s * (X - r + r * sin(a)), s * (Z - r + r * cos(a))]; } d -= sides[1]; if (d < sides[2]) return [s * X, s * (Z - r - d)]; d -= sides[2]; const a = d / r; return [s * (X - r + r * cos(a)), s * (-Z + r - r * sin(a))];
     }
+    // Le linge des 'hallot : du velours bleu nuit, brodé d'or ; il est un peu tiré, pour que l'on voie les tresses. `cover(u, v)` : un point de l'étoffe.
+    const cover = (function () {
+        const H = B.high, lift = z => 3.72 * smooth(-9.7, -8.9, z) * smooth(1.25, 0.5, z) * (1 - 0.13 * Math.exp(-Math.pow((z + 4.4) / 0.9, 2))), x0 = -7.9, x1 = 2.3;
+        return (u, v) => { const x = mix(x0, x1, u), z = mix(-9.8, 1.5, v), low = smooth(-7.8, -6.7, x); return [x, H + 0.55 + lift(z) * low * (0.94 + 0.06 * sin(x * 2.3)) + 0.05 * sin(x * 5 + z * 3), z]; };
+    })();
     function feast() {
         const m = new M(), H = B.high, place = { yaw: front + PI }, lay = draw => put(m, draw, [0, T.peak, 0], place);
         lay(s => {
@@ -158,6 +163,11 @@
             // Les chaises : aux deux bouts, et deux derrière.
             [[-B.x - 5.2, 0, -PI / 2], [B.x + 5.2, 0, PI / 2], [-9.5, -B.z - 5, 0], [9.5, -B.z - 5, 0]].forEach(q => put(s, chair, [q[0], 0, q[1]], { yaw: q[2] }));
         });
+        // Le linge est solide, lui : on marche dessus, et non dans les 'hallot.
+        lay(s => {
+            s.style(NIGHT, MAT.cloth).sheet(cover, 34, 66); [[0, 0, 1, 0], [0, 1, 1, 1], [0, 0, 0, 1], [1, 0, 1, 1]].forEach(q => { const line = []; for (let k = 0; k <= 40; k++) { const p = cover(mix(q[0], q[2], k / 40), mix(q[1], q[3], k / 40)); line.push([p[0], p[1] + 0.03, p[2]]); } s.style(COL.brass, MAT.gold).tube(line, 0.13, 6); });
+            [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(q => { const p = cover(...q); s.style(COL.brass, MAT.gold).ball(p[0], p[1] + 0.05, p[2], 0.32, 12); });
+        });
         soft(m, () => lay(s => {
             // La nappe blanche et son galon d'or ; un chemin de table bleu nuit ; le tapis des marches.
             const drop = 3.3, fold = t => 0.28 * sin(t * TAU * 34) + 0.12 * sin(t * TAU * 55 + 1);
@@ -165,10 +175,6 @@
             const hem = []; for (let k = 0; k <= 300; k++) { const p = edge(k / 300, 0.5 + fold(k / 300)); hem.push([p[0], H + 0.05 - drop, p[1]]); } s.style(COL.brass, MAT.gold).tube(hem, 0.16, 5);
             [-1, 1].forEach(c => s.style(NIGHT, MAT.cloth).box(c * 20.6 - 0.7, H + 0.04, -B.z + 0.5, c * 20.6 + 0.7, H + 0.08, B.z - 0.5).style(COL.brass, MAT.gold).box(c * 19.7 - 0.12, H + 0.04, -B.z + 0.5, c * 19.7 + 0.12, H + 0.09, B.z - 0.5));
             for (let k = 1; k <= B.steps; k++) { const z = B.z + (B.steps - k) * B.step, y = H * k / B.steps; s.style(VELVET, MAT.cloth).box(-2.2, y, z, 2.2, y + 0.04, z + B.step + 0.02).box(-2.2, y - H / B.steps, z + B.step, 2.2, y + 0.04, z + B.step + 0.05); }
-            // Le linge des 'hallot : du velours bleu nuit, brodé d'or ; il est un peu tiré, pour que l'on voie les tresses.
-            const lift = z => 3.72 * smooth(-9.7, -8.9, z) * smooth(1.25, 0.5, z) * (1 - 0.13 * Math.exp(-Math.pow((z + 4.4) / 0.9, 2))), x0 = -7.9, x1 = 2.3;
-            const cover = (u, v) => { const x = mix(x0, x1, u), z = mix(-9.8, 1.5, v), low = smooth(-7.8, -6.7, x); return [x, H + 0.55 + lift(z) * low * (0.94 + 0.06 * sin(x * 2.3)) + 0.05 * sin(x * 5 + z * 3), z]; };
-            s.style(NIGHT, MAT.cloth).sheet(cover, 34, 66); [[0, 0, 1, 0], [0, 1, 1, 1], [0, 0, 0, 1], [1, 0, 1, 1]].forEach(q => { const line = []; for (let k = 0; k <= 40; k++) { const p = cover(mix(q[0], q[2], k / 40), mix(q[1], q[3], k / 40)); line.push([p[0], p[1] + 0.03, p[2]]); } s.style(COL.brass, MAT.gold).tube(line, 0.13, 6); });
             // Le mot « Chabbat », brodé sur le devant, à lire du côté de l'escalier.
             s.style(NIGHT, MAT.stitched).sheet((u, v) => { const p = cover(mix(0.2, 0.93, u), (mix(1.06, 0.66, v) + 9.8) / 11.3); return [p[0], p[1] + 0.03, p[2] + 0.09]; }, 16, 16, (u, v) => spot('שבת', u, v));
         }));
