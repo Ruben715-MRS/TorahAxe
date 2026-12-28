@@ -53,7 +53,7 @@ void main(){
   N=bump(N,P,-.05*c*up+.006*noise(P*11.));gloss=.13;shine=22.;
 `, fsEnd = `
  }else if(vMat==2){
-  float n=noise(P*17.);base*=.85+.3*n;N=bump(N,P,.004*n);gloss=vCol.r>.1?.08:.75;shine=36.;
+  float n=noise(P*17.);base*=.85+.3*n;N=bump(N,P,.004*n);gloss=vCol.r>.1?.08:1.1;shine=30.;
  }else if(vMat==4){
   base*=.9+.2*noise(P*9.);
   // La couture de la base.
@@ -113,9 +113,10 @@ void main(){
     // --- Le boîtier et son nœud : refaits quand ils bougent, toujours avec le même nombre de points --------------------------------------------------------------------------------------
     function boxShape() {
         const m = new G.Mesh().style(CASE, MAT.box), b = C.BASE, h = C.BASE_H, k = C.HOUSE;
-        m.box(-b, 0, -b, b, h * 0.48, b, 0.06);
-        m.box(-b, h * 0.5, -b, b, h, b, 0.06);
-        m.box(-b + 0.35, 0, b - 0.1, b - 0.35, h * 0.95, b + C.SOCKET, 0.14);
+        const [n0, n1] = C.NECK;
+        m.box(-b, 0, -b, b, h * 0.48, n0 + 0.1, 0.06);
+        m.box(-b, h * 0.5, -b, b, h, n0 + 0.1, 0.06);
+        m.box(-b, 0, n0, b, C.NECK_H, n1, 0.12);
         m.box(-k, h - 0.05, -k, k, h + C.HOUSE_H, k, 0.05);
         // La couture : la distance au bord sur le dessus de la base.
         for (let n = 0; n < m.n; n++) { m.v[n * 14 + 12] = 0; m.v[n * 14 + 13] = 0; }
@@ -130,7 +131,7 @@ void main(){
         m.box(a[0] + 0.02, a[1] + 0.2, a[2] + 0.26, b[0] - 0.08, b[1], b[2] - 0.2, 0.15);
         m.tube([[x - 0.1, y + 0.05, a[2] + 0.3], [x - 0.16, y + 0.02, a[2] - 0.2], [x - 0.2, y - 0.1, a[2] - 0.62], [x - 0.22, y - 0.26, a[2] - 0.95]], t => 0.27 * (1 - t * 0.72), 12);
         // La boucle : elle sort du nœud et passe par-dessus la lanière, au bord de la ma'abarta.
-        [-0.17, 0.17].forEach(d => m.tube([[x, y + d, b[2] - 0.3], [x + 0.1, y - 0.1 + d, b[2] + 0.35], [x + 0.27, 0.62 + d, b[2] + 0.95], [x + 0.3, 0.4 + d, b[2] + 1.5], [x + 0.1, 0.1 + d, b[2] + 1.9]], () => 0.2, 10));
+        [-0.17, 0.17].forEach(d => m.tube([[x, y + d, b[2] - 0.3], [x + 0.02, y - 0.25 + d, b[2] + 0.25], [C.BASE - 0.02, 0.5 + d * 0.8, b[2] + 0.7], [C.BASE - 0.05, 0.36 + d * 0.7, b[2] + 1.3], [C.BASE - 0.1, 0.3 + d * 0.6, b[2] + 2.2]], () => 0.2, 10));
         for (let n = 0; n < m.n; n++) m.v[n * 14 + 12] = 0;
         return m;
     }
@@ -154,11 +155,10 @@ void main(){
 
     // --- La lanière : un ruban plat, noir dessus, cuir naturel dessous ---------------------------------------------------------------------------------------------------------------------------
     // Le dessus est un peu bombé et ses bords adoucis. Un point du profil : [largeur, épaisseur, normale en largeur, normale en épaisseur, noir ?].
-    const w = C.WIDTH / 2, h = C.THICK / 2;
-    const EDGE = [[-w, -h * 0.3, -0.9, 0.3, 1], [-w * 0.93, h * 0.75, -0.45, 0.9, 1], [-w * 0.6, h, -0.06, 1, 1], [w * 0.6, h, 0.06, 1, 1], [w * 0.93, h * 0.75, 0.45, 0.9, 1], [w, -h * 0.3, 0.9, 0.3, 1], [w, -h * 0.3, 0.7, -0.7, 0], [w * 0.9, -h, 0, -1, 0], [-w * 0.9, -h, 0, -1, 0], [-w, -h * 0.3, -0.7, -0.7, 0]];
-    // `color` : une autre couleur pour la face noire, quand il faut suivre une lanière des yeux.
-    function ribbon(color) {
-        const m = EDGE.length; let v = null, i = null;
+    const h = C.THICK / 2, edges = w => [[-w, -h * 0.3, -0.9, 0.3, 1], [-w * 0.93, h * 0.75, -0.45, 0.9, 1], [-w * 0.6, h, -0.06, 1, 1], [w * 0.6, h, 0.06, 1, 1], [w * 0.93, h * 0.75, 0.45, 0.9, 1], [w, -h * 0.3, 0.9, 0.3, 1], [w, -h * 0.3, 0.7, -0.7, 0], [w * 0.9, -h, 0, -1, 0], [-w * 0.9, -h, 0, -1, 0], [-w, -h * 0.3, -0.7, -0.7, 0]];
+    // `color` : une autre couleur pour la face noire, quand il faut suivre une lanière des yeux ; `width` : une autre largeur (la tête).
+    function ribbon(color, width) {
+        const EDGE = edges((width || C.WIDTH) / 2), m = EDGE.length; let v = null, i = null;
         return points => {
             if (!v) {
                 v = new Float32Array(points.length * m * 14); i = [];
@@ -166,8 +166,8 @@ void main(){
             }
             let o = 0;
             points.forEach(q => EDGE.forEach(e => {
-                const c = e[4] ? color || BLACK : LEATHER;
-                for (let k = 0; k < 3; k++) { v[o + k] = q.p[k] + q.w[k] * e[0] + q.n[k] * e[1]; v[o + 3 + k] = q.w[k] * e[2] + q.n[k] * e[3]; v[o + 6 + k] = c[k]; }
+                const wide = e[0] * (q.k || 1), c = e[4] ? color || BLACK : LEATHER;
+                for (let k = 0; k < 3; k++) { v[o + k] = q.p[k] + q.w[k] * wide + q.n[k] * e[1]; v[o + 3 + k] = q.w[k] * e[2] + q.n[k] * e[3]; v[o + 6 + k] = c[k]; }
                 v[o + 9] = MAT.strap; v[o + 11] = q.end;
                 o += 14;
             }));

@@ -64,7 +64,7 @@ function tzCard(x) {
     return card;
 }
 
-function tzRenderWear(body) { TsitsitCore.WEAR.forEach(x => body.appendChild(tzCard(x))); }
+function tzRenderWear(body) { TsitsitCore.wear(typeof riteFull === 'function' ? riteFull() : 'sefarade').forEach(x => body.appendChild(tzCard(x))); }
 function tzRenderHalakhot(body) { TsitsitCore.HALAKHOT.forEach(x => body.appendChild(tzCard(x))); }
 
 function tzBlessing(b) {
@@ -175,7 +175,7 @@ function tzRenderCheck(body) {
 
 // --- Les schémas (dessins originaux, en traits simples) -----------------------------------------------------------------------------------------
 function tzShapes(parent, shapes) {
-    shapes.forEach(([tag, attrs, inner]) => parent.appendChild(tzSvg(tag, attrs, inner)));
+    shapes.forEach(([tag, attrs, inner, group]) => { const node = tzSvg(tag, attrs, inner || undefined); if (group) tzShapes(node, group); parent.appendChild(node); });
 }
 function tzDrawing(viewBox, label, shapes, extra) {
     const svg = tzSvg('svg', { viewBox: viewBox, class: 'tf-art' + (extra ? ' ' + extra : ''), role: 'img', 'aria-label': tx(label) });
@@ -199,6 +199,7 @@ function tzArt(id) {
         ...[[27, 29], [173, 29], [27, 95], [173, 95]].flatMap(([x, y]) => [['circle', { cx: x, cy: y, r: 2.4, class: 'tz-hole' }], ...tzFringe(x, y, y > 50 ? 40 : 30)]),
         ['text', { x: 100, y: 46, class: 'tf-label', 'text-anchor': 'middle' }, 'côté du col (atara)']
     ]);
+    if (id === 'atifa') return tzAtifa();
     if (id === 'strands') return tzDrawing('0 0 200 110', 'Un tsitsit : le passage dans le trou, la partie nouée et les huit brins pendants', [
         ['path', { d: 'M20 6h80v26H20z', class: 'tz-cloth' }],
         ['circle', { cx: 80, cy: 24, r: 3, class: 'tz-hole' }],
@@ -211,7 +212,28 @@ function tzArt(id) {
     ]);
     return null;
 }
-// Le tsitsit noué selon l'usage : cinq doubles nœuds, quatre intervalles de tours (groupés par trois chez 'Habad), puis les brins libres.
+// S'envelopper du grand talit, en cinq images vues de face (la droite de celui qui le met est à gauche).
+function tzAtifa() {
+    const body = [['path', { d: 'M12 146C12 108 28 98 50 96C72 98 88 108 88 146Z', class: 'tf-shirt' }]];
+    const face = [['path', { d: 'M43 80V98Q50 105 57 98V80Z', class: 'tf-skin' }], ['ellipse', { cx: 50, cy: 66, rx: 15, ry: 20, class: 'tf-skin' }], ['path', { d: 'M44 64v2M56 64v2M46 76q4 3 8 0', class: 'tf-crease' }]];
+    const kippa = [['path', { d: 'M35 58C36 40 64 40 65 58C58 52 42 52 35 58Z', class: 'tf-hair' }]];
+    const hood = [['path', { d: 'M26 102C22 62 28 34 50 34S78 62 74 102C62 94 38 94 26 102Z', class: 'tz-cloth' }]];
+    const hand = (x, y) => ['circle', { cx: x, cy: y, r: 4.5, class: 'tf-skin' }];
+    const end = (x, w) => [['path', { d: 'M' + x + ' 92h' + w + 'v44h-' + w + 'z', class: 'tz-cloth' }], ['path', { d: 'M' + x + ' 120h' + w + 'M' + x + ' 126h' + w, class: 'tz-stripe' }], ...tzFringe(x + w / 2, 136, 14)];
+    const scarf = ['path', { d: 'M27 86C40 100 62 98 80 80L88 92C70 114 40 116 26 104Z', class: 'tz-cloth' }];
+    const behind = [['path', { d: 'M74 88C88 92 93 100 94 138H80Z', class: 'tz-cloth' }], ['path', { d: 'M80 124h14M80 130h14', class: 'tz-stripe' }], ...tzFringe(87, 138, 12)];
+    const back = ['path', { d: 'M58 104Q76 102 88 78M80 80l8-3 2 9', class: 'tf-arrow' }];
+    const frames = [
+        [...body, ...face, ...kippa, ['path', { d: 'M8 98h84v42H8z', class: 'tz-cloth' }], ['path', { d: 'M16 98v42M21 98v42M79 98v42M84 98v42', class: 'tz-stripe' }], hand(12, 98), hand(88, 98), ...tzFringe(12, 140, 12), ...tzFringe(88, 140, 12)],
+        [...body, ...hood, ...face, ...kippa, ...end(30, 15), ...end(55, 15), hand(40, 108), hand(60, 108)],
+        [...behind, ...body, ...hood, ...face, ...kippa, ...end(55, 15), scarf, back],
+        [...behind, ...body, ...hood, ...face, ...kippa, scarf, ['path', { d: 'M30 92C46 104 64 102 82 84', class: 'tz-stripe' }], back],
+        [...body, ...hood, ...face, ...kippa, ['path', { d: 'M26 96C10 102 6 116 6 144H36C38 126 38 108 34 96Z', class: 'tz-cloth' }], ['path', { d: 'M74 96C90 102 94 116 94 144H64C62 126 62 108 66 96Z', class: 'tz-cloth' }], ['path', { d: 'M7 130h30M7 136h30M63 130h30M63 136h30', class: 'tz-stripe' }], ...tzFringe(30, 144, 12), ...tzFringe(70, 144, 12)]
+    ];
+    const at = [[4, 0], [112, 0], [220, 0], [58, 164], [166, 164]];
+    return tzDrawing('0 0 324 326', 'S\'envelopper du grand talit en cinq étapes : le tenir, se couvrir la tête, rejeter les coins de droite puis de gauche en arrière, le laisser descendre', frames.map((shapes, i) => ['g', { transform: 'translate(' + at[i].join(' ') + ')' }, null, shapes.concat([['text', { x: 6, y: 22, class: 'tf-label tf-label-ok' }, String(i + 1)]])]), 'tz-atifa');
+}
+// Le tsitsit noué selon l'usage : cinq doubles nœuds, quatre intervalles de tours (groupés par trois chez 'Habad), puis les brins libres.
 function tzKnotArt(c) {
     const shapes = [['path', { d: 'M40 2h70v22H40z', class: 'tz-cloth' }], ['circle', { cx: 75, cy: 16, r: 3, class: 'tz-hole' }]];
     const TURN = 3.4, GAP = 2.6;

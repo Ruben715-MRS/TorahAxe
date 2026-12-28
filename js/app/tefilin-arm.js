@@ -15,11 +15,12 @@ const TefilinArm = (function () {
         wrap: { secs: TURN * C.TURNS, s: 28, w: 20, h: 31, yaw: 0, pitch: 1.0 },
         palm: { secs: 5.5, s: 45, w: 19, h: 24, yaw: 0, pitch: 1.05 },
         undo: { secs: 4.5, s: 45, w: 19, h: 24, yaw: 0, pitch: 1.05 },
-        up: { secs: 4.5, s: 48, w: 17, h: 24, yaw: 0.1, pitch: 0.12, back: true },
-        finger: { secs: 9, s: 54, w: 13, h: 15, yaw: 0.1, pitch: 0.95 },
-        back: { secs: 3.6, s: 51, w: 15, h: 18, yaw: 0.1, pitch: 0.12, back: true },
-        close: { secs: 6.5, s: 49, w: 16, h: 21, yaw: 0, pitch: 1.05 },
-        done: { secs: 4, s: 30, w: 21, h: 56, yaw: 0, pitch: 1.0, once: true }
+        up: { secs: 5, s: 47, w: 17, h: 25, yaw: -0.2, pitch: 0.2, back: true },
+        finger: { secs: 11, s: 52.5, w: 13, h: 17, yaw: -0.1, pitch: 0.15, back: true },
+        back: { secs: 5, s: 48, w: 17, h: 24, yaw: -0.25, pitch: 0.2, back: true },
+        cross: { secs: 4, s: 47, w: 17, h: 24, yaw: 0, pitch: 0.2, back: true },
+        close: { secs: 6.5, s: 48, w: 16, h: 23, yaw: 0, pitch: 0.2, back: true },
+        done: { secs: 0, s: 45, w: 17, h: 30, yaw: 0, pitch: 0.2, back: true }
     };
 
     let path = null, whole = null;
@@ -85,7 +86,7 @@ const TefilinArm = (function () {
     }
     return TefilinPlayer({
         steps: () => STEPS, build, shaders: S.shaders, light: S.light, loading: 'Préparation du bras…',
-        note: 'Usage séfarade. Gaucher : tout en miroir, sur le bras droit. Faites glisser l\'image pour tourner autour du bras.',
+        note: 'Usage séfarade, selon le siddour Ich Matslia\'h. Gaucher : tout en miroir, sur le bras droit. Faites glisser l\'image pour tourner autour du bras.',
         view: s => { const p = VIEW[s.id]; if (!p.at) p.at = C.frame(p.s).at; return p; },
         say: s => (s.bless ? TefilinCore.BLESSINGS[s.bless] : null),
         // Le repère de la vue : celui du monde, ou celui du dos de la main, les doigts vers le haut ; la lumière suit.

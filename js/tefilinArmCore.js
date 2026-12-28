@@ -10,8 +10,8 @@
 // complets sans compter le premier passage ; § 78, certains passent la lanière sur la base pour serrer le nœud contre le boîtier (dessiné ici), d'autres descendent tout de suite sous le
 // coude ; § 79, après le téfilin de la tête, un tour sur la phalange du milieu du majeur, puis deux sur celle d'en bas, puis entre le majeur et l'index, sur le dos de la main et autour de
 // la paume (d'autres ne passent qu'une fois entre les doigts). Un tour au milieu et deux en bas : aussi Kaf Ha'Haïm 27, 34, d'après le Ari ; l'ordre inverse : Michna Beroura 27, 30.
-// À RELIRE PAR UN RAV : le trajet entre le nœud et le coude (par-dessus la ma'abarta, une fois sous le bras, puis en travers du pli du coude) et celui du poignet au majeur
-// (par le dos de la main, comme sur le schéma de l'étape « hand »), qui varient selon les familles.
+// Le trajet complet (le nœud, le coude, la main) suit les photos du bras de Ruben et les planches « séder hana'hat téfilin » du siddour Ich Matslia'h (28 décembre 2026) : sept tours « sans compter
+// le premier demi-tour » ; trois tours sur le majeur, un sur la phalange du milieu et deux sur celle d'en bas. À RELIRE PAR UN RAV : le trajet dans la main varie selon les familles.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.TefilinArmCore = factory();
@@ -19,11 +19,13 @@
     'use strict';
     var RAD = Math.PI / 180;
     var ELBOW = 17, WRIST = 42, END = 56;           // le pli du coude, le poignet, la fin de la ligne du milieu (dans les doigts)
-    var WIDTH = 1.1, THICK = 0.14;                  // la lanière
+    var WIDTH = 1.4, THICK = 0.14;                  // la lanière
     var BOX = 10.4, TILT = 66;                      // le milieu du boîtier le long du bras, et son angle : un peu tourné vers le corps
-    var BASE = 2.1, SOCKET = 1.25, BASE_H = 0.75, HOUSE = 1.5, HOUSE_H = 3;      // la base (demi-côté), la ma'abarta (longueur), leur épaisseur, le boîtier (demi-côté, hauteur)
-    var RING = BOX - BASE - SOCKET / 2;             // là où la lanière traverse la ma'abarta, du côté de l'épaule
-    var KNOT = 24, TURNS = 7, FINGER_TURNS = 3, FIRST = ELBOW + 3, PITCH = 2.6;
+    var BASE = 2.1, BASE_H = 0.75, HOUSE = 1.5, HOUSE_H = 3;      // la base (demi-côté), son épaisseur, le boîtier (demi-côté, hauteur)
+    // Du côté de l'épaule, la base continue : d'abord une place plate où la lanière repasse contre le cube, puis la ma'abarta, plus haute, que la boucle traverse. [début, fin], depuis le milieu du cube.
+    var NECK = [3.05, 4.45], NECK_H = 1.0;
+    var RING = BOX - (NECK[0] + NECK[1]) / 2, CROSS = BOX - (HOUSE + 0.06 + WIDTH / 2);
+    var KNOT = -96, TURNS = 7, FINGER_TURNS = 3, FIRST = ELBOW + 3, PITCH = 2.6;
     var STEP = 4;                                   // un point de la lanière tous les 4 degrés
 
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -92,7 +94,7 @@
     ];
     var THUMB = [make([-3.5, 0.5, 4.8], [-5.7, 1.0, 7.3], 1.2, 0.98), make([-5.7, 1.0, 7.3], [-7.2, 1.7, 9.6], 0.96, 0.74)];
     // Chaque doigt : d'où il part, la longueur de ses trois phalanges, son écart vers le côté, sa grosseur et sa courbure (doigts détendus).
-    var FINGERS = [[-2.95, -0.2, 9.1, [4.3, 2.6, 2.0], -0.2, 1, 0.9], [-0.95, -0.3, 9.5, [4.8, 3.0, 2.1], -0.02, 1.02, 1], [1.05, -0.25, 9.1, [4.4, 2.8, 2.1], 0.13, 0.97, 1.12], [2.95, -0.05, 8.2, [3.4, 2.1, 1.9], 0.27, 0.84, 1.25]].map(function (f) {
+    var FINGERS = [[-2.95, -0.2, 9.1, [4.3, 2.6, 2.0], -0.3, 1, 0.9], [-0.95, -0.3, 9.5, [4.8, 3.0, 2.1], -0.02, 1.02, 1], [1.05, -0.25, 9.1, [4.4, 2.8, 2.1], 0.2, 0.97, 1.12], [2.95, -0.05, 8.2, [3.4, 2.1, 1.9], 0.4, 0.84, 1.25]].map(function (f) {
         var p = [f[0], f[1], f[2]], bend = 0, r = [0.98, 0.88, 0.8, 0.66];
         return [0.24, 0.42, 0.26].map(function (turn, k) {
             bend += turn * f[6];
@@ -213,14 +215,14 @@
     // Le nœud en yod, dans le repère du boîtier : posé sur le rebord de la base, contre le cube, du côté du corps (x positif). [coin bas, coin haut]. Il ne quitte pas le boîtier.
     // Choul'han Aroukh, Ora'h 'Haïm 27, 2 : le yod du côté du cœur, et veiller à ce qu'il ne s'écarte pas du téfilin ; Michna Beroura 27, 9 à 11 : à côté du boîtier et non dessous,
     // serré contre le bayit, quitte à entailler le dessus de la titoura. La plupart des décisionnaires demandent qu'il touche le cube (la ketsitsa) ; quelques-uns se contentent de la base.
-    var YOD = [[HOUSE - 0.04, BASE_H - 0.12, 0.2], [HOUSE + 1.0, BASE_H + 0.82, 1.32]];
+    var YOD = [[HOUSE - 0.04, BASE_H - 0.12, -0.6], [HOUSE + 1.0, BASE_H + 0.82, 0.8]];
 
     // --- Le chemin de la lanière : une seule ligne, du nœud à la paume -----------------------------------------------------------------------------------------------------------------------------------
-    // Les angles : un tour serré qui traverse la ma'abarta (KNOT → KNOT + 360), par-dessus la ma'abarta puis sous le bras (→ 720), en travers du pli du coude (→ 1080), les sept tours
+    // Les angles : la boucle, qui part de sous le bras et traverse la ma'abarta (KNOT → OPEN), puis sur la base, contre le cube, et sous le bras (→ 720), en travers du pli du coude (→ 1080), les sept tours
     // (→ 3600), et le reste autour de la paume, entre le pouce et l'index.
-    var OPEN = KNOT + 360, BODY = 720, COUNT = 1080, LAST = COUNT + 360 * TURNS, STOP = LAST + 360 * 3;
+    var OPEN = 384, BODY = 720, COUNT = 1080, LAST = COUNT + 360 * TURNS, STOP = LAST + 360 * 3;
     var HANG = 540;                                 // au début, la lanière pend de là, vers l'extérieur
-    var S_AT = curve([[KNOT, RING], [OPEN, RING], [OPEN + 130, RING + 0.12], [BODY - 60, BOX + BASE + 0.4], [BODY + 20, BOX + BASE + 1.15], [BODY + 105, ELBOW - 1.1], [COUNT - 90, ELBOW + 1.7], [COUNT, FIRST]]);
+    var S_AT = curve([[KNOT, RING], [OPEN - 60, RING], [OPEN + 24, CROSS], [OPEN + 160, CROSS + 0.05], [BODY - 60, BOX + BASE + 0.4], [BODY + 20, BOX + BASE + 1.15], [BODY + 105, ELBOW - 1.1], [COUNT - 90, ELBOW + 1.7], [COUNT, FIRST]]);
     var S_HAND = curve([[LAST, FIRST + PITCH * TURNS], [LAST + 60, WRIST + 0.6], [LAST + 190, WRIST + 6.9], [LAST + 260, WRIST + 7], [STOP, WRIST + 6.75]]);
     function along(a) { return a <= COUNT ? S_AT(a) : a <= LAST ? FIRST + PITCH * (a - COUNT) / 360 : S_HAND(a); }
     var ANGLES = []; for (var q0 = KNOT; q0 <= STOP + 1e-6; q0 += STEP) ANGLES.push(q0);
@@ -228,7 +230,7 @@
     function indexOf(a) { return (a - KNOT) / STEP; }
     // Le plus près du bras que la lanière puisse passer au point i : la peau, la base du boîtier qu'elle traverse ou recouvre, et ce qui est déjà enroulé.
     function floor(a, s, off, base) {
-        var r = radius(s, a) + THICK / 2 + 0.03, d = a - TILT;
+        var r = Math.max(radius(s, a), radius(s - WIDTH * 0.45, a) - 0.05, radius(s + WIDTH * 0.45, a) - 0.05) + THICK / 2 + 0.03, d = a - TILT;
         d = d - 360 * Math.round(d / 360);
         if (a < OPEN + 200 && Math.abs(d) < 60) {
             var top = base.r + (a < OPEN ? BASE_H * 0.5 : BASE_H + THICK / 2 + 0.02), h = top / Math.cos(d * RAD);
@@ -286,21 +288,29 @@
         return add(add(knuckle(t), x, Math.cos(a * RAD) * r), y, Math.sin(a * RAD) * r);
     }
     function aroundPalm(d, a) { return [Math.cos(a * RAD) * radius(WRIST + d, a), Math.sin(a * RAD) * radius(WRIST + d, a), d]; }
-    // La suite de la lanière après le septième tour : par le dos de la main jusqu'au majeur, un tour sur la phalange du milieu, deux sur celle d'en bas, puis entre le majeur et l'index,
-    // le dos de la main et la paume. `path` : la lanière du bras (jusqu'à LAST). Renvoie { path, marks } ; marks : les rangs des points où commence et finit chaque geste.
-    var UP = curve([[270, 5.75], [450, 6.15], [600, 6.4], [660, 5.9], [780, 3.6], [840, 3.25], [990, 3.05], [1140, 2.0], [1260, 1.55]]);
-    var FINGER = 270, OUT = 1260;                    // les angles autour du majeur : l'arrivée par le dos, la sortie entre le majeur et l'index
+    // La suite de la lanière après le septième tour, d'après les photos du bras de Ruben et le schéma du siddour Ich Matslia'h (« séder hana'hat téfilin », étape 4), 28 décembre 2026 :
+    // par le poignet, côté pouce, et le dos de la main ; entre le majeur et l'annulaire ; un tour sur la phalange du milieu, deux sur celle d'en bas ; retour entre l'index et le majeur, à côté
+    // du premier brin, jusqu'au poignet côté pouce ; sous le poignet ; puis en travers du dos de la main, par-dessus les deux brins, et le reste autour de la paume.
+    // `path` : la lanière du bras (jusqu'à LAST). Renvoie { path, marks } ; marks : les rangs des points où commence et finit chaque geste.
+    var UP = curve([[325, 0.4], [345, 1.6], [362, 3.4], [388, 5.3], [450, 6.0], [630, 5.95], [720, 5.4], [810, 4.35], [990, 3.85], [1080, 3.3], [1170, 2.6], [1350, 2.2], [1440, 1.75], [1530, 1.15], [1610, 0.7]]);
+    var FINGER = 325, OUT = 1610;                    // les angles autour du majeur : l'arrivée du côté de l'annulaire, la sortie du côté de l'index
     function hand(path) {
         var raw = [], from = indexOf(LAST), a, i, k, SPACE = 0.24;
-        var put = function (q, over, mark) { raw.push({ q: q, over: over || 0, mark: mark }); };
-        put(toHand(path[from].p), 0, 'last');
-        [[25, -3.5], [55, -3.05], [90, -2.5], [125, -1.9], [155, -1.2], [180, -0.4], [205, 0.7], [222, 1.9], [234, 3.2]].forEach(function (q) { put(aroundPalm(q[1], q[0])); });
-        put([-1.35, -1.6, 5]); put([-1.2, -1.7, 7]); put([-1.08, -1.6, 9]);
-        [0.9, 2.2, 3.5, 4.8].forEach(function (t) { put(aroundFinger(t, 266, 1)); });
-        for (a = FINGER; a <= OUT; a += 15) put(aroundFinger(UP(a), a, 0.95), a > 900 && a < 1080 ? 1 : a > 560 && a < 700 ? 0.5 : 0, a === FINGER ? 'finger' : (a - 90) % 360 === 0 ? 'top' + (a - 90) / 360 : a === OUT ? 'out' : '');
-        put(aroundFinger(0.75, OUT + 45, 1.15), 0.6); put([-0.75, -1.5, 8.9], 1); put([0.6, -1.55, 8.0], 1); put([2.1, -1.35, 7.2], 0.6); put(aroundPalm(6.75, 330), 0);
-        // Deux tours autour de la paume, entre le pouce et l'index ; le bout se glisse dessous.
-        for (a = 360; a <= 1170; a += 18) put(aroundPalm(6.6 + 0.35 * smooth(400, 520, a) - 0.45 * smooth(560, 700, a), a), a < 540 ? 0 : a < 900 ? 1 : a < 1090 ? 2 : a < 1105 ? 1 : 0, a === 360 ? 'palm' : '');
+        var put = function (q, mark) { raw.push({ q: q, mark: mark }); };
+        put(toHand(path[from].p), 'last');
+        // Le premier brin : sous le poignet, le côté du pouce, puis le dos de la main.
+        [[25, -3.5], [55, -3.1], [90, -2.6], [125, -2.0], [155, -1.4], [180, -0.7], [202, 0.2], [218, 1.3], [230, 2.6]].forEach(function (q) { put(aroundPalm(q[1], q[0])); });
+        put([-1.55, -1.6, 4.4]); put([-0.8, -1.7, 6.4]); put([-0.2, -1.6, 8.2]);
+        // Le majeur.
+        for (a = FINGER; a <= OUT; a += a < 390 ? 12 : 16) { put(aroundFinger(UP(a), a, 0.98), a === FINGER ? 'finger' : 'top' + Math.round((a - 270) / 360)); if (Math.abs(a - 270 - 360 * Math.round((a - 270) / 360)) > 8 || a < 400) raw[raw.length - 1].mark = a === FINGER ? 'finger' : ''; }
+        put(aroundFinger(0.15, 590, 1.1), 'out');
+        // Le deuxième brin : à côté du premier, vers le pouce.
+        put([-2.0, -1.5, 8.0]); put([-2.35, -1.55, 6.2]); put([-2.75, -1.4, 4.4]);
+        [[212, 2.6], [198, 1.5], [180, 0.7], [155, 0.0], [125, -0.55], [90, -0.8], [55, -0.6], [25, 0.0], [0, 0.8]].forEach(function (q, n) { put(aroundPalm(q[1], q[0]), n === 8 ? 'under' : ''); });
+        // En travers du dos de la main, du petit doigt vers le creux du pouce, par-dessus les deux brins.
+        [[-25, 1.6], [-50, 2.5], [-75, 3.3], [-100, 4.1], [-125, 4.9], [-150, 5.7], [-172, 6.4]].forEach(function (q) { put(aroundPalm(q[1], q[0])); });
+        // Le reste autour de la paume, entre le pouce et l'index ; le bout se glisse dessous.
+        for (a = -190; a >= -1080; a -= 18) put(aroundPalm(6.75 - 0.35 * smooth(-230, -330, a) + 0.3 * smooth(-420, -520, a) - 0.25 * smooth(-600, -700, a) , a), a === -190 ? 'palm' : '');
         // Des points réguliers le long de cette ligne.
         var fine = [], run = 0, next = 0, marks = {};
         for (i = 0; i < raw.length - 1; i++) {
@@ -309,26 +319,39 @@
             for (k = 1; k <= 40; k++) {
                 var u = k / 40, q = [0, 1, 2].map(function (c) { return 0.5 * (2 * p1[c] + (p2[c] - p0[c]) * u + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * u * u + (3 * p1[c] - p0[c] - 3 * p2[c] + p3[c]) * u * u * u); });
                 run += Math.hypot(q[0] - before[0], q[1] - before[1], q[2] - before[2]); before = q;
-                if (run >= next) { fine.push({ q: q, over: raw[i].over + (raw[i + 1].over - raw[i].over) * u }); next += SPACE; }
+                if (run >= next) { fine.push({ q: q }); next += SPACE; }
             }
         }
-        // Tendre la ligne sans la laisser entrer dans la main.
-        var n = fine.length, away = fine.map(function (f) { return THICK / 2 + 0.035 + f.over * THICK * 1.15; });
-        for (var pass = 0; pass < 70; pass++) {
-            var old = fine.map(function (f) { return f.q; });
-            for (i = 2; i < n; i++) {
-                var m = i < n - 1 ? add(old[i], add(add(old[i - 1], old[i + 1], 1), old[i], -2), 0.3) : old[i];
-                for (k = 0; k < 2; k++) { var gap = hold(m) - away[i]; if (gap < 0) m = add(m, slopeOf(hold, m), -gap); }
-                fine[i].q = m;
+        // Tendre la ligne sans la laisser entrer dans la main, puis recommencer en montant sur ce qui est déjà enroulé dessous.
+        var n = fine.length, layer = fine.map(function () { return 0; }), pass;
+        var stretch = function (times) {
+            for (pass = 0; pass < times; pass++) {
+                var old = fine.map(function (f) { return f.q; });
+                for (i = 2; i < n; i++) {
+                    var m = i < n - 1 ? add(old[i], add(add(old[i - 1], old[i + 1], 1), old[i], -2), 0.3) : old[i], away = THICK / 2 + 0.035 + layer[i] * THICK * 1.15;
+                    for (k = 0; k < 2; k++) { var gap = hold(m) - away; if (gap < 0) m = add(m, slopeOf(hold, m), -gap); }
+                    fine[i].q = m;
+                }
             }
+        };
+        stretch(45);
+        var NEAR = Math.pow(WIDTH * 0.92, 2), SELF = Math.round(2.6 / SPACE), under = layer.slice();
+        for (i = SELF; i < n; i++) {
+            for (k = 0; k <= i - SELF; k++) { var e = sub(fine[i].q, fine[k].q); if (dot(e, e) < NEAR && under[k] + 1 > under[i]) under[i] = under[k] + 1; }
+            under[i] = Math.min(under[i], 4);
         }
+        layer = under.map(function (v, j) { var o = 0; for (var w = -3; w <= 3; w++) o += under[clamp(j + w, 0, n - 1)]; return o / 7; });
+        stretch(25);
         var world = function (v) { return unit(add(add(add([0, 0, 0], HAND.x, v[0]), HAND.n, v[1]), HAND.t, v[2])); };
         var P = fine.map(function (f) { return fromHand(f.q); }), N = fine.map(function (f) { return world(slopeOf(hold, f.q)); });
         for (pass = 0; pass < 4; pass++) N = N.map(function (v, j) { return unit(add(add(v, N[Math.max(0, j - 1)], 1), N[Math.min(n - 1, j + 1)], 1)); });
         N[0] = path[from].n;
+        // Entre les doigts, la lanière se plie : elle y est plus étroite.
+        var pinch = function (at, before, after) { return function (j) { return smooth(at - before - 5, at - before, j) * (1 - smooth(at + after, at + after + 7, j)); }; };
+        var narrow = fine.map(function (f, j) { return 1 - 0.5 * Math.max(pinch(marks.finger, 1, 15)(j), pinch(marks.out, 4, 3)(j)); });
         var out = path.slice(0, from).concat(P.map(function (p, j) {
             var t = unit(sub(P[Math.min(n - 1, j + 1)], P[Math.max(0, j - 1)])), v = unit(add(N[j], t, -dot(N[j], t)));
-            return { p: p, n: v, t: t, w: cross(v, t), s: WRIST + fine[j].q[2], q: fine[j].q };
+            return { p: p, n: v, t: t, w: cross(v, t), s: WRIST + fine[j].q[2], q: fine[j].q, k: narrow[j] };
         }));
         Object.keys(marks).forEach(function (name) { marks[name] += from; });
         marks.end = out.length - 1;
@@ -343,7 +366,7 @@
         var n = total || path.length, out = [], i = clamp(Math.floor(u), 0, path.length - 2), f = clamp(u - i, 0, 1), a = path[i], b = path[i + 1], GAP = 0.31;
         var mix = function (k) { return add(a[k], sub(b[k], a[k]), f); }, at = mix('p'), t = unit(mix('t')), nor = unit(mix('n')), wide = cross(nor, t);
         for (var k = 0; k < n; k++) {
-            if (k <= i) { out.push({ p: path[k].p, n: path[k].n, w: path[k].w, end: 0 }); continue; }
+            if (k <= i) { out.push({ p: path[k].p, n: path[k].n, w: path[k].w, k: path[k].k || 1, end: 0 }); continue; }
             var l = Math.min(free, (k - i - f) * GAP), g = drop * l * l, dir = unit(add(t, [0, 1, 0], -2 * drop * l)), m = unit(add(nor, dir, -dot(nor, dir)));
             var q = add(add(at, t, l), nor, 0.012 * l * l);
             out.push({ p: [q[0], q[1] - g, q[2]], n: m, w: wide, end: free ? l / free : 0 });
@@ -356,19 +379,20 @@
     var STEPS = [
         { id: 'place', title: 'Posez le boîtier', text: 'Bras gauche si vous écrivez de la main droite. Montez le boîtier sur le bas du biceps, au moins deux doigts au-dessus du pli du coude, un peu tourné vers le cœur. Du côté du corps, le nœud touche le cube lui-même, pas seulement sa base.' },
         { id: 'bless', title: 'Dites la bénédiction', text: 'Le boîtier est en place, la lanière n\'est pas encore serrée. Pensez aussi au téfilin de la tête : la bénédiction vaut pour les deux.', bless: 'haniah' },
-        { id: 'tighten', title: 'Serrez', text: 'Tirez la lanière vers l\'extérieur, sans écarter le nœud du boîtier. Ne parlez plus jusqu\'à ce que le téfilin de la tête soit en place.' },
-        { id: 'elbow', title: 'Descendez vers l\'avant-bras', text: 'Passez sous le bras, puis en travers du pli du coude. Ce passage ne compte pas dans les sept tours.', from: HANG, to: COUNT },
+        { id: 'tighten', title: 'Serrez', text: 'Tirez la lanière et passez-la sur la base, entre le cube et la partie que traverse la boucle : elle tient le nœud contre le boîtier. Ne parlez plus jusqu\'à ce que le téfilin de la tête soit en place.' },
+        { id: 'elbow', title: 'Descendez vers l\'avant-bras', text: 'Passez sous le bras, puis en travers du pli du coude. Ce premier demi-tour ne compte pas dans les sept.', from: HANG, to: COUNT },
         { id: 'wrap', title: 'Les sept tours', text: 'Sur le dessus, la lanière s\'éloigne du corps. Serrez sans vous faire mal, la face noire toujours vers l\'extérieur.', from: COUNT, to: LAST },
         { id: 'palm', title: 'Gardez le reste dans la main', text: 'Enroulez le reste autour de la paume, entre le pouce et l\'index. Vous le déferez après avoir mis le téfilin de la tête, pour les tours du majeur.', from: LAST, to: STOP },
         { id: 'undo', title: 'Après le téfilin de la tête', text: 'Le téfilin de la tête en place, levez-vous et défaites seulement le reste enroulé autour de la paume. Les sept tours ne bougent pas.', from: STOP, to: LAST },
-        { id: 'up', title: 'Montez jusqu\'au majeur', text: 'Passez la lanière par le dos de la main, jusqu\'à la phalange du milieu du majeur.', marks: ['last', 'finger'], arrow: [0.5, 0.95] },
-        { id: 'finger', title: 'Les trois tours du majeur', text: 'Un tour sur la phalange du milieu, puis deux sur la phalange près de la main. L\'ordre varie selon les familles : suivez l\'usage de la vôtre.', marks: ['finger', 'out'], arrow: [0.06, 0.27] },
-        { id: 'back', title: 'Revenez par le dos de la main', text: 'Passez entre le majeur et l\'index, puis en travers du dos de la main, vers le petit doigt.', marks: ['out', 'palm'], arrow: [0.3, 0.95] },
+        { id: 'up', title: 'Montez jusqu\'au majeur', text: 'Tournez la main. Passez par le poignet, du côté du pouce, puis sur le dos de la main, et entrez entre le majeur et l\'annulaire.', marks: ['last', 'finger'], arrow: [0.45, 0.95] },
+        { id: 'finger', title: 'Les trois tours du majeur', text: 'Un tour sur la phalange du milieu, puis deux sur la phalange près de la main.', marks: ['finger', 'out'], arrow: [0.3, 0.52] },
+        { id: 'back', title: 'Redescendez vers le poignet', text: 'Sortez entre l\'index et le majeur. Redescendez à côté du premier brin, jusqu\'au poignet, puis passez dessous, du pouce vers le petit doigt.', marks: ['out', 'under'], arrow: [0.05, 0.5] },
+        { id: 'cross', title: 'Croisez sur le dos de la main', text: 'Du côté du petit doigt, remontez en travers du dos de la main, par-dessus les deux brins, jusqu\'au creux entre le pouce et l\'index.', marks: ['under', 'palm'], arrow: [0.1, 0.95] },
         { id: 'close', title: 'Finissez autour de la paume', text: 'Enroulez ce qui reste autour de la paume, entre le pouce et l\'index, et coincez le bout sous les tours.', marks: ['palm', 'end'] },
         { id: 'done', title: 'Vérifiez', text: 'Le nœud touche le boîtier. Sept tours sur l\'avant-bras, trois sur le majeur, et la face noire partout visible.', marks: ['end', 'end'] }
     ];
 
-    return { ELBOW: ELBOW, WRIST: WRIST, WIDTH: WIDTH, THICK: THICK, BOX: BOX, TILT: TILT, BASE: BASE, BASE_H: BASE_H, SOCKET: SOCKET, HOUSE: HOUSE, HOUSE_H: HOUSE_H, RING: RING, YOD: YOD, KNOT: KNOT, TURNS: TURNS, FINGER_TURNS: FINGER_TURNS, COUNT: COUNT, LAST: LAST, STOP: STOP, HANG: HANG, OPEN: OPEN, STEP: STEP, POINTS: COUNT_POINTS, STEPS: STEPS,
+    return { ELBOW: ELBOW, WRIST: WRIST, WIDTH: WIDTH, THICK: THICK, BOX: BOX, TILT: TILT, BASE: BASE, BASE_H: BASE_H, NECK: NECK, NECK_H: NECK_H, CROSS: CROSS, HOUSE: HOUSE, HOUSE_H: HOUSE_H, RING: RING, YOD: YOD, KNOT: KNOT, TURNS: TURNS, FINGER_TURNS: FINGER_TURNS, COUNT: COUNT, LAST: LAST, STOP: STOP, HANG: HANG, OPEN: OPEN, STEP: STEP, POINTS: COUNT_POINTS, STEPS: STEPS,
         clamp: clamp, smooth: smooth, frame: frame, place: place, radius: radius, skinGap: skinGap, armSkin: armSkin, handSkin: handSkin, joints: joints, nails: nails, boxFrame: boxFrame, indexOf: indexOf, lay: lay, strap: strap, hand: hand, hold: hold, fingerGap: fingerGap, toHand: toHand, HAND: HAND,
         tools: { add: add, sub: sub, dot: dot, cross: cross, unit: unit, curve: curve, blend: blend, bone: bone, make: make } };
 }));

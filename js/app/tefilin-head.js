@@ -62,7 +62,7 @@ const TefilinHead = (function () {
     const local = (engine, points, to) => [{ mesh: engine.upload(S.arrow(points.map(q => C.outOf(knot, q)))), to: to || 0.95 }];
     function common(engine, parts) {
         parts.skin = engine.upload(S.skin()); parts.kippa = engine.upload(S.kippa());
-        return { box: S.box(), right: S.ribbon(), left: S.ribbon(), blue: S.ribbon(S.BLUE) };
+        return { box: S.box(), right: S.ribbon(null, C.WIDTH), left: S.ribbon(null, C.WIDTH), blue: S.ribbon(S.BLUE, C.WIDTH) };
     }
     function buildWear(engine, parts) {
         const make = common(engine, parts), at = C.BOX.at, over = (points, to) => [{ mesh: engine.upload(S.arrow(points)), to }];

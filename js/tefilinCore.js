@@ -93,7 +93,9 @@
                 oneBlessing
                     ? 'On pense en la disant au téfilin de la tête aussi : cette bénédiction vaut pour les deux.'
                     : 'Elle porte sur le téfilin du bras ; celui de la tête aura sa propre bénédiction.',
-                'Puis on serre la lanière, sans déplacer le nœud du boîtier.',
+                sef
+                    ? 'Puis on serre la lanière et on la passe sur la base, entre le cube et la partie que traverse la boucle (la ma\'abarta) : elle garde le nœud contre le boîtier.'
+                    : 'Puis on serre la lanière, sans déplacer le nœud du boîtier.',
                 sef
                     ? 'Dès la bénédiction, on ne parle pas, et on ne fait même pas de signe, jusqu\'à ce que le téfilin de la tête soit en place.'
                     : 'Dès la bénédiction, on ne parle plus jusqu\'à ce que le téfilin de la tête soit en place.'
@@ -139,7 +141,7 @@
             'Pour le voir, demandez à quelqu\'un de regarder, ou utilisez la caméra arrière dans l\'onglet Miroir.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:10', review: true });
         list.push({
-            id: 'hand', art: 'hand', title: 'La main',
+            id: 'hand', art: sef ? 'handSef' : 'hand', title: 'La main',
             items: r === 'ashkenaze' ? [
                 'On défait les tours provisoires laissés autour de la paume.',
                 'Trois tours autour du majeur : un sur la phalange du milieu, puis deux sur la phalange près de la main. On dit en même temps les versets « Véérastikh li ».',
@@ -150,12 +152,14 @@
                 'Le reste de la lanière s\'enroule autour de la paume, et on en coince le bout sous les tours.'
             ] : [
                 'On défait les tours provisoires laissés autour de la paume.',
-                'Trois tours autour du majeur : deux sur la phalange près de la main, un sur la phalange du milieu. L\'ordre des tours varie selon les familles.',
+                'La lanière passe par le poignet, du côté du pouce, puis par le dos de la main, et s\'engage entre le majeur et l\'annulaire.',
+                'Trois tours autour du majeur : un sur la phalange du milieu, puis deux sur la phalange près de la main.',
+                'Elle ressort entre l\'index et le majeur, redescend à côté du premier brin, fait le tour du poignet, puis croise les deux brins sur le dos de la main.',
                 'Le reste de la lanière fait le tour de la paume, et on en coince le bout sous les tours.',
                 'Les tours de la main forment les lettres du nom Chaddaï, et la façon de les tracer varie selon les familles : la première fois, faites-vous montrer.'
             ],
             bless: r === 'ashkenaze' ? ['erastikh'] : [],
-            src: r === 'habad' ? 'Siddour \'Habad (Tehilat Hachem)' : 'Choulhan Aroukh, Ora\'h \'Haïm 27:8 ; usages des communautés', review: true
+            src: r === 'habad' ? 'Siddour \'Habad (Tehilat Hachem)' : sef ? 'Siddour Ich Matslia\'h ; Choulhan Aroukh, Ora\'h \'Haïm 27:8' : 'Choulhan Aroukh, Ora\'h \'Haïm 27:8 ; usages des communautés', review: true
         });
         list.push({
             id: 'after', art: 'siddur', title: 'Ensuite, et pour les retirer',
@@ -249,6 +253,11 @@
             'Nœud de la tête : sur l\'os occipital, à la base du crâne, juste au-dessus du creux de la nuque, centré entre les oreilles.',
             'Lanières : devant les épaules, jusqu\'au nombril ou à la ceinture, face noircie vers l\'extérieur sur toute leur longueur.'
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 27:1-11', review: true },
+        // D'après les planches du siddour Ich Matslia'h photographiées par Ruben (28 décembre 2026).
+        { id: 'cover', title: 'Sous le talit ou à découvert ?', items: [
+            'Le téfilin du bras reste couvert. Selon la Kabbale, on couvre déjà son bras du talit au moment de le mettre.',
+            'Le téfilin de la tête : selon Maran, il est bon qu\'il reste découvert ; selon l\'Ari zal, on le couvre du talit. Suivez l\'usage de votre communauté.'
+        ], src: 'Siddour Ich Matslia\'h ; Ben Ich \'Haï, première année, Vayéra 15 ; Kaf Ha\'Haïm 27:56', review: true },
         { id: 'nothing', title: 'Rien entre la peau et les téfilines', items: [
             'Rien ne doit s\'interposer entre la peau et les boîtiers du bras et de la tête, ni sous les lanières qui serrent le biceps et la tête.',
             'Une kippa fine sous la lanière de la tête n\'est tolérée qu\'en cas de nécessité.'

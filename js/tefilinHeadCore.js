@@ -16,7 +16,7 @@
 }(typeof self !== 'undefined' ? self : this, function (A) {
     'use strict';
     var T = A.tools, add = T.add, sub = T.sub, dot = T.dot, cross = T.cross, unit = T.unit, blend = T.blend, bone = T.bone, make = T.make, clamp = A.clamp, smooth = A.smooth;
-    var WIDTH = A.WIDTH, THICK = A.THICK, BASE = A.BASE, BASE_H = A.BASE_H, SOCKET = A.SOCKET, HOUSE = A.HOUSE, HOUSE_H = A.HOUSE_H;
+    var WIDTH = 1.1, THICK = A.THICK, BASE = A.BASE, BASE_H = A.BASE_H, SOCKET = 1.25, HOUSE = A.HOUSE, HOUSE_H = A.HOUSE_H;
     var HAIR = 0.45, LEN = 60;                       // l'épaisseur des cheveux, la longueur de chaque lanière sous le nœud
     function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
     function lerp(a, b, k) { return a + (b - a) * k; }

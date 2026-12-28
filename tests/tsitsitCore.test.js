@@ -41,13 +41,16 @@ test('le fil abîmé : rien tant qu\'une réponse manque, et le doute renvoie à
 });
 
 test('chaque carte : un titre, du texte, une source, et sa relecture en champ caché', () => {
-    const all = T.WEAR.concat(T.MAKE, T.CHECK_NOTES, T.HALAKHOT);
+    ['sefarade', 'ashkenaze'].forEach(rite => {
+    const all = T.wear(rite).concat(T.MAKE, T.CHECK_NOTES, T.HALAKHOT);
     assert.equal(new Set(all.map(x => x.id)).size, all.length);
     all.forEach(x => {
         assert.ok(x.title && x.items.length && x.items.every(s => s.length > 10), x.id);
         assert.ok(x.src, x.id + ' : source');
         assert.equal(x.review, true, x.id);
     });
+    });
+    assert.deepEqual(T.wear('habad'), T.WEAR);
 });
 
 test('le branchement : l\'écran, les scripts, l\'outil et la carte de l\'Explorer', () => {

@@ -387,8 +387,15 @@ const TF_ART = {
         ['text', { x: 258, y: 62, class: 'tf-label', 'text-anchor': 'end' }, 'tour de'],
         ['text', { x: 258, y: 74, class: 'tf-label', 'text-anchor': 'end' }, 'la paume'],
         ['path', { d: 'M236 80L204 122', class: 'tf-lead' }]
-    ] }
+    ] },
+    handSef: { label: 'La main : deux brins côte à côte jusqu\'au majeur, trois tours, un croisement sur le dos de la main, puis le tour de la paume', viewBox: '0 0 260 190', shapes: [] }      // dessinée juste après, à partir de « hand »
 };
+// La main séfarade : les deux brins côte à côte jusqu'au majeur, le croisement sur le dos de la main, puis la paume (js/tefilinArmCore.js, planche du siddour Ich Matslia'h).
+TF_ART.handSef.shapes = TF_ART.hand.shapes.filter(q => !/^M(172 190|143 122)/.test(q[1].d || '')).concat([
+    ['path', { d: 'M192 180C178 160 168 134 171 102M197 166C190 146 184 126 185 104', class: 'tf-strap' }],
+    ['path', { d: 'M152 166Q176 148 206 130', class: 'tf-strap' }],
+    ['path', { d: 'M142 122Q172 132 206 120', class: 'tf-strap' }]
+]);
 function tfShapes(parent, shapes) {
     shapes.forEach(([tag, attrs, inner]) => {
         if (Array.isArray(inner)) { const g = tfSvg(tag, attrs); tfShapes(g, inner); parent.appendChild(g); }

@@ -46,6 +46,24 @@
         ], passages: true, src: 'Choulhan Aroukh, Ora\'h \'Haïm 8:13, 18:1, 18:3 ; Kitsour 9:9', review: true }
     ];
 
+    // Le grand talit selon l'usage séfarade : les cinq étapes et les deux erreurs de la planche « séder atifat talit » du siddour Ich Matslia'h, photographiée par Ruben (28 décembre 2026).
+    // À RELIRE PAR UN RAV : « par-dessus l'épaule gauche » vient des photos de la planche, qui dit seulement « en arrière ».
+    var GADOL_SEFARADE = [
+        { id: 'gadol', art: 'atifa', title: 'Le grand talit (talit gadol)', items: [
+            'Le châle de prière, mis le matin avant les téfilines. On vérifie d\'abord les tsitsit.',
+            '1. Debout, tenez-le à deux mains devant vous et dites la bénédiction.',
+            '2. Enveloppez-vous la tête seulement : le visage reste découvert.',
+            '3. Rejetez les coins de droite en arrière, par-dessus l\'épaule gauche.',
+            '4. Rejetez aussi les coins de gauche en arrière. Restez ainsi le temps de faire quatre amot (environ deux mètres).',
+            '5. Laissez-le descendre sur le corps, deux tsitsit devant et deux derrière, et dites « Ma yakar ».'
+        ], src: 'Siddour Ich Matslia\'h ; Choulhan Aroukh, Ora\'h \'Haïm 8:1-4', review: true },
+        { id: 'gadol-no', art: null, title: 'Deux erreurs à éviter', items: [
+            'Se couvrir aussi le visage : on n\'enveloppe que la tête.',
+            'Porter le talit seulement autour du cou, les quatre tsitsit devant : on n\'est pas quitte de la mitsva, et la bénédiction est dite en vain.'
+        ], src: 'Responsa Ich Matslia\'h, Ora\'h \'Haïm 5 ; Yé\'havé Da\'at V, 1', review: true }
+    ];
+    function wear(rite) { return rite === 'sefarade' ? WEAR.reduce(function (list, x) { return list.concat(x.id === 'gadol' ? GADOL_SEFARADE : [x]); }, []) : WEAR; }
+
     // --- Nouer -------------------------------------------------------------------------------------------------------------------------------
     // windings : le nombre de tours dans chacun des quatre intervalles, entre cinq doubles nœuds. groups : le découpage de ces tours (usage 'Habad).
     var CUSTOMS = [
@@ -201,5 +219,5 @@
         ], src: 'Choulhan Aroukh, Ora\'h \'Haïm 21:1-4', review: true }
     ];
 
-    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, ridgeFor: ridgeFor, withRidge: withRidge, RIDGE_NOTE: RIDGE_NOTE, INTENT: INTENT, MAKE: MAKE, KNOT_STEPS: KNOT_STEPS, WIND_TEXTS: WIND_TEXTS, guide: guide, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
+    return { BLESSINGS: BLESSINGS, PASSAGES: PASSAGES, WEAR: WEAR, GADOL_SEFARADE: GADOL_SEFARADE, wear: wear, CUSTOMS: CUSTOMS, customFor: customFor, custom: custom, ridgeFor: ridgeFor, withRidge: withRidge, RIDGE_NOTE: RIDGE_NOTE, INTENT: INTENT, MAKE: MAKE, KNOT_STEPS: KNOT_STEPS, WIND_TEXTS: WIND_TEXTS, guide: guide, STUB_CM: STUB_CM, VERDICTS: VERDICTS, verdict: verdict, CHECK_NOTES: CHECK_NOTES, HALAKHOT: HALAKHOT };
 }));
