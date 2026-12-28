@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Sept jeux pour les enfants, dont l'arche de Noa'h et la Sortie d'Égypte ! Et aussi : la liste « Avant Chabbat », le Kiddouch des fêtes et les cartes Tsitsit et Records.
+Six aventures en 3D : la roue de l'année, la mer qui s'ouvre, le Sinaï, le Michkan, le Temple et Kippour. Et les téfilines, le talit et les tsitsit guidés pas à pas.
 
 ## Description (4 000)
 
@@ -29,6 +29,7 @@ AUJOURD'HUI
 LE SIDDOUR
 • Séfarade (Edot haMizra'h), ashkénaze ou 'Habad.
 • Tous les offices, Birkat haMazon, bénédictions, compte de l'Omer, avec traduction française (surtout en rite séfarade).
+• Les téfilines, le grand talit et les tsitsit pas à pas en 3D (rite séfarade).
 • Des guides pour les fêtes : construire sa soucca, le loulav avec la boussole, les gestes du Hallel.
 • Voyelles et sons particuliers mis en évidence, choix de la police, défilement automatique.
 
@@ -54,7 +55,7 @@ COMPRENDRE ET EXPLORER
 
 LE CHEMIN ET LES JEUX
 • Le Chemin : un parcours guidé dans la vie juive, chaque réponse expliquée avec sa source.
-• 25 jeux, seul ou à plusieurs, dont sept pour les enfants.
+• 31 jeux, seul ou à plusieurs, dont douze pour les enfants et six aventures en 3D.
 • Un défi chaque jour, des révisions au bon moment, des badges.
 • Des frises et de longs récits d'histoire.
 
@@ -66,6 +67,49 @@ Hazkarot, anniversaires hébraïques, bar et bat-mitsva : la date est calculée 
 
 VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : tout reste sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 5.2 (build 14)
+
+- Version : 5.2
+- Build : 14
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+- Langues : français et anglais
+
+## Quoi de neuf dans la version 5.2 (4 000)
+
+Nouveautés de la version 5.2
+
+Six aventures en 3D (onglet « Jouer »)
+• La roue de l'année : promenez-vous dans les douze mois, entrez dans chaque fête, écoutez le chofar et des airs traditionnels, et montez sur la grande tour.
+• La mer s'ouvre : avec Nahchon, courez entre deux murailles d'eau et ramassez les mots de la Chira.
+• Le don de la Torah : de Mara au mont Sinaï, la manne, les douze pierres, les Dix Paroles.
+• Bâtis le Michkan : dressez-le pièce par pièce, puis visitez-le, jusqu'au Saint des saints.
+• La montée à Jérusalem : apportez vos prémices au Temple et visitez son intérieur.
+• Le service de Kippour : la journée du Cohen Gadol en six chapitres.
+
+Guides pas à pas en 3D (rite séfarade)
+• Téfilines : la pose du bras et de la tête, et le réglage du nœud.
+• Grand talit : s'envelopper en cinq étapes.
+• Tsitsit : le nouage complet, avec les tours et les cinq doubles nœuds, et la bénédiction à dire avant de commencer.
+
+Prières et étude
+• Chéma du coucher : le verset d'« Ana bekoa'h » de la nuit, et « Hachkivénou » qui suit le soir (semaine, Chabbat ou Yom Tov).
+• Arvit : des indications plus précises entre le coucher du soleil et la sortie des étoiles, et le vendredi soir.
+• Houmach du jour : une option pour cocher la montée du jour. Les doubles parachiot sont mieux suivies.
+• 'Hafets 'Haïm : la liste des 144 jours en un toucher.
+• Michna : les expressions se sélectionnent d'un seul toucher, et le sens mot à mot est à l'essai sur Berakhot, chapitre 1.
+• Dictionnaire : touchez la guématria d'un mot pour voir tous les mots de même valeur.
+• Cacherout : les restaurants et le lait chamour.
+
+Confort et corrections
+• Accueil : le compte du Omer dit s'il s'agit du jour ou de la nuit.
+• La muraille : les fils de Jacob se trient aussi par leur mère.
+• Sortie d'Égypte : la mer se traverse de nuit, derrière la colonne de feu.
+• Sur iPhone, vos réglages récents sont mieux conservés.
+• Plusieurs détails d'affichage du Siddour corrigés.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
@@ -177,38 +221,40 @@ Siddur, Zmanim, study & games
 
 ### Promotional Text (170)
 
-Seven games for kids, including Noah's Ark and the Exodus! Plus a "Before Shabbat" checklist, festival Kiddush, and new Tzitzit and Records cards.
+Six 3D adventures: the Wheel of the Year, the splitting sea, Sinai, the Mishkan, the Temple and Yom Kippur. Plus step-by-step 3D guides for tefillin, tallit and tzitzit.
 
 ### What's New in This Version (4,000)
 
-What's new in version 5.1
+What's new in version 5.2
 
-Six new games for kids
-• The Exodus: a platform game. Run, jump, catch the ten plagues in order, cross the sea and reach Mount Sinai. Play as a boy or a girl.
-• Noah's Ark: bring 101 animals aboard, seven pairs of the pure and two pairs of the impure.
-• Letter Snake: collect the alef-bet or whole words, in square, Rashi or cursive script.
-• The Little Scribe: trace the letters with your finger.
-• The Baskets: sort each food into the basket of its blessing.
-• The Wall: build it in the right order (Jacob's sons, generations, desert stations, parashiyot, books).
-• In "Play", a "Children" button gathers the games made for them.
+Six 3D adventures (in "Play")
+• The Wheel of the Year: stroll through the twelve months, step into each festival, hear the shofar and traditional tunes, and climb the great tower.
+• The Sea Splits: with Nachshon, run between two walls of water and collect the words of the Song of the Sea.
+• The Giving of the Torah: from Marah to Mount Sinai, the manna, the twelve stones, the Ten Commandments.
+• Build the Mishkan: raise it piece by piece, then visit it, up to the Holy of Holies.
+• Going Up to Jerusalem: bring your first fruits to the Temple and tour its interior.
+• The Service of Yom Kippur: the High Priest's day in six chapters.
 
-Shabbat and festivals
-• "Before Shabbat": a checklist under the Friday card. Make it your own; it also adapts to festival eves.
-• Kiddush for the nights of Pesach, Shavuot, Sukkot and Shemini Atzeret, with Yaknehaz after Shabbat (three rites).
-• Havdalah to match the evening: after a festival, Yom Kippur or the 9th of Av, and Kiddush after Shabbat.
+Step-by-step 3D guides (Sephardi rite)
+• Tefillin: putting on the arm and head tefillin, and adjusting the knot.
+• Tallit: wrapping yourself in five steps.
+• Tzitzit: the complete tying, with the windings and the five double knots, and the words to say before you begin.
 
-New in Explore
-• Tzitzit: large and small tallit, knots by custom, damaged threads, halachot.
-• Records: the longest, shortest and oldest in the Torah and Tanakh.
-• Mourning: a dated timeline, comforting mourners, the Azkara, and Tahara (female profile).
-
-US units
-• Weights, measures and distances now follow US units, with a metric option.
+Prayer and study
+• Bedtime Shema: the night's verse of "Ana Bekoach", and the "Hashkivenu" that matches the evening (weekday, Shabbat or festival).
+• Maariv: clearer guidance between sunset and nightfall, and on Friday night.
+• Daily Chumash: an option to check off the day's aliyah. Double portions are tracked better.
+• Chofetz Chaim: the list of all 144 days in one tap.
+• Mishnah: expressions are selected with a single tap, and word-by-word meaning is being tried out on Berakhot, chapter 1.
+• Dictionary: tap a word's gematria to see every word with the same value.
+• Kashrut: restaurants and chamur milk.
 
 Comfort and fixes
-• Your settings are better protected on iPhone and restored at launch if they were lost.
-• Swipe back now works in Settings.
-• iPad in landscape and dark mode: a launch image that fits.
+• Home: the Omer count shows whether it is day or night.
+• The Wall: Jacob's sons can also be sorted by their mother.
+• The Exodus: the sea is now crossed at night, behind the pillar of fire.
+• Recent settings are better kept on iPhone.
+• Several Siddur display details fixed.
 
 TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
 
@@ -226,6 +272,7 @@ TODAY
 THE SIDDUR
 • Sephardi (Edot HaMizrach), Ashkenaz or Chabad, according to your custom.
 • Shacharit, Mincha, Maariv, Shabbat and festivals, Birkat HaMazon, blessings, Omer count, with English translation.
+• Tefillin, tallit and tzitzit step by step in 3D (Sephardi rite).
 • Festival guides: building your sukkah, the lulav with a compass, the waving during Hallel.
 • Vowels and special sounds highlighted, choice of font, auto-scroll.
 
@@ -256,7 +303,7 @@ LEARN AND EXPLORE
 
 THE PATH AND THE GAMES
 • The Path: a guided journey through Jewish life, each answer explained with its source.
-• 25 games, alone or with others, seven of them for kids.
+• 31 games, alone or with others, twelve of them for kids, including six 3D adventures.
 • A daily challenge, spaced review, streaks and badges.
 • Timelines and long historical stories.
 
