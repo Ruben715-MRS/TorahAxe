@@ -440,6 +440,24 @@ function sdBedtimeContext() {
     return night ? day : SiddurCore.contextFor(day.fixed + 1, day.israel, { jerusalem: day.jerusalem });
 }
 
+// Le verset d'« Ana bekoa’h » de la nuit, écrit trois fois. `lines` : les sept segments, de la nuit 1 (samedi soir) à la nuit 7 (vendredi soir).
+const SD_NIGHTS = [tx('samedi soir'), tx('dimanche soir'), tx('lundi soir'), tx('mardi soir'), tx('mercredi soir'), tx('jeudi soir'), tx('vendredi soir')];
+function sdNightVerseBlock(lines) {
+    const night = sdBedtimeContext();
+    const verse = night ? SiddurCore.nightVerse(lines[night.weekday]) : null;
+    if (!verse) return document.createDocumentFragment();
+    const block = sdVarBlock([], tx('Nuit {n} ({day}) : à dire 3 fois', { n: night.weekday + 1, day: SD_NIGHTS[night.weekday] }), verse, host => {
+        for (let k = 0; k < 3; k++) {
+            const p = sdEl('p', 'sd-seg');
+            p.lang = 'he'; p.dir = 'rtl';
+            p.appendChild(sdTextNode(verse));
+            host.appendChild(p);
+        }
+    }, 'on');
+    block.querySelector('.sd-chip').textContent = sdT(tx('Cette nuit'));
+    return block;
+}
+
 // Le contexte du Chabbat concerné : aujourd'hui s'il est Chabbat ; le vendredi, le soir qui vient ; le samedi soir (déjà dimanche pour le calendrier), le Chabbat qui finit ;
 // sinon le prochain Chabbat. Même jour hébraïque que les autres écrans, jamais celui d'un jour de semaine pour un texte de Chabbat.
 function sdShabbatContext(ctx) {
@@ -5570,6 +5588,8 @@ function sdRenderSection(section) {
             hatAfter(i, i); flushEnd();
             i++; continue;
         }
+        // Chéma du coucher (séfarade) : « Ana bekoa’h » fini, on répète trois fois le verset de la nuit, avant « Baroukh Chem » ; la liste des sept versets ne dit pas lequel est celui de ce soir.
+        if (section.id === 'chema-coucher' && i >= 7 && SiddurCore.nightVerse(trees[i - 1]) && !SiddurCore.nightVerse(trees[i])) out.appendChild(sdNightVerseBlock(trees.slice(i - 7, i)));
         // Sortie du rouleau de la Torah : « Atah horeta » commence par deux versets que l'on saute un jour de fête qui n'est pas Chabbat (la consigne du livre est au segment précédent ; c'est le JOUR
         // d'aujourd'hui qui compte, sdDayCtx, non les variantes du Chabbat que montrent les textes de Chabbat, sdCtx) :
         // ils sont repliés « pas aujourd'hui », le reste du segment s'affiche comme d'habitude.
