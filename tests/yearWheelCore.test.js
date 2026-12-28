@@ -418,3 +418,40 @@ test('Tichri : dix cases de la couronne à la balance, dans l’ordre, sans rien
     // Du premier au dernier pas, la largeur d'une case reste libre.
     for (let t = 0; t <= 1; t += 0.01) { const d = C.dayLine(t); [-3, 0, 3].forEach(o => { const q = C.toWorld(i, d.u - o * Math.sin(d.yaw), d.v + o * Math.cos(d.yaw)); assert.strictEqual(solid.touching(q[0], q[1], 0.3), 0, 'un objet à ' + d.u); }); }
 });
+
+// --- Éloul : le livre des Seli'hot ---
+const letters = t => t.replace(/<[^>]*>/g, '').replace(/[\u0591-\u05c7]/g, ''), PRINT = S.KIT.MAT.print;
+test('le livre des Seli’hot : le texte du Siddour, mot pour mot, sans le Nom', () => {
+    const P = S.PRAYER, book = JSON.stringify(JSON.parse(read('data/siddur/selihot-generales.json'))).replace(/<[^>]*>/g, ''), plain = t => t.replace(/[.:·]/g, ' ').replace(/\s+/g, ' ').trim();
+    const from = book.indexOf(P.verses[0][0]), text = plain(P.verses.map(v => v.concat(P.refrain).join(' ')).join(' ')); assert.ok(from > 0);
+    assert.strictEqual(plain(book.slice(from, from + 1200)).slice(0, text.length), text); assert.ok(!/יהוה|אלהים|אלוה|אדני/.test(letters(text)));
+    // La page de droite d'abord ; aucune ligne oubliée, et chacune dans le cadre.
+    const all = ['right', 'left'].map(side => S.PRAYER.lines(side)); assert.strictEqual(letters(all[0][0].text), 'סליחות'); assert.strictEqual(plain(all[0].slice(1).concat(all[1]).map(l => l.text).join(' ')), text);
+    all.forEach(list => list.forEach((l, k) => { assert.ok(l.y >= 60 && l.y + l.high <= 1150, l.text); if (k) assert.ok(l.y >= list[k - 1].y + list[k - 1].high - 1e-6, l.text); }));
+    assert.ok(Math.abs(S.ATLAS.book * S.ATLAS.high + S.ATLAS.prayer - S.ATLAS.high) < 1e-6 && S.ATLAS.names < S.ATLAS.book);
+});
+test('le livre des Seli’hot : relié, plein, et les pages ne dépassent pas de la couverture', () => {
+    const m = S.book(new globalThis.Gl3d.Mesh()), D = C.DESK, k = D.size; let ink = 0, high = -9, cover = 0, page = 0;
+    assert.ok(!m.v.some(q => !Number.isFinite(q)));
+    // Chaque point, ramené dans le repère du livre à plat.
+    for (let n = 0; n < m.v.length; n += 14) {
+        if (m.v[n + 9] !== PRINT) continue;
+        const x = m.v[n] / k, y = m.v[n + 1] / k - D.y, z = m.v[n + 2] / k, up = y * Math.cos(D.tilt) + z * Math.sin(D.tilt), down = z * Math.cos(D.tilt) - y * Math.sin(D.tilt);
+        page = Math.max(page, Math.abs(x)); cover = Math.max(cover, Math.abs(down)); high = Math.max(high, up); assert.ok(up > 0.25, 'une feuille traverse la reliure'); if (m.v[n + 12] >= 0) ink++;
+    }
+    assert.ok(ink > 500 && page < 9.8 && cover < 6.6 && high < 3.2, [ink, page, cover, high].join(' / '));
+    // Dans le mois, les pages sont tournées vers la place centrale, d'où l'on arrive.
+    const e = S.month(rank('Elul')); let from = 0, all = 0; for (let n = 0; n < e.v.length; n += 14) if (e.v[n + 9] === PRINT && e.v[n + 12] >= 0) { all++; if (e.v[n + 5] > 0.2) from++; } assert.ok(all > 500 && from > all * 0.95, from + ' / ' + all);
+    // La page de droite, pour le lecteur, est bien la première : le lecteur est en +z, sa droite est en +x.
+    for (let n = 0; n < m.v.length; n += 14) if (m.v[n + 9] === PRINT && m.v[n + 12] >= 0) { const u = m.v[n + 12] % 2; assert.ok(m.v[n] > 0 ? u >= 0.5 : u <= 0.5); }
+});
+test('le livre des Seli’hot : on en fait le tour, sans entrer dedans ni monter dessus', () => {
+    const i = rank('Elul'), D = C.DESK; let near = 99;
+    for (let a = 0; a < 48; a++) for (let b = -2; b <= 2; b++) {
+        const p = C.toWorld(i, D.u + Math.cos(a / 48 * Math.PI * 2) * 24, Math.sin(a / 48 * Math.PI * 2) * 24), w = C.walker(p[0], p[1], 0, 0);
+        for (let n = 0; n < 240; n++) { const t = C.toWorld(i, D.u, b * 6), q = [t[0] - w.x, t[1] - w.z], l = Math.hypot(q[0], q[1]) || 1; solid.step(w, [q[0] / l, q[1] / l], 1 / 30, n % (29 + a % 5) === 0); const at = C.toLocal(i, w.x, w.z); if (w.landed) assert.ok(w.y < 2, 'monté à ' + w.y + ' en ' + at); near = Math.min(near, Math.abs(at[1]) < 8 ? Math.abs(at[0] - D.u) : 99); }
+    }
+    assert.ok(near > 5 && near < 6.5, 'on s’en approche à ' + near);
+    // Le tour complet, à pied.
+    const ring = []; for (let a = 0; a <= 16; a++) ring.push(C.toWorld(i, D.u + 13 * Math.cos(a / 16 * Math.PI * 2), 17 * Math.sin(a / 16 * Math.PI * 2))); assert.ok(walk(solid, C.walker(ring[0][0], ring[0][1], 0, 0), ring.slice(1)));
+});

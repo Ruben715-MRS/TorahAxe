@@ -146,6 +146,90 @@
     }
 
     // --- Le détail de chaque mois ------------------------------------------------------------------------------------------------------------------------------------------
+    // --- Le livre des Seli'hot, en Éloul ---
+    // « Adon HaSeli'hot », le texte du Siddour de l'application (data/siddur/selihot-generales.json), mot pour mot : cinq strophes, et le refrain après chacune. On s'arrête avant la ligne où est écrit le Nom.
+    const VERSES = [
+        ['אֲדוֹן הַסְּלִיחוֹת', 'בּוֹחֵן לְבָבוֹת', 'גּוֹלֶה עֲמוּקוֹת', 'דּוֹבֵר צְדָקוֹת'],
+        ['הָדוּר בְּנִפְלָאוֹת', 'וָתִיק בְּנֶחָמוֹת', 'זוֹכֵר בְּרִית אָבוֹת', 'חוֹקֵר כְּלָיוֹת'],
+        ['טוֹב וּמֵטִיב לַבְּרִיּוֹת', 'יוֹדֵעַ כָּל נִסְתָּרוֹת', 'כּוֹבֵשׁ עֲוֹנוֹת', 'לוֹבֵשׁ צְדָקוֹת'],
+        ['מָלֵא זַכִּיּוּת', 'נוֹרָא תְהִלּוֹת', 'סוֹלֵחַ עֲוֹנוֹת', 'עוֹנֶה בְּעֵת צָרוֹת'],
+        ['פּוֹעֵל יְשׁוּעוֹת', 'צוֹפֶה עֲתִידוֹת', 'קוֹרֵא הַדּוֹרוֹת', 'רוֹכֵב עֲרָבוֹת', 'שׁוֹמֵעַ תְּפִלּוֹת', 'תְּמִים דֵּעוֹת']
+    ], REFRAIN = 'חָטָאנוּ לְפָנֶיךָ רַחֵם עָלֵינוּ', TITLE = 'סְלִיחוֹת';
+    // Les lignes d'une page : deux demi-vers, ou le refrain. Un livre en hébreu commence par la page de droite : deux strophes et le titre ; à gauche, les trois autres.
+    const verses = list => list.map(v => v.reduce((o, q, k) => (k % 2 ? (o[o.length - 1] += ' · ' + q) : o.push(q), o), []).concat(REFRAIN)), PAGES = { right: verses(VERSES.slice(0, 2)), left: verses(VERSES.slice(2)) };
+    // Où va chaque ligne d'une page haute de SHEET.h : { text, y, high, red }. Le titre et les refrains sont en rouge.
+    const SHEET = { w: 850, h: 1200 };
+    function lines(side) {
+        const v = PAGES[side], first = side === 'right' ? 335 : 60, gap = 0.45, pitch = (SHEET.h - 70 - first) / (v.reduce((n, q) => n + q.length, 0) + gap * (v.length - 1)), out = side === 'right' ? [{ text: TITLE, y: 60, high: first - 60, red: true, title: true }] : []; let y = first;
+        v.forEach(q => { q.forEach((text, k) => { out.push({ text, y, high: pitch, red: k === q.length - 1 }); y += pitch; }); y += gap * pitch; }); return out;
+    }
+    // Dessine les deux pages côte à côte sous les noms gravés, à partir de la hauteur `top` : blanc sur noir. La carte graphique fait le papier et les encres (MAT.print).
+    function drawPrayer(g, top, w, h) {
+        const W = SHEET.w, H = SHEET.h, all = { left: lines('left'), right: lines('right') }, font = px => { g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; };
+        g.save(); g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.direction = 'rtl'; font(100);
+        const px = Math.min(64, 100 * (W - 150) / max(...all.left.concat(all.right).filter(l => !l.title).map(l => g.measureText(l.text).width)));
+        ['left', 'right'].forEach((side, at) => {
+            g.save(); g.translate(at * w / 2, top); g.scale(w / 2 / W, h / H); g.lineWidth = 7; g.strokeRect(34, 34, W - 68, H - 68); g.lineWidth = 2.5; g.strokeRect(48, 48, W - 96, H - 96);
+            all[side].forEach(l => {
+                if (!l.title) { font(px); g.fillText(l.text, W / 2, l.y + l.high * 0.68); return; }
+                font(150); g.fillText(l.text, W / 2, 225); g.fillRect(W / 2 - 200, 292, 400, 4); g.save(); g.translate(W / 2, 294); g.rotate(PI / 4); g.fillRect(-15, -15, 30, 30); g.restore();
+            });
+            g.restore();
+        });
+        g.restore();
+    }
+    // Le livre, ouvert à plat, les pages vers le haut, le bas du livre vers +z : une reliure de cuir et de laiton, deux blocs de feuilles dont on voit la tranche, et dessus les deux pages imprimées, un peu gondolées.
+    const BOOK = { w: 8.8, z: 6, base: 0.32 };
+    function openBook(m) {
+        const { w, z, base } = BOOK, high = t => 0.4 + 1.5 * (1 - Math.exp(-7 * t)) - 0.4 * t * t, leather = lin('#5a1420');
+        m.style(leather, MAT.fruit).box(-0.5, -0.12, -z - 0.6, 0.5, 0.2, z + 0.6, 0.1);
+        [-1, 1].forEach(c => {
+            const X = w + 1.05, Z = z + 0.6; m.style(leather, MAT.fruit).box(min(c * 0.4, c * X), 0, -Z, max(c * 0.4, c * X), base, Z, 0.1);
+            m.style(COL.brass, MAT.gold).tube([[c * 0.5, base, -Z + 0.2], [c * (X - 0.2), base, -Z + 0.2], [c * (X - 0.2), base, Z - 0.2], [c * 0.5, base, Z - 0.2]], 0.07, 6);
+            [-1, 1].forEach(d => m.box(min(c * (X - 1.3), c * (X + 0.08)), -0.06, min(d * (Z - 1.3), d * (Z + 0.08)), max(c * (X - 1.3), c * (X + 0.08)), base + 0.08, max(d * (Z - 1.3), d * (Z + 0.08)), 0.06));
+            // La tranche : seize liasses, tour à tour claires et foncées, un peu décalées. En bas, les feuilles dépassent davantage.
+            const L = 16, at = (t, q, out) => [c * (0.12 + (w + 0.4 * (1 - q)) * t), base + q * high(t), 0, out];
+            for (let k = 0; k < L; k++) {
+                const out = k % 2 ? 0.05 : 0, q0 = k / L, q1 = (k + 1) / L; m.style([[0.8, 0.7, 0.5], [0.62, 0.51, 0.33]][k % 2], MAT.print);
+                [-1, 1].forEach(d => m.sheet((u, v) => { const p = at(u, mix(q0, q1, c * d > 0 ? v : 1 - v)); return [p[0], p[1], d * (z + out)]; }, 18, 1, () => [-1, 0]));
+                m.sheet((u, v) => { const p = at(1, mix(q0, q1, c > 0 ? 1 - v : v)); return [p[0] + c * out, p[1], mix(-z, z, u)]; }, 1, 1, () => [-1, 0]);
+            }
+            // Deux feuilles : celle de dessous, vierge, et la page que l'on lit, dont le coin du bas se relève.
+            const page = (up, curl) => (u, v) => { const t = u, d = c > 0 ? 1 - v : v; return [c * (0.12 + w * t - curl * 0.25 * Math.pow(t, 8) * d), base + high(t) + up + curl * Math.pow(t, 6) * (0.25 + 0.75 * d * d), mix(-z, z, d)]; };
+            m.style([0.86, 0.78, 0.6], MAT.print).sheet(page(0.01, 0), 22, 2, () => [-1, 0]);
+const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([0.93, 0.87, 0.72], MAT.print);
+            lines(c > 0 ? 'right' : 'left').filter(l => l.red).forEach(l => { bands.push([done, l.y / SHEET.h, 0], [l.y / SHEET.h, (l.y + l.high) / SHEET.h, 2]); done = (l.y + l.high) / SHEET.h; }); bands.push([done, 1, 0]);
+            // Une bande par encre : `d` va du haut de la page (0) au bas (1).
+            bands.forEach(([d0, d1, ink]) => { const deep = v => mix(d0, d1, c > 0 ? 1 - v : v); m.sheet((u, v) => text(u, c > 0 ? 1 - deep(v) : deep(v)), 30, max(1, Math.round((d1 - d0) * 14)), (u, v) => [ink + 0.5 + c * 0.498 * u, mix(S.ATLAS.book, 1, mix(0.004, 0.996, deep(v)))]); });
+        });
+        // Le signet de soie rouge, couché dans le pli.
+        m.style(lin('#a3121c'), MAT.cloth).sheet((u, v) => { const d = mix(-z - 0.3, z + 0.9, u); return [(v - 0.5) * 0.36 + 0.07 * sin(d * 0.7), base + 0.62 + 0.03 * cos(d * 2), d]; }, 24, 1);
+        return m;
+    }
+    // Le pupitre de la synagogue. Le lecteur est du côté de +z, vers la place centrale : c'est par là que l'on arrive. On ne monte pas sur un livre de prières : js/yearWheelCore.js (DESK) garde le marcheur autour.
+    S.book = function (m) { return put(m, desk, [0, 0, 0], { size: C.DESK.size }); };
+    function desk(m) {
+        const { tilt, y, w, z } = C.DESK, under = d => y - d * Math.tan(tilt) - 0.95 / cos(tilt), X = w - 1, Z = 4.4, wood = () => m.style(COL.wood, MAT.wood), panel = (x0, y0, x1, y1, c) => m.box(x0, y0, min(c * Z, c * (Z + 0.22)), x1, y1, max(c * Z, c * (Z + 0.22)), 0.1);
+        wood().box(-X - 0.8, -0.6, -Z - 0.8, X + 0.8, 0.45, Z + 0.8, 0.12).box(-X - 0.4, 0.45, -Z - 0.4, X + 0.4, 0.9, Z + 0.4, 0.12);
+        // Le corps, coupé en biais sous la tablette, et ses panneaux.
+        [-1, 1].forEach(c => { m.sheet((a, b) => { const d = mix(-Z, Z, c > 0 ? 1 - a : a); return [c * X, mix(0.9, under(d), b), d]; }, 1, 6); m.sheet((a, b) => [mix(-X, X, c > 0 ? a : 1 - a), mix(0.9, under(c * Z), b), c * Z], 4, 6); });
+        [-1, 1].forEach(c => { panel(c * 6.7 - 2.7, 1.55, c * 6.7 + 2.7, under(Z) - 0.35, 1); panel(c * 6.7 - 2.7, 2, c * 6.7 + 2.7, 10.4, -1); }); panel(-3.3, 2, 3.3, 10.4, -1);
+        m.style(COL.brass, MAT.gold).box(-X - 0.12, 0.9, -Z - 0.12, X + 0.12, 1.2, Z + 0.12, 0.05);
+        put(m, s => plate(s, 'סליחות', 5.6), [0, 2.35, Z + 0.2]); put(m, s => plate(s, 'סליחות', 5.6), [0, 7, -Z - 0.42], { yaw: PI });
+        put(m, s => {
+            s.style(COL.wood, MAT.wood).box(-w, -0.9, -z, w, -0.15, z, 0.15).box(-w, -0.9, z, w, 1.1, z + 0.7, 0.18);
+            s.style(COL.brass, MAT.gold).tube([[-w + 0.35, -0.13, z - 0.1], [-w + 0.35, -0.13, -z + 0.35], [w - 0.35, -0.13, -z + 0.35], [w - 0.35, -0.13, z - 0.1]], 0.09, 6); [-1, 1].forEach(c => s.ball(c * w, 1.2, z + 0.35, 0.45, 12).ball(c * w, -0.5, -z, 0.6, 12));
+            put(s, openBook, [0, 0, 0]);
+        }, [0, y, 0], { tilt });
+        // Le bout du signet passe par-dessus le rebord et pend un peu, sans cacher la plaque.
+        const e = [0, y + (BOOK.base + 0.62) * cos(tilt) - (BOOK.z + 0.9) * sin(tilt), (BOOK.base + 0.62) * sin(tilt) + (BOOK.z + 0.9) * cos(tilt)], lip = [0, y + 1.15 * cos(tilt) - (z + 0.75) * sin(tilt), 1.15 * sin(tilt) + (z + 0.75) * cos(tilt)];
+        soft(m, () => m.style(lin('#a3121c'), MAT.cloth).sheet((u, v) => { const x = (v - 0.5) * 0.36 - 0.05; if (u < 0.5) { const k = u / 0.5; return [x, mix(e[1], lip[1] + 0.06, k), mix(e[2], lip[2], k)]; } const k = (u - 0.5) / 0.5; return [x + 0.06 * sin(k * 3), lip[1] + 0.06 - k * 0.9, lip[2] + 0.08 + 0.04 * sin(k * 3)]; }, 20, 1));
+        // Deux bougies, pour les Seli'hot dites avant l'aube.
+        [-1, 1].forEach(c => { const x = c * C.DESK.candle; m.style(COL.brass, MAT.gold).lathe(x, 0.5, [[2, -0.4], [2, 0.3], [1.1, 0.7], [0.42, 1.2], [0.36, 4], [0.62, 4.3], [0.36, 4.6], [0.34, 8], [0.7, 8.5], [1.3, 9.1], [1.3, 9.35], [0, 9.3]], 20); candle(m, x, 9.3, 0.5, 0.95, true); });
+        return m;
+    }
+    S.PRAYER = { verses: VERSES, refrain: REFRAIN, lines, draw: drawPrayer };
+
     // Les dix jours de techouva : dix dalles, de la couronne de Roch Hachana à la balance de Kippour, avec la lettre de chaque jour. Elles passent du rouge au blanc :
     // « même rouges comme l'écarlate, vos fautes deviendront blanches comme la neige » (Yechaya 1:18). De chaque côté, une lampe qui s'allume quand on passe (js/app/year-wheel.js).
     function tenDays(m) {
@@ -202,7 +286,7 @@
             Q.QUESTS.Elul.items.forEach(q => on(lantern, q.u, q.v));
             // La synagogue : trois fenêtres éclairées, la porte ouverte.
             on(s => { s.style(COL.pale, MAT.stone).box(-13, -1, -9, 13, 14, 9, 0.2).style(COL.brick, MAT.stone).box(-13.8, 13.4, -9.8, 13.8, 14.8, 9.8, 0.2); const p = []; for (let k = 0; k <= 10; k++) { const a = k / 10 * PI / 2; p.push([cos(a) * 7, 14.6 + sin(a) * 6]); } s.style(lin('#b98f60'), MAT.plaster).lathe(0, 0, p, 28); s.style([2.4, 1.5, 0.6], MAT.glow); [-8.5, 8.5].forEach(x => s.box(x - 1.5, 5, 9, x + 1.5, 9.4, 9.08).lathe(x, 9.02, [[1.5, 9.4], [0, 9.41]], 16)); s.box(-2.2, 0, 9, 2.2, 7, 9.08); s.style(COL.wood, MAT.wood).box(-3, 0, 8.9, -2.2, 7.6, 9.6, 0.1).box(2.2, 0, 8.9, 3, 7.6, 9.6, 0.1).box(-3.2, 7, 8.9, 3.2, 7.9, 9.7, 0.1); put(s, q => plate(q, 'סליחות', 9), [0, 10.6, 9.2]); s.style(COL.pale, MAT.paving).box(-5, -1, 9, 5, 0.3, 13, 0.1); }, 374, -62, 0.12);
-            [[206, -32], [210, 36], [262, 56], [398, 62], [330, 70], [398, 18]].forEach((p, k) => on(s => A.oliveTree(s, 0, 0, 0, 1.4 + (k % 2) * 0.3, random(k + 11)), p[0], p[1])); wild(m, 5, 230, [lin('#a3843f'), lin('#8f8a45')], [lin('#e8d9c4')], (u, v) => hypot(u - 366, v) > 16);
+            [[206, -32], [210, 36], [262, 56], [398, 62], [330, 70], [398, 18]].forEach((p, k) => on(s => A.oliveTree(s, 0, 0, 0, 1.4 + (k % 2) * 0.3, random(k + 11)), p[0], p[1])); wild(m, 5, 230, [lin('#a3843f'), lin('#8f8a45')], [lin('#e8d9c4')], (u, v) => hypot(u - 366, v) > 16 && hypot(u - 236, v) > 12);
         },
         Tishri(m, on) {
             // Le cédrat, le palmier, le myrte et le saule, là où l'on trouve chaque espèce.

@@ -37,7 +37,7 @@
         },
         Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18]] },
         Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23], ['toubeav', 250, 40, 17, 'openTouBeav']] },
-        Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 14], ['selihot', 366, -62, 21]] },
+        Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 18], ['selihot', 366, -62, 21]] },
         Tishri: {
             kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
             places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, 40, 17, 'openKippurGame'], ['simha', 404, 0, 13]]

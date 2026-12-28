@@ -263,7 +263,7 @@
     const SEFER = { w: 46, h: 22 };
     function sefer() {
         const m = new M(), X = SEFER.w / 2, Y = SEFER.h / 2, A = S.ATLAS, wave = u => 0.8 * cos(u * TAU) - 0.8;
-        m.style([1, 1, 1], MAT.letters).sheet((u, v) => [mix(-X, X, u), mix(-Y, Y, v), 0.15 + wave(u)], 40, 2, (u, v) => [mix(0.001, 0.999, u), 1 - (1 - A.names) * v]);
+        m.style([1, 1, 1], MAT.letters).sheet((u, v) => [mix(-X, X, u), mix(-Y, Y, v), 0.15 + wave(u)], 40, 2, (u, v) => [mix(0.001, 0.999, u), mix(A.book, A.names, v)]);
         m.sheet((u, v) => [mix(X, -X, u), mix(-Y, Y, v), -0.15 + wave(1 - u)], 40, 2, () => [-1, 0]);
         // Le parchemin s'enroule le texte vers l'intérieur : les deux rouleaux sont donc devant la page, du côté du lecteur, et la page les rejoint par-derrière. Au début de la Torah, celui de droite est le plus mince.
         [[-1, 3.5], [1, 1.35]].forEach(q => {

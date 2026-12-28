@@ -441,7 +441,7 @@ const YearWheel = (function () {
         root.replaceChildren(); root = null;
     }
     // Les noms des mois, dessinés avec la police hébraïque de l'application, pour les plaques gravées ; dessous, la page du Séfer Torah, avec la police des sofrim.
-    const fonts = () => { const set = document.fonts; return (set && set.load ? Promise.race([Promise.all([set.load('700 100px "Frank Ruhl Libre"', 'ניסן'), set.load('100px "' + S.PAGE.font + '"', 'בראשית').catch(() => {})]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).catch(() => {}); };
+    const fonts = () => { const set = document.fonts; return (set && set.load ? Promise.race([Promise.all([set.load('700 100px "Frank Ruhl Libre"', 'ניסן סְלִיחוֹת'), set.load('100px "' + S.PAGE.font + '"', 'בראשית').catch(() => {})]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve()).catch(() => {}); };
     function atlas() {
         const A = S.ATLAS, sheet = document.createElement('canvas'), g = sheet.getContext('2d'); sheet.width = A.cols * A.w; sheet.height = A.high;
         g.fillStyle = '#000'; g.fillRect(0, 0, sheet.width, sheet.height); g.fillStyle = g.strokeStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
@@ -450,7 +450,7 @@ const YearWheel = (function () {
             let px = 128; g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; const w = g.measureText(name).width; if (w > A.w - 70) { px = px * (A.w - 70) / w; g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; }
             g.fillText(name, x + A.w / 2, y + A.h / 2 + px * 0.04);
         });
-        S.PAGE.draw(g, A.rows * A.h, sheet.width, A.page);
+        S.PAGE.draw(g, A.rows * A.h, sheet.width, A.page); S.PRAYER.draw(g, A.rows * A.h + A.page, sheet.width, A.prayer);
         return sheet;
     }
     function build() {

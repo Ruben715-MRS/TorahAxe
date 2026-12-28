@@ -134,6 +134,10 @@
         const n = Math.floor(h / S0), f = h / S0 - n; h += ((n + smooth(0.2, 0.75, f)) * S0 - h) * 0.55 * smooth(0, 0.15, q);
         return Math.max(0, h * smooth(1, 0.93, q));
     }
+    // Éloul : le pupitre du livre des Seli'hot (js/yearWheelMonths.js). `tilt`, `y`, `w`, `z` : la pente de la tablette, la hauteur de son milieu, la moitié de sa largeur et de sa profondeur, avant la mise à l'échelle `size` ; `candle` : où sont les bougies.
+    const DESK = { u: 236, v: 0, tilt: 0.84, y: 9.8, w: 11.2, z: 7.6, candle: 13.8, size: 0.8 };
+    // L'emprise du pupitre et de ses bougies, avec la largeur des épaules : on en fait le tour, on ne monte pas dessus.
+    function atDesk(x, z) { const p = toLocal(5, x, z); const u = Math.abs(p[0] - DESK.u), v = Math.abs(p[1] - DESK.v); return (u < 6.1 * DESK.size + 1.35 && v < (DESK.w + 0.45) * DESK.size + 1) || Math.hypot(u, v - DESK.candle * DESK.size) < 1.9; }
     // Tichri : les dix cases, de la couronne (Roch Hachana) à la balance (Kippour). `dayLine(t)` : le tracé, de 0 (la première case) à 1 (la dixième), à pas égaux : { u, v, yaw }.
     // `DAY` : la moitié de la largeur et de la profondeur d'une case, sa hauteur, et l'écart de ses deux lampes.
     const DAY = { wide: 4.7, deep: 4.5, high: 0.3, lamp: 5.7 }, DAY_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'];
@@ -150,7 +154,7 @@
     // Le jour, de 1 à 10, de la case où l'on se tient ; 0 à côté. `p` : [u, v].
     function dayAt(p) { return 1 + DAYS.findIndex(d => { const u = p[0] - d.u, v = p[1] - d.v, c = Math.cos(d.yaw), s = Math.sin(d.yaw); return Math.abs(u * c + v * s) < DAY.deep + 0.3 && Math.abs(v * c - u * s) < DAY.wide + 0.3; }); }
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
-    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
+    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function monthGround(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
@@ -195,7 +199,7 @@
         }
         // Les murs et les garde-corps de la tour, avec la largeur des épaules.
         function rail(x, z, y) {
-            const r = Math.hypot(x, z); if (r > TOWER.r1 + 4) return false;
+            const r = Math.hypot(x, z); if (r > TOWER.r1 + 4) return r > 200 && r < 270 && atDesk(x, z);
             const a = rampAngle(x, z);
             // `r0`, `r1` : le bord intérieur et le bord extérieur d'une rampe ; `high` : l'étage où elle mène ; `post` : ses deux bornes.
             const tier = (r0, r1, high, flat, post) => {
@@ -342,5 +346,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DAY, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));
