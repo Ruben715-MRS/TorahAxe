@@ -284,6 +284,24 @@ function playNoiseBurst(ctx, start, duration, opts = {}) {
     } catch (e) {}
 }
 
+// Les instruments communs aux musiques de la roue : une voix d'instrument, un souffle (tambourin), une voix chantée, une corde pincée, un tambour sourd.
+function bandTools(ctx, out) {
+    const voice = (type, freq, at, long, volume, cut, attack) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), soft = ctx.createBiquadFilter(); osc.type = type; osc.frequency.value = freq; soft.type = 'lowpass'; soft.frequency.value = cut;
+        gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + attack); gain.gain.setValueAtTime(volume * 0.8, at + Math.max(attack, long * 0.7)); gain.gain.linearRampToValueAtTime(0.0001, at + long);
+        osc.connect(soft); soft.connect(gain); gain.connect(out); osc.start(at); osc.stop(at + long + 0.02); return osc;
+    };
+    const hiss = (at, long, volume, from) => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = getNoiseBuffer(ctx); f.type = 'highpass'; f.frequency.value = from; g.gain.setValueAtTime(volume, at); g.gain.exponentialRampToValueAtTime(0.0001, at + long); s.connect(f); f.connect(g); g.connect(out); s.start(at); s.stop(at + long + 0.02); };
+    const sing = (freq, at, long, volume, detune, cut) => {
+        const osc = ctx.createOscillator(), sway = ctx.createOscillator(), depth = ctx.createGain(), soft = ctx.createBiquadFilter(), gain = ctx.createGain(), full = at + Math.min(0.07, long * 0.4), end = at + long;
+        osc.type = 'sawtooth'; osc.frequency.value = freq; osc.detune.value = detune; sway.frequency.value = 5.1; depth.gain.setValueAtTime(0, at); depth.gain.linearRampToValueAtTime(long > 0.5 ? 14 : 4, end); sway.connect(depth); depth.connect(osc.detune);
+        soft.type = 'lowpass'; soft.frequency.value = cut; gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, full); gain.gain.setValueAtTime(volume, Math.max(full, end - 0.05)); gain.gain.linearRampToValueAtTime(0.0001, end + 0.05);
+        osc.connect(soft); soft.connect(gain); gain.connect(out); osc.start(at); sway.start(at); osc.stop(end + 0.07); sway.stop(end + 0.07);
+    };
+    const pluck = (freq, at, volume, long) => { const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = 'triangle'; osc.frequency.value = freq; gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + 0.006); gain.gain.exponentialRampToValueAtTime(0.0001, at + long); osc.connect(gain); gain.connect(out); osc.start(at); osc.stop(at + long + 0.02); };
+    const drum = (at, volume) => { const osc = ctx.createOscillator(), hit = ctx.createGain(); osc.frequency.setValueAtTime(110, at); osc.frequency.exponentialRampToValueAtTime(58, at + 0.12); hit.gain.setValueAtTime(volume, at); hit.gain.exponentialRampToValueAtTime(0.0001, at + 0.3); osc.connect(hit); hit.connect(out); osc.start(at); osc.stop(at + 0.32); };
+    return { voice, hiss, sing, pluck, drum };
+}
 // --- LA FANFARE D'ADAR (« La roue de l'année ») ---
 // « Michénikhnas Adar marbim bessim'ha » (Taanit 29a), l'air populaire que l'on chante partout, relevé sur trois partitions qui concordent (jewishmusician.com, israelinote.com, « Purim Medley » de B. Moalem).
 // Chaque mesure : [[note, durée], …], en demi-tons au-dessus du ré (null : un silence), en croches (huit par mesure) ; puis ses deux accords : [basse, tierce mineure ?].
@@ -298,12 +316,7 @@ const ADAR_SONG = (function () {
 // Joue la mesure `n` à l'instant `t` : la clarinette (doublée à la tierce ou à l'octave une fois sur deux), l'accordéon sur les contretemps, la basse sur les temps, et le tambourin.
 function playAdarBar(ctx, out, n, t) {
     const bar = ADAR_SONG[n % ADAR_SONG.length], again = Math.floor(n / ADAR_SONG.length) % 2, eighth = ADAR_BEAT / 2, hz = q => 587.33 * Math.pow(2, q / 12);
-    const voice = (type, freq, at, long, volume, cut, attack) => {
-        const osc = ctx.createOscillator(), gain = ctx.createGain(), soft = ctx.createBiquadFilter(); osc.type = type; osc.frequency.value = freq; soft.type = 'lowpass'; soft.frequency.value = cut;
-        gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + attack); gain.gain.setValueAtTime(volume * 0.8, at + Math.max(attack, long * 0.7)); gain.gain.linearRampToValueAtTime(0.0001, at + long);
-        osc.connect(soft); soft.connect(gain); gain.connect(out); osc.start(at); osc.stop(at + long + 0.02); return osc;
-    };
-    const hiss = (at, long, volume, from) => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = getNoiseBuffer(ctx); f.type = 'highpass'; f.frequency.value = from; g.gain.setValueAtTime(volume, at); g.gain.exponentialRampToValueAtTime(0.0001, at + long); s.connect(f); f.connect(g); g.connect(out); s.start(at); s.stop(at + long + 0.02); };
+    const { voice, hiss } = bandTools(ctx, out);
     let at = t; bar[0].forEach(([q, l]) => {
         const long = l * eighth * (l > 1 ? 0.94 : 0.84);
         if (q !== null) { voice('square', hz(q), at, long, 0.16, 2300, 0.012).detune.setValueAtTime(-18, at); voice('triangle', hz(q), at, long, 0.2, 5000, 0.012); if (again) voice('sawtooth', hz(q + 12), at, long, 0.035, 4200, 0.02); }
@@ -329,28 +342,92 @@ const ELUL_SONG = (function () {
 // Une voix chaude pour l'officiant, plusieurs pour l'assemblée ; un oud qui égrène l'accord ; un tambour sourd, très discret.
 function playElulBar(ctx, out, n, t) {
     const k = n % ELUL_SONG.length, bar = ELUL_SONG[k], eighth = ELUL_BEAT / 2, hz = q => 329.63 * Math.pow(2, q / 12), choir = k >= 8;
-    const sing = (q, at, long, volume, detune, cut) => {
-        const osc = ctx.createOscillator(), sway = ctx.createOscillator(), depth = ctx.createGain(), soft = ctx.createBiquadFilter(), gain = ctx.createGain(), full = at + Math.min(0.07, long * 0.4), end = at + long;
-        osc.type = 'sawtooth'; osc.frequency.value = hz(q); osc.detune.value = detune; sway.frequency.value = 5.1; depth.gain.setValueAtTime(0, at); depth.gain.linearRampToValueAtTime(long > 0.5 ? 14 : 4, end); sway.connect(depth); depth.connect(osc.detune);
-        soft.type = 'lowpass'; soft.frequency.value = cut; gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, full); gain.gain.setValueAtTime(volume, Math.max(full, end - 0.05)); gain.gain.linearRampToValueAtTime(0.0001, end + 0.05);
-        osc.connect(soft); soft.connect(gain); gain.connect(out); osc.start(at); sway.start(at); osc.stop(end + 0.07); sway.stop(end + 0.07);
-    };
-    const pluck = (q, at, volume, long) => { const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = 'triangle'; osc.frequency.value = hz(q); gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + 0.006); gain.gain.exponentialRampToValueAtTime(0.0001, at + long); osc.connect(gain); gain.connect(out); osc.start(at); osc.stop(at + long + 0.02); };
+    const { sing, pluck, drum } = bandTools(ctx, out);
     let at = t; bar[0].forEach(([q, l]) => {
         const long = l * eighth * 0.96;
-        if (choir) { sing(q, at, long, 0.1, -7, 1500); sing(q, at, long, 0.1, 6, 1300); sing(q - 12, at, long, 0.12, 2, 900); sing(q - 12, at, long, 0.09, -11, 1100); } else { sing(q, at, long, 0.2, 0, 1400); sing(q - 12, at, long, 0.05, 3, 800); }
+        if (choir) { sing(hz(q), at, long, 0.1, -7, 1500); sing(hz(q), at, long, 0.1, 6, 1300); sing(hz(q - 12), at, long, 0.12, 2, 900); sing(hz(q - 12), at, long, 0.09, -11, 1100); } else { sing(hz(q), at, long, 0.2, 0, 1400); sing(hz(q - 12), at, long, 0.05, 3, 800); }
         at += l * eighth;
     });
     [0, 1].forEach(half => {
         const c = bar[1 + half], on = t + half * 2 * ELUL_BEAT, third = c[1] ? 3 : 4, root = c[0] > 0 ? c[0] - 24 : c[0] - 12;
-        pluck(root, on, 0.34, 1.1); [7, 12, 12 + third].forEach((q, j) => pluck(root + q, on + (j + 1) * eighth, 0.15, 0.7));
-        const drum = ctx.createOscillator(), hit = ctx.createGain(); drum.frequency.setValueAtTime(110, on); drum.frequency.exponentialRampToValueAtTime(58, on + 0.12); hit.gain.setValueAtTime(half ? 0.09 : 0.16, on); hit.gain.exponentialRampToValueAtTime(0.0001, on + 0.3); drum.connect(hit); hit.connect(out); drum.start(on); drum.stop(on + 0.32);
+        pluck(hz(root), on, 0.34, 1.1); [7, 12, 12 + third].forEach((q, j) => pluck(hz(root + q), on + (j + 1) * eighth, 0.15, 0.7));
+        drum(on, half ? 0.09 : 0.16);
     });
+}
+
+// --- LES AIRS DES FÊTES (« La roue de l'année ») ---
+// Cinq airs traditionnels, chacun relevé sur des partitions ; l'accompagnement est à nous. Même écriture que plus haut ; `top` : la hauteur du zéro, en hertz ; `lead` : la levée, jouée une seule fois.
+// — « Vessama'hta be'haguékha » (Souccot), l'air populaire : deux partitions identiques, marquées « populaire » (MuseScore 15425380 et 21198496), et une troisième, 'Habad, pour les huit premières mesures (19937986).
+// — « Avinou Malkénou » (les dix jours), l'air populaire : MuseScore 20318863, marquée « trad », et israelinote.com, marquée « populaire », dont on garde la montée de la cinquième mesure.
+// — « Maoz Tsour » (Kislev), l'air ashkénaze courant : la partition de Wikipédia et les relevés de J. Chambers et de T. Traub.
+// — « Véhi Chéamda » (Nissan), l'air traditionnel : la partition « version traditionnelle » de zemereshet.co.il (chant n° 405). La chanson de Yonatan Razel (2009), la plus connue aujourd'hui, est protégée : ne pas la reprendre ici.
+// — « Bar Yo'haï » (Lag BaOmer), l'air populaire : MuseScore 9041486 et 25202947, identiques ; et la variante d'israelinote.com pour le troisième tour.
+const FEAST_SONGS = (function () {
+    const m = (tune, a, b) => [tune, a, b || a];
+    const soucca = (function () {
+        const Em = [0, 1], E = [0], Am = [5, 1], D = [-2], G = [3], B = [-5], first = m([[12, 2], [7, 2], [8, 1], [7, 3]], Em), then = m([[10, 2], [5, 2], [7, 1], [5, 3]], D);
+        const part = last => [m([[3, 1], [5, 2], [5, 1], [5, 1], [5, 1], [5, 2]], Am), m([[3, 1], [7, 1], [3, 1], [7, 1], [5, 1], [5, 1], [5, 2]], Em, Am), m([[12, 1], [12, 1], [12, 2], [5, 1], [5, 1], [5, 2]], Am), m([[0, 1], [5, 1], [3, 1], [2, 1], [last, 4]], B, Em)];
+        return [first, first, m([[12, 2], [10, 2], [8, 2], [7, 2]], E), m([[5, 1], [0, 1], [8, 1], [7, 1], [5, 4]], Am), then, then, m([[10, 2], [8, 2], [7, 2], [5, 2]], D), m([[3, 1], [3, 1], [7, 1], [5, 1], [3, 4]], G)].concat(part(3), part(0));
+    })();
+    const days = (function () {
+        const G = [0], Fm = [-2, 1], Cm = [5, 1], held = [m([[0, 10]], G), m([[null, 4], [0, 2]], G)], plea = m([[4, 2], [4, 2], [4, 2]], G), down = m([[5, 2], [4, 2], [1, 2]], Fm), up = m([[4, 2], [5, 2], [7, 2]], G);
+        return [plea, down, ...held, m([[4, 2], [4, 2], [5, 1], [7, 1]], G), down, ...held, plea, down, m([[4, 2], [4, 2], [4, 1], [4, 1]], G), down, up, down, ...held,
+            m([[8, 4], [7, 2]], Cm), m([[8, 4], [7, 2]], Cm), m([[5, 10]], Cm), m([[null, 4], [5, 2]], Cm), m([[7, 2], [7, 2], [5, 2]], G), m([[7, 4], [5, 2]], G), m([[4, 10]], G), m([[null, 4], [0, 2]], G),
+            m([[8, 4], [7, 2]], Cm), m([[8, 4], [7, 1], [7, 1]], Cm), m([[10, 2], [10, 2], [8, 2]], Fm), m([[7, 4], [5, 2]], G), up, down, ...held];
+    })();
+    const kislev = (function () {
+        const F = [0], B = [5], C = [-5], Gm = [2, 1], open = m([[0, 2], [-5, 2], [0, 2], [5, 2]], F, B), on = m([[4, 2], [2, 2], [0, 3], [7, 1]], C, F), climb = m([[7, 2], [9, 2], [2, 2], [4, 1], [5, 1]], F, C);
+        const rise = m([[4, 3], [5, 1], [7, 3], [9, 1]], F), fall = m([[2, 3], [4, 1], [5, 4]], Gm), leap = m([[4, 2], [0, 2], [9, 2], [7, 1], [5, 1]], F, B);
+        return [open, on, climb, m([[4, 2], [2, 2], [0, 4]], C, F), open, on, climb, on, m([[7, 3], [7, 1], [9, 2], [11, 2]], F, C), m([[12, 4], [7, 4]], F), m([[12, 2], [11, 2], [9, 2], [7, 2]], F, B), m([[7, 1], [5, 1], [4, 1], [5, 1], [2, 4]], Gm, C),
+            rise, fall, leap, m([[4, 2], [5, 2], [7, 4]], F, C), rise, fall, leap, m([[4, 2], [2, 2], [0, 4]], C, F)];
+    })();
+    const nissan = (function () {
+        const Em = [0, 1], B = [-5], Am = [5, 1], G = [3];
+        const vehi = [m([[3, 3], [2, 1], [2, 1.5], [2, 0.5], [2, 1], [-5, 1]], Em, B), m([[3, 3], [2, 1], [0, 1.5], [0, 0.5], [0, 2]], Em), m([[3, 1.5], [3, 0.5], [3, 2], [5, 2], [3, 1], [2, 1]], Em, Am)];
+        const one = [m([[3, 2], [3, 2], [5, 2], [3, 1], [2, 1]], Em, Am), m([[3, 4], [7, 3], [0, 1]], Em), m([[3, 2], [3, 2], [2, 2], [2, 1], [0, 1]], Em, B)];
+        return [...vehi, m([[3, 4], [3, 3], [-5, 1]], G), ...vehi, m([[0, 4], [0, 3], [0, 1]], Em), ...one, m([[5, 2], [3, 2], [3, 2], [3, 1], [0, 1]], Am, Em), ...one, m([[3, 2], [0, 2], [0, 2], [0, 2]], Em),
+            m([[8, 2], [8, 3], [8, 0.5], [8, 0.5], [8, 2]], Am), m([[10, 2], [7, 2], [7, 2], [7, 1.5], [7, 0.5]], G), m([[8, 2], [5, 2], [5, 2], [5, 1], [5, 1]], Am), m([[7, 2], [3, 2], [3, 2], [3, 1], [0, 1]], Em),
+            ...one, m([[5, 2], [3, 2], [3, 3], [0, 1]], Am, Em), ...one, m([[3, 2], [0, 2], [0, 3], [-5, 1]], Em)];
+    })();
+    const iyar = (function () {
+        const Am = [0, 1], Dm = [5, 1], Gm = [-2, 1], E = [-5];
+        const turn = [m([[3, 3], [5, 1], [3, 3], [0, 1]], Am), m([[5, 1], [5, 1], [5, 1], [2, 1], [3, 1], [null, 0.5], [2, 0.5], [0, 2]], Dm, Am), m([[2, 3], [5, 1], [3, 3], [0, 1]], Dm, Am), m([[-2, 1], [0, 1], [-3, 1], [-2, 1], [0, 2], [0, 2]], Gm, Am)];
+        const other = [m([[3, 3], [5, 1], [3, 2], [null, 1], [0, 1]], Am), m([[5, 2], [5, 1], [2, 1], [3, 1], [2, 1], [0, 2]], Dm, Am), m([[2, 3], [5, 1], [5, 2], [3, 2]], E, Am), m([[3, 1], [2, 1], [0, 1], [2, 1], [3, 2], [3, 2]], Dm, Am)];
+        return [...turn, ...turn, ...other, ...turn];
+    })();
+    // `voice` : clarinette, chœur ou carillon ; `skin` : les coups de tambour, [croche, force], grave d'abord, puis le bord de la peau ; `clap` : l'accord sur les contretemps, avec le tambourin.
+    return {
+        soucca: { song: soucca, top: 329.63, beat: 60 / 138, voice: 'reed', clap: true, skin: [[[0, 0.16], [4, 0.12]], []] },
+        days: { song: days, top: 293.66, beat: 60 / 92, count: 3, voice: 'choir', lead: [[null, 4], [0, 2]], skin: [[[0, 0.1]], []] },
+        kislev: { song: kislev, top: 349.23, beat: 60 / 108, voice: 'bells', skin: [[], []] },
+        nissan: { song: nissan, top: 329.63, beat: 60 / 116, voice: 'choir', lead: [[null, 7], [-5, 1]], skin: [[[0, 0.15], [4, 0.1]], []] },
+        iyar: { song: iyar, top: 440, beat: 60 / 104, voice: 'reed', skin: [[[0, 0.26], [4, 0.22]], [[1, 0.1], [3, 0.12], [6, 0.12], [7, 0.06]]] }
+    };
+})();
+function playFeastBar(id, ctx, out, n, t) {
+    const F = FEAST_SONGS[id], lead = F.lead && n === 0, k = F.lead ? n - 1 : n, bar = lead ? [F.lead] : F.song[k % F.song.length], count = F.count || 4, eighth = F.beat / 2, hz = q => F.top * Math.pow(2, q / 12), again = Math.floor(k / F.song.length) % 2;
+    const { voice, hiss, sing, pluck, drum } = bandTools(ctx, out);
+    let at = t; bar[0].forEach(([q, l]) => {
+        const long = l * eighth * 0.94;
+        if (q !== null && F.voice === 'reed') { voice('square', hz(q), at, long, 0.13, 2100, 0.014); voice('triangle', hz(q), at, long, 0.2, 5000, 0.014); if (again) voice('sawtooth', hz(q - 12), at, long, 0.04, 1800, 0.02); }
+        if (q !== null && F.voice === 'choir') { sing(hz(q), at, long, 0.12, -6, 1500); sing(hz(q), at, long, 0.1, 7, 1300); sing(hz(q - 12), at, long, 0.13, 2, 900); if (again) sing(hz(q - 12), at, long, 0.08, -11, 1100); }
+        if (q !== null && F.voice === 'bells') { voice('triangle', hz(q), at, long, 0.24, 3600, 0.02); voice('square', hz(q), at, long, 0.05, 1500, 0.03); pluck(hz(q + 12), at, 0.1, Math.max(0.7, long)); pluck(hz(q + 24), at, 0.03, 0.5); }
+        at += l * eighth;
+    });
+    if (lead) return;
+    (count === 3 ? [0] : [0, 1]).forEach(half => {
+        const c = bar[1 + half], on = t + half * 2 * F.beat, third = c[1] ? 3 : 4, root = c[0] + 12 * Math.round((Math.log2(110 / F.top) * 12 - c[0]) / 12);   // la basse, toujours aux environs du la grave
+        pluck(hz(root), on, 0.36, 1.2);
+        if (F.clap) { pluck(hz(root + 7), on + F.beat, 0.24, 0.6); [1, 3].forEach(e => { [0, third, 7].forEach(q => voice('sawtooth', hz(root + 12 + q), on + e * eighth, eighth * 0.7, 0.045, 1900, 0.01)); hiss(on + e * eighth, 0.05, 0.07, 7500); }); hiss(on + F.beat, 0.07, 0.13, 6500); }
+        else [7, 12, 12 + third].concat(count === 3 ? [19, 12 + third] : []).forEach((q, j) => pluck(hz(root + q), on + (j + 1) * eighth, 0.14, 0.7));
+    });
+    F.skin[0].forEach(q => drum(t + q[0] * eighth, q[1])); F.skin[1].forEach(q => hiss(t + q[0] * eighth, 0.05, q[1], 3200));
 }
 
 // Les musiques de la roue : pour chacune, comment jouer une mesure, sa durée et sa force.
 // `playWheelBand` est appelée à chaque image, avec la force voulue (0 à 1) : la musique avance tant qu'on l'appelle, s'éteint en douceur, et reprend au début quand on revient.
 const WHEEL_BANDS = { adar: { bar: playAdarBar, long: ADAR_BEAT * 4, loud: 0.34, on: null }, elul: { bar: playElulBar, long: ELUL_BEAT * 4, loud: 0.42, on: null } };
+Object.keys(FEAST_SONGS).forEach(id => { const F = FEAST_SONGS[id]; WHEEL_BANDS[id] = { bar: (ctx, out, n, t) => playFeastBar(id, ctx, out, n, t), long: F.beat * (F.count || 4), loud: F.loud || 0.4, on: null }; });
 function playWheelBand(id, level) {
     const band = WHEEL_BANDS[id]; if (!level && !band.on) return;
     const ctx = getAudioCtx(); if (!ctx) { band.on = null; return; }
@@ -365,6 +442,11 @@ function playWheelBand(id, level) {
 }
 function playAdarBand(level) { playWheelBand('adar', level); }
 function playElulBand(level) { playWheelBand('elul', level); }
+function playSouccaBand(level) { playWheelBand('soucca', level); }
+function playDaysBand(level) { playWheelBand('days', level); }
+function playKislevBand(level) { playWheelBand('kislev', level); }
+function playNissanBand(level) { playWheelBand('nissan', level); }
+function playIyarBand(level) { playWheelBand('iyar', level); }
 // Un canon à confettis : un « pop » rond, puis un petit souffle de papier.
 function playConfettiSound(volume) {
     const ctx = getAudioCtx(); if (!ctx || !(volume > 0.01)) return;

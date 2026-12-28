@@ -209,6 +209,7 @@ const YearWheel = (function () {
     const given = () => (quests.Sivan.done ? clock - doneAt.Sivan : -1);
     // Est-on chez lui ? De 0 (un autre mois) à 1.
     const inMonth = i => smooth(0.33, 0.2, Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z)))) * smooth(165, 205, Math.hypot(me.x, me.z));
+    const inside = i => smooth(C.SECTOR / 2, C.SECTOR / 2 - 0.08, Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z)))) * smooth(165, 205, Math.hypot(me.x, me.z));   // rien au-delà du bord : deux mois voisins ne jouent jamais ensemble
     function sinaiState() { const u = given(), on = u < 0; return { burn: on ? 1 : 1.25 - 0.95 * smooth(7, 14, u), cloud: on ? 1 : 1 - 0.45 * smooth(8, 15, u), column: on ? 0 : smooth(0, 2.5, u) * (1 - 0.8 * smooth(9, 16, u)), wave: on ? 0 : u / 7, storm: on ? 1 : 1 - smooth(3, 12, u), shake: on ? 0.55 : 1.4 * (1 - smooth(1.5, 5, u)), halo: on ? 0.4 : 1.15 - 0.75 * smooth(9, 16, u) }; }
     // Le 9 Av : le Beth Hamikdach brûle tant que la quête n'est pas finie. Après le geste final, le feu retombe, puis la fumée se dissipe et les murs redeviennent clairs.
     const AV = C.MONTHS.findIndex(m => m.id === 'Av'), house = C.toWorld(AV, 392, 0), porch = C.toWorld(AV, 348, 0), vines = C.toWorld(AV, Q.VINES.u, Q.VINES.v);
@@ -228,7 +229,7 @@ const YearWheel = (function () {
     const ADAR = C.MONTHS.findIndex(m => m.id === 'Adar'), shots = Q.CANNONS.map(p => C.toWorld(ADAR, p[0], p[1])); let pops = [], nextPop = 1, popped = 0;
     function revel() {
         pops = pops.filter(p => clock - p.at < S.BURST);
-        const there = mode !== 'play' || document.hidden ? 0 : here === 'adar2' ? 1 : inMonth(ADAR); if (frames % 6 === 0 || !there) sound('playAdarBand', passing ? there * 0.3 : there);
+        const there = mode !== 'play' || document.hidden ? 0 : here === 'adar2' ? 1 : inside(ADAR); if (frames % 6 === 0 || !there) sound('playAdarBand', passing ? there * 0.3 : there);
         if (there < 0.3 || passing || clock < nextPop) return;
         const two = here === 'adar2' ? Q.CANNONS2 : shots, w = two[popped % two.length], d = Math.hypot(w[0] - me.x, w[1] - me.z); popped++; nextPop = clock + (calm() ? 7 : 2.8);
         pops.push({ x: w[0], y: C.ground(w[0], w[1]) + Q.CANNON_MOUTH, z: w[1], at: clock, seed: popped, much: calm() ? 0.25 : 1 }); sound('playConfettiSound', smooth(150, 10, d));
@@ -239,15 +240,25 @@ const YearWheel = (function () {
     function selihot() { const there = mode !== 'play' || document.hidden ? 0 : inMonth(ELUL); if (frames % 6 === 0 || !there) sound('playElulBand', passing || (quests.Elul.done && clock - doneAt.Elul < 5) ? there * 0.3 : there); }
 
     // Tichri : les dix jours de techouva. Chaque case où l'on passe allume ses deux lampes ; quand les dix brûlent, le chofar sonne, comme à la fin de Kippour.
-    const TISHRI = C.MONTHS.findIndex(m => m.id === 'Tishri'), lit = {};
+    const TISHRI = C.MONTHS.findIndex(m => m.id === 'Tishri'), lit = {}; let lastLit = 0;
     function tenDays() {
         const n = C.dayAt(C.toLocal(TISHRI, me.x, me.z)); if (!n || me.y > 3) return false;
-        if (!lit[n]) { lit[n] = clock + 0.01; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound'); }
+        if (!lit[n]) { lit[n] = clock + 0.01; lastLit = n; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound'); }
         const all = Object.keys(lit).length === 10; say('ten' + n + all, card(T('ten_' + n), '', T('ten_text_' + n), all ? T('ten_all') : '', [n === 10 && door('openKippurGame', T('to_kippour'))])); return true;
     }
     function dayLamps(out) {
         if (Math.abs(turnTo(C.axisOf(TISHRI), C.angleAt(me.x, me.z))) > 0.6) return;
         C.DAYS.forEach((d, k) => { const w = C.toWorld(TISHRI, d.u, d.v), on = lit[k + 1]; if (on) [-1, 1].forEach(c => { const p = C.toWorld(TISHRI, d.u - c * C.DAY.lamp * Math.sin(d.yaw), d.v + c * C.DAY.lamp * Math.cos(d.yaw)); out.candles.push([p[0], 2.4, p[1], 1.5 * smooth(0, 0.5, clock - on)]); }); else if (Math.hypot(w[0] - me.x, w[1] - me.z) < 30) out.marks.push([w[0], 0.9, w[1], 0.6]); });
+    }
+
+    // Les airs des fêtes : Souccot dans la soucca, « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu.
+    let dayStep = -9;
+    function airs() {
+        const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), low = passing ? 0.3 : 1;
+        if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
+        const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] + 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 5 ? 0.25 : 1;
+        const all = { playSouccaBand: inHut, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0 };
+        Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
 
     // Le grondement du feu, plus fort quand on s'approche.
@@ -320,7 +331,7 @@ const YearWheel = (function () {
         if (passing && dark >= 1) { const fn = passing; passing = null; fn(); if (!engine) return; }
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
-        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel(); selihot();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
+        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel(); selihot(); airs();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
         gloom += (Math.max(stormy, rainy, smoky) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
         const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;
@@ -404,7 +415,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; sound('playAdarBand', 0); sound('playElulBand', 0); }
+    function pause() { running = false; ['Adar', 'Elul', 'Soucca', 'Days', 'Kislev', 'Nissan', 'Iyar'].forEach(q => sound('play' + q + 'Band', 0)); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {

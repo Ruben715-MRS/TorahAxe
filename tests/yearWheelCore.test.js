@@ -383,7 +383,7 @@ test('la musique d’Adar : seize mesures pleines, l’air de « Michénikhnas A
     assert.strictEqual(box.song.length, 16); box.song.forEach((b, n) => assert.strictEqual(b[0].reduce((s, q) => s + q[1], 0), 8, 'mesure ' + n));
     // Sol mi do do do do do do… sol mi ré do ré do mi (ici en ré).
     assert.deepStrictEqual(JSON.parse(JSON.stringify(box.song[0][0].map(q => q[0]))), [-5, 4, 0, 0, 0, 0, 0, 0]); assert.deepStrictEqual(JSON.parse(JSON.stringify(box.song[2][0].map(q => q[0]))), [7, 4, 2, 0, 2, 0]);
-    box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien'); assert.match(read('js/app/year-wheel.js'), /function pause\(\) \{ running = false; sound\('playAdarBand', 0\); sound\('playElulBand', 0\); \}/);
+    box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien');
 });
 
 // --- Éloul, le linge des 'hallot, et les dix jours de Tichri ---
@@ -394,6 +394,19 @@ test('la musique d’Éloul : « Adon HaSeli’hot », note pour note, et le ré
     assert.strictEqual([0, 1, 2, 3].map(notes).join(' | '), 'mi fa# mi si | mi fa# fa# | fa# mi fa# sol la sol fa# mi | fa# sol fa# mi'); assert.strictEqual([8, 9].map(notes).join(' | '), 'si sol# la sol# | la sol# si sol# fa# fa#');
     [4, 5, 6, 7].forEach(n => assert.strictEqual(notes(n), notes(n - 4))); [10, 11, 14, 15].forEach(n => assert.strictEqual(notes(n), notes(n % 4)));
     box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien'); assert.match(read('js/app/year-wheel.js'), /inMonth\(ELUL\)/);
+});
+test('les airs des fêtes : mesures pleines, premières notes de chacun, une seule levée, et le réglage du son', () => {
+    const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.songs = FEAST_SONGS; this.bands = WHEEL_BANDS; this.play = playWheelBand;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
+    const names = 'do do# ré mib mi fa fa# sol lab la sib si'.split(' '), keys = { soucca: 4, days: 2, kislev: 5, nissan: 4, iyar: 9 }, long = { soucca: 16, days: 32, kislev: 20, nissan: 28, iyar: 16 };
+    const start = { soucca: 'mi si do si | mi si do si', days: 'fa# fa# fa# | sol fa# mib', kislev: 'fa do fa sib | la sol fa do', nissan: 'sol fa# fa# fa# fa# si | sol fa# mi mi mi', iyar: 'do ré do la | ré ré ré si do - si la' };
+    Object.keys(keys).forEach(id => {
+        const F = box.songs[id], full = (F.count || 4) * 2, sum = b => b.reduce((s, q) => s + q[1], 0); assert.strictEqual(F.song.length, long[id], id); assert.ok(Math.abs(Math.log2(F.top / 261.63) * 12 - keys[id]) % 12 < 0.05, id);
+        assert.strictEqual(F.song.reduce((s, b) => s + sum(b[0]), 0), full * F.song.length + (id === 'days' ? 24 : 0), id);
+        F.song.forEach((b, n) => { if (id !== 'days') assert.strictEqual(sum(b[0]), full, id + ', mesure ' + n); assert.ok(b[1] && b[2]); }); if (F.lead) assert.strictEqual(sum(F.lead), full, id);
+        assert.strictEqual([0, 1].map(n => F.song[n][0].map(q => q[0] === null ? '-' : names[(q[0] + keys[id] + 12) % 12]).join(' ')).join(' | '), start[id]);
+        box.play(id, 1); assert.strictEqual(box.bands[id].on, null, id + ' : son coupé, rien'); assert.ok(read('js/audio.js').includes('function play' + id[0].toUpperCase() + id.slice(1) + "Band(level) { playWheelBand('" + id + "', level); }"));
+    });
+    const app = read('js/app/year-wheel.js'); Object.keys(box.bands).forEach(id => { const n = id[0].toUpperCase() + id.slice(1); assert.ok(app.includes("play" + n + "Band") && app.match(/function pause\(\).*/)[0].includes("'" + n + "'"), id); });
 });
 test('le linge des ’hallot : on marche dessus, sans s’y enfoncer', () => {
     const T = C.TOWER, m = S.TOWER.feast(), cloth = []; let seen = 0, deep = 0;
