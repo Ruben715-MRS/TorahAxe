@@ -846,6 +846,14 @@
         return null;
     }
 
+    // Un verset de nuit d'« Ana bekoa’h » (« ליל ג » puis le verset et ses initiales entre parenthèses) : le verset seul, ou null si le segment n'en est pas un.
+    function nightVerse(tree) {
+        if (!tree || !tree.c) return null;
+        var kids = tree.c.filter(function (k) { return k.t !== 'text' || k.v.trim(); });
+        if (kids.length !== 2 || !kids[1].c || !/^ליל [א-ז]$/.test(stripNiqqud(plain([kids[0]])).trim())) return null;
+        return plain(kids[1].c.filter(function (k) { return k.n !== 'small'; })).trim() || null;
+    }
+
     // --- Les parties proposées en lecture d'une section seule ------------------------------------------------------------------------------
     // Une section ouverte depuis un rayon dont chaque ligne est une section seule (« Vie », « Bénédictions »…) garde ce rayon pour onglets : « 1 sur 4 », pas
     // « 1 sur 17 » (tout le groupe du livre, qui rassemble d'autres textes). `rows` : les lignes du rayon (`ids`, `group`, `tanakh`, `recueil`).
@@ -1029,7 +1037,7 @@
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, MINHA_FAST_TORAH: MINHA_FAST_TORAH, yomKippourKatan: yomKippourKatan, chemaQoliToday: chemaQoliToday, withChemaQoli: withChemaQoli, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
-        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, splitHashkivenu: splitHashkivenu,
+        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, splitHashkivenu: splitHashkivenu, nightVerse: nightVerse,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };

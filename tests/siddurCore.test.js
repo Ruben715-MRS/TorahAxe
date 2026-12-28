@@ -619,3 +619,11 @@ test('Chéma du coucher : « Hachkivénou » de semaine et de Chabbat séparés'
     });
     assert.strictEqual(S.splitHashkivenu(S.parse(d.segments[4]), null), null);
 });
+
+test('Chéma du coucher : les sept versets de nuit d\'« Ana bekoa’h »', () => {
+    const d = require('../data/siddur/chema-coucher.json');
+    const verses = d.segments.map(s => S.nightVerse(S.parse(s))).filter(Boolean);
+    assert.strictEqual(verses.length, 7);
+    assert.ok(/^נא גבור/.test(S.stripNiqqud(verses[2])));
+    verses.forEach(v => assert.ok(!v.includes('('), v));
+});
