@@ -21526,14 +21526,21 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .wallgame-stone:nth-child(even) { background: #e6d09a; }
 .wallgame-stone.is-long { font-size: 11px; }
 .wallgame-stone.is-moving { background: #fff3c4; border: 2px solid #d4a017; }
+.wallgame-stone.is-lea, .wallgame-recap li.is-lea { background: #bcd7f5; color: #001a4b; }
+.wallgame-stone.is-rachel, .wallgame-recap li.is-rachel { background: #f5c3cd; color: #001a4b; }
+.wallgame-stone.is-bilha, .wallgame-recap li.is-bilha { background: #c5e6bb; color: #001a4b; }
+.wallgame-stone.is-zilpa, .wallgame-recap li.is-zilpa { background: #dccbf2; color: #001a4b; }
 .wallgame-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
 .wallgame-choices.hidden { display: none; }
+.wallgame-choices.is-mothers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wallgame-choice { min-height: 58px; padding: 6px 2px; border: 2px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; cursor: pointer; overflow-wrap: anywhere; }
 .wallgame-choice strong, .wallgame-choice span { display: block; }
 .wallgame-choice span { font-size: 15px; opacity: .75; }
 .game-screen .wallgame-drop { width: 100%; min-height: 58px; margin: 8px 0 0; touch-action: none; }
 .wallgame-recap { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); overflow: hidden; }
 .wallgame-recap li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto 20px; align-items: center; gap: 10px; padding: 7px 12px; color: var(--text-dark); text-align: left; }
+.wallgame-recap li.wallgame-recap-mother { display: flex; justify-content: space-between; }
+.wallgame-recap li.wallgame-recap-mother > span { color: inherit; }
 .wallgame-recap li + li { border-top: 1px solid var(--border-soft); }
 .wallgame-recap li > span { color: var(--muted-text); }
 .wallgame-recap b { text-align: center; }

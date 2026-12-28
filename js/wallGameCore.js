@@ -24,6 +24,11 @@
     var DECALOGUE = ['אנכי', 'לא יהיה לך', 'לא תשא', 'זכור', 'כבד', 'לא תרצח', 'לא תנאף', 'לא תגנב', 'לא תענה', 'לא תחמד'];
     var SAMPLE = 12;             // nombre d'éléments tirés au hasard avec « Tout »
 
+    var MOTHERS = ['lea', 'rachel', 'bilha', 'zilpa'];   // l'ordre des réponses et de la liste finale
+
+    function person(id) { var p = Genealogy.byId(id); return { id: 'm:' + id, key: id, label: p.fr, he: p.he }; }
+    function mothers() { return MOTHERS.map(person); }
+
     // Les vingt générations d'Adam à Abraham : la lignée paternelle de l'arbre généalogique.
     function toAbraham() {
         var out = [];
@@ -53,6 +58,12 @@
         var id = list === 'parachiot' ? 'parachiot_livre' : LISTS.indexOf(list) >= 0 ? list : 'fils';
         var category = all.filter(function (c) { return c.id === id; })[0];
         var items = category ? category.items : [], sampled = false;   // le désert n'est pas une liste de « Le bon ordre »
+        // Les fils de Jacob à trier par leur mère : ils arrivent dans le désordre, chacun avec sa mère ; `rank` garde l'ordre des naissances.
+        if (list === 'fils' && part === 'mother') {
+            return { sampled: false, items: Quiz.shuffle(items.map(function (x, i) {
+                return { id: x.id, label: x.label, he: x.he, rank: i, mother: person(Genealogy.byId(x.id.slice(2)).mother) };
+            }), rng) };
+        }
         if (list === 'generations' && part === 'abraham') items = toAbraham();
         if (list === 'desert') items = stages(d.desert, part);
         if (list === 'decalogue') items = DECALOGUE.map(function (he, i) { return { id: 'c:' + (i + 1), label: 'd' + (i + 1), he: he }; });
@@ -72,9 +83,13 @@
         return { sampled: sampled, items: items.map(function (x) { return { id: x.id, label: x.label, he: x.he }; }) };
     }
 
-    // Les trois noms proposés : la bonne pierre et deux autres, de préférence à venir.
+    // La réponse attendue pour la pierre en cours : son nom, ou celui de sa mère quand on trie par mère.
+    function answer(g) { var item = g.items[g.n]; return item.mother ? item.mother.id : item.id; }
+
+    // Les trois noms proposés : la bonne pierre et deux autres, de préférence à venir. Par mère : les quatre mères, toujours dans le même ordre.
     function choices(g) {
         if (g.n >= g.items.length) return [];
+        if (g.items[g.n].mother) return g.mothers.slice();
         var others = Quiz.shuffle(g.items.slice(g.n + 1), g.rng).concat(Quiz.shuffle(g.items.slice(0, g.n), g.rng)).slice(0, 2);
         return Quiz.shuffle([g.items[g.n]].concat(others), g.rng);
     }
@@ -83,7 +98,7 @@
     function createGame(options) {
         var g = {
             items: options.items, rng: options.rng || Math.random, n: 0, lives: LIVES, score: 0, found: 0, phase: 'pick', over: false, won: false,
-            stones: [{ x: (1 - BASE) / 2, w: BASE }], missed: {}, choices: []
+            stones: [{ x: (1 - BASE) / 2, w: BASE }], missed: {}, choices: [], mothers: mothers()
         };
         g.choices = choices(g);
         return g;
@@ -108,7 +123,7 @@
 
     function choose(g, id) {
         if (g.over || g.phase !== 'pick') return [];
-        if (id === g.items[g.n].id) { g.phase = 'drop'; return ['good']; }
+        if (id === answer(g)) { g.phase = 'drop'; return ['good']; }
         g.missed[g.n] = true;
         g.choices = g.choices.filter(function (c) { return c.id !== id; });
         return loseLife(g, ['wrong']);
@@ -134,6 +149,14 @@
         return events;
     }
 
+    // Trié par mère : [{ mother, rows }], les fils de chacune dans l'ordre des naissances.
+    function byMother(g) {
+        var rows = recap(g);
+        return g.mothers.map(function (mother) {
+            return { mother: mother, rows: rows.filter(function (r) { return r.item.mother.id === mother.id; }).sort(function (a, b) { return a.item.rank - b.item.rank; }) };
+        });
+    }
+
     // La liste dans l'ordre, pour la fin de partie : 'right' (du premier coup), 'wrong' (après une erreur, ou pierre en cours ratée), 'unseen' (pas atteinte).
     function recap(g) {
         return g.items.map(function (item, i) {
@@ -143,6 +166,6 @@
 
     return {
         LIVES: LIVES, POINTS: POINTS, BONUS: BONUS, BASE: BASE, MIN: MIN, LISTS: LISTS, SAMPLE: SAMPLE,
-        listFor: listFor, createGame: createGame, width: width, periodMs: periodMs, slideX: slideX, choose: choose, drop: drop, recap: recap
+        listFor: listFor, createGame: createGame, width: width, periodMs: periodMs, slideX: slideX, answer: answer, choose: choose, drop: drop, recap: recap, byMother: byMother
     };
 }));

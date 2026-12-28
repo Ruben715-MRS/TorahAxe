@@ -7,6 +7,7 @@
 let wallgame = null;
 let wallgameReturn = 'screen-main';
 let wallgameList = 'fils';
+let wallgameSons = 'birth';   // fils de Jacob : 'birth' (par naissance) ou 'mother' (triés par mère)
 let wallgameBook = 1;
 let wallgamePart = 'nevi';     // Tanakh : 'nevi', 'ketouvim' ou 'all'
 let wallgameGen = 'noe';       // générations : jusqu'à 'noe' ou 'abraham'
@@ -30,6 +31,7 @@ function openWallGame(fromScreen) {
     if (raw && ['nevi', 'ketouvim', 'all'].indexOf(raw.part) >= 0) wallgamePart = raw.part;
     if (raw && ['noe', 'abraham'].indexOf(raw.gen) >= 0) wallgameGen = raw.gen;
     if (raw && ['first', 'last', 'all'].indexOf(raw.desert) >= 0) wallgameDesert = raw.desert;
+    if (raw && ['birth', 'mother'].indexOf(raw.sons) >= 0) wallgameSons = raw.sons;
     wallgameWire();
     wallgameSetup();
 }
@@ -43,12 +45,14 @@ function wallgameSetup() {
     wallgameStop();
     wallgame = null;
     QuizUI.phase('wallgame', 'setup');
-    const save = () => { QuizUI.savePrefs(WALLGAME_PREFS_KEY, { list: wallgameList, book: wallgameBook, part: wallgamePart, gen: wallgameGen, desert: wallgameDesert }); wallgameSetup(); };
+    const save = () => { QuizUI.savePrefs(WALLGAME_PREFS_KEY, { list: wallgameList, book: wallgameBook, part: wallgamePart, gen: wallgameGen, desert: wallgameDesert, sons: wallgameSons }); wallgameSetup(); };
     QuizUI.chips('wallgame', WallGameCore.LISTS.map(id => ({ id: id, label: t('wallgame.section_' + id) })), wallgameList, id => { wallgameList = id; save(); });
     const books = document.getElementById('wallgame-books');
     toolClear(books);
-    books.classList.toggle('hidden', wallgameList === 'fils' || wallgameList === 'decalogue');
-    if (wallgameList === 'parachiot') {
+    books.classList.toggle('hidden', wallgameList === 'decalogue');
+    if (wallgameList === 'fils') {
+        QuizUI.chips('wallgame', ['birth', 'mother'].map(id => ({ id: id, label: t('wallgame.sons_' + id) })), wallgameSons, id => { wallgameSons = id; save(); }, 'books');
+    } else if (wallgameList === 'parachiot') {
         QuizUI.chips('wallgame', [1, 2, 3, 4, 5, 'all'].map(n => ({ id: String(n), label: t('wallgame.book_' + n) })), String(wallgameBook), id => { wallgameBook = id === 'all' ? id : Number(id); save(); }, 'books');
     } else if (wallgameList === 'tanakh') {
         QuizUI.chips('wallgame', ['nevi', 'ketouvim', 'all'].map(id => ({ id: id, label: t('wallgame.part_' + id) })), wallgamePart, id => { wallgamePart = id; save(); }, 'books');
@@ -58,7 +62,7 @@ function wallgameSetup() {
         QuizUI.chips('wallgame', ['first', 'last', 'all'].map(id => ({ id: id, label: t('wallgame.desert_' + id) })), wallgameDesert, id => { wallgameDesert = id; save(); }, 'books');
     }
     // L'ordre des livres varie selon les sources : on dit lequel est suivi.
-    document.getElementById('wallgame-load').textContent = wallgameList === 'tanakh' || wallgameList === 'desert' ? t('wallgame.' + wallgameList + '_note') : '';
+    document.getElementById('wallgame-load').textContent = wallgameList === 'tanakh' || wallgameList === 'desert' ? t('wallgame.' + wallgameList + '_note') : wallgameList === 'fils' && wallgameSons === 'mother' ? t('wallgame.mother_note') : '';
 }
 
 function wallgameStart() {
@@ -73,7 +77,7 @@ function wallgameStart() {
     }
     // Les étapes viennent de la carte, déjà chargée (et déjà traduite par js/app/translations.js).
     if (wallgameList === 'desert') wallgameData.desert = BiblicalMapsCore.mapById('desert');
-    const part = { generations: wallgameGen, parachiot: wallgameBook, tanakh: wallgamePart, desert: wallgameDesert }[wallgameList];
+    const part = { fils: wallgameSons, generations: wallgameGen, parachiot: wallgameBook, tanakh: wallgamePart, desert: wallgameDesert }[wallgameList];
     const list = WallGameCore.listFor(wallgameList, wallgameData, part);
     wallgameSampled = list.sampled;
     if (wallgameList === 'decalogue') list.items.forEach(item => { item.label = t('wallgame.' + item.label); });
@@ -99,14 +103,14 @@ function wallgameRender() {
     wallgameStop();
     document.getElementById('wallgame-status').textContent = t('wallgame.status', { n: g.n, total: g.items.length, lives: '♥'.repeat(g.lives) });
     const goal = document.getElementById('wallgame-goal');
-    goal.textContent = g.phase === 'drop' ? g.items[g.n].label : g.n ? t('wallgame.next_' + wallgameAsk(), { name: g.items[g.n - 1].label }) : t('wallgame.first_' + wallgameAsk());
+    goal.textContent = g.phase === 'drop' ? g.items[g.n].label : g.items[g.n].mother ? t('wallgame.mother_of', { name: g.items[g.n].label }) : g.n ? t('wallgame.next_' + wallgameAsk(), { name: g.items[g.n - 1].label }) : t('wallgame.first_' + wallgameAsk());
 
     const wall = document.getElementById('wallgame-wall');
     toolClear(wall);
-    g.stones.forEach((s, i) => wall.appendChild(wallgameStone(s, i, s.item ? s.item.label : '')));
+    g.stones.forEach((s, i) => wall.appendChild(wallgameStone(s, i, s.item)));
     const moving = g.phase === 'drop';
     if (moving) {
-        const stone = wallgameStone({ x: 0, w: WallGameCore.width(g) }, g.stones.length, g.items[g.n].label);
+        const stone = wallgameStone({ x: 0, w: WallGameCore.width(g) }, g.stones.length, g.items[g.n]);
         stone.id = 'wallgame-moving';
         stone.classList.add('is-moving');
         wall.appendChild(stone);
@@ -119,6 +123,7 @@ function wallgameRender() {
     const box = document.getElementById('wallgame-choices');
     toolClear(box);
     box.classList.toggle('hidden', moving);
+    box.classList.toggle('is-mothers', !!g.items[g.n].mother);
     document.getElementById('wallgame-drop').classList.toggle('hidden', !moving);
     if (!moving) {
         g.choices.forEach(item => {
@@ -144,13 +149,15 @@ function wallgameRender() {
     }
 }
 
-function wallgameStone(s, level, label) {
+function wallgameStone(s, level, item) {
+    const label = item ? item.label : '';
     const stone = document.createElement('div');
     stone.className = 'wallgame-stone';
     stone.style.left = s.x * 100 + '%';
     stone.style.width = s.w * 100 + '%';
     stone.style.bottom = level * WALLGAME_STONE + 'px';
     stone.textContent = label;
+    if (item && item.mother) stone.classList.add('is-' + item.mother.key);
     if (label.length > 16) stone.classList.add('is-long');
     return stone;
 }
@@ -172,7 +179,7 @@ function wallgameChoose(id) {
     if (!events.length) return;
     const right = events.indexOf('good') >= 0;
     arcadeSound(right ? 'good' : 'bad');
-    document.getElementById('wallgame-note').textContent = right ? t('wallgame.tap_drop') : t('wallgame.wrong', { name: chosen.label });
+    document.getElementById('wallgame-note').textContent = right ? t('wallgame.tap_drop') : t(g.mothers.some(m => m.id === chosen.id) ? 'wallgame.wrong_mother' : 'wallgame.wrong', { name: chosen.label });
     if (g.over) { wallgameFinish(); return; }
     wallgameRender();
 }
@@ -210,8 +217,9 @@ function wallgameRecap(rows) {
         document.getElementById('wallgame-over').insertBefore(list, document.getElementById('wallgame-over-dock'));
     }
     toolClear(list);
-    list.setAttribute('aria-label', t('wallgame.recap'));
-    rows.forEach((row, i) => {
+    const mothers = !!wallgame.items[0].mother;
+    list.setAttribute('aria-label', t(mothers ? 'wallgame.recap_mother' : 'wallgame.recap'));
+    const add = (row, i) => {
         const li = document.createElement('li');
         li.className = 'is-' + row.state;
         const rank = document.createElement('span');
@@ -228,6 +236,21 @@ function wallgameRecap(rows) {
         mark.setAttribute('aria-label', t('wallgame.was_' + row.state));
         li.append(rank, name, he, mark);
         list.appendChild(li);
+    };
+    if (!mothers) { rows.forEach(add); return; }
+    // Trié par mère : un titre à sa couleur, puis ses fils dans l'ordre des naissances.
+    WallGameCore.byMother(wallgame).forEach(group => {
+        const head = document.createElement('li');
+        head.className = 'wallgame-recap-mother is-' + group.mother.key;
+        const name = document.createElement('strong');
+        name.textContent = group.mother.label;
+        const he = document.createElement('span');
+        he.lang = 'he';
+        he.dir = 'rtl';
+        he.textContent = group.mother.he;
+        head.append(name, he);
+        list.appendChild(head);
+        group.rows.forEach(row => add(row, row.item.rank));
     });
 }
 

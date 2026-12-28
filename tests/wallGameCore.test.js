@@ -118,3 +118,17 @@ test('muraille : les Dix Paroles, dans l’ordre', () => {
     const list = K.listFor('decalogue');
     assert.deepStrictEqual([list.items.length, list.items[0].he, list.items[3].he, list.items[9].id, list.sampled], [10, 'אנכי', 'זכור', 'c:10', false]);
 });
+
+test('muraille : les fils de Jacob triés par leur mère', () => {
+    const list = K.listFor('fils', data, 'mother', seeded()).items;
+    const g = K.createGame({ items: list, rng: seeded() });
+    assert.deepStrictEqual(g.choices.map(c => c.label), ['Léa', 'Rachel', 'Bilha', 'Zilpa']);
+    assert.deepStrictEqual(K.choose(g, g.items[0].id), ['wrong']);
+    while (!g.over) {
+        assert.deepStrictEqual(K.choose(g, K.answer(g)), ['good']);
+        K.drop(g, g.stones[g.stones.length - 1].x);
+    }
+    assert.ok(g.won);
+    assert.deepStrictEqual(K.byMother(g).map(m => m.rows.map(r => r.item.label)), [
+        ['Ruben', 'Siméon', 'Lévi', 'Juda', 'Issakhar', 'Zébulon'], ['Joseph', 'Benjamin'], ['Dan', 'Naphtali'], ['Gad', 'Acher']]);
+});
