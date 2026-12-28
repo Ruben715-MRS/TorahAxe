@@ -155,7 +155,7 @@
                 'La lanière passe par le poignet, du côté du pouce, puis par le dos de la main, et s\'engage entre le majeur et l\'annulaire.',
                 'Trois tours autour du majeur : un sur la phalange du milieu, puis deux sur la phalange près de la main.',
                 'Elle ressort entre l\'index et le majeur, redescend à côté du premier brin, fait le tour du poignet, puis croise les deux brins sur le dos de la main.',
-                'Le reste de la lanière fait le tour de la paume, et on en coince le bout sous les tours.',
+                'Le reste de la lanière fait le tour de la paume. Le bout qui dépasse se glisse sous ces tours, des doigts vers le poignet, et on tire pour le coincer.',
                 'Les tours de la main forment les lettres du nom Chaddaï, et la façon de les tracer varie selon les familles : la première fois, faites-vous montrer.'
             ],
             bless: r === 'ashkenaze' ? ['erastikh'] : [],

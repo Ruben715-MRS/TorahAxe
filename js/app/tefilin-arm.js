@@ -19,8 +19,9 @@ const TefilinArm = (function () {
         finger: { secs: 11, s: 52.5, w: 13, h: 17, yaw: -0.1, pitch: 0.15, back: true },
         back: { secs: 5, s: 48, w: 17, h: 24, yaw: -0.25, pitch: 0.2, back: true },
         cross: { secs: 4, s: 47, w: 17, h: 24, yaw: 0, pitch: 0.2, back: true },
-        close: { secs: 6.5, s: 48, w: 16, h: 23, yaw: 0, pitch: 0.2, back: true },
-        done: { secs: 0, s: 45, w: 17, h: 30, yaw: 0, pitch: 0.2, back: true }
+        close: { secs: 6.5, s: 48.5, w: 18, h: 25, yaw: 0, pitch: 1.05 },
+        tuck: { secs: 6, s: 48, w: 14, h: 20, yaw: 0, pitch: 0.95 },
+        done: { secs: 0, s: 45, w: 17, h: 33, yaw: 0, pitch: 1.05 }
     };
 
     let path = null, whole = null;
@@ -33,12 +34,13 @@ const TefilinArm = (function () {
         if (s.id === 'place') { const e = ease(k); return { live: '', make: () => loose(SLIDE * (1 - e), SLACK, 15, 0.002) }; }
         if (s.id === 'bless') return { live: '', make: () => loose(0, SLACK, 15, 0.002) };
         if (s.id === 'tighten') { const e = ease(k); return { live: '', make: () => loose(0, SLACK * (1 - e), 15 + 5 * e, 0.002 * (1 - e)) }; }
+        if (s.id === 'tuck') return { live: '', turns: 0, finger: 0, make: () => ({ off: 0, points: C.tuck(whole, k) }) };
         if (s.marks) {
-            const M = whole.marks, i = M[s.marks[0]] + (M[s.marks[1]] - M[s.marks[0]]) * k, end = s.id === 'done' ? 1 : s.id === 'close' ? C.smooth(0.7, 1, k) : 0;
+            const M = whole.marks, i = M[s.marks[0]] + (M[s.marks[1]] - M[s.marks[0]]) * k, end = s.id === 'close' ? C.smooth(0.6, 1, k) : 0, free = s.id === 'done' ? 0 : 13 + (C.rest(whole) - 13) * end;
             // Un tour du majeur finit quand la lanière revient au dos du doigt ; il est numéroté dès qu'elle passe du côté de la paume.
             const done = [1, 2, 3].filter(n => i >= M['top' + n]).length, count = s.id === 'finger' && k > 0 ? 1 + [2, 3].filter(n => i > (M['top' + (n - 1)] + M['top' + n]) / 2).length : 0;
             const live = count ? tx('Tour {a} sur {n}').replace('{a}', count).replace('{n}', C.FINGER_TURNS) : '';
-            return { live, turns: s.id === 'done' ? C.TURNS : 0, finger: s.id === 'done' ? 0 : done, make: () => ({ off: 0, points: C.strap(whole.path, Math.min(whole.path.length - 1.001, i), 13 * (1 - end), 0.004, whole.path.length) }) };
+            return { live, turns: s.id === 'done' ? C.TURNS : 0, finger: s.id === 'done' ? 0 : done, make: () => { const points = C.strap(whole.path, Math.min(whole.path.length - 1.001, i), free, 0.004, whole.path.length); points.forEach(q => { q.end *= 1 - end; }); return { off: 0, points }; } };
         }
         const a = s.from + (s.to - s.from) * (s.id === 'elbow' ? ease(k) : k), end = s.id === 'palm' ? C.smooth(0.8, 1, k) : s.id === 'undo' ? 1 - C.smooth(0, 0.2, k) : 0;
         const count = s.id === 'wrap' && k > 0 ? Math.min(C.TURNS, Math.floor((a - C.COUNT) / 360 + 1e-6) + 1) : 0;

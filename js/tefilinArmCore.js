@@ -309,8 +309,10 @@
         [[212, 2.6], [198, 1.5], [180, 0.7], [155, 0.0], [125, -0.55], [90, -0.8], [55, -0.6], [25, 0.0], [0, 0.8]].forEach(function (q, n) { put(aroundPalm(q[1], q[0]), n === 8 ? 'under' : ''); });
         // En travers du dos de la main, du petit doigt vers le creux du pouce, par-dessus les deux brins.
         [[-25, 1.6], [-50, 2.5], [-75, 3.3], [-100, 4.1], [-125, 4.9], [-150, 5.7], [-172, 6.4]].forEach(function (q) { put(aroundPalm(q[1], q[0])); });
-        // Le reste autour de la paume, entre le pouce et l'index ; le bout se glisse dessous.
-        for (a = -190; a >= -1080; a -= 18) put(aroundPalm(6.75 - 0.35 * smooth(-230, -330, a) + 0.3 * smooth(-420, -520, a) - 0.25 * smooth(-600, -700, a) , a), a === -190 ? 'palm' : '');
+        // Le reste autour de la paume, entre le pouce et l'index : deux tours, puis un dernier brin un peu plus près des doigts.
+        for (a = -190; a >= -892; a -= 18) put(aroundPalm(6.6 - 0.35 * smooth(-230, -330, a) + 0.1 * smooth(-420, -520, a) - 0.25 * smooth(-600, -700, a) + 2.15 * smooth(-770, -880, a), a), a === -190 ? 'palm' : '');
+        // Le bout (photo de la main de Ruben, 28 décembre 2026) : au creux de la paume, il tourne vers le poignet, passe sous les tours et ressort de l'autre côté.
+        [[162, 8.3], [143, 8.4], [124, 8.3], [108, 7.6], [98, 6.4], [92, 5.1], [88, 3.9], [85, 2.7], [80, 1.5], [73, 0.4]].forEach(function (q, j) { put(aroundPalm(q[1], q[0]), ['tuck', '', '', 'into'][j] || ''); });
         // Des points réguliers le long de cette ligne.
         var fine = [], run = 0, next = 0, marks = {};
         for (i = 0; i < raw.length - 1; i++) {
@@ -336,11 +338,14 @@
         };
         stretch(45);
         var NEAR = Math.pow(WIDTH * 0.92, 2), SELF = Math.round(2.6 / SPACE), under = layer.slice();
-        for (i = SELF; i < n; i++) {
-            for (k = 0; k <= i - SELF; k++) { var e = sub(fine[i].q, fine[k].q); if (dot(e, e) < NEAR && under[k] + 1 > under[i]) under[i] = under[k] + 1; }
+        // Du plus bas au plus haut : le bout passe sous les tours de la paume, qui se posent donc sur lui.
+        var order = [], push = function (a, b) { for (var j = a; j < b; j++) order.push(j); };
+        push(0, marks.palm); push(marks.into, n); push(marks.palm, marks.into);
+        order.forEach(function (i, rank) {
+            for (var r = 0; r < rank; r++) { var k = order[r], e = sub(fine[i].q, fine[k].q), over = k >= marks.into && i < marks.into, up = under[k] + (over ? 1.6 : 1); if (Math.abs(i - k) >= SELF && dot(e, e) < (over ? NEAR * 1.7 : NEAR) && up > under[i]) under[i] = up; }
             under[i] = Math.min(under[i], 4);
-        }
-        layer = under.map(function (v, j) { var o = 0; for (var w = -3; w <= 3; w++) o += under[clamp(j + w, 0, n - 1)]; return o / 7; });
+        });
+        layer = under.map(function (v, j) { var o = 0; for (var w = -3; w <= 3; w++) o += under[clamp(j + w, 0, n - 1)]; return o / 7 + 2.5 * smooth(n - 12, n - 1, j); });      // le bout se relève un peu
         stretch(25);
         var world = function (v) { return unit(add(add(add([0, 0, 0], HAND.x, v[0]), HAND.n, v[1]), HAND.t, v[2])); };
         var P = fine.map(function (f) { return fromHand(f.q); }), N = fine.map(function (f) { return world(slopeOf(hold, f.q)); });
@@ -357,6 +362,28 @@
         marks.end = out.length - 1;
         return { path: out, marks: marks };
     }
+    // Le bout qu'on range, au moment k (0 à 1) : d'abord libre, sa pointe vient devant les tours, passe dessous, et la boucle restée au-dessus se resserre. Sa longueur ne change pas.
+    function tuck(whole, k) {
+        var P = whole.path, M = whole.marks, i0 = M.tuck, a = P[i0], n = P.length, s = [0], j;
+        for (j = i0 + 1; j < n; j++) s.push(s[s.length - 1] + Math.hypot.apply(null, sub(P[j].p, P[j - 1].p)));
+        var total = s[s.length - 1], into = s[M.into - i0], left = (total - into) * (1 - smooth(0.3, 0.95, k)), free = 1 - smooth(0, 0.3, k);
+        var route = function (d) { var i = 0; while (i < s.length - 2 && s[i + 1] < d) i++; var f = clamp((d - s[i]) / (s[i + 1] - s[i]), 0, 1), u = P[i0 + i], v = P[i0 + i + 1]; return { p: add(u.p, sub(v.p, u.p), f), n: unit(add(u.n, sub(v.n, u.n), f)), w: unit(add(u.w, sub(v.w, u.w), f)) }; };
+        // La boucle au-dessus de la paume, assez haute pour contenir ce qui n'est pas encore passé.
+        var line, far, arch = function (h) { line = []; far = [0]; for (var i = 0; i <= 80; i++) { var q = route(into * i / 80), b = Math.sin(Math.PI * i / 80); q.p = add(q.p, q.n, h * b * b); line.push(q); if (i) far.push(far[i - 1] + Math.hypot.apply(null, sub(q.p, line[i - 1].p))); } return far[80]; };
+        var lo = 0, hi = 12; for (j = 0; j < 24; j++) { var mid = (lo + hi) / 2; if (arch(mid) < into + left) lo = mid; else hi = mid; }
+        arch(left > 1e-4 ? hi : 0);
+        var Q = s.map(function (d) {
+            var q; if (d >= far[80]) q = route(d - far[80] + into); else { var i = 0; while (far[i + 1] < d) i++; var f = (d - far[i]) / (far[i + 1] - far[i]); q = { p: add(line[i].p, sub(line[i + 1].p, line[i].p), f), w: line[i].w }; }
+            var loose = add(add(a.p, a.t, d), a.n, 0.012 * d * d); loose[1] -= 0.004 * d * d;
+            return { p: add(q.p, sub(loose, q.p), free), w: unit(add(q.w, sub(a.w, q.w), free)) };
+        });
+        return P.slice(0, i0).map(function (q) { return { p: q.p, n: q.n, w: q.w, k: q.k || 1, end: 0 }; }).concat(Q.map(function (q, i) {
+            var t = unit(sub(Q[Math.min(Q.length - 1, i + 1)].p, Q[Math.max(0, i - 1)].p)), w = unit(add(q.w, t, -dot(q.w, t)));
+            return { p: q.p, n: cross(t, w), w: w, k: 1, end: 0 };
+        }));
+    }
+    // La longueur du bout qui reste à ranger.
+    function rest(whole) { var l = 0; for (var i = whole.marks.tuck + 1; i < whole.path.length; i++) l += Math.hypot.apply(null, sub(whole.path[i].p, whole.path[i - 1].p)); return l; }
     // L'écart entre un point (repère de la main) et les autres doigts, pour les essais.
     function fingerGap(q) { return Math.min.apply(null, [0, 2, 3].map(function (i) { return Math.min.apply(null, FINGERS[i].map(function (b) { return bone(q, b); })); })); }
 
@@ -388,11 +415,12 @@
         { id: 'finger', title: 'Les trois tours du majeur', text: 'Un tour sur la phalange du milieu, puis deux sur la phalange près de la main.', marks: ['finger', 'out'], arrow: [0.3, 0.52] },
         { id: 'back', title: 'Redescendez vers le poignet', text: 'Sortez entre l\'index et le majeur. Redescendez à côté du premier brin, jusqu\'au poignet, puis passez dessous, du pouce vers le petit doigt.', marks: ['out', 'under'], arrow: [0.05, 0.5] },
         { id: 'cross', title: 'Croisez sur le dos de la main', text: 'Du côté du petit doigt, remontez en travers du dos de la main, par-dessus les deux brins, jusqu\'au creux entre le pouce et l\'index.', marks: ['under', 'palm'], arrow: [0.1, 0.95] },
-        { id: 'close', title: 'Finissez autour de la paume', text: 'Enroulez ce qui reste autour de la paume, entre le pouce et l\'index, et coincez le bout sous les tours.', marks: ['palm', 'end'] },
-        { id: 'done', title: 'Vérifiez', text: 'Le nœud touche le boîtier. Sept tours sur l\'avant-bras, trois sur le majeur, et la face noire partout visible.', marks: ['end', 'end'] }
+        { id: 'close', title: 'Finissez autour de la paume', text: 'Enroulez ce qui reste autour de la paume, entre le pouce et l\'index. Gardez un petit bout libre.', marks: ['palm', 'tuck'] },
+        { id: 'tuck', title: 'Rangez le bout qui dépasse', text: 'Au creux de la paume, glissez-le sous les tours, des doigts vers le poignet, puis tirez. Il est coincé et les tours ne se défont plus.', marks: ['tuck', 'end'], arrow: [0.42, 0.98] },
+        { id: 'done', title: 'Vérifiez', text: 'Le nœud touche le boîtier. Sept tours sur l\'avant-bras, trois sur le majeur, la face noire visible, et le bout coincé sous les tours de la paume.', marks: ['end', 'end'] }
     ];
 
     return { ELBOW: ELBOW, WRIST: WRIST, WIDTH: WIDTH, THICK: THICK, BOX: BOX, TILT: TILT, BASE: BASE, BASE_H: BASE_H, NECK: NECK, NECK_H: NECK_H, CROSS: CROSS, HOUSE: HOUSE, HOUSE_H: HOUSE_H, RING: RING, YOD: YOD, KNOT: KNOT, TURNS: TURNS, FINGER_TURNS: FINGER_TURNS, COUNT: COUNT, LAST: LAST, STOP: STOP, HANG: HANG, OPEN: OPEN, STEP: STEP, POINTS: COUNT_POINTS, STEPS: STEPS,
-        clamp: clamp, smooth: smooth, frame: frame, place: place, radius: radius, skinGap: skinGap, armSkin: armSkin, handSkin: handSkin, joints: joints, nails: nails, boxFrame: boxFrame, indexOf: indexOf, lay: lay, strap: strap, hand: hand, hold: hold, fingerGap: fingerGap, toHand: toHand, HAND: HAND,
+        clamp: clamp, smooth: smooth, frame: frame, place: place, radius: radius, skinGap: skinGap, armSkin: armSkin, handSkin: handSkin, joints: joints, nails: nails, boxFrame: boxFrame, indexOf: indexOf, lay: lay, strap: strap, hand: hand, tuck: tuck, rest: rest, hold: hold, fingerGap: fingerGap, toHand: toHand, HAND: HAND,
         tools: { add: add, sub: sub, dot: dot, cross: cross, unit: unit, curve: curve, blend: blend, bone: bone, make: make } };
 }));

@@ -92,7 +92,7 @@ test('la lanière passe sur la base, entre la ma\'abarta et le cube, et tient le
     assert.ok(C.BOX - C.CROSS + C.WIDTH / 2 <= C.NECK[0] + 0.05, 'sur la ma\'abarta');
 });
 test('la main : les gestes se suivent, et les sept tours du bras ne bougent pas', () => {
-    const order = ['last', 'finger', 'top1', 'top2', 'top3', 'out', 'under', 'palm', 'end'].map(name => M[name]);
+    const order = ['last', 'finger', 'top1', 'top2', 'top3', 'out', 'under', 'palm', 'tuck', 'into', 'end'].map(name => M[name]);
     order.forEach((v, k) => assert.ok(Number.isInteger(v) && (!k || v > order[k - 1]), 'repère ' + k));
     assert.deepEqual(whole.path.slice(0, M.last), line.slice(0, M.last));
     C.STEPS.filter(s => s.marks).forEach(s => s.marks.forEach(name => assert.ok(name in M, name)));
@@ -104,6 +104,25 @@ test('la main : la lanière ne coupe ni la peau ni les doigts voisins, ne flotte
         assert.ok(C.fingerGap(q.q) > C.THICK / 2, 'dans un doigt voisin au point ' + k);
         if (k) assert.ok(dot(q.n, after[k - 1].n) > 0.7 && dot(q.w, after[k - 1].w) > 0.7, 'torsion au point ' + k);
     });
+});
+test('le bout qui dépasse : sous les tours de la paume, des doigts vers le poignet, comme sur la photo', () => {
+    const tail = whole.path.slice(M.into), bands = whole.path.slice(M.palm, M.tuck).filter(q => q.q[1] > 0.5), end = tail[tail.length - 1].q;
+    assert.ok(tail[0].q[2] > 6.5 && end[2] < 2 && end[1] > 0, 'il part du haut de la paume et finit près du poignet');
+    let under = 0;
+    tail.forEach(q => bands.forEach(b => { if (Math.hypot(q.q[0] - b.q[0], q.q[2] - b.q[2]) < 0.3) { under++; assert.ok(C.hold(b.q) - C.hold(q.q) > C.THICK * 0.9, 'le bout traverse un tour'); } }));
+    assert.ok(under > 3, 'il ne passe sous aucun tour');
+    assert.ok(C.rest(whole) > 6 && C.rest(whole) < 12);
+});
+test('ranger le bout : la lanière garde sa longueur, n\'entre pas dans la main et finit à sa place', () => {
+    const size = list => { let l = 0; for (let i = M.tuck + 1; i < list.length; i++) l += Math.hypot(...sub(list[i].p, list[i - 1].p)); return l; };
+    [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1].forEach(k => {
+        const list = C.tuck(whole, k);
+        assert.equal(list.length, whole.path.length);
+        list.forEach(q => q.p.concat(q.n, q.w).forEach(v => assert.ok(Number.isFinite(v))));
+        if (k === 0 || k >= 0.3) assert.ok(Math.abs(size(list) - C.rest(whole)) < 0.4, 'longueur à ' + k + ' : ' + size(list).toFixed(2));
+        list.slice(M.tuck).forEach(q => assert.ok(C.hold(C.toHand(q.p)) > 0, 'dans la peau à ' + k));
+    });
+    C.tuck(whole, 1).forEach((q, i) => assert.ok(Math.hypot(...sub(q.p, whole.path[i].p)) < 0.05));
 });
 test('la peau de la main est entière : aucun doigt n\'est coupé par le bord du maillage', () => {
     const skin = C.handSkin(), used = new Map();
