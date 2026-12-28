@@ -105,7 +105,11 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
     // La nuée est blanche sous ce ciel très bleu.
     const puffFs = B.puffFs.replace('mix(uZen*.6+uHor*.5,uHor*.45+uSunC*.42,l*l)', 'mix(uZen*.22+uHor*.8,uHor*.6+uSunC*.4,l)').replace('l=mix(uHor,uZen,.4)', 'l=mix(uHor,uZen,.1)')
         // Le feu dans la nuée du Sinaï (genre 2,3) : pas dans les autres nuages.
-        .replace('uniform vec3 uPillarC;', 'uniform vec3 uPillarC;uniform float uBlaze;').replace('(.3+4.2*fire),uNight)', '(.3+4.2*fire),uBlaze*step(2.2,vK.x))');
+        .replace('uniform vec3 uPillarC;', 'uniform vec3 uPillarC;uniform float uBlaze;').replace('(.3+4.2*fire),uNight)', '(.3+4.2*fire),uBlaze*step(2.2,vK.x))')
+        // Un grand feu monte plus vite, et ses langues s'étirent et se tassent.
+        .replace('y*2.6-uTime*2.6,vK.y*31.+uTime*.6));q.x+=(n-.5)*.75*y;', 'y*2.6-uTime*4.4,vK.y*31.+uTime*1.1));y=min(1.,y/(.72+.5*noise(vec3(uTime*3.1,vK.y*53.,2.))));q.x+=(n-.5)*1.05*y;')
+        // La flamme d'une bougie (genre 1,3), dans W.glsl.candle.
+        .replace('else if(vK.x<1.5){', 'else if(vK.x>1.2&&vK.x<1.5){${CANDLE}}\n else if(vK.x<1.5){'.replace('${CANDLE}', W.glsl.candle));
     // Le ciel couvert (uStorm) et la grande clarté (uHalo) viennent du « Don de la Torah ».
     const shaders = Object.assign({}, B, { sceneVs, sceneFs, puffFs, skyFs: root.SinaiGameScene.shaders.skyFs });
 
@@ -120,6 +124,7 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
             m.v.push(p[0] + at[0], p[1] + at[1], p[2] + at[2], n[0], n[1], n[2]); for (let j = 6; j < 14; j++) m.v.push(sub.v[k + j]);
         }
         m.n += sub.n; for (let k = 0; k < sub.i.length; k++) m.i.push(sub.i[k] + from);
+        if (sub.flames) m.flames = (m.flames || []).concat(sub.flames.map(f => { const p = turn(f[0] * s, f[1] * s, f[2] * s); return [p[0] + at[0], p[1] + at[1], p[2] + at[2], f[3] * s]; }));
         return m;
     }
     // Une bande autour du centre : f(angle, t) → [rayon, hauteur], de a0 à a1.
@@ -222,8 +227,8 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
     }
     const { crown, shofar } = W;
     const goblet = (m, x, y, z, s, color) => { m.style(color || COL.silver, MAT.gold).lathe(x, z, [[0, y], [1.1 * s, y], [1.1 * s, y + 0.18 * s], [0.28 * s, y + 0.5 * s], [0.22 * s, y + 1.5 * s], [0.4 * s, y + 1.7 * s], [1.05 * s, y + 2.2 * s], [1.2 * s, y + 3.4 * s], [1.1 * s, y + 3.4 * s], [0.95 * s, y + 3.1 * s]], 18); return m.style([0.19, 0.008, 0.02], MAT.fruit).lathe(x, z, [[0, y + 3.12 * s], [1.02 * s, y + 3.12 * s]], 18); };
-    const flame = (m, x, y, z, s) => m.style([9, 5.2, 1.6], MAT.glow).lathe(x, z, [[0, y], [0.3 * s, y + 0.35 * s], [0.26 * s, y + 0.8 * s], [0, y + 1.6 * s]].map(q => q), 8);
-    function candle(m, x, y, z, s, lit) { m.style(COL.linen, MAT.plain).lathe(x, z, [[0.55 * s, y], [0.55 * s, y + 3.6 * s], [0, y + 3.7 * s]], 12); if (lit) flame(m, x, y + 3.8 * s, z, s * 1.5); return m; }
+    // Une bougie. Allumée, elle retient la place de sa flamme (m.flames : [x, y, z, taille]) : la flamme est vivante, puffs() la dessine à chaque image.
+    function candle(m, x, y, z, s, lit) { m.style(COL.linen, MAT.plain).lathe(x, z, [[0.55 * s, y], [0.55 * s, y + 3.6 * s], [0, y + 3.7 * s]], 12).style(COL.dark, MAT.plain).lathe(x, z, [[0.07 * s, y + 3.6 * s], [0.05 * s, y + 4.05 * s], [0, y + 4.06 * s]], 5); if (lit) (m.flames = m.flames || []).push([x, y + 3.75 * s, z, s * 1.5]); return m; }
     const tablets = (m, s) => { m.style(lin('#b9b2a4'), MAT.plaster); [-1, 1].forEach(c => m.box(c * 2.05 * s - 1.95 * s, 0, -0.5 * s, c * 2.05 * s + 1.95 * s, 6.4 * s, 0.5 * s, 0.25 * s)); m.style(lin('#4d463b'), MAT.plain); [-1, 1].forEach(c => { for (let k = 0; k < 5; k++) m.box((c * 2.05 - 1.2) * s, (5.4 - k * 1.12) * s, 0.5 * s, (c * 2.05 + 1.2) * s, (5.62 - k * 1.12) * s, 0.55 * s); }); return m; };
     // Un mur de ville, ses créneaux ; `gap` : [début, fin] d'une brèche, de 0 à 1.
     function cityWall(m, w, h, d, gap, seed) {
@@ -454,10 +459,12 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
         // Un feu : ses flammes, puis sa fumée. `fires` : [[x, y, z, taille], …].
         (s.fires || []).forEach((p, n) => {
             const z = p[3]; if (z < 0.05) return;
-            for (let k = 0; k < 9; k++) out.push([p[0] + cos(k * 2.4) * z * 0.75, p[1] + (0.4 + (k % 3) * 0.55) * z, p[2] + sin(k * 2.4) * z * 0.75, z * (1.35 - (k % 3) * 0.25), 3, 2.4, 1.8, 0.95, 1, k * 0.21 + 0.05 + n * 0.3]);
+            for (let k = 0; k < 9; k++) out.push([p[0] + cos(k * 2.4) * z * 0.75, p[1] + (0.4 + (k % 3) * 0.55 + 0.12 * sin(t * 5.3 + k * 2.1)) * z, p[2] + sin(k * 2.4) * z * 0.75, z * (1.35 - (k % 3) * 0.25), 3, 2.4, 1.8, 0.95, 1, k * 0.21 + 0.05 + n * 0.3]);
             out.push([p[0], p[1] + z, p[2], z * 3.4, 1.4, 0.7, 0.2, 0.45 + 0.05 * sin(t * 7), 3, 0]);
             if (z > 1.5) for (let k = 0; k < 14; k++) { const a = (t * 0.08 + k / 14) % 1; out.push([p[0] + a * 5, p[1] + (1.5 + a * 9) * z, p[2] + sin(a * 6 + k), z * (0.5 + a * 1.4), 0.55, 0.52, 0.5, 0.2 * (1 - a) * min(1, a * 8), 0, k * 0.19]); }
         });
+        // Les bougies et les lampes : [[x, y, z, taille, éclat], …], y au pied de la flamme. La lueur vacille avec elle.
+        (s.candles || []).forEach(p => { const z = p[3], seed = W.seedOf(p); if (z < 0.03) return; out.push([p[0], p[1] + z, p[2], z, 1, 1, 1, 1, 1.3, seed], [p[0], p[1] + z * 0.8, p[2], z * 2.6 * (p[4] || 1), 1.4, 0.72, 0.24, 0.34 * W.flicker(t, seed), 3, 0]); });
         // Les nuages de 'Hechvan : [[x, y, z, taille], …].
         (s.clouds || []).forEach((p, n) => { for (let k = 0; k < 11; k++) { const a = k * 2.399, r = Math.sqrt(k / 11) * p[3]; out.push([p[0] + cos(a) * r * 1.3, p[1] + sin(k * 2) * p[3] * 0.12, p[2] + sin(a) * r * 0.8, p[3] * (0.75 - 0.3 * k / 11), 0.86, 0.9, 0.97, 0.8, 2, k * 0.13 + n * 0.3]); } });
         // Les éclats de la pluie autour du personnage ; la nuée, le feu et les éclairs du Sinaï.
@@ -469,5 +476,5 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
         return out;
     }
 
-    root.YearWheelScene = { KIT: { put, plate, stand, scroll, shofar, goblet, candle, flame, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, TOWER: { base: towerBase, signs: towerSigns, omer, top: towerTop }, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
+    root.YearWheelScene = { KIT: { put, plate, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, TOWER: { base: towerBase, signs: towerSigns, omer, top: towerTop }, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
 }(self));

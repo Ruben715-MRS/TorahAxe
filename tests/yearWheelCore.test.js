@@ -233,3 +233,17 @@ test('la couronne et le chofar : des formes entières, posées sur leur socle, a
     const W = globalThis.YearWheelWonders, M = globalThis.Gl3d.Mesh;
     [['crown', 26000, -0.4], ['shofar', 12000, -1.6]].forEach(q => { const m = new M(); W[q[0]](m, 1); assert.ok(m.i.length / 3 < q[1], q[0] + ' : ' + m.i.length / 3); let low = 9; m.v.forEach((v, k) => { assert.ok(Number.isFinite(v)); if (k % 14 === 1) low = Math.min(low, v); }); assert.ok(low > q[2] && low < 0.3, q[0] + ' : ' + low); });
 });
+
+// --- Les flammes ---
+test('les bougies allumées gardent la place de leur flamme, une fois posées dans le décor', () => {
+    const of = m => m.flames || [], kislev = of(S.month(8)), tevet = of(S.near('Tevet'));
+    assert.strictEqual(kislev.length, 1, 'au départ, le chamach seul'); assert.ok(Math.abs(kislev[0][0]) < 0.01 && Math.abs(kislev[0][2] + 368) < 0.01 && kislev[0][1] > 41 && kislev[0][1] < 43, kislev[0].join());
+    assert.strictEqual(tevet.length, 9, 'la petite hanoukia de Tévet'); tevet.forEach(f => assert.ok(Math.hypot(f[0] + 32, f[2] + 206) < 7, f.join()));
+    assert.strictEqual(of(S.TOWER.top()).length, 2, 'la table de Chabbat'); S.TOWER.top().flames.forEach(f => assert.ok(f[1] > 150 && f[1] < 156, f.join()));
+});
+test('une flamme : un feu dessiné et sa lueur, qui vacille ; rien pour une bougie éteinte', () => {
+    const at = t => S.puffs(t, { candles: [[1, 2, 3, 1.5], [9, 2, 3, 0]] }).slice(S.puffs(t, {}).length), a = at(1), b = at(1.1);
+    assert.strictEqual(a.length, 2); assert.strictEqual(a[0][8], 1.3); a.forEach(p => { assert.strictEqual(p.length, 10); p.forEach(v => assert.ok(Number.isFinite(v))); }); assert.notStrictEqual(a[1][7], b[1][7]);
+    for (let t = 0; t < 30; t += 0.05) { const f = globalThis.YearWheelWonders.flicker(t, 0.4); assert.ok(f > 0.7 && f < 1.3); }
+    assert.match(S.shaders.puffFs, /vK\.x>1\.2&&vK\.x<1\.5/); assert.match(S.shaders.puffFs, /uTime\*4\.4/);
+});

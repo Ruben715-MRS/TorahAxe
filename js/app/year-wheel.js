@@ -249,7 +249,8 @@ const YearWheel = (function () {
         if (solid && !baked[solid]) { baked[solid] = true; world.bake(m, turn || 0); }
         const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let k = 0; k < m.v.length; k += 14) for (let q = 0; q < 3; q++) { const v = m.v[k + q]; if (v < lo[q]) lo[q] = v; if (v > hi[q]) hi[q] = v; }
         const c = V.mix(lo, hi, 0.5), s = Math.sin(turn || 0), k = Math.cos(turn || 0);
-        return { mesh: engine.upload(m), place: [0, 0, 0, turn || 0], center: [c[0] * k - c[2] * s, c[1], c[0] * s + c[2] * k], r: V.len(V.sub(hi, lo)) / 2, faces: m.i.length / 3 };
+        const flames = (m.flames || []).map(f => [f[0] * k - f[2] * s, f[1], f[0] * s + f[2] * k, f[3]]);
+        return { flames, mesh: engine.upload(m), place: [0, 0, 0, turn || 0], center: [c[0] * k - c[2] * s, c[1], c[0] * s + c[2] * k], r: V.len(V.sub(hi, lo)) / 2, faces: m.i.length / 3 };
     }
     const drawn = { parts: 0, faces: 0 };
     function draw(ms) {
@@ -276,6 +277,8 @@ const YearWheel = (function () {
             C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0 || over) return; const w = C.toWorld(0, h.u, h.v); add(forms.hamets.mesh, [w[0], C.ground(w[0], w[1]) + 0.5, w[1]], 2, [w[0], C.ground(w[0], w[1]) + 0.05, w[1], h.id * 2], [0, 0, 1.15, 0], forms.hamets.faces); });
         }
         folk().forEach(q => living(q[0], q[1], C.ground(q[1], q[2]), q[2], q[3], q[4], q[5], q[6]));
+        // La 'hanoukia : une lumière de plus par fiole trouvée, de droite à gauche.
+        const lamps = quests.Kislev.done ? 8 : quests.Kislev.got.length; wicks.forEach((w, k) => { wicks[k] += ((k >= 8 - lamps ? 1 : 0) - w) * near(3.5, dt); });
         const fx = effects(add, over), far = Math.hypot(c.eye[0] - peak[0], c.eye[2] - peak[1]), shake = calm() ? 0 : quake();
         if (detail.mount) add(detail.mount.mesh, detail.mount.center, detail.mount.r, [shake * 0.16 * Math.sin(clock * 37), shake * 0.12 * Math.sin(clock * 43 + 1), shake * 0.12 * Math.sin(clock * 31 + 2), detail.mount.place[3]], undefined, detail.mount.faces);
         const sinai = seen([peak[0], 60, peak[1]], 75) ? Object.assign({ much: smooth(420, 170, far), bolt: bolt && { age: clock - bolt.at, seed: bolt.seed } }, st) : null;
@@ -287,15 +290,19 @@ const YearWheel = (function () {
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
         const F = C.NISAN.fire, fp = fx.light || C.toWorld(0, F.u, F.v), heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
             uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: [fp[0], 6, fp[1]], uFireC: V.mul([5, 2.2, 0.7], flick * (0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
                 uStorm: gloom, uBurn: st.burn * flick, uBlaze: Math.min(1, st.burn) * mix(0.35, 0.62, ember), uHalo: V.norm(V.sub([peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(st.halo * (over ? 0.25 : inMonth(SIVAN))), uHaloC: given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
             post: { cut: 1.2, uniforms: { uExposure: L.exp * (over ? 1.25 : 1) * (1 - dark), uBloom: 0.12, uFlash: 0.1 * flash * flash * gloom } }
         });
     }
+    // Les huit bougies de la 'hanoukia, de gauche à droite : leur place, et si elles brûlent (0 à 1).
+    const HOLDERS = [-32, -24, -16, -8, 8, 16, 24, 32], wicks = HOLDERS.map(() => 0);
     // Ce qui bouge dans les quêtes : les objets à trouver, les flammes, le grand feu, la pluie, la fête. `light` : la lumière qui éclaire les alentours.
     function effects(add, over) {
-        const out = { marks: [], fires: [], clouds: [], rains: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
+        const out = { marks: [], candles: [], fires: [], clouds: [], rains: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
+        // Les bougies posées dans le décor : le chamach, la table de Chabbat, la recherche du 'hamets…
+        fixed.concat(Object.values(detail)).forEach(p => (p.flames || []).forEach(f => out.candles.push(f)));
         C.MONTHS.forEach((m, i) => { if (over && finished(i)) { const p = C.toWorld(i, 443, 0); for (let k = 0; k < 4; k++) out.marks.push([p[0], 12 + k * 9, p[1], 9 - k]); } });
         Object.keys(Q.QUESTS).forEach(id => {
             const q = Q.QUESTS[id], s = quests[id], i = rank(id), a = Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z))), since = s.done ? clock - doneAt[id] : -1; if (a > 0.9 && !over) return;
@@ -304,15 +311,15 @@ const YearWheel = (function () {
                 const w = C.toWorld(i, t.u, t.v), y = C.ground(w[0], w[1]), got = s.got.indexOf(t.id) >= 0, d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d > 170) return;
                 if (q.kind === 'gather') { if (!got) { put(q.form === 'fruit' || !q.form ? t.id : q.form, w, y + 0.15 + 0.12 * Math.sin(clock * 2 + t.u), clock * 0.7 + t.u, 1.15); if (d < 26) out.marks.push([w[0], y + 0.6, w[1], 0.8]); } }
                 else if (q.form === 'sprout') { if (got) put('sprout', w, y, t.v, since >= 0 ? 1.6 : 1); else if (d < 60) out.marks.push([w[0], y + 0.3, w[1], 0.8]); }
-                else if (got) { const h = y + S.FLAME_AT[id]; put('flame', w, h, 0, 1 + 0.08 * Math.sin(clock * 9 + t.v)); out.marks.push([w[0], h + 0.4, w[1], 0.8]); }
+                else if (got) { out.candles.push([w[0], y + S.FLAME_AT[id], w[1], 1.6]); }
                 else if (d < 30) out.marks.push([w[0], y + S.FLAME_AT[id], w[1], 0.55]);
             });
+            // Kislev : une bougie par fiole. Elle prend d'un coup, un peu trop haut, puis se calme ; au geste final, une vague de lumière part de la nouvelle, à gauche, et va vers la droite.
+            if (id === 'Kislev') wicks.forEach((on, k) => { if (on < 0.03) return; const w = C.toWorld(i, 368, HOLDERS[k]), wave = since < 0 ? 0 : Math.exp(-Math.pow((since - 0.4 - k * 0.45) / 0.4, 2)), full = since < 0 ? 1 : 1 + 0.35 * smooth(0, 4, since); out.candles.push([w[0], 36, w[1], 2.6 * on * (1 + 0.45 * Math.sin(on * Math.PI) + 0.4 * wave), full + wave]); });
             if (since < 0) return;
             const e = C.toWorld(i, q.end[0], q.end[1]), grow = smooth(0, 3, since);
             if (id === 'Iyar') { out.fires.push([e[0], 5, e[1], 3.4 * grow]); out.light = [e[0], 9, e[1]]; }
             if (id === 'Tamuz' || id === 'Av' || id === 'Tevet') { out.fires.push([e[0], 6.4, e[1], 0.8 * grow]); if (!over) out.light = [e[0], 9, e[1]]; }
-            // Kislev : la nouvelle lumière d'abord, à gauche, puis vers la droite.
-            if (id === 'Kislev') [-32, -24, -16, -8, 8, 16, 24, 32].forEach((v, k) => { const on = smooth(k * 0.8, k * 0.8 + 0.4, since); if (on <= 0.05) return; const w = C.toWorld(i, 368, v); put('flame', w, 36.1, 0, 1.75 * on * (1 + 0.06 * Math.sin(clock * 9 + k * 2))); out.marks.push([w[0], 37.6, w[1], 3 * on]); });
             if (id === 'Heshvan' && here === i && !over) { out.rain = { x: me.x, z: me.z, much: grow }; out.rains.push([me.x, me.y - 3, me.z, 30, 24, grow], [me.x, me.y - 3, me.z, 42, 60, grow]); for (let k = 0; k < 7; k++) out.clouds.push([me.x + Math.sin(k * 0.9) * 62, 40 + (k % 3) * 4, me.z + Math.cos(k * 0.9) * 62, 21 * grow]); }
             if (id === 'Adar') { const z = Q.endOf(id, world.leap); if (since < 25 || !over) out.party = { x: z.x, z: z.z, much: since < 25 ? 1 : 0.35 }; }
         });

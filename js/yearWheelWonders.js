@@ -183,5 +183,22 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
         return out;
     }
 
-    root.YearWheelWonders = { MAT, glsl: { rainVs, top, matter }, crown, shofar, cradle, hornAt, mount, sinai, drops, splashes };
+    // --- La flamme d'une bougie ---------------------------------------------------------------------------------------------------------------------------------
+    // Une goutte de feu dessinée au pixel : l'air chaud la fait onduler de bas en haut, un souffle la penche ou la tasse de temps en temps, et chaque bougie a son propre rythme (vK.y).
+    const candle = `
+  float t=uTime,sd=vK.y*57.,y=vQ.y*.5+.5;
+  float puff=smoothstep(.58,.82,noise(vec3(t*.55,sd,1.)));
+  float lean=(noise(vec3(t*.9,sd,5.))-.5)*(.34+.75*puff);
+  float wave=(noise(vec3(sd,y*2.4-t*3.4,t*.6))-.5)*(.3+.3*puff)+(noise(vec3(sd+7.,y*5.-t*7.,t))-.5)*.1;
+  float high=.8+.2*(noise(vec3(t*2.6,sd,9.))-.5)+.12*(noise(vec3(t*8.,sd,3.))-.5)-.16*puff;
+  float k=y/high;if(k>1.)discard;
+  float x=vQ.x-(lean*y*y+wave*smoothstep(.1,.9,y)),w=(.62+.1*puff)*sqrt(k)*pow(1.-k,1.15)+.004,d=abs(x)/w;
+  float body=smoothstep(1.,.62,d)*smoothstep(0.,.05,k),core=smoothstep(.95,.15,d)*smoothstep(.1,.38,k)*smoothstep(1.02,.72,k);
+  vec3 c=mix(vec3(2.7,.72,.08),vec3(5.2,3.7,1.55),core);
+  c=mix(c,vec3(2.1,.62,.09),smoothstep(.3,.02,k)*.55);c+=vec3(.05,.22,1.3)*smoothstep(.24,.03,k)*smoothstep(.15,.8,d);
+  float a=body*mix(.5,.94,smoothstep(.04,.3,k))*vC.a;o=vec4(c*vC.rgb*a,a);`;
+    // La même vie pour la lueur autour de la flamme : autour de 1, irrégulière.
+    const seedOf = p => near01(p[0] * 1.7 + p[2] * 0.93), flicker = (t, seed) => 1 + 0.09 * sin(t * 7.3 + seed * 40) + 0.07 * sin(t * 12.7 + seed * 90) + 0.06 * sin(t * 2.1 + seed * 17) * sin(t * 19 + seed * 60);
+
+    root.YearWheelWonders = { MAT, glsl: { rainVs, top, matter, candle }, seedOf, flicker, crown, shofar, cradle, hornAt, mount, sinai, drops, splashes };
 }(self));

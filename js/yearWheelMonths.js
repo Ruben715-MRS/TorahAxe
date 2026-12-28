@@ -8,7 +8,7 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, C = root.YearWheelCore, Q = root.YearWheelQuests, S = root.YearWheelScene, A = root.AliyaGameScene, K = S.KIT, lin = A.lin;
-    const { put, plate, scroll, goblet, candle, flame, tablets, crown, sheaf, matsa, soft, COL, MAT } = K, { sin, cos, PI, abs, min, max, hypot } = Math, TAU = PI * 2, noise = C.noise, smooth = C.smooth;
+    const { put, plate, scroll, goblet, candle, tablets, crown, sheaf, matsa, soft, COL, MAT } = K, { sin, cos, PI, abs, min, max, hypot } = Math, TAU = PI * 2, noise = C.noise, smooth = C.smooth;
     const mix = (a, b, k) => a + (b - a) * k, COLS = { bark: A.COL.bark, wool: lin('#c9b79c'), blue: lin('#2f5f9e'), grass: lin('#7f9a45'), earth: lin('#6b4a2e'), night: [0.02, 0.013, 0.01] };
     const rank = id => C.MONTHS.findIndex(m => m.id === id), random = seed => { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 
@@ -132,7 +132,7 @@
         },
         Tevet(m, on) {
             Q.QUESTS.Tevet.items.forEach((q, k) => on(s => stele(s, ['ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת'][k]), q.u, q.v)); on(greatLamp, 240, 0);
-            on(s => { s.style(COL.brass, MAT.gold).box(-6.4, 0, -1.4, 6.4, 0.8, 1.4, 0.15).lathe(0, 0, [[0.4, 0.8], [0.35, 5.4], [0.6, 5.6], [0, 5.7]], 12); [1, 2, 3, 4].forEach(k => { const r = k * 1.35, p = []; for (let q = 0; q <= 14; q++) { const a = PI * q / 14; p.push([-cos(a) * r, 5 - sin(a) * r * 0.62, 0]); } s.tube(p, 0.2, 7); [-1, 1].forEach(c => candle(s, c * r, 5, 0, 0.42, true)); }); candle(s, 0, 5.6, 0, 0.46, true); }, 206, -32);
+            on(s => { s.style(COL.brass, MAT.gold).box(-6.4, 0, -1.4, 6.4, 0.8, 1.4, 0.15).lathe(0, 0, [[0.4, 0.8], [0.35, 5.4], [0.6, 5.6], [0, 5.7]], 12); [1, 2, 3, 4].forEach(k => { const r = k * 1.35, p = []; for (let q = 0; q <= 14; q++) { const a = PI * q / 14; p.push([-cos(a) * r, 5 - sin(a) * r * 0.62, 0]); } s.style(COL.brass, MAT.gold).tube(p, 0.2, 7); [-1, 1].forEach(c => candle(s, c * r, 5, 0, 0.42, true)); }); candle(s, 0, 5.6, 0, 0.46, true); }, 206, -32);
             // Le palais où l'on conduit Esther : quatre colonnes, un voile, un trône.
             on(s => { s.style(COL.linen, MAT.paving).box(-9, -1, -6, 9, 0.7, 6, 0.1); [-7.6, -3, 3, 7.6].forEach(x => { s.style(COL.linen, MAT.plaster).lathe(x, 4.6, [[1, 0.7], [0.75, 1.3], [0.7, 9], [1.1, 9.8]], 14); }); s.style(COL.brass, MAT.gold).box(-9, 9.8, -6, 9, 11, 6, 0.2); s.style(lin('#7b2f6b'), MAT.cloth).sheet((u, v) => [mix(-8.6, 8.6, u), 9.8 - v * 9, -5.4 + 0.4 * sin(u * 40)], 60, 3); s.style(COL.brass, MAT.gold).box(-1.6, 0.7, -3.6, 1.6, 2.5, -0.8, 0.15).box(-1.6, 0.7, -4.2, 1.6, 6.4, -3.6, 0.15); s.style(COL.red, MAT.cloth).box(-1.3, 2.5, -3.6, 1.3, 2.8, -1, 0.1); put(s, q => plate(q, 'אסתר', 6), [0, 10.4, 6.1]); }, 210, 34);
             // Le camp : des feux éteints, des boucliers et des lances.
@@ -169,7 +169,7 @@
 
     // On arrive par le chemin rond : ce qui est entre lui et la place se tourne vers lui.
     const R0 = C.R.path;
-    function near(id) { const m = new M(), i = rank(id); NEAR[id](m, (draw, u, v, yaw) => { const from = m.i.length, sub = new M(); draw(sub); put(m, s => { s.v = sub.v; s.i = sub.i; s.n = sub.n; }, [v, C.monthGround(i, u, v) - 0.05, -u], { yaw: (yaw || 0) + (u < R0 ? PI : 0) }); (sub.soft || []).forEach(q => { (m.soft = m.soft || []).push([from + q[0], from + q[1]]); }); }); return m; }
+    function near(id) { const m = new M(), i = rank(id); NEAR[id](m, (draw, u, v, yaw) => { const from = m.i.length, sub = new M(); draw(sub); put(m, s => { s.v = sub.v; s.i = sub.i; s.n = sub.n; s.flames = sub.flames; }, [v, C.monthGround(i, u, v) - 0.05, -u], { yaw: (yaw || 0) + (u < R0 ? PI : 0) }); (sub.soft || []).forEach(q => { (m.soft = m.soft || []).push([from + q[0], from + q[1]]); }); }); return m; }
 
     // --- Ce que l'on ramasse, ce qui s'allume ---------------------------------------------------------------------------------------------------------------------------------
     const heap = (fruit, n, s) => () => { const m = wicker(new M(), 1.05, 0.85); for (let k = 0; k < n; k++) { const a = k * 2.399, r = 0.62 * Math.sqrt(k / n); FRUITS[fruit](m, cos(a) * r, 0.95 + (1 - r) * 0.35, sin(a) * r, s); } return m; };
@@ -182,7 +182,6 @@
         loulav: () => { const m = new M().style(lin('#8fa24a'), MAT.straw); for (let k = 0; k < 7; k++) { const a = k * 0.9; m.tube([[cos(a) * 0.12, 0, sin(a) * 0.12], [cos(a) * 0.13, 2.2, sin(a) * 0.13], [cos(a) * 0.04, 3.9 - (k % 3) * 0.2, sin(a) * 0.04]], t => 0.12 - 0.09 * t, 5); } return m; },
         hadass: twig(lin('#3f7034'), 0.24, 0.42, 26, 2.4), arava: twig(lin('#86a65a'), 0.16, 0.85, 16, 2.5),
         wheat: spikes(lin('#d59f3e')), barley: spikes(lin('#d8bd72'), true), grape: () => { const m = wicker(new M(), 1.05, 0.85); [0, 1, 2].forEach(k => FRUITS.grape(m, cos(k * 2.1) * 0.4, 1.7, sin(k * 2.1) * 0.4, 1)); return m; }, fig: heap('fig', 9, 1.15), pomegranate: heap('pomegranate', 6, 1), olive: heap('olive', 26, 1), date: heap('date', 26, 1),
-        flame: () => flame(new M(), 0, 0, 0, 1.5),
         sprout: () => { const m = new M().style(COLS.earth, MAT.plaster).ball(0, 0, 0, 1.3, 10, 0.3); m.style(lin('#6fa53a'), MAT.straw); for (let k = 0; k < 9; k++) { const a = k * 2.399, r = 0.25 + (k % 3) * 0.3; m.sheet((u, v) => { const w = (v - 0.5) * 0.36 * sin(PI * min(1, u + 0.12)), q = r + u * 0.7; return [cos(a) * q - sin(a) * w, 0.25 + sin(u * 2.2) * 1.5, sin(a) * q + cos(a) * w]; }, 5, 1); } return m; }
     };
 
