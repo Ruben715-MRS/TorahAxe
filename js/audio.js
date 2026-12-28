@@ -360,7 +360,7 @@ function playElulBar(ctx, out, n, t) {
 }
 
 // --- LES AIRS DES FÊTES (« La roue de l'année ») ---
-// Six airs traditionnels, chacun relevé sur des partitions ; l'accompagnement est à nous. Même écriture que plus haut ; `top` : la hauteur du zéro, en hertz ; `lead` : la levée, jouée une seule fois.
+// Sept airs traditionnels, chacun relevé sur des partitions ; l'accompagnement est à nous. Même écriture que plus haut ; `top` : la hauteur du zéro, en hertz ; `lead` : la levée, jouée une seule fois.
 // — « Vessama'hta be'haguékha » (Souccot), l'air populaire : deux partitions identiques, marquées « populaire » (MuseScore 15425380 et 21198496), et une troisième, 'Habad, pour les huit premières mesures (19937986).
 // — « Avinou Malkénou » (les dix jours), l'air populaire : MuseScore 20318863, marquée « trad », et israelinote.com, marquée « populaire », dont on garde la montée de la cinquième mesure.
 // — « Maoz Tsour » (Kislev), l'air ashkénaze courant : la partition de Wikipédia et les relevés de J. Chambers et de T. Traub.
@@ -368,6 +368,7 @@ function playElulBar(ctx, out, n, t) {
 // — « Bar Yo'haï » (Lag BaOmer), l'air populaire : MuseScore 9041486 et 25202947, identiques ; et la variante d'israelinote.com pour le troisième tour.
 // — « Torat Hachem Témima » (Sim'hat Torah), l'air populaire : relevé à l'oreille sur l'enregistrement libre d'aish.com (« Simchat Torah Songs », n° 21), dont le début est celui des partitions de tavisraeli.co.il (« populaire ») et de jewisheetmusic.com.
 //   Les ornements du chanteur, dans la seconde partie, sont simplifiés.
+// — « Hatikva » (le drapeau d'Israël, en Iyar), l'air de Samuel Cohen (1888), dans le domaine public : la partition en ré mineur donnée par Wikipédia (article « Hatikvah »), reprise comprise.
 const FEAST_SONGS = (function () {
     const m = (tune, a, b) => [tune, a, b || a];
     const soucca = (function () {
@@ -410,6 +411,13 @@ const FEAST_SONGS = (function () {
             edout, m([[5, 8]], Gm), m([[5, 4], [3, 1], [5, 1], [7, 1], [5, 1]], Gm, C), m([[3, 8]], F), ...low, ...peti(7, Dm, C, F),
             edout, m([[5, 4], [12, 4]], Gm, B), m([[12, 2], [12, 1], [10, 1], [12, 2], [14, 1], [12, 1]], B, C), m([[7, 8]], F), ...low, ...peti(0, Dm, A, Dm)];
     })();
+    const hatikva = (function () {
+        const Dm = [0, 1], Gm = [5, 1], A = [-5], F = [3], C = [-2], run = [[0, 1], [2, 1], [3, 1], [5, 1], [7, 2], [7, 2]], end = [[2, 1], [0, 1], [2, 1], [3, 1]];
+        const kol = last => [m(run, Dm), m([[8, 1], [7, 1], [8, 1], [12, 1], [7, 4]], Gm, Dm), m([[5, 2], [5, 1], [5, 1], [3, 2], [3, 2]], Gm, Dm), m([...end, ...last], A, Dm)];
+        const od = [m([[0, 2], [12, 2], [12, 2], [12, 2]], Dm), m([[10, 1], [12, 1], [10, 1], [8, 1], [7, 4]], Gm, Dm)];
+        const lihyot = [m([[10, 2], [10, 1], [10, 1], [3, 2], [3, 2]], F), m([[5, 1], [7, 1], [8, 1], [10, 1], [7, 2], [5, 1], [3, 1]], C, F), m([[5, 2], [5, 2], [3, 2], [3, 1], [3, 1]], Gm, Dm), m([...end, [0, 4]], A, Dm)];
+        return [...kol([[0, 3], [-5, 1]]), ...kol([[0, 4]]), ...od, ...od, ...lihyot, ...lihyot];
+    })();
     // `voice` : clarinette, chœur ou carillon ; `skin` : les coups de tambour, [croche, force], grave d'abord, puis le bord de la peau ; `clap` : l'accord sur les contretemps, avec le tambourin.
     return {
         soucca: { song: soucca, top: 329.63, beat: 60 / 138, voice: 'reed', clap: true, skin: [[[0, 0.16], [4, 0.12]], []] },
@@ -417,6 +425,7 @@ const FEAST_SONGS = (function () {
         kislev: { song: kislev, top: 349.23, beat: 60 / 108, voice: 'bells', skin: [[], []] },
         nissan: { song: nissan, top: 329.63, beat: 60 / 116, voice: 'choir', lead: [[null, 7], [-5, 1]], skin: [[[0, 0.15], [4, 0.1]], []] },
         simha: { song: simha, top: 293.66, beat: 60 / 140, voice: 'reed', clap: true, skin: [[[0, 0.18], [4, 0.14]], []] },
+        hatikva: { song: hatikva, top: 293.66, beat: 60 / 80, voice: 'choir', loud: 0.55, skin: [[[0, 0.1]], []] },
         iyar: { song: iyar, top: 440, beat: 60 / 104, voice: 'reed', skin: [[[0, 0.26], [4, 0.22]], [[1, 0.1], [3, 0.12], [6, 0.12], [7, 0.06]]] }
     };
 })();
@@ -463,6 +472,7 @@ function playDaysBand(level) { playWheelBand('days', level); }
 function playKislevBand(level) { playWheelBand('kislev', level); }
 function playNissanBand(level) { playWheelBand('nissan', level); }
 function playSimhaBand(level) { playWheelBand('simha', level); }
+function playHatikvaBand(level) { playWheelBand('hatikva', level); }
 function playIyarBand(level) { playWheelBand('iyar', level); }
 // Un canon à confettis : un « pop » rond, puis un petit souffle de papier.
 function playConfettiSound(volume) {

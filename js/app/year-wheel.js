@@ -258,13 +258,13 @@ const YearWheel = (function () {
         C.DAYS.forEach((d, k) => { const w = C.toWorld(TISHRI, d.u, d.v), on = lit[k + 1]; if (on) [-1, 1].forEach(c => { const p = C.toWorld(TISHRI, d.u - c * C.DAY.lamp * Math.sin(d.yaw), d.v + c * C.DAY.lamp * Math.cos(d.yaw)); out.candles.push([p[0], 2.4, p[1], 1.5 * smooth(0, 0.5, clock - on)]); }); else if (Math.hypot(w[0] - me.x, w[1] - me.z) < 30) out.marks.push([w[0], 0.9, w[1], 0.6]); });
     }
 
-    // Les airs des fêtes : Souccot dans la soucca, « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, Sim'hat Torah auprès du Séfer.
+    // Les airs des fêtes : Souccot dans la soucca, « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, l'Hatikva auprès du drapeau d'Israël, Sim'hat Torah auprès du Séfer.
     let dayStep = -9;
     function airs() {
-        const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), low = passing ? 0.3 : 1;
+        const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, 326, 26), low = passing ? 0.3 : 1;
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
         const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] + 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
-        const all = { playSouccaBand: inHut, playSimhaBand: on && !inHut ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0 };
+        const all = { playSouccaBand: inHut, playSimhaBand: on && !inHut ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
 
@@ -422,7 +422,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar'].forEach(q => sound('play' + q + 'Band', 0)); }
+    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar', 'Hatikva'].forEach(q => sound('play' + q + 'Band', 0)); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
