@@ -177,19 +177,17 @@ function hanoukaRender() {
     const body = document.getElementById('hanouka-body');
     body.textContent = '';
     const { night, friday } = hanoukaState;
-    if (!night) {
-        body.appendChild(hanoukaEl('p', 'han-note', t('hanouka.none')));
-        return;
-    }
-    body.appendChild(hanoukaEl('div', 'han-night', t('hanouka.night', { n: night })));
+    // Hors saison (`night` nul) : ce qu'est la fête, le chandelier du huitième soir, et tous les textes.
+    if (!night) feastAhead(body, { feast: 'hanouka', period: 'hanouka', screen: 'screen-hanouka' });
+    else body.appendChild(hanoukaEl('div', 'han-night', t('hanouka.night', { n: night })));
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
-    body.appendChild(hanoukaMenorah(night, false, rite));
-    body.appendChild(hanoukaEl('p', 'han-count', t(night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: night })));
-    const info = hanoukaTimeInfo(friday);
+    body.appendChild(hanoukaMenorah(night || 8, false, rite));
+    if (night) body.appendChild(hanoukaEl('p', 'han-count', t(night === 1 ? 'hanouka.count_1' : 'hanouka.count_n', { n: night })));
+    const info = night ? hanoukaTimeInfo(friday) : null;
     if (info) body.appendChild(hanoukaEl('p', info.kind === 'friday' ? 'han-deadline' : 'han-time', t('hanouka.time_' + info.kind, { time: info.time })));
     body.appendChild(hanoukaEl('p', 'han-note', t(rite === 'sefarade' ? 'hanouka.how_sefarade' : 'hanouka.how_ashkenaze')));
     if (friday) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.friday')));
-    else if (Clock.date().getDay() === 6) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.motsei')));
+    else if (night && Clock.date().getDay() === 6) body.appendChild(hanoukaEl('p', 'han-note han-warn', t('hanouka.motsei')));
 
     body.appendChild(hanoukaToggles());
     const text = hanoukaEl('div', 'han-text');
@@ -204,7 +202,7 @@ function hanoukaRender() {
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.blessings')));
         hanoukaVerse(text, he(all, 3), fr(allFr, 3));                 // « … lehadlik ner Hanouka »
         hanoukaVerse(text, he(all, 4), fr(allFr, 4));                 // « … chéassa nissim »
-        if (night === 1) {
+        if (night < 2) {   // le premier soir ; et hors saison, où l'on montre tout
             text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.first_night')));
             hanoukaVerse(text, he(all, 6), fr(allFr, 6));             // Chéhé'héyanou
         }

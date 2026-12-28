@@ -147,7 +147,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // --- Les noms gravés ----------------------------------------------------------------------------------------------------------------------------------------------
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
-        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות']);
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'חנוכה', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב']);
     const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, page: 980 };
     // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.
     ATLAS.high = ATLAS.rows * ATLAS.h + ATLAS.page; ATLAS.names = ATLAS.rows * ATLAS.h / ATLAS.high;
@@ -412,6 +412,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
 
     // --- Les personnes, la lumière, les bouffées ---------------------------------------------------------------------------------------------------------------------------------------------------------
     const F = root.SeaGameScene.FORMS, PEOPLE = {}; ['boy', 'girl', 'manA', 'womanA', 'kid', 'manB', 'womanB', 'manC'].forEach(id => { PEOPLE[id] = () => dress(F[id](), id === 'boy' || id === 'kid'); });
+    // Tou BéAv : les jeunes filles, toutes en blanc (Michna Taanit 4:8) ; seules la ceinture et la couleur des cheveux changent.
+    [['whiteA', '#4a2b18', '#c9a24a'], ['whiteB', '#241712', '#8fb0c9'], ['whiteC', '#7a4a26', '#b9788a']].forEach(q => { PEOPLE[q[0]] = () => dress(F.girl({ robe: lin('#f4f1e8'), hair: lin(q[1]), belt: lin(q[2]) })); });
     // Les habits qui marchent. Le bas d'une robe suit la jambe qu'il couvre ; un garçon porte une tunique courte sur un pantalon.
     function dress(m, trousers) {
         const v = m.v, SHORT = 1.06;

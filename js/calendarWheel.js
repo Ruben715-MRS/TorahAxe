@@ -40,7 +40,7 @@
                 { id: 'chavouot', name: 'Chavouot', icon: '📖', months: [9], when: '6 Sivan', explain: "La fête des Semaines, cinquante jours après Pessah : le don de la Torah au Sinaï. On mange des produits laitiers et on étudie toute la nuit." },
                 { id: 'jeune17tamouz', name: 'Jeûne du 17 Tamouz', icon: '🧱', months: [10], when: '17 Tamouz', explain: "Ce jour-là, les murailles de Jérusalem sont percées : il ouvre trois semaines de deuil qui mènent à Ticha BéAv." },
                 { id: 'tishabeav', name: "Ticha BéAv", icon: '🏚️', months: [11], when: '9 Av', explain: "Un jeûne en mémoire de la destruction des deux Temples de Jérusalem, en 586 av. J.-C. puis en 70 apr. J.-C." },
-                { id: 'toubeav', name: 'Tou Beav', icon: '💞', months: [11], when: '15 Av', explain: "Six jours après le deuil de Ticha BéAv, une fête de l'amour : dans l'Antiquité, c'est un jour où l'on se mariait." }
+                { id: 'toubeav', name: 'Tou BéAv', icon: '💞', months: [11], when: '15 Av', explain: "Six jours après le deuil de Ticha BéAv, une fête de l'amour : dans l'Antiquité, c'est un jour où l'on se mariait." }
             ]
         }
     ];

@@ -75,7 +75,7 @@ function omerRender() {
     body.textContent = '';
     const { n, mode } = omerState;
     if (!n) {
-        body.appendChild(omerEl('p', 'omer-none', t('omer.none')));
+        feastAhead(body, { period: 'omer', screen: 'screen-omer' });
         return;
     }
     body.appendChild(omerRing(n, false));

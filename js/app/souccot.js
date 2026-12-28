@@ -102,13 +102,18 @@ function souccotRender() {
     body.textContent = '';
     const s = souccotToday();
     souccotBar(s);
-    if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('souccot.none')));
-        body.appendChild(souccotBuildLink());
-        return;
-    }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     const note = (key, params, cls) => body.appendChild(linkedEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params), 'screen-souccot'));
+    if (!s) {
+        // Hors saison : le sens de la fête, puis ce que l'on y fait, dans l'ordre des jours.
+        feastAhead(body, { feast: 'souccot', to: 'chemini', period: 'souccot', intro: t('souccot.intro'), screen: 'screen-souccot' });
+        note('souccot.soucca_meals');
+        body.appendChild(souccotBuildLink());
+        note('souccot.loulav');
+        body.appendChild(souccotGuideLink());
+        ['hr', 'chemini', 'simhat', 'note'].forEach(k => note('souccot.' + k));
+        return;
+    }
     const label = s.phase === 'eve' ? t('souccot.label_eve')
         : s.day > 7 ? souccotCardValue(s) : t('souccot.label_day', { n: s.day, total: 7, name: souccotCardValue(s) });
     body.appendChild(pourimEl('p', 'fast-phase', label));

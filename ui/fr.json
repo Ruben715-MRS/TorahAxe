@@ -1609,7 +1609,7 @@
     "hcal_events_Tamuz": "Jeûne du 17 : brèche dans les murs de Jérusalem. Début des « trois semaines » de deuil jusqu'à Ticha BéAv.",
     "hcal_month_Av": "Av",
     "hcal_sign_Av": "Lion (Aryé)",
-    "hcal_events_Av": "Ticha BéAv le 9, avec les « neuf jours » de deuil qui le précèdent. Tou BeAv le 15.",
+    "hcal_events_Av": "Ticha BéAv le 9, avec les « neuf jours » de deuil qui le précèdent. Tou BéAv le 15.",
     "hcal_month_Elul": "Elloul",
     "hcal_sign_Elul": "Vierge (Betoula)",
     "hcal_events_Elul": "Mois du repentir : on sonne du chofar chaque matin et on dit les sélihot avant Roch Hachana. Nommé en Néhémie 6:15.",
@@ -1713,7 +1713,7 @@
     "hcal_f_tichabav_name": "Ticha BéAv",
     "hcal_f_tichabav_src": "Zacharie 7:3-5 ; Michna Taanit 4:6 ; livre des Lamentations",
     "hcal_f_tichabav_what": "Le 9 Av, destruction des deux Temples (en 586 av. J.-C. et en 70 selon les historiens) et autres malheurs de l'histoire juive. Jeûne de 25 heures avec les mêmes interdits que Yom Kippour. On lit les Lamentations (Eikha) assis par terre. Reporté au dimanche si le 9 tombe un chabbat.",
-    "hcal_f_tubeav_name": "Tou BeAv",
+    "hcal_f_tubeav_name": "Tou BéAv",
     "hcal_f_tubeav_src": "Michna Taanit 4:8",
     "hcal_f_tubeav_what": "Le 15 Av : « Il n'y avait pas de jours de fête pour Israël comme le 15 Av et Yom Kippour » (Michna). Les jeunes filles de Jérusalem sortaient danser dans les vignes. Pas de jeûne ni de supplications ce jour-là ; aujourd'hui, on le fête volontiers comme un jour d'amour.",
     "hcal_f_habad_6tichri_name": "Hiloula de la Rabbanit 'Hana",
@@ -5160,6 +5160,9 @@
     "ready_Av": "Le second Temple a été détruit parce que les gens se haïssaient sans raison (Yoma 9b). Chaque geste gentil répare. Lequel feras-tu aujourd’hui ?",
     "act_Av": "Promettre un geste gentil",
     "done_Av": "Le feu s’éteint, et l’espoir reste. « Celui qui prend le deuil de Jérusalem méritera de voir sa joie » (Taanit 30b). Regarde le Temple !",
+    "at_toubeav": "Tou BéAv",
+    "text_toubeav": "Le 15 Av, six jours après les larmes, c’est la joie ! Les jeunes filles de Jérusalem dansaient dans les vignes, en blanc. Chacune portait une robe prêtée, pour ne pas faire honte à celle qui n’en avait pas (Michna Taanit 4:8).",
+    "to_toubeav": "Voir Tou BéAv",
     "at_temple": "Le Beth Hamikdach en feu",
     "text_temple": "La première fois, l’ennemi y a mis le feu le 9 Av, vers le soir, et il a brûlé tout le lendemain (Taanit 29a). Ce Temple avait tenu 410 ans. Le second a tenu 420 ans (Yoma 9a), et il a été détruit à la même date.",
     "item_Av_1": "1. Les explorateurs",
@@ -6775,7 +6778,6 @@
   },
   "omer": {
     "title": "Compte de l'Omer",
-    "none": "Ce n'est pas la période de l'Omer (du deuxième soir de Pessah à la veille de Chavouot).",
     "mode_evening": "Le soir (avec bénédiction)",
     "mode_morning": "Le matin (sans bénédiction)",
     "note_evening": "On compte debout, à la sortie des étoiles, après avoir dit la bénédiction. Si l'on a oublié, on compte le lendemain sans bénédiction, puis on continue chaque soir avec bénédiction. Si toute une journée est passée sans compter, on continue chaque soir, mais sans bénédiction.",
@@ -6799,7 +6801,6 @@
     "bar_avot": "Pirké Avot"
   },
   "lagbaomer": {
-    "none": "Ce n'est ni Lag BaOmer ni sa veille.",
     "card_eve": "Fête · ce soir",
     "card_day": "Fête · aujourd'hui",
     "card_action": "Rabbi Chimon",
@@ -6819,7 +6820,6 @@
     "rashbi_title": "Bar Yo'haï"
   },
   "chavouot": {
-    "none": "Ce n'est ni Chavouot ni sa veille.",
     "card_eve": "Fête · ce soir",
     "card_day": "Fête · aujourd'hui",
     "card_day_n": "Fête · jour {n}",
@@ -6849,7 +6849,6 @@
     "bar_siddur": "Siddour"
   },
   "rh": {
-    "none": "Ce n'est ni Roch Hachana ni sa veille.",
     "card_eve": "Fête · ce soir",
     "card_day": "Fête · jour {n}",
     "card_action": "La fête",
@@ -6859,6 +6858,7 @@
     "label_day": "Roch Hachana {year} · jour {n} sur 2",
     "intro": "Le Nouvel An, le 1er et le 2 Tichri : le jour du jugement (Yom haDin) et le jour de la sonnerie du Chofar (Yom Terou'a). Il ouvre les dix jours de pénitence, jusqu'à Yom Kippour. Deux jours, en Israël comme en diaspora.",
     "hatara": "Le matin, après la prière, on fait Hatarat nedarim : devant trois personnes (ou plus), on annule les vœux de l'année écoulée.",
+    "hatara_any": "La veille au matin, après la prière, on fait Hatarat nedarim : devant trois personnes (ou plus), on annule les vœux de l'année écoulée.",
     "eruv": "Cette année, le second jour de la fête est un vendredi et le Chabbat le suit : aujourd'hui, avant la fête, on fait l'Érouv tavchilin pour pouvoir cuisiner vendredi en vue du Chabbat.",
     "candles": "Allumage des bougies de la fête : {time}, avec les bénédictions Léhadlik ner chel yom tov (ou « chel yom hazikaron », selon l'usage) et Chéhé'héyanou.",
     "candles_shabbat": "Ce soir, c'est aussi Chabbat : allumage avant {time}, avec la bénédiction Léhadlik ner chel Chabbat vechel yom tov (ou « yom hazikaron », selon l'usage), et Chéhé'héyanou.",
@@ -7069,7 +7069,6 @@
   },
   "souccot": {
    "card_chemini": "Jour de fête",
-    "none": "Ce n'est pas Souccot (du 15 au 21 Tichri, puis Chemini Atséret et Sim'hat Torah).",
     "card_eve": "Souccot · ce soir",
     "card_yt": "Souccot · jour {n}",
     "card_hm": "'Hol haMoed · jour {n}",
@@ -7131,7 +7130,6 @@
     "bar_siddur": "Siddour"
   },
   "bhm": {
-    "none": "Ce n'est pas la période des Trois Semaines (du 17 Tamouz au 9 Av).",
     "card_label": "Jour {n} sur 21",
     "card_value": "Trois Semaines",
     "card_value_nine": "Neuf Jours",
@@ -7162,7 +7160,6 @@
     "bar_siddur": "Siddour"
   },
   "td": {
-    "none": "Ce n'est pas l'un des dix jours de pénitence (entre Roch Hachana et Kippour).",
     "card_label": "Techouva · jour {n}",
     "card_value": "Dix jours",
     "card_action": "Le jour",
@@ -7190,7 +7187,6 @@
   "hanouka": {
     "title": "Hanouka",
     "night": "Soir {n}",
-    "none": "Ce n'est pas la période de Hanouka.",
     "menorah_label": "Le chandelier au soir {n} : bougies allumées de la droite vers la gauche, chamach au centre",
     "time_friday": "Allumez avant {time} (bougies de Chabbat)",
     "time_night": "À partir de {time} (sortie des étoiles)",
@@ -7219,7 +7215,6 @@
     "load_error": "Le texte n'a pas pu être chargé."
   },
   "tbv": {
-    "none": "Ce n'est ni Tou Bichvat ni sa veille.",
     "label_eve": "Tou Bichvat · ce soir",
     "label_day": "Tou Bichvat · aujourd'hui",
     "card_eve": "Fête · ce soir",
@@ -7250,7 +7245,6 @@
     "bar_siddur": "Siddour"
   },
   "pessah": {
-    "none": "Ce n'est pas Pessah, ni les jours qui le préparent.",
     "card_bedika": "'Hamets · ce soir",
     "card_burn": "'Hamets · aujourd'hui",
     "card_erev": "Fête · ce soir",
@@ -7293,6 +7287,7 @@
     "h_bitoul_matin": "Second Kol 'hamira",
     "h_bitoul_matin_how": "Après avoir brûlé (ou fini) le 'hamets, avant l'heure limite : on annule tout le 'hamets, vu ou non.",
     "seder_title": "Le Séder de ce soir",
+    "seder_title_any": "Le Séder",
     "seder_title_2": "Le deuxième Séder, ce soir",
     "seder_intro": "Les quinze étapes, dans l'ordre de la Haggada. Pendant la fête, on n'utilise pas son téléphone : lisez-les avant. Touchez une étape pour en lire le texte dans la Haggada.",
     "s_kadech": "Kadech",
@@ -7334,7 +7329,6 @@
     "bar_siddur": "Siddour"
   },
   "pourim": {
-    "none": "Ce n'est ni Pourim ni sa veille.",
     "name_chouchan": "Chouchan Pourim",
     "meshoulash": "Pourim méchoulach (le 15 Adar tombe un Chabbat) : à Jérusalem, la Méguila et les dons aux pauvres le vendredi, Al hanissim le Chabbat, le festin et les cadeaux le dimanche. Suivez votre rabbin pour le détail.",
     "label_eve": "Pourim · ce soir",
@@ -7361,7 +7355,6 @@
   },
   "fast": {
     "title": "Jeûne",
-    "none": "Pas de jeûne aujourd'hui ni demain.",
     "label_tomorrow": "Jeûne · demain",
     "label_tonight": "Jeûne · ce soir",
     "label_today": "Jeûne · aujourd'hui",

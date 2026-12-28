@@ -69,16 +69,39 @@ function chavouotBar(s) {
     btn('chavouot.bar_siddur', chavouotOpenSiddur);
 }
 
+function chavouotTikounLink() {
+    const tk = pourimEl('button', 'chavouot-link', t('chavouot.open_tikoun'));
+    tk.type = 'button';
+    tk.onclick = chavouotOpenTikoun;
+    return tk;
+}
+function chavouotRite(rite) {
+    const box = pourimEl('div', 'fast-times chavouot-rite');
+    box.appendChild(pourimEl('p', '', t('chavouot.rite_' + rite)));
+    if (rite === 'sefarade') {
+        const link = pourimEl('button', 'chavouot-link', t('chavouot.open_azharot'));
+        link.type = 'button';
+        link.onclick = chavouotOpenAzharot;
+        box.appendChild(link);
+    }
+    return box;
+}
+
 function chavouotRender() {
     const body = document.getElementById('chavouot-body');
     body.textContent = '';
     const s = chavouotToday();
     chavouotBar(s);
+    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('chavouot.none')));
+        feastAhead(body, { feast: 'chavouot', period: 'chavouot', intro: t('chavouot.intro'), screen: 'screen-chavouot' });
+        body.appendChild(pourimEl('p', 'han-note', t('chavouot.day')));
+        body.appendChild(pourimEl('p', 'han-note', t('chavouot.tikoun')));
+        body.appendChild(chavouotTikounLink());
+        body.appendChild(chavouotRite(rite));
+        body.appendChild(pourimEl('p', 'han-note', t('chavouot.note')));
         return;
     }
-    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     body.appendChild(pourimEl('p', 'fast-phase', s.phase === 'eve' ? t('chavouot.label_eve') : t(s.total > 1 ? 'chavouot.label_day_n' : 'chavouot.label_day', { n: s.day, total: s.total })));
     body.appendChild(chavouotRing(s, false));
     body.appendChild(pourimEl('p', 'han-note', t('chavouot.intro')));
@@ -89,10 +112,7 @@ function chavouotRender() {
             ? t('chavouot.candles_after', { time: chavouotTime(s, s.times.havdalah) })
             : t('chavouot.candles', { time: chavouotTime(s, s.times.candles) })));
         body.appendChild(pourimEl('p', 'han-note', t('chavouot.tikoun')));
-        const tk = pourimEl('button', 'chavouot-link', t('chavouot.open_tikoun'));
-        tk.type = 'button';
-        tk.onclick = chavouotOpenTikoun;
-        body.appendChild(tk);
+        body.appendChild(chavouotTikounLink());
     } else {
         body.appendChild(pourimEl('p', 'han-note', t('chavouot.day')));
         if (s.secondNight) body.appendChild(pourimEl('p', 'han-note', s.eruv
@@ -100,14 +120,6 @@ function chavouotRender() {
             : t('chavouot.second_night', { time: chavouotTime(s, s.times.tzeit) })));
         if (s.day === s.total && rite !== 'sefarade') body.appendChild(pourimEl('p', 'han-note', t('chavouot.yizkor')));
     }
-    const box = pourimEl('div', 'fast-times chavouot-rite');
-    box.appendChild(pourimEl('p', '', t('chavouot.rite_' + rite)));
-    if (rite === 'sefarade') {
-        const link = pourimEl('button', 'chavouot-link', t('chavouot.open_azharot'));
-        link.type = 'button';
-        link.onclick = chavouotOpenAzharot;
-        box.appendChild(link);
-    }
-    body.appendChild(box);
+    body.appendChild(chavouotRite(rite));
     body.appendChild(pourimEl('p', 'han-note', t('chavouot.note')));
 }

@@ -199,7 +199,7 @@ const YearWheel = (function () {
     const inMonth = i => smooth(0.33, 0.2, Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z)))) * smooth(165, 205, Math.hypot(me.x, me.z));
     function sinaiState() { const u = given(), on = u < 0; return { burn: on ? 1 : 1.25 - 0.95 * smooth(7, 14, u), cloud: on ? 1 : 1 - 0.45 * smooth(8, 15, u), column: on ? 0 : smooth(0, 2.5, u) * (1 - 0.8 * smooth(9, 16, u)), wave: on ? 0 : u / 7, storm: on ? 1 : 1 - smooth(3, 12, u), shake: on ? 0.55 : 1.4 * (1 - smooth(1.5, 5, u)), halo: on ? 0.4 : 1.15 - 0.75 * smooth(9, 16, u) }; }
     // Le 9 Av : le Beth Hamikdach brûle tant que la quête n'est pas finie. Après le geste final, le feu retombe, puis la fumée se dissipe et les murs redeviennent clairs.
-    const AV = C.MONTHS.findIndex(m => m.id === 'Av'), house = C.toWorld(AV, 392, 0), porch = C.toWorld(AV, 348, 0);
+    const AV = C.MONTHS.findIndex(m => m.id === 'Av'), house = C.toWorld(AV, 392, 0), porch = C.toWorld(AV, 348, 0), vines = C.toWorld(AV, Q.VINES.u, Q.VINES.v);
     function blazeState() { const u = quests.Av.done ? clock - doneAt.Av : -1; return u < 0 ? { burn: 1, smoke: 1, soot: 1 } : { burn: 1 - smooth(0, 5, u), smoke: 1 - smooth(1, 9, u), soot: 1 - smooth(2, 10, u) }; }
     const quake = () => (mode === 'play' && here === SIVAN ? sinaiState().shake * smooth(130, 55, Math.hypot(me.x - peak[0], me.z - peak[1])) : 0);
     function thunderstorm(st) {
@@ -263,7 +263,7 @@ const YearWheel = (function () {
     let seenFolk = [], folkFrame = -1;
     function folk() {
         if (folkFrame === frames) return seenFolk; folkFrame = frames; seenFolk = [];
-        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'line' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4]]); }); });
+        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'line' || f[1] === 'dance' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4]]); }); });
         return seenFolk;
     }
     // Envoie une forme : `turn`, le cap de son mois. On garde la boule qui la contient, pour savoir si elle est dans l'image.
@@ -282,7 +282,7 @@ const YearWheel = (function () {
         if (passing && dark >= 1) { const fn = passing; passing = null; fn(); }
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
-        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 : 0; roar(fire);
+        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire);   // dans les vignes de Tou BéAv, le ciel s'éclaircit
         gloom += (Math.max(stormy, rainy, smoky) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
         const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;

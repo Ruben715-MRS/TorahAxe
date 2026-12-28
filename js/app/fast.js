@@ -189,7 +189,7 @@ function fastRender() {
     fastBar(s);
     if (!s) {
         title.textContent = t('fast.title');
-        body.appendChild(fastEl('p', 'han-note', t('fast.none')));
+        feastAhead(body, { period: 'jeunes', screen: 'screen-fast' });
         return;
     }
     title.textContent = t('tools.hcal_f_' + s.id + '_name');

@@ -73,6 +73,9 @@
     }
     function wicker(m, r, h) { m.style(lin('#c08a4a'), MAT.wicker).sheet((u, v) => { const a = u * TAU, q = v < 0.5 ? v * 2 : 2 - v * 2, rr = mix(r * 0.7, r, q) - (v > 0.5 ? 0.12 : 0); return [cos(a) * rr, q * h, sin(a) * rr]; }, 26, 8, (u, v) => [u * 22, v * 8]); return m; }
 
+    // Une treille : trois poteaux, le cep, les feuilles et cinq grappes.
+    function vine(s) { s.style(COL.wood, MAT.wood); [-4, 0, 4].forEach(d => s.rod([d, -0.4, 0], [d, 5.6, 0], 0.2, 6)); s.rod([-4.8, 5.4, 0], [4.8, 5.4, 0], 0.16, 6); s.style(COLS.bark, MAT.wood).tube([[-3.4, 0, -0.3], [-3.2, 2.4, 0], [-2, 5, 0], [3.8, 5.6, 0]], 0.2, 6); s.style(lin('#5e8f34'), MAT.leaf); for (let k = 0; k < 9; k++) A.blob(s, -4.2 + k * 1.05, 5.7 + sin(k * 2) * 0.25, cos(k * 3) * 0.4, 1, k * 0.71); [-3, -1.6, 0, 1.5, 3].forEach((d, k) => FRUITS.grape(s, d, 4.8, 0.7 * (k % 2 ? 1 : -1), 1.1)); }
+
     // --- Le détail de chaque mois ------------------------------------------------------------------------------------------------------------------------------------------
     const NEAR = {
         Iyar(m, on) {
@@ -97,6 +100,11 @@
             [[206, -30], [210, 34], [262, -54], [258, 56]].forEach((p, k) => on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(k + 3)), p[0], p[1])); wild(m, 3, 170, [lin('#a08f4a'), lin('#8a7a3c')], []);
         },
         Av(m, on) {
+            // Tou BéAv, à l'écart du Temple en feu : une clairière au milieu des vignes, où les jeunes filles dansent (Michna Taanit 4:8). Les rangs laissent passer.
+            const T = Q.VINES; [[17, -12], [17, 0], [17, 12], [23.5, -12], [23.5, 0], [23.5, 12]].forEach((p, k) => on(vine, T.u + p[0], T.v + p[1], PI * (k % 2))); [[-4, 14], [8, 15]].forEach(p => on(vine, T.u + p[0], T.v + p[1], PI / 2)); on(vine, T.u + 6, T.v - 15, PI / 2);
+            // Deux pancartes : l'une pour qui vient de la place, l'autre pour qui vient du chemin.
+            const board = s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5.4, 0.35, 0.05); put(s, q => plate(q, 'ט״ו באב', 6), [0, 4.8, 0.5]); }; on(board, T.u - 11, T.v - 9, PI); on(board, T.u + 30, T.v - 6);
+            [[-9, 8], [11.5, -6], [11.5, 6.5]].forEach(p => on(s => { const b = ITEMS.grape(); put(s, q => { q.v = b.v.slice(); q.i = b.i.slice(); q.n = b.n; }, [0, 0, 0], { size: 1.3 }); }, T.u + p[0], T.v + p[1]));
             Q.QUESTS.Av.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'ט׳ באב', 6), [0, 2, 0.72]); }, 254, -9);
             // Des pierres tombées autour de l'esplanade ; dans la grande entrée, des pierres et des poutres de cèdre brûlées, couchées (dressées, elles se croiseraient) : on n'entre pas dans le feu.
             const rnd = random(5); for (let k = 0; k < 46; k++) { const v = (k % 2 ? 1 : -1) * (32 + rnd() * 24), u = 340 + rnd() * 72, t = 0.7 + rnd() * 1.4; on(s => s.style(COL.pale, MAT.stone).box(-t * 1.3, -0.4, -t, t * 1.3, t * 1.1, t, 0.15), u, v, rnd() * 3); }
@@ -106,7 +114,7 @@
                 for (let k = 0; k < 8; k++) { const w = 0.5 + 0.5 * noise(k, 4); put(s, b => b.style(COL.pale, MAT.scorched).box(-w * 1.3, -w * 0.7, -w, w * 1.3, w * 0.7, w, 0.12), [-5.4 + k * 1.5, 0.25 + 0.2 * noise(k, 8), 1.7 + 1.2 * noise(k, 2)], { yaw: k * 1.3, roll: (noise(k, 6) - 0.5) * 0.9 }); }
                 [[-5.6, 4.4, 1.4, 1.6, 7.1, 0.3], [-1.8, 5.1, 0.8, 5.2, 7.9, -0.4], [-4.9, 0.7, 3.4, 0.6, 1.3, 3.1]].forEach(q => s.style(lin('#2a1a12'), MAT.wood).rod([q[0], q[1], q[2]], [q[3], q[4], q[5]], 0.5, 8));
             }, (p => [p[2], p[1], -p[0]])(C.templeAt(-94, 144, -317.5)));
-            [[206, -32], [208, 34], [262, 52], [260, -54]].forEach((p, k) => on(s => cypress(s, k), p[0], p[1])); wild(m, 4, 130, [lin('#8d7d52'), lin('#75683f')], []);
+            [[206, -32], [208, 34], [284, -62], [260, -54]].forEach((p, k) => on(s => cypress(s, k), p[0], p[1])); wild(m, 4, 130, [lin('#8d7d52'), lin('#75683f')], [], (u, v) => hypot(u - T.u, v - T.v) > 11);
         },
         Elul(m, on) {
             Q.QUESTS.Elul.items.forEach(q => on(lantern, q.u, q.v));
@@ -147,7 +155,7 @@
         },
         Shevat(m, on) {
             const e = [lin('#d59f3e'), lin('#d8bd72')]; soft(m, () => { ears(m, -44, -200, 10, e[0], false, 7.5, 170); ears(m, 46, -200, 10, e[1], true, 7.5, 150); });
-            on(s => { s.style(COL.wood, MAT.wood); [-4, 0, 4].forEach(d => s.rod([d, -0.4, 0], [d, 5.6, 0], 0.2, 6)); s.rod([-4.8, 5.4, 0], [4.8, 5.4, 0], 0.16, 6); s.style(COLS.bark, MAT.wood).tube([[-3.4, 0, -0.3], [-3.2, 2.4, 0], [-2, 5, 0], [3.8, 5.6, 0]], 0.2, 6); s.style(lin('#5e8f34'), MAT.leaf); for (let k = 0; k < 9; k++) A.blob(s, -4.2 + k * 1.05, 5.7 + sin(k * 2) * 0.25, cos(k * 3) * 0.4, 1, k * 0.71); [-3, -1.6, 0, 1.5, 3].forEach((d, k) => FRUITS.grape(s, d, 4.8, 0.7 * (k % 2 ? 1 : -1), 1.1)); }, 263, -52, 0.2);
+            on(vine, 263, -52, 0.2);
             on(s => roundTree(s, 0, 0, 0, lin('#4f8037'), 4, (x, y, z) => FRUITS.fig(s, x, y, z, 1.3)), 264, 58); on(s => roundTree(s, 0, 0, 0, lin('#5d8a3a'), 6, (x, y, z) => FRUITS.pomegranate(s, x, y, z, 1.15)), 336, -66);
             on(s => { A.oliveTree(s, 0, 0, 0, 1.75, random(8)); A.hang(s, 0, 6, 0, 3.4, 40, (x, y, z) => FRUITS.olive(s, x, y, z, 1.1)); }, 337, 66); on(s => { const p = S.palm(2)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 398, 70);
             on(s => { table(s, 11, 5, 2.3, COL.linen); goblet(s, -4.4, 2.35, 0, 0.5); goblet(s, 4.4, 2.35, 0, 0.5, COL.brass); }, 240, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, 12);

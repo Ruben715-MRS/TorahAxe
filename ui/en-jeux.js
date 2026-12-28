@@ -5513,7 +5513,6 @@ window.TORAHAXE_UI.games = {
   "Jeûne du 17 Tamouz": "Fast of the 17th of Tammuz",
   "Ce jour-là, les murailles de Jérusalem sont percées : il ouvre trois semaines de deuil qui mènent à Ticha BéAv.": "On this day the walls of Jerusalem are breached: it opens three weeks of mourning that lead to Tisha B'Av.",
   "Un jeûne en mémoire de la destruction des deux Temples de Jérusalem, en 586 av. J.-C. puis en 70 apr. J.-C.": "A fast in memory of the destruction of the two Temples of Jerusalem, in 586 BCE and then in 70 CE.",
-  "Tou Beav": "Tu B'Av",
   "Six jours après le deuil de Ticha BéAv, une fête de l'amour : dans l'Antiquité, c'est un jour où l'on se mariait.": "Six days after the mourning of Tisha B'Av, a festival of love: in ancient times it was a day for marriages."
  },
  "path": {
@@ -8507,8 +8506,8 @@ window.TORAHAXE_UI.games = {
   "Manger de la matsa": "Eating matzah",
   "Usage surtout ’hassidique (’Habad en particulier) ; le Omer continue d’être compté chaque soir.": "A mainly Chassidic custom (Chabad in particular); the Omer continues to be counted every evening.",
   "Peu pratiqué chez les séfarades ; suivez l’usage de votre communauté.": "Little practiced among Sephardim; follow the custom of your community.",
-  "Tou BeAv": "Tu B’Av",
-  "Le 15 Av : un jour de joie, cinq jours après Ticha BéAv.": "15 Av: a day of joy, five days after Tisha B’Av.",
+  "Tou BéAv": "Tu B’Av",
+  "Le 15 Av : un jour de joie, six jours après Ticha BéAv.": "15 Av: a day of joy, six days after Tisha B’Av.",
   "Le 15 Av est, avec Yom Kippour, l’un des deux jours les plus joyeux de l’année selon la Michna : les filles de Jérusalem sortaient danser dans les vignes. Il suit de peu le deuil de Ticha BéAv. Ce n’est pas une fête de la Torah : le travail est permis.": "15 Av is, with Yom Kippur, one of the two most joyful days of the year according to the Mishnah: the daughters of Jerusalem would go out to dance in the vineyards. It comes shortly after the mourning of Tisha B’Av. It is not a Torah festival: work is permitted.",
   "Dire Tahanoun, jeûner, faire un éloge funèbre": "Saying Tachanun, fasting, delivering a eulogy",
   "Choisir ce jour pour des fiançailles ou un mariage": "Choosing this day for an engagement or a wedding",

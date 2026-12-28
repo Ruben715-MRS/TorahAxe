@@ -188,7 +188,14 @@ function pessahRender() {
     const s = pessahToday();
     pessahBar(s);
     if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('pessah.none')));
+        // Hors saison : ce qu'est Pessah, puis tout ce que l'on y fait, sans cases.
+        feastAhead(body, { feast: 'pessah', period: 'pessah', screen: 'screen-pessah' });
+        body.appendChild(pourimEl('h3', 'pessah-h', t('pessah.hamets_title')));
+        body.appendChild(pessahHametsList({ year: 0 }, true));
+        body.appendChild(pourimEl('h3', 'pessah-h', t('pessah.seder_title_any')));
+        body.appendChild(pourimEl('p', 'han-note', t('pessah.seder_intro')));
+        body.appendChild(pessahSederList());
+        body.appendChild(pourimEl('p', 'han-note', t('rh.note')));
         return;
     }
     const phaseLabel = s.phase === 'day' ? t(s.yomTov ? 'pessah.label_yomtov' : 'pessah.label_holhamoed', { n: s.day, total: s.total }) : t('pessah.label_' + s.phase);

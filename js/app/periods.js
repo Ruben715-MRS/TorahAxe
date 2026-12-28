@@ -85,6 +85,32 @@ function openPeriod(id, from) {
 
 // Les jours de mémoire et d'indépendance d'Israël, ouverts depuis le drapeau de « La roue de l'année ».
 function openIsraelDays(from) { openPeriod('yomimisrael', from); }
+// Tou BéAv, ouvert depuis les vignes de « La roue de l'année ».
+function openTouBeav(from) { openPeriod('toubeav', from); }
+
+// Hors saison, l'écran d'une fête (Pessah, Pourim, Souccot…) commence ainsi : dans combien de jours elle vient, ses dates, ce qu'elle est. L'écran ajoute ensuite ce que l'on y fait.
+// `o` : { feast : la fête de HebrewCalendarCore dont on donne la date (sinon, celle de la période), to : la fête qui ferme la durée, period : la fiche de PeriodsData, intro : un texte à la place de celui de la fiche, screen }.
+function feastAhead(body, o) {
+    const day = perDay(), ctx = perCtx(day);
+    let range = null;
+    if (o.feast) {
+        const h = HebrewCalendarCore.hebrewFromFixed(day.fixed);
+        (h ? [h.year, h.year + 1] : []).forEach(y => {
+            const all = HebrewCalendarCore.feastsOf(y, day.israel), first = all.find(f => f.id === o.feast), last = all.find(f => f.id === (o.to || o.feast));
+            if (!range && first && last && last.last >= day.fixed) range = { id: o.period, start: first.fixed, end: last.last };
+        });
+    } else {
+        const s = PeriodsCore.stateOf(o.period, day.fixed, ctx);
+        range = s && s.range;
+    }
+    if (range) {
+        const n = range.start - day.fixed, name = o.feast ? '' : perOccName(range);
+        body.appendChild(perNode('p', 'fast-phase', (name ? name + ' · ' : '') + perWhenText({ state: n > 0 ? 'upcoming' : 'active', daysTo: n })));
+        body.appendChild(perNode('p', 'han-note feast-dates', perRangeText(range)));
+    }
+    const view = o.intro ? null : PeriodsCore.view(o.period, { rite: ctx.rite, sex: ctx.sex });
+    body.appendChild(linkedEl('p', 'han-note', o.intro || view.lead, o.screen));
+}
 
 function periodsBack() {
     if (perState.id && !perState.direct) { perShowList(); return; }

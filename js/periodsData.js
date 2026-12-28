@@ -2,7 +2,7 @@
 // === PÉRIODES ET USAGES : LES DONNÉES (interdits, permissions et obligations propres à certains moments) ===
 // =========================================================================
 // Consommé par js/periodsCore.js (calculs et filtres, testés dans tests/periodsCore.test.js) et js/app/periods.js (l'écran).
-// Les périodes : Chabbat, Roch ’Hodech, Pessah, Roch Hachana, Souccot, Chavouot, Hanouka, Pourim, les jeûnes mineurs, Ticha BéAv, la période du Omer, les Trois Semaines (Ben haMétsarim), Yom Kippour, Tou Bichvat, Pessah Chéni, Tou BeAv et les jours de mémoire et d’indépendance.
+// Les périodes : Chabbat, Roch ’Hodech, Pessah, Roch Hachana, Souccot, Chavouot, Hanouka, Pourim, les jeûnes mineurs, Ticha BéAv, la période du Omer, les Trois Semaines (Ben haMétsarim), Yom Kippour, Tou Bichvat, Pessah Chéni, Tou BéAv et les jours de mémoire et d’indépendance.
 //
 // Une règle : { id, grp (rubrique), fr (énoncé), st, note, src, rite, sex, review }.
 // Une période : { id, he, fr, sum, lead, src, lead_days, kind, rules, days, phases, until }. `kind` dit comment se calculent ses dates (voir js/periodsCore.js) : « range » (de `from` à `to`, par défaut),
@@ -742,8 +742,8 @@
             days: []
         },
         {
-            id: 'toubeav', he: 'ט״ו באב', fr: 'Tou BeAv',
-            sum: 'Le 15 Av : un jour de joie, cinq jours après Ticha BéAv.',
+            id: 'toubeav', he: 'ט״ו באב', fr: 'Tou BéAv',
+            sum: 'Le 15 Av : un jour de joie, six jours après Ticha BéAv.',
             lead: 'Le 15 Av est, avec Yom Kippour, l’un des deux jours les plus joyeux de l’année selon la Michna : les filles de Jérusalem sortaient danser dans les vignes. Il suit de peu le deuil de Ticha BéAv. Ce n’est pas une fête de la Torah : le travail est permis.',
             src: 'Taanit 4:8 et 30b-31a ; Choulhan Aroukh, Ora’h ’Haïm 131:6',
             lead_days: 1, kind: 'feasts', feasts: ['tubeav'], phases: null,

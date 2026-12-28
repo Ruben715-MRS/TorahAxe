@@ -26,7 +26,7 @@
         { id: 'Sivan', he: 'סיון', open: 'openSinaiGame' },
         { id: 'Tamuz', he: 'תמוז', open: 'openTroisSemaines' },
         { id: 'Av', he: 'אב', open: 'openTroisSemaines' },
-        { id: 'Elul', he: 'אלול', open: 'openTechouva' },
+        { id: 'Elul', he: 'אלול', open: 'openRochHachana' },
         { id: 'Tishri', he: 'תשרי', open: 'openKippurGame' },
         { id: 'Heshvan', he: 'חשון' },
         { id: 'Kislev', he: 'כסלו', open: 'openHanouka' },

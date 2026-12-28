@@ -85,13 +85,35 @@ function pourimOpenSiddur() { openSiddurSections(['pourim-meguila', 'pourim-choc
 
 function pourimName(s) { return s && s.jerusalem ? t('pourim.name_chouchan') : tx('Pourim'); }
 
+// Les mitsvot du jour : des cases à cocher ; hors saison (`s` nul), une simple liste.
+function pourimList(s, done) {
+    const list = pourimEl(s ? 'div' : 'ul', 'pourim-list' + (s ? '' : ' pessah-steps'));
+    PourimCore.MITSVOT.forEach(id => {
+        const row = pourimEl(s ? 'label' : 'li', 'pourim-item' + (s && done[id] ? ' is-done' : ''));
+        const text = pourimEl('span', 'pourim-item-text');
+        text.append(pourimEl('b', '', t('pourim.m_' + id)), pourimEl('small', '', t('pourim.m_' + id + '_how')));
+        if (s) {
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.checked = !!done[id];
+            box.onchange = () => { pourimToggle(s.year, id); pourimRender(); };
+            row.appendChild(box);
+        }
+        row.appendChild(text);
+        list.appendChild(row);
+    });
+    return list;
+}
+
 function pourimRender() {
     const body = document.getElementById('pourim-body');
     body.textContent = '';
     const s = pourimToday();
     if (!s) {
         document.getElementById('pourim-title').textContent = tx('Pourim');
-        body.appendChild(pourimEl('p', 'han-note', t('pourim.none')));
+        feastAhead(body, { feast: 'pourim', period: 'pourim', screen: 'screen-pourim' });
+        body.appendChild(pourimList(null));
+        body.appendChild(pourimEl('p', 'han-note', t('rh.note')));
         return;
     }
     const done = pourimDone(s.year);
@@ -101,18 +123,6 @@ function pourimRender() {
     body.appendChild(pourimEl('p', 'han-note', t(s.phase === 'eve' ? 'pourim.intro_eve' : 'pourim.intro_day')));
     if (s.meshoulash) body.appendChild(pourimEl('p', 'han-note han-warn', t('pourim.meshoulash')));
 
-    const list = pourimEl('div', 'pourim-list');
-    PourimCore.MITSVOT.forEach(id => {
-        const row = pourimEl('label', 'pourim-item' + (done[id] ? ' is-done' : ''));
-        const box = document.createElement('input');
-        box.type = 'checkbox';
-        box.checked = !!done[id];
-        box.onchange = () => { pourimToggle(s.year, id); pourimRender(); };
-        const text = pourimEl('span', 'pourim-item-text');
-        text.append(pourimEl('b', '', t('pourim.m_' + id)), pourimEl('small', '', t('pourim.m_' + id + '_how')));
-        row.append(box, text);
-        list.appendChild(row);
-    });
-    body.appendChild(list);
+    body.appendChild(pourimList(s, done));
     body.appendChild(pourimEl('p', 'han-note', t('pourim.note')));
 }

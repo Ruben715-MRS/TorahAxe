@@ -313,3 +313,22 @@ test('en Iyar, le drapeau d’Israël : aux mesures officielles, plus haut que l
     const m = S.month(1), pts = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.flag) pts.push([m.v[k], m.v[k + 1]]);
     const span = a => Math.max(...pts.map(p => p[a])) - Math.min(...pts.map(p => p[a])); assert.ok(Math.abs(span(0) / span(1) - 220 / 160) < 1e-6); assert.ok(Math.min(...pts.map(p => p[1])) > 15);
 });
+test('en Av, Tou BéAv : les jeunes filles dansent en blanc, sans attendre, au milieu des vignes et loin du feu', () => {
+    const girls = Q.FOLK.Av.filter(f => f[1] === 'dance'), at = (f, t) => Q.folkAt(rank('Av'), f, t, 0);
+    assert.ok(girls.length >= 6);
+    girls.forEach(f => { assert.match(f[0], /^white/); assert.ok(at(f, 5)[3] > at(f, 2)[3], 'elle avance'); });
+    const place = Q.QUESTS.Av.places.find(p => p[0] === 'toubeav');
+    assert.ok(Math.hypot(place[1] - C.TEMPLE.front, place[2]) > 60);
+    assert.strictEqual(Q.placeAt('Av', [Q.VINES.u, Q.VINES.v])[0], 'toubeav');
+});
+test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la fête, il ne dit pas seulement que ce n’est pas le jour', () => {
+    const app = f => read('js/app/' + f), files = fs.readdirSync(path.join(__dirname, '../js/app')), P = require('../js/periodsData.js').PERIODS, HC = require('../js/hebrewCalendarCore.js');
+    const opened = C.MONTHS.map(m => m.open).concat(...ids.map(id => [Q.QUESTS[id].open].concat(Q.QUESTS[id].places.map(p => p[4]))), 'openPessah', 'openPourim', 'openChavouot').filter(Boolean), feasts = HC.feastsOf(5787, false).map(f => f.id);
+    new Set(opened).forEach(name => {
+        const src = app(files.find(f => app(f).includes('function ' + name + '('))); if (/Game$/.test(name)) return;
+        const direct = src.match(new RegExp('function ' + name + "\\(from\\) \\{ openPeriod\\('(\\w+)'")), ahead = src.match(/feastAhead\(body, \{([^\n]*)\}\);/);
+        assert.ok(direct || ahead, name + ' : pas de descriptif');
+        const id = direct ? direct[1] : ahead[1].match(/period: '(\w+)'/)[1], feast = !direct && ahead[1].match(/feast: '(\w+)'/);
+        assert.ok(P.find(p => p.id === id).lead.length > 60, name); if (feast) assert.ok(feasts.includes(feast[1]), name);
+    });
+});

@@ -71,17 +71,27 @@ function rhLink(id) {
     return b;
 }
 
+function rhRite(rite) {
+    const box = pourimEl('div', 'fast-times chavouot-rite');
+    box.appendChild(pourimEl('p', '', t('rh.rite_' + rite)));
+    return box;
+}
+
 function rhRender() {
     const body = document.getElementById('rochhachana-body');
     body.textContent = '';
     const s = rhToday();
     rhBar(s);
-    if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('rh.none')));
-        return;
-    }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     const note = (key, params, cls) => body.appendChild(pourimEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params)));
+    if (!s) {
+        // Hors saison : le sens de la fête, puis ce que l'on y fait, de la veille au Tachlikh.
+        feastAhead(body, { feast: 'rosh', period: 'roshhachana', intro: t('rh.intro'), screen: 'screen-rochhachana' });
+        [['rh.hatara_any', 'hatarat-nedarim'], ['rh.simanim', 'simanim'], ['rh.chofar', 'chofar'], ['rh.tachlikh_today', 'tachlikh']].forEach(q => { note(q[0]); body.appendChild(rhLink(q[1])); });
+        body.appendChild(rhRite(rite));
+        note('rh.note');
+        return;
+    }
     body.appendChild(pourimEl('p', 'fast-phase', s.phase === 'eve' ? t('rh.label_eve', { year: s.year }) : t('rh.label_day', { n: s.day, year: s.year })));
     body.appendChild(rhRing(s, false));
     note('rh.intro');
@@ -105,8 +115,6 @@ function rhRender() {
         if (s.day === 2 && s.eruv) note('rh.shabbat_after', { time: rhTime(s, s.times.candles) });
         if (s.day === 2) note(s.eruv ? 'rh.after_shabbat' : 'rh.after');
     }
-    const box = pourimEl('div', 'fast-times chavouot-rite');
-    box.appendChild(pourimEl('p', '', t('rh.rite_' + rite)));
-    body.appendChild(box);
+    body.appendChild(rhRite(rite));
     note('rh.note');
 }

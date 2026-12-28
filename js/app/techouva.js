@@ -32,25 +32,33 @@ function tdHasSelihot() { return (typeof riteFull === 'function' ? riteFull() : 
 function tdOpenSelihot() { openSiddurSections(['selihot-generales'], t('td.selihot_title')); }
 function tdOpenSiddur() { openTool('siddur', 'screen-techouva'); }
 
+// Ce qui change dans la Amida.
+function tdAmida(rite) {
+    const box = pourimEl('div', 'fast-times chavouot-rite');
+    box.appendChild(pourimEl('p', 'pessah-times-title', t('td.amida_title')));
+    box.appendChild(pourimEl('p', '', t('td.amida')));
+    box.appendChild(pourimEl('p', '', t(rite === 'sefarade' ? 'td.mistake_sefarade' : 'td.mistake_ashkenaze')));
+    return box;
+}
+
 function tdRender() {
     const body = document.getElementById('techouva-body');
     body.textContent = '';
     document.getElementById('td-bar-selihot').hidden = !tdHasSelihot();
     const s = tdToday();
-    if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('td.none')));
-        return;
-    }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
     const note = (key, params, cls) => body.appendChild(pourimEl('p', 'han-note' + (cls ? ' ' + cls : ''), t(key, params)));
+    if (!s) {
+        feastAhead(body, { feast: 'rosh', to: 'kippour', period: 'kippour', intro: t('td.intro'), screen: 'screen-techouva' });
+        body.appendChild(tdAmida(rite));
+        note('td.avinou');
+        note('td.note');
+        return;
+    }
     body.appendChild(pourimEl('p', 'fast-phase', t('td.label', { n: s.day })));
     body.appendChild(tdRing(s, false));
     note('td.intro');
-    const box = pourimEl('div', 'fast-times chavouot-rite');
-    box.appendChild(pourimEl('p', 'pessah-times-title', t('td.amida_title')));
-    box.appendChild(pourimEl('p', '', t('td.amida')));
-    box.appendChild(pourimEl('p', '', t(rite === 'sefarade' ? 'td.mistake_sefarade' : 'td.mistake_ashkenaze')));
-    body.appendChild(box);
+    body.appendChild(tdAmida(rite));
     note(s.shabbat ? 'td.avinou_shabbat' : 'td.avinou');
     note(rite === 'sefarade' ? 'td.selihot_sefarade' : 'td.selihot_ashkenaze');
     const days = s.chouva - (s.kippour - 10 + s.day);   // dans combien de jours tombe le Chabbat Chouva

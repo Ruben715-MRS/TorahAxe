@@ -38,22 +38,30 @@ function lagOpenLaws() { if (typeof openPeriod === 'function') openPeriod('omer'
 function lagOpenBarYohai() { openSiddurSections(['zem-bar-yohai'], t('lagbaomer.rashbi_title')); }
 function lagOpenRashbi() { openKevarim('screen-lagbaomer', 'rabbi-chimon-bar-yo-hai'); }
 
+// L'usage du rite des réglages ; `s` nul hors saison.
+function lagRite(s) {
+    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
+    const box = pourimEl('div', 'fast-times lag-rite');
+    box.appendChild(pourimEl('p', '', t('lagbaomer.rite_' + rite)));
+    if (rite === 'sefarade' && s && s.friday) box.appendChild(pourimEl('p', 'han-warn', t('lagbaomer.rite_sefarade_friday')));
+    return box;
+}
+
 function lagRender() {
     const body = document.getElementById('lagbaomer-body');
     body.textContent = '';
     const s = lagToday();
     if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('lagbaomer.none')));
+        feastAhead(body, { feast: 'lagbaomer', period: 'omer', intro: t('lagbaomer.intro'), screen: 'screen-lagbaomer' });
+        body.appendChild(pourimEl('p', 'han-note', t('lagbaomer.day')));
+        body.appendChild(lagRite(null));
+        body.appendChild(pourimEl('p', 'han-note', t('lagbaomer.note')));
         return;
     }
     body.appendChild(pourimEl('p', 'fast-phase', t(s.phase === 'eve' ? 'lagbaomer.label_eve' : 'lagbaomer.label_day')));
     body.appendChild(lagRing(false));
     body.appendChild(pourimEl('p', 'han-note', t('lagbaomer.intro')));
     body.appendChild(pourimEl('p', 'han-note', t(s.phase === 'eve' ? 'lagbaomer.eve' : 'lagbaomer.day')));
-    const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
-    const box = pourimEl('div', 'fast-times lag-rite');
-    box.appendChild(pourimEl('p', '', t('lagbaomer.rite_' + rite)));
-    if (rite === 'sefarade' && s.friday) box.appendChild(pourimEl('p', 'han-warn', t('lagbaomer.rite_sefarade_friday')));
-    body.appendChild(box);
+    body.appendChild(lagRite(s));
     body.appendChild(pourimEl('p', 'han-note', t('lagbaomer.note')));
 }

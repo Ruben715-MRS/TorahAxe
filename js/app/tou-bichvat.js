@@ -50,26 +50,11 @@ function tbvOpenLaws() { if (typeof openPeriod === 'function') openPeriod('toubi
 function tbvOpenBenedictions() { openTool('benedictions', 'screen-toubichvat'); }
 function tbvOpenSiddur() { openSiddurSections(['birkhot-hanehenin', 'al-hamihya'], t('tbv.siddur_title')); }
 
-function tbvRender() {
-    const body = document.getElementById('toubichvat-body');
-    body.textContent = '';
-    const s = tbvToday();
-    if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('tbv.none')));
-        return;
-    }
-    const done = tbvDone(s.year);
-    body.appendChild(pourimEl('p', 'fast-phase', t(s.phase === 'eve' ? 'tbv.label_eve' : 'tbv.label_day')));
-    body.appendChild(tbvRing(done, false));
-    body.appendChild(linkedEl('p', 'han-note', t('tbv.intro'), 'screen-toubichvat'));
-
-    const list = pourimEl('div', 'pourim-list tbv-list');
+// Les sept espèces et leurs bénédictions : des cases à cocher ; hors saison (`s` nul), une simple liste.
+function tbvList(s, done) {
+    const list = pourimEl(s ? 'div' : 'ul', 'pourim-list tbv-list' + (s ? '' : ' pessah-steps'));
     TouBichvatCore.SPECIES.forEach(sp => {
-        const row = pourimEl('label', 'pourim-item' + (done[sp.id] ? ' is-done' : ''));
-        const box = document.createElement('input');
-        box.type = 'checkbox';
-        box.checked = !!done[sp.id];
-        box.onchange = () => { tbvToggle(s.year, sp.id); tbvRender(); };
+        const row = pourimEl(s ? 'label' : 'li', 'pourim-item' + (s && done[sp.id] ? ' is-done' : ''));
         const text = pourimEl('span', 'pourim-item-text');
         const title = pourimEl('span', 'tbv-title');
         const he = pourimEl('span', 'tbv-he', sp.he);
@@ -77,10 +62,36 @@ function tbvRender() {
         he.dir = 'rtl';
         title.append(pourimEl('b', '', t('tbv.s_' + sp.id)), he);
         text.append(title, pourimEl('small', '', t('tbv.s_' + sp.id + '_how')));
-        row.append(box, text);
+        if (s) {
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.checked = !!done[sp.id];
+            box.onchange = () => { tbvToggle(s.year, sp.id); tbvRender(); };
+            row.appendChild(box);
+        }
+        row.appendChild(text);
         list.appendChild(row);
     });
-    body.appendChild(list);
+    return list;
+}
+
+function tbvRender() {
+    const body = document.getElementById('toubichvat-body');
+    body.textContent = '';
+    const s = tbvToday();
+    if (!s) {
+        feastAhead(body, { feast: 'tubichvat', period: 'toubichvat', screen: 'screen-toubichvat' });
+        body.appendChild(tbvList(null));
+        body.appendChild(pourimEl('p', 'han-note', t('tbv.order')));
+        body.appendChild(pourimEl('p', 'han-note', t('rh.note')));
+        return;
+    }
+    const done = tbvDone(s.year);
+    body.appendChild(pourimEl('p', 'fast-phase', t(s.phase === 'eve' ? 'tbv.label_eve' : 'tbv.label_day')));
+    body.appendChild(tbvRing(done, false));
+    body.appendChild(linkedEl('p', 'han-note', t('tbv.intro'), 'screen-toubichvat'));
+
+    body.appendChild(tbvList(s, done));
     body.appendChild(pourimEl('p', 'han-note', t('tbv.order')));
     body.appendChild(pourimEl('p', 'han-note', t('tbv.note')));
 }

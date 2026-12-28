@@ -9,7 +9,7 @@
 // Les formes : js/yearWheelMonths.js. Les textes : ui/fr.json et ui/en.js (`yearwheel`).
 //
 // Sources : Omer, Lag BaOmer (Choul'han Aroukh, Ora'h 'Haïm 493) ; Pessa'h Chéni (Bamidbar 9:9-12) ; verdure de Chavouot (Rama 494:3) ; prémices (Bamidbar 28:26) ; les malheurs du 17 Tamouz
-// et du 9 Av (Michna Taanit 4:6) ; Zacharie 8:19 ; le feu mis au Temple le 9 Av vers le soir (Taanit 29a) ; les 410 et 420 ans (Yoma 9a) ; la haine gratuite (Yoma 9b) ; le deuil et la joie de Jérusalem (Taanit 30b) ; les étapes de la techouva (Rambam, Hilkhot Techouva 2:2 et 2:9) ;
+// et du 9 Av (Michna Taanit 4:6) ; Zacharie 8:19 ; le feu mis au Temple le 9 Av vers le soir (Taanit 29a) ; les 410 et 420 ans (Yoma 9a) ; la haine gratuite (Yoma 9b) ; le deuil et la joie de Jérusalem (Taanit 30b) ; Tou BéAv, les jeunes filles en habits blancs empruntés, qui dansent dans les vignes (Michna Taanit 4:8 ; Taanit 31a) ; les étapes de la techouva (Rambam, Hilkhot Techouva 2:2 et 2:9) ;
 // les quatre espèces (Vayikra 23:40) ; la pluie dès le 7 'Hechvan (Michna Taanit 1:3) ; le déluge (Béréchit 7:11, Roch Hachana 11b) ; la fiole (Chabbat 21b) ; la date du siège (Ye'hezkel 24:1-2) ;
 // les 8 et 9 Tévet (Meguilat Taanit, dernier chapitre) ; Esther en Tévet (Esther 2:16) ; les sept espèces (Devarim 8:8) ; les mitsvot de Pourim (Esther 9:22, Méguila 7a-b) ; le 7 Adar (Méguila 13b).
 // À RELIRE PAR UN RAV : tous les textes de ces quêtes, l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne
@@ -34,7 +34,7 @@
             places: [['ruth', 208, -34, 12], ['bikourim', 208, 34, 12]]
         },
         Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18]] },
-        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23]] },
+        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23], ['toubeav', 250, 40, 17, 'openTouBeav']] },
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 14], ['selihot', 366, -62, 21]] },
         Tishri: {
             kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
@@ -84,13 +84,15 @@
     const atEnd = (id, w, leap) => { const e = endOf(id, leap); return Math.hypot(w.x - e.x, w.z - e.z) < e.r; };
     function placeAt(id, p) { const n = QUESTS[id].places.map(q => [q, Math.hypot(q[1] - p[0], q[2] - p[1]) / q[3]]).filter(q => q[1] < 1).sort((a, b) => a[1] - b[1])[0]; return n ? n[0] : null; }
 
-    // Les gens du mois : [forme, 'ring', u, v, rayon, départ] (ils dansent une fois le mois fini), [forme, 'at', u, v, cap], [forme, 'line', u0, v0, u1, v1, départ].
+    // Les gens du mois : [forme, 'ring', u, v, rayon, départ] (ils dansent une fois le mois fini), [forme, 'dance', …] : la même ronde, sans attendre ; [forme, 'at', u, v, cap], [forme, 'line', u0, v0, u1, v1, départ].
     const ring = (ids, u, v, r) => ids.map((id, k) => [id, 'ring', u, v, r, k / ids.length * C.TAU]);
+    const VINES = { u: 250, v: 40 };   // la clairière de Tou BéAv
     const FOLK = {
         Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5).concat([['manA', 'at', 317, 13, 0.95], ['kid', 'at', 315, 16.5, 0.7], ['womanB', 'at', 317, 38, -0.9]]),
         Sivan: [['manA', 'at', 268, -34, 0], ['womanA', 'at', 264, -28, 0.1], ['kid', 'at', 270, -25, 0], ['manB', 'at', 272, 25, 0], ['womanB', 'at', 266, 31, -0.1], ['manC', 'at', 270, 37, 0], ['kid', 'at', 264, 25, 0]],
         Tamuz: [['manC', 'at', 350, -16, 0.4], ['womanB', 'at', 346, 17, -0.4]],
-        Av: [['manB', 'at', 329, -16, 0.2], ['womanA', 'at', 328, 16, -0.2]],
+        // En Av, la ronde de Tou BéAv ne s'arrête jamais.
+        Av: [['manB', 'at', 329, -16, 0.2], ['womanA', 'at', 328, 16, -0.2]].concat(ring(['whiteA', 'whiteB', 'whiteC', 'whiteA', 'whiteB', 'whiteC', 'whiteB'], VINES.u, VINES.v, 6.5).map(f => (f[1] = 'dance', f))),
         Elul: [['manA', 'line', 288, 40, 350, -46, 0], ['manB', 'line', 288, 40, 350, -46, 24], ['kid', 'line', 288, 40, 350, -46, 28], ['manC', 'line', 288, 40, 350, -46, 56]],
         Tishri: [['manA', 'at', 372, -50, 2.6], ['kid', 'at', 367, -36, -2.4], ['womanA', 'at', 356, -58, 0.4], ['manC', 'at', 398, -8, 0.3], ['manB', 'at', 398, 8, -0.3]],
         Heshvan: [['manB', 'line', 401.5, -62, 401.5, 62, 0]],
@@ -103,7 +105,8 @@
     function folkAt(i, f, clock, dance) {
         const kid = f[0] === 'kid' ? 0.72 : 1;
         if (f[1] === 'at') { const p = C.toWorld(i, f[2], f[3]); return [p[0], p[1], C.axisOf(i) + f[4], 0, kid]; }
-        if (f[1] === 'ring') { const a = f[5] + dance * 0.3, p = C.toWorld(i, f[2] - Math.cos(a) * f[4], f[3] + Math.sin(a) * f[4]); return [p[0], p[1], C.axisOf(i) + (dance ? Math.PI / 2 - a : -a), dance * 0.3 * f[4], kid]; }
+        if (f[1] === 'dance') dance = clock + 1;
+        if (f[1] === 'ring' || f[1] === 'dance') { const a = f[5] + dance * 0.3, p = C.toWorld(i, f[2] - Math.cos(a) * f[4], f[3] + Math.sin(a) * f[4]); return [p[0], p[1], C.axisOf(i) + (dance ? Math.PI / 2 - a : -a), dance * 0.3 * f[4], kid]; }
         const du = f[4] - f[2], dv = f[5] - f[3], len = Math.hypot(du, dv), s = (clock * 4 + f[6]) % len, p = C.toWorld(i, f[2] + du * s / len, f[3] + dv * s / len);
         return [p[0], p[1], C.axisOf(i) + Math.atan2(dv, du), s, kid * C.smooth(0, 2, s) * C.smooth(len, len - 2, s)];
     }
@@ -111,5 +114,5 @@
     // La ronde de Pourim, sur le balcon d'Adar II, autour de la méguila.
     const balconyAt = (f, dance) => { const a = f[5] + dance * 0.3; return [Math.sin(a) * 12, -(C.BALCONY.u + 12) - Math.cos(a) * 12, a + Math.PI / 2, dance * 3.6, f[0] === 'kid' ? 0.72 : 1]; };
 
-    return { balconyAt, QUESTS, FOLK, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
+    return { balconyAt, QUESTS, FOLK, VINES, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
 }));

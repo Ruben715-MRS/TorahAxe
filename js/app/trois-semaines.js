@@ -65,12 +65,27 @@ function bhmRuleList(items) {
     return ul;
 }
 
+// Hors saison : le sens de ces jours, puis les règles de chaque temps, qui s'ajoutent les unes aux autres.
+function bhmAhead(body) {
+    feastAhead(body, { period: 'troissemaines', intro: t('bhm.intro'), screen: 'screen-troissemaines' });
+    const phases = PeriodsCore.view('troissemaines', { rite: typeof riteFull === 'function' ? riteFull() : 'sefarade' }).phases, seen = [];
+    phases.forEach(ph => {
+        const added = bhmRules(ph.id).filter(r => seen.indexOf(r.id + ':' + r.st) < 0);
+        added.forEach(r => seen.push(r.id + ':' + r.st));
+        const box = pourimEl('div', 'fast-times chavouot-rite');
+        box.appendChild(pourimEl('p', 'pessah-times-title', ph.fr));
+        box.appendChild(added.length ? bhmRuleList(added) : pourimEl('p', '', t('bhm.now_none')));
+        body.appendChild(box);
+    });
+    ['bhm.chehehiyanou', 'bhm.weddings', 'bhm.note'].forEach(key => body.appendChild(linkedEl('p', 'han-note', t(key), 'screen-troissemaines')));
+}
+
 function bhmRender() {
     const body = document.getElementById('troissemaines-body');
     body.textContent = '';
     const s = bhmToday();
     if (!s) {
-        body.appendChild(pourimEl('p', 'han-note', t('bhm.none')));
+        bhmAhead(body);
         return;
     }
     const rite = typeof riteFull === 'function' ? riteFull() : 'sefarade';
