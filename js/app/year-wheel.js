@@ -1,5 +1,5 @@
 // =========================================================================
-// === « LA ROUE DE L'ANNÉE » : LA PROMENADE EN 3D (prototype, hors du menu : index.html#roue) ===
+// === « LA ROUE DE L'ANNÉE » : LA PROMENADE EN 3D ===
 // =========================================================================
 // La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les quêtes des autres mois dans js/yearWheelQuests.js, les formes dans js/yearWheelScene.js, js/yearWheelMonths.js et js/yearWheelTower.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
 // qui le suit, les panneaux et les portes vers le reste de l'application. Les textes : ui/fr.json et ui/en.js (yearwheel).
@@ -497,7 +497,7 @@ const YearWheel = (function () {
     return { open, close, atlas, fonts, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, reset: () => { C.MONTHS.forEach((m, i) => again(i)); }, all2: id => { quests[id].got = Q.QUESTS[id].items.map(i => i.id); count(); }, finish, info: () => ({ mode, bolt, gloom, quests, after: Object.keys(after), me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
 })();
 
-// Le prototype n'est pas dans l'onglet « Jouer » : on y entre par l'adresse index.html#roue (js/app/home.js).
+// Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js), ou par l'adresse index.html#roue (js/app/home.js).
 function openYearWheel(fromScreen) {
     showScreen('screen-yearwheel', 'forward');
     YearWheel.open(document.getElementById('screen-yearwheel'), () => gamesBackTo(fromScreen || 'screen-main'));

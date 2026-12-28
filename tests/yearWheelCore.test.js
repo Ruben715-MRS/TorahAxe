@@ -159,8 +159,8 @@ test('Adar II : le balcon ne s’ouvre que les années de treize mois', () => {
     assert.ok(C.world(true).heightAt(0, -C.BALCONY.u) < 1);
     assert.ok(C.world(false).heightAt(0, -C.BALCONY.u) > 50);
 });
-test('hors du menu : le prototype n’est pas dans la liste des jeux, il s’ouvre par #roue', () => {
-    assert.doesNotMatch(read('js/gamesCatalog.js'), /yearwheel|YearWheel/i);
+test('au menu : la roue est dans les « Aventures en 3D », et s’ouvre aussi par #roue', () => {
+    assert.strictEqual(require('../js/gamesCatalog.js').byId('yearwheel').open, 'openYearWheel');
     assert.match(read('js/app/home.js'), /'#roue'/);
 });
 test('les textes existent en français et en anglais, pour chaque mois et chaque lieu', () => {

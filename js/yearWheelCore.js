@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — « LA ROUE DE L'ANNÉE » : LA GÉOGRAPHIE ET LA MARCHE (calculs purs, sans DOM) ===
 // =========================================================================
-// PROTOTYPE, hors du menu : il s'ouvre par l'adresse index.html#roue (js/app/home.js). Le décor est dans js/yearWheelScene.js, l'écran dans js/app/year-wheel.js.
+// Elle s'ouvre depuis l'onglet « Jouer » (js/gamesCatalog.js) ou par l'adresse index.html#roue (js/app/home.js). Le décor est dans js/yearWheelScene.js, l'écran dans js/app/year-wheel.js.
 //
 // Le monde est une roue posée à plat, en coudées : au centre une tour, autour une place, puis douze mois de 30 degrés chacun. Vue d'en haut, l'année
 // tourne comme une montre, à partir du nord : Nissan, « le premier des mois » (Chemot 12:2), puis Iyar… jusqu'à Adar.
