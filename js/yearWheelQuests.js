@@ -47,7 +47,7 @@
         },
         Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, -46], [354, 0]]), places: [['last', 206, -32, 13, 'openHanouka'], ['esther', 210, 34, 15], ['camp', 336, 18, 13]] },
         Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, -34], [203, 36], [258, -50], [258, 54], [330, -62], [330, 62], [392, 66]]), places: [['almond', 366, 0, 19]] },
-        Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[352, 0], [330, -52], [330, 52], [264, 54]]), places: [['seven', 262, -52, 13]] }
+        Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[254, 29], [330, -52], [330, 52], [320, -16]]), places: [['seven', 262, -52, 13]] }
     };
     // Les années de treize mois, Pourim se fête en Adar II : le geste final est au bout du balcon.
     const BALCONY_END = { x: 0, z: -(C.BALCONY.u + 4), r: 20 };
@@ -86,6 +86,21 @@
 
     // Les gens du mois : [forme, 'ring', u, v, rayon, départ] (ils dansent une fois le mois fini), [forme, 'dance', …] : la même ronde, sans attendre ; [forme, 'at', u, v, cap], [forme, 'line', u0, v0, u1, v1, départ].
     const ring = (ids, u, v, r) => ids.map((id, k) => [id, 'ring', u, v, r, k / ids.length * C.TAU]);
+    // Le banquet de Pourim : une table immense le long du chemin rond (de -LONG à LONG), des convives assis des deux côtés, et d'autres debout qui sautent de joie.
+    const FEAST = { u: 336, long: 32, deep: 2.5, seat: 3.95 };
+    function feasters() {
+        const far = ['toastA', 'womanA', 'jester', 'manA', 'queen', 'toastB', 'womanB', 'king', 'manB', 'toastA', 'kid', 'womanA', 'toastB', 'queen', 'manC', 'jester'], close = ['womanB', 'toastB', 'kid', 'manB', 'womanA', 'jester', 'toastA', 'king', 'womanB', 'manA'];
+        return far.map((id, k) => [id, 'seat', FEAST.u + FEAST.seat, -30 + k * 4, Math.PI]).concat(close.map((id, k) => [id, 'seat', FEAST.u - FEAST.seat, -28 + k * 6.2, 0]),
+            [['jester', 'cheer', 317, -47, -1.2], ['queen', 'cheer', 315.5, -42, -1.4], ['danceB', 'cheer', 286, -45, -1.9], ['kid', 'cheer', 284.5, -40, -1.8], ['jester', 'cheer', 325, 6, 0.5], ['kid', 'cheer', 324, 11, -0.6], ['queen', 'cheer', 326, 15, -0.4], ['manC', 'cheer', 346.5, -10, Math.PI + 0.2], ['king', 'cheer', 347, 5, Math.PI], ['danceC', 'cheer', 346.5, 17, Math.PI - 0.2]]);
+    }
+    // La lecture de la Méguila : le lecteur derrière sa table, tourné vers le chemin ; devant lui, onze personnes en deux arcs, qui le regardent.
+    const READING = { u: 252, v: 41 };
+    function listeners() {
+        const row = (ids, r, wide) => ids.map((id, k) => { const a = (k / (ids.length - 1) * 2 - 1) * wide; return [id, 'at', READING.u + Math.cos(a) * r, READING.v + Math.sin(a) * r, Math.PI + a]; });
+        return [['reader', 'at', READING.u - 4, READING.v, 0]].concat(row(['kid', 'womanA', 'king', 'queen', 'manA'], 11, 0.58), row(['manB', 'womanB', 'jester', 'manC', 'girl', 'womanA'], 15.5, 0.62));
+    }
+    // Les canons à confettis : [u, v] en Adar, [x, z] sur le balcon d'Adar II. Ils partent chacun son tour.
+    const CANNONS = [[317, -36], [226, 21], [322, 31], [226, -21]], CANNONS2 = [[-21, -(C.BALCONY.u - 4)], [21, -(C.BALCONY.u - 4)]], CANNON_MOUTH = 3.1;
     const VINES = { u: 250, v: 40 };   // la clairière de Tou BéAv
     const FOLK = {
         Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5).concat([['manA', 'at', 317, 13, 0.95], ['kid', 'at', 315, 16.5, 0.7], ['womanB', 'at', 317, 38, -0.9]]),
@@ -99,12 +114,17 @@
         Kislev: [['manA', 'at', 352, -9, 0.2], ['womanA', 'at', 351, 10, -0.2], ['kid', 'at', 349, -5, 0], ['kid', 'at', 348, 5, 0]],
         Tevet: [['manC', 'at', 358, 14, 0.4], ['womanB', 'at', 223, 29, Math.PI]],
         Shevat: ring(['kid', 'womanB', 'kid', 'manA', 'kid'], 366, 0, 13),
-        Adar: ring(['kid', 'manB', 'womanA', 'kid', 'manC', 'kid'], 236, 0, 16)
+        // En Adar, la fête a commencé avant que l'on arrive : la ronde autour de la couronne, le grand banquet, et ceux qui attendent la lecture de la Méguila. Les six premiers entrent dans la danse à la fin de la quête.
+        Adar: ring(['kid', 'manB', 'womanA', 'kid', 'manC', 'kid'], 236, 0, 20)
+            .concat(ring(['danceA', 'king', 'manB', 'queen', 'danceB', 'jester', 'toastA', 'kid', 'danceC', 'manC', 'queen', 'womanA'], 236, 0, 16).map(f => (f[1] = 'dance', f)), feasters(), listeners())
     };
+    const CHILDREN = ['kid', 'king', 'queen', 'jester'], small = id => (CHILDREN.indexOf(id) >= 0 ? 0.72 : 1);
     // Où est cette personne : [x, z, cap, chemin parcouru, taille]. `dance` : secondes de danse depuis la fin de la quête (0 : elle attend).
     function folkAt(i, f, clock, dance) {
-        const kid = f[0] === 'kid' ? 0.72 : 1;
+        const kid = small(f[0]), beat = clock * 5.6 + f[2] * 3 + f[3];
         if (f[1] === 'at') { const p = C.toWorld(i, f[2], f[3]); return [p[0], p[1], C.axisOf(i) + f[4], 0, kid]; }
+        // Au banquet : assis, on se balance ; debout, on saute sur place. Le dernier nombre : de combien le corps est au-dessus du sol (ou plus bas que lui, pour qui est assis).
+        if (f[1] === 'seat' || f[1] === 'cheer') { const p = C.toWorld(i, f[2], f[3]), sit = f[1] === 'seat'; return [p[0], p[1], C.axisOf(i) + f[4] + (sit ? 0.16 : 0.4) * Math.sin(beat * 0.5), beat * 0.5, kid, sit ? (kid < 1 ? 0.05 : -0.5) + 0.05 * Math.sin(beat) : 0.55 * Math.abs(Math.sin(beat * 0.5))]; }
         if (f[1] === 'dance') dance = clock + 1;
         if (f[1] === 'ring' || f[1] === 'dance') { const a = f[5] + dance * 0.3, p = C.toWorld(i, f[2] - Math.cos(a) * f[4], f[3] + Math.sin(a) * f[4]); return [p[0], p[1], C.axisOf(i) + (dance ? Math.PI / 2 - a : -a), dance * 0.3 * f[4], kid]; }
         const du = f[4] - f[2], dv = f[5] - f[3], len = Math.hypot(du, dv), s = (clock * 4 + f[6]) % len, p = C.toWorld(i, f[2] + du * s / len, f[3] + dv * s / len);
@@ -112,7 +132,7 @@
     }
 
     // La ronde de Pourim, sur le balcon d'Adar II, autour de la méguila.
-    const balconyAt = (f, dance) => { const a = f[5] + dance * 0.3; return [Math.sin(a) * 12, -(C.BALCONY.u + 12) - Math.cos(a) * 12, a + Math.PI / 2, dance * 3.6, f[0] === 'kid' ? 0.72 : 1]; };
+    const balconyAt = (f, dance) => { const a = f[5] + dance * 0.3; return [Math.sin(a) * 12, -(C.BALCONY.u + 12) - Math.cos(a) * 12, a + Math.PI / 2, dance * 3.6, small(f[0])]; };
 
-    return { balconyAt, QUESTS, FOLK, VINES, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
+    return { balconyAt, QUESTS, FOLK, VINES, FEAST, READING, CANNONS, CANNONS2, CANNON_MOUTH, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
 }));

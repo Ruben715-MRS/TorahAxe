@@ -212,6 +212,16 @@ const YearWheel = (function () {
         if (given() < 0 && clock > nextHorn) { nextHorn = clock + 7.5; SinaiGame.chofar(4.6, (0.03 + 0.012 * quests.Sivan.got.length) * (0.5 + 0.5 * close)); SinaiGame.whoosh(7, 0.05 + 0.07 * close, 45, 170); }
     }
 
+    // Adar : la musique, du mois entier jusqu'au balcon d'Adar II, et les canons à confettis, chacun son tour.
+    const ADAR = C.MONTHS.findIndex(m => m.id === 'Adar'), shots = Q.CANNONS.map(p => C.toWorld(ADAR, p[0], p[1])); let pops = [], nextPop = 1, popped = 0;
+    function revel() {
+        pops = pops.filter(p => clock - p.at < S.BURST);
+        const there = mode !== 'play' || document.hidden ? 0 : here === 'adar2' ? 1 : inMonth(ADAR); if (frames % 6 === 0 || !there) sound('playAdarBand', passing ? there * 0.3 : there);
+        if (there < 0.3 || passing || clock < nextPop) return;
+        const two = here === 'adar2' ? Q.CANNONS2 : shots, w = two[popped % two.length], d = Math.hypot(w[0] - me.x, w[1] - me.z); popped++; nextPop = clock + (calm() ? 7 : 2.8);
+        pops.push({ x: w[0], y: C.ground(w[0], w[1]) + Q.CANNON_MOUTH, z: w[1], at: clock, seed: popped, much: calm() ? 0.25 : 1 }); sound('playConfettiSound', smooth(150, 10, d));
+    }
+
     // Le grondement du feu, plus fort quand on s'approche.
     let nextRoar = 1;
     function roar(fire) {
@@ -249,7 +259,7 @@ const YearWheel = (function () {
     // Le détail d'un mois se fabrique morceau par morceau à l'approche, et se rend quand on est loin.
     const rank = id => C.MONTHS.findIndex(m => m.id === id), PIECES = [];
     Object.keys(S.NISAN).forEach(id => { if (!/^water/.test(id)) PIECES.push([id, 0, () => S.NISAN[id]()]); });   // la mer se voit de partout : elle reste
-    Object.keys(S.NEAR).forEach(id => PIECES.push([id, rank(id), () => S.near(id)]));
+    Object.keys(S.NEAR).forEach(id => PIECES.push([id, rank(id.split(':')[0]), () => S.near(id)]));
     function stream() {
         const at = C.angleAt(me.x, me.z), r = Math.hypot(me.x, me.z), tower = r < C.TOWER.r1 + 2;
         PIECES.forEach(p => {
@@ -263,7 +273,7 @@ const YearWheel = (function () {
     let seenFolk = [], folkFrame = -1;
     function folk() {
         if (folkFrame === frames) return seenFolk; folkFrame = frames; seenFolk = [];
-        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'line' || f[1] === 'dance' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4]]); }); });
+        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && f[1] === 'ring' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'seat' || f[1] === 'cheer' ? 0.14 : f[1] === 'line' || f[1] === 'dance' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4], p[5] || 0]); }); });
         return seenFolk;
     }
     // Envoie une forme : `turn`, le cap de son mois. On garde la boule qui la contient, pour savoir si elle est dans l'image.
@@ -282,7 +292,7 @@ const YearWheel = (function () {
         if (passing && dark >= 1) { const fn = passing; passing = null; fn(); }
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
-        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire);   // dans les vignes de Tou BéAv, le ciel s'éclaircit
+        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
         gloom += (Math.max(stormy, rainy, smoky) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
         const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;
@@ -299,7 +309,7 @@ const YearWheel = (function () {
             if (close2) CROSSING.forEach((q, k) => { const w = crossing(q), u = w[2], s = (q[3] || 1) * smooth(311.9, 312.9, u) * smooth(410, 408.5, u); living(q[0], w[0], C.ground(w[0], w[1]), w[1], C.axisOf(0), u * 1.65 + k, 0.46, s); });
             C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0 || over) return; const w = C.toWorld(0, h.u, h.v); add(forms.hamets.mesh, [w[0], C.ground(w[0], w[1]) + 0.5, w[1]], 2, [w[0], C.ground(w[0], w[1]) + 0.05, w[1], h.id * 2], [0, 0, 1.15, 0], forms.hamets.faces); });
         }
-        folk().forEach(q => living(q[0], q[1], C.ground(q[1], q[2]), q[2], q[3], q[4], q[5], q[6]));
+        folk().forEach(q => { const d = Math.hypot(q[1] - c.eye[0], q[2] - c.eye[2]); if (d < 190) living(d > 26 ? q[0] + '~' : q[0], q[1], C.ground(q[1], q[2]) + q[7], q[2], q[3], q[4], q[5], q[6]); });
         // La 'hanoukia : une lumière de plus par fiole trouvée, de droite à gauche.
         const lamps = quests.Kislev.done ? 8 : quests.Kislev.got.length; wicks.forEach((w, k) => { wicks[k] += ((k >= 8 - lamps ? 1 : 0) - w) * near(3.5, dt); });
         const fx = effects(add, over), far = Math.hypot(c.eye[0] - peak[0], c.eye[2] - peak[1]), shake = calm() ? 0 : quake();
@@ -317,7 +327,7 @@ const YearWheel = (function () {
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
         const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || ((inAv > 0.05 || hope > 0.05) && [porch[0], 44, porch[1]]) || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
             uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
                 uStorm: gloom, uBurn: st.burn * flick, uChar: fire.soot, uBlaze: inAv > 0.05 ? 0.6 * inAv : Math.min(1, st.burn) * mix(0.35, 0.62, ember),
                 // La grande clarté dans le ciel : au-dessus du Sinaï, ou, en Av, derrière le feu.
@@ -364,7 +374,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; }
+    function pause() { running = false; sound('playAdarBand', 0); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
@@ -424,7 +434,7 @@ const YearWheel = (function () {
         // Les murs et les garde-corps de la tour sont dans YearWheelCore ; ses objets se lisent sur les formes.
         Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'base' ? '' : 'tower-' + id)));
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
-        Object.keys(S.PEOPLE).forEach(id => work.push(() => { forms[id] = make(S.PEOPLE[id]()); }));
+        Object.keys(S.PEOPLE).forEach(id => work.push(() => { const m = S.PEOPLE[id](); forms[id] = make(m); forms[id + '~'] = make(S.thin(m, 0.12)); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
         work.push(() => { forms.sefer = make(S.sefer()); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
@@ -433,7 +443,7 @@ const YearWheel = (function () {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
-            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
+            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
             cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);

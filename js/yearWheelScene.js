@@ -122,6 +122,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         .replace('uniform vec3 uPillarC;', 'uniform vec3 uPillarC;uniform float uBlaze;').replace('(.3+4.2*fire),uNight)', '(.3+4.2*fire),uBlaze*step(2.2,vK.x))')
         // Un grand feu monte plus vite, et ses langues s'étirent et se tassent.
         .replace('y*2.6-uTime*2.6,vK.y*31.+uTime*.6));q.x+=(n-.5)*.75*y;', 'y*2.6-uTime*4.4,vK.y*31.+uTime*1.1));y=min(1.,y/(.72+.5*noise(vec3(uTime*3.1,vK.y*53.,2.))));q.x+=(n-.5)*1.05*y;')
+        // Un confetti (genre 4) : un petit rectangle de papier qui tourne sur lui-même et montre tantôt sa tranche, tantôt sa face.
+        .replace(' if(vK.x<.5||vK.x>4.5){', ' if(vK.x>3.5&&vK.x<4.5){float t=uTime*(2.+3.*fract(vK.y*3.7))+vK.y*47.,c=cos(t*.6),s=sin(t*.6),w=cos(t*1.7);vec2 q=mat2(c,-s,s,c)*vQ;if(abs(q.x)>.78||abs(q.y)>.12+.42*abs(w))discard;o=vec4(vC.rgb*(uSunC*(.2+.16*abs(w))+uHor*.5)*vC.a,vC.a);}\n else if(vK.x<.5||vK.x>4.5){')
         // La flamme d'une bougie (genre 1,3), dans W.glsl.candle.
         .replace('else if(vK.x<1.5){', 'else if(vK.x>1.2&&vK.x<1.5){${CANDLE}}\n else if(vK.x<1.5){'.replace('${CANDLE}', W.glsl.candle));
     // Le ciel couvert (uStorm) et la grande clarté (uHalo) viennent du « Don de la Torah ».
@@ -225,7 +227,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         m.style(COL.pale, MAT.paving).box(-10, -1.5, -R.out, 10, 0.03, -R.rim + 1);
         m.style(COL.wood, MAT.wood).box(-13, 14.4, -R.rim - 1.2, 13, 17.4, -R.rim + 1.2, 0.2); put(m, s => plate(s, 'אדר ב׳', 17), [0, 12.4, -R.rim + 1.5], {});
         if (!leap) { m.style(COL.dark, MAT.wood).box(-10, 0, -R.rim - 0.5, 10, 11, -R.rim + 0.3, 0.1).style(COL.brass, MAT.gold); [-6, 0, 6].forEach(x => m.box(x - 0.5, 0.4, -R.rim + 0.2, x + 0.5, 10.6, -R.rim + 0.7, 0.1)); }
-        put(m, s => scroll(s, 1), [0, 5.2, -U - 12], { tilt: 0.5 }); m.style(COL.wood, MAT.wood).lathe(0, -U - 12, [[5.4, 0], [5, 1], [1.4, 1.6], [1.2, 4], [3.6, 4.6], [0, 4.7]], 18);
+        put(m, s => scroll(s, 1), [0, 8.2, -U - 12], { tilt: -0.6 }); m.style(COL.wood, MAT.wood).lathe(0, -U - 12, [[5.4, 0], [5, 1], [1.4, 1.6], [1.2, 4], [3.6, 4.6], [0, 4.7]], 18); if (leap) root.YearWheelQuests.CANNONS2.forEach(p => put(m, cannon, [p[0], 0, p[1]]));
         return m;
     }
 
@@ -415,6 +417,38 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // Tou BéAv : les jeunes filles, toutes en blanc (Michna Taanit 4:8) ; seules la ceinture et la couleur des cheveux changent.
     [['whiteA', '#4a2b18', '#c9a24a'], ['whiteB', '#241712', '#8fb0c9'], ['whiteC', '#7a4a26', '#b9788a']].forEach(q => { PEOPLE[q[0]] = () => dress(F.girl({ robe: lin('#f4f1e8'), hair: lin(q[1]), belt: lin(q[2]) })); });
     // Les habits qui marchent. Le bas d'une robe suit la jambe qu'il couvre ; un garçon porte une tunique courte sur un pantalon.
+    // Pourim : ceux qui lèvent leur coupe, les tambourins, et les enfants déguisés (un roi, une reine, un bouffon).
+    const P = root.AliyaGameScene.person, toast = o => () => { const m = dress(P(Object.assign({ arms: 'greet' }, o))); m.style(COL.brass, MAT.gold, 2.2, 2.4).lathe(0.66, -0.4, [[0, 3.12], [0.09, 3.12], [0.03, 3.18], [0.03, 3.3], [0.13, 3.4], [0.16, 3.58], [0.13, 3.58], [0, 3.42]], 9); return m; };
+    const circlet = m => { m.style([1, 0.66, 0.22], MAT.gold).lathe(0, 0.03, [[0.285, 3.18], [0.3, 3.2], [0.3, 3.32], [0.285, 3.34], [0.27, 3.32], [0.27, 3.2]], 16); for (let k = 0; k < 7; k++) { const a = k / 7 * TAU, x = cos(a) * 0.285, z = 0.03 + sin(a) * 0.285; m.rod([x, 3.3, z], [x * 1.15, 3.52, z * 1.15], 0.045, 5).ball(x * 1.17, 3.54, z * 1.17, 0.05, 6); } return m; };
+    Object.assign(PEOPLE, {
+        toastA: toast({ robe: lin('#2f6f8f'), mantle: lin('#d9b04a'), beard: 0.32, headColor: lin('#f3eee2') }), toastB: toast({ robe: lin('#8a3a3a'), beard: 0.44, hair: lin('#b8b2a8'), belt: lin('#e0b04a'), headColor: lin('#e9dcc0') }),
+        reader: () => dress(P({ robe: lin('#efe9da'), mantle: lin('#2b3f73'), beard: 0.46, hair: lin('#cfc9bf'), arms: 'reach', reach: 2.2, headColor: lin('#f4f1e8') })),
+        king: () => circlet(dress(P({ robe: lin('#6a2f8a'), mantle: lin('#c33b32'), belt: lin('#f2c14e'), head: 'none', hair: lin('#3a2416') }))),
+        queen: () => circlet(dress(F.girl({ robe: lin('#d9538f'), hair: lin('#5a2f1a'), belt: lin('#f2c14e') }))),
+        jester: () => {
+            const m = dress(P({ robe: lin('#e8a21f'), mantle: lin('#2f8f6a'), belt: lin('#c33b32'), arms: 'greet', head: 'none', hair: lin('#8a4a22') })), hat = [lin('#c33b32'), lin('#2f6fb0'), lin('#7b2f8b')];
+            m.style(hat[0], MAT.cloth).lathe(0, 0.03, [[0.3, 3.14], [0.31, 3.2], [0.26, 3.36], [0, 3.44]], 14); [-1, 0, 1].forEach((s, k) => { const x = s * 0.5, z = s ? 0.02 : 0.5; m.style(hat[(k + 1) % 3], MAT.cloth).tube([[x * 0.25, 3.28, 0.03 + z * 0.2], [x * 0.62, 3.62, z * 0.6], [x, 3.5, z], [x * 1.12, 3.32, z * 1.1]], t => 0.17 * (1 - 0.8 * t) + 0.02, 8).style([1, 0.72, 0.25], MAT.gold).ball(x * 1.12, 3.28, z * 1.1, 0.07, 7); });
+            return m;
+        }
+    });
+    ['danceA', 'danceB', 'danceC'].forEach(id => { PEOPLE[id] = () => dress(F[id]()); });
+    // La même forme en bien plus léger, pour ceux que l'on voit de loin : les points d'une même petite case n'en font plus qu'un.
+    function thin(m, cell) {
+        const out = new M(), of = {}, to = [], v = m.v;
+        for (let k = 0; k < v.length; k += 14) {
+            const key = [0, 1, 2].map(q => Math.round(v[k + q] / cell)).concat(v[k + 9], Math.round(v[k + 6] * 50), Math.round(v[k + 7] * 50), Math.sign(Math.round(v[k + 10] * 4))).join();
+            if (of[key] === undefined) { of[key] = out.n++; for (let q = 0; q < 14; q++) out.v.push(v[k + q]); } else { const o = of[key] * 14; for (let q = 3; q < 6; q++) out.v[o + q] += v[k + q]; }
+            to.push(of[key]);
+        }
+        for (let o = 0; o < out.v.length; o += 14) { const n = V.norm([out.v[o + 3], out.v[o + 4], out.v[o + 5]]); for (let q = 0; q < 3; q++) out.v[o + 3 + q] = Number.isFinite(n[q]) ? n[q] : q === 1 ? 1 : 0; }
+        const seen = {}; for (let k = 0; k < m.i.length; k += 3) { const a = to[m.i[k]], b = to[m.i[k + 1]], c = to[m.i[k + 2]], key = [a, b, c].sort().join(); if (a === b || b === c || a === c || seen[key]) continue; seen[key] = 1; out.i.push(a, b, c); }
+        return out;
+    }
+    // Un canon à confettis : un tube rayé sur un socle, pointé vers le ciel. Sa bouche est à Q.CANNON_MOUTH.
+    function cannon(m) {
+        m.style(lin('#7b2f6b'), MAT.wood).lathe(0, 0, [[1.1, 0], [1.1, 0.4], [0.5, 0.7], [0, 0.7]], 18); ['#c33b32', '#e0b030', '#2f7f9e', '#e0b030', '#c33b32', '#4f8f3a'].forEach((c, k) => { const y = 0.6 + k * 0.4, r = 0.42 + k * 0.05; m.style(lin(c), MAT.fruit).lathe(0, 0, [[r, y], [r + 0.05, y + 0.4]], 18); });
+        return m.style([1, 0.66, 0.22], MAT.gold).lathe(0, 0, [[0.66, 2.96], [0.8, 3.02], [0.8, 3.1], [0.66, 3.14], [0.6, 3], [0.3, 0.8], [0, 0.8]], 18);
+    }
     function dress(m, trousers) {
         const v = m.v, SHORT = 1.06;
         for (let k = 0; k < v.length; k += 14) {
@@ -437,6 +471,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     const RAINY = { sunC: [1.5, 1.4, 1.25], zen: [0.1, 0.15, 0.24], hor: [0.36, 0.41, 0.48], gnd: [0.22, 0.19, 0.15], exp: 0.74 }, STORMY = { sunC: [1.15, 0.86, 0.68], zen: [0.05, 0.06, 0.11], hor: [0.24, 0.2, 0.22], gnd: [0.12, 0.09, 0.075], exp: 0.95 };
     function light(gloom, fire) { if (!gloom) return LIGHT; const out = { sun: LIGHT.sun }; ['sunC', 'zen', 'hor', 'gnd'].forEach(k => { out[k] = V.mix(LIGHT[k], V.mix(RAINY[k], STORMY[k], fire), gloom); }); out.exp = mix(LIGHT.exp, mix(RAINY.exp, STORMY.exp, fire), gloom); return out; }
     // `s` : { near : on voit Nissan de près, burn (0 à 1), marks : [[x, y, z, taille]], peak (0 à 1 : on est au sommet de la tour) }.
+    // Les couleurs des confettis, et combien de secondes vit une gerbe.
+    const PAPER = ['#e0392f', '#f2b21f', '#2f8fd9', '#a044c0', '#4cab3c', '#f07ab0'].map(lin), BURST = 6;
     function puffs(t, s) {
         const out = [], N = C.NISAN, w = (u, v) => C.toWorld(0, u, v);
         // La clarté du Séfer Torah, au sommet de la tour, la lueur sous lui, dans le vide où il flotte, et des étincelles qui montent en tournant.
@@ -464,11 +500,18 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         if (s.rain) out.push(...W.splashes(t, s.rain.x, s.rain.z, s.rain.much));
         if (s.sinai) out.push(...W.sinai(t, s.sinai));
         if (s.blaze) out.push(...W.blaze(t, s.blaze));
-        // Pourim : des confettis.
-        if (s.party) for (let k = 0; k < 130 * s.party.much; k++) { const a = k * 2.399 + sin(t + k) * 0.05, r = 2 + Math.sqrt(k / 130) * 17, q = (t * 0.16 + k * 0.618) % 1, c = [[1.9, 0.3, 0.3], [1.9, 1.3, 0.2], [0.3, 1, 1.9], [1.3, 0.4, 1.7], [0.4, 1.6, 0.5]][k % 5]; out.push([s.party.x + cos(a) * r + sin(t * 2 + k), 21 * (1 - q), s.party.z + sin(a) * r, 0.34, c[0], c[1], c[2], 0.95, 3, 0]); }
+        // Pourim : des confettis, qui tombent (`party`) ou qu'un canon vient de lancer (`bursts` : [{ x, y, z, age, seed, much }, …]). Ils montent d'un coup, freinent, puis redescendent en voletant.
+        (s.bursts || []).forEach(b => {
+            const age = b.age, slow = (1 - Math.exp(-1.7 * age)) / 1.7; if (age < 0.16) out.push([b.x, b.y + 0.6, b.z, 4.5 * (1 - age / 0.2), 2.2, 1.6, 0.6, 0.7, 3, 0]);
+            for (let k = 0; k < 95 * b.much; k++) {
+                const n = q => noise(k * 1.7 + b.seed * 3.1, q * 5.3 + b.seed), a = n(1) * TAU * 2 + k, wide = (1.5 + 8 * n(2)) * slow, y = b.y + (11 + 12 * n(3)) * slow - 2.3 * max(0, age - 0.35), c = PAPER[k % PAPER.length], sway = 0.5 * smooth(0.5, 1.5, age);
+                if (y > 0.1) out.push([b.x + cos(a) * wide + sway * sin(t * 2.3 + k), y, b.z + sin(a) * wide + sway * cos(t * 1.9 + k * 2), 0.3, c[0], c[1], c[2], smooth(BURST, BURST - 1.2, age), 4, k * 0.137]);
+            }
+        });
+        if (s.party) for (let k = 0; k < 130 * s.party.much; k++) { const a = k * 2.399 + sin(t + k) * 0.05, r = 2 + Math.sqrt(k / 130) * 17, q = (t * 0.16 + k * 0.618) % 1, c = PAPER[k % PAPER.length]; out.push([s.party.x + cos(a) * r + sin(t * 2 + k), 21 * (1 - q), s.party.z + sin(a) * r, 0.3, c[0], c[1], c[2], 0.95, 4, k * 0.137]); }
         (s.marks || []).forEach(p => { for (let k = 0; k < 5; k++) out.push([p[0], p[1] + k * 0.6, p[2], (1 - k * 0.12) * p[3], 1.5, 0.98, 0.28, 0.34 + 0.1 * sin(t * 4 - k), 3, 0]); });
         return out;
     }
 
-    root.YearWheelScene = { KIT: { put, plate, spot, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, MATSOT, PEOPLE, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
+    root.YearWheelScene = { KIT: { put, plate, spot, cannon, around, stand, scroll, shofar, goblet, candle, tablets, crown, sheaf, matsa, soft, house, COL, MAT }, shaders, NAMES, ATLAS, month, rimPart, gate, plaza, clouds, balcony, NISAN, MATSOT, PEOPLE, thin, BURST, palm, hamets, light, puffs, mount: W.mount, drops: W.drops };
 }(self));

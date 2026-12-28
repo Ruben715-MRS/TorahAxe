@@ -284,6 +284,58 @@ function playNoiseBurst(ctx, start, duration, opts = {}) {
     } catch (e) {}
 }
 
+// --- LA FANFARE D'ADAR (« La roue de l'année ») ---
+// « Michénikhnas Adar marbim bessim'ha » (Taanit 29a), l'air populaire que l'on chante partout, relevé sur trois partitions qui concordent (jewishmusician.com, israelinote.com, « Purim Medley » de B. Moalem).
+// Chaque mesure : [[note, durée], …], en demi-tons au-dessus du ré (null : un silence), en croches (huit par mesure) ; puis ses deux accords : [basse, tierce mineure ?].
+const ADAR_SONG = (function () {
+    const mi = [[-5, 1], [4, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1]], adar = [[null, 1], [5, 2], [4, 1], [5, 1], [7, 1], [4, 2]], end = last => [[7, 2], [4, 2], [2, 1], [0, 1], [2, 1], [last, 1]];
+    const D = [0], G = [5], A = [-5], Em = [2, 1];
+    return [
+        [mi, D, D], [mi, D, D], [end(0), D, A], [[[4, 8]], D, D], [mi, D, D], [mi, D, D], [end(4), D, A], [[[0, 2], [0, 2], [2, 2], [4, 2]], D, D],
+        [adar, G, D], [adar, G, D], [end(0), D, A], [[[4, 8]], D, D], [adar, Em, D], [adar, Em, D], [end(4), D, A], [[[0, 8]], D, D]
+    ];
+})(), ADAR_BEAT = 60 / 168;
+// Joue la mesure `n` à l'instant `t` : la clarinette (doublée à la tierce ou à l'octave une fois sur deux), l'accordéon sur les contretemps, la basse sur les temps, et le tambourin.
+function playAdarBar(ctx, out, n, t) {
+    const bar = ADAR_SONG[n % ADAR_SONG.length], again = Math.floor(n / ADAR_SONG.length) % 2, eighth = ADAR_BEAT / 2, hz = q => 587.33 * Math.pow(2, q / 12);
+    const voice = (type, freq, at, long, volume, cut, attack) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), soft = ctx.createBiquadFilter(); osc.type = type; osc.frequency.value = freq; soft.type = 'lowpass'; soft.frequency.value = cut;
+        gain.gain.setValueAtTime(0.0001, at); gain.gain.linearRampToValueAtTime(volume, at + attack); gain.gain.setValueAtTime(volume * 0.8, at + Math.max(attack, long * 0.7)); gain.gain.linearRampToValueAtTime(0.0001, at + long);
+        osc.connect(soft); soft.connect(gain); gain.connect(out); osc.start(at); osc.stop(at + long + 0.02); return osc;
+    };
+    const hiss = (at, long, volume, from) => { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = getNoiseBuffer(ctx); f.type = 'highpass'; f.frequency.value = from; g.gain.setValueAtTime(volume, at); g.gain.exponentialRampToValueAtTime(0.0001, at + long); s.connect(f); f.connect(g); g.connect(out); s.start(at); s.stop(at + long + 0.02); };
+    let at = t; bar[0].forEach(([q, l]) => {
+        const long = l * eighth * (l > 1 ? 0.94 : 0.84);
+        if (q !== null) { voice('square', hz(q), at, long, 0.16, 2300, 0.012).detune.setValueAtTime(-18, at); voice('triangle', hz(q), at, long, 0.2, 5000, 0.012); if (again) voice('sawtooth', hz(q + 12), at, long, 0.035, 4200, 0.02); }
+        at += l * eighth;
+    });
+    for (let beat = 0; beat < 4; beat++) {
+        const c = bar[beat < 2 ? 1 : 2], on = t + beat * ADAR_BEAT, off = on + eighth, low = beat % 2 ? (c[0] > 0 ? c[0] - 29 : c[0] - 17) : c[0] - 24;
+        voice('triangle', hz(low), on, ADAR_BEAT * 0.8, 0.34, 900, 0.008);
+        [0, c[1] ? 3 : 4, 7].forEach(q => voice('sawtooth', hz(c[0] + q - 12), off, eighth * 0.7, 0.05, 1900, 0.01));
+        hiss(on, 0.07, beat % 2 ? 0.16 : 0.08, 6500); hiss(off, 0.05, 0.07, 7500);
+    }
+}
+// Appelée à chaque image, avec la force voulue (0 à 1) : la musique avance tant qu'on l'appelle, s'éteint en douceur, et reprend au début quand on revient.
+let adarBand = null;
+function playAdarBand(level) {
+    if (!level && !adarBand) return;
+    const ctx = getAudioCtx(); if (!ctx) { adarBand = null; return; }
+    try {
+        const now = ctx.currentTime;
+        if (!level) { const old = adarBand.out; old.gain.cancelScheduledValues(now); old.gain.setTargetAtTime(0, now, 0.12); setTimeout(() => old.disconnect(), 1200); adarBand = null; return; }
+        if (!adarBand || adarBand.ctx !== ctx) { const out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination); adarBand = { ctx, out, bar: 0, next: now + 0.15 }; }
+        adarBand.out.gain.setTargetAtTime(level * 0.34, now, 0.3);
+        if (adarBand.next < now) adarBand.next = now + 0.1;
+        while (adarBand.next < now + 0.35) { playAdarBar(ctx, adarBand.out, adarBand.bar++, adarBand.next); adarBand.next += ADAR_BEAT * 4; }
+    } catch (e) {}
+}
+// Un canon à confettis : un « pop » rond, puis un petit souffle de papier.
+function playConfettiSound(volume) {
+    const ctx = getAudioCtx(); if (!ctx || !(volume > 0.01)) return;
+    const now = ctx.currentTime + 0.01; playNote(ctx, 420, now, 0.13, { type: 'sine', glideTo: 90, volume: 0.32 * volume, attack: 0.003 }); playNoiseBurst(ctx, now, 0.5, { type: 'highpass', from: 2500, volume: 0.14 * volume });
+}
+
 let chompToggle = false;
 
 // `kind` : 'shoot' (tir du vaisseau), 'explosion' (une carte touchée), 'chomp' (un pas de Pac-Man, en « ouaka-ouaka »), 'flap' (un battement

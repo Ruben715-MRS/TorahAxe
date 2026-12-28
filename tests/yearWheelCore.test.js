@@ -332,3 +332,56 @@ test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la f�
         assert.ok(P.find(p => p.id === id).lead.length > 60, name); if (feast) assert.ok(feasts.includes(feast[1]), name);
     });
 });
+
+// --- Les fruits, les paniers, et la fête d'Adar ---
+// Les morceaux d'une forme dont la matière est `mat`, dans un rayon autour d'un point : [x, y, z] de chaque sommet.
+const points = (m, mat, x, z, r) => { const out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === mat && Math.hypot(m.v[k] - x, m.v[k + 2] - z) < r) out.push([m.v[k], m.v[k + 1], m.v[k + 2]]); return out; };
+test('les fruits d’un arbre sont sur son feuillage, et tout autour', () => {
+    const MAT = S.KIT.MAT, shevat = S.near('Shevat'), tishri = S.near('Tishri');
+    [[shevat, 264, 58], [shevat, 336, -66], [shevat, 337, 66], [tishri, 206, -40.5]].forEach(([m, u, v]) => {
+        const leaf = points(m, MAT.leaf, v, -u, 7), fruit = points(m, MAT.fruit, v, -u, 7).filter(p => p[1] > 2.5), c = [0, 1, 2].map(q => leaf.reduce((s, p) => s + p[q], 0) / leaf.length), name = u + ' ' + v;
+        assert.ok(fruit.length > 300, name + ' : des fruits');
+        // Aucun fruit en l'air : il y a toujours des feuilles à côté.
+        fruit.forEach(p => assert.ok(leaf.some(q => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1.75), name + ' : un fruit en l’air ' + p.map(q => q.toFixed(1)).join()));
+        // Des fruits de tous les côtés, en haut comme en bas.
+        const parts = new Set(fruit.map(p => Math.floor((Math.atan2(p[2] - c[2], p[0] - c[0]) + Math.PI) / (Math.PI / 4) * 0.9999) + (p[1] > c[1] ? 'h' : 'b'))); assert.strictEqual(parts.size, 16, name + ' : ' + parts.size + ' côtés sur 16');
+    });
+});
+test('les paniers ont un fond, et les fruits sont dedans', () => {
+    const MAT = S.KIT.MAT;
+    ['grape', 'fig', 'pomegranate', 'olive', 'date'].forEach(id => {
+        const m = S.ITEMS[id](), osier = points(m, MAT.wicker, 0, 0, 9); assert.ok(osier.some(p => Math.hypot(p[0], p[2]) < 0.01 && p[1] < 0.2), id + ' : le fond');
+        assert.ok(m.heap.length >= 10, id); m.heap.forEach(p => assert.ok(Math.hypot(p[0], p[2]) < 1.05 - 0.1 && p[1] < 0.85 + 0.42 && p[1] > 0.4, id + ' : ' + p.join()));
+        // Au bord du panier, les fruits touchent l'osier : leur milieu est plus bas que le rebord.
+        assert.ok(m.heap.filter(p => Math.hypot(p[0], p[2]) > 0.55).some(p => p[1] < 0.86), id + ' : au bord');
+    });
+    ['wheat', 'barley'].forEach(id => assert.ok(points(S.ITEMS[id](), MAT.wicker, 0, 0, 0.01).length > 0, id + ' : le fond'));
+});
+test('Adar : une table immense pleine de convives, et dix personnes au moins devant la Méguila', () => {
+    const F = Q.FOLK.Adar, i = rank('Adar'), seats = F.filter(f => f[1] === 'seat'), R = Q.READING;
+    assert.ok(Q.FEAST.long * 2 >= 60); assert.ok(seats.length >= 20); [1, -1].forEach(s => assert.ok(seats.filter(f => (f[2] - Q.FEAST.u) * s > 0).length >= 8));
+    assert.ok(F.filter(f => f[1] === 'dance').length >= 8 && F.filter(f => f[1] === 'cheer').length >= 8, 'on danse sans attendre la fin de la quête');
+    // Chacun regarde la table de lecture, sans être collé à elle ni à son voisin.
+    const crowd = F.filter(f => f[1] === 'at' && f[0] !== 'reader'); assert.ok(crowd.length >= 10, crowd.length + ' personnes');
+    crowd.forEach((f, n) => { const du = R.u - f[2], dv = R.v - f[3], d = Math.hypot(du, dv); assert.ok(d > 8 && d < 20); assert.ok((Math.cos(f[4]) * du + Math.sin(f[4]) * dv) / d > 0.99, f.join()); crowd.slice(n + 1).forEach(g => assert.ok(Math.hypot(f[2] - g[2], f[3] - g[3]) > 2.4)); });
+    const reader = F.find(f => f[0] === 'reader'); assert.ok(reader[2] < R.u && Math.cos(reader[4]) > 0.99, 'le lecteur, derrière la table, face à eux');
+    // On marche entre la lecture et le reste : rien d'autre à moins de neuf coudées de la table.
+    assert.ok(Q.QUESTS.Adar.items.every(t => Math.hypot(t.u - R.u, t.v - R.v) > 9));
+    // Assis : le corps descend ; les années de treize mois, seuls ceux de la ronde finale vont au balcon.
+    assert.ok(Q.folkAt(i, seats.find(f => f[0] === 'manA'), 2, 0)[5] < -0.3); assert.strictEqual(F.filter(f => f[1] === 'ring').length, 6); assert.match(read('js/app/year-wheel.js'), /f\[1\] === 'ring' && world\.leap/);
+    // De loin, chacun est dessiné en bien plus léger.
+    Object.keys(S.PEOPLE).forEach(id => { const m = S.PEOPLE[id](), t = S.thin(m, 0.12); assert.ok(t.i.length < m.i.length * 0.5 && t.i.length > 1500, id + ' : ' + t.i.length / 3); assert.ok(t.v.every(Number.isFinite) && t.i.every(k => k < t.n), id); });
+});
+test('les confettis partent d’un canon, montent, redescendent, et tiennent dans ce que le moteur dessine', () => {
+    const none = S.puffs(3, {}).length, at = age => S.puffs(3, { bursts: [{ x: 0, y: 3, z: 0, age, seed: 4, much: 1 }] }).slice(none).filter(p => p[8] === 4), high = age => { const l = at(age); return l.reduce((s, p) => s + p[1], 0) / l.length; };
+    assert.ok(at(0.5).length > 80); assert.ok(high(1.2) > high(0.1) + 4 && high(4) < high(1.2) - 2); at(2).forEach(p => assert.ok(p.length === 10 && p.every(Number.isFinite)));
+    assert.ok(at(S.BURST).every(p => p[7] === 0), 'ils s’effacent'); const all = [0.1, 2.9, 5.7].map(age => ({ x: 0, y: 3, z: 0, age, seed: 2, much: 1 })); assert.ok(S.puffs(3, { bursts: all, party: { x: 0, z: 0, much: 1 } }).length < 520);
+    assert.match(S.shaders.puffFs, /vK\.x>3\.5&&vK\.x<4\.5/); assert.strictEqual(Q.CANNONS.length, 4);
+});
+test('la musique d’Adar : seize mesures pleines, l’air de « Michénikhnas Adar », et le réglage du son est respecté', () => {
+    const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.song = ADAR_SONG; this.band = playAdarBand; this.state = () => adarBand; this.appSettings = appSettings;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
+    assert.strictEqual(box.song.length, 16); box.song.forEach((b, n) => assert.strictEqual(b[0].reduce((s, q) => s + q[1], 0), 8, 'mesure ' + n));
+    // Sol mi do do do do do do… sol mi ré do ré do mi (ici en ré).
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(box.song[0][0].map(q => q[0]))), [-5, 4, 0, 0, 0, 0, 0, 0]); assert.deepStrictEqual(JSON.parse(JSON.stringify(box.song[2][0].map(q => q[0]))), [7, 4, 2, 0, 2, 0]);
+    box.band(1); assert.strictEqual(box.state(), null, 'son coupé : rien'); assert.match(read('js/app/year-wheel.js'), /function pause\(\) \{ running = false; sound\('playAdarBand', 0\); \}/);
+});

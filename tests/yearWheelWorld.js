@@ -11,7 +11,7 @@ module.exports = function yearWheelWorld() {
     for (let i = 0; i < 12; i++) { add('month' + i, S.month(i), C.axisOf(i)); add('gate' + i, S.gate(i), i * C.SECTOR); }
     add('balcony', S.balcony(true), 0); Object.keys(S.TOWER).forEach(id => { if (id !== 'base') add(id, S.TOWER[id](), 0); });
     ['food', 'houses'].forEach(id => add(id, S.NISAN[id](), C.axisOf(0)));
-    Object.keys(S.NEAR).forEach(id => add(id, S.near(id), C.axisOf(C.MONTHS.findIndex(m => m.id === id))));
+    Object.keys(S.NEAR).forEach(id => add(id, S.near(id), C.axisOf(C.MONTHS.findIndex(m => m.id === id.split(':')[0]))));
     C.NISAN.palms.forEach((p, k) => { const w = C.toWorld(0, p[0], p[1]); add('palm' + k, S.palm(1 + k % 2)(), 0, [w[0], C.ground(w[0], w[1]), w[1]]); });
     return (made = { C, S, Q: globalThis.YearWheelQuests, world, faces, times });
 };
