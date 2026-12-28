@@ -9,10 +9,11 @@
 // Les formes : js/yearWheelMonths.js. Les textes : ui/fr.json et ui/en.js (`yearwheel`).
 //
 // Sources : Omer, Lag BaOmer (Choul'han Aroukh, Ora'h 'Haïm 493) ; Pessa'h Chéni (Bamidbar 9:9-12) ; verdure de Chavouot (Rama 494:3) ; prémices (Bamidbar 28:26) ; les malheurs du 17 Tamouz
-// et du 9 Av (Michna Taanit 4:6) ; Zacharie 8:19 ; la haine gratuite (Yoma 9b) ; le deuil et la joie de Jérusalem (Taanit 30b) ; les étapes de la techouva (Rambam, Hilkhot Techouva 2:2 et 2:9) ;
+// et du 9 Av (Michna Taanit 4:6) ; Zacharie 8:19 ; le feu mis au Temple le 9 Av vers le soir (Taanit 29a) ; les 410 et 420 ans (Yoma 9a) ; la haine gratuite (Yoma 9b) ; le deuil et la joie de Jérusalem (Taanit 30b) ; les étapes de la techouva (Rambam, Hilkhot Techouva 2:2 et 2:9) ;
 // les quatre espèces (Vayikra 23:40) ; la pluie dès le 7 'Hechvan (Michna Taanit 1:3) ; le déluge (Béréchit 7:11, Roch Hachana 11b) ; la fiole (Chabbat 21b) ; la date du siège (Ye'hezkel 24:1-2) ;
 // les 8 et 9 Tévet (Meguilat Taanit, dernier chapitre) ; Esther en Tévet (Esther 2:16) ; les sept espèces (Devarim 8:8) ; les mitsvot de Pourim (Esther 9:22, Méguila 7a-b) ; le 7 Adar (Méguila 13b).
-// À RELIRE PAR UN RAV : tous les textes de ces quêtes, l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne.
+// À RELIRE PAR UN RAV : tous les textes de ces quêtes, l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne
+// (en Av : la phrase sur l'incendie, et le Temple montré en feu avec les mesures de la Michna Middot, donc celles du second Temple).
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory(require('./yearWheelCore.js'));
     else root.YearWheelQuests = factory(root.YearWheelCore);
@@ -33,7 +34,7 @@
             places: [['ruth', 208, -34, 12], ['bikourim', 208, 34, 12]]
         },
         Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18]] },
-        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[332, -60], [338, -31], [332, 0], [338, 31], [332, 60]]), places: [['ruins', 370, 0, 27]] },
+        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23]] },
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 14], ['selihot', 366, -62, 21]] },
         Tishri: {
             kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
@@ -89,7 +90,7 @@
         Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5),
         Sivan: [['manA', 'at', 268, -34, 0], ['womanA', 'at', 264, -28, 0.1], ['kid', 'at', 270, -25, 0], ['manB', 'at', 272, 25, 0], ['womanB', 'at', 266, 31, -0.1], ['manC', 'at', 270, 37, 0], ['kid', 'at', 264, 25, 0]],
         Tamuz: [['manC', 'at', 350, -16, 0.4], ['womanB', 'at', 346, 17, -0.4]],
-        Av: [['manB', 'at', 343, -15, 0.2], ['womanA', 'at', 343, 16, -0.2]],
+        Av: [['manB', 'at', 329, -16, 0.2], ['womanA', 'at', 328, 16, -0.2]],
         Elul: [['manA', 'line', 288, 40, 350, -46, 0], ['manB', 'line', 288, 40, 350, -46, 24], ['kid', 'line', 288, 40, 350, -46, 28], ['manC', 'line', 288, 40, 350, -46, 56]],
         Tishri: [['manA', 'at', 372, -50, 2.6], ['kid', 'at', 367, -36, -2.4], ['womanA', 'at', 356, -58, 0.4], ['manC', 'at', 398, -8, 0.3], ['manB', 'at', 398, 8, -0.3]],
         Heshvan: [['manB', 'line', 401.5, -62, 401.5, 62, 0]],

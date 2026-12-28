@@ -97,9 +97,14 @@
         },
         Av(m, on) {
             Q.QUESTS.Av.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'ט׳ באב', 6), [0, 2, 0.72]); }, 254, -9);
-            // Un escalier vers l'esplanade, et des pierres tombées.
-            m.style(COL.brick, MAT.stone); for (let k = 0; k < 8; k++) m.box(-7, -1, -359.2, 7, 0.87 * (k + 1), -355 + (8 - k) * 1.5, 0.08);
-            const rnd = random(5); for (let k = 0; k < 40; k++) { const a = rnd() * TAU, r = 27 + rnd() * 22, u = 372 + cos(a) * r * 0.8, v = sin(a) * r * 1.5; if (abs(v) < 34 && u > 350 && u < 392 || u < 344 || u > 414 || abs(v) < 9) continue; const t = 0.7 + rnd() * 1.4; on(s => s.style(COL.pale, MAT.stone).box(-t * 1.3, -0.4, -t, t * 1.3, t * 1.1, t, 0.15), u, v, rnd() * 3); }
+            // Des pierres tombées autour de l'esplanade ; dans la grande entrée, des pierres et des poutres de cèdre brûlées, couchées (dressées, elles se croiseraient) : on n'entre pas dans le feu.
+            const rnd = random(5); for (let k = 0; k < 46; k++) { const v = (k % 2 ? 1 : -1) * (32 + rnd() * 24), u = 340 + rnd() * 72, t = 0.7 + rnd() * 1.4; on(s => s.style(COL.pale, MAT.stone).box(-t * 1.3, -0.4, -t, t * 1.3, t * 1.1, t, 0.15), u, v, rnd() * 3); }
+            put(m, s => {
+                // Un mur de gros blocs tombés, serrés et tous de travers, puis d'autres qui ont roulé devant.
+                [-4.4, -2.2, 0, 2.2, 4.4].forEach((x, k) => [0, 1, 2].forEach(r => { const w = 1.5 + 0.35 * noise(k * 3, r), h = 1.05 + 0.3 * noise(r * 5, k); put(s, b => b.style(COL.pale, MAT.scorched).box(-w, -h, -1.1, w, h, 1.1, 0.16), [x + (r % 2 ? 1 : 0) * 0.9 - 0.4, 0.8 + r * 1.95, -0.3 + 0.9 * noise(k, r * 7)], { yaw: (noise(k, r + 3) - 0.5) * 1.1, roll: (noise(k + 9, r) - 0.5) * 0.7, tilt: (noise(k, r + 20) - 0.5) * 0.5 }); }));
+                for (let k = 0; k < 8; k++) { const w = 0.5 + 0.5 * noise(k, 4); put(s, b => b.style(COL.pale, MAT.scorched).box(-w * 1.3, -w * 0.7, -w, w * 1.3, w * 0.7, w, 0.12), [-5.4 + k * 1.5, 0.25 + 0.2 * noise(k, 8), 1.7 + 1.2 * noise(k, 2)], { yaw: k * 1.3, roll: (noise(k, 6) - 0.5) * 0.9 }); }
+                [[-5.6, 4.4, 1.4, 1.6, 7.1, 0.3], [-1.8, 5.1, 0.8, 5.2, 7.9, -0.4], [-4.9, 0.7, 3.4, 0.6, 1.3, 3.1]].forEach(q => s.style(lin('#2a1a12'), MAT.wood).rod([q[0], q[1], q[2]], [q[3], q[4], q[5]], 0.5, 8));
+            }, (p => [p[2], p[1], -p[0]])(C.templeAt(-94, 144, -317.5)));
             [[206, -32], [208, 34], [262, 52], [260, -54]].forEach((p, k) => on(s => cypress(s, k), p[0], p[1])); wild(m, 4, 130, [lin('#8d7d52'), lin('#75683f')], []);
         },
         Elul(m, on) {
@@ -192,7 +197,11 @@
         // La brèche se remplit de verdure et de fleurs.
         Tamuz: () => { const m = new M(), rnd = random(9); for (let k = 0; k < 230; k++) { const u = 350 + rnd() * 30, v = (rnd() - 0.5) * 38, y = C.monthGround(3, u, v); daisy(m, v, y, -u, [lin('#e8d9c4'), lin('#e0b030'), lin('#c86a9a')][k % 3], 1.3 + rnd()); } return m; },
         // Le Temple que l'on espère : un dessin de lumière au-dessus de l'esplanade.
-        Av: () => { const m = new M().style([2.6, 1.8, 0.75], MAT.glow), y = 9, line = (a, b, r) => m.rod(a, b, r || 0.28, 6), z = -372, W = 19, H = 40; [[-W, 5], [W, 5], [-W, -11], [W, -11]].forEach(p => line([p[0], y, z + p[1]], [p[0], y + H, z + p[1]], 0.36)); [y, y + H].forEach(h => { line([-W, h, z + 5], [W, h, z + 5], 0.36); line([-W, h, z - 11], [W, h, z - 11]); [-W, W].forEach(x => line([x, h, z + 5], [x, h, z - 11])); }); [-13, -7.5, 7.5, 13].forEach(x => line([x, y, z + 5], [x, y + 30, z + 5])); line([-W, y + 30, z + 5], [W, y + 30, z + 5]); [-4.5, 4.5].forEach(x => line([x, y, z + 5], [x, y + 20, z + 5], 0.36)); line([-4.5, y + 20, z + 5], [4.5, y + 20, z + 5], 0.36); for (let k = 0; k <= 12; k++) line([mix(-W, W, k / 12), y + H, z + 5], [mix(-W, W, k / 12), y + H + 2.4, z + 5], 0.16); return m; },
+        Av: () => {   // un dessin de lumière sur les arêtes du Temple : l'espoir de le voir reconstruit
+            const m = new M().style([2.6, 1.8, 0.75], MAT.glow), at = (x, y, z) => { const p = C.templeAt(x, y, -317.5 + z); return [p[2], p[1], -p[0]]; }, line = (a, b, r) => m.rod(at(...a), at(...b), r || 0.24, 6);
+            const block = (x0, x1, y0, y1, z) => { [y0, y1].forEach(y => { [x0, x1].forEach(x => line([x, y, -z], [x, y, z])); [-z, z].forEach(d => line([x0, y, d], [x1, y, d])); }); [x0, x1].forEach(x => [-z, z].forEach(d => line([x, y0, d], [x, y1, d], 0.32))); };
+            block(-117, -91, 144.6, 246, 53); block(-196, -117, 139, 191, 38); block(-192, -117, 191, 243, 24); [-11.6, 11.6].forEach(z => line([-91.4, 144, z], [-91.4, 184, z], 0.32)); line([-91.4, 184, -11.6], [-91.4, 184, 11.6], 0.32); return m;
+        },
         // Les quatre espèces, posées sur la table de la soucca.
         Tishri: () => { const m = new M(), y = C.monthGround(6, 374, -44) + 2.45; ['loulav', 'hadass', 'arava'].forEach((id, k) => put(m, s => { const q = ITEMS[id](); s.v = q.v; s.i = q.i; s.n = q.n; }, [-45.4 + (k ? (k - 1.5) * 0.5 : 0), y, -374], { size: 0.85 })); put(m, s => { const q = ITEMS.etrog(); s.v = q.v; s.i = q.i; s.n = q.n; }, [-42.6, y, -374], { size: 0.7 }); return m; },
         // La pluie est venue : le blé lève dans tous les sillons.

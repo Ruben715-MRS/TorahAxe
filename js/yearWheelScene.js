@@ -53,9 +53,9 @@ ${W.glsl.top}void main(){
   float g=vUv.x<0.?0.:smoothstep(.2,.65,texture(uAtlas,vUv).r),f=fbm(P*.16+vec3(0.,-uTime*.22,0.));
   vec3 c=mix(vec3(3.1,2.3,1.25),vec3(5.2,4.4,3.),smoothstep(.25,.75,f))*(.86+.14*abs(dot(N,Vw)))*mix(.62,1.15,smoothstep(20.,170.,dist));c=mix(c,vec3(.035,.014,.006),g);
   float w=1.-exp(-pow(dist*uFog,1.35));o=vec4(mix(c,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.92,w*.6),1.);return;}
- if(vMat==1||vMat==15){metal=1.;float g=noise(P*2.);rough=.3+.16*g;base*=.82+.25*g;N=bump(N,P,g*.03*near);}
- else if(vMat==2||vMat==14||vMat==11||vMat==16){vec2 size=vMat==14?vec2(5.2,3.6):vMat==16?vec2(2.2,1.1):vec2(4.6,2.1);vec2 b=blocks(vMat==14?vUv:face,size);float far=smoothstep(420.,90.,dist),g=fbm(P*.8);
-  base*=mix(1.,.8+.34*b.y,far)*(.82+.34*g);base*=mix(1.,mix(.58,1.,b.x),far);N=bump(N,P,(b.x*.09+g*.06)*near);rough=vMat==11?.4:.85;}
+ if(vMat==1||vMat==15||vMat==48){metal=1.;float g=noise(P*2.);rough=.3+.16*g;base*=.82+.25*g;N=bump(N,P,g*.03*near);}
+ else if(vMat==2||vMat==14||vMat==11||vMat==16||vMat==47){vec2 size=vMat==14?vec2(5.2,3.6):vMat==16?vec2(2.2,1.1):vec2(4.6,2.1);vec2 b=blocks(vMat==14?vUv:face,size);float far=smoothstep(420.,90.,dist),g=fbm(P*.8);
+  base*=mix(1.,.8+.34*b.y,far)*(.82+.34*g);base*=mix(1.,mix(.58,1.,b.x),far);N=bump(N,P,(b.x*.09+g*.06)*near);rough=vMat==11||vMat==47?.4:.85;}
  else if(vMat==3){float g=fbm(P*.8);base*=.78+.4*g;N=bump(N,P,g*.1*near);}
  else if(vMat==4){float n=noise(P*5.3),q=noise(P*11.);float rim=clamp(dot(normalize(vNor),Vw),-1.,1.);if(dist<160.&&n*.65+q*.35>.42+abs(rim)*.75)discard;base*=.45+.75*n+.35*q;thin=.45;N=normalize(N+(vec3(noise(P*4.1),noise(P*4.7+9.),noise(P*4.3+4.))-.5)*1.5);ao=.55+.45*smoothstep(-.6,.7,vNor.y);}
  else if(vMat==5){
@@ -95,7 +95,7 @@ ${W.glsl.top}void main(){
   base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));o=vec4(mix(base,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.95,fogc),1.);return;}
  else if(vMat==46){float g=texture(uAtlas,vUv).r;base=mix(base*(.8+.3*noise(P*5.)),vec3(.86,.6,.25),g);metal=g*.8;rough=mix(.85,.4,g);N=bump(N,P,g*.05*near);}
  else if(vMat==36){rough=.08;extra=base*(.25+.35*pow(1.-clamp(dot(N,Vw),0.,1.),2.));}
-${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4),vMat==5?.3:.16);
+${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadowAt(P,G0*sign(dot(G0,uSun)+1e-4),vMat==5?.3:.16);
  vec3 amb=mix(uGnd*.8,mix(uHor,uZen,.42),N.y*.5+.5)*ao;
  vec3 diff=amb+uSunC*max(NL,0.)*sh+uSunC*thin*(max(-NL,0.)*.6*mix(.4,1.,sh)+.04);
  vec3 fd0=uFireP-P;diff+=uFireC/(1.+dot(fd0,fd0)*.02)*(max(dot(N,normalize(fd0)),0.)*.9+.1);
@@ -251,6 +251,13 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
     const stand = (m, r, y) => m.style(COL.wood, MAT.wood).lathe(0, 0, [[0, 0], [r, 0], [r, y * 0.6], [r * 0.93, y], [0, y]], 28).style(COL.brass, MAT.gold).lathe(0, 0, [[r + 0.05, y * 0.3], [r + 0.3, y * 0.42], [r + 0.05, y * 0.54]], 28);
     // Un coussin de velours rouge, avec son galon d'or, sous une couronne.
     const cushion = (m, r, y) => { m.style(lin('#7a1420'), MAT.cloth).lathe(0, 0, [[0, y], [r * 0.92, y], [r, y + 0.7], [r * 0.99, y + 1.2], [r * 0.86, y + 1.9], [0, y + 2.05]], 40); const line = []; for (let k = 0; k <= 48; k++) { const a = k / 48 * TAU; line.push([sin(a) * r, y + 0.85, cos(a) * r]); } return m.style(COL.brass, MAT.gold).tube(line, 0.2, 6); };
+    // Une partie du Temple de « La montée à Jérusalem », dans ses coudées à elle. Sans la vigne d'or, au fond de l'entrée : on ne la voit pas d'ici, et elle a plus de dix mille faces.
+    function temple(s, id) {
+        const q = S.CHUNKS[id][0](), burnt = { 11: MAT.scorched, 1: MAT.seared }, vine = k => q.v[k * 14] > -109.5 && q.v[k * 14] < -104 && q.v[k * 14 + 1] > 163 && q.v[k * 14 + 1] < 173 && abs(q.v[k * 14 + 2] + 317.5) < 10.4;
+        s.v = q.v.slice(); s.n = q.n; s.i = []; if (id === 'sanctuary') for (let k = 9; k < s.v.length; k += 14) s.v[k] = burnt[s.v[k]] || s.v[k];
+        for (let k = 0; k < q.i.length; k += 3) if (id !== 'sanctuary' || !(vine(q.i[k]) && vine(q.i[k + 1]) && vine(q.i[k + 2]))) s.i.push(q.i[k], q.i[k + 1], q.i[k + 2]);
+        return s;
+    }
     const DRAW = {
         1(m) {   // Iyar : les gerbes de l'Omer, et le feu de Lag BaOmer
             for (let k = 0; k < 33; k++) { const row = k % 3, u = 348 + row * 20, v = -58 + Math.floor(k / 3) * 11.6 + (row % 2) * 5; sheaf(m, v, C.monthGround(1, u, v), -u, 1.7, k); }
@@ -258,9 +265,9 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
         },
         2(m) { put(m, s => { stand(s, 9, 1.6); put(s, q => tablets(q, 2), [0, 1.6, 0]); }, [0, 0, -240], { yaw: PI }); },   // Sivan : le Sinaï est dans le relief, les tables devant
         3(m) { put(m, s => cityWall(s, 128, 26, 7, [0.4, 0.6], 4), [0, 0, -372]); for (let k = 0; k < 16; k++) { const v = (noise(k, 7) - 0.5) * 34, u = 352 + noise(k, 3) * 14; m.style(COL.brick, MAT.stone).box(v - 2, -1, -u - 1.6, v + 2, 0.7 + 1.6 * noise(k, 1), -u + 1.6, 0.3, k); } },   // Tamouz : la brèche
-        4(m) {   // Av : l'esplanade et les colonnes abattues
-            m.style(COL.brick, MAT.stone).box(-30, -2, -389, 30, 3.4, -355, 0.3).box(-25, 3.4, -385, 25, 7, -359, 0.3);
-            [[-18, 20], [-7, 7], [6, 14], [18, 4]].forEach((q, k) => { m.style(COL.pale, MAT.stone).lathe(q[0], -376, [[3, 7], [3, 8.4], [2.2, 9], [2.1, 7 + q[1]], [1.2, 7.8 + q[1]], [0, 7.4 + q[1]]], 14); if (k % 2) m.tube([[q[0] - 3, 9, -365], [q[0] + 10, 9, -362]], 2.1, 12); });
+        4(m) {   // Av : l'esplanade et le Beth Hamikdach, celui de « La montée à Jérusalem » (Michna Middot) ; ses murs prennent la suie (W.glsl.scorch), W.blaze y met le feu
+            const P = C.TEMPLE; m.style(COL.pale, MAT.paving); for (let k = 0; k < 4; k++) m.box(-P.wide + (3 - k) * 0.5, -2, -P.back, P.wide - (3 - k) * 0.5, P.floor * (k + 1) / 4, -(P.front - 2.1 + k * 0.7), 0.05);
+            const at = [P.from[2] * P.size, P.floor - P.from[1] * P.size, -P.foot - P.from[0] * P.size]; ['altar', 'sanctuary'].forEach(id => put(m, s => temple(s, id), at, { yaw: PI / 2, size: P.size }));
         },
         5(m) { put(m, s => { stand(s, 15, 4); W.cradle(s, 1.9, 9.6, 4); put(s, q => shofar(q, 1.9), [0, 9.6, 0]); }, [0, 0, -366], { yaw: 0.3 }); put(m, s => { s.style(COL.wood, MAT.wood).box(-12, 0, -8, 12, 2.4, 8, 0.3); [-1, 1].forEach(c => { s.style(COL.linen, MAT.cloth).sheet((u, v) => [c * u * 10.5, 2.6 + 2 * sin(Math.PI * min(1, u * 1.1)) * (1 - u * 0.6), mix(-7, 7, v)], 10, 2); s.style(lin('#3a2a1c'), MAT.plain); for (let k = 0; k < 8; k++) s.box(c * 5.8 - 3, 3.9, -5.2 + k * 1.4, c * 5.8 + 3, 4.02, -4.8 + k * 1.4); }); }, [0, 0, -236]); },   // Elloul
         6(m) {   // Tichri : la soucca, la balance, la couronne
@@ -434,6 +441,7 @@ ${W.glsl.matter} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun);float sh=shadow
         // Les éclats de la pluie autour du personnage ; la nuée, le feu et les éclairs du Sinaï.
         if (s.rain) out.push(...W.splashes(t, s.rain.x, s.rain.z, s.rain.much));
         if (s.sinai) out.push(...W.sinai(t, s.sinai));
+        if (s.blaze) out.push(...W.blaze(t, s.blaze));
         // Pourim : des confettis.
         if (s.party) for (let k = 0; k < 130 * s.party.much; k++) { const a = k * 2.399 + sin(t + k) * 0.05, r = 2 + Math.sqrt(k / 130) * 17, q = (t * 0.16 + k * 0.618) % 1, c = [[1.9, 0.3, 0.3], [1.9, 1.3, 0.2], [0.3, 1, 1.9], [1.3, 0.4, 1.7], [0.4, 1.6, 0.5]][k % 5]; out.push([s.party.x + cos(a) * r + sin(t * 2 + k), 21 * (1 - q), s.party.z + sin(a) * r, 0.34, c[0], c[1], c[2], 0.95, 3, 0]); }
         (s.marks || []).forEach(p => { for (let k = 0; k < 5; k++) out.push([p[0], p[1] + k * 0.6, p[2], (1 - k * 0.12) * p[3], 1.5, 0.98, 0.28, 0.34 + 0.1 * sin(t * 4 - k), 3, 0]); });

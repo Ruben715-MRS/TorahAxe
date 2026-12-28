@@ -122,6 +122,10 @@
     // Le mont Sinaï : une montagne ravinée, en gradins, au sommet arrondi, et assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
     // `edge` : son pied, dans chaque direction. `sinaiRise` : sa hauteur au-dessus du sol, 0 en dehors.
     const SINAI = { u: 374, v: 0, high: 66, edge: a => 46 * (1 + 0.035 * Math.sin(a * 3 + 1.2) + 0.022 * Math.sin(a * 7 + 0.4)) };
+    // Av : le Beth Hamikdach de « La montée à Jérusalem », à la moitié de sa taille. `foot` : la distance au centre du pied de ses marches ; `front`, `back`, `wide` : l'esplanade, haute de `floor`.
+    // `templeAt` passe des coudées de js/aliyaGameCore.js (la façade à l'est, le sud vers +z) au repère du mois : [u, hauteur, v]. La façade regarde le chemin.
+    const TEMPLE = { size: 0.5, foot: 362, floor: 2.2, front: 338.5, back: 422, wide: 29, from: [-76, 138, -317.5] };
+    const templeAt = (x, y, z) => [TEMPLE.foot - (x - TEMPLE.from[0]) * TEMPLE.size, TEMPLE.floor + (y - TEMPLE.from[1]) * TEMPLE.size, (TEMPLE.from[2] - z) * TEMPLE.size];
     const ridge = (x, y) => { let s = 0, a = 0.55; for (let k = 0; k < 4; k++) { s += a * (1 - Math.abs(2 * noise(x, y) - 1)); const q = x * 1.62 - y * 1.21; y = x * 1.21 + y * 1.62 + 3.7; x = q + 5.1; a *= 0.5; } return s; };
     function sinaiRise(u, v) {
         const x = u - SINAI.u, y = v - SINAI.v, a = Math.atan2(y, x), q = Math.hypot(x, y) / SINAI.edge(a); if (q >= 1) return 0;
@@ -316,5 +320,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, TABLE, summitAt, monthGround, sinaiRise, ground, world, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, TABLE, summitAt, monthGround, sinaiRise, ground, world, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

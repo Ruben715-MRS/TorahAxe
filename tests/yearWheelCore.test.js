@@ -285,3 +285,14 @@ test('une flamme : un feu dessiné et sa lueur, qui vacille ; rien pour une boug
     for (let t = 0; t < 30; t += 0.05) { const f = globalThis.YearWheelWonders.flicker(t, 0.4); assert.ok(f > 0.7 && f < 1.3); }
     assert.match(S.shaders.puffFs, /vK\.x>1\.2&&vK\.x<1\.5/); assert.match(S.shaders.puffFs, /uTime\*4\.4/);
 });
+test('en Av, le Beth Hamikdach brûle : on va jusqu’à sa façade, pas dans le feu', () => {
+    const i = C.MONTHS.findIndex(m => m.id === 'Av'), P = C.TEMPLE, ok = onFoot(i), W = globalThis.YearWheelWonders;
+    // L'esplanade et les marches se montent sans sauter ; la grande entrée est fermée par les décombres, le Sanctuaire aussi.
+    assert.ok(ok(P.front + 3, 20, 3), 'esplanade'); assert.ok(ok(P.foot + 6, 0, 3), 'les marches');
+    const inside = C.templeAt(-105, 144, -317.5); assert.ok(!ok(inside[0], inside[2], 2), 'le vestibule');
+    // La façade a cent coudées de haut et de large (Middot 4:6-7), et le tout tient sur la roue.
+    const lo = C.templeAt(-94, 144, -267.5), hi = C.templeAt(-94, 244, -367.5); assert.strictEqual((hi[1] - lo[1]) / P.size, 100); assert.strictEqual((hi[2] - lo[2]) / P.size, 100); assert.ok(C.templeAt(-194, 138, -317.5)[0] <= C.R.edge);
+    // En plein feu, beaucoup de bouffées, mais la carte graphique n'en prend que 700 en tout ; éteint, plus rien.
+    const full = W.blaze(12, { burn: 1, smoke: 1, much: 1 }), far = W.blaze(12, { burn: 1, smoke: 1, much: 0 }); assert.ok(full.length > 100 && full.length < 180, full.length); assert.ok(far.length < 80, far.length);
+    full.forEach(p => assert.ok(p.length === 10 && p.every(Number.isFinite))); assert.deepStrictEqual(W.blaze(12, { burn: 0, smoke: 0, much: 1 }), []);
+});

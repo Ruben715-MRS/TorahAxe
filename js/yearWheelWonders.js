@@ -5,12 +5,13 @@
 //  - `crown` : une couronne de Séfer Torah, en argent : un bandeau, huit bandes ciselées qui se bombent et se rejoignent, des clochettes d'or, et une petite couronne d'or au sommet.
 //  - `shofar` : une corne de bélier, rugueuse et striée du côté du pavillon, polie du côté de l'embouchure ; on voit l'intérieur.
 //  - `mount` : le mont Sinaï (son relief est dans js/yearWheelCore.js) ; `sinai` : la nuée, la fumée, le feu, les éclairs (Chemot 19:16-18), comme dans « Le don de la Torah ».
+//  - `blaze` : les flammes, la fumée et les étincelles du Beth Hamikdach, le 9 Av ; `scorch` : la suie et les braises sur ses murs. Les flammes dorment quand uChar descend à 0.
 //  - `drops` : la pluie ; c'est la carte graphique qui la fait tomber.
 (function (root) {
     'use strict';
     const M = root.Gl3d.Mesh, V = root.Gl3d.V, C = root.YearWheelCore, lin = root.AliyaGameScene.lin;
     const { sin, cos, PI, max, min, abs } = Math, TAU = PI * 2, smooth = C.smooth, mix = (a, b, k) => a + (b - a) * k;
-    const MAT = { mount: 41, rain: 42, chased: 43, horn: 44 }, GOLD = 1, FRUIT = 12, GEM = 36, WOOD = 6;
+    const MAT = { mount: 41, rain: 42, chased: 43, horn: 44, scorched: 47, seared: 48 }, GOLD = 1, FRUIT = 12, GEM = 36, WOOD = 6;
     const SILVER = [0.93, 0.93, 0.95], GILT = [0.95, 0.68, 0.27], TURQUOISE = [0.03, 0.5, 0.52], RUBY = [0.3, 0.012, 0.03];
     const near01 = n => { const s = sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -23,7 +24,7 @@
   p=vec3(q.x,uPlace.y+y+aPos.y,q.y)+uRight*wide+vec3(.05,0.,.02)*aPos.y;vAppear=aAnim.x<uGait.x&&d>4.5?1.:0.;if(vAppear<=0.)p=vec3(0.,-900.,0.);
   vUv=aUv;vNor=vec3(0.,1.,0.);vWorld=p;gl_Position=uVP*vec4(p,1.);return;}`;
     const top = `
-uniform float uBurn;
+uniform float uBurn;uniform float uChar;
 // Le feu qui court dans les fentes de la roche.
 float veins(vec3 p){vec3 q=p*vec3(.13,.085,.13)+vec3(0.,-uTime*.03,0.);q+=1.1*vec3(noise(q*1.7),noise(q*1.7+7.),noise(q*1.7+13.))+.35*vec3(noise(q*6.),noise(q*6.+7.),noise(q*6.+13.));
  float a=abs(noise(q)-.5),b=abs(noise(q*2.3+4.)-.5);return pow(1.-min(1.,a*8.5),7.)*1.+pow(1.-min(1.,b*9.),7.)*.4;}
@@ -51,6 +52,22 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
    vec3 smoothHorn=mix(vec3(.62,.41,.17),vec3(.86,.72,.46),fib);smoothHorn=mix(smoothHorn,vec3(.035,.024,.018),smoothstep(.52,.66,w+.22*fib-.1*t));
    vec3 rawHorn=mix(vec3(.09,.066,.05),vec3(.44,.34,.25),ring)*(.7+.6*g);
    base=mix(smoothHorn,rawHorn,raw);rough=mix(.16,.9,raw);thin=.12*(1.-raw);N=bump(N,P,(ring*.2*raw+fib*.03)*near);}}
+`;
+
+    // Le marbre (47) et l'or (48) du Beth Hamikdach en feu. La suie monte de la grande entrée et descend du toit ; des braises courent à son bord ; la lueur des flammes bat sur les murs.
+    const glNum = n => (Math.round(n * 1000) / 1000).toFixed(3), AV = C.MONTHS.findIndex(m => m.id === 'Av'), T0 = C.TEMPLE;
+    const doorAt = C.templeAt(-94, 144, T0.from[2]), doorW = C.toWorld(AV, doorAt[0], 0), out1 = C.toWorld(AV, 1, 0);
+    const scorch = `
+ if((vMat==47||vMat==48)&&uChar>0.){
+  vec2 q=P.xz-vec2(${glNum(doorW[0])},${glNum(doorW[1])});vec2 e=vec2(${glNum(out1[0])},${glNum(out1[1])});float side=abs(q.x*e.y-q.y*e.x),h=P.y-${glNum(doorAt[1])};
+  float a=fbm(vec3(P.x*.2,P.y*.055,P.z*.2)),b=noise(P*.9);
+  float ahead=smoothstep(9.,4.,dot(q,e));
+  float mouth=ahead*smoothstep(11.,3.,side)*smoothstep(8.,20.,h)*smoothstep(52.,24.,h),back=smoothstep(12.,14.,dot(q,e)),roof=max(smoothstep(24.,52.,h),back*smoothstep(8.,24.,h)*step(h,24.6)*.85);
+  float soot=smoothstep(.46,.84,a*.85+b*.16+.46*mouth+.42*roof)*uChar;
+  base=mix(base,vec3(.022,.017,.014),soot*.93);metal*=1.-soot*.85;rough=mix(rough,.9,soot);
+  float live=smoothstep(.15,.6,soot)*smoothstep(1.,.75,soot),beat=.6+.55*noise(vec3(P.xz*.12,P.y*.12-uTime*1.6));
+  fires+=vec3(1.,.27,.035)*(live*veins(P*2.2)*1.5+veins(P*1.7+4.)*soot*soot*1.1)*uChar*(.7+.5*b)
+   +vec3(1.,.36,.08)*uChar*beat*(.5*ahead*smoothstep(13.,4.,side)*smoothstep(26.,4.,h)+.22*roof)*(1.-.75*soot);}
 `;
 
     // --- Des outils ----------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -171,6 +188,38 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
         return out;
     }
 
+    // --- Le feu du 9 Av --------------------------------------------------------------------------------------------------------------------------------------------------------------
+    // « Le 9, à la tombée de la nuit, ils y mirent le feu, et il brûla toute la journée » (Taanit 29a). Les foyers, en coudées du Temple : [x, y, z, taille].
+    const HEARTHS = (() => {
+        const Z = T0.from[2], out = [], add = (x, y, z, s) => out.push(C.templeAt(x, y, Z + z).concat(s));
+        for (let k = 0; k < 20; k++) add(-122 - 66 * near01(k + 3), 241, (near01(k + 17) - 0.5) * 38, 7.6 + 5.4 * near01(k + 31));
+        for (let k = 0; k < 15; k++) add(-97 - 10 * near01(k + 5), 246, -46 + 92 * (k + 0.5) / 15, 5.4 + 5 * near01(k + 51));
+        for (let k = 0; k < 14; k++) add(-126 - 60 * near01(k + 9), 191, (k % 2 ? 1 : -1) * (25 + 8 * near01(k + 71)), 4.4 + 3.4 * near01(k + 61));
+        for (let k = 0; k < 9; k++) add(-99 - 6 * near01(k + 13), 145 + (k % 3) * 7, -7.5 + 15 * (k + 0.5) / 9, 5 + 2.6 * near01(k + 81));
+        for (let k = 0; k < 7; k++) add(-92.5, 183 + 3 * near01(k + 23), -8 + 16 * k / 6, 2.6 + 2 * near01(k + 91));
+        return out.map(p => { const w = C.toWorld(AV, p[0], p[2]); return [w[0], p[1], w[1], p[3]]; });
+    })();
+    // `s` : { burn : 1 en plein feu, 0 éteint ; much : 0 à 1, de loin on en met moins ; smoke : ce qu'il reste de fumée }.
+    function blaze(t, s) {
+        const out = [], n = HEARTHS.length, step = s.much > 0.55 ? 1 : 2, big = step === 2 ? 1.35 : 1, w = (x, y, z) => { const p = C.templeAt(x, y, T0.from[2] + z), q = C.toWorld(AV, p[0], p[2]); return [q[0], p[1], q[1]]; }, wind = [out1[1], -out1[0]];
+        // La fumée d'abord : elle est derrière les flammes. Épaisse et rousse à sa base, elle monte, s'élargit et part avec le vent.
+        const some = m => Math.round(m * (0.5 + 0.5 * s.much));
+        if (s.smoke > 0.03) for (let k = 0, m = some(58); k < m; k++) {
+            const a = (t * (0.026 + 0.008 * near01(k + 2)) + k * 0.618) % 1, b = w(-106 - 78 * near01(k + 41), 238, (near01(k + 11) - 0.5) * 62), drift = 74 * a * a + 5 * sin(a * 7 + k), dim = 0.15 + 0.2 * a;
+            out.push([b[0] + wind[0] * drift, b[1] + 135 * a, b[2] + wind[1] * drift, (9 + 24 * a) * (1.25 - 0.25 * s.much), dim * 1.12, dim, dim * 0.96, 0.92 * s.smoke * min(1, a * 11) * Math.pow(1 - a, 0.7), 2, k * 0.173]);
+        }
+        // Au ras du toit, une fumée que le feu éclaire par-dessous (genre 2,3).
+        if (s.burn > 0.03) for (let k = 0, m = some(12); k < m; k++) { const a = (t * 0.05 + k / m) % 1, b = w(-104 - 76 * near01(k + 61), 240, (near01(k + 27) - 0.5) * 60); out.push([b[0] + wind[0] * 8 * a, b[1] + 26 * a, b[2] + wind[1] * 8 * a, 8 + 7 * a, 0.75, 0.62, 0.55, 0.8 * s.burn * sin(a * PI), 2.3, k * 0.31]); }
+        if (s.burn < 0.03) return out;
+        for (let k = 0; k < n; k += step) { const p = HEARTHS[k], z = p[3] * big * (0.25 + 0.75 * s.burn) * (1 + 0.12 * sin(t * 2.3 + k * 1.9)); out.push([p[0], p[1] + z * 0.62, p[2], z, 2.1, 1.35, 0.85, 0.9 * min(1, s.burn * 1.6), 1, k * 0.37 + 0.05]); }
+        // Les étincelles, emportées avec la fumée.
+        if (step === 1) for (let k = 0; k < 40; k++) { const a = (t * (0.07 + 0.07 * near01(k + 7)) + near01(k + 21)) % 1, b = w(-96 - 70 * near01(k + 33), 200 + 44 * near01(k + 8), (near01(k + 19) - 0.5) * 80), d = 30 * a * a + 3 * sin(t * 1.3 + k * 2); out.push([b[0] + wind[0] * d, b[1] + 58 * a, b[2] + wind[1] * d + 2 * sin(t + k), 0.34 + 0.2 * near01(k), 2.4, 1, 0.25, (1 - a) * min(1, a * 8) * s.burn, 3, 0]); }
+        // La lueur : sur le toit, et au fond de la grande entrée.
+        const top = w(-125, 250, 0), door = w(-101, 160, 0), beat = 1 + 0.08 * sin(t * 6.1) + 0.05 * sin(t * 11.7);
+        out.push([top[0], top[1], top[2], 44, 1, 0.38, 0.08, 0.42 * s.burn * beat, 3, 0], [door[0], door[1], door[2], 15, 2.2, 0.9, 0.2, 0.95 * s.burn * beat, 3, 0]);
+        return out;
+    }
+
     // --- La pluie ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
     // `n` gouttes. aPos : la place dans le carreau (0 à 1) et la hauteur le long du trait ; aAnim : [rang de 0 à 1, départ] ; aUv.x : le bord du trait.
     function drops(n) {
@@ -200,5 +249,5 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
     // La même vie pour la lueur autour de la flamme : autour de 1, irrégulière.
     const seedOf = p => near01(p[0] * 1.7 + p[2] * 0.93), flicker = (t, seed) => 1 + 0.09 * sin(t * 7.3 + seed * 40) + 0.07 * sin(t * 12.7 + seed * 90) + 0.06 * sin(t * 2.1 + seed * 17) * sin(t * 19 + seed * 60);
 
-    root.YearWheelWonders = { MAT, glsl: { rainVs, top, matter, candle }, seedOf, flicker, crown, shofar, cradle, hornAt, mount, sinai, drops, splashes };
+    root.YearWheelWonders = { MAT, glsl: { rainVs, top, matter, scorch, candle }, seedOf, flicker, crown, shofar, cradle, hornAt, mount, sinai, blaze, drops, splashes };
 }(self));

@@ -198,6 +198,9 @@ const YearWheel = (function () {
     // Est-on chez lui ? De 0 (un autre mois) à 1.
     const inMonth = i => smooth(0.33, 0.2, Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z)))) * smooth(165, 205, Math.hypot(me.x, me.z));
     function sinaiState() { const u = given(), on = u < 0; return { burn: on ? 1 : 1.25 - 0.95 * smooth(7, 14, u), cloud: on ? 1 : 1 - 0.45 * smooth(8, 15, u), column: on ? 0 : smooth(0, 2.5, u) * (1 - 0.8 * smooth(9, 16, u)), wave: on ? 0 : u / 7, storm: on ? 1 : 1 - smooth(3, 12, u), shake: on ? 0.55 : 1.4 * (1 - smooth(1.5, 5, u)), halo: on ? 0.4 : 1.15 - 0.75 * smooth(9, 16, u) }; }
+    // Le 9 Av : le Beth Hamikdach brûle tant que la quête n'est pas finie. Après le geste final, le feu retombe, puis la fumée se dissipe et les murs redeviennent clairs.
+    const AV = C.MONTHS.findIndex(m => m.id === 'Av'), house = C.toWorld(AV, 392, 0), porch = C.toWorld(AV, 348, 0);
+    function blazeState() { const u = quests.Av.done ? clock - doneAt.Av : -1; return u < 0 ? { burn: 1, smoke: 1, soot: 1 } : { burn: 1 - smooth(0, 5, u), smoke: 1 - smooth(1, 9, u), soot: 1 - smooth(2, 10, u) }; }
     const quake = () => (mode === 'play' && here === SIVAN ? sinaiState().shake * smooth(130, 55, Math.hypot(me.x - peak[0], me.z - peak[1])) : 0);
     function thunderstorm(st) {
         if (mode !== 'play' || here !== SIVAN || passing || document.hidden) return;
@@ -208,6 +211,16 @@ const YearWheel = (function () {
         }
         if (given() < 0 && clock > nextHorn) { nextHorn = clock + 7.5; SinaiGame.chofar(4.6, (0.03 + 0.012 * quests.Sivan.got.length) * (0.5 + 0.5 * close)); SinaiGame.whoosh(7, 0.05 + 0.07 * close, 45, 170); }
     }
+
+    // Le grondement du feu, plus fort quand on s'approche.
+    let nextRoar = 1;
+    function roar(fire) {
+        if (mode !== 'play' || here !== AV || passing || document.hidden || fire.burn < 0.1 || clock < nextRoar) return;
+        nextRoar = clock + 2.6; const close = smooth(150, 25, Math.hypot(me.x - porch[0], me.z - porch[1])) * fire.burn; SinaiGame.whoosh(4.2, 0.012 + 0.05 * close, 60, 260); SinaiGame.whoosh(3.4, 0.004 + 0.016 * close, 500, 1500);
+    }
+
+    // En Av, quand on regarde vers le Temple, l'image se relève aussi : on voit le toit en feu. De tout près, non : le visage est déjà contre la façade.
+    const temple = () => { const x = house[0] - me.x, z = house[1] - me.z, d = Math.hypot(x, z) || 1; return 1.5 * smooth(0.55, 0.95, (Math.sin(cam.yaw) * x - Math.cos(cam.yaw) * z) / d) * smooth(30, 60, d) * smooth(190, 130, d) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch); };
 
     // La hauteur sous la caméra, socles et tables compris (elle n'entre pas dessous) ; le bord de la roue ne la gêne pas.
     const under = (x, z, y) => { const r = Math.hypot(x, z); if (world.solidAt(x, y, z)) return 99; if (r <= C.R.edge) return world.floorAt(x, z, y + 0.9); const h = world.heightAt(x, z); return h < 50 ? h : r < C.R.out ? 7 : -40; };
@@ -226,7 +239,7 @@ const YearWheel = (function () {
         cam.dist += (free - cam.dist) * near(free < cam.dist ? 14 : 2.4, dt); cam.y += (base[1] - cam.y) * near(9, dt); base[1] = cam.y;
         const q = calm() ? 0 : quake() * 0.09; if (q) { base[0] += q * Math.sin(clock * 23 + 2); base[1] += q * Math.sin(clock * 29); }
         // Au sommet de la tour, quand on regarde vers la table, l'image se relève : le Séfer Torah, au-dessus, entre dans le cadre.
-        const r = Math.hypot(me.x, me.z), look = C.summitAt(me) && r > 4 ? smooth(-0.1, 0.7, -(Math.sin(cam.yaw) * me.x - Math.cos(cam.yaw) * me.z) / r) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch) : 0;
+        const r = Math.hypot(me.x, me.z), look = C.summitAt(me) && r > 4 ? smooth(-0.1, 0.7, -(Math.sin(cam.yaw) * me.x - Math.cos(cam.yaw) * me.z) / r) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch) : here === AV ? temple() : 0;
         cam.lift += (look - cam.lift) * near(2, dt);
         return { eye: V.add(base, V.mul(dir, cam.dist)), target: V.add(base, [0, 0.5 + cam.lift * 0.2 * cam.dist, 0]), fov: (tall ? 1.12 : 0.94) + 0.2 * cam.lift, near: 0.4, shift: tall ? 0.16 : little() ? 0.2 : 0 };
     }
@@ -268,7 +281,8 @@ const YearWheel = (function () {
         if (passing && dark >= 1) { const fn = passing; passing = null; fn(); }
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
-        gloom += (Math.max(stormy, rainy) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((stormy > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
+        const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 : 0; roar(fire);
+        gloom += (Math.max(stormy, rainy, smoky) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
         const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;
         const focus = over ? [0, 20, 0] : [me.x + fwd[0] / flat * 42, me.y, me.z + fwd[2] / flat * 42], grid = size / 16, center = focus.map(v => Math.round(v / grid) * grid), key = center.join();
@@ -290,6 +304,7 @@ const YearWheel = (function () {
         const fx = effects(add, over), far = Math.hypot(c.eye[0] - peak[0], c.eye[2] - peak[1]), shake = calm() ? 0 : quake();
         if (detail.mount) add(detail.mount.mesh, detail.mount.center, detail.mount.r, [shake * 0.16 * Math.sin(clock * 37), shake * 0.12 * Math.sin(clock * 43 + 1), shake * 0.12 * Math.sin(clock * 31 + 2), detail.mount.place[3]], undefined, detail.mount.faces);
         const sinai = seen([peak[0], 60, peak[1]], 75) ? Object.assign({ much: smooth(420, 170, far), bolt: bolt && { age: clock - bolt.at, seed: bolt.seed } }, st) : null;
+        const blaze = fire.smoke > 0.03 && seen([house[0], 60, house[1]], 95) ? { much: smooth(420, 190, Math.hypot(c.eye[0] - house[0], c.eye[2] - house[1])), burn: fire.burn, smoke: fire.smoke } : null, inAv = over ? 0 : inMonth(AV) * fire.burn, hope = over ? 0 : inMonth(AV) * (1 - fire.soot);   // `hope` : après le feu, une lumière douce sur la façade
         // Le Séfer Torah est en lévitation : il monte et descend lentement, et tourne sur lui-même, un tour en trois quarts de minute.
         if (forms.sefer) { const y = C.TOWER.scroll + (calm() ? 0 : 1.1 * Math.sin(clock * 0.7)); add(forms.sefer.mesh, [0, y, 0], forms.sefer.r + 1, [0, y, 0, C.axisOf(0) + Math.PI + (calm() ? 0 : clock * 0.14)], undefined, forms.sefer.faces); }
         const high = !over && C.summitAt(me) ? 1 : 0; summit += (high - summit) * near(2, dt);
@@ -299,11 +314,13 @@ const YearWheel = (function () {
         const marks = fx.marks, goal = mode === 'play' && clock < hintUntil && target();
         if (goal) { const y = C.ground(goal[0], goal[1]); for (let k = 0; k < 7; k++) marks.push([goal[0], y + 1 + k * 5, goal[1], 2.6]); }
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
-        const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
+        const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || ((inAv > 0.05 || hope > 0.05) && [porch[0], 44, porch[1]]) || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
-            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : V.mul([5, 2.2, 0.7], flick * (0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
-                uStorm: gloom, uBurn: st.burn * flick, uBlaze: Math.min(1, st.burn) * mix(0.35, 0.62, ember), uHalo: V.norm(V.sub([peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(st.halo * (over ? 0.25 : inMonth(SIVAN))), uHaloC: given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
+            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
+                uStorm: gloom, uBurn: st.burn * flick, uChar: fire.soot, uBlaze: inAv > 0.05 ? 0.6 * inAv : Math.min(1, st.burn) * mix(0.35, 0.62, ember),
+                // La grande clarté dans le ciel : au-dessus du Sinaï, ou, en Av, derrière le feu.
+                uHalo: V.norm(V.sub(inAv > 0.05 ? [house[0], 52, house[1]] : [peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(inAv > 0.05 ? 0.5 * inAv * flick : st.halo * (over ? 0.25 : inMonth(SIVAN))), uHaloC: inAv > 0.05 ? [2, 0.55, 0.14] : given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
             post: { cut: 1.2, uniforms: { uExposure: L.exp * (over ? 1.25 : 1) * (1 - dark), uBloom: 0.12, uFlash: 0.1 * flash * flash * gloom } }
         });
     }
@@ -330,7 +347,7 @@ const YearWheel = (function () {
             if (since < 0) return;
             const e = C.toWorld(i, q.end[0], q.end[1]), grow = smooth(0, 3, since);
             if (id === 'Iyar') { out.fires.push([e[0], 5, e[1], 3.4 * grow]); out.light = [e[0], 9, e[1]]; }
-            if (id === 'Tamuz' || id === 'Av' || id === 'Tevet') { out.fires.push([e[0], 6.4, e[1], 0.8 * grow]); if (!over) out.light = [e[0], 9, e[1]]; }
+            if (id === 'Tamuz' || id === 'Av' || id === 'Tevet') { out.fires.push([e[0], 6.4, e[1], 0.8 * grow]); if (!over && id !== 'Av') out.light = [e[0], 9, e[1]]; }
             if (id === 'Heshvan' && here === i && !over) { out.rain = { x: me.x, z: me.z, much: grow }; out.rains.push([me.x, me.y - 3, me.z, 30, 24, grow], [me.x, me.y - 3, me.z, 42, 60, grow]); for (let k = 0; k < 7; k++) out.clouds.push([me.x + Math.sin(k * 0.9) * 62, 40 + (k % 3) * 4, me.z + Math.cos(k * 0.9) * 62, 21 * grow]); }
             if (id === 'Adar') { const z = Q.endOf(id, world.leap); if (since < 25 || !over) out.party = { x: z.x, z: z.z, much: since < 25 ? 1 : 0.35 }; }
         });
@@ -415,7 +432,7 @@ const YearWheel = (function () {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
-            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; nextBolt = 2; nextHorn = 1; gloom = summit = 0;
+            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
             cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
