@@ -12109,6 +12109,7 @@ window.TORAHAXE_UI = {
   "Jeûne individuel demain": "Individual fast tomorrow",
   "Deux premiers versets d'« Atah horeta »": "First two verses of “Atah Hor'eita”",
   "Véchamrou (Chabbat seulement)": "VeShamru (Shabbat only)",
+  "Nuits de semaine": "Weeknights",
   "'Anénou (jour de jeûne)": "Aneinu (fast day)",
   "'Anénou de l'officiant (jeûne public)": "Chazzan's Aneinu (public fast)",
   "On saute (l'officiant le dit)": "Skip (the chazzan says it)",

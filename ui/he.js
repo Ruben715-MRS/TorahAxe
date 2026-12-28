@@ -4555,6 +4555,8 @@ window.TORAHAXE_UI = {
   "Affichage du texte": "תצוגת הטקסט",
   "Seul : on ne dit pas le Targoum araméen.": "יחיד: אינו אומר את התרגום הארמי.",
   "pas aujourd'hui": "לא היום",
+  "Nuits de semaine": "לילות החול",
+  "Chabbat et Yom Tov": "שבת ויום טוב",
   "pas aujourd'hui (sauf jeûne individuel)": "לא היום (חוץ מתענית יחיד)",
   "remplacé (maison en deuil)": "מוחלף (בית אבל)",
   "selon le cas": "לפי המקרה",

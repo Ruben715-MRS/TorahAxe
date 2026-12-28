@@ -424,6 +424,22 @@ function sdCivilFixed() {
     return CalendarYearCore.gregorianToFixed(d.year, d.month, d.day);
 }
 
+// Le contexte de la nuit où l'on se couche (Chéma du coucher) : après la sortie des étoiles et jusqu'à l'aube, le jour hébraïque en cours ; dans la journée, celui qui commence ce soir.
+function sdBedtimeContext() {
+    const day = sdDayCtx;
+    if (!day) return null;
+    let night = false;                  // déjà passé minuit, avant l'aube : la date civile est celle du jour hébraïque, mais c'est encore la même nuit
+    if (day.fixed === sdCivilFixed()) {
+        const now = Clock.now();
+        if (sdPlace) {
+            const d = ZmanimCore.civilDateOf(sdPlace.tz, now);
+            const alot = ZmanimCore.rounded(ZmanimCore.zmanim(sdPlace, d.year, d.month, d.day, {}), 'alot');
+            night = alot !== null && now < alot;
+        } else night = new Date(now).getHours() < 5;
+    } else night = true;
+    return night ? day : SiddurCore.contextFor(day.fixed + 1, day.israel, { jerusalem: day.jerusalem });
+}
+
 // Le contexte du Chabbat concerné : aujourd'hui s'il est Chabbat ; le vendredi, le soir qui vient ; le samedi soir (déjà dimanche pour le calendrier), le Chabbat qui finit ;
 // sinon le prochain Chabbat. Même jour hébraïque que les autres écrans, jamais celui d'un jour de semaine pour un texte de Chabbat.
 function sdShabbatContext(ctx) {
@@ -5535,6 +5551,24 @@ function sdRenderSection(section) {
             out.appendChild(sdVarBlock([], forgot.label, SiddurCore.plain(trees[i + 1]), host => sdAppendSegs(host, i, i + 1, bares, byHeader, seg), 'off'));
             i += 2;
             continue;
+        }
+        // Chéma du coucher (séfarade) : « Hachkivénou » a un texte pour les nuits de semaine et un autre pour les nuits de Chabbat et de Yom Tov ; celui qui n'est pas de cette nuit est replié « pas aujourd'hui ».
+        const hashk = section.id === 'chema-coucher' && !byHeader[i] ? SiddurCore.splitHashkivenu(trees[i], frOf(i)) : null;
+        if (hashk) {
+            const night = sdBedtimeContext();
+            const festive = !!(night && (night.flags.shabbat || night.flags.yomTov));
+            const part = (tr, f) => host => {
+                host.appendChild(sdRenderSegment(tr, i, f));
+                if (!sdPrefs.fr || !f) return;
+                const frEl = sdEl('p', 'sd-fr-seg', f);
+                frEl.lang = UI_LANG;
+                host.appendChild(frEl);
+            };
+            if (festive) out.appendChild(sdVarBlock([], 'Nuits de semaine', SiddurCore.plain(hashk.week.c.slice(1)), part(hashk.week, hashk.frWeek), 'off'));
+            else part(hashk.week, hashk.frWeek)(out);
+            out.appendChild(sdVarBlock([], 'Chabbat et Yom Tov', hashk.shabbatText, part(hashk.shabbat, hashk.frShabbat), festive ? 'on' : 'off'));
+            hatAfter(i, i); flushEnd();
+            i++; continue;
         }
         // Sortie du rouleau de la Torah : « Atah horeta » commence par deux versets que l'on saute un jour de fête qui n'est pas Chabbat (la consigne du livre est au segment précédent ; c'est le JOUR
         // d'aujourd'hui qui compte, sdDayCtx, non les variantes du Chabbat que montrent les textes de Chabbat, sdCtx) :

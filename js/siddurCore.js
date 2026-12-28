@@ -829,6 +829,23 @@
         return null;
     }
 
+    // « Hachkivénou » du Chéma du coucher (séfarade) : un seul segment porte le texte des nuits de semaine puis celui des nuits de Chabbat et de Yom Tov, chacun sous sa consigne.
+    // Rend { week, shabbat, shabbatText, frWeek, frShabbat } (deux arbres, et le texte hébreu du second sans sa consigne), ou null si le segment n'est pas celui-là.
+    function splitHashkivenu(tree, fr) {
+        if (!tree || !tree.c || !/^בלילות החול אומרים/.test(stripNiqqud(plain(tree)).trim())) return null;
+        for (var j = 1; j < tree.c.length; j++) {
+            if (!/^בלילות שבת וימים טובים אומרים$/.test(stripNiqqud(plain([tree.c[j]])).trim())) continue;
+            var head = tree.c.slice(0, j);
+            while (head.length && head[head.length - 1].n === 'br') head.pop();
+            var at = fr ? fr.search(/(Les nuits de Chabbat|On the nights of Shabbat)/) : -1;
+            return {
+                week: { t: 'tag', n: 'root', c: head }, shabbat: { t: 'tag', n: 'root', c: tree.c.slice(j) }, shabbatText: plain(tree.c.slice(j + 1)),
+                frWeek: at > 0 ? fr.slice(0, at).trim() : fr || null, frShabbat: at > 0 ? fr.slice(at).trim() : null
+            };
+        }
+        return null;
+    }
+
     // --- Les parties proposées en lecture d'une section seule ------------------------------------------------------------------------------
     // Une section ouverte depuis un rayon dont chaque ligne est une section seule (« Vie », « Bénédictions »…) garde ce rayon pour onglets : « 1 sur 4 », pas
     // « 1 sur 17 » (tout le groupe du livre, qui rassemble d'autres textes). `rows` : les lignes du rayon (`ids`, `group`, `tanakh`, `recueil`).
@@ -1012,7 +1029,7 @@
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, MINHA_FAST_TORAH: MINHA_FAST_TORAH, yomKippourKatan: yomKippourKatan, chemaQoliToday: chemaQoliToday, withChemaQoli: withChemaQoli, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
-        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta,
+        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, splitHashkivenu: splitHashkivenu,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };

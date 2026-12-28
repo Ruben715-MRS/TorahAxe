@@ -603,3 +603,19 @@ test('Havdala du soir : chaque passage d\'un jour saint à un degré inférieur'
     assert.strictEqual(kind(2029, 7, 22), 'ner');             // 9 Av repoussé au dimanche : samedi soir, la flamme seule
     assert.strictEqual(kind(2029, 7, 23), 'av');              // dimanche soir : vin et séparation
 });
+
+test('Chéma du coucher : « Hachkivénou » de semaine et de Chabbat séparés', () => {
+    const d = require('../data/siddur/chema-coucher.json');
+    const tree = S.parse(d.segments[5]);
+    const squash = x => x.replace(/\s+/g, '');
+    ['../data/siddur/fr/chema-coucher.json', '../data/en/siddur/chema-coucher.json'].forEach(file => {
+        const fr = require(file).t['5'][1];
+        const r = S.splitHashkivenu(tree, fr);
+        assert.ok(r);
+        assert.ok(/^בלילות שבת וימים טובים אומרים/.test(S.stripNiqqud(S.plain(r.shabbat)).trim()));
+        assert.strictEqual(squash(S.plain(r.week) + S.plain(r.shabbat)), squash(S.plain(tree)));
+        assert.strictEqual(squash(r.frWeek + r.frShabbat), squash(fr));
+        assert.ok(r.frShabbat, file);
+    });
+    assert.strictEqual(S.splitHashkivenu(S.parse(d.segments[4]), null), null);
+});
