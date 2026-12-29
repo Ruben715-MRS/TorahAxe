@@ -194,22 +194,26 @@ function hanoukaRender() {
     body.appendChild(text);
     hanoukaApplyView();
 
-    Promise.all([sdLoadSection('hanouka-allumage'), sdLoadFr('hanouka-allumage'), sdLoadSection('hanouka-maoz-tsour'), sdLoadFr('hanouka-maoz-tsour')]).then(([all, allFr, maoz, maozFr]) => {
+    // L'index du Siddour d'abord : lui seul dit quelles sections les rites ashkénaze et 'Habad reprennent du siddour séfarade.
+    sdApplyRite();   // le rite a pu changer depuis la dernière lecture de l'index
+    sdLoadIndex().then(() => Promise.all([sdLoadSection('hanouka-allumage'), sdLoadFr('hanouka-allumage'), sdLoadSection('hanouka-maoz-tsour'), sdLoadFr('hanouka-maoz-tsour')])).then(([all, allFr, maoz, maozFr]) => {
         if (hanoukaState.night !== night) return;
         text.textContent = '';
         const fr = (tr, i) => (tr && tr[i] ? tr[i][1] : '');
         const he = (sec, i) => hanoukaPlain(sec.segments[i] || '');
+        // Le fichier ashkénaze est découpé autrement (chaque bénédiction en deux lignes, pas de Psaume 30) : [hébreu, français] des lignes réunies.
+        const ashkenaz = sdBaseOf('hanouka-allumage') === SD_DATA_RITES.ashkenaze;
+        const lines = (...n) => hanoukaVerse(text, n.map(i => he(all, i)).join(' '), n.map(i => fr(allFr, i)).filter(Boolean).join(' '));
+        const note = key => text.appendChild(hanoukaEl('p', 'han-note', t(key)));
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.blessings')));
-        hanoukaVerse(text, he(all, 3), fr(allFr, 3));                 // « … lehadlik ner Hanouka »
-        hanoukaVerse(text, he(all, 4), fr(allFr, 4));                 // « … chéassa nissim »
+        if (ashkenaz) { lines(3, 4); lines(5, 6); } else { lines(3); lines(4); }        // lehadlik ner Hanouka, puis chéassa nissim
         if (night < 2) {   // le premier soir ; et hors saison, où l'on montre tout
-            text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.first_night')));
-            hanoukaVerse(text, he(all, 6), fr(allFr, 6));             // Chéhé'héyanou
+            note('hanouka.first_night');
+            if (ashkenaz) lines(8, 9); else lines(6);                                   // Chéhé'héyanou
         }
-        text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.after_lighting')));
-        hanoukaVerse(text, he(all, 8), fr(allFr, 8));                 // Hanérot halalou
-        text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.mizmor_title')));
-        hanoukaVerse(text, he(all, 9), fr(allFr, 9));                 // Mizmor chir 'Hanoukat haBayit (Psaume 30)
+        note('hanouka.after_lighting');
+        lines(ashkenaz ? 11 : 8);                                                       // Hanérot halalou
+        if (!ashkenaz) { note('hanouka.mizmor_title'); lines(9); }                      // Mizmor chir 'Hanoukat haBayit (Psaume 30)
         text.appendChild(hanoukaEl('h3', 'han-h', t('hanouka.songs')));
         text.appendChild(hanoukaEl('p', 'han-note', t('hanouka.maoz_title')));
         for (let i = 1; i <= 6; i++) hanoukaVerse(text, he(maoz, i), fr(maozFr, i));

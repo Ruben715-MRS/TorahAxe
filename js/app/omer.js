@@ -9,7 +9,6 @@
 
 let omerReturn = 'screen-main';
 let omerState = { n: 0, mode: 'evening' };
-let omerSection = null;
 
 // Le compte du moment : { n, tonight, mode } ; n = 0 hors de la période (1 → 49).
 //  Entre la chkia et la sortie des étoiles, le jour hébraïque n'a pas encore changé mais c'est déjà « ce soir » : on propose le compte de ce soir.
@@ -35,8 +34,7 @@ function omerPlain(html) {
 }
 
 function omerLoad() {
-    if (omerSection) return Promise.resolve(omerSection);
-    return sdLoadSection('omer').then(sec => { omerSection = sec; return sec; });
+    return sdLoadSection('omer');   // déjà gardée en mémoire, par rite : une copie à part restait celle de l'ancien rite après un changement
 }
 
 // n : le jour à compter (extra de la notification) ; mode : 'evening' | 'morning'.
