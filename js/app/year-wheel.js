@@ -266,13 +266,14 @@ const YearWheel = (function () {
         C.DAYS.forEach((d, k) => { const w = C.toWorld(TISHRI, d.u, d.v), on = lit[k + 1]; if (on) [-1, 1].forEach(c => { const p = C.toWorld(TISHRI, d.u - c * C.DAY.lamp * Math.sin(d.yaw), d.v + c * C.DAY.lamp * Math.cos(d.yaw)); out.candles.push([p[0], 2.4, p[1], 1.5 * smooth(0, 0.5, clock - on)]); }); else if (Math.hypot(w[0] - me.x, w[1] - me.z) < 30) out.marks.push([w[0], 0.9, w[1], 0.6]); });
     }
 
-    // Les airs des fêtes : Souccot dans la soucca et tout autour (entre elle et les danseurs de Sim'hat Torah, le plus proche des deux airs), « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, l'Hatikva auprès du drapeau d'Israël, Sim'hat Torah auprès du Séfer.
-    let dayStep = -9;
+    // Les airs des fêtes : Souccot dans la soucca et tout autour (entre elle et les danseurs de Sim'hat Torah, le plus proche des deux airs), « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, l'Hatikva auprès du drapeau d'Israël, « We want Mashiach now » auprès du portrait du Rabbi, Sim'hat Torah auprès du Séfer.
+    let dayStep = -9, songNear = false;
     function airs() {
         const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, C.FLAG.u, C.FLAG.v), low = passing ? 0.3 : 1;
+        const TAMUZ = rank('Tamuz'), portrait = C.toWorld(TAMUZ, C.HILOULA.u, C.HILOULA.v), near3 = mode === 'play' && here === TAMUZ; if (near3 !== songNear) { songNear = near3; sound('loadMashiachSong', near3); }
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
         const aroundHut = on && me.y < 5 && here === TISHRI ? C.nearSoucca(hut) : 0, dancing = on ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, inHut = aroundHut >= dancing ? aroundHut : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
-        const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0 };
+        const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0, playMashiachBand: on && near3 ? smooth(38, 14, Math.hypot(me.x - portrait[0], me.z - portrait[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
 
@@ -441,7 +442,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); sound('stopSinaiThunder'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar', 'Hatikva'].forEach(q => sound('play' + q + 'Band', 0)); }
+    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); sound('stopSinaiThunder'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar', 'Hatikva', 'Mashiach'].forEach(q => sound('play' + q + 'Band', 0)); songNear = false; sound('loadMashiachSong', false); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {

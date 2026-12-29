@@ -38,3 +38,11 @@ test('le don de la Torah : un vrai tonnerre dans tous les jeux, qui se tait avec
     ['sinai-game', 'year-wheel', 'exodus-game'].forEach(f => { const s = read('js/app/' + f + '.js'); [/playSinaiThunder/, /loadSinaiThunder/, /stopSinaiThunder/].forEach(r => assert.match(s, r, f)); });
     ['sinai-game', 'exodus-game'].forEach(f => assert.doesNotMatch(read('js/app/' + f + '.js'), /playThunderSound/)); assert.match(read('js/app/year-wheel.js'), /Heshvan: 'playThunderSound'/);
 });
+test('le portrait du Rabbi, en Tamouz : le chant tourne en boucle, se tait quand on s’éloigne, et ne reste pas en mémoire', async () => {
+    const { box, log } = room(true); box.playMashiachBand(0); assert.deepStrictEqual(log, []); box.loadMashiachSong(true); await wait(); box.playMashiachBand(0.5); box.playMashiachBand(1); box.playMashiachBand(0); box.playMashiachBand(0);
+    assert.deepStrictEqual(log.map(l => l[0]), ['fetch', 'start', 'stop']); assert.strictEqual(log[0][1], 'assets/sounds/mashiach.m4a');
+    box.loadMashiachSong(false); box.playMashiachBand(1); assert.strictEqual(log.filter(l => l[0] === 'fetch').length, 2, 'rechargé au retour');
+    const gone = room(true); gone.box.loadMashiachSong(true); gone.box.loadMashiachSong(false); await wait(); gone.box.playMashiachBand(1); assert.deepStrictEqual(gone.log.map(l => l[0]), ['fetch', 'fetch'], 'quitté pendant le chargement');
+    const mute = room(false); mute.box.loadMashiachSong(true); mute.box.playMashiachBand(1); await wait(); assert.deepStrictEqual(mute.log, []);
+    const s = read('js/app/year-wheel.js'); assert.match(s, /playMashiachBand: on && near3/); assert.match(s.match(/function pause\(\).*/)[0], /'Mashiach'.*loadMashiachSong', false/);
+});

@@ -203,6 +203,33 @@ function stopSinaiThunder(fade) {
     try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3, held = on.out.gain.value; on.out.gain.cancelScheduledValues(now); on.out.gain.setValueAtTime(held, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
 }
 
+// --- « WE WANT MASHIACH NOW » ---
+// Auprès du portrait du Rabbi, en Tamouz (« La roue de l'année ») : l'enregistrement remis par Ruben (assets/sounds/mashiach.m4a), le chant seul, sans les paroles qui le précèdent. Il tourne en boucle, ses deux bouts s'effacent.
+// Droits sur l'air et sur l'enregistrement à confirmer.
+// Près de deux minutes de son décodé pèsent lourd : on ne le garde que pendant qu'on est en Tamouz.
+const MASHIACH_LOUD = 0.5;
+let mashiachBuffer = null, mashiachLoading = null, mashiachOn = null;
+function loadMashiachSong(wanted = true) {
+    if (!wanted) { mashiachBuffer = mashiachLoading = null; return Promise.resolve(); }
+    if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
+    if (!mashiachLoading) { const mine = mashiachLoading = fetchRecording('assets/sounds/mashiach.m4a').then(buffer => { if (mashiachLoading === mine) mashiachBuffer = buffer; }).catch(e => { if (mashiachLoading === mine) mashiachLoading = null; console.warn('mashiach', e); }); }
+    return mashiachLoading;
+}
+// Comme les autres airs de la roue : `level` de 0 à 1, selon la distance.
+function playMashiachBand(level) {
+    if (!level && !mashiachOn) return;
+    const ctx = getAudioCtx(); if (!ctx) { if (mashiachOn) try { mashiachOn.source.stop(); } catch (e) {} mashiachOn = null; return; }
+    try {
+        const now = ctx.currentTime;
+        if (!level) { const old = mashiachOn; mashiachOn = null; old.out.gain.cancelScheduledValues(now); old.out.gain.setTargetAtTime(0, now, 0.25); old.source.stop(now + 1.5); old.source.onended = () => old.out.disconnect(); return; }
+        if (!mashiachOn) {
+            if (!mashiachBuffer) { loadMashiachSong(); return; }
+            const source = ctx.createBufferSource(), out = ctx.createGain(); source.buffer = mashiachBuffer; source.loop = true; out.gain.value = 0; source.connect(out); out.connect(ctx.destination); source.start(now + 0.02); mashiachOn = { source, out };
+        }
+        mashiachOn.out.gain.setTargetAtTime(level * MASHIACH_LOUD, now, 0.3);
+    } catch (e) {}
+}
+
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.
 function playCoinSound() {
     const ctx = getAudioCtx();
