@@ -314,6 +314,8 @@ function homeRefresh() {
 
 function homeSelectTab(id) {
     const pane = document.getElementById('home-pane');
+    // Toucher « Jouer » quand on est dans un rayon ramène aux cartes des rayons.
+    if (id === 'jouer' && homeTab === 'jouer' && homeRayon) { homeCloseRayon(); return; }
     if (pane) homeScroll[homeTab] = pane.scrollTop;
     homeTab = id;
     homeRender(true);
@@ -805,17 +807,105 @@ function homePromo(kind) {
 // Étude, Explorer, Jouer : l'en-tête (ses trois boutons ronds), puis les sections. La recherche est celle de la loupe, la même partout.
 function homeRenderBrowse(content) {
     const titles = { etude: tx('Étude'), explorer: tx('Explorer'), jouer: tx('Jouer') };
+    if (homeTab === 'jouer') { homeRenderGames(content); return; }
     homeHeader(content, titles[homeTab]);
-    if (homeTab !== 'jouer') { HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section)); return; }
+    HOME_LAYOUT[homeTab].forEach(section => homeSection(content, section));
+}
+
+// --- « Jouer » : une carte illustrée par rayon, puis une page par rayon ----------------------------------------------------------------------
+// Un rayon de l'écran réunit une ou plusieurs sections de HOME_LAYOUT.jouer (`secs`) ; `art` : le jeu dont la vignette illustre sa carte.
+const HOME_RAYONS = [
+    { id: 'daily', secs: ['daily'], art: 'dailygame' },
+    { id: 'aventures', secs: ['aventures'], art: 'yearwheel' },
+    { id: 'hebreu', secs: ['hebreu'], art: 'letgame' },
+    { id: 'tanakh', secs: ['tanakh', 'geographie'], art: 'mapgame', title: tx('Tanakh et géographie') },
+    { id: 'ordre', secs: ['ordre'], art: 'ordergame' },
+    { id: 'sages', secs: ['sages'], art: 'whogame' },
+    { id: 'halakha', secs: ['halakha'], art: 'arkgame' },
+    { id: 'histoire', secs: ['histoire'], art: 'frCivile', title: tx('Histoire') }
+];
+let homeRayon = null;      // le rayon ouvert (null : les cartes des rayons)
+let homeRayonBack = 0;     // le défilement des cartes, retrouvé au retour
+
+// Les sections d'un rayon, réduites aux jeux d'enfants quand « Enfants » est choisi ; une section vide disparaît.
+function homeRayonSections(rayon) {
+    const all = homeGamesAudience() === 'all';
+    const kids = new Set(GamesCatalog.GAMES.filter(g => g.kids).map(g => g.id));
+    return HOME_LAYOUT.jouer.filter(s => rayon.secs.indexOf(s.id) >= 0)
+        .map(s => (all ? s : Object.assign({}, s, { ids: s.ids.filter(id => kids.has(id)) })))
+        .filter(s => s.ids.length);
+}
+
+function homeRayonTitle(rayon, sections) {
+    return rayon.title || sections[0].title;
+}
+
+function homeRayonCount(rayon, sections) {
+    const n = sections.reduce((sum, s) => sum + s.ids.length, 0);
+    if (rayon.id === 'daily') return tx('{n} cartes', { n: n });
+    if (rayon.id === 'histoire') return tx('{f} frises, {r} récits', { f: sections[0].ids.length, r: sections[1].ids.length });
+    return n === 1 ? tx('1 jeu') : tx('{n} jeux', { n: n });
+}
+
+function homeRenderGames(content) {
+    const open = HOME_RAYONS.find(r => r.id === homeRayon);
+    const openSections = open ? homeRayonSections(open) : [];
+    if (openSections.length) { homeRenderRayon(content, open, openSections); return; }
+    homeRayon = null;
+    homeHeader(content, tx('Jouer'));
     homeGamesFilter(content);
     const all = homeGamesAudience() === 'all';
-    // « Enfants » : les mêmes rayons, réduits aux jeux marqués `kids` au catalogue ; un rayon vide ne se montre pas, l'encart du bas non plus.
-    const kids = new Set(GamesCatalog.GAMES.filter(g => g.kids).map(g => g.id));
-    HOME_LAYOUT.jouer.forEach(section => {
-        if (all) return homeSection(content, section);
-        const ids = (section.ids || []).filter(id => kids.has(id));
-        if (ids.length) homeSection(content, Object.assign({}, section, { ids: ids }));
+    if (all) HOME_LAYOUT.jouer.filter(s => s.as === 'banner').forEach(s => homeSection(content, s));
+    const grid = hEl('div', 'home-rayons');
+    HOME_RAYONS.forEach(rayon => {
+        const sections = homeRayonSections(rayon);
+        if (sections.length) grid.appendChild(homeRayonCard(rayon, sections));
     });
+    content.appendChild(grid);
+    if (all) HOME_LAYOUT.jouer.filter(s => s.promo).forEach(s => homeSection(content, s));
+}
+
+function homeRayonCard(rayon, sections) {
+    const b = hButton('home-rayon', () => homeOpenRayon(rayon.id));
+    b.dataset.sec = sections[0].id;
+    b.dataset.rayon = rayon.id;
+    if (rayon.id === 'tanakh') b.dataset.sec = 'geographie';   // la vignette est une carte : la couleur de la géographie
+    // La vignette du jeu choisi ; s'il n'est pas de ceux qu'on montre (« Enfants »), celle du premier jeu du rayon qui en a une.
+    const ids = sections.reduce((list, s) => list.concat(s.ids), []);
+    const id = ids.indexOf(rayon.art) >= 0 ? rayon.art : ids.find(i => HOME_ENTRIES[i].ex);
+    if (id && HOME_ENTRIES[id].ex) b.appendChild(homeGameExample(HOME_ENTRIES[id].ex));
+    b.appendChild(hEl('span', 'fr', homeRayonTitle(rayon, sections)));
+    b.appendChild(hEl('span', 'count', homeRayonCount(rayon, sections)));
+    return b;
+}
+
+function homeRenderRayon(content, rayon, sections) {
+    const head = hEl('header', 'home-rayon-head');
+    // `.back-btn` : le balayage et le « Retour » d'Android le trouvent comme sur les autres écrans.
+    const back = hButton('back-btn', homeCloseRayon);
+    back.textContent = '‹';
+    back.setAttribute('aria-label', tx('Retour'));
+    head.appendChild(back);
+    head.appendChild(hEl('h1', 'home-title', homeRayonTitle(rayon, sections)));
+    content.appendChild(head);
+    // Une seule section : son nom est déjà celui de la page. Plusieurs : chacune garde son intertitre.
+    sections.forEach(s => homeSection(content, Object.assign({}, s, { untitled: sections.length === 1 })));
+}
+
+function homeOpenRayon(id) {
+    const pane = document.getElementById('home-pane');
+    homeRayonBack = pane ? pane.scrollTop : 0;
+    homeRayon = id;
+    homeScroll.jouer = 0;
+    homeRender();
+}
+
+function homeCloseRayon() {
+    const pane = document.getElementById('home-pane');
+    homeRayon = null;
+    homeScroll.jouer = homeRayonBack;
+    homeRender();
+    if (pane) pane.scrollTop = homeRayonBack;
 }
 
 // « Tous les jeux » ou « Enfants », en tête de « Jouer ». Le choix est gardé : un parent le règle une fois avant de prêter le téléphone (ce n'est pas un contrôle parental).
