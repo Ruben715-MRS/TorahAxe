@@ -44,5 +44,7 @@ test('le portrait du Rabbi, en Tamouz : le chant tourne en boucle, se tait quand
     box.loadMashiachSong(false); box.playMashiachBand(1); assert.strictEqual(log.filter(l => l[0] === 'fetch').length, 2, 'rechargé au retour');
     const gone = room(true); gone.box.loadMashiachSong(true); gone.box.loadMashiachSong(false); await wait(); gone.box.playMashiachBand(1); assert.deepStrictEqual(gone.log.map(l => l[0]), ['fetch', 'fetch'], 'quitté pendant le chargement');
     const mute = room(false); mute.box.loadMashiachSong(true); mute.box.playMashiachBand(1); await wait(); assert.deepStrictEqual(mute.log, []);
+    const top = room(true); top.box.playShalomBand(0); assert.deepStrictEqual(top.log, []); top.box.loadShalomSong(true); await wait(); top.box.playShalomBand(1); top.box.playShalomBand(0); assert.deepStrictEqual(top.log.map(l => l[0]), ['fetch', 'start', 'stop']); assert.strictEqual(top.log[0][1], 'assets/sounds/chalom-alehem.m4a'); assert.ok(fs.statSync(path.join(__dirname, '../assets/sounds/chalom-alehem.m4a')).size > 1e6);
+    assert.match(read('js/app/year-wheel.js'), /playShalomBand: atTop/); assert.match(read('js/app/year-wheel.js').match(/function pause\(\).*/)[0], /'Shalom'.*loadShalomSong', false/);
     const s = read('js/app/year-wheel.js'); assert.match(s, /playMashiachBand: on && near3/); assert.match(s.match(/function pause\(\).*/)[0], /'Mashiach'.*loadMashiachSong', false/);
 });

@@ -441,8 +441,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     };
 
     // --- Les personnes, la lumière, les bouffées ---------------------------------------------------------------------------------------------------------------------------------------------------------
-    const F = root.SeaGameScene.FORMS, PEOPLE = {}; ['boy', 'girl', 'manA', 'womanA', 'kid', 'manB', 'womanB', 'manC'].forEach(id => { PEOPLE[id] = () => dress(F[id](), id === 'boy' || id === 'kid'); });
-    PEOPLE.boy = () => talitKatan(dress(F.boy({}, true), true));
+    const F = root.SeaGameScene.FORMS, dress = root.SeaGameScene.dress, PEOPLE = {}; ['girl', 'manA', 'womanA', 'kid', 'manB', 'womanB', 'manC'].forEach(id => { PEOPLE[id] = () => dress(F[id](), id === 'kid'); });
+    PEOPLE.boy = F.boy;   // déjà habillé, comme dans tous les jeux
     // Tou BéAv : les jeunes filles, toutes en blanc (Michna Taanit 4:8) ; seules la ceinture et la couleur des cheveux changent.
     [['whiteA', '#4a2b18', '#c9a24a'], ['whiteB', '#241712', '#8fb0c9'], ['whiteC', '#7a4a26', '#b9788a']].forEach(q => { PEOPLE[q[0]] = () => dress(F.girl({ robe: lin('#f4f1e8'), hair: lin(q[1]), belt: lin(q[2]) })); });
     // Les habits qui marchent. Le bas d'une robe suit la jambe qu'il couvre ; un garçon porte une tunique courte sur un pantalon.
@@ -495,36 +495,6 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     function cannon(m) {
         m.style(lin('#7b2f6b'), MAT.wood).lathe(0, 0, [[1.1, 0], [1.1, 0.4], [0.5, 0.7], [0, 0.7]], 18); ['#c33b32', '#e0b030', '#2f7f9e', '#e0b030', '#c33b32', '#4f8f3a'].forEach((c, k) => { const y = 0.6 + k * 0.4, r = 0.42 + k * 0.05; m.style(lin(c), MAT.fruit).lathe(0, 0, [[r, y], [r + 0.05, y + 0.4]], 18); });
         return m.style([1, 0.66, 0.22], MAT.gold).lathe(0, 0, [[0.66, 2.96], [0.8, 3.02], [0.8, 3.1], [0.66, 3.14], [0.6, 3], [0.3, 0.8], [0, 0.8]], 18);
-    }
-    function dress(m, trousers) {
-        const v = m.v, SHORT = 1.06;
-        for (let k = 0; k < v.length; k += 14) {
-            if (v[k + 10] || v[k + 11]) continue;
-            // Le pan de la ceinture : court, il pend sans suivre les jambes.
-            if (abs(v[k]) < 0.11 && v[k + 2] < -0.325 && v[k + 1] < 1.72) { v[k + 1] = max(v[k + 1], 1.28); v[k + 2] -= 0.05; continue; }
-            if (trousers && v[k + 1] < 1.55) { v[k + 1] = max(SHORT, v[k + 1]); const w = 1 + 0.2 * smooth(1.55, 1.3, v[k + 1]); v[k] *= w; v[k + 2] *= w * 1.06; }
-            const y = v[k + 1]; if (y < 1.5) { v[k + 10] = 1.1 * max(-1, min(1, v[k] / 0.15)) * smooth(1.5, 1.15, y); v[k + 11] = 1.5; }
-        }
-        if (trousers) [-1, 1].forEach(s => {
-            m.style(lin('#3a4668'), MAT.cloth, s * 1.1, 1.5).tube([1.52, 1.4, 1.25, 1.1, 0.98, 0.88, 0.78, 0.68, 0.55, 0.4, 0.26, 0.16].map(y => [s * (0.14 + 0.06 * smooth(1.4, 0.7, y)), y, 0.01]), t => (t > 0.97 ? 0.15 : 0.16 + 0.05 * smooth(0, 0.35, t) - 0.06 * t), 12);
-            m.style(lin('#5b3a22'), MAT.plain, s * 1.1, 1.5).box(s * 0.2 - 0.125, -0.02, -0.33, s * 0.2 + 0.125, 0.2, 0.17, 0.09);
-        });
-        return m;
-    }
-    // Le talit katan du garçon, par-dessus sa tunique : un pan devant, un pan derrière, deux rayures bleues de chaque côté, et des tsitsit aux quatre coins. Il suit les jambes comme le bas de la tunique (`dress`).
-    function talitKatan(m) {
-        const from = m.v.length, WHITE = [0.93, 0.92, 0.88], BLUE = lin('#24407e'), HEM = 1.3, deep = x => Math.sqrt(1 - x * x * 4);
-        // De la hauteur du pan (devant et derrière) à l'épaule : [profondeur, hauteur].
-        const SIDE = [[0.47, HEM], [0.46, 1.6], [0.44, 1.9], [0.37, 2.3], [0.31, 2.5]], run = (pts, q) => { const k = min(pts.length - 2, Math.floor(q * (pts.length - 1))), f = q * (pts.length - 1) - k; return [0, 1].map(c => mix(pts[k][c], pts[k + 1][c], f)); };
-        const over = x => { const d = deep(x), top = 2.77 - 0.55 * (abs(x) - 0.17), half = SIDE.map(p => [p[0] * d, p[1]]).concat([[0.17 * d, top - 0.03]]); return half.map(p => [-p[0], p[1]]).concat([[0, top]], half.slice().reverse()); };
-        [-1, 1].forEach(c => [[0.17, 0.215, WHITE], [0.215, 0.245, BLUE], [0.245, 0.275, WHITE], [0.275, 0.305, BLUE], [0.305, 0.345, WHITE]].forEach(b => m.style(b[2], MAT.cloth).sheet((u, v) => { const x = c * mix(b[0], b[1], c > 0 ? u : 1 - u), p = run(over(x), v); return [x, p[1], p[0]]; }, 1, 24)));
-        [-1, 1].forEach(z => m.style(WHITE, MAT.cloth).sheet((u, v) => { const x = mix(-0.17, 0.17, z < 0 ? u : 1 - u), p = run(SIDE, v); return [x, p[1], z * p[0] * deep(x)]; }, 6, 8));
-        [-1, 1].forEach(x => [-1, 1].forEach(z => {
-            const X = x * 0.315, Z = z * (0.47 * deep(0.315) + 0.012); m.style([0.97, 0.96, 0.92], MAT.plain).rod([X, HEM + 0.06, Z], [X, HEM - 0.2, Z], 0.02, 6); for (let k = 0; k < 5; k++) m.ball(X, HEM - 0.005 - k * 0.048, Z, 0.032, 6);
-            [-1.5, -0.5, 0.5, 1.5].forEach(q => m.tube([[X, HEM - 0.2, Z], [X + q * 0.022, HEM - 0.36, Z + z * 0.012], [X + q * 0.03, HEM - 0.54, Z]], 0.012, 4));
-        }));
-        for (let k = from; k < m.v.length; k += 14) { const y = m.v[k + 1]; if (y < 1.5) { m.v[k + 10] = 1.1 * max(-1, min(1, m.v[k] / 0.15)) * smooth(1.5, 1.15, y); m.v[k + 11] = 1.5; } }
-        return m;
     }
     const palm = k => root.SinaiGameScene.FORMS['palm' + k] || root.SinaiGameScene.FORMS.palm;
     // Un matin clair. Le soleil est à l'est, un peu au nord : il éclaire la porte de la tour, et traverse la mer par derrière.

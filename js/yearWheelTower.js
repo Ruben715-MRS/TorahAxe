@@ -39,11 +39,10 @@
                 if (k) m.style(COL.brass, MAT.gold).tube([at(a, r0, h + 2.2), at(a, r1, h + 2.2)], 0.7, 8).style(COL.wood, MAT.wood).tube([at(a, r0, h + 0.9), at(a, r1, h + 0.9)], 0.9, 6);
             });
         };
-        slope(T.r0, T.r1, ramp, 0, 1, MAT.carved, COL.wood); slope(T.mid, T.r2, ramp2, T.top, 0.8, MAT.carved, COL.wood);
-        // Le troisième étage, sans bois sculpté : de la pierre claire et lisse, car 'Hanouka et Pourim viennent des Sages et non de Vayikra 23. Son décor est dans `third`.
-        const STONE = lin('#d9c7a0'); slope(T.inner, T.r3, ramp3, T.high, 0.76, MAT.stone, STONE);
-        // Le bois sculpté, des ceintures de laiton, des pierres vertes.
-        wall(T.r0, 0, TAU, () => -1, () => T.top - 0.05, MAT.carved, lin('#9c6735'), 120, true); wall(T.mid, 0, TAU, () => T.top - 1, () => T.high - 0.05, MAT.carved, lin('#a8713a'), 110, true); wall(T.inner, 0, TAU, () => T.high - 1, () => T.peak - 0.05, MAT.stone, STONE, 96, true);
+        slope(T.r0, T.r1, ramp, 0, 1, MAT.carved, COL.wood); slope(T.mid, T.r2, ramp2, T.top, 0.8, MAT.carved, COL.wood); slope(T.inner, T.r3, ramp3, T.high, 0.76, MAT.carved, COL.wood);
+        const FACE = lin('#9c6735');
+        // La même façade du pied au sommet : le bois sculpté, des ceintures de laiton, des pierres vertes.
+        wall(T.r0, 0, TAU, () => -1, () => T.top - 0.05, MAT.carved, FACE, 120, true); wall(T.mid, 0, TAU, () => T.top - 1, () => T.high - 0.05, MAT.carved, FACE, 110, true); wall(T.inner, 0, TAU, () => T.high - 1, () => T.peak - 0.05, MAT.carved, FACE, 96, true);
         [0.4, T.top - 22.4, T.top - 11.2, T.top - 1.4].forEach(y => ring(T.r0, y, 0.8, 140)); [T.top + 1, T.high - 30, T.high - 8, T.high - 1.4].forEach(y => ring(T.mid, y, 0.75, 120)); [T.high + 1, T.peak - 8, T.peak - 1.4].forEach(y => ring(T.inner, y, 0.75, 96));
         m.style(COL.gem, MAT.gem); for (let k = 0; k < 32; k++) { const p = at(k / 32 * TAU, T.r0, T.top - 6.4); m.ball(p[0], p[1], p[2], 1.5, 10); } for (let k = 0; k < 26; k++) { const p = at(k / 26 * TAU, T.mid, T.high - 4.7); m.ball(p[0], p[1], p[2], 1.3, 10); }
         // Le sol des deux terrasses, puis celui du sommet : la pierre, deux cercles de laiton, et un tapis bleu nuit semé d'étoiles sous la table.

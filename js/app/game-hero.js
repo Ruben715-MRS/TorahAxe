@@ -1,7 +1,7 @@
 // =========================================================================
 // === LE PERSONNAGE DES JEUX EN 3D : LE CHOIX (« Bâtis le Michkan », « La montée à Jérusalem ») ===
 // =========================================================================
-// Le garçon, la fille, ou personne (on voit par ses propres yeux) : un même choix pour les deux jeux, gardé sur l'appareil. Les formes : js/seaGameScene.js, habillées comme dans la roue de l'année (js/yearWheelScene.js, dress : le garçon en tunique courte et pantalon) ; la caméra : js/gameHeroCore.js.
+// Le garçon, la fille, ou personne (on voit par ses propres yeux) : un même choix pour les deux jeux, gardé sur l'appareil. Les formes : js/seaGameScene.js, habillées comme dans la roue de l'année (`dress` ; le garçon en tunique courte et pantalon, avec son talit katan) ; la caméra : js/gameHeroCore.js.
 const GameHero = (function () {
     'use strict';
     const C = GameHeroCore, V = Gl3d.V, { el, button } = MishkanGame.ui, PREFS_KEY = 'torahaxe_herogame_prefs_v1';
@@ -42,7 +42,7 @@ const GameHero = (function () {
     // Les formes à envoyer à la carte graphique : { hero_boy, hero_girl, … }. `arms` : les gestes voulus ('down', 'hold', 'shoulder').
     function forms(arms) {
         const out = {}, F = SeaGameScene.FORMS;
-        ['boy', 'girl'].forEach(id => arms.forEach(a => { out['hero_' + id + (a === 'down' ? '' : '_' + a)] = YearWheelScene.KIT.dress(F[id]({ arms: a }), id === 'boy'); }));
+        ['boy', 'girl'].forEach(id => arms.forEach(a => { out['hero_' + id + (a === 'down' ? '' : '_' + a)] = id === 'boy' ? F.boy({ arms: a }) : SeaGameScene.dress(F.girl({ arms: a })); }));
         return out;
     }
     return { load, picker, eyeButton, camera, lift, forms, eyes: () => prefs.eyes, who: () => prefs.who, set: p => Object.assign(prefs, p) };

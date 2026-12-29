@@ -92,6 +92,8 @@ test('la tour : dix cases entre Roch Hachana et Kippour, dans l’ordre, posées
     for (let n = 1; n <= 10; n++) { const a = C.climbAngle(n); [-0.045, 0, 0.045].forEach(e => [-3.5, 0, 3.5].forEach(x => { const r = D.r + x, y = C.rampY2(a + e - T.start), f = solid.floorAt(Math.sin(a + e) * r, -Math.cos(a + e) * r, y + 0.5) - y; assert.ok(f > 0.15 && f < 0.5, 'case ' + n + ' : ' + f); })); C.climbLamps(n).forEach(p => assert.ok(Math.hypot(p[0], p[2]) < T.r2 - 1.7)); }
 });
 test('le garçon : pas de sac, mais un talit katan par-dessus sa tunique, avec des tsitsit aux quatre coins', () => {
+    assert.strictEqual(S.PEOPLE.boy, globalThis.SeaGameScene.FORMS.boy, 'le même dans tous les jeux'); assert.ok(read('js/app/game-hero.js').includes("id === 'boy' ? F.boy("));
+    ['hold', 'shoulder'].forEach(arms => assert.ok(globalThis.SeaGameScene.FORMS.boy({ arms }).n > 500));
     const m = S.PEOPLE.boy(), K = S.KIT.MAT, corners = new Set(), back = []; for (let k = 0; k < m.v.length; k += 14) { const x = m.v[k], y = m.v[k + 1], z = m.v[k + 2]; if (m.v[k + 9] === K.plain && m.v[k + 6] > 0.9 && y < 1.25 && y > 0.7) corners.add([Math.sign(x), Math.sign(z)].join()); if (y > 1.4 && y < 2.6 && Math.abs(x) < 0.3) back.push(z); }
     assert.strictEqual(corners.size, 4); assert.ok(Math.max(...back) < 0.55, 'plus rien dans le dos');
 });

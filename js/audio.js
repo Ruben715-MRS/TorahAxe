@@ -203,32 +203,41 @@ function stopSinaiThunder(fade) {
     try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3, held = on.out.gain.value; on.out.gain.cancelScheduledValues(now); on.out.gain.setValueAtTime(held, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
 }
 
-// --- « WE WANT MASHIACH NOW » ---
-// Auprès du portrait du Rabbi, en Tamouz (« La roue de l'année ») : l'enregistrement remis par Ruben (assets/sounds/mashiach.m4a), le chant seul, sans les paroles qui le précèdent. Il tourne en boucle, ses deux bouts s'effacent.
-// Droits sur l'air et sur l'enregistrement à confirmer.
-// Près de deux minutes de son décodé pèsent lourd : on ne le garde que pendant qu'on est en Tamouz.
-const MASHIACH_LOUD = 0.5;
-let mashiachBuffer = null, mashiachLoading = null, mashiachOn = null;
-function loadMashiachSong(wanted = true) {
-    if (!wanted) { mashiachBuffer = mashiachLoading = null; return Promise.resolve(); }
-    if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
-    if (!mashiachLoading) { const mine = mashiachLoading = fetchRecording('assets/sounds/mashiach.m4a').then(buffer => { if (mashiachLoading === mine) mashiachBuffer = buffer; }).catch(e => { if (mashiachLoading === mine) mashiachLoading = null; console.warn('mashiach', e); }); }
-    return mashiachLoading;
+// --- LES LONGS ENREGISTREMENTS DE « LA ROUE DE L'ANNÉE » ---
+// Un chant qui tourne en boucle, plus ou moins fort selon la distance. Décodé, il pèse lourd : on ne le garde que pendant qu'on est tout près (`load(false)` le libère).
+// Les fichiers ont été remis par Ruben. Droits sur les airs et sur les enregistrements à confirmer.
+function longSong(file, loud) {
+    let buffer = null, loading = null, on = null;
+    function load(wanted = true) {
+        if (!wanted) { buffer = loading = null; return Promise.resolve(); }
+        if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
+        if (!loading) { const mine = loading = fetchRecording(file).then(b => { if (loading === mine) buffer = b; }).catch(e => { if (loading === mine) loading = null; console.warn(file, e); }); }
+        return loading;
+    }
+    // Comme les autres airs de la roue : `level` de 0 à 1.
+    function play(level) {
+        if (!level && !on) return;
+        const ctx = getAudioCtx(); if (!ctx) { if (on) try { on.source.stop(); } catch (e) {} on = null; return; }
+        try {
+            const now = ctx.currentTime;
+            if (!level) { const old = on; on = null; old.out.gain.cancelScheduledValues(now); old.out.gain.setTargetAtTime(0, now, 0.25); old.source.stop(now + 1.5); old.source.onended = () => old.out.disconnect(); return; }
+            if (!on) {
+                if (!buffer) { load(); return; }
+                const source = ctx.createBufferSource(), out = ctx.createGain(); source.buffer = buffer; source.loop = true; out.gain.value = 0; source.connect(out); out.connect(ctx.destination); source.start(now + 0.02); on = { source, out };
+            }
+            on.out.gain.setTargetAtTime(level * loud, now, 0.3);
+        } catch (e) {}
+    }
+    return { load, play };
 }
-// Comme les autres airs de la roue : `level` de 0 à 1, selon la distance.
-function playMashiachBand(level) {
-    if (!level && !mashiachOn) return;
-    const ctx = getAudioCtx(); if (!ctx) { if (mashiachOn) try { mashiachOn.source.stop(); } catch (e) {} mashiachOn = null; return; }
-    try {
-        const now = ctx.currentTime;
-        if (!level) { const old = mashiachOn; mashiachOn = null; old.out.gain.cancelScheduledValues(now); old.out.gain.setTargetAtTime(0, now, 0.25); old.source.stop(now + 1.5); old.source.onended = () => old.out.disconnect(); return; }
-        if (!mashiachOn) {
-            if (!mashiachBuffer) { loadMashiachSong(); return; }
-            const source = ctx.createBufferSource(), out = ctx.createGain(); source.buffer = mashiachBuffer; source.loop = true; out.gain.value = 0; source.connect(out); out.connect(ctx.destination); source.start(now + 0.02); mashiachOn = { source, out };
-        }
-        mashiachOn.out.gain.setTargetAtTime(level * MASHIACH_LOUD, now, 0.3);
-    } catch (e) {}
-}
+// « We want Mashiach now », auprès du portrait du Rabbi, en Tamouz : le chant seul, sans les paroles qui le précèdent.
+const mashiachSong = longSong('assets/sounds/mashiach.m4a', 0.5);
+function loadMashiachSong(wanted) { return mashiachSong.load(wanted); }
+function playMashiachBand(level) { mashiachSong.play(level); }
+// « Chalom Alé'hem », au sommet de la tour, auprès de la table de Chabbat.
+const shalomSong = longSong('assets/sounds/chalom-alehem.m4a', 0.78);
+function loadShalomSong(wanted) { return shalomSong.load(wanted); }
+function playShalomBand(level) { shalomSong.play(level); }
 
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.
 function playCoinSound() {

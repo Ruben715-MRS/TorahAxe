@@ -38,6 +38,9 @@
     // Un bras plié : le trait sombre dessous fait le contour de la manche.
     function sleeve(d, c, edge) { return L(d, edge, 18) + L(d, c, 14); }
 
+    // La tenue du garçon, la même que dans les jeux en 3D : tunique bleu-vert, talit katan blanc à rayures bleues par-dessus.
+    var ROBE = '#1f8a92', ROBE_EDGE = '#14636a', ROBE_FAR = '#197780';
+    function talit(d, stripes) { return P(d, '#f8f6ee', ' stroke="#c9c3b0" stroke-width="2"') + stripes.map(function (q) { return L(q, '#24407e', 2.6); }).join(''); }
     // Les tsitsit, qui dépassent du vêtement du garçon : les nœuds, puis les fils. `deg` : ils flottent vers l'arrière quand il court.
     function tsitsit(x, y, deg) {
         var thread = 'M0 0v14M0 14l-6 19M0 14l-2 21M0 14l2 21M0 14l6 19';
@@ -66,12 +69,13 @@
         var hands = mood === 'pray' || mood === 'sing';
         var s = hands ? bundle(70, -30) : L('M28 -96 L62 -156', '#8a5a2c', 6) + bundle(66, -164);
         s += R(-24, -66, 20, 58, '#34466b', 6) + R(4, -66, 20, 58, '#34466b', 6) + E(-15, -6, 17, 8, SHOE) + E(15, -6, 17, 8, SHOE);
-        s += P('M-31 -122 Q0 -134 31 -122 L38 -54 Q0 -45 -38 -54 Z', '#f6f2e6', ' stroke="#d3cbb4" stroke-width="2"') + R(-35, -82, 70, 9, '#b5803a', 3) + tsitsit(-30, -53, 5) + tsitsit(30, -53, -5);
-        if (hands) s += raised(mood, '#f6f2e6', '#c3bb9f');
-        else s += L('M-28 -116 L-46 -72', '#e9e3d2', 18) + C(-49, -63, 8.5, SKIN) + L('M28 -116 L47 -92 L33 -96', '#e9e3d2', 17) + C(29, -97, 8.5, SKIN);
+        s += P('M-31 -122 Q0 -134 31 -122 L38 -54 Q0 -45 -38 -54 Z', ROBE, ' stroke="' + ROBE_EDGE + '" stroke-width="2"') + R(-35, -82, 70, 9, '#f2c14e', 3)
+            + talit('M-24 -125 L-11 -129 Q0 -112 11 -129 L24 -125 L27 -63 Q0 -56 -27 -63 Z', ['M-20 -124 L-23 -62', 'M-15 -125 L-17 -61', 'M20 -124 L23 -62', 'M15 -125 L17 -61']) + tsitsit(-24, -62, 5) + tsitsit(24, -62, -5);
+        if (hands) s += raised(mood, ROBE, ROBE_EDGE);
+        else s += L('M-28 -116 L-46 -72', ROBE_FAR, 18) + C(-49, -63, 8.5, SKIN) + L('M28 -116 L47 -92 L33 -96', ROBE_FAR, 17) + C(29, -97, 8.5, SKIN);
         s += R(-9, -134, 18, 14, SKIN) + C(-33, -154, 7, SKIN) + C(33, -154, 7, SKIN) + C(0, -158, 33, SKIN);
         s += P('M-34 -158 Q-37 -196 0 -194 Q37 -196 34 -158 Q27 -178 12 -180 Q0 -171 -12 -180 Q-27 -178 -34 -158 Z', HAIR);
-        s += P('M-24 -183 Q0 -214 24 -183 Q0 -193 -24 -183 Z', '#2b4aa6', ' stroke="#e0ac2b" stroke-width="3"') + L('M-12 -196 Q0 -201 12 -196', '#e0ac2b', 2);
+        s += P('M-24 -183 Q0 -214 24 -183 Q0 -193 -24 -183 Z', '#f3eee2', ' stroke="#c9c3b0" stroke-width="3"') + L('M-12 -196 Q0 -201 12 -196', '#c9c3b0', 2);
         return s + face(mood) + peah(-31, -164) + peah(31, -164);
     }
 
@@ -103,7 +107,7 @@
             s += P('M39 -170 Q30 -197 2 -191 Q-30 -184 -26 -148 Q-20 -128 -4 -130 Q-6 -160 10 -172 Q24 -166 39 -170 Z', HAIR) + L('M-12 -154 Q-15 -185 13 -191', '#f2b134', 5);   // de profil, le serre-tête monte de derrière l'oreille au sommet du crâne
         } else {
             s += P('M38 -172 Q28 -196 2 -190 Q-28 -184 -25 -150 Q-20 -132 -6 -134 Q-6 -158 4 -170 L8 -159 Q13 -154 18 -160 L19 -172 Q29 -169 38 -172 Z', HAIR);
-            s += P('M-17 -180 Q-4 -209 27 -188 Q4 -192 -17 -180 Z', '#2b4aa6', ' stroke="#e0ac2b" stroke-width="3"');
+            s += P('M-17 -180 Q-4 -209 27 -188 Q4 -192 -17 -180 Z', '#f3eee2', ' stroke="#c9c3b0" stroke-width="3"');
             s += C(-2, -153, 7, SKIN) + peah(13, -163);
         }
         return s + C(25, -159, 4.2, '#2a1c14') + C(26.4, -160.4, 1.4, '#fff') + E(23, -146, 6, 4, '#ee9d8f') + L('M25 -141 Q32 -136 37 -142', '#8a3f30', 3);
@@ -116,7 +120,7 @@
     function nearArm(c, edge) { return L('M23 -96 L-50 -160', '#8a5a2c', 6) + sleeve('M-2 -113 L1 -89 L20 -95', c, edge) + C(25, -97, 8, SKIN); }
 
     function boyRun(step) {
-        var s = bundle(-54, -164) + farArm(step, '#e3ddca', '#c3bb9f');
+        var s = bundle(-54, -164) + farArm(step, ROBE_FAR, ROBE_EDGE);
         if (step) {
             s += L('M0 -66 L13 -43 L-9 -29', '#2a3a5a', 18) + E(-13, -27, 9, 15, SHOE, turn(50, -13, -27));
             s += L('M2 -66 L3 -39 L1 -14', '#34466b', 18) + E(7, -8, 16, 8, SHOE);
@@ -124,8 +128,9 @@
             s += L('M-8 -66 L-30 -40 L-52 -30', '#2a3a5a', 18) + E(-58, -29, 9, 15, SHOE, turn(25, -58, -29));
             s += L('M6 -66 L32 -44 L30 -14', '#34466b', 18) + E(36, -8, 16, 8, SHOE);
         }
-        s += P('M-18 -124 Q4 -137 22 -122 L20 -60 Q-2 -52 -24 -62 Z', '#f6f2e6', ' stroke="#d3cbb4" stroke-width="2"') + R(-23, -82, 45, 9, '#b5803a', 3) + tsitsit(-19, -61, step ? 18 : 38) + tsitsit(13, -59, step ? 8 : 24);
-        return s + nearArm('#f6f2e6', '#c3bb9f') + profileHead(false);
+        s += P('M-18 -124 Q4 -137 22 -122 L20 -60 Q-2 -52 -24 -62 Z', ROBE, ' stroke="' + ROBE_EDGE + '" stroke-width="2"') + R(-23, -82, 45, 9, '#f2c14e', 3)
+            + talit('M-12 -126 Q3 -133 16 -125 L15 -68 Q-2 -62 -18 -69 Z', ['M-8 -127 L-13 -67', 'M-3 -128 L-8 -66', 'M12 -126 L11 -67', 'M7 -128 L6 -66']) + tsitsit(-15, -67, step ? 18 : 38) + tsitsit(12, -66, step ? 8 : 24);
+        return s + nearArm(ROBE, ROBE_EDGE) + profileHead(false);
     }
 
     function girlRun(step) {
