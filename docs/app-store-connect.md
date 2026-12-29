@@ -48,14 +48,15 @@ LA BIBLIOTHÈQUE
 COMPRENDRE ET EXPLORER
 • Les 613 commandements, les bénédictions de 605 aliments, la cacherout, les périodes de l'année.
 • La Tsédaka : boîte virtuelle, calcul du maasser, carnet des dons.
-• Des plans d'étude, à exporter vers votre agenda ou en PDF à cocher.
+• Des plans d'étude à votre rythme, à exporter vers votre agenda ou en PDF à cocher.
 • Les Sages, la Hassidout, la généalogie biblique, la chronologie, les cartes du Levant biblique, le Michkan et le Temple.
-• Les tombeaux et hilloulot de 250 grands maîtres, sur un planisphère.
+• Les tombeaux et hilloulot de plus de 250 grands maîtres, sur un planisphère.
 • Apprendre à lire l'hébreu, les dictionnaires d'hébreu biblique et d'araméen, la guématria.
 
 LE CHEMIN ET LES JEUX
 • Le Chemin : un parcours guidé dans la vie juive, chaque réponse expliquée avec sa source.
-• 31 jeux, seul ou à plusieurs, dont douze pour les enfants et six aventures en 3D.
+• 31 jeux, seul ou à plusieurs, dont treize pour les enfants.
+• Six aventures en 3D : la roue de l'année, la mer qui s'ouvre, le don de la Torah, le Michkan, la montée à Jérusalem et le service de Kippour.
 • Un défi chaque jour, des révisions au bon moment, des badges.
 • Des frises et de longs récits d'histoire.
 
@@ -68,7 +69,7 @@ Hazkarot, anniversaires hébraïques, bar et bat-mitsva : la date est calculée 
 VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : tout reste sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
 
-TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+TorahAxe est un outil d'étude et de pratique juive. Pour une décision de halakha, consultez votre rav.
 
 ## Version 5.3 (build 15)
 
@@ -334,17 +335,18 @@ THE LIBRARY
 
 LEARN AND EXPLORE
 • The 613 commandments with their sources, the blessings for 605 foods, kashrut, the periods of the year.
-• Study plans, to export to your calendar or to a printable PDF checklist.
+• Study plans at your own pace, to export to your calendar or to a printable PDF checklist.
 • Tzedakah: virtual box, maaser calculator, record of your gifts.
 • The Hebrew calendar: convert a date, the festivals of the year.
 • The Sages from Moses to today, Chassidut, biblical genealogy, timeline, maps of the biblical Levant, the Mishkan and the Temple.
-• The graves and hillulot of 250 great masters, on a world map.
+• The graves and hillulot of more than 250 great masters, on a world map.
 • The direction of Jerusalem, with the compass.
 • Learn to read Hebrew step by step, dictionaries of biblical Hebrew and Gemara Aramaic, gematria, a glossary of Jewish life.
 
 THE PATH AND THE GAMES
 • The Path: a guided journey through Jewish life, each answer explained with its source.
-• 31 games, alone or with others, twelve of them for kids, including six 3D adventures.
+• 31 games, alone or with others, thirteen of them for kids.
+• Six 3D adventures: the Wheel of the Year, the Sea Splits, the Giving of the Torah, Build the Mishkan, Going Up to Jerusalem and the Service of Yom Kippur.
 • A daily challenge, spaced review, streaks and badges.
 • Timelines and long historical stories.
 
