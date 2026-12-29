@@ -97,3 +97,42 @@ test('la visite : on monte sur la rampe de l’autel jusqu’au bord du feu, et 
     const side = G.walk({ x: 70, z: 34 }, -20, 0);
     assert.ok(side.x > 64.3 && G.rampY(side.x, side.z) === 0);
 });
+
+test('le camp : douze tribus, trois par côté, à la place de Nombres 2, et les Lévites plus près (Nombres 3)', () => {
+    const at = id => { const c = G.camp(id); return c.at(0, 45); };
+    assert.strictEqual(G.CAMPS.filter(c => c.tribe).length, 12);
+    assert.strictEqual(G.CAMPS.filter(c => c.levite).length, 4);
+    ['juda', 'issakhar', 'zabulon'].forEach(id => assert.ok(at(id).x > 200, id + ' : à l’est'));
+    ['ruben', 'simeon', 'gad'].forEach(id => assert.ok(at(id).z > 150, id + ' : au sud'));
+    ['ephraim', 'manasse', 'benjamin'].forEach(id => assert.ok(at(id).x < -100, id + ' : à l’ouest'));
+    ['dan', 'acher', 'naphtali'].forEach(id => assert.ok(at(id).z < -100, id + ' : au nord'));
+    assert.deepStrictEqual(G.CAMPS.filter(c => c.head).map(c => c.id).sort(), ['dan', 'ephraim', 'juda', 'ruben']);
+    G.CAMPS.filter(c => c.tribe).forEach(c => assert.ok(c.prince, c.id));
+    // Aucune tente n'en touche une autre, ni la cour.
+    const tents = G.CAMPS.flatMap(c => c.tents.map(t => ({ t, c, w: G.OUT[c.side][0] ? t.deep : t.w, h: G.OUT[c.side][0] ? t.w : t.deep })));
+    tents.forEach((a, i) => {
+        assert.ok(a.t.x + a.w / 2 < -3 || a.t.x - a.w / 2 > 103 || a.t.z + a.h / 2 < -3 || a.t.z - a.h / 2 > 53, a.c.id + ' : hors de la cour');
+        tents.slice(i + 1).forEach(b => assert.ok(Math.abs(a.t.x - b.t.x) >= (a.w + b.w) / 2 || Math.abs(a.t.z - b.t.z) >= (a.h + b.h) / 2, a.c.id + ' / ' + b.c.id));
+    });
+});
+
+test('le camp : on arrive chez la bonne tribu, et l’on va à pied de la porte de la cour jusqu’à chaque feu et chaque tente de prince', () => {
+    G.CAMPS.forEach(c => { const d = G.campDoor(c.id); assert.ok(!G.blocked(d.x, d.z), c.id); assert.strictEqual(G.campAt(d).id, c.id); });
+    G.CAMPS.filter(c => c.tribe).forEach(c => [5, 30, 60, 95].forEach(d => [-45, 0, 45].forEach(u => assert.strictEqual(G.campAt(c.at(u, d)).id, c.id))));
+    assert.strictEqual(G.campAt({ x: 60, z: 25 }), null);
+    const seen = new Set(), todo = [[114, 25]];
+    while (todo.length) {
+        const [x, z] = todo.pop(), k = x + ',' + z;
+        if (seen.has(k) || G.blocked(x, z)) continue;
+        seen.add(k);
+        todo.push([x + 1, z], [x - 1, z], [x, z + 1], [x, z - 1]);
+    }
+    const reach = p => seen.has(Math.round(p.x) + ',' + Math.round(p.z));
+    G.CAMPS.filter(c => c.tribe).forEach(c => { assert.ok(reach(c.at(0, 40)), c.id + ' : le feu'); assert.ok(reach(c.at(0, 82)), c.id + ' : la tente du prince'); });
+    G.CAMPS.filter(c => c.levite).forEach(c => assert.ok(reach(c.at(0, 3)), c.id));
+    // Une tente arrête, un habitant aussi.
+    const c = G.camp('juda'), t = c.tents[0], p = c.people[0];
+    assert.ok(G.blocked(t.x, t.z));
+    const q = c.at(p[0], p[1]);
+    assert.ok(G.blocked(q.x, q.z));
+});

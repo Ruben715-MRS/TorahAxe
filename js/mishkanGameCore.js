@@ -14,9 +14,9 @@
 //  - les branches de la ménorah montent droit, en diagonale (Rachi sur Exode 25:32) ; d'autres les disent arrondies.
 // À RELIRE PAR UN RAV : tous les textes et toutes les places de ce fichier.
 (function (root, factory) {
-    if (typeof module === 'object' && module.exports) module.exports = factory();
-    else root.MishkanGameCore = factory();
-}(typeof self !== 'undefined' ? self : this, function () {
+    if (typeof module === 'object' && module.exports) module.exports = factory(require('./mishkanCore.js'));
+    else root.MishkanGameCore = factory(root.MishkanCore);
+}(typeof self !== 'undefined' ? self : this, function (D) {
     'use strict';
 
     // Les emplacements au sol : le milieu (x, z) et l'emprise (w d'est en ouest, d du nord au sud).
@@ -82,7 +82,15 @@
         // Lévitique 16:4 (les habits de lin ; Rachi : pas d'or à l'intérieur), 16:17 (personne d'autre dans la Tente).
         inner: 'Tu portes les habits de lin blanc, sans or. Personne d’autre n’est dans la Tente. Devant toi, l’arche et ses deux keroubim.',
         // Lévitique 16:12-13 ; Michna Yoma 4:4 (une pelle d'or ce jour-là) et 5:1 (entre les deux barres, la maison se remplit de fumée).
-        incense: 'Tu as posé la pelle de braises entre les deux barres, puis l’encens dessus. Sa fumée remplit tout.'
+        incense: 'Tu as posé la pelle de braises entre les deux barres, puis l’encens dessus. Sa fumée remplit tout.',
+        // Rachi sur Nombres 2:2 : à deux mille coudées, pour pouvoir venir le Chabbat.
+        sky: 'Touche un campement pour t’y rendre. En vrai, les tribus étaient plus loin : à deux mille coudées, environ un kilomètre, pour pouvoir venir le Chabbat.',
+        // Baba Batra 60a, sur Nombres 24:5.
+        // Nombres 32:1.
+        flock: 'Cette tribu a de grands troupeaux.',
+        // Nombres 3:38.
+        moise: 'Moché, Aharon et ses fils campent à l’est, devant l’entrée. Ils gardent le sanctuaire.',
+        tents: 'Regarde les tentes : aucune porte n’est en face d’une autre. Chaque famille est tranquille chez elle.'
     };
 
     function step(id) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === id) return STEPS[i]; return null; }
@@ -144,7 +152,97 @@
     // Le Saint des saints, où l'on n'entre qu'en cohen gadol le jour de Kippour : entre les deux barres de l'arche, là où il pose la pelle (Michna Yoma 5:1).
     // `pan` : la pelle ; `out` : où l'on se retrouve en ressortant.
     var INNER = { x0: 28.2, x1: 29.2, z0: 24.3, z1: 25.7, enter: { x: 28.7, z: 25 }, pan: { x: 27.2, z: 25 }, out: { x: 32.4, z: 25 } };
-    var LIMIT = { x0: -30, x1: 135, z0: -30, z1: 80 };
+    var LIMIT = { x0: -240, x1: 334, z0: -205, z1: 255 };
+
+    // --- Le camp (Nombres 2 et 3), que l'on visite aussi : douze tribus, trois par côté, et les Lévites plus près. Les distances sont resserrées : les tribus campaient à deux
+    // mille coudées (Rachi sur Nombres 2:2). Chaque campement a son repère : `u` en largeur, `d` en s'éloignant du Michkan ; `out` : la direction de `d`.
+    // Choix de dessin : le nombre de tentes, l'allée, la place et son feu. Toutes les tentes s'ouvrent du même côté : aucune porte n'est en face d'une autre (Baba Batra 60a, sur Nombres 24:5).
+    var OUT = { east: [1, 0], west: [-1, 0], south: [0, 1], north: [0, -1] };
+    var FRONT = { east: 228, west: -125, south: 150, north: -100 };
+    var PRINCES = {   // Nombres 2:3-29
+        juda: 'Na’hchon, fils d’Aminadav', issakhar: 'Netanel, fils de Tsouar', zabulon: 'Éliav, fils de ’Hélon', ruben: 'Élitsour, fils de Chedéour', simeon: 'Cheloumiel, fils de Tsourichaddaï', gad: 'Élyassaf, fils de Deouel',
+        ephraim: 'Élichama, fils d’Ammihoud', manasse: 'Gamliel, fils de Pedahtsour', benjamin: 'Avidan, fils de Guidoni', dan: 'A’hiézer, fils d’Ammichaddaï', acher: 'Paguiel, fils d’Okhran', naphtali: 'A’hira, fils d’Énan'
+    };
+    function dice(seed) { var n = seed * 7919 + 13; return function () { n = (n * 16807) % 2147483647; return n / 2147483647; }; }
+    function campOf(c, seed) {
+        var rnd = dice(seed), o = OUT[c.side];
+        c.at = function (u, d) { return o[0] ? { x: c.x + o[0] * d, z: c.z + u } : { x: c.x + u, z: c.z + o[1] * d }; };
+        c.local = function (p) { return o[0] ? { u: p.z - c.z, d: (p.x - c.x) * o[0] } : { u: p.x - c.x, d: (p.z - c.z) * o[1] }; };
+        c.tents = [];
+        c.solids = [];     // ce que l'on contourne : { x, z, r }
+        c.tent = function (u, d, w, deep, kind) { var q = c.at(u, d); c.tents.push({ u: u, d: d, x: q.x, z: q.z, w: w, deep: deep, kind: kind || 'tent', seed: rnd() }); };
+        c.solid = function (u, d, r) { var q = c.at(u, d); c.solids.push({ x: q.x, z: q.z, r: r }); };
+        c.rnd = rnd;
+        return c;
+    }
+    function tribeCamp(t, k) {
+        var side = t.side, along = side === 'east' || side === 'west' ? 25 + (t.pos - 1) * 120 : 50 + (t.pos - 1) * 110;
+        var c = campOf(side === 'east' || side === 'west' ? { id: t.id, side: side, x: FRONT[side], z: along, half: 54, deep: 98 } : { id: t.id, side: side, x: along, z: FRONT[side], half: 54, deep: 98 }, k + 1);
+        [10, 27, 44, 61, 78].forEach(function (d, row) {
+            [-46, -30.5, -15, 15, 30.5, 46].forEach(function (u) {
+                if (row === 2 && Math.abs(u) < 20) return;                                              // la place
+                c.tent(u + (c.rnd() - 0.5) * 1.6, d + (c.rnd() - 0.5) * 2.4, 9.6 + c.rnd() * 1.8, 7 + c.rnd() * 1.4);
+            });
+        });
+        c.tent(0, 91, 15, 9, 'prince');
+        c.flag = c.at(8.6, 0); c.fire = c.at(0, 44);
+        c.solid(8.6, 0, 0.5); c.solid(0, 44, 1.7);
+        c.head = D.CAMP_SIDES[side].head === t.id;
+        c.prince = PRINCES[t.id];
+        c.tribe = t;
+        // Les habitants : [u, d, le point qu'ils regardent (u, d), qui].
+        c.people = [[-3.6, 41.6, 0, 44, 'man'], [3.4, 41.4, 0, 44, 'woman'], [-4.2, 46, 0, 44, 'elder'], [4.4, 46.4, 0, 44, 'girl'], [2.6, 48.2, 0, 44, 'boy'], [-5.4, 13, -3.9, 12.4, 'woman'], [-3.9, 12.4, -5.4, 13, 'girl'], [5.4, 25.5, 2, -20, 'man'], [-6, 63, -4.8, 64.6, 'boy'], [-4.8, 64.6, -6, 63, 'boy'], [5.6, 75, 0, 60, 'elder'], [2.6, 83.5, 0, 40, 'prince']];
+        c.people.forEach(function (q) { c.solid(q[0], q[1], 0.35); });
+        // Ruben et Gad avaient de grands troupeaux (Nombres 32:1) ; les autres, quelques bêtes.
+        var flock = t.id === 'ruben' || t.id === 'gad' ? 13 : 4;
+        c.sheep = [];
+        for (var n = 0; n < flock; n++) { var a = n * 2.399, far = 1.5 * Math.sqrt(n), s = [-22 + Math.cos(a) * far * 1.15, -9 + Math.sin(a) * far * 0.75, c.rnd() * 6.28, c.rnd()]; c.sheep.push(s); c.solid(s[0], s[1], 0.55); }
+        return c;
+    }
+    // Les Lévites « autour du Michkan » (Nombres 3:23, 29, 35, 38).
+    var LEVI = { kehat: { x: 50, z: 72, half: 54, deep: 40 }, guerchon: { x: -26, z: 25, half: 38, deep: 40 }, merari: { x: 50, z: -22, half: 54, deep: 40 }, moise: { x: 124, z: 25, half: 42, deep: 32 } };
+    function leviCamp(l, k) {
+        var q = LEVI[l.id], c = campOf({ id: l.id, side: l.side, x: q.x, z: q.z, half: q.half, deep: q.deep }, k + 31);
+        c.levite = l;
+        c.name = l.id === 'moise' ? 'Moché et Aharon' : '';
+        c.people = l.id === 'moise' ? [[-19, 7, 0, 30, 'levi'], [20, 7, 0, 30, 'levi']] : [[-4.6, 9, -3, 8.6, 'levi'], [-3, 8.6, -4.6, 9, 'levi'], [5, 24, 6.2, 25, 'levi'], [6.2, 25, 5, 24, 'boy']];
+        c.people.forEach(function (p) { c.solid(p[0], p[1], 0.35); });
+        c.sheep = [];
+        // Devant l'entrée, le chemin reste ouvert jusqu'à Juda, Issakhar et Zabulon.
+        if (l.id === 'moise') { [-36, -24, 24, 36].forEach(function (u) { c.tent(u, 14, 10, 7.6); }); return c; }
+        var us = l.id === 'guerchon' ? [-30.5, -15, 15, 30.5] : [-46, -30.5, -15, 15, 30.5, 46];
+        [12, 29].forEach(function (d) { us.forEach(function (u) { c.tent(u + (c.rnd() - 0.5) * 1.6, d + (c.rnd() - 0.5) * 2, 9.6 + c.rnd() * 1.6, 7 + c.rnd() * 1.2); }); });
+        return c;
+    }
+    var CAMPS = D.TRIBES.map(tribeCamp).concat(D.LEVITES.map(leviCamp));
+    function camp(id) { for (var i = 0; i < CAMPS.length; i++) if (CAMPS[i].id === id) return CAMPS[i]; return null; }
+    // Le campement où l'on se trouve, ou null. Devant les tentes, dans un angle du camp, deux tribus se touchent : on est chez celle dont l'allée est la plus proche.
+    function campAt(p) {
+        var best = null, bestU = Infinity;
+        CAMPS.forEach(function (c) {
+            var q = c.local(p), u = Math.abs(q.u);
+            if (u > c.half + 3 || q.d < (c.tribe ? -31 : -6) || q.d > c.deep + 3) return;
+            if (q.d > 2) u -= 1000;      // parmi ses tentes : pas de doute
+            if (u < bestU) { best = c; bestU = u; }
+        });
+        return best;
+    }
+    // Où l'on arrive quand on choisit un campement sur la vue du ciel : devant, au milieu de l'allée, tourné vers lui (`yaw`, le regard de la visite).
+    function campDoor(id) {
+        if (id === 'michkan') return { x: 114, z: 25, yaw: 0 };
+        if (id === 'moise') return { x: 120, z: 25, yaw: Math.atan2(24, -18) };      // tourné vers leurs tentes, à côté du chemin
+        var c = camp(id), o = OUT[c.side], q = c.at(0, c.tribe ? -29 : -3);
+        return { x: q.x, z: q.z, yaw: Math.atan2(-o[1], -o[0]) };
+    }
+    function inCamp(x, z) {
+        for (var i = 0; i < CAMPS.length; i++) {
+            var c = CAMPS[i], q = c.local({ x: x, z: z });
+            if (Math.abs(q.u) > c.half + 6 || q.d < -16 || q.d > c.deep + 4) continue;
+            if (c.tents.some(function (t) { return Math.abs(q.u - t.u) < t.w / 2 + R && Math.abs(q.d - t.d) < t.deep / 2 + R + 0.5; })) return true;
+            if (c.solids.some(function (s) { return (x - s.x) * (x - s.x) + (z - s.z) * (z - s.z) < (s.r + R) * (s.r + R); })) return true;
+        }
+        return false;
+    }
 
     function inHoly(p) { return p.x > 19 && p.x < 50 && p.z > 19 && p.z < 31; }
     // La rampe de l'autel : `rampY`, la hauteur du sol ; `onRamp`, là où l'on marche (sans aller jusqu'à ses bords), jusqu'au bord du feu.
@@ -154,7 +252,7 @@
     function blocked(x, z) {
         if (x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) return true;
         if (onRamp(x, z)) return false;
-        return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; });
+        return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; }) || inCamp(x, z);
     }
     // Avance de (dx, dz) en glissant le long des obstacles. `veil` : on vient de buter sur la parokhet.
     function walk(p, dx, dz) {
@@ -194,5 +292,5 @@
     }
 
     return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
-        next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked };
+        next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked, OUT: OUT, CAMPS: CAMPS, PRINCES: PRINCES, camp: camp, campAt: campAt, campDoor: campDoor };
 }));

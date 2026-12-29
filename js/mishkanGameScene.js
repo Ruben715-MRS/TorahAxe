@@ -5,13 +5,14 @@
 // l'Exode ; ce que le texte ne dit pas suit Rachi quand il en parle : socles hauts d'une coudée (26:17), planches épaisses d'une coudée, barres du haut et du bas en deux moitiés
 // (26:26), tentures de lin qui laissent deux coudées de planche visibles et celles de poil de chèvre une (26:5, 13), peaux sur le toit seulement (26:14, Rabbi Né'hémia),
 // deux coudées repliées devant l'entrée (26:9), piliers de la cour tous les cinq coudées (27:10). Les kerouvim sont des formes ailées sans visage.
-// Choix de dessin, sans source : la forme de la cuve, la longueur de la rampe, les motifs brodés, les tentes du camp et la montagne. À RELIRE PAR UN RAV.
+// Le camp : la couleur et le signe de chaque drapeau viennent de Bamidbar Rabba 2:7 (TRIBES de js/mishkanCore.js) ; les emplacements, de js/mishkanGameCore.js (CAMPS).
+// Choix de dessin, sans source : la forme de la cuve, la longueur de la rampe, les motifs brodés, les tentes, les habitants et leurs bêtes, le dessin des signes et la montagne. À RELIRE PAR UN RAV.
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, C = root.MishkanGameCore, D = root.MishkanCore;
 
     // Les matières (le numéro est lu par le programme de la carte graphique, plus bas).
-    const MAT = { plain: 0, gold: 1, silver: 2, copper: 3, linen: 4, veil: 5, goat: 6, skin: 7, wood: 9, water: 10, sand: 12, rock: 13, flag: 14, gate: 15, ceiling: 16, tent: 17 };
+    const MAT = { plain: 0, gold: 1, silver: 2, copper: 3, linen: 4, veil: 5, goat: 6, skin: 7, wood: 9, water: 10, sand: 12, rock: 13, flag: 14, gate: 15, ceiling: 16, tent: 17, banner: 18 };
     const COL = {
         gold: [1.0, 0.66, 0.22], silver: [0.9, 0.89, 0.86], copper: [0.82, 0.38, 0.2], linen: [0.84, 0.8, 0.7], goat: [0.13, 0.095, 0.07], ram: [0.42, 0.06, 0.035], tachash: [0.2, 0.19, 0.27],
         wood: [0.3, 0.17, 0.08], bread: [0.5, 0.24, 0.07], earth: [0.42, 0.3, 0.18], sand: [0.56, 0.36, 0.19], white: [1, 1, 1]
@@ -32,7 +33,7 @@ vec3 skyLite(vec3 d){float h=d.y;vec3 c=mix(uHor,uZen,pow(clamp(h,0.,1.),.5));fl
 `;
     const sceneVs = `
 in vec3 aPos;in vec3 aNor;in vec3 aCol;in float aMat;in vec2 aAnim;in vec2 aUv;
-uniform mat4 uVP;uniform float uT;uniform int uMode;uniform float uTime;uniform float uWind;
+uniform mat4 uVP;uniform float uT;uniform int uMode;uniform float uTime;uniform float uWind;uniform vec4 uPlace;uniform vec4 uGait;
 out vec3 vWorld;out vec3 vNor;out vec3 vCol;out vec2 vUv;out float vAppear;flat out int vMat;
 void main(){
  vec3 p=aPos;vNor=aNor;vCol=aCol;vUv=aUv;vMat=int(aMat+.5);vAppear=1.;
@@ -43,21 +44,23 @@ void main(){
  float w=0.;float ph=p.x*.55+p.z*.6;
  if(vMat==4)w=.16*sin(3.14159*clamp(aUv.y/5.,0.,1.))*sin(uTime*1.3+ph);
  else if(vMat==5||vMat==15)w=.07*(1.-clamp(aUv.y/10.,0.,1.))*sin(uTime*1.1+ph*1.6);
- else if(vMat==14)w=aUv.x*(.22*sin(uTime*3.4-aUv.x*1.1+p.x)+.08*sin(uTime*6.1-aUv.x*2.3+aUv.y));
+ else if(vMat==14||vMat==18)w=aUv.x*(.22*sin(uTime*3.4-aUv.x*1.1+p.x)+.08*sin(uTime*6.1-aUv.x*2.3+aUv.y));
  p+=aNor*w*uWind;
+ // Un habitant ou une bête : la même forme posée à plusieurs endroits (uPlace), à sa taille (uGait.z), qui se balance un peu (uGait.x : son moment).
+ if(uGait.z>0.){p*=uGait.z;p.x+=sin(uTime*.9+uGait.x)*.012*p.y*uGait.y;p.z+=sin(uTime*.7+uGait.x*2.)*.01*p.y*uGait.y;float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;vNor=vec3(aNor.x*c-aNor.z*s,aNor.y,aNor.x*s+aNor.z*c);}
  vWorld=p;gl_Position=uVP*vec4(p,1.);
  if(vAppear<=0.&&uMode!=2)gl_Position=vec4(2.,2.,2.,1.);
 }`;
     const sceneFs = `
 in vec3 vWorld;in vec3 vNor;in vec3 vCol;in vec2 vUv;in float vAppear;flat in int vMat;out vec4 o;
 uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFade;uniform float uFog;
-uniform float uRoof;uniform float uDoor;uniform vec2 uRoom;uniform vec3 uLampP;uniform vec3 uLampC;uniform vec3 uFireP;uniform vec3 uFireC;uniform vec3 uPillarP;uniform vec3 uPillarC;uniform float uHalf;
+uniform float uRoof;uniform float uDoor;uniform vec2 uRoom;uniform vec3 uLampP;uniform vec3 uLampC;uniform vec3 uFireP;uniform vec3 uFireC;uniform vec3 uPillarP;uniform vec3 uPillarC;uniform float uHalf;uniform sampler2D uSigns;
 const vec3 TEKHELET=vec3(.014,.055,.25),ARGAMAN=vec3(.17,.014,.1),SHANI=vec3(.5,.022,.018),SHESH=vec3(.8,.74,.62),OR=vec3(.95,.6,.2);
 vec3 bump(vec3 N,vec3 P,float h){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g+N*1e-9);}
 // Le même relief, calculé sans passer par les points voisins de l'image : pas de marches dans les reflets de l'or.
 vec3 dent(vec3 N,vec3 P,float f,float k){vec2 e=vec2(.06,0.);vec3 q=P*f;float n=noise(q);vec3 g=vec3(noise(q+e.xyy)-n,noise(q+e.yxy)-n,noise(q+e.yyx)-n)/e.x;return normalize(N-k*(g-N*dot(g,N)));}
-float shadowAt(vec3 P,vec3 N){vec4 q=uLightVP*vec4(P+N*.09,1.);vec3 s=q.xyz*.5+.5;if(any(lessThan(s.xy,vec2(.002)))||any(greaterThan(s.xy,vec2(.998)))||s.z>1.)return 1.;
- float a=0.;s.z-=.0006;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return a/9.;}
+float shadowAt(vec3 P,vec3 N){vec4 q=uLightVP*vec4(P+N*.09,1.);vec3 s=q.xyz*.5+.5;vec2 m=abs(s.xy-.5);float edge=smoothstep(.499,.44,max(m.x,m.y));if(edge<=0.||s.z>1.)return 1.;
+ float a=0.;s.z-=.0006;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
 float lightAt(vec3 P,vec3 L,float k){vec3 d=L-P;return 1./(1.+dot(d,d)*k);}
 // La lumière dans la Tente couverte : un peu de jour par l'entrée, et les lampes.
 vec3 innerAmbient(vec3 P){float open=uDoor*exp(-(50.-P.x)/17.);return (uHor*.5+uSunC*.075)*(.05+.13*uDoor+.5*open)+uLampC*lightAt(P,uLampP,.035)*.16;}
@@ -105,6 +108,12 @@ void main(){
   base=mix(sand,stone,rock);rough=.95;
   vec3 N0=N;N=normalize(mix(bump(N,P,rip*.03*smoothstep(110.,10.,dist)+fine*.03*near+noise(P*2.3)*.03*smoothstep(90.,15.,dist)),bump(N,P,fbm(P*.045)*7.+fbm(P*.18)*1.6*far),rock));N=normalize(mix(N0,N,smoothstep(.1,.5,dot(N,N0))));
  }
+ else if(vMat==18){
+  // Le drapeau d'une tribu : son signe au milieu (une case de l'image des signes), clair ou sombre selon la couleur, et un galon.
+  thin=.35;float cell=floor(vUv.y/10.);vec2 q=vec2(vUv.x,vUv.y-cell*10.),e=(q-vec2(4.5,3.))/5.+.5;float on=step(.02,e.x)*step(e.x,.98)*step(.02,e.y)*step(e.y,.98);e=clamp(e,.02,.98);
+  float sign=texture(uSigns,(vec2(mod(cell,4.),floor(cell/4.))+vec2(e.x,1.-e.y))/vec2(4.,3.)).r*on;
+  vec3 ink=dot(base,vec3(.3,.59,.11))>.38?vec3(.05,.045,.06):vec3(.92,.78,.45);
+  float hem=min(min(q.x,9.-q.x),min(q.y,6.-q.y));base=mix(base,ink,max(sign,smoothstep(.16,.2,hem)*smoothstep(.36,.32,hem)*.8));base*=.86+.2*noise(P*vec3(4.,9.,4.));}
  else if(vMat==14||vMat==17){thin=.35;float w=noise(P*vec3(3.,9.,3.));base*=.8+.35*w;}
  float inside=(P.x>19.92&&P.x<50.3&&P.z>19.92&&P.z<30.08&&P.y<10.12)?uRoof:0.;
  // uRoom : la pièce où l'on est, d'ouest en est. La lampe n'éclaire pas l'autre côté de la parokhet ; le rideau lui-même, plissé, est toujours vu du bon côté.
@@ -484,36 +493,122 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
         for (let b = 0; b < B; b++) for (let a = 0; a < A; a++) { const n = (a + 1) % A; m.quad(b * A + a, b * A + n, (b + 1) * A + n, (b + 1) * A + a); }
         return m;
     }
-    // Le camp : trois tribus par côté, avec la couleur de leur drapeau (js/mishkanCore.js, Nombres 2), et les Lévites plus près. Les distances sont resserrées.
+    // --- Le camp -------------------------------------------------------------------------------------------------------------------------------------
+    const CLOTH = [[0.15, 0.1, 0.066], [0.24, 0.155, 0.095], [0.1, 0.075, 0.056], [0.36, 0.27, 0.18], [0.2, 0.115, 0.07]];
+    const RUGS = ['#8c2f2a', '#2f4f6b', '#7a5a2c', '#5a2f4a', '#3d6048'].map(lin);
+    // Une tente de poil de chèvre, longue et basse, tenue par des piquets et des cordes. `a` : le long de la tente ; `b` : de l'avant (vers le Michkan) à l'arrière.
+    function tentShape(m, c, t, tint) {
+        const w = t.w, d = t.deep, big = t.kind === 'prince' ? 1.32 : 1, front = 3.9 * big, ridge = 5.5 * big, back = 2.5 * big, bays = big > 1 ? 4 : 3;
+        const at = (a, y, b) => { const q = c.at(t.u + a, t.d + b); return [q.x, y, q.z]; };
+        const pick = Math.floor(t.seed * 997), cloth = big > 1 ? lin('#e4d6b4') : CLOTH[pick % CLOTH.length], half = d / 2;
+        const roofY = (a, b) => {
+            const f = b < 0 ? -b / half : b / half, low = b < 0 ? front : back, e = Math.abs(Math.sin((a / w + 0.5) * bays * Math.PI));
+            return ridge + (low - ridge) * Math.pow(Math.min(1.1, f), 0.86) - (0.16 + 0.34 * f) * Math.pow(e, 0.8) * big;
+        };
+        m.style(cloth, MAT.goat).sheet((u, v) => { const a = (u - 0.5) * w, b = -half - 0.7 + v * (d + 1); return at(a, roofY(a, b), b); }, bays * 5, 8, (u, v) => [v * d, u * w]);
+        // Une bande aux couleurs de la tribu, au bord du toit.
+        if (tint) m.style(tint, MAT.tent).sheet((u, v) => { const a = (u - 0.5) * w; return at(a, roofY(a, -half - 0.7) - v * 0.55 * big - 0.12 * Math.abs(Math.sin(a * 3.1)) * v, -half - 0.72); }, bays * 5, 1);
+        // Le fond et les côtés, puis le devant : deux pans de toile qui laissent une porte, tantôt à droite, tantôt à gauche.
+        const wall = (f, n, color, mat) => m.style(color, mat).sheet(f, n, 3, (u, v) => [v * 4, u * w]);
+        const dark = cloth.map(q => q * 0.8);
+        wall((u, v) => { const a = (u - 0.5) * w; return at(a, 0.02 + v * (roofY(a, half) - 0.05), half + 0.12 * Math.sin(a * 3) * (1 - v) + 0.35 * (1 - v)); }, bays * 4, dark, MAT.goat);
+        [-1, 1].forEach(s => wall((u, v) => { const b = (u - 0.5) * d; return at(s * (w / 2 - 0.08 + 0.25 * (1 - v)), 0.02 + v * (roofY(s * w / 2, b) - 0.05), b); }, 6, dark, MAT.goat));
+        const door = (pick % 2 ? 1 : -1) * w * 0.2, gap = 1.35 * big, curtain = big > 1 ? lin('#efe6cf') : CLOTH[(pick + 3) % CLOTH.length].map(q => q * 1.35);
+        [[-w / 2, door - gap], [door + gap, w / 2]].forEach(q => wall((u, v) => { const a = q[0] + (q[1] - q[0]) * u; return at(a, 0.04 + v * (roofY(a, -half) - 0.06), -half + 0.13 * Math.sin(a * 5.2) * (1.1 - 0.7 * v)); }, Math.max(4, Math.round((q[1] - q[0]) * 2.2)), curtain, MAT.tent));
+        // Le pan de la porte, relevé sur le côté, et l'intérieur dans l'ombre.
+        m.style(curtain.map(q => q * 0.9), MAT.tent).sheet((u, v) => { const a = door + gap - u * (0.35 + 1.5 * v * v); return at(a, 0.4 + v * (roofY(a, -half) - 0.5), -half - 0.14 - 0.12 * Math.sin(u * 9)); }, 6, 5);
+        const rug = RUGS[pick % RUGS.length];
+        m.style(rug, MAT.tent).sheet((u, v) => at((u - 0.5) * (w - 0.8), 0.05, -half - 1.7 * v + (1 - v) * (d - 0.8)), 1, 1);
+        m.style(rug.map(q => q * 0.5 + 0.12), MAT.tent).sheet((u, v) => at(door + (u - 0.5) * 2.2 * big, 0.07, -half - 1.5 + v * 1.1), 1, 1);
+        // Les piquets, les cordes et leurs chevilles.
+        m.style(COL.wood, MAT.wood);
+        for (let k = 0; k <= bays; k++) { const a = (k / bays - 0.5) * (w - 0.3), y = roofY(a, -half - 0.6); m.rod(at(a, 0, -half - 0.6), at(a, y + 0.3, -half - 0.6), 0.075 * big, 5); }
+        m.style([0.42, 0.34, 0.23], MAT.plain);
+        for (let k = 0; k <= bays; k++) { const a = (k / bays - 0.5) * (w - 0.3); if (Math.abs(a - door) > gap || big > 1) m.rod(at(a, roofY(a, -half - 0.6) + 0.1, -half - 0.6), at(a * 1.03, 0.05, -half - 2.7), 0.028, 3); m.rod(at(a, roofY(a, half), half), at(a * 1.05, 0.05, half + 1.9), 0.028, 3); }
+        // Une jarre près de la porte.
+        const j = at(door - (door > 0 ? 1 : -1) * (gap + 0.9), 0, -half - 0.55), s = 0.8 + 0.3 * t.seed;
+        m.style(lin('#a8643c'), MAT.plain).lathe(j[0], j[2], [[0, 0], [0.24, 0], [0.4, 0.45], [0.42, 0.75], [0.2, 1.1], [0.17, 1.2], [0.24, 1.3]].map(q => [q[0] * s, q[1] * s]), 10);
+    }
+    // Le drapeau d'une tribu, face au Michkan ; celui de la tribu de tête est plus grand. La case de son signe est rangée dans les coordonnées de l'étoffe.
+    function flagShape(m, c) {
+        const k = D.TRIBES.indexOf(c.tribe), z = c.head ? 1.3 : 1, o = C.OUT[c.side], top = 17.5 * z, x = c.flag.x, y = c.flag.z;
+        m.style(COL.wood, MAT.wood).lathe(x, y, [[0.26, 0], [0.24, 1], [0.17, top], [0, top + 0.05]], 8).style(COL.gold, MAT.gold).ball(x, top + 0.2, y, 0.34, 8, 1.3);
+        m.style(lin(c.tribe.color).map(q => q * 1.1 + 0.012), MAT.banner).sheet((u, v) => { const a = 0.15 + u * 9 * z, b = top - 6.3 * z + v * 6 * z; return o[0] ? [x, b, y + a] : [x + a, b, y]; }, 16, 6, (u, v) => [u * 9, k * 10 + v * 6]);
+        for (let n = 0; n < 7; n++) { const a = n * 0.9; m.style([0.4, 0.3, 0.2], MAT.rock).ball(x + Math.cos(a) * 0.55, 0.12, y + Math.sin(a) * 0.55, 0.3, 6, 0.7); }
+    }
+    function campMesh(c) {
+        const m = new M(), tint = c.tribe ? lin(c.tribe.color).map(q => q * 0.9 + 0.02) : null;
+        c.tents.forEach(t => tentShape(m, c, t, tint));
+        if (c.flag) flagShape(m, c);
+        if (c.fire) {
+            const f = c.fire;
+            for (let n = 0; n < 12; n++) { const a = n / 12 * 6.283; m.style([0.3, 0.22, 0.16].map(q => q * (0.8 + 0.4 * cellHash(n, 2))), MAT.rock).ball(f.x + Math.cos(a) * 1.25, 0.14, f.z + Math.sin(a) * 1.25, 0.3 + 0.08 * cellHash(n, 5), 7, 0.8); }
+            m.style(COL.wood.map(q => q * 0.6), MAT.wood); for (let n = 0; n < 6; n++) { const a = n / 6 * 6.283; m.rod([f.x + Math.cos(a) * 0.95, 0.08, f.z + Math.sin(a) * 0.95], [f.x - Math.cos(a) * 0.12, 0.62, f.z - Math.sin(a) * 0.12], 0.11, 6); }
+            m.style([0.9, 0.14, 0.02], MAT.plain).ball(f.x, 0.08, f.z, 0.55, 9, 0.35);
+        }
+        return m;
+    }
+    // Au loin, derrière les campements que l'on visite, d'autres tentes toutes simples : le camp continue.
     function camp() {
         const m = new M(), rnd = random(11);
-        const cloth = [[0.2, 0.13, 0.08], [0.32, 0.22, 0.14], [0.12, 0.085, 0.06], [0.48, 0.38, 0.26], [0.26, 0.15, 0.09]];
-        const tentAt = (x, z, size) => {
-            const turn = (rnd() - 0.5) * 0.7 + (rnd() < 0.5 ? 0 : Math.PI / 2), c = Math.cos(turn), s = Math.sin(turn), w = size * (0.85 + rnd() * 0.4), l = size * (1.1 + rnd() * 0.5), h = size * (0.62 + rnd() * 0.2);
-            const at = (a, y, b) => [x + a * c + b * s, y, z - a * s + b * c];
-            const base = cloth[Math.floor(rnd() * cloth.length)];
-            m.style([0.24, 0.155, 0.085], MAT.plain).sheet((u, v) => { const q = at((u - 0.5) * 2.5 * w - 0.5 * w, 0.04, (v - 0.5) * 2.2 * l); return q; }, 1, 1);
-            m.style(base, MAT.tent);
-            m.sheet((u, v) => { const a = (u - 0.5) * 2; return at(a * w, h * (1 - Math.pow(Math.abs(a), 0.82)) + 0.02 - 0.12 * h * Math.sin(v * Math.PI) * (1 - Math.abs(a)), (v - 0.5) * 2 * l); }, 6, 3);
-            m.style(base.map(q => q * 0.55), MAT.plain);
-            [-1, 1].forEach(e => m.sheet((u, v) => { const a = (u - 0.5) * 2; return at(a * w * 0.94, (h * (1 - Math.pow(Math.abs(a), 0.82))) * v, e * l * 0.92); }, 6, 1));
+        const small = (x, z, size, side) => {
+            const turn = (rnd() - 0.5) * 0.3 + side, c = Math.cos(turn), s = Math.sin(turn), w = size * (0.85 + rnd() * 0.4), l = size * (1.1 + rnd() * 0.5), h = size * (0.62 + rnd() * 0.2), y0 = ground(x, z);
+            const at = (a, y, b) => [x + a * c + b * s, y + y0, z - a * s + b * c], base = CLOTH[Math.floor(rnd() * CLOTH.length)].map(q => q * 1.3);
+            m.style(base, MAT.tent).sheet((u, v) => { const a = (u - 0.5) * 2; return at(a * w, h * (1 - Math.pow(Math.abs(a), 0.82)) - 0.12 * h * Math.sin(v * Math.PI) * (1 - Math.abs(a)), (v - 0.5) * 2 * l); }, 6, 2);
+            m.style(base.map(q => q * 0.55), MAT.plain); [-1, 1].forEach(e => m.sheet((u, v) => { const a = (u - 0.5) * 2; return at(a * w * 0.94, (h * (1 - Math.pow(Math.abs(a), 0.82))) * v, e * l * 0.92); }, 4, 1));
         };
-        const field = (x0, z0, x1, z1, gap, size) => { for (let x = x0; x <= x1; x += gap) for (let z = z0; z <= z1; z += gap) if (rnd() < 0.86) tentAt(x + (rnd() - 0.5) * gap * 0.5, z + (rnd() - 0.5) * gap * 0.5, size); };
-        // Les Lévites : au sud, à l'ouest et au nord ; Moché, Aharon et ses fils à l'est, de part et d'autre du chemin.
-        field(0, 78, 100, 106, 14, 3.6); field(-62, -10, -34, 60, 14, 3.6); field(0, -56, 100, -28, 14, 3.6); field(132, -14, 146, 0, 14, 3.8); field(132, 50, 146, 64, 14, 3.8);
-        const flag = (x, z, color) => {
-            m.style(COL.wood, MAT.wood).lathe(x, z, [[0.28, 0], [0.2, 17], [0, 17.2]], 7);
-            m.style(lin(color).map(q => q * 1.1 + 0.02), MAT.flag).sheet((u, v) => [x + 0.2 + u * 7, 12 + v * 4.6, z], 14, 4, (u, v) => [u * 7, v * 4.6]);
-        };
-        const spread = pos => [-95, 25, 145][pos];
-        D.TRIBES.forEach(t => {
-            const c = t.side === 'east' || t.side === 'west' ? spread(t.pos) : 50 + (t.pos - 1) * 130;
-            if (t.side === 'east') { field(200, c - 45, 300, c + 45, 17, 4.6); flag(188, c + (t.pos === 1 ? 26 : 0), t.color); }
-            if (t.side === 'west') { field(-215, c - 45, -115, c + 45, 17, 4.6); flag(-100, c, t.color); }
-            if (t.side === 'south') { field(c - 50, 150, c + 50, 235, 17, 4.6); flag(c, 138, t.color); }
-            if (t.side === 'north') { field(c - 50, -185, c + 50, -100, 17, 4.6); flag(c, -88, t.color); }
-        });
+        C.CAMPS.filter(c => c.tribe).forEach(c => { for (let d = 112; d < 235; d += 17) for (let u = -46; u < 50; u += 15.5) { if (rnd() < 0.2) continue; const q = c.at(u + (rnd() - 0.5) * 6, d + (rnd() - 0.5) * 6); small(q.x, q.z, 3.9 + rnd() * 0.9, C.OUT[c.side][0] ? Math.PI / 2 : 0); } });
         return m;
+    }
+
+    // Les habitants et les bêtes : quelques formes, chacune posée à plusieurs endroits. Elles viennent de « La montée à Jérusalem » et du « Service de Kippour », lus après ce fichier.
+    // Leurs matières y ont d'autres numéros : on ne garde que le bois et l'étoffe.
+    function figures() {
+        const A = root.AliyaGameScene, K = root.KippurGameScene.FORMS, P1 = A.person, hex = lin, wood = A.MAT.wood, cloth = A.MAT.cloth;
+        const plain = m => { for (let k = 0; k < m.v.length; k += 14) { const q = m.v[k + 9]; m.v[k + 9] = q === wood ? MAT.wood : q === cloth ? MAT.tent : MAT.plain; m.v[k + 10] = m.v[k + 11] = 0; } return m; };
+        const out = {
+            man0: P1({ robe: hex('#b98f5a'), mantle: hex('#6b3a2a'), beard: 0.34, belt: hex('#5a2f1c'), headColor: hex('#e8dcc0') }), man1: P1({ robe: hex('#d8cba8'), mantle: hex('#38597d'), beard: 0.3, belt: hex('#38597d'), headColor: hex('#c9a868') }),
+            woman0: P1({ robe: hex('#8a3b3a'), head: 'veil', headColor: hex('#ead9b4'), belt: hex('#d9b45c'), wide: 1.08 }), woman1: P1({ robe: hex('#2f6f78'), head: 'veil', headColor: hex('#f0e6d0'), belt: hex('#a4552f'), wide: 1.08 }),
+            elder0: P1({ robe: hex('#e3d8bd'), mantle: hex('#5a4a6a'), beard: 0.62, hair: hex('#d9d4ca'), headColor: hex('#f3eee2') }), prince0: P1({ robe: hex('#efe6d0'), mantle: hex('#5a2348'), beard: 0.45, belt: hex('#d9a53a'), head: 'turban', headColor: hex('#f3eee2'), arms: 'greet' }),
+            girl0: P1({ robe: hex('#c47a45'), head: 'veil', headColor: hex('#f0dcae'), belt: hex('#7b3648') }), boy0: P1({ robe: hex('#7f9a6a'), head: 'cap', headColor: hex('#ead9b4'), belt: hex('#4a3320') }), boy1: P1({ robe: hex('#a9764a'), head: 'cap', headColor: hex('#f3eee2'), belt: hex('#2f4f6b'), arms: 'greet' }),
+            levi0: P1({ robe: hex('#ded6c0'), mantle: hex('#8a7a5c'), beard: 0.36, belt: hex('#7a5a2c'), headColor: hex('#f3eee2') }), lamb0: K.lamb(), goat0: K.goat()
+        };
+        Object.keys(out).forEach(id => plain(out[id]));
+        return out;
+    }
+    // Où poser chaque habitant et chaque bête d'un campement : { form, place, gait }.
+    function folk(c) {
+        const o = C.OUT[c.side], kinds = { man: 2, woman: 2, boy: 2 }, k0 = C.CAMPS.indexOf(c), out = [];
+        c.people.forEach((p, k) => {
+            const a = c.at(p[0], p[1]), b = c.at(p[2], p[3]), kid = p[4] === 'boy' || p[4] === 'girl';
+            out.push({ form: p[4] + (k0 + k) % (kinds[p[4]] || 1), place: [a.x, 0, a.z, Math.atan2(b.x - a.x, a.z - b.z)], gait: [k0 * 3 + k * 1.7, 1, kid ? 0.62 + 0.05 * (k % 3) : 0.98 + 0.03 * (k % 3), 0] });
+        });
+        c.sheep.forEach((s, k) => { const a = c.at(s[0], s[1]); out.push({ form: s[3] > 0.62 ? 'goat0' : 'lamb0', place: [a.x, 0, a.z, s[2] + o[0]], gait: [k * 2.1, 0.5, (s[3] > 0.62 ? 0.62 : 0.85) + 0.25 * s[3], 0] }); });
+        return out;
+    }
+    // Les signes des douze drapeaux (Bamidbar Rabba 2:7), dans l'ordre de TRIBES : blanc sur noir, quatre par ligne. [f] une forme pleine, [l] un trait, [k] un trait noir par-dessus.
+    const LEGS = 'M17 38v15M25 40v13M37 40v13M44 38v15';
+    const SIGNS = {
+        juda: [['l', LEGS, 5], ['l', 'M11 36Q2 34 5 19', 3], ['f', 'M5 12q6 5 2 10q-7 0-2-10z'], ['f', 'M10 34q0-11 14-11h16q8 6 6 16q-6 6-20 5q-16 0-16-10z'], ['k', 'M46 6q17 0 17 18t-17 18t-17-18t17-18z', 3], ['f', 'M46 5l5 3l6-1l2 6l5 3l-1 6l2 6l-5 4l-1 6l-6 0l-5 4l-5-3l-6 1l-2-6l-5-3l1-6l-3-5l5-5l1-6l6 0z'], ['k', 'M46 14q9 0 9 9t-9 11t-9-11t9-9z', 2], ['k', 'M42 21v1M50 21v1', 3], ['k', 'M46 27v3M43 31q3 1 3-1q0 2 3 1', 1.6]],
+        issakhar: [['f', 'M21 18a11 11 0 1 0 .1 0z'], ['l', 'M21 8v5M21 45v5M0 29h5M37 29h4M6 14l4 4M36 14l-4 4M6 44l4-4M36 44l-4-4', 3], ['f', 'M53 12a17 17 0 1 0 8 30a15 15 0 1 1-8-30z']],
+        zabulon: [['f', 'M4 40h56q-4 13-14 13H18Q8 53 4 40z'], ['l', 'M32 4v36', 2.6], ['f', 'M35 7q18 10 20 28H35z'], ['f', 'M29 12Q16 22 12 35h17z'], ['k', 'M8 45h48', 1.4]],
+        gad: [['f', 'M32 8L8 48h48z'], ['f', 'M12 26L0 48h10l8-12zM52 26l12 22H54l-8-12z'], ['k', 'M32 26l-8 22h16z', 2.4], ['l', 'M32 8l-4-5M32 8l4-5M0 51h64', 2]],
+        simeon: [['f', 'M4 52V26h5v-5h5v5h4v-5h5v5h3V12h4V7h4v5h4V7h4v5h2v14h3v-5h5v5h4v-5h5v5h3v26z'], ['k', 'M27 52V41q5-8 10 0v11M4 33h20M42 33h22M32 20v5', 2]],
+        ruben: [['l', 'M32 30Q24 14 10 12M32 30Q40 14 54 12M32 30Q30 12 32 4M32 30Q18 24 4 28M32 30Q46 24 60 28', 6], ['f', 'M22 34a8 8 0 1 0 .1 0zM42 34a8 8 0 1 0 .1 0zM32 40a8 8 0 1 0 .1 0z'], ['k', 'M19 37l3 2l3-2M39 37l3 2l3-2M29 43l3 2l3-2', 1.6], ['k', 'M32 40a8 8 0 1 0 .1 0z', 1.4]],
+        ephraim: [['l', 'M14 38v15M22 40v13M36 40v13M43 36v17', 6], ['l', 'M8 28Q1 34 4 46', 2.6], ['f', 'M6 32q-1-12 12-12q14-8 26-3q6 8 4 18q-6 10-18 9q-22 3-24-12z'], ['f', 'M42 20q8-7 14 0q6 10 5 16q-4 4-9 1q-8-5-10-17z'], ['l', 'M46 18q-9-3-7-12M54 18q9-2 8-11', 3.4], ['k', 'M52 25v1', 3], ['k', 'M43 20q0 12 8 17', 1.6]],
+        manasse: [['l', 'M14 39v14M21 40v13M36 40v13M42 38v15', 4.6], ['l', 'M9 28L3 38', 2.6], ['f', 'M7 34q-1-10 11-11q12-7 22-2q8 5 6 14q-6 8-17 7q-20 3-22-8z'], ['f', 'M39 26l7-10q8-3 11 4l3 9q-3 4-7 1l-5-3l-5 10z'], ['l', 'M47 15Q40 2 22 3M53 15Q50 0 34-2', 3], ['k', 'M51 21v1', 2.6]],
+        benjamin: [['l', 'M16 38v15M23 39v14M37 39v14M43 37v16', 4], ['f', 'M12 36Q-2 36 0 52q8-2 15-9z'], ['f', 'M10 34q2-9 14-9h15l8-9l1-10l5 7l6 2l5 8l-10 2q-4 8-7 15q-6 5-17 3q-20 4-20-9z'], ['k', 'M53 17v1', 2.6], ['k', 'M57 22l6 1', 1.4]],
+        naphtali: [['l', 'M15 34l-3 19M21 35l1 18M37 34l-1 19M41 33l4 20', 3], ['f', 'M10 30q0-7 12-7h14l9-14l2-7l3 6l8-2l-5 5l7 7l-2 4l-9-1l-5 13q-5 7-14 5q-20 3-20-9z'], ['l', 'M10 28l-3-4', 3], ['k', 'M52 13v1', 2.4], ['k', 'M18 29v1M25 28v1M31 30v1M23 34v1', 2.2]],
+        acher: [['l', 'M32 54Q28 44 32 34M32 40l-8-9M32 38l9-9', 6], ['l', 'M22 54h20', 3], ['f', 'M32 2q10-1 13 6q11 0 11 10q5 9-5 13q-6 6-13 2q-6 5-13 0q-9 3-12-5q-7-7 1-13q0-9 9-8q3-5 9-5z'], ['k', 'M20 17v2M28 11v2M38 12v2M46 19v2M25 25v2M35 22v2M42 28v1', 3.4]],
+        dan: [['l', 'M6 48q10 7 20 0t18-2q12-4 6-12t-20-3t-17-7q-2-9 10-11h16', 6.4], ['f', 'M36 6q12-3 17 6q-5 9-17 7z'], ['l', 'M53 12h6M59 12l4-3M59 12l4 3', 1.6], ['k', 'M45 10v1', 2.6]]
+    };
+    function signs() {
+        const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 1024; cv.height = 768; g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 768); g.lineCap = g.lineJoin = 'round';
+        D.TRIBES.forEach((t, k) => {
+            g.setTransform(3.4, 0, 0, 3.4, (k % 4) * 256 + 19, Math.floor(k / 4) * 256 + 32);
+            SIGNS[t.id].forEach(q => { const p = new Path2D(q[1]); g.fillStyle = '#fff'; g.strokeStyle = q[0] === 'k' ? '#000' : '#fff'; if (q[0] === 'f') g.fill(p); else { g.lineWidth = q[2]; g.stroke(p); } });
+        });
+        return cv;
     }
 
     // Chaque étape : ses formes, comment elles arrivent (1 : tomber, 2 : se dérouler, 3 : glisser) et la durée de l'arrivée, en secondes.
@@ -575,6 +670,12 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
             for (let k = 0; k < 16; k++) { const a = (t * 0.13 + k / 16) % 1; if (s.incense < a * 7) continue; out.push([p.x + 0.12 * Math.sin(a * 9 + k), 0.4 + a * 8.6, p.z + 0.12 * Math.cos(a * 8 + k), 0.14 + a * 0.9, 0.4, 0.4, 0.4, 0.36 * (1 - a * 0.7) * Math.min(1, a * 9), 5, k * 0.17]); }
             for (let k = 0; k < 26; k++) { const h = (k * 0.618) % 1, on = Math.min(1, Math.max(0, full * 1.6 - (1 - h))); if (!on) continue; out.push([21.4 + (k * 0.382 % 1) * 5.6 + 0.3 * Math.sin(t * 0.2 + k), 1.4 + h * 7.6, 21.6 + (k * 0.755 % 1) * 6.8 + 0.3 * Math.cos(t * 0.17 + k), 2.1, 0.36, 0.36, 0.36, 0.34 * on, 5, k * 0.11]); }
         }
+        // Les feux de camp que l'on voit : des flammes de près, un filet de fumée de loin.
+        (s.fires || []).forEach((f, n) => {
+            if (f.near) for (let k = 0; k < 6; k++) out.push([f.x + 0.3 * Math.cos(k * 2.4), 0.75 + 0.1 * Math.sin(k), f.z + 0.3 * Math.sin(k * 2.4), 0.62 + 0.12 * (k % 3), 3, 2.3, 1.6, 0.85, 1, k * 0.21 + n * 0.07]);
+            out.push([f.x, 0.9, f.z, 2.4, 0.5, 0.2, 0.05, 0.4 + 0.05 * Math.sin(t * 9 + n), 3, 0]);
+            const puffs = f.near ? 9 : 5; for (let k = 0; k < puffs; k++) { const a = (t * 0.07 + k / puffs + n * 0.13) % 1; out.push([f.x + a * 2.6 * Math.sin(n + 1), 1.4 + a * 15, f.z + a * 1.8 * Math.cos(n * 2), 0.4 + a * 2, 0.5, 0.47, 0.45, 0.24 * (1 - a) * Math.min(1, a * 7), 0, k * 0.17 + n * 0.05]); }
+        });
         if (s.cloud > 0) CLOUD.forEach(c => { const a = Math.min(1, Math.max(0, (s.cloud - c.order * 0.6) / 0.4)); if (!a) return; const e = 1 - (1 - a) * (1 - a); out.push([c.x + Math.sin(t * 0.13 + c.seed * 20) * 0.9, c.y + (1 - e) * 45 + Math.sin(t * 0.17 + c.seed * 9) * 0.5, c.z + Math.cos(t * 0.11 + c.seed * 14) * 0.9, c.s * (0.6 + 0.4 * e), 1, 1, 1, 0.82 * e, 2, c.seed]); });
         return out;
     }
@@ -587,5 +688,5 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
         return out;
     }
 
-    root.MishkanGameScene = { shaders: { common, sceneVs, sceneFs, skyFs, puffVs, puffFs, postFs }, PARTS, VIEWS, pan, land, camp, light, puffs, dustOf, LAMPS };
+    root.MishkanGameScene = { shaders: { common, sceneVs, sceneFs, skyFs, puffVs, puffFs, postFs }, PARTS, VIEWS, pan, land, camp, campMesh, figures, folk, signs, light, puffs, dustOf, LAMPS };
 }(self));

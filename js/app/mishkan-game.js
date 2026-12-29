@@ -22,7 +22,8 @@ const MishkanGame = (function () {
     let cam = { eye: [120, 26, 70], target: [45, 4, 25], fov: 42 }, goal = null, camSpeed = 1.6;
     let turn = [0, 0];        // le regard ajouté par le doigt, pendant la construction
     let spotNodes = [], dust = [], vp = null, shadowUntil = 1;
-    let walker = { x: 114, z: 25, yaw: 0, pitch: 0, step: 0 }, sky = false;
+    let walker = { x: 114, z: 25, yaw: 0, pitch: 0, step: 0 }, sky = '';   // `sky` : la vue du ciel, sur 'camp' ou sur 'michkan' ('' : on marche)
+    let quarters = [], forms = {}, shadeAt = [50, 25];   // les campements envoyés à la carte graphique, les formes des habitants, et le milieu de la zone des ombres
     // La visite de Kippour : `at` (où l'on est, ou null), `since` (depuis quand l'encens brûle), `dark` (le noir du passage de la parokhet), `go` (ce qui suit ce noir).
     let inner = { at: false, since: -1, dark: 0, go: null }, panMesh = null;
     let stick = [0, 0];
@@ -175,7 +176,8 @@ const MishkanGame = (function () {
     function visit() {
         mode = 'visit';
         cloudGoal = 1;
-        sky = false;
+        sky = '';
+        clearSpots();
         inner = { at: false, since: -1, dark: 0, go: null };
         stick = [0, 0];
         walker = { x: 114, z: 25, yaw: 0, pitch: 0.04, step: 0 };
@@ -186,28 +188,84 @@ const MishkanGame = (function () {
         pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); });
         pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
         ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { stick = [0, 0]; knob.style.transform = ''; }));
-        const up = button('mg-icon', T('sky'), () => { sky = !sky; up.textContent = sky ? T('down') : T('sky'); pad.hidden = sky; ui.note.hidden = true; ui.noteKey = ''; });
-        const bottom = el('div', 'mg-bottom');
+        ui.up = button('mg-icon', T('sky'), () => fly(sky ? '' : 'camp'));
+        ui.pad = pad;
+        // Vu du ciel : tout le camp, ou le Michkan de plus près.
+        ui.look = el('div', 'sg-toggle mg-look');
+        ui.look.hidden = true;
+        ['camp', 'michkan'].forEach(id => { const b = button('', T('sky_' + id), () => fly(id)); b.dataset.look = id; ui.look.append(b); });
+        const bottom = ui.bottom = el('div', 'mg-bottom');
         ui.note = el('div', 'mg-visit-note');
         ui.note.setAttribute('role', 'status');
         ui.noteKey = '';
         const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
         ui.hint = coarse ? T('hint_touch') : T('hint_keys');
         ui.note.textContent = ui.hint;
-        bottom.append(ui.note);
-        layer(topBar([up, nightButton('mg-icon')]), bottom);
+        bottom.append(ui.look, ui.note);
+        layer(topBar([ui.up, nightButton('mg-icon')]), bottom);
         ui.layer.append(pad);
         pad.style.pointerEvents = 'auto';
     }
 
+    // Monter au-dessus du camp ou du Michkan (`to`), ou redescendre ('').
+    function fly(to) {
+        sky = to;
+        stick = [0, 0];
+        clearSpots();
+        ui.up.textContent = to ? T('down') : T('sky');
+        ui.pad.hidden = !!to;
+        ui.look.hidden = !to;
+        ui.look.querySelectorAll('button').forEach(b => { b.classList.toggle('is-on', b.dataset.look === to); b.setAttribute('aria-pressed', String(b.dataset.look === to)); });
+        ui.bottom.classList.toggle('is-sky', !!to);
+        ui.note.classList.remove('is-act');
+        ui.noteKey = '';
+        ui.note.hidden = to !== 'camp';
+        if (to !== 'camp') return;
+        ui.note.textContent = C.NOTES.sky;
+        // Les noms, posés sur le camp : on en touche un pour s'y rendre.
+        const label = (id, name, x, z, color) => {
+            const node = button('mg-spot is-camp', name, () => goTo(id));
+            if (color) { node.style.background = color; node.style.setProperty('color', MishkanCore.readableOn(color), 'important'); }
+            node.style.visibility = 'hidden';
+            root.insertBefore(node, ui.layer);
+            spotNodes.push({ node, spot: { x, z }, flat: true });
+        };
+        C.CAMPS.forEach(c => { const q = c.at(0, c.tribe ? 46 : 27); label(c.id, campName(c), q.x, q.z, c.tribe && c.tribe.color); });
+        label('michkan', T('michkan'), 50, 25);
+    }
+    const campName = c => c.name || (c.tribe || c.levite).fr;
+    function goTo(id) {
+        const d = C.campDoor(id);
+        inner = { at: false, since: -1, dark: 0, go: null };
+        Object.assign(walker, { x: d.x, z: d.z, yaw: d.yaw, pitch: id === 'moise' ? 0 : 0.1, step: 99 });
+        sound('playCardSlideSound');
+        fly('');
+    }
+    // Ce qu'on lit dans un campement : la tribu et son drapeau en arrivant, puis les tentes, puis celle du prince, au fond.
+    function campKey(c) { const d = c.local(walker).d; return c.id + (!c.tribe || d < 55 ? '' : d < 79 ? ':tents' : ':prince'); }
+    function campNote(c, part) {
+        const g = c.tribe || c.levite, title = el('b', '', campName(c)), lines = [];
+        title.append(hebrew(g.he));
+        if (part === 'tents') lines.push(C.NOTES.tents);
+        else if (part === 'prince') lines.push(T('camp_prince', { name: c.prince }));
+        else if (c.tribe) {
+            lines.push(T('camp_count', { n: mknFmtInt(g.nb1) }) + ' ' + t('tools.mkn_tribe_text', { color: g.colorFr, sign: g.sign }));
+            if (c.sheep.length > 6) lines.push(C.NOTES.flock);
+        } else lines.push(C.NOTES[c.id] || T('camp_levites', { duty: g.duty }));
+        const where = c.id === 'moise' || part ? [] : [el('small', '', t('tools.mkn_camp_' + c.side) + (c.head ? ' · ' + t('tools.mkn_banner_head') : ''))];
+        ui.note.replaceChildren(title, ...where, ...lines.map(x => el('p', '', x)));
+        ui.note.classList.remove('is-act');
+    }
+
     function visitNote() {
-        const inside = C.inHoly(walker);
-        const key = inner.at ? (inner.since < 0 ? 'inner' : 'incense') : C.atVeil(walker) ? 'parokhet' : C.near(walker) || (inside ? 'holy' : walker.x > 104 ? 'hint' : '');
+        const inside = C.inHoly(walker), quarter = inner.at || inside ? null : C.campAt(walker);
+        const key = inner.at ? (inner.since < 0 ? 'inner' : 'incense') : C.atVeil(walker) ? 'parokhet' : C.near(walker) || (inside ? 'holy' : walker.x > 104 && walker.step < 9 ? 'hint' : quarter ? campKey(quarter) : '');
         if (key === ui.noteKey) return;
         ui.noteKey = key;
         ui.note.hidden = !key;
         if (!key) return;
         if (key === 'hint') { ui.note.textContent = ui.hint; return; }
+        if (quarter && key === campKey(quarter)) { campNote(quarter, key.split(':')[1]); return; }
         const s = key === 'ramp' ? C.RAMP : C.step(key), title = el('b', '', s ? s.name : inner.at ? T('holiest') : T('holy'));
         title.append(hebrew(s ? s.he : inner.at ? 'קֹדֶשׁ הַקֳּדָשִׁים' : 'הַקֹּדֶשׁ'));
         ui.note.replaceChildren(title, document.createTextNode(C.NOTES[key] || s.text));
@@ -229,7 +287,7 @@ const MishkanGame = (function () {
         const fx = clamp(ahead - stick[1], -1, 1);
         // Le manche tourne un peu le regard : on se promène d'un seul pouce.
         walker.yaw += (side * 1.7 + stick[0] * Math.abs(stick[0]) * 1.5) * dt;
-        const sx = stick[0] * 0.45, speed = (C.inHoly(walker) ? 3.6 : C.rampY(walker.x, walker.z) > 0 ? 5 : 9) * dt;
+        const sx = stick[0] * 0.45, speed = (C.inHoly(walker) ? 3.6 : C.rampY(walker.x, walker.z) > 0 ? 5 : walker.x > -3 && walker.x < 103 && walker.z > -3 && walker.z < 53 ? 9 : 12) * dt;
         const c = Math.cos(walker.yaw), s = Math.sin(walker.yaw);
         const dx = (-c * fx + s * sx) * speed, dz = (-s * fx - c * sx) * speed;
         inner.dark = clamp(inner.dark + (inner.go ? dt : -dt) / 0.55, 0, 1);
@@ -248,7 +306,9 @@ const MishkanGame = (function () {
         let g = goal, k = 1 - Math.exp(-dt * camSpeed);
         if (mode === 'title') { const a = clock * 0.05 + 0.55; g = { eye: [48 + Math.cos(a) * 92, 21 + 5 * Math.sin(clock * 0.09), 25 + Math.sin(a) * 74], target: [44, 8, 25], fov: 42 }; k = 1 - Math.exp(-dt * 1.2); }
         if (mode === 'visit') {
-            if (sky) { g = { eye: [78, 88, 96], target: [48, 0, 24], fov: 44 }; k = 1 - Math.exp(-dt * 2); }
+            if (sky === 'michkan') { g = { eye: [78, 88, 96], target: [48, 0, 24], fov: 44 }; k = 1 - Math.exp(-dt * 2); }
+            // Tout le camp, le nord en haut comme sur le plan : la hauteur dépend de la forme de l'écran ; couché, le camp laisse la gauche aux panneaux.
+            else if (sky) { const a = canvas.clientWidth / Math.max(1, canvas.clientHeight), tan = Math.tan(rad(22)) * clamp(1.6 / a, 1, 2.1), far = Math.max(300 / (tan * a), 262 / tan), x = a > 1 ? -20 : 50; g = { eye: [x, far * 0.95, 30 + far * 0.3], target: [x, 0, 30], fov: 44 }; k = 1 - Math.exp(-dt * 2); }
             else {
                 const rise = C.rampY(walker.x, walker.z), y = EYE + rise + Math.sin(walker.step * 1.5) * 0.05;
                 // En haut de la rampe, face au feu, le regard s'abaisse un peu : sinon il passerait par-dessus.
@@ -265,7 +325,7 @@ const MishkanGame = (function () {
             const d = inside ? V.sub(target, eye) : V.sub(eye, target), c = Math.cos(turn[0]), s = Math.sin(turn[0]), q = [d[0] * c - d[2] * s, d[1] + turn[1] * V.len(d) * (inside ? 1 : -1), d[0] * s + d[2] * c];
             if (inside) target = V.add(eye, q); else { eye = V.add(target, q); eye[1] = Math.max(1.5, eye[1]); }
         }
-        shift += ((mode === 'play' ? 0.24 : mode === 'end' ? 0.5 : 0) - shift) * (1 - Math.exp(-dt * 2));
+        shift += ((mode === 'play' ? 0.24 : mode === 'end' ? 0.5 : sky === 'camp' && mode === 'visit' && canvas.clientHeight > canvas.clientWidth ? 0.2 : 0) - shift) * (1 - Math.exp(-dt * 2));
         const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
         const wideK = clamp(1.6 / aspect, 1, 2.1);
         return { eye, target, fov: 2 * Math.atan(Math.tan(rad(cam.fov) / 2) * wideK), near: 0.2, shift: shift };
@@ -291,29 +351,43 @@ const MishkanGame = (function () {
         const parts = [];
         Object.keys(meshes).forEach(id => { const t = built(id); if (t >= 0) meshes[id].forEach(p => parts.push({ mesh: p.mesh, t: t, mode: t > S.PARTS[id].time + 6 ? 0 : p.mode, fade: p.fade && mode === 'visit' && !sky ? 1 : 0 })); });
         parts.push({ mesh: camp, t: 9, far: true }, { mesh: land, t: 9, far: true });
+        // Le camp : ce qui est dans l'image, et, près de soi, les habitants. Les ombres suivent celui qui marche hors de la cour (par pas de seize coudées : on ne les recalcule qu'alors).
+        const out = mode === 'visit' && !sky && !C.inHoly(walker) && (walker.x < -6 || walker.x > 116 || walker.z < -6 || walker.z > 56);
+        const shade = out ? [Math.round((walker.x - Math.cos(walker.yaw) * 34) / 16) * 16, Math.round((walker.z - Math.sin(walker.yaw) * 34) / 16) * 16] : [50, 25];
+        if (shade[0] !== shadeAt[0] || shade[1] !== shadeAt[1]) { shadeAt = shade; shadowUntil = Math.max(shadowUntil, clock + 0.02); }
+        const seen = Gl3d.frustum(c, canvas.clientWidth / Math.max(1, canvas.clientHeight)), fires = [];
+        let hearth = null;
+        if (!inside) quarters.forEach(q => {
+            const dx = q.mid.x - c.eye[0], dz = q.mid.z - c.eye[2], away = Math.hypot(dx, dz), vis = seen([q.mid.x, 5, q.mid.z], 80), shady = Math.hypot(q.mid.x - shade[0], q.mid.z - shade[1]) < 150;
+            if (vis || shady) parts.push({ mesh: q.mesh, t: 9, hidden: !vis, far: !shady });
+            if (q.camp.fire && vis && c.eye[1] < 60) { fires.push({ x: q.camp.fire.x, z: q.camp.fire.z, near: away < 90 }); }
+            if (q.camp.fire && away < 75) hearth = q.camp.fire;
+            if (away < 170 && c.eye[1] < 30) q.folk.forEach(p => { const v = seen([p.place[0], 1.5, p.place[2]], 2.5), d = Math.hypot(p.place[0] - c.eye[0], p.place[2] - c.eye[2]); if (v && d < 130 || d < 70) parts.push({ mesh: forms[p.form], t: 9, place: p.place, gait: p.gait, hidden: !v }); });
+        });
         if (inner.at && inner.since >= 0) parts.push({ mesh: panMesh, t: 9 });
         dust = dust.filter(d => clock - d.born < 1.5);
-        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, dust, incense: inner.at && inner.since >= 0 ? clock - inner.since : -1 });
+        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, dust, fires, incense: inner.at && inner.since >= 0 ? clock - inner.since : -1 });
         if (game && game.phase === 'place' && mode === 'play') game.spots.forEach(p => { for (let k = 0; k < 4; k++) puffs.push([p.x, 0.25 + k * 0.55, p.z, 1.1 - k * 0.18, 1.6, 1.0, 0.25, 0.42 + 0.14 * Math.sin(clock * 4 - k), 3, 0]); });
         const pillar = ease(0, 1, night) * cloud;
         vp = engine.frame({
             ms, camera: c, parts, puffs, shadows: clock < shadowUntil || night !== nightGoal,
-            light: { dir: L.sun, center: [50, 3, 25], size: 74 },
+            light: { dir: L.sun, center: [shade[0], 3, shade[1]], size: 74 },
             uniforms: {
                 uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: ease(0, 1, night), uWind: 1, uFog: 0.00036,
                 uRoof: roof, uDoor: 1 - 0.93 * shut, uRoom: west ? [20, 30] : [veil ? 30 : 20, 50],
                 // Derrière la parokhet, pas de lampe : seules les braises de la pelle éclairent, dans la main puis par terre.
-                uLampP: !west ? [34, 3.3, 27.4] : inner.since < 0 ? [walker.x - 0.6, 2.4, walker.z + 0.5] : [C.INNER.pan.x, 1.1, C.INNER.pan.z], uLampC: west ? V.mul([5.6, 2.5, 0.8], embers * flick) : V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: [C.PLACES.altar.x, 4.6, C.PLACES.altar.z],
-                uFireC: V.mul([9, 3.9, 1.1], fire * flick), uPillarP: [32, 30, 25], uPillarC: V.mul([4.4, 1.75, 0.42], pillar * flick)
+                uLampP: !west ? [34, 3.3, 27.4] : inner.since < 0 ? [walker.x - 0.6, 2.4, walker.z + 0.5] : [C.INNER.pan.x, 1.1, C.INNER.pan.z], uLampC: west ? V.mul([5.6, 2.5, 0.8], embers * flick) : V.mul([5.2, 3.3, 1.45], lamps * flick), uFireP: hearth && out ? [hearth.x, 1.7, hearth.z] : [C.PLACES.altar.x, 4.6, C.PLACES.altar.z],
+                uFireC: V.mul([9, 3.9, 1.1], (hearth && out ? 0.2 + 0.25 * night : fire) * flick), uSigns: 2, uPillarP: [32, 30, 25], uPillarC: V.mul([4.4, 1.75, 0.42], pillar * flick)
             },
             post: { cut: 1.1, uniforms: { uExposure: exposure * (1 - (mode === 'visit' ? inner.dark : 0)), uBloom: 0.16, uFlash: flash } }
         });
         const w = canvas.clientWidth, h = canvas.clientHeight;
         spotNodes.forEach(s => {
             const q = Gl3d.project(vp, [s.spot.x, 2.2, s.spot.z]);
-            s.node.style.visibility = q ? '' : 'hidden';
+            s.node.style.visibility = q && !(s.flat && c.eye[1] < 200) ? '' : 'hidden';
             if (!q) return;
             const half = s.node.offsetWidth / 2;
+            if (s.flat) { s.node.style.transform = 'translate(' + (q[0] * w - half).toFixed(1) + 'px,' + (q[1] * h - s.node.offsetHeight / 2).toFixed(1) + 'px)'; return; }
             s.node.style.transform = 'translate(' + (clamp(q[0] * w, half + 8, w - half - 8) - half).toFixed(1) + 'px,' + clamp(q[1] * h - 66, 58, h - 130).toFixed(1) + 'px)';
         });
     }
@@ -391,6 +465,8 @@ const MishkanGame = (function () {
         const old = canvas, gl = engine && old.getContext('webgl2'), lose = gl && gl.getExtension('WEBGL_lose_context');
         engine = canvas = null;
         meshes = {};
+        forms = {};
+        quarters = [];
         land = camp = panMesh = null;
         if (lose) lose.loseContext();
         if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -404,6 +480,10 @@ const MishkanGame = (function () {
         camp = engine.upload(S.camp());
         Object.keys(S.PARTS).forEach(id => { meshes[id] = S.PARTS[id].make.map(m => ({ mesh: engine.upload(m[0]()), mode: m[1], fade: !!m[2] })); });
         panMesh = engine.upload(S.pan());
+        engine.texture(S.signs());
+        const figures = S.figures();
+        Object.keys(figures).forEach(id => { forms[id] = engine.upload(figures[id]); });
+        quarters = C.CAMPS.map(q => ({ camp: q, mid: q.at(0, q.deep / 2), mesh: engine.upload(S.campMesh(q)), folk: S.folk(q) }));
         look();
         const mine = canvas;
         canvas.addEventListener('webglcontextlost', e => { if (canvas !== mine) return; e.preventDefault(); ui.veil.classList.remove('is-off'); ui.veil.textContent = T('restarting'); });
@@ -416,7 +496,7 @@ const MishkanGame = (function () {
 
     // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
     // `ui` : ce que « La montée à Jérusalem » (js/app/aliya-game.js) partage avec ce jeu.
-    return { open, close, ui: { el, button, hebrew, sound, buzz, wide, turnHint }, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { sky = v; }, pause, resume }) } };
+    return { open, close, ui: { el, button, hebrew, sound, buzz, wide, turnHint }, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { fly(v === true ? 'camp' : v || ''); }, goTo, pause, resume }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).

@@ -65,6 +65,24 @@
 .mg-visit-note .mg-btn { display: block; width: 100%; margin-top: 10px; padding: 10px 16px; white-space: normal; font-size: 16px !important; line-height: 1.25; }
 .mg-visit-note b .mg-he { font-size: 20px; margin-left: 10px; color: var(--gold); }
 
+/* Vu du ciel : les noms posés sur le camp, et le choix entre le camp et le Michkan */
+.mg-spot.is-camp { min-height: 36px; max-width: 92px; padding: 3px 8px; border: 1px solid #ffffff8c; border-radius: 10px; background: var(--panel); font-size: 14px !important; line-height: 1.15; text-align: center; white-space: normal; box-shadow: 0 2px 8px #0007; }
+.mg-spot.is-camp::before { content: ''; position: absolute; inset: -5px -3px; }
+.mg-spot.is-camp::after { display: none; }
+.mg .mg-look { width: fit-content; margin: 0 auto 8px; display: flex; pointer-events: auto; }
+.mg-bottom.is-sky .mg-visit-note { margin: 0 auto; max-width: min(640px, 100%); text-align: center; text-wrap: balance; }
+.mg-visit-note small { color: var(--soft); font-size: 13px; }
+/* Téléphone couché : le choix et la phrase vont sur le côté, le camp prend toute la hauteur. */
+@media (orientation: landscape) {
+    .mg-bottom.is-sky { width: clamp(150px, 20vw, 240px); }
+    .mg .mg-bottom.is-sky .mg-look { display: flex; flex-direction: column; width: 100%; margin: 0 0 8px; }
+    .mg-bottom.is-sky .mg-visit-note { margin: 0; max-width: 100%; text-align: left; text-wrap: pretty; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+    .mg-spot.is-camp { min-height: 28px; max-width: 78px; padding: 2px 6px; font-size: 12px !important; }
+    .mg-bottom.is-sky .mg-visit-note { padding: 8px 12px; font-size: 13px; line-height: 1.3; }
+}
+
 .mg-turn { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; background: #0b1020f0; text-align: center; font-size: 19px; }
 .mg-turn svg { width: 84px; height: 84px; }
 .mg-veil { position: absolute; inset: 0; background: #0b1020; transition: opacity .8s; pointer-events: none; display: flex; align-items: center; justify-content: center; font-size: 18px; }
@@ -78,6 +96,7 @@
     .mg-title { margin: 12vh auto auto 0; }
     .mg-card { padding: 8px 6px; font-size: 14px !important; }
     .mg-visit-note { margin-bottom: 150px; max-width: 100%; }
+    .mg-spot.is-camp { max-width: 70px; padding: 3px 4px; font-size: 12px !important; }
 }
 @media (max-height: 420px) {
     .mg-visit-note.is-act { max-width: 300px; }
