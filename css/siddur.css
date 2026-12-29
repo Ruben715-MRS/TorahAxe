@@ -540,6 +540,9 @@
 .sd-nv-change { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted-text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: .7; }
 .sd-nv-change:hover, .sd-nv-change:focus-visible { opacity: 1; background: var(--surface); }
 .sd-nv-change svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.sd-nv-sub { margin-top: 8px; font-size: 12.5px; color: var(--muted-text); }
+.sd-nv-name { margin: 12px 0 0; font: 700 15px var(--font-main); color: var(--text-dark); scroll-margin-top: 8px; }
+.sd-nv-clear[hidden] { display: none; }
 .sd-nv-input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface); color: var(--text-dark); font: 18px var(--font-main); }
 .sd-nv-status { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--muted-text); }
 .sd-nv-list { display: flex; flex-direction: column; gap: 8px; }

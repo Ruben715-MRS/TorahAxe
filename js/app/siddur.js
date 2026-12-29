@@ -26,7 +26,8 @@ let sdIndex = null;
 const sdCache = {};
 // v : version des réglages. En v2, la police par défaut passe de Noto Serif à Frank Ruhl Libre (la seule à avoir un vrai gras) ;
 // un « noto-serif » enregistré avant la v2 n'était que l'ancien défaut, pas un choix : il est remplacé.
-let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, officiant: false, kmn: true, house: false, noTah: false, nameVerse: '' };
+const SD_MAX_NAMES = 3;      // prénoms (et versets du prénom) au plus
+let sdPrefs = { v: 2, size: 2, niqqud: true, sounds: false, menora: true, all: false, fr: false, phon: false, font: 'frank', heRub: false, jx: true, name: 'adonai', fab: true, hideOff: false, zim: 1, zimForm: 'a', zimWed: false, zimWho: {}, zimCohen: 'one', zimHost: 'm', alone: false, officiant: false, kmn: true, house: false, noTah: false, nameVerses: [], nameText: '' };
 // Polices livrées avec leurs vraies graisses (fonts.css) : le gras y est dessiné par la police, pas simulé par un contour.
 const SD_REAL_BOLD = ['frank'];
 let sdView = { mode: 'home', ids: [], title: '', rayon: null };   // rayon : { title, ids } du rayon d'entrée (onglets de « Vie » : 4, pas les 17 de son groupe du livre)
@@ -90,7 +91,9 @@ function sdLoadPrefs() {
         if (typeof p.house === 'boolean') sdPrefs.house = p.house;
         if (typeof p.noTah === 'boolean') sdPrefs.noTah = p.noTah;
         if (sdPrefs.alone) { sdPrefs.house = false; sdPrefs.officiant = false; }      // seul : un endeuillé récite le Tahanoun (la maison en deuil ne vaut qu'avec minyan)
-        if (typeof p.nameVerse === 'string' && /^[a-z]{3}\d+-\d+$/.test(p.nameVerse)) sdPrefs.nameVerse = p.nameVerse;
+        const nv = Array.isArray(p.nameVerses) ? p.nameVerses : [p.nameVerse];      // `nameVerse` : l'ancien réglage (un seul verset)
+        sdPrefs.nameVerses = nv.filter(id => typeof id === 'string' && /^[a-z]{3}\d+-\d+$/.test(id)).slice(0, SD_MAX_NAMES);
+        if (typeof p.nameText === 'string') sdPrefs.nameText = p.nameText.slice(0, 60);
         if (p.zimWho && p.zimWho.cohanim === true) { sdPrefs.zimWho.cohen = true; sdPrefs.zimCohen = 'many'; }      // anciennes cases séparées
         if (p.zimWho && p.zimWho.bhf === true) { sdPrefs.zimWho.bh = true; sdPrefs.zimHost = 'f'; }
         if (p.name === 'source' || p.name === 'adonai') sdPrefs.name = p.name;
@@ -4968,8 +4971,11 @@ function sdMenoraFigure() {
     return wrap;
 }
 // Le verset du prénom (fin de l'Amida, juste avant le dernier « Yihyou leratzon ») : un verset qui commence et finit par la première et la dernière lettre du prénom.
-// Liste : data/siddur/versets-prenoms.json (versets pour les prénoms, éd. Kehot). Un bouton à usage unique ouvre la liste ; le choix est gardé (sdPrefs.nameVerse),
-// le bouton est alors remplacé par le verset, avec un petit réglage discret pour en changer.
+// Liste : data/siddur/versets-prenoms.json (versets pour les prénoms, éd. Kehot). Un bouton à usage unique ouvre la liste ; le choix est gardé (sdPrefs.nameVerses),
+// le bouton est alors remplacé par le ou les versets, avec un petit réglage discret pour en changer.
+// Deux prénoms : un verset pour chacun, dans l'ordre des prénoms (Acheri haIch, au nom du Rav Elyashiv ; Choul'han Yossef, au nom du Rav Ovadia Yossef),
+// ou bien un seul verset, de la première lettre du premier à la dernière du second (Zékhèr David, cité par Torah-Box). Les deux usages sont proposés.
+// Le choix se fait en écrivant les prénoms séparés par un espace ; ils sont gardés (sdPrefs.nameText) pour rouvrir la liste au même endroit.
 let sdNameData = null;
 function sdLoadNameVerses() {
     // Dans une autre langue : data/<langue>/siddur/versets-prenoms.json donne, par verset, sa traduction et l'écriture des prénoms cités en exemple.
@@ -4984,6 +4990,14 @@ const SD_FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }
 function sdHebLetters(str) {
     return String(str || '').replace(/[֑-ׇ]/g, '').replace(/[^א-ת]/g, '').replace(/[ךםןףץ]/g, c => SD_FINALS[c]);
 }
+// Les prénoms écrits dans le champ, tels qu'écrits : un mot = un prénom (trois au plus).
+function sdNameWords(str) {
+    return String(str || '').split(/[\s\u05BE-]+/).filter(w => sdHebLetters(w)).slice(0, SD_MAX_NAMES);
+}
+// Les prénoms en « …יהו » (Yirmiyahou, Bénayahou…) se disent aussi avec un verset qui finit par ה ; un verset qui finit par « …הו » (« arommémenhou ») convient aussi aux prénoms en ה.
+function sdNameVersesFor(verses, f, l, huEnd) {
+    return verses.filter(v => v.f === f && (v.l === l || (huEnd && v.l === 'ה') || (l === 'ה' && v.l === 'ו' && sdHebLetters(v.he).slice(-2) === 'הו')));
+}
 function sdNameVerseBlock() {
     const wrap = sdEl('div', 'sd-nameverse');
     const showButton = () => {
@@ -4994,34 +5008,38 @@ function sdNameVerseBlock() {
         b.onclick = () => sdOpenNameVerses();
         wrap.appendChild(b);
     };
-    if (!sdPrefs.nameVerse) { showButton(); return wrap; }
+    if (!sdPrefs.nameVerses.length) { showButton(); return wrap; }
     wrap.appendChild(sdEl('p', 'tool-small', t('tools.sd_loading')));
     sdLoadNameVerses().then(data => {
-        const v = data.verses.find(x => x.id === sdPrefs.nameVerse);
-        if (!v) { sdPrefs.nameVerse = ''; sdSavePrefs(); showButton(); return; }
+        const chosen = sdPrefs.nameVerses.map(id => data.verses.find(x => x.id === id)).filter(Boolean);
+        if (!chosen.length) { sdPrefs.nameVerses = []; sdSavePrefs(); showButton(); return; }
         toolClear(wrap);
+        const many = chosen.length > 1;
+        const pairOf = (v) => { const pair = sdEl('span', 'sd-nv-pair', v.f + '…' + v.l); pair.lang = 'he'; return pair; };
         const head = sdEl('div', 'sd-nv-head');
-        const lab = sdEl('span', 'sd-nv-lab', 'Verset de mon prénom · ');
-        const pair = sdEl('span', 'sd-nv-pair', v.f + '…' + v.l);
-        pair.lang = 'he';
-        lab.appendChild(pair);
+        const lab = sdEl('span', 'sd-nv-lab', many ? 'Versets de mes prénoms' : 'Verset de mon prénom · ');
+        if (!many) lab.appendChild(pairOf(chosen[0]));
         head.appendChild(lab);
         const cfg = sdEl('button', 'sd-nv-change');
         cfg.type = 'button';
-        cfg.setAttribute('aria-label', tx('Changer le verset de mon prénom'));
-        cfg.title = tx('Changer le verset de mon prénom');
+        const changeLabel = tx(many ? 'Changer les versets de mes prénoms' : 'Changer le verset de mon prénom');
+        cfg.setAttribute('aria-label', changeLabel);
+        cfg.title = changeLabel;
         cfg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>';   // icône fixe
         cfg.onclick = () => sdOpenNameVerses();
         head.appendChild(cfg);
         wrap.appendChild(head);
-        const tree = SiddurCore.analyseSegment(v.he, { n: 1 });
-        sdMarkNames(tree);
-        const p = sdEl('p', 'sd-seg');
-        p.lang = 'he'; p.dir = 'rtl';
-        sdRenderNodes(tree.c, p);
-        wrap.appendChild(p);
-        if (sdPrefs.fr) { const fr = sdEl('p', 'sd-fr-seg', v.fr + ' (' + v.ref + ')'); fr.lang = UI_LANG; wrap.appendChild(fr); }
-        if (v.note) { const n = sdEl('p', 'sd-var-note', v.note); n.lang = UI_LANG; wrap.appendChild(n); }
+        chosen.forEach(v => {
+            if (many) { const sub = sdEl('div', 'sd-nv-sub'); sub.appendChild(pairOf(v)); wrap.appendChild(sub); }
+            const tree = SiddurCore.analyseSegment(v.he, { n: 1 });
+            sdMarkNames(tree);
+            const p = sdEl('p', 'sd-seg');
+            p.lang = 'he'; p.dir = 'rtl';
+            sdRenderNodes(tree.c, p);
+            wrap.appendChild(p);
+            if (sdPrefs.fr) { const fr = sdEl('p', 'sd-fr-seg', v.fr + ' (' + v.ref + ')'); fr.lang = UI_LANG; wrap.appendChild(fr); }
+            if (v.note) { const n = sdEl('p', 'sd-var-note', v.note); n.lang = UI_LANG; wrap.appendChild(n); }
+        });
     }).catch(() => { showButton(); });
     return wrap;
 }
@@ -5031,70 +5049,125 @@ function sdOpenNameVerses() {
         sdLoadNameVerses().then(data => {
             toolClear(body);
             body.appendChild(sdEl('p', 'sd-sheet-note', 'On dit ici un verset qui commence et finit par la première et la dernière lettre de son prénom. Écrivez votre prénom en hébreu, ou choisissez dans la liste.'));
+            body.appendChild(sdEl('p', 'sd-sheet-note', 'Deux prénoms ? Écrivez-les tous les deux, séparés par un espace.'));
             const input = sdEl('input', 'sd-nv-input');
             input.type = 'text';
             input.lang = 'he'; input.dir = 'rtl';
             input.placeholder = tx('Mon prénom en hébreu (ex. אברהם)');
             input.setAttribute('aria-label', tx('Mon prénom en hébreu'));
             input.autocomplete = 'off'; input.autocapitalize = 'off'; input.spellcheck = false;
+            input.value = sdPrefs.nameText;
             body.appendChild(input);
             const status = sdEl('p', 'sd-nv-status');
             status.setAttribute('aria-live', 'polite');
             body.appendChild(status);
             const list = sdEl('div', 'sd-nv-list');
             body.appendChild(list);
-            const choose = (id) => { sdPrefs.nameVerse = id; sdSavePrefs(); sdCloseSheet(true); sdRerender(); };
+            const iso = (x) => '\u2068' + x + '\u2069';      // les lettres hébraïques restent dans l'ordre au milieu d'une phrase française
+            const plural = (n) => tx(n > 1 ? '{n} versets' : '{n} verset', { n: n });
+            let clear = null;
+            const save = (ids) => {
+                sdPrefs.nameVerses = ids;
+                sdPrefs.nameText = input.value.trim().slice(0, 60);
+                sdSavePrefs();
+            };
+            const done = () => { sdCloseSheet(true); sdRerender(); };
+            const row = (v, pressed, onPick) => {
+                const b = sdEl('button', 'sd-nv-row');
+                b.type = 'button';
+                b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+                const pair = sdEl('span', 'sd-nv-pair', v.f + '…' + v.l);
+                pair.lang = 'he';
+                b.appendChild(pair);
+                const he = sdEl('span', 'sd-nv-he');
+                he.lang = 'he'; he.dir = 'rtl';
+                he.appendChild(sdTextNode(v.he));
+                b.appendChild(he);
+                const meta = sdEl('span', 'sd-nv-meta', v.ref + (v.alt ? ' · ' + tx('autre choix') : '') + (v.ex.length ? ' · ' + tx('ex. : {names}', { names: v.ex.join(', ') }) : ''));
+                meta.lang = UI_LANG;
+                b.appendChild(meta);
+                b.onclick = () => onPick(b);
+                return b;
+            };
+            // Les versets d'un prénom ; à défaut, ceux qui commencent par sa première lettre.
+            const forName = (name) => {
+                const f = name.charAt(0), l = name.charAt(name.length - 1);
+                if (name.length === 1) {
+                    const rows = data.verses.filter(v => v.f === f);
+                    return { rows: rows, msg: tx('Versets qui commencent par {first} : {n}. Continuez à écrire pour les réduire à la dernière lettre.', { first: iso(f), n: rows.length }) };
+                }
+                let rows = sdNameVersesFor(data.verses, f, l, name.slice(-2) === 'הו');
+                if (rows.length) return { rows: rows, msg: tx('Prénom en {letters} : {count}.', { letters: iso(f + '…' + l), count: plural(rows.length) }) };
+                rows = data.verses.filter(v => v.f === f);
+                return { rows: rows, msg: tx(rows.length ? 'Aucun verset de la liste ne va de {first} à {last} ; voici ceux qui commencent par {first}.' : 'Aucun verset de la liste ne va de {first} à {last}. Demandez à votre rabbin.', { first: iso(f), last: iso(l) }) };
+            };
+            // Un seul prénom (ou aucun) : le verset touché devient le verset du prénom, et la feuille se ferme.
+            const drawOne = (written) => {
+                const name = sdHebLetters(written);
+                const found = name ? forName(name) : { rows: data.verses, msg: '' };
+                status.textContent = found.msg;
+                let cur = '';
+                found.rows.forEach(v => {
+                    if (!name && v.f !== cur) { cur = v.f; const h = sdEl('h4', 'sd-nv-letter', v.f); h.lang = 'he'; list.appendChild(h); }
+                    list.appendChild(row(v, sdPrefs.nameVerses.includes(v.id), () => { save([v.id]); done(); }));
+                });
+            };
+            // Plusieurs prénoms : un verset à choisir sous chaque prénom (la feuille se ferme quand tous sont choisis), ou un seul verset pour l'ensemble.
+            const drawMany = (written) => {
+                const names = written.map(sdHebLetters);
+                const found = names.map(forName);
+                // Ce qui est déjà choisi retrouve sa place sous son prénom.
+                const left = sdPrefs.nameVerses.slice();
+                const picks = found.map((x, i) => {
+                    const at = left.length > 1 || sdPrefs.nameVerses.length > 1 ? left.findIndex(id => x.rows.some(v => v.id === id)) : -1;
+                    return at < 0 ? '' : left.splice(at, 1)[0];
+                });
+                const groups = [];
+                const progress = () => {
+                    status.textContent = tx('Un verset pour chaque prénom : {done} sur {n} choisis.', { done: picks.filter(Boolean).length, n: names.length });
+                };
+                const heading = (label) => { const h = sdEl('h4', 'sd-nv-name'); h.textContent = label; list.appendChild(h); };
+                found.forEach((x, i) => {
+                    heading(tx('Pour {name}', { name: iso(written[i]) }));
+                    list.appendChild(sdEl('p', 'sd-nv-status', x.msg));
+                    const group = [];
+                    groups.push(group);
+                    x.rows.forEach(v => {
+                        const b = row(v, picks[i] === v.id, () => {
+                            picks[i] = v.id;
+                            group.forEach(o => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+                            save(picks.filter(Boolean));
+                            if (picks.every(Boolean)) { done(); return; }
+                            progress();
+                            sdRerender();
+                            if (clear) clear.hidden = false;
+                            const next = list.querySelectorAll('.sd-nv-name')[picks.findIndex(p => !p)];
+                            if (next) next.scrollIntoView({ block: 'start', behavior: 'smooth' });
+                        });
+                        group.push(b);
+                        list.appendChild(b);
+                    });
+                });
+                const f = names[0].charAt(0), last = names[names.length - 1], l = last.charAt(last.length - 1);
+                const both = sdNameVersesFor(data.verses, f, l, last.slice(-2) === 'הו');
+                if (both.length) {
+                    heading(tx('Ou un seul verset pour tous : {letters}', { letters: iso(f + '…' + l) }));
+                    both.forEach(v => list.appendChild(row(v, sdPrefs.nameVerses.length === 1 && sdPrefs.nameVerses[0] === v.id, () => { save([v.id]); done(); })));
+                }
+                progress();
+            };
             const draw = () => {
                 toolClear(list);
-                const ls = sdHebLetters(input.value);
-                const f = ls.charAt(0), l = ls.charAt(ls.length - 1);
-                const iso = (x) => '\u2068' + x + '\u2069';      // les lettres hébraïques restent dans l'ordre au milieu d'une phrase française
-                // Les prénoms en « …יהו » (Yirmiyahou, Bénayahou…) se disent aussi avec un verset qui finit par ה ; un verset qui finit par « …הו » (« arommémenhou ») convient aussi aux prénoms en ה.
-                const huEnd = ls.slice(-2) === 'הו';
-                const same = (v) => v.f === f && (v.l === l || (huEnd && v.l === 'ה') || (l === 'ה' && v.l === 'ו' && sdHebLetters(v.he).slice(-2) === 'הו'));
-                const plural = (n) => tx(n > 1 ? '{n} versets' : '{n} verset', { n: n });
-                let rows = data.verses, msg = '';
-                if (ls.length === 1) {
-                    rows = data.verses.filter(v => v.f === f);
-                    msg = tx('Versets qui commencent par {first} : {n}. Continuez à écrire pour les réduire à la dernière lettre.', { first: iso(f), n: rows.length });
-                } else if (ls) {
-                    rows = data.verses.filter(same);
-                    msg = tx('Prénom en {letters} : {count}.', { letters: iso(f + '…' + l), count: plural(rows.length) });
-                    if (!rows.length) {
-                        rows = data.verses.filter(v => v.f === f);
-                        msg = tx(rows.length ? 'Aucun verset de la liste ne va de {first} à {last} ; voici ceux qui commencent par {first}.' : 'Aucun verset de la liste ne va de {first} à {last}. Demandez à votre rabbin.', { first: iso(f), last: iso(l) });
-                    }
-                }
-                status.textContent = msg;
-                toolClear(list);
-                let cur = '';
-                rows.forEach(v => {
-                    if (!ls && v.f !== cur) { cur = v.f; const h = sdEl('h4', 'sd-nv-letter', v.f); h.lang = 'he'; list.appendChild(h); }
-                    const b = sdEl('button', 'sd-nv-row');
-                    b.type = 'button';
-                    b.setAttribute('aria-pressed', v.id === sdPrefs.nameVerse ? 'true' : 'false');
-                    const pair = sdEl('span', 'sd-nv-pair', v.f + '…' + v.l);
-                    pair.lang = 'he';
-                    b.appendChild(pair);
-                    const he = sdEl('span', 'sd-nv-he');
-                    he.lang = 'he'; he.dir = 'rtl';
-                    he.appendChild(sdTextNode(v.he));
-                    b.appendChild(he);
-                    const meta = sdEl('span', 'sd-nv-meta', v.ref + (v.alt ? ' · ' + tx('autre choix') : '') + (v.ex.length ? ' · ' + tx('ex. : {names}', { names: v.ex.join(', ') }) : ''));
-                    meta.lang = UI_LANG;
-                    b.appendChild(meta);
-                    b.onclick = () => choose(v.id);
-                    list.appendChild(b);
-                });
+                const names = sdNameWords(input.value);
+                if (names.length > 1) drawMany(names); else drawOne(names[0] || '');
             };
             input.oninput = draw;
             draw();
-            if (sdPrefs.nameVerse) {
-                const clear = sdEl('button', 'sd-nv-clear', 'Ne plus afficher de verset');
-                clear.type = 'button';
-                clear.onclick = () => { sdPrefs.nameVerse = ''; sdSavePrefs(); sdCloseSheet(true); sdRerender(); };
-                body.appendChild(clear);
-            }
+            clear = sdEl('button', 'sd-nv-clear', 'Ne plus afficher de verset');
+            clear.type = 'button';
+            clear.hidden = !sdPrefs.nameVerses.length;
+            clear.onclick = () => { sdPrefs.nameVerses = []; sdSavePrefs(); done(); };
+            body.appendChild(clear);
         }).catch(() => { toolClear(body); body.appendChild(sdEl('p', 'sd-info', 'La liste des versets n\'a pas pu être chargée.')); });
     });
 }
