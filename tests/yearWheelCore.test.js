@@ -459,6 +459,11 @@ test('Tamouz : le panneau du 3, au tout début du mois, avec sa photo entière',
     assert.ok(Math.abs(H.w / H.h - 512 / 768) < 0.001, 'sans déformer la photo'); assert.ok(S.shaders.sceneFs.includes('vMat==' + PHOTO));
     assert.ok(fs.statSync(path.join(__dirname, '..', 'assets/portraits/rabbi_loubavitch.jpg')).size > 20000); assert.ok(read('js/app/year-wheel.js').includes('assets/portraits/rabbi_loubavitch.jpg'));
 });
+test('l’accueil : les mois passent au premier plan dans l’ordre de l’année', () => {
+    const got = read('js/app/year-wheel.js').match(/const a = (-?clock \* [\d.]+ - [\d.]+), k = tall/); assert.ok(got);
+    const front = clock => { const a = new Function('clock', 'return ' + got[1])(clock); return C.monthAt(Math.sin(a) * 640, Math.cos(a) * 640); };
+    let last = front(0); const seen = [last]; for (let t = 0; t < 140; t += 0.5) { const m = front(t); if (m !== last) { assert.strictEqual(m, (last + 1) % 12); seen.push(last = m); } } assert.ok(seen.length >= 12, 'un tour entier');
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });

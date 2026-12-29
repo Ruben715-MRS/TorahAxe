@@ -285,7 +285,8 @@ const YearWheel = (function () {
         const tall = canvas.clientHeight > canvas.clientWidth;
         if (spy) return spy(me);
         if (mode === 'title') {
-            const a = clock * 0.045 - 0.35, k = tall ? 1.55 : 1;
+            // Les mois passent au premier plan dans l'ordre de l'année : Nissan, Iyar, Sivan…
+            const a = -clock * 0.045 - 0.35, k = tall ? 1.55 : 1;
             return { eye: [Math.sin(a) * 640 * k, 300 * k + 16 * Math.sin(clock * 0.13), Math.cos(a) * 640 * k], target: [0, tall ? 70 : 34, 0], fov: 0.82, near: 2, shift: tall ? -0.18 : 0 };
         }
         const base = [me.x, me.y + 3.7, me.z], cp = Math.cos(cam.pitch), dir = [-Math.sin(cam.yaw) * cp, -Math.sin(cam.pitch), Math.cos(cam.yaw) * cp], want = Math.min(tall ? 17 : 14, dir[1] < 0 ? 2.9 / -dir[1] : 99);   // le regard levé : la caméra se rapproche, sans descendre sous les pieds
