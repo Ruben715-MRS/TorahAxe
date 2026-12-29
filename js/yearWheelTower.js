@@ -115,7 +115,7 @@
         });
         soft(m, () => over(m, 9.5, s => [-1, 1].forEach(c => s.style([0.95, 0.94, 0.9], MAT.cloth).sheet((u, v) => { const w = 5.6 - 4.4 * u * (0.45 + 0.55 * Math.pow(abs(v - 0.35) / 0.65, 1.4)); return [c * w, 11 - v * 10.4 * (1 - 0.72 * u * u), 0.9 + 0.3 * sin(u * 26) * (0.4 + v)]; }, 30, 8))));
         // Souccot : on traverse la soucca. Son toit suit la pente ; il est fait de branches, et l'on voit le ciel au travers.
-        const from = 15.2, to = 19.4, high = 12.6, spans = 6, a0 = dayAngle(from), a1 = dayAngle(to), roof = (a, r, up) => at(a, r, ramp2(a) + high + (up || 0));
+        const { from, to } = C.HUT, high = 12.6, spans = 6, a0 = dayAngle(from), a1 = dayAngle(to), roof = (a, r, up) => at(a, r, ramp2(a) + high + (up || 0));
         for (let k = 0; k <= spans; k++) {
             const a = mix(a0, a1, k / spans); [T.mid + 0.9, T.r2 - 0.7].forEach(r => m.style(COL.wood, MAT.wood).rod(at(a, r, ramp2(a) - 2), roof(a, r), 0.55, 9)); m.rod(roof(a, T.mid + 0.3), roof(a, T.r2 + 0.5), 0.5, 8);
             if (k < spans) { const b = mix(a0, a1, (k + 1) / spans); [T.mid + 0.9, T.r2 - 0.7].forEach(r => m.rod(roof(a, r), roof(b, r), 0.45, 8)); }
@@ -266,7 +266,7 @@
             [-1, 1].forEach(c => s.style(NIGHT, MAT.cloth).box(c * 20.6 - 0.7, H + 0.04, -B.z + 0.5, c * 20.6 + 0.7, H + 0.08, B.z - 0.5).style(COL.brass, MAT.gold).box(c * 19.7 - 0.12, H + 0.04, -B.z + 0.5, c * 19.7 + 0.12, H + 0.09, B.z - 0.5));
             for (let k = 1; k <= B.steps; k++) { const z = B.z + (B.steps - k) * B.step, y = H * k / B.steps; s.style(VELVET, MAT.cloth).box(-2.2, y, z, 2.2, y + 0.04, z + B.step + 0.02).box(-2.2, y - H / B.steps, z + B.step, 2.2, y + 0.04, z + B.step + 0.05); }
             // Le mot « Chabbat », brodé sur le devant, à lire du côté de l'escalier.
-            s.style(NIGHT, MAT.stitched).sheet((u, v) => { const p = cover(mix(0.2, 0.93, u), (mix(1.06, 0.66, v) + 9.8) / 11.3); return [p[0], p[1] + 0.03, p[2] + 0.09]; }, 16, 16, (u, v) => spot('שבת', u, v));
+            s.style(NIGHT, MAT.stitched).sheet((u, v) => { const p = cover(mix(0.2, 0.93, u), (mix(1.06, 0.66, v) + 9.8) / 11.3); return [p[0], p[1] + 0.03, p[2] + 0.09]; }, 16, 16, (u, v) => spot('שבת קודש', u, v));
         }));
         return m;
     }

@@ -160,14 +160,15 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
 
     // --- Les noms gravés ----------------------------------------------------------------------------------------------------------------------------------------------
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
+    // Une case est dessinée sur `w` par `h`, puis serrée à `tall` points de haut : toute l'image tient en 4096 points, ce que tous les téléphones acceptent.
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
-        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'י״ט בכסלו', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב',
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'י״ט בכסלו', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב', 'שבת קודש',
         'מצרים', 'גושן', 'פיתום', 'רעמסס', 'פרעה']);   // les cinq derniers : le pays d'Égypte (js/egyptGameScene.js)
-    const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, page: 980, prayer: 700 };
+    const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, tall: 150, page: 980, prayer: 700 };
     // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.
-    ATLAS.high = ATLAS.rows * ATLAS.h + ATLAS.page + ATLAS.prayer; ATLAS.names = ATLAS.rows * ATLAS.h / ATLAS.high;
+    ATLAS.high = ATLAS.rows * ATLAS.tall + ATLAS.page + ATLAS.prayer; ATLAS.names = ATLAS.rows * ATLAS.tall / ATLAS.high;
     // Tout en bas, les deux pages du livre des Seli'hot (js/yearWheelMonths.js). `book` : où elles commencent.
-    ATLAS.book = (ATLAS.rows * ATLAS.h + ATLAS.page) / ATLAS.high;
+    ATLAS.book = (ATLAS.rows * ATLAS.tall + ATLAS.page) / ATLAS.high;
     const spot = (name, a, b) => { const k = NAMES.indexOf(name); return [(k % ATLAS.cols + 0.004 + a * 0.992) / ATLAS.cols, (Math.floor(k / ATLAS.cols) + 0.99 - b * 0.98) / ATLAS.rows * ATLAS.names]; };
     // Une plaque de largeur w, face vers +z ; ses clous et son cadre. `look` : rien, le laiton ; 'night', le bleu nuit aux lettres dorées (la tour et les noms des mois, sur la pierre).
     function plate(m, name, w, look) {

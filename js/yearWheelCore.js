@@ -99,6 +99,12 @@
         return day > CLIMB.end ? 0 : clamp(Math.floor((day - CLIMB.first + 0.25) / (CLIMB.last - CLIMB.first) * 9) + 1, 0, 10);
     }
     const climbLamps = n => [-1, 1].map(c => { const a = climbAngle(n), r = CLIMB.r + c * CLIMB.lamp; return [Math.sin(a) * r, rampY2(a - TOWER.start) + 2.4, -Math.cos(a) * r]; });
+    // La soucca que l'on traverse, sur la deuxième rampe : où elle commence et finit, en jours de la rampe. `hutAt` : 1 dedans, puis de moins en moins jusqu'à une vingtaine de coudées, pour la musique.
+    const HUT = { from: 15.2, to: 19.4 };
+    function hutAt(w) {
+        if (!tishriAt(w)) return 0; const day = rampAngle(w.x, w.z) / (TOWER.span - TOWER.flat2) * 22;
+        return clamp(1.2 - Math.max(HUT.from - day, day - HUT.to, 0), 0, 1);
+    }
     // La troisième rampe : huit 'hanoukiot, une par soir, puis Pourim. `third(f)` : l'angle à la part f de la montée. Une 'hanoukia est contre le mur, à NIGHTS.r du centre ; elle s'allume quand on arrive à NIGHTS.near.
     const NIGHTS = { first: 0.145, step: 0.066, r: 43.4, near: 0.022 }, POURIM = { from: 0.68, to: 0.94, scroll: 0.725 };
     const third = f => TOWER.start + (TOWER.span - TOWER.flat3) * f, nightAngle = n => third(NIGHTS.first + NIGHTS.step * (n - 1));
@@ -413,5 +419,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

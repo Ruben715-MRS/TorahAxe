@@ -480,6 +480,11 @@ test('les plaques des mois : entières au-dessus du bord, presque droites', () =
         const side = out.filter(o => o[1]).map(o => o[0]); assert.ok(Math.max(...side) > face - 1.2 && Math.min(...side) < back + 1.2, q.id + ' : les lettres au fond');
     });
 });
+test('la soucca de la tour : la musique de Souccot dedans, qui s’éloigne ensuite, et nulle part ailleurs', () => {
+    const T = C.TOWER, on = (day, y) => { const a = T.start + (T.span - T.flat2) * day / 22, w = { x: Math.sin(a) * 77, z: -Math.cos(a) * 77 }; w.y = y === undefined ? C.rampY2(a - T.start) : y; return C.hutAt(w); };
+    [C.HUT.from, 17, C.HUT.to].forEach(d => assert.strictEqual(on(d), 1)); assert.ok(on(14.6) > on(14.2) && on(14.2) > 0 && on(20.2) > 0); [2, 9.5, 13, 21.5].forEach(d => assert.strictEqual(on(d), 0)); assert.strictEqual(on(17, 0), 0);
+    assert.match(read('js/app/year-wheel.js'), /inHut = on && C\.hutAt\(me\)/); assert.ok(S.NAMES.includes('שבת קודש') && read('js/yearWheelTower.js').includes("spot('שבת קודש'"));
+});
 test('la neige tombe en Tévet, et nulle part ailleurs', () => {
     assert.match(S.shaders.sceneVs, /vMat==54\)\{[^}]*uTime/); const d = S.flakes(50); assert.strictEqual(d.i.length, 300);
     const app = read('js/app/year-wheel.js'); assert.strictEqual(app.split('out.snows.push').length - 1, 2); assert.match(app, /if \(id === 'Tevet' && [^\n]*\n[^\n]*out\.snows\.push/);
