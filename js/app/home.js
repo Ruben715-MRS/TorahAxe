@@ -2236,6 +2236,8 @@ function openSettings(cat) {
 function closeSettings() {
     if (typeof dtStopScan === 'function') dtStopScan();   // la caméra ne reste pas ouverte derrière
     closeModal('modal-settings');
+    // L'accueil resté derrière les réglages est redessiné : une carte activée ou masquée (Houmach du jour…) se voit dès la fermeture.
+    if (homeVisible()) homeRefresh();
 }
 
 // Charge les textes de l'interface (ui/fr.json, voir js/i18n.js), puis construit l'accueil : les outils en ont besoin pour leur contenu généré
