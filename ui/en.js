@@ -6910,6 +6910,7 @@ window.TORAHAXE_UI = {
     "to_nisan": "Go to Nisan",
     "map": "Map",
     "map_title": "Where do you want to go?",
+    "map_order": "First month",
     "close": "Close",
     "jump": "Jump",
     "tower": "The tower of the festivals",

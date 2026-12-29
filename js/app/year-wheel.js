@@ -15,7 +15,7 @@ const YearWheel = (function () {
 
     let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, after = {}, baked = {}, forms = {}, jobs = [];
     let mode = 'title', me, search = C.search(), quests = Q.load(), doneAt = {}, told = null, clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
-    let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', gait = 0, stride = 0, spy = null, gloom = 0, ember = 0, summit = 0;
+    let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', order = 'Nisan', gait = 0, stride = 0, spy = null, gloom = 0, ember = 0, summit = 0;
     // Le Sinaï : l'éclair en cours, le prochain, et le prochain son de chofar.
     let bolt = null, nextBolt = 0, nextHorn = 0;
     const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,9 +29,9 @@ const YearWheel = (function () {
 
     // --- Ce qui est gardé sur l'appareil : le personnage, et où l'on en est dans chaque mois -------------------------------------------------------------------------------------
     const stored = () => QuizUI.loadPrefs(PREFS_KEY) || {};
-    function save() { const got = {}; Object.keys(quests).forEach(id => { if (quests[id].got.length) got[id] = quests[id]; }); QuizUI.savePrefs(PREFS_KEY, { hero, quests: got, nisan: { found: search.found, burnt: search.burnt } }); }
+    function save() { const got = {}; Object.keys(quests).forEach(id => { if (quests[id].got.length) got[id] = quests[id]; }); QuizUI.savePrefs(PREFS_KEY, { hero, order, quests: got, nisan: { found: search.found, burnt: search.burnt } }); }
     function restore() {
-        const p = stored(), n = p.nisan || {}; hero = p.hero === 'girl' ? 'girl' : 'boy'; quests = Q.load(p.quests); doneAt = {}; Object.keys(quests).forEach(id => { if (quests[id].done) doneAt[id] = -99; });
+        const p = stored(), n = p.nisan || {}; hero = p.hero === 'girl' ? 'girl' : 'boy'; order = p.order === 'Tishri' ? 'Tishri' : 'Nisan'; quests = Q.load(p.quests); doneAt = {}; Object.keys(quests).forEach(id => { if (quests[id].done) doneAt[id] = -99; });
         search = C.search(); if (Array.isArray(n.found)) search.found = C.HAMETS.map(h => h.id).filter(id => n.found.indexOf(id) >= 0); search.burnt = n.burnt === true && C.complete(search);
     }
     // `p` : le rang d'un mois, ou 'adar2', dont la quête est celle d'Adar.
@@ -83,12 +83,15 @@ const YearWheel = (function () {
         };
     }
     function showMap() {
-        const box = el('div', 'yw-map'), grid = el('div', 'yw-grid'), at = C.placeOf(me), spots = C.MONTHS.map((m, i) => i).concat(world.leap ? ['adar2'] : []);
+        const box = el('div', 'yw-map'), grid = el('div', 'yw-grid'), at = C.placeOf(me), year = C.MONTHS.map((m, i) => i).concat(world.leap ? ['adar2'] : []), from = year.indexOf(rank(order)), spots = year.slice(from).concat(year.slice(0, from));   // l'ordre choisi : de Nissan ou de Tichri (Adar II reste après Adar)
         spots.forEach(i => { const b = button('kg-chapter' + (i === at ? ' is-next' : '') + (finished(i) ? ' is-done' : ''), '', () => go(i)); b.append(hebrew(monthHe(i)), el('span', '', T('name_' + monthId(i))), el('small', '', T('feast_' + monthId(i)))); grid.append(b); });
         const tower = button('kg-chapter', '', () => go('tower')); tower.append(el('span', '', T('tower')), el('small', '', T('tower_small'))); grid.append(tower);
         const peak2 = button('kg-chapter', '', () => go('peak')); peak2.append(el('span', '', T('peak')), el('small', '', T('peak_small'))); grid.append(peak2);
         const head = el('div', 'mg-top'); head.append(el('h2', 'yw-map-title', T('map_title')), el('span', 'yw-total', T('map_done', { n: total() })), button('mg-icon mg-quit', T('close'), play));
-        box.append(head, grid); stick = [0, 0]; mode = 'map'; layer(box);
+        const pick = el('div', 'yw-order'), both = el('div', 'sg-toggle'); both.setAttribute('role', 'group'); both.setAttribute('aria-label', T('map_order'));
+        ['Nisan', 'Tishri'].forEach(id => { const b = button(order === id ? 'is-on' : '', T('name_' + id), () => { if (order === id) return; order = id; save(); showMap(); const now = ui.layer.querySelector('.yw-order .is-on'); if (now) now.focus({ preventScroll: true }); }); b.setAttribute('aria-pressed', order === id); both.append(b); });
+        pick.append(el('span', '', T('map_order')), both);
+        box.append(head, pick, grid); stick = [0, 0]; mode = 'map'; layer(box);
     }
     const go = place => { sound('playCardSlideSound'); through(() => arrive(place)); };
     function arrive(place) { me = C.entry(place); cam.yaw = me.yaw; cam.pitch = -0.2; cam.ready = false; dark = 1; play(); }

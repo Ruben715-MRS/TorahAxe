@@ -193,6 +193,14 @@
         // Le mont Sinaï : assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
         return i === 2 ? h + sinaiRise(u, v) : h;
     }
+    // 'Hechvan : deux champs labourés, de part et d'autre d'un sentier d'herbe. Les sillons sont à FIELD.step coudées l'un de l'autre, et les graines de la quête tombent au fond (js/yearWheelQuests.js).
+    // tilth(u, v) : la hauteur de la terre retournée au-dessus du sol du mois ; négative hors des champs, où elle rentre sous l'herbe.
+    const FIELD = { u0: 334.8, u1: 396.4, first: 338.5, step: 2.25, plots: [[-72, -4.5], [0.5, 72]] };
+    function tilth(u, v) {
+        const edge = Math.max(...FIELD.plots.map(p => Math.min(v - p[0], p[1] - v, u - FIELD.u0, FIELD.u1 - u))) + 0.9 * (noise(u / 5 + 40, v / 5) - 0.5), wave = 0.25 * Math.sin(v / 17);
+        const ridge = 0.5 - 0.5 * Math.cos((u - wave - FIELD.first) / FIELD.step * TAU);
+        return -0.3 + smooth(0, 1.7, edge) * (0.4 + ridge * (0.26 + 0.16 * noise(u / 1.3, v / 2.1)));
+    }
     function ground(x, z) {
         const r = Math.hypot(x, z);
         if (r < TOWER.r1) return towerY(r, x, z);
@@ -374,5 +382,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

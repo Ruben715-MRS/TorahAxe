@@ -478,7 +478,7 @@ test('Tichri : dans la soucca, on entre et l’on fait le tour de la table', () 
 test('les pieds ne s’enfoncent pas : on marche sur le sol dessiné, dans chaque mois', () => {
     C.MONTHS.forEach((q, i) => {
         const m = S.month(i), G = S.KIT.MAT.ground, at = k => [0, 1, 2].map(c => m.v[k * 14 + c]); let n = 0;
-        for (let f = 0; f < m.i.length; f += 3) {
+        for (let f = 0; f < m.hard; f += 3) {   // le sol du mois ; les champs de ’Hechvan, posés dessus, ont leur propre test
             const t = [m.i[f], m.i[f + 1], m.i[f + 2]]; if (t.some(k => m.v[k * 14 + 9] !== G)) continue; const p = t.map(at);
             [[1 / 3, 1 / 3, 1 / 3], [0.45, 0.45, 0.1], [0.1, 0.45, 0.45], [0.45, 0.1, 0.45]].forEach(w => { const c = [0, 1, 2].map(k => p[0][k] * w[0] + p[1][k] * w[1] + p[2][k] * w[2]); if (i === 2 && C.sinaiRise(-c[2], c[0])) return; const gap = c[1] - C.monthGround(i, -c[2], c[0]); if (i !== 2) assert.ok(Math.abs(gap) < 0.02, q.id + ' : ' + gap); else assert.ok(gap < 0.02, q.id + ' : ' + gap); n++; });
         }
@@ -512,6 +512,20 @@ test('une croix réduit chaque panneau à son titre, et il le reste quand on rep
     assert.match(js[1], /fold\(!act && folded\.has\(noteKey\)\);/, 'en Égypte, une scène sans marche s’ouvre en entier');
     assert.match(css, /\.is-title > :not\(b\):not\(\.yw-fold\) \{ display: none; \}/);
     const T = JSON.parse(read('ui/fr.json')); [T.yearwheel, T.egyptgame].forEach(q => assert.ok(q.note_less && q.note_more));
+});
+test('’Hechvan : des champs labourés d’un seul tenant, partout au-dessus du sol, et chaque graine au fond d’un sillon', () => {
+    const F = C.FIELD, i = rank('Heshvan'); let in2 = 0;
+    for (let u = F.u0 + 3; u < F.u1 - 3; u += 0.7) F.plots.forEach(p => { for (let v = p[0] + 3; v < p[1] - 3; v += 1.9) { in2++; const h = C.tilth(u, v); assert.ok(h > 0.08 && h < 0.6, u + ',' + v + ' : ' + h); } }); assert.ok(in2 > 4000);
+    [[F.u0 - 2, -30], [F.u1 + 2, 30], [360, -2], [360, 75]].forEach(p => assert.ok(C.tilth(p[0], p[1]) < 0, 'hors des champs : ' + p));
+    Q.QUESTS.Heshvan.items.forEach(t => { const h = C.tilth(t.u, t.v); assert.ok(h > 0.08 && h < 0.2, 'graine ' + t.id + ' : ' + h); });
+    // La terre dessinée ne laisse jamais passer le sol du mois : au milieu de chaque triangle, elle est au-dessus.
+    const m = S.month(i); let low = 9; for (let k = m.hard; k < m.i.length; k += 3) { const p = [0, 1, 2].map(n => m.i[k + n] * 14); if (p.some(q => m.v[q + 9] !== S.KIT.MAT.ground)) continue; const c = [0, 1, 2].map(a => (m.v[p[0] + a] + m.v[p[1] + a] + m.v[p[2] + a]) / 3); if (F.plots.some(q => c[0] > q[0] + 3 && c[0] < q[1] - 3) && -c[2] > F.u0 + 3 && -c[2] < F.u1 - 3) low = Math.min(low, c[1] - C.monthGround(i, -c[2], c[0])); } assert.ok(low > 0.03 && low < 1, 'le plus bas : ' + low);
+    // Et les pieds se posent sur la terre retournée, sans s'y enfoncer ni flotter.
+    for (let u = 340; u < 392; u += 0.37) [-50, -20, 20, 50].forEach(v => { const w = C.toWorld(i, u, v), y = solid.floorAt(w[0], w[1], 1.5) - C.monthGround(i, u, v) - C.tilth(u, v); assert.ok(y > -0.06 && y < 0.35, 'pieds à ' + u + ',' + v + ' : ' + y); });
+});
+test('la carte : les mois à partir de Nissan ou de Tichri, au choix, et le choix est gardé', () => {
+    const js = read('js/app/year-wheel.js'), css = read('css/mishkan-game.css'); assert.match(js, /savePrefs\(PREFS_KEY, \{ hero, order,/); assert.match(js, /order = p\.order === 'Tishri' \? 'Tishri' : 'Nisan'/); assert.match(css, /\.yw-order \{/);
+    const year = C.MONTHS.map((m, i) => i).concat('adar2'), from = year.indexOf(rank('Tishri')); assert.deepStrictEqual(year.slice(from).concat(year.slice(0, from)), [6, 7, 8, 9, 10, 11, 'adar2', 0, 1, 2, 3, 4, 5]);
 });
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));

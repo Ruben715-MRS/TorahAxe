@@ -384,6 +384,12 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             on(ark, 264, 50, 0.25);
             on(s => { s.style(COL.pale, MAT.stone).lathe(0, 0, [[5, -0.5], [5, 2.4], [3.9, 2.5], [3.8, 0.8]], 26).style([0.05, 0.22, 0.28], MAT.gem).lathe(0, 0, [[0, 1.4], [3.9, 1.4]], 24); s.style(COL.wood, MAT.wood); [-1, 1].forEach(a => s.box(a * 4.4 - 0.3, 2.2, -0.3, a * 4.4 + 0.3, 8, 0.3, 0.05)); s.rod([-4.8, 7.6, 0], [4.8, 7.6, 0], 0.35, 8).rod([0, 7.4, 0], [0, 4.2, 0], 0.07, 5); s.style(lin('#a8713f'), MAT.wood).lathe(0, 0, [[0.6, 3], [0.8, 4.2], [0.7, 4.2], [0.55, 3.1]], 12); }, 240, 0);
             wild(m, 7, 170, [lin('#7c6a3c'), lin('#8a7a48')], [], (u, v) => u < 328);
+            // Le bord des champs : l'herbe que la charrue a laissée. Dans les champs, des mottes et quelques pierres remontées.
+            soft(m, () => {
+                const rnd = random(77), F = C.FIELD, set = (u, v, h) => C.monthGround(7, u, v) + h;
+                for (let k = 0; k < 330; k++) { const p = F.plots[k % 2], s = rnd(), side = k % 5, u = side < 3 ? mix(F.u0 - 1, F.u1 + 1, s) : side === 3 ? F.u0 - 0.6 - rnd() : F.u1 + 0.6 + rnd(), v = side < 3 ? (side === 0 ? (p[0] < -10 ? p[0] - 1.5 * rnd() : p[1] + 1.5 * rnd()) : -2 + 3 * (rnd() - 0.5)) : mix(p[0], p[1], s); if (C.tilth(u, v) < 0) tuft(m, v, set(u, v, 0), -u, 0.6 + rnd() * 0.8, lin(['#8a7a48', '#7f8a45', '#9a8850'][k % 3]), k); }
+                for (let k = 0; k < 260; k++) { const u = mix(F.u0 + 1, F.u1 - 1, rnd()), v = -71 + rnd() * 142, h = C.tilth(u, v), r = 0.1 + rnd() * 0.17; if (h > 0.1) bead(m.style(lin(k % 9 ? ['#5d3c24', '#7a5231', '#6b4529'][k % 3] : '#a39580'), MAT.plaster), v, set(u, v, h + r * 0.25), -u, r, 0.7); }
+            });
         },
         Kislev(m, on) {
             on(s => { K.stand(s, 5.4, 1.6); put(s, q => jug(q, true), [0, 1.6, 0], { size: 4.2 }); }, 238, 0);
@@ -475,7 +481,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         // Les quatre espèces, posées sur la table de la soucca.
         Tishri: () => { const m = new M(), y = C.monthGround(6, 374, 44) + 2.45; ['loulav', 'hadass', 'arava'].forEach((id, k) => put(m, s => { const q = ITEMS[id](); s.v = q.v; s.i = q.i; s.n = q.n; }, [42.6 + (k ? (k - 1.5) * 0.5 : 0), y, -374], { size: 0.85 })); put(m, s => { const q = ITEMS.etrog(); s.v = q.v; s.i = q.i; s.n = q.n; }, [45.4, y, -374], { size: 0.7 }); return m; },
         // La pluie est venue : le blé lève dans tous les sillons.
-        Heshvan: () => { const m = new M(), rnd = random(3); for (let k = 0; k < 620; k++) { const row = k % 9, u = 338.5 + row * 9 + (rnd() - 0.5) * 2, v = -70 + rnd() * 138; tuft(m, v, C.monthGround(7, u, v), -u, 1.1 + rnd() * 1.1, lin(k % 2 ? '#6fa53a' : '#88b84a'), k); } return m; },
+        Heshvan: () => { const m = new M(), rnd = random(3), F = C.FIELD; for (let k = 0; k < 1000; k++) { const u = F.first + F.step * (k % 25 + 0.5) + (rnd() - 0.5) * 0.7, v = -71 + rnd() * 142, h = C.tilth(u, v); if (h > 0.2) tuft(m, v, C.monthGround(7, u, v) + h, -u, 0.9 + rnd() * 0.9, lin(k % 2 ? '#6fa53a' : '#88b84a'), k); } return m; },
         // La date écrite, comme Ye'hezkel l'a reçu : « écris la date de ce jour ».
         Tevet: () => { const m = new M(), y = C.monthGround(9, 258, 0); put(m, s => { [0, PI].forEach(a => put(s, q => plate(q, 'י׳ בטבת', 15), [0, 11, a ? -0.5 : 0.5], { yaw: a })); s.style(COL.wood, MAT.wood); [-9, 9].forEach(x => s.box(x - 0.45, -1, -0.45, x + 0.45, 16, 0.45, 0.1)); s.box(-10, 15.4, -0.6, 10, 16.4, 0.6, 0.1); s.style(COL.brass, MAT.gold); [-6.6, 6.6].forEach(x => s.rod([x, 13, 0], [x, 15.6, 0], 0.14, 6)); }, [0, y, -258]); return m; },
         // La table est servie : les sept espèces.

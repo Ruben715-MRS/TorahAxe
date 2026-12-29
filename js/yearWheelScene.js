@@ -284,6 +284,16 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         for (let k = 0; k < q.i.length; k += 3) if (id !== 'sanctuary' || !(vine(q.i[k]) && vine(q.i[k + 1]) && vine(q.i[k + 2]))) s.i.push(q.i[k], q.i[k + 1], q.i[k + 2]);
         return s;
     }
+    // Un champ labouré, d'un seul tenant : il suit le sol, une crête et un creux par sillon. La crête a séché au soleil, le fond reste humide et sombre.
+    function ploughed(m, plot, k) {
+        const F = C.FIELD, step = F.step / 4, nu = Math.ceil((F.u1 - F.u0) / step) + 2, nv = Math.ceil((plot[1] - plot[0]) / 2.4) + 2, first = m.n, high = (u, v) => C.monthGround(7, u, v) + C.tilth(u, v);
+        const wet = lin(k ? '#4a2e1b' : '#40271a'), dry = lin(k ? '#93683f' : '#845a37');
+        for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) {
+            const u = F.first + step * (Math.round((F.u0 - F.first) / step) - 1 + a), v = mix(plot[0] - 1, plot[1] + 1, b / nv), t = C.tilth(u, v), n = V.norm([-(high(u, v + 0.3) - high(u, v - 0.3)) / 0.6, 1, (high(u + 0.3, v) - high(u - 0.3, v)) / 0.6]);
+            m.style(V.mix(wet, dry, min(1, smooth(0.08, 0.5, t) * (0.7 + 0.5 * noise(u / 3, v / 4)))), MAT.ground).vertex([v, C.monthGround(7, u, v) + t, -u], n, 50, 0);
+        }
+        for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) { const q = first + a * (nv + 1) + b; m.quad(q, q + 1, q + nv + 2, q + nv + 1); }
+    }
     function flagpole(m) {
         m.style(COL.pale, MAT.stone).lathe(0, 0, [[5.4, -1], [5.4, 0.7], [4.2, 0.7], [4.2, 1.4], [3, 1.4], [3, 2.1], [0, 2.1]], 8);
         m.style(lin('#e9ecef'), MAT.plaster).lathe(0, 0, [[0.6, 2.1], [0.52, 14], [0.34, 34.4], [0, 34.5]], 14).style(COL.brass, MAT.gold).lathe(0, 0, [[1.1, 2.1], [1.1, 2.6], [0.7, 3.2]], 16).ball(0, 35.1, 0, 0.8, 14);
@@ -309,7 +319,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
             put(m, s => { stand(s, 9, 3); s.style(COL.brass, MAT.gold).lathe(0, 0, [[2.2, 3], [0.9, 5], [0.8, 26], [1.6, 27], [0, 29]], 14).tube([[-13, 24.4, 0], [0, 26, 0], [13, 24.4, 0]], 0.6, 8); [-1, 1].forEach(c => { [0, 2.1, 4.2].forEach(a => s.rod([c * 13, 24.4, 0], [c * 13 + cos(a) * 4.6, 12, sin(a) * 4.6], 0.12, 4)); s.lathe(c * 13, 0, [[0, 10.4], [3.4, 10.9], [5, 12.2], [4.8, 12.3], [3, 11.3], [0, 10.8]], 20); }); }, [-40, 0, -372]);
             put(m, s => { stand(s, 13, 4); cushion(s, 7.4, 4); put(s, q => crown(q, 2.1), [0, 6, 0]); }, [0, 0, -236]);
         },
-        7(m) { for (let k = 0; k < 9; k++) m.style(lin('#6b4a2e'), MAT.plaster).tube([0, 1, 2, 3, 4, 5, 6].map(q => [-70 + q * 23, 0.2, -(334 + k * 9)]), 0.8, 6); },   // 'Hechvan : les pluies et les labours
+        7(m) { C.FIELD.plots.forEach((p, k) => ploughed(m, p, k)); },   // 'Hechvan : les pluies et les labours
         8(m) {   // Kislev : une 'hanoukia, les huit lumières sur une même ligne et le chamach plus haut
             put(m, s => { s.style(COL.wood, MAT.wood).box(-39, 0, -6, 39, 3.6, 6, 0.4).style(COL.brass, MAT.gold).lathe(0, 0, [[7, 3.6], [6, 5], [1.7, 7], [1.5, 34], [2.6, 35], [0, 35.2]], 18); [1, 2, 3, 4].forEach(k => { const r = k * 8, pts = []; for (let q = 0; q <= 20; q++) { const a = PI * q / 20; pts.push([-cos(a) * r, 28 - sin(a) * r * 0.62, 0]); } s.tube(pts, 0.9, 9); [-1, 1].forEach(c => { s.lathe(c * r, 0, [[0.9, 27.6], [2.1, 29], [2.1, 29.6], [0, 29.7]], 12); }); }); [1, 2, 3, 4].forEach(k => [-1, 1].forEach(c => candle(s, c * k * 8, 29.6, 0, 1.7))); candle(s, 0, 35, 0, 1.9, true); }, [0, 0, -368]);
             put(m, root.YearWheelScene.house770, [C.HOUSE770.v, 0, -C.HOUSE770.u]);   // le 19 Kislev (js/yearWheel770.js)
