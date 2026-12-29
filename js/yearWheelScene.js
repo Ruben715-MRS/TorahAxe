@@ -40,7 +40,7 @@ void main(){
 }`;
     const sceneFs = `
 in vec3 vWorld;in vec3 vNor;in vec3 vCol;in vec2 vUv;in float vAppear;flat in int vMat;out vec4 o;
-uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFog;uniform vec3 uFireP;uniform vec3 uFireC;uniform sampler2D uAtlas;
+uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;uniform float uFog;uniform vec3 uFireP;uniform vec3 uFireC;uniform sampler2D uAtlas;uniform sampler2D uPhoto;
 vec3 bump(vec3 N,vec3 P,float h){vec3 a=dFdx(P),b=dFdy(P);vec3 r1=cross(b,N),r2=cross(N,a);float d=dot(a,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g+N*1e-9);}
 float shadowAt(vec3 P,vec3 N,float off){vec4 q=uLightVP*vec4(P+N*off,1.);vec3 s=q.xyz*.5+.5;vec2 e=abs(s.xy-.5);float edge=smoothstep(.5,.42,max(e.x,e.y));if(edge<=0.||s.z>1.)return 1.;
  float a=0.;s.z-=.0008;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
@@ -98,6 +98,8 @@ ${W.glsl.top}void main(){
   // La mer de nuages, sous la roue.
   float t=uTime*.6;vec3 q=vec3(P.x*.0052+t*.004,0.,P.z*.0052);float n=fbm(q),n2=fbm(q*3.3+vec3(0.,t*.01,0.));float h=n+.32*n2,l=clamp((h-fbm(q+vec3(uSun.x,0.,uSun.z)*.12)-.32*n2)*3.2+.55,0.,1.);
   base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));o=vec4(mix(base,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.95,fogc),1.);return;}
+ // La photo du 3 Tamouz (js/app/year-wheel.js) : ses couleurs, un peu éclairées même à l'ombre.
+ else if(vMat==55){base=texture(uPhoto,vUv).rgb;rough=.9;extra=base*1.5;}
  else if(vMat==46){float g=texture(uAtlas,vUv).r;base=mix(base*(.8+.3*noise(P*5.)),vec3(.86,.6,.25),g);metal=g*.8;rough=mix(.85,.4,g);N=bump(N,P,g*.05*near);}
  // Une page imprimée : le titre et les refrains à l'encre rouge (vUv.x y vaut 2 de plus), le reste et le cadre à l'encre noire. vUv.x < 0 : du papier sans texte.
  else if(vMat==52){float rub=step(1.5,vUv.x),tx=vUv.x-2.*rub,px=fract(tx*2.),t=texture(uAtlas,vec2(tx,vUv.y)).r,g=vUv.x<0.?0.:smoothstep(.12,.75,t);rub*=step(.075,px)*step(px,.925);base*=.9+.1*noise(P*2.3)+.05*noise(P*9.)*near;base=mix(base,mix(vec3(.022,.016,.012),vec3(.42,.022,.02),rub),g);rough=.92;}

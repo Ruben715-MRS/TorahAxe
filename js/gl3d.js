@@ -258,9 +258,10 @@
         function release(part) { if (part) { gl.deleteVertexArray(part.vao); gl.deleteBuffer(part.points); gl.deleteBuffer(part.faces); } }
 
         // Une image fixe, dont on ne garde que le rouge : quatre fois moins de mémoire (les noms gravés de « La roue de l'année »), sur la troisième place : le rendu ne se sert que des deux premières.
-        function texture(source) {
-            gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D);
+        // `colour` : une image en couleurs (la photo de Tamouz), sur la quatrième place.
+        function texture(source, colour) {
+            gl.activeTexture(colour ? gl.TEXTURE3 : gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+            if (colour) gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, source); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D);
             [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(q => gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]));
             const sharp = gl.getExtension('EXT_texture_filter_anisotropic'); if (sharp) gl.texParameterf(gl.TEXTURE_2D, sharp.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(sharp.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
             gl.activeTexture(gl.TEXTURE0);

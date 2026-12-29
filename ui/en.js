@@ -7071,6 +7071,8 @@ window.TORAHAXE_UI = {
     "done_Tamuz": "The prophet Zechariah foretells it: one day, this fast will become a day of joy (Zechariah 8:19). Look at the breach: it is in bloom.",
     "at_breach": "The breach",
     "text_breach": "The Roman army broke through the wall on 17 Tammuz. Three weeks later, the Temple was burning.",
+    "at_hiloula": "3 Tammuz",
+    "text_hiloula": "3 Tammuz is the yahrzeit of the Lubavitcher Rebbe, Rabbi Menachem Mendel Schneerson: the day he left this world, in 1994.",
     "item_Tamuz_1": "1. The first Tablets",
     "says_Tamuz_1": "Moshe comes down from Sinai, sees the golden calf, and breaks the Tablets of the Law.",
     "item_Tamuz_2": "2. No more offerings",

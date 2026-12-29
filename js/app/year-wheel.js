@@ -377,7 +377,7 @@ const YearWheel = (function () {
         const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || ((inAv > 0.05 || hope > 0.05) && [porch[0], 44, porch[1]]) || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
             ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
-            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2,
+            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2, uPhoto: 3,
                 uStorm: gloom, uBurn: st.burn * flick, uChar: fire.soot, uBlaze: inAv > 0.05 ? 0.6 * inAv : Math.min(1, st.burn) * mix(0.35, 0.62, ember),
                 // La grande clarté dans le ciel : au-dessus du Sinaï, ou, en Av, derrière le feu.
                 uHalo: V.norm(V.sub(inAv > 0.05 ? [house[0], 52, house[1]] : [peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(inAv > 0.05 ? 0.5 * inAv * flick : st.halo * (over ? 0.25 : inMonth(SIVAN))), uHaloC: inAv > 0.05 ? [2, 0.55, 0.14] : given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
@@ -479,6 +479,15 @@ const YearWheel = (function () {
         S.PAGE.draw(g, A.rows * A.h, sheet.width, A.page); S.PRAYER.draw(g, A.rows * A.h + A.page, sheet.width, A.prayer);
         return sheet;
     }
+    // La photo du Rabbi de Loubavitch et, dessous, sa légende, pour le panneau du 3 Tamouz. Si le fichier ne vient pas, la légende reste.
+    const portrait = () => new Promise(done => { const i = new Image(), end = ok => done(ok ? i : null); i.onload = () => end(true); i.onerror = () => end(false); setTimeout(end, 4000); i.src = 'assets/portraits/rabbi_loubavitch.jpg'; });
+    function photo(image) {
+        const sheet = document.createElement('canvas'), g = sheet.getContext('2d'), w = sheet.width = 512, h = sheet.height = 768, low = 633;
+        g.fillStyle = '#10182c'; g.fillRect(0, 0, w, h); if (image) g.drawImage(image, 0, 0, w, low);
+        g.fillStyle = '#e9c878'; g.fillRect(0, low, w, 4); g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+        [['הרבי מליובאוויטש', 56, 46], ['ג׳ בתמוז', 46, 102]].forEach(q => { g.font = '700 ' + q[1] + 'px "Frank Ruhl Libre", serif'; g.fillText(q[0], w / 2, low + q[2]); });
+        return sheet;
+    }
     function build() {
         try { engine = Gl3d.create(canvas, S.shaders); } catch (e) { console.error(e); engine = null; }
         if (!engine) { ui.veil.replaceChildren(el('p', '', T('unsupported')), button('mg-btn mg-quit', T('quit'), () => leave())); ui.veil.classList.add('is-end'); return; }
@@ -505,7 +514,7 @@ const YearWheel = (function () {
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
         };
-        fonts().then(() => { if (canvas !== mine) return; engine.texture(atlas()); next(); });
+        Promise.all([portrait(), fonts()]).then(got => { if (canvas !== mine) return; engine.texture(atlas()); engine.texture(photo(got[0]), true); next(); });
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller quelque part, regarder l'état.

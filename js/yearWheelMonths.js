@@ -26,6 +26,14 @@
         for (let k = 0; k < 6; k++) { const a = k / 6 * TAU; m.rod([cos(a) * 0.8, 4.9, sin(a) * 0.8], [cos(a) * 0.8, 7, sin(a) * 0.8], 0.07, 5); }
         return m;
     }
+    // Le panneau du 3 Tamouz : la photo du Rabbi de Loubavitch et sa légende (l'image vient de l'écran, js/app/year-wheel.js), dans un cadre doré, sur un socle de pierre.
+    function portrait(m) {
+        const H = C.HILOULA, w = H.w / 2, y = H.low, top = y + H.h, e = 0.4;
+        m.style(COL.pale, MAT.stone).box(-w - 1.4, -1, -1.5, w + 1.4, 0.7, 1.5, 0.15).box(-w - 0.8, 0.7, -1, w + 0.8, y - e, 1, 0.12);
+        m.style(COL.wood, MAT.wood).box(-w - e, y - e, -0.45, w + e, top + e, 0, 0.08);
+        m.style(COL.brass, MAT.gold).box(-w - e, y - e, -0.05, w + e, y, 0.35, 0.08).box(-w - e, top, -0.05, w + e, top + e, 0.35, 0.08).box(-w - e, y, -0.05, -w, top, 0.35, 0.08).box(w, y, -0.05, w + e, top, 0.35, 0.08);
+        return m.style([1, 1, 1], MAT.photo).sheet((a, b) => [mix(-w, w, a), mix(y, top, b), 0.1], 1, 1, (a, b) => [a, 1 - b]);
+    }
     // La grande lampe où se fait le geste final des mois de jeûne.
     function greatLamp(m) {
         m.style(COL.pale, MAT.paving).lathe(0, 0, [[0, 0.35], [7.5, 0.35], [7.7, 0]].reverse(), 26); m.style(COL.pale, MAT.stone).lathe(0, 0, [[2.6, 0], [2.6, 1], [1.2, 1.5], [1, 3.6], [1.9, 4.2], [1.9, 4.7], [0, 4.8]], 18);
@@ -261,6 +269,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         },
         Tamuz(m, on) {
             Q.QUESTS.Tamuz.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'י״ז בתמוז', 6), [0, 2, 0.72]); }, 254, -9);
+            on(portrait, C.HILOULA.u, C.HILOULA.v, C.HILOULA.yaw);
             // Derrière la brèche, des maisons de Jérusalem.
             [[398, -46, 0.2], [402, 40, -0.2], [404, -10, 0.05], [396, 78, -0.3], [398, -80, 0.3]].forEach(p => on(s => home(s, 11, 9, 8 + noise(p[1], 2) * 4), p[0], p[1], p[2]));
             [[206, -30], [210, 34], [262, -54], [258, 56]].forEach((p, k) => on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(k + 3)), p[0], p[1])); wild(m, 3, 170, [lin('#a08f4a'), lin('#8a7a3c')], []);

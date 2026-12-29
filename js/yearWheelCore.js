@@ -155,8 +155,10 @@
     function dayAt(p) { return 1 + DAYS.findIndex(d => { const u = p[0] - d.u, v = p[1] - d.v, c = Math.cos(d.yaw), s = Math.sin(d.yaw); return Math.abs(u * c + v * s) < DAY.deep + 0.3 && Math.abs(v * c - u * s) < DAY.wide + 0.3; }); }
     // Kislev : le 770 (js/yearWheel770.js), à l'entrée du mois, puisque le 19 vient avant 'Hanouka. Le milieu du pied de sa façade.
     const HOUSE770 = { u: 340, v: -62 };
+    // Tamouz : le panneau du 3 (js/yearWheelMonths.js), tout au début du mois, près de la porte par où l'on arrive de Sivan. Tourné vers elle et vers le chemin rond.
+    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6 };
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
-    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
+    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function monthGround(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
@@ -348,5 +350,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { HILOULA, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

@@ -15,6 +15,7 @@
 // les dix jours de techouva (js/yearWheelMonths.js, `tenDays`) : jeûne de Guedalia (Zacharie 8:19, Roch Hachana 18b) ; « cherchez Hachem » (Yechaya 55:6, Roch Hachana 18a) ; la techouva, la prière et la tsedaka (Roch Hachana 16b, Ounetané Tokef) ;
 // Chabbat Chouva (Hochéa 14:2) ; le repas de la veille de Kippour (Yoma 81b), le pardon demandé aux autres (Michna Yoma 8:9) ; « vous serez purs » (Vayikra 16:30) ; du rouge au blanc (Yechaya 1:18).
 // le 19 Kislev 5559 (1798), sortie de prison de Rabbi Chnéour Zalman de Liadi, auteur du Tanya, et le nom « Roch Hachana de la 'Hassidout » (chabad.org, « 19 Kislev ») ; la façade du 770 (js/yearWheel770.js).
+// le 3 Tamouz 5754 (1994), Hiloula du Rabbi de Loubavitch, Rabbi Mena'hem Mendel Schneerson (calendrier 'Habad de l'application, `hcal_f_habad_3tamuz_what`) ; sa photo a été fournie par Ruben.
 // À RELIRE PAR UN RAV : tous les textes de ces quêtes et ceux des dix cases (`ten_text_…`), l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne
 // (en Av : la phrase sur l'incendie, et le Temple montré en feu avec les mesures de la Michna Middot, donc celles du second Temple).
 (function (root, factory) {
@@ -36,7 +37,7 @@
             kind: 'light', ordered: true, told: true, reach: 6, end: [240, 0, 14], items: spots(WORDS, arc),
             places: [['ruth', 208, -34, 12], ['bikourim', 208, 34, 12]]
         },
-        Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18]] },
+        Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18], ['hiloula', C.HILOULA.u - 6, C.HILOULA.v - 2, 11]] },
         Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23], ['toubeav', 250, 40, 17, 'openTouBeav']] },
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 18], ['selihot', 366, -62, 21]] },
         Tishri: {

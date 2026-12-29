@@ -12,7 +12,7 @@
     'use strict';
     const M = root.Gl3d.Mesh, V = root.Gl3d.V, C = root.YearWheelCore, lin = root.AliyaGameScene.lin;
     const { sin, cos, PI, max, min, abs } = Math, TAU = PI * 2, smooth = C.smooth, mix = (a, b, k) => a + (b - a) * k;
-    const MAT = { mount: 41, rain: 42, chased: 43, horn: 44, scorched: 47, seared: 48, brick: 53, snow: 54 }, GOLD = 1, FRUIT = 12, GEM = 36, WOOD = 6;
+    const MAT = { mount: 41, rain: 42, chased: 43, horn: 44, scorched: 47, seared: 48, brick: 53, snow: 54, photo: 55 }, GOLD = 1, FRUIT = 12, GEM = 36, WOOD = 6;
     const SILVER = [0.93, 0.93, 0.95], GILT = [0.95, 0.68, 0.27], TURQUOISE = [0.03, 0.5, 0.52], RUBY = [0.3, 0.012, 0.03];
     const near01 = n => { const s = sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
 

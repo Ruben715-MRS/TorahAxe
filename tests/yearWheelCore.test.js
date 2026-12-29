@@ -451,6 +451,14 @@ test('Kislev : le 770, à l’entrée du mois, entier et assez léger', () => {
     const from = C.toWorld(rank('Kislev'), H.u - 5, H.v + 10), to = C.toWorld(rank('Kislev'), H.u + 8, H.v + 10), w = C.walker(from[0], from[1]); for (let n = 0; n < 120; n++) { const d = Math.hypot(to[0] - w.x, to[1] - w.z) || 1; solid.step(w, [(to[0] - w.x) / d, (to[1] - w.z) / d], 1 / 30); }
     assert.ok(C.toLocal(rank('Kislev'), w.x, w.z)[0] < H.u, 'la façade arrête');
 });
+test('Tamouz : le panneau du 3, au tout début du mois, avec sa photo entière', () => {
+    const i = rank('Tamuz'), H = C.HILOULA, p = Q.QUESTS.Tamuz.places.find(q => q[0] === 'hiloula'), at = C.toWorld(i, H.u, H.v), PHOTO = S.KIT.MAT.photo;
+    assert.strictEqual(C.monthAt(at[0], at[1]), i); Q.QUESTS.Tamuz.items.forEach(t => assert.ok(t.v > H.v, 'avant la stèle ' + t.id)); assert.ok(p && p[2] < 0);
+    const m = S.near('Tamuz'), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === PHOTO) out.push([m.v[k + 1], m.v[k + 5], m.v[k + 3]]);
+    assert.strictEqual(out.length, 4); assert.ok(Math.min(...out.map(o => o[0])) > 2 && Math.abs(Math.max(...out.map(o => o[0])) - Math.min(...out.map(o => o[0])) - H.h) < 0.01); assert.ok(out.every(o => o[1] > 0.8 && o[2] < -0.3), 'tourné vers le chemin et vers la porte de Sivan');
+    assert.ok(Math.abs(H.w / H.h - 512 / 768) < 0.001, 'sans déformer la photo'); assert.ok(S.shaders.sceneFs.includes('vMat==' + PHOTO));
+    assert.ok(fs.statSync(path.join(__dirname, '..', 'assets/portraits/rabbi_loubavitch.jpg')).size > 20000); assert.ok(read('js/app/year-wheel.js').includes('assets/portraits/rabbi_loubavitch.jpg'));
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });
