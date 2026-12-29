@@ -27,7 +27,10 @@ test('La caméra recule jusqu’au premier mur, et reste au-dessus du sol', () =
 test('Michkan : la caméra ne passe ni les rideaux de la cour ni les tentes', () => {
     assert.ok(M.clear({ x: 114, z: 25 }, 122, 25));
     assert.ok(!M.clear({ x: 97, z: 25 }, 104, 25), 'dans la cour, elle y reste');
-    assert.ok(!M.clear({ x: 54, z: 25 }, 45, 25), 'pas dans la Tente');
+    assert.ok(!M.clear({ x: 54, z: 25 }, 45, 25), 'pas dans la Tente quand on est dehors');
+    const holy = { x: 40, z: 27 };
+    assert.ok(M.clear(holy, 48, 27) && !M.clear(holy, 50.6, 27) && !M.clear(holy, 30, 27) && !M.clear(holy, 40, 30), 'dans le Saint, ni les rideaux ni les planches');
+    assert.ok(M.top(34, 27.5) > 3 && M.top(45, 25) === 0, 'au-dessus de la ménorah');
     const c = M.camp('juda'), n = c.tents[0];
     assert.ok(!M.clear({ x: n.x, z: n.z + 9 }, n.x, n.z));
     M.CAMPS.forEach(q => { const d = M.campDoor(q.id); assert.ok(M.clear(d, d.x + Math.cos(d.yaw) * 6, d.z + Math.sin(d.yaw) * 6), q.id + ' : de la place derrière soi en arrivant'); });

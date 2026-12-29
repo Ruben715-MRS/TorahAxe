@@ -255,12 +255,19 @@
         return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; }) || inCamp(x, z);
     }
     // La caméra qui suit le personnage peut-elle se placer en (x, z) quand il est en `p` ? Ni dans une tente, ni de l'autre côté des rideaux de la cour ; les habitants et les bêtes ne la gênent pas.
+    // Dans le Saint, elle reste dans la pièce : entre la parokhet et le rideau de l'entrée.
     function clear(p, x, z) {
+        if (inHoly(p)) return x > 30.6 && x < 49.4 && z > 20.5 && z < 29.5;
         var yard = p.x > 0 && p.x < 100.2 && p.z > 0 && p.z < 50;
         if (yard !== (x > 0 && x < 100.2 && z > 0 && z < 50)) return false;
         if (x > 18 && x < 51.4 && z > 18 && z < 32) return false;
         if (yard) { var a = PLACES.altar; return !(rampY(p.x, p.z) === 0 && Math.abs(x - a.x) < a.w / 2 + 0.6 && Math.abs(z - a.z) < a.d / 2 + 0.6); }
         return !CAMPS.some(function (c) { var q = c.local({ x: x, z: z }); return Math.abs(q.u) < c.half + 6 && q.d > -2 && q.d < c.deep + 4 && c.tents.some(function (t) { return Math.abs(q.u - t.u) < t.w / 2 + 0.5 && Math.abs(q.d - t.d) < t.deep / 2 + 0.8; }); });
+    }
+    // Ce au-dessus de quoi la caméra doit rester : la rampe de l'autel et, dans le Saint, la table, la ménorah et l'autel d'or.
+    var TALL = { table: 1.8, menorah: 3.2, goldAltar: 2.1 };
+    function top(x, z) {
+        return Object.keys(TALL).reduce(function (h, id) { var p = PLACES[id]; return Math.abs(x - p.x) < p.w / 2 + 0.3 && Math.abs(z - p.z) < p.d / 2 + 0.3 ? TALL[id] : h; }, rampY(x, z));
     }
     // Avance de (dx, dz) en glissant le long des obstacles. `veil` : on vient de buter sur la parokhet.
     function walk(p, dx, dz) {
@@ -299,6 +306,6 @@
         return best;
     }
 
-    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
+    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, top: top, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
         next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked, clear: clear, OUT: OUT, CAMPS: CAMPS, PRINCES: PRINCES, camp: camp, campAt: campAt, campDoor: campDoor };
 }));

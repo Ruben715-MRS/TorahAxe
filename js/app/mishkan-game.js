@@ -288,8 +288,9 @@ const MishkanGame = (function () {
 
     // Le cap du regard, compté comme celui des personnages (0 vers le nord).
     const facing = () => Math.atan2(-Math.cos(walker.yaw), Math.sin(walker.yaw));
-    // Dans le Michkan, où seuls les cohanim entrent, on ne voit pas d'enfant : la visite y continue par les yeux. (Choix de mise en scène, à relire par un rav.)
-    const within = () => inner.at || !!inner.go || C.inHoly(walker);
+    // La vue choisie est gardée dans la Tente aussi (demande de Ruben). Dans le Saint des saints seulement, on voit par les yeux du cohen gadol.
+    // Un enfant se voit donc dans le Saint, où seuls les cohanim entrent : À RELIRE PAR UN RAV.
+    const within = () => inner.at || !!inner.go;
     const seeHero = () => mode === 'visit' && !GameHero.eyes() && !within();
 
     function walk(dt) {
@@ -328,7 +329,7 @@ const MishkanGame = (function () {
                 g = { eye, target: [eye[0] - Math.cos(walker.yaw) * cp * 10, y + Math.sin(pitch) * 10, eye[2] - Math.sin(walker.yaw) * cp * 10], fov: 62 };
                 if (seeHero()) {
                     const p = pitch - 0.15, q = Math.cos(p);
-                    g = GameHero.camera(body, [walker.x, rise + GameHeroCore.HEAD, walker.z], [-Math.cos(walker.yaw) * q, Math.sin(p), -Math.sin(walker.yaw) * q], canvas.clientHeight > canvas.clientWidth, (x, z) => C.clear(walker, x, z), C.rampY, dt);
+                    g = GameHero.camera(body, [walker.x, rise + GameHeroCore.HEAD, walker.z], [-Math.cos(walker.yaw) * q, Math.sin(p), -Math.sin(walker.yaw) * q], canvas.clientHeight > canvas.clientWidth, (x, z) => C.clear(walker, x, z), C.top, dt);
                 } else { body.dist = 0; body.ready = true; }
                 k = V.len(V.sub(cam.eye, g.eye)) > 4 ? 1 - Math.exp(-dt * 3) : 1 - Math.exp(-dt * 22);
             }
