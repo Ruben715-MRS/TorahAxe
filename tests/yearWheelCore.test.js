@@ -485,6 +485,13 @@ test('les pieds ne s’enfoncent pas : on marche sur le sol dessiné, dans chaqu
         assert.ok(n > 4000, q.id + ' : ' + n);
     });
 });
+test('Iyar : dans l’ordre des jours, le drapeau du 5 près de Nissan, puis Pessah Chéni au milieu du mois', () => {
+    const i = rank('Iyar'), half = C.FLAG.u * Math.tan(C.SECTOR / 2), at = id => Q.QUESTS.Iyar.places.find(p => p[0] === id);
+    assert.ok(C.FLAG.v < -half / 2 && C.FLAG.v > -half + 20, 'au début du mois'); assert.ok(C.SECOND.v > C.FLAG.v + 25 && Math.abs(C.SECOND.v) < half / 8, 'au milieu');
+    assert.deepStrictEqual([at('atsmaout')[2], at('second')[2]], [C.FLAG.v, C.SECOND.v]);
+    // Le mât est bien dessiné là où le jeu l'attend.
+    const m = S.month(i), x = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.flag) x.push(m.v[k]); assert.ok(Math.abs(Math.min(...x) - C.FLAG.v - 0.85) < 0.1);
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });

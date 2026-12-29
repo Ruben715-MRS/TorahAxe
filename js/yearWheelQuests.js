@@ -31,7 +31,7 @@
         Iyar: {
             kind: 'gather', form: 'wood', end: [240, 0, 15],
             items: spots([1, 2, 3, 4, 5, 6, 7], [[204, -34], [212, 40], [270, -56], [268, 58], [330, -70], [402, 6], [334, 64]]),
-            places: [['second', 322, -24, 10], ['atsmaout', 326, 26, 13, 'openIsraelDays'], ['sheaves', 370, 0, 36]]
+            places: [['second', C.SECOND.u, C.SECOND.v, 10], ['atsmaout', C.FLAG.u, C.FLAG.v, 13, 'openIsraelDays'], ['sheaves', 370, 0, 36]]
         },
         Sivan: {
             kind: 'light', ordered: true, told: true, reach: 6, end: [240, 0, 14], items: spots(WORDS, arc),
@@ -109,7 +109,7 @@
 // Sim'hat Torah : la ronde autour du Séfer Torah. Son milieu, son rayon, et combien ils sont.
     const HORA = { u: 406, r: 7.4, count: 15 };
         const FOLK = {
-        Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5).concat([['manA', 'at', 317, 13, 0.95], ['kid', 'at', 315, 16.5, 0.7], ['womanB', 'at', 317, 38, -0.9]]),
+        Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5).concat([['manA', 'at', C.FLAG.u - 9, C.FLAG.v - 13, 0.95], ['kid', 'at', C.FLAG.u - 11, C.FLAG.v - 9.5, 0.7], ['womanB', 'at', C.FLAG.u - 9, C.FLAG.v + 12, -0.9]]),
         Sivan: [['manA', 'at', 268, -34, 0], ['womanA', 'at', 264, -28, 0.1], ['kid', 'at', 270, -25, 0], ['manB', 'at', 272, 25, 0], ['womanB', 'at', 266, 31, -0.1], ['manC', 'at', 270, 37, 0], ['kid', 'at', 264, 25, 0]],
         Tamuz: [['manC', 'at', 350, -16, 0.4], ['womanB', 'at', 346, 17, -0.4]],
         // En Av, la ronde de Tou BéAv ne s'arrête jamais.

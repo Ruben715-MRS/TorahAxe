@@ -294,7 +294,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         1(m) {   // Iyar : les gerbes de l'Omer, et le feu de Lag BaOmer
             for (let k = 0; k < 33; k++) { const row = k % 3, u = 348 + row * 20, v = -58 + Math.floor(k / 3) * 11.6 + (row % 2) * 5; sheaf(m, v, C.monthGround(1, u, v), -u, 1.7, k); }
             // Le 5 Iyar : le drapeau d'Israël, en haut d'un mât. C'est la carte graphique qui le fait bouger (MAT.flag).
-            put(m, flagpole, [26, C.monthGround(1, 326, 26), -326]);
+            put(m, flagpole, [C.FLAG.v, C.monthGround(1, C.FLAG.u, C.FLAG.v), -C.FLAG.u]);
             put(m, s => { for (let k = 0; k < 9; k++) { const a = k * 0.7; s.style(COL.dark, MAT.wood).rod([cos(a) * 6, 0, sin(a) * 6], [cos(a) * -1, 9, sin(a) * -1], 0.7, 7); } }, [0, 0, -240]);
         },
         2(m) { put(m, s => { stand(s, 9, 1.6); put(s, q => tablets(q, 2), [0, 1.6, 0]); }, [0, 0, -240], { yaw: PI }); },   // Sivan : le Sinaï est dans le relief, les tables devant

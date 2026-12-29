@@ -261,7 +261,7 @@ const YearWheel = (function () {
     // Les airs des fêtes : Souccot dans la soucca et tout autour (entre elle et les danseurs de Sim'hat Torah, le plus proche des deux airs), « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, l'Hatikva auprès du drapeau d'Israël, Sim'hat Torah auprès du Séfer.
     let dayStep = -9;
     function airs() {
-        const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, 326, 26), low = passing ? 0.3 : 1;
+        const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, C.FLAG.u, C.FLAG.v), low = passing ? 0.3 : 1;
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
         const aroundHut = on && me.y < 5 && here === TISHRI ? C.nearSoucca(hut) : 0, dancing = on ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, inHut = aroundHut >= dancing ? aroundHut : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
         const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0 };
@@ -276,7 +276,7 @@ const YearWheel = (function () {
     }
 
     // En Av, quand on regarde vers le Temple, l'image se relève aussi : on voit le toit en feu. En Iyar, de même devant le drapeau. De tout près, non. `lo`, `hi` : de quelle distance à quelle distance.
-    const pole = C.toWorld(1, 326, 32);
+    const pole = C.toWorld(1, C.FLAG.u, C.FLAG.v + 6);
     function raised(p, lo, hi, much) { const x = p[0] - me.x, z = p[1] - me.z, d = Math.hypot(x, z) || 1; return much * smooth(0.55, 0.95, (Math.sin(cam.yaw) * x - Math.cos(cam.yaw) * z) / d) * smooth(lo, lo * 2, d) * smooth(hi, hi * 0.7, d) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch); }
 
     // La hauteur sous la caméra, socles et tables compris (elle n'entre pas dessous) ; le bord de la roue ne la gêne pas.

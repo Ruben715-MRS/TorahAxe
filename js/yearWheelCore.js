@@ -155,6 +155,8 @@
     function dayAt(p) { return 1 + DAYS.findIndex(d => { const u = p[0] - d.u, v = p[1] - d.v, c = Math.cos(d.yaw), s = Math.sin(d.yaw); return Math.abs(u * c + v * s) < DAY.deep + 0.3 && Math.abs(v * c - u * s) < DAY.wide + 0.3; }); }
     // Kislev : le 770 (js/yearWheel770.js), à l'entrée du mois, puisque le 19 vient avant 'Hanouka. Le milieu du pied de sa façade.
     const HOUSE770 = { u: 340, v: -62 };
+    // Iyar, dans l'ordre des jours : le drapeau d'Israël (le 5) près de la porte par où l'on arrive de Nissan, la table de Pessah Chéni (le 14) au milieu du mois.
+    const FLAG = { u: 326, v: -52 }, SECOND = { u: 322, v: -4 };
     // Tamouz : le panneau du 3 (js/yearWheelMonths.js), tout au début du mois, près de la porte par où l'on arrive de Sivan. Tourné vers elle et vers le chemin rond.
     const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 1] };
     // Tichri : la soucca (js/yearWheelScene.js), son milieu et la moitié de sa profondeur et de sa largeur ; à côté, le panneau des quatre espèces. `uv` : la part de l'image commune qui revient à chaque panneau.
@@ -370,5 +372,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));
