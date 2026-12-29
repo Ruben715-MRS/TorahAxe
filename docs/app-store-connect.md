@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Six aventures en 3D : la roue de l'année, la mer qui s'ouvre, le Sinaï, le Michkan, le Temple et Kippour. Et les téfilines, le talit et les tsitsit guidés pas à pas.
+Nouveau : la tour des fêtes monte jusqu'à Pourim, visitez les campements des douze tribus autour du Michkan, et reprenez votre plan d'étude là où vous en êtes.
 
 ## Description (4 000)
 
@@ -67,6 +67,48 @@ Hazkarot, anniversaires hébraïques, bar et bat-mitsva : la date est calculée 
 
 VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : tout reste sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
+
+## Version 5.3 (build 15)
+
+- Version : 5.3
+- Build : 15
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+- Langues : français et anglais
+
+## Quoi de neuf dans la version 5.3 (4 000)
+
+Nouveautés de la version 5.3
+
+La roue de l'année
+• La grande tour s'agrandit : une troisième rampe mène à 'Hanouka, avec ses huit soirs, puis à Pourim et à la Méguila.
+• La tour et le bord de la roue prennent la couleur de la pierre de Jérusalem, avec des plaques bleu nuit aux lettres dorées.
+• Des mois plus vivants : neige en Tévet, champs labourés en 'Hechvan, la soucca décorée et les quatre espèces en Tichri, la ronde de Sim'hat Torah, le 770 et les beignets en Kislev, Pessa'h Chéni en Iyar, le 3 Tamouz.
+• La carte commence par Nissan ou par Tichri, au choix, et une croix réduit les messages à leur titre.
+
+Aventures en 3D
+• Michkan : visitez les campements des douze tribus et des Lévites autour de la cour.
+• Michkan et montée à Jérusalem : incarnez un garçon ou une fille, ou voyez par ses yeux. La vue choisie est mieux conservée pendant la visite.
+• Temple et Kippour : le passage entre les deux rideaux est plus large.
+• Don de la Torah : un vrai tonnerre au mont Sinaï.
+
+Étude
+• Plans d'étude : les livres sont classés par catégories, le rythme se choisit, vous pouvez commencer là où vous en êtes et cocher les traités déjà étudiés.
+• Michna Yomit, Daf Yomi et mitsva du jour : un bouton « Marquer comme lu » à la fin du texte.
+
+Prière
+• Verset du prénom : deux prénoms possibles, et le verset s'affiche aussi dans la Amida des rites ashkénaze et 'Habad.
+
+Et aussi
+• « Jouer » : une carte illustrée par rayon, puis une page pour chacun.
+• Hilloulot : 67 maîtres ajoutés.
+
+Corrections
+• 'Hanouka : les bénédictions s'affichent bien en rite ashkénaze et 'Habad.
+• Omer : le texte suit le changement de rite.
+• Tikkoun : les lignes reprennent toute la largeur.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
@@ -221,40 +263,39 @@ Siddur, Zmanim, study & games
 
 ### Promotional Text (170)
 
-Six 3D adventures: the Wheel of the Year, the splitting sea, Sinai, the Mishkan, the Temple and Yom Kippur. Plus step-by-step 3D guides for tefillin, tallit and tzitzit.
+New: the festival tower now climbs to Purim, visit the camps of the twelve tribes around the Mishkan, and pick up your study plan right where you are.
 
 ### What's New in This Version (4,000)
 
-What's new in version 5.2
+What's new in version 5.3
 
-Six 3D adventures (in "Play")
-• The Wheel of the Year: stroll through the twelve months, step into each festival, hear the shofar and traditional tunes, and climb the great tower.
-• The Sea Splits: with Nachshon, run between two walls of water and collect the words of the Song of the Sea.
-• The Giving of the Torah: from Marah to Mount Sinai, the manna, the twelve stones, the Ten Commandments.
-• Build the Mishkan: raise it piece by piece, then visit it, up to the Holy of Holies.
-• Going Up to Jerusalem: bring your first fruits to the Temple and tour its interior.
-• The Service of Yom Kippur: the High Priest's day in six chapters.
+The Wheel of the Year
+• The great tower grows: a third ramp leads to Chanukah, with its eight nights, then to Purim and the Megillah.
+• The tower and the rim of the wheel now have the color of Jerusalem stone, with midnight blue plaques and golden letters.
+• Livelier months: snow in Tevet, ploughed fields in Cheshvan, the decorated sukkah and the four species in Tishrei, the Simchat Torah circle dance, 770 and doughnuts in Kislev, Pesach Sheni in Iyar, the 3rd of Tammuz.
+• Start the map at Nisan or at Tishrei, and use the cross to shrink messages to their title.
 
-Step-by-step 3D guides (Sephardi rite)
-• Tefillin: putting on the arm and head tefillin, and adjusting the knot.
-• Tallit: wrapping yourself in five steps.
-• Tzitzit: the complete tying, with the windings and the five double knots, and the words to say before you begin.
+3D adventures
+• Mishkan: visit the camps of the twelve tribes and the Levites around the courtyard.
+• Mishkan and Going Up to Jerusalem: play as a boy or a girl, or see through their eyes. Your chosen view is better kept during the visit.
+• Temple and Yom Kippur: the passage between the two curtains is wider.
+• Giving of the Torah: real thunder at Mount Sinai.
 
-Prayer and study
-• Bedtime Shema: the night's verse of "Ana Bekoach", and the "Hashkivenu" that matches the evening (weekday, Shabbat or festival).
-• Maariv: clearer guidance between sunset and nightfall, and on Friday night.
-• Daily Chumash: an option to check off the day's aliyah. Double portions are tracked better.
-• Chofetz Chaim: the list of all 144 days in one tap.
-• Mishnah: expressions are selected with a single tap, and word-by-word meaning is being tried out on Berakhot, chapter 1.
-• Dictionary: tap a word's gematria to see every word with the same value.
-• Kashrut: restaurants and chamur milk.
+Study
+• Study plans: books are sorted by category, you choose the pace, you can start where you already are and check off tractates you have studied.
+• Mishnah Yomit, Daf Yomi and Mitzvah of the day: a button at the end of the text to mark it as read.
 
-Comfort and fixes
-• Home: the Omer count shows whether it is day or night.
-• The Wall: Jacob's sons can also be sorted by their mother.
-• The Exodus: the sea is now crossed at night, behind the pillar of fire.
-• Recent settings are better kept on iPhone.
-• Several Siddur display details fixed.
+Prayer
+• Your name's verse: two names are now possible, and the verse also appears in the Ashkenaz and Chabad Amidah.
+
+Also
+• "Play": an illustrated card for each section, then a page for each one.
+• Hillulot: 67 masters added.
+
+Fixes
+• Chanukah: the blessings now display correctly in the Ashkenaz and Chabad rites.
+• Omer: the text follows a change of rite.
+• Tikkun: lines use the full width again.
 
 TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
 
