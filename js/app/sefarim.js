@@ -81,7 +81,7 @@ function toolSefarimInit() {
     sefLoadIndex().then(index => {
         if (!index) { sefMessage(t('sefarim.unavailable')); return; }
         sefRender();
-        if (tanya) sefOpenTanyaToday();
+        if (tanya) sefOpenTanyaToday(sefFromWheel());
     });
 }
 
@@ -105,7 +105,7 @@ function sefOpenChapter(bookId, part, chapter, back, para) {
     sefState.pending = true;
     openTool('sefarim', back || 'screen-main');
 }
-// Ouvre la leçon de Tanya du jour (carte « Tanya du jour » de l'onglet Étude). Le retour mène au sommaire du Tanya.
+// Ouvre la leçon de Tanya du jour (carte « Tanya du jour » de l'onglet Étude). Le retour mène au sommaire du Tanya, ou au jeu si l'on vient de la roue de l'année.
 function sefOpenTanya(back) {
     sefState.view = 'book';
     sefState.book = 'tanya';
@@ -158,12 +158,14 @@ function sefGo(view, patch) {
 }
 
 // Le bouton « Retour » de l'écran : remonte d'une vue (lecture → livre → étagère), puis quitte.
+// Venu du 770, dans « La roue de l'année » : le retour ramène au jeu, sans passer par le sommaire ni par la bibliothèque.
+function sefFromWheel() { return toolReturns.sefarim === 'screen-yearwheel'; }
 function sefBack() {
     if (sefState.view === 'plan') { plansSetupBack(); return; }
     if (sefState.view === 'read' && sefState.read && sefState.read.planId) { sefGo('shelf'); return; }
     if (sefState.view === 'read' && sefState.read && sefState.read.direct) { toolBack('sefarim'); return; }
     if (sefState.view === 'read') { sefGo('book'); return; }
-    if (sefState.view === 'book') { sefGo('shelf'); return; }
+    if (sefState.view === 'book' && !sefFromWheel()) { sefGo('shelf'); return; }
     toolBack('sefarim');
 }
 
@@ -427,7 +429,7 @@ function sefLicense(l) {
 }
 
 // --- La lecture -----------------------------------------------------------------------------------------------------------
-function sefOpenTanyaToday() {
+function sefOpenTanyaToday(direct) {
     const home = typeof homeDay === 'function' ? homeDay() : null;
     const now = new Date();
     const fixed = home ? home.fixed : CalendarYearCore.gregorianToFixed(now.getFullYear(), now.getMonth() + 1, now.getDate());
@@ -437,7 +439,7 @@ function sefOpenTanyaToday() {
         if (!lesson) { sefMessage(t('sefarim.tanya_none')); return; }
         const from = SefarimCore.rankOf(book, lesson.from);
         const to = lesson.to ? SefarimCore.rankOf(book, lesson.to) : SefarimCore.total(book);
-        sefGo('read', { read: { from: from, to: to, title: t('sefarim.tanya_today') } });
+        sefGo('read', { read: { from: from, to: to, title: t('sefarim.tanya_today'), direct: !!direct } });
     });
 }
 

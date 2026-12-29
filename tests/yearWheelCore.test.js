@@ -502,3 +502,9 @@ test('le livre des Seli’hot : on en fait le tour, sans entrer dedans ni monter
     // Le tour complet, à pied.
     const ring = []; for (let a = 0; a <= 16; a++) ring.push(C.toWorld(i, D.u + 13 * Math.cos(a / 16 * Math.PI * 2), 17 * Math.sin(a / 16 * Math.PI * 2))); assert.ok(walk(solid, C.walker(ring[0][0], ring[0][1], 0, 0), ring.slice(1)));
 });
+
+test('du 770 au Tanya, puis retour : un seul appui ramène au jeu ; venu d’ailleurs, on remonte par le sommaire', () => {
+    const src = read('js/app/sefarim.js'), cut = src.slice(src.indexOf('function sefFromWheel'), src.indexOf('function sefRender')), run = (from, view, readIt) => new Function('toolReturns', 'sefState', 'toolBack', 'sefGo', cut + '; sefBack();')({ sefarim: from }, { view, read: readIt }, () => seen.push('sortie'), v => seen.push(v)), seen = [];
+    run('screen-yearwheel', 'read', { direct: true }); run('screen-yearwheel', 'book', null); run('screen-yearwheel', 'read', {}); run('screen-main', 'read', { direct: false }); run('screen-main', 'book', null);
+    assert.deepStrictEqual(seen, ['sortie', 'sortie', 'book', 'book', 'shelf']);
+});
