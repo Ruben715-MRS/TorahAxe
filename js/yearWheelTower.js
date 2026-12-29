@@ -15,34 +15,37 @@
 (function (root) {
     'use strict';
     const M = root.Gl3d.Mesh, C = root.YearWheelCore, S = root.YearWheelScene, W = root.YearWheelWonders, K = S.KIT, lin = root.AliyaGameScene.lin, T = C.TOWER;
-    const { put, plate, spot, around, stand, shofar, goblet, candle, tablets, sheaf, soft, COL, MAT } = K, { sin, cos, PI, abs, min, max } = Math, TAU = PI * 2, noise = C.noise, smooth = C.smooth;
+    const plate = (m, name, w) => K.plate(m, name, w, 'night');
+    const { put, spot, around, stand, shofar, goblet, candle, tablets, sheaf, soft, COL, MAT } = K, { sin, cos, PI, abs, min, max } = Math, TAU = PI * 2, noise = C.noise, smooth = C.smooth;
     const mix = (a, b, k) => a + (b - a) * k, end = T.start + T.span, front = C.axisOf(0), ramp = a => C.rampY(a - T.start), ramp2 = a => C.rampY2(a - T.start), ramp3 = a => C.rampY3(a - T.start);
     const at = (a, r, y) => [sin(a) * r, y, -cos(a) * r], VELVET = lin('#7a1420'), NIGHT = lin('#1d2c5e');
 
     // --- Les trois étages --------------------------------------------------------------------------------------------------------------------------------------
+    // La hauteur d'un rang de pierres, étage par étage : de grands blocs en bas, de plus petits en haut.
+    const ROWS = [5, 4.1, 3.4];
     function base() {
         const m = new M();
-        const wall = (r, a0, a1, low, high, mat, color, n, reps) => { m.style(color, mat); around(m, a0, a1, (a, t) => [r, mix(low(a), high(a), t)], n, reps ? 6 : 1, (q, t) => { const a = mix(a0, a1, q); return [a * r, reps ? mix(low(a), high(a), t) / 11.2 : t * 0.998 + 0.001]; }); };
+        // `row` : la hauteur d'un rang de pierres ; sans elle, un seul rang de longues pierres qui suit la pente (les garde-corps). Un nombre entier de blocs par tour : ceux des rampes tombent en face.
+        const wall = (r, a0, a1, low, high, n, row) => { const all = Math.round(TAU * r / (row ? 2 * row : 5)); m.style(COL.stone, MAT.ashlar); around(m, a0, a1, (a, t) => [r, mix(low(a), high(a), t)], n, row ? 6 : 1, (q, t) => { const a = mix(a0, a1, q); return [(a - end) / TAU * all, row ? mix(low(a), high(a), t) / row : t * 0.998 + 0.001]; }); };
         const ring = (r, y, thick, n) => { const p = []; for (let k = 0; k <= n; k++) p.push(at(k / n * TAU, r, y)); m.style(COL.brass, MAT.gold).tube(p, thick, 8); };
         // Un garde-corps ouvert là où la rampe arrive.
-        const guard = (r, y, flat) => { const a0 = end + 0.02, a1 = end + TAU - flat - 0.02, p = []; wall(r - 0.5, a0, a1, () => y, () => y + 2.2, MAT.wood, COL.wood, 110); for (let k = 0; k <= 120; k++) p.push(at(mix(a0, a1, k / 120), r - 0.4, y + 2.4)); m.style(COL.brass, MAT.gold).tube(p, 0.7, 8); };
+        const guard = (r, y, flat) => { const a0 = end + 0.02, a1 = end + TAU - flat - 0.02, p = []; wall(r - 0.5, a0, a1, () => y, () => y + 2.2, 110); for (let k = 0; k <= 120; k++) p.push(at(mix(a0, a1, k / 120), r - 0.4, y + 2.4)); m.style(COL.brass, MAT.gold).tube(p, 0.7, 8); };
         // Une rampe, son parement, ses garde-corps et ses bornes. `low` : le sol d'où elle part.
-        const slope = (r0, r1, y, low, post, mat, skin) => {
+        const slope = (r0, r1, y, low, post, row) => {
             m.style(COL.pale, MAT.paving); around(m, T.start, end, (a, t) => [mix(r0, r1, t), y(a)], 150, 3, (q, t) => [q * T.span * (r0 + r1) / 2, mix(r0, r1, t)]);
-            wall(r1, T.start, end, () => low - 1, y, mat, skin, 150, true);
-            wall(r1 + 0.7, T.start, end, a => y(a) - 1.6, a => y(a) + 2, mat, skin, 150); wall(r1 - 0.7, T.start, end, a => y(a) - 0.2, a => y(a) + 2, MAT.wood, COL.wood, 150);
+            wall(r1, T.start, end, () => low - 1, y, 150, row);
+            wall(r1 + 0.7, T.start, end, a => y(a) - 1.6, a => y(a) + 2, 150); wall(r1 - 0.7, T.start, end, a => y(a) - 0.2, a => y(a) + 2, 150);
             [[2.1, 0.55], [-1.7, 0.45]].forEach(q => { const pts = []; for (let k = 0; k <= 180; k++) { const a = mix(T.start, end, k / 180); pts.push(at(a, r1, y(a) + q[0])); } m.style(COL.brass, MAT.gold).tube(pts, q[0] > 0 ? 0.95 : 0.6, 8); });
             [T.start, end].forEach((a, k) => {
                 const s = sin(a), c = -cos(a), h = y(a), g = post;
-                m.style(COL.wood, MAT.wood).sheet((u, v) => { const r = mix(r0, r1, u); return [s * r, mix(low - 1, h, v), c * r]; }, 2, 2);
+                m.style(COL.stone, MAT.ashlar).sheet((u, v) => { const r = mix(r0, r1, u); return [s * r, mix(low - 1, h, v), c * r]; }, 2, 2, (u, v) => [mix(0, r1 - r0, u) / row / 2, mix(low - 1, h, v) / row]);
                 m.style(COL.pale, MAT.stone).lathe(s * r1, c * r1, [[2.2 * g, h - 1.5], [2.2 * g, h + 3.6 * g], [2.7 * g, h + 4 * g], [2.7 * g, h + 4.6 * g], [0, h + 4.7 * g]], 14).style(COL.gem, MAT.gem).ball(s * r1, h + 6 * g, c * r1, 1.6 * g, 12);
                 if (k) m.style(COL.brass, MAT.gold).tube([at(a, r0, h + 2.2), at(a, r1, h + 2.2)], 0.7, 8).style(COL.wood, MAT.wood).tube([at(a, r0, h + 0.9), at(a, r1, h + 0.9)], 0.9, 6);
             });
         };
-        slope(T.r0, T.r1, ramp, 0, 1, MAT.carved, COL.wood); slope(T.mid, T.r2, ramp2, T.top, 0.8, MAT.carved, COL.wood); slope(T.inner, T.r3, ramp3, T.high, 0.76, MAT.carved, COL.wood);
-        const FACE = lin('#9c6735');
-        // La même façade du pied au sommet : le bois sculpté, des ceintures de laiton, des pierres vertes.
-        wall(T.r0, 0, TAU, () => -1, () => T.top - 0.05, MAT.carved, FACE, 120, true); wall(T.mid, 0, TAU, () => T.top - 1, () => T.high - 0.05, MAT.carved, FACE, 110, true); wall(T.inner, 0, TAU, () => T.high - 1, () => T.peak - 0.05, MAT.carved, FACE, 96, true);
+        slope(T.r0, T.r1, ramp, 0, 1, ROWS[0]); slope(T.mid, T.r2, ramp2, T.top, 0.8, ROWS[1]); slope(T.inner, T.r3, ramp3, T.high, 0.76, ROWS[2]);
+        // La même façade du pied au sommet : la pierre dorée de Jérusalem, des ceintures de laiton, des pierres vertes.
+        wall(T.r0, end, end + TAU, () => -1, () => T.top - 0.05, 120, ROWS[0]); wall(T.mid, end, end + TAU, () => T.top - 1, () => T.high - 0.05, 110, ROWS[1]); wall(T.inner, end, end + TAU, () => T.high - 1, () => T.peak - 0.05, 96, ROWS[2]);
         [0.4, T.top - 22.4, T.top - 11.2, T.top - 1.4].forEach(y => ring(T.r0, y, 0.8, 140)); [T.top + 1, T.high - 30, T.high - 8, T.high - 1.4].forEach(y => ring(T.mid, y, 0.75, 120)); [T.high + 1, T.peak - 8, T.peak - 1.4].forEach(y => ring(T.inner, y, 0.75, 96));
         m.style(COL.gem, MAT.gem); for (let k = 0; k < 32; k++) { const p = at(k / 32 * TAU, T.r0, T.top - 6.4); m.ball(p[0], p[1], p[2], 1.5, 10); } for (let k = 0; k < 26; k++) { const p = at(k / 26 * TAU, T.mid, T.high - 4.7); m.ball(p[0], p[1], p[2], 1.3, 10); }
         // Le sol des deux terrasses, puis celui du sommet : la pierre, deux cercles de laiton, et un tapis bleu nuit semé d'étoiles sous la table.
@@ -166,6 +169,8 @@
         // Elle passe devant les ceintures de laiton du mur (`ring`, dans `base`), qui dépassent de 0,75.
         // La Méguila, déroulée le long du mur : elle se lit de droite à gauche, dans le sens où l'on monte. Un bâton de bois à chaque bout.
         const P = C.MEGUILA, R = T.inner + 1.3, b0 = C.third(C.POURIM.scroll), b1 = b0 + P.w / R, low = 2.6, page = (u, v, r) => { const a = mix(b1, b0, u); return at(a, r + 0.06 * sin(u * 30), ramp3(a) + low + v * P.h); };
+        // Derrière elle, un velours sombre bordé de laiton : le parchemin se détache de la pierre.
+        { const e = 1.1 / R, y0 = low - 1.9, y1 = low + P.h + 1.9, back = (u, y, r) => { const a = mix(b1 + e, b0 - e, u); return at(a, r, ramp3(a) + y); }; m.style(VELVET, MAT.cloth).sheet((u, v) => back(u, mix(y0, y1, v), T.inner + 1.02), 72, 3); m.style(COL.brass, MAT.gold); [y0, y1].forEach(y => m.tube(Array.from({ length: 41 }, (q, k) => back(k / 40, y, T.inner + 1.04)), 0.14, 6)); [0, 1].forEach(u => m.rod(back(u, y0, T.inner + 1.04), back(u, y1, T.inner + 1.04), 0.14, 6)); }
         m.style([1, 1, 1], MAT.photo).sheet((u, v) => page(u, v, R), 72, 2, (u, v) => [mix(P.uv[0] + 0.001, P.uv[2] - 0.001, u), mix(P.uv[3] - 0.002, P.uv[1] + 0.002, v)]);
         [[b0, -0.35], [b1, 0.35]].forEach(q => { const a = q[0] + q[1] / R, y = ramp3(q[0]) + low; m.style(COL.parchment, MAT.wood).rod(at(a, R + 0.1, y), at(a, R + 0.1, y + P.h), 0.5, 14); m.style(COL.wood, MAT.wood).rod(at(a, R + 0.1, y - 1.3), at(a, R + 0.1, y + P.h + 1.3), 0.2, 10); [y - 0.05, y + P.h + 0.05].forEach(h => { const c = at(a, R + 0.1, h); m.style(COL.silver, MAT.gold).rod([c[0], h - 0.12, c[2]], [c[0], h + 0.12, c[2]], 0.72, 16); }); [y - 1.4, y + P.h + 1.4].forEach(h => m.ball(...at(a, R + 0.1, h), 0.32, 10)); });
         // Du côté du vide : la crécelle, puis une table de Michloa'h manot.

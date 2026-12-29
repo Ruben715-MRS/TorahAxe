@@ -8,10 +8,10 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, V = G.V, C = root.YearWheelCore, S = root.AliyaGameScene, W = root.YearWheelWonders, B = S.shaders, lin = S.lin;
-    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, carved: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52 }, W.MAT);
+    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52 }, W.MAT);
     const { sin, cos, PI, max, min, abs, hypot } = Math, TAU = PI * 2, R = C.R, T = C.TOWER;
     const mix = (a, b, k) => a + (b - a) * k, smooth = C.smooth, noise = C.noise;
-    const COL = { wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
+    const COL = { stone: lin('#e6c288'), wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
     // Le sol de chaque mois, dans l'ordre de l'année : [herbe ou terre, seconde teinte].
     const SOIL = [['#d8bd86', '#b9b46a'], ['#c9b063', '#8fa24e'], ['#7fa052', '#a7b565'], ['#cdaa6a', '#b58a4c'], ['#a08468', '#7f6350'], ['#c58f52', '#a9753f'], ['#c9a04f', '#94903f'], ['#8c6a45', '#6f5a3c'], ['#5d6f8c', '#7b8aa0'], ['#dfe5ea', '#b4c0c9'], ['#9db86f', '#c9cf9a'], ['#a06a9a', '#c29a63']].map(q => q.map(lin));
 
@@ -69,12 +69,15 @@ ${W.glsl.top}void main(){
   base=mix(dust,base,smoothstep(6.,8.6,abs(vUv.x)+(r-.5)*2.6));
   float steep=smoothstep(.88,.6,N.y);float rock=noise(P*vec3(.5,1.4,.5));base=mix(base,vec3(.68,.5,.34)*(.55+.75*rock),steep);
   N=bump(N,P,f*.06*near+r*.14*near+steep*rock*.5*near);rough=.95;}
- else if(vMat==6||vMat==33){
+ else if(vMat==6){
   float w=noise(P*vec3(2.,7.,2.));base*=.65+.55*w;float h=w*.05;
-  // Le bois sculpté : une frise de rinceaux (vUv en coudées), creusée entre deux filets.
-  if(vMat==33){vec2 q=vUv;float k=q.x*.42,y=(fract(q.y)-.5)*2.;float s1=abs(y-.42*sin(k)),leaf=length(vec2(fract(k/3.14159+.5)-.5,(y+.35*sign(cos(k*1.)))*.5));float d=min(s1*.9,abs(leaf-.22)*1.7);float carve=smoothstep(.16,.05,d)*step(abs(y),.8);float edge=smoothstep(.06,.02,abs(abs(y)-.9));
-   base=mix(base*.62,base*1.5+vec3(.05,.03,.0),max(carve,edge));h+=max(carve,edge)*.16;rough=.5;}
   N=bump(N,P,h*near);}
+ else if(vMat==33){
+  // La pierre de Jérusalem, dorée : de grands blocs taillés, un bord lisse autour d'un cœur plus rugueux. vUv : un bloc par unité, un rang par unité ; un bloc est deux fois plus long que haut.
+  vec2 q=vUv;q.x+=hash(vec3(floor(q.y),3.,7.))*3.;vec2 i=floor(q),f=fract(q),e=min(f,1.-f)*vec2(2.,1.);float d=min(e.x,e.y),far=smoothstep(.5,.1,fwidth(vUv.y)),t=hash(vec3(i,1.)),c=hash(vec3(i,5.)),g=fbm(P*.55),r=noise(P*3.1)*.6+noise(P*7.3)*.4;
+  float joint=smoothstep(.012,.045,d),heart=smoothstep(.1,.15,d);
+  base*=mix(vec3(1.),mix(vec3(1.06,.98,.86),vec3(.95,1.,1.08),c)*(.84+.3*t),far)*(.74+.46*g)*(.9+.2*r*near);base*=mix(1.,mix(.5,1.,joint)*mix(1.1,1.,heart),far);
+  N=bump(N,P,(joint*.14+heart*(.09+.05*r))*smoothstep(190.,20.,dist));rough=.88;ao=1.9;}   // la pierre claire garde de la lumière à l'ombre
  else if(vMat==7){float w=noise(P*vec3(4.,1.2,4.)),q=noise(P*26.);base*=.78+.26*w+.12*q*near;thin=.15;N=bump(N,P,w*.05*near);}
  else if(vMat==8){thin=.12;rough=.6;base*=.94+.1*noise(P*7.);}
  else if(vMat==9){float w=noise(P*vec3(9.,2.,9.));base*=.6+.6*w;thin=.35;N=bump(N,P,w*.05*near);}
@@ -89,7 +92,8 @@ ${W.glsl.top}void main(){
  else if(vMat==31){
   // Une plaque de laiton gravée : l'atlas des noms (js/app/year-wheel.js) donne le creux des lettres.
   float g=texture(uAtlas,vUv).r;metal=1.-g*.85;rough=.32+.16*noise(P*1.3);base=mix(vec3(.86,.6,.25)*(.8+.3*noise(P*.9)),vec3(.045,.022,.01),g);N=bump(N,P,-g*.16*smoothstep(260.,30.,dist));
-  if(vCol.r<.9){metal*=.3;rough=.62;base=mix(vec3(.5,.31,.1)*(.85+.25*noise(P*.4)),vec3(.012,.008,.006),g);extra=vec3(.34,.21,.075)*(1.-g);}}   // la grande plaque du mois : un laiton mat, que le soleil n'éblouit pas et que l'ombre n'éteint pas
+  // Bleu nuit, les lettres et le filet dorés : elle se détache de la pierre, au soleil comme à l'ombre.
+  if(vCol.r<.1){metal=g*.35;rough=.55;base=mix(vec3(.012,.026,.11)*(.85+.3*noise(P*.7)),vec3(.95,.66,.24),g);extra=mix(vec3(.004,.01,.045),vec3(.5,.33,.1),g);N=normalize(vNor);}}
  else if(vMat==32){
   // La matsa : piquée de petits trous, avec des cloques brunies.
   float b=noise(P*1.7+3.)*.6+noise(P*4.1)*.4,h=noise(P*.6);base=mix(vec3(.86,.68,.4),vec3(.93,.82,.6),h);base=mix(base,vec3(.32,.14,.045),smoothstep(.62,.8,b));vec2 q=fract(vec2(vUv.x*26.,length(vUv)*0.+vUv.y))-.5;
@@ -165,11 +169,11 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // Tout en bas, les deux pages du livre des Seli'hot (js/yearWheelMonths.js). `book` : où elles commencent.
     ATLAS.book = (ATLAS.rows * ATLAS.h + ATLAS.page) / ATLAS.high;
     const spot = (name, a, b) => { const k = NAMES.indexOf(name); return [(k % ATLAS.cols + 0.004 + a * 0.992) / ATLAS.cols, (Math.floor(k / ATLAS.cols) + 0.99 - b * 0.98) / ATLAS.rows * ATLAS.names]; };
-    // Une plaque de largeur w, face vers +z ; ses clous et son cadre.
-    function plate(m, name, w, matt) {
+    // Une plaque de largeur w, face vers +z ; ses clous et son cadre. `look` : rien, le laiton ; 'night', le bleu nuit aux lettres dorées (la tour et les noms des mois, sur la pierre).
+    function plate(m, name, w, look) {
         const h = w * ATLAS.h / ATLAS.w;
         m.style(COL.brass, MAT.gold).box(-w / 2 - h * 0.06, -h * 0.56, -h * 0.1, w / 2 + h * 0.06, h * 0.56, -0.02, h * 0.05);
-        m.style(matt ? [0.5, 0.5, 0.5] : [1, 1, 1], MAT.sign).sheet((a, b) => [mix(-w / 2, w / 2, a), mix(-h / 2, h / 2, b), 0.03], 1, 1, (a, b) => spot(name, a, b));
+        m.style(look === 'night' ? [0, 0, 0] : [1, 1, 1], MAT.sign).sheet((a, b) => [mix(-w / 2, w / 2, a), mix(-h / 2, h / 2, b), 0.03], 1, 1, (a, b) => spot(name, a, b));
         m.style(COL.brass, MAT.gold); [-1, 1].forEach(s => m.ball(s * w * 0.47, 0, 0.05, h * 0.055, 8));
         return m;
     }
@@ -194,19 +198,19 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         m.style(COL.brass, MAT.gold).sheet((a, b) => { const x = (1 - b) * last, k = min(last - 1, Math.floor(x)), q = [0, 1].map(c => mix(side[k][c], side[k + 1][c], x - k)), r = mix(R.plaza, R.rim, a); return [-sin(s) * r + cos(s) * q[0], q[1], -cos(s) * r - sin(s) * q[0]]; }, 24, last);
         return m;
     }
-    // Le bord de la roue : une moulure de bois sculpté, un filet de laiton, et le nom du mois, debout sur le dessus, tourné vers le centre.
+    // Le bord de la roue : la pierre dorée de la tour, un filet de laiton, et le nom du mois, debout sur le dessus, tourné vers le centre.
     const SIGN = { w: 62, y: 18.6, r: 444, tilt: 0.3 };   // la plaque du mois : sa largeur, la hauteur et la distance de son milieu, son penchant
     function rimPart(i) {
         const m = new M(), half = C.SECTOR / 2, cut = 10.5 / R.rim, a0 = -half + (i === 0 ? cut : 0), a1 = half - (i === 11 ? cut : 0), L = a => a * 440;
-        const band = (pts, mat, color, reps) => pts.slice(1).forEach((p, k) => { const o = pts[k], len = hypot(p[0] - o[0], p[1] - o[1]); m.style(color, mat); around(m, a0, a1, (a, t) => [mix(o[0], p[0], t), mix(o[1], p[1], t)], 26, 1, (q, t) => [L(mix(a0, a1, q)), reps ? 0.001 + t * 0.998 : t * len]); });
-        band([[R.rim - 1, -1], [R.rim - 1, 5.4]], MAT.carved, COL.wood, true);
+        const band = (pts, mat, color, reps) => pts.slice(1).forEach((p, k) => { const o = pts[k], len = hypot(p[0] - o[0], p[1] - o[1]); m.style(color, mat); around(m, a0, a1, (a, t) => [mix(o[0], p[0], t), mix(o[1], p[1], t)], 26, 1, (q, t) => { const a = mix(a0, a1, q); return reps ? [a / C.SECTOR * Math.round(C.SECTOR * 440 * reps / len / 2), 0.001 + t * reps * 0.999] : [L(a), t * len]; }); });
+        band([[R.rim - 1, -1], [R.rim - 1, 5.4]], MAT.ashlar, COL.stone, 2);
         band([[R.rim - 1, 5.4], [R.rim, 6.4], [R.rim + 2.4, 6.6]], MAT.gold, COL.brass);
-        band([[R.rim + 2.4, 6.6], [R.out - 3, 6.6]], MAT.wood, COL.wood);
+        band([[R.rim + 2.4, 6.6], [R.out - 3, 6.6]], MAT.ashlar, COL.stone, 1);
         band([[R.out - 3, 6.6], [R.out - 1, 6.2], [R.out, 4.6]], MAT.gold, COL.brass);
-        band([[R.out, 4.6], [R.out, -9]], MAT.carved, COL.wood, true); band([[R.out, -9], [R.out - 4, -11], [R.out - 10, -24]], MAT.wood, COL.dark);
+        band([[R.out, 4.6], [R.out, -9]], MAT.ashlar, COL.stone, 3); band([[R.out, -9], [R.out - 4, -11], [R.out - 10, -24]], MAT.wood, COL.dark);
         // Une grande plaque presque droite, à peine penchée en arrière, au-dessus du bord, sur trois pieds de laiton : rien ne la coupe, ni de près ni de loin.
-        put(m, s => plate(s, C.MONTHS[i].he, SIGN.w, true), [0, SIGN.y, -SIGN.r], { tilt: -SIGN.tilt });
-        const deep = SIGN.w * ATLAS.h / ATLAS.w * 0.1 + 0.05; put(m, s => plate(s, C.MONTHS[i].he, SIGN.w, true), [0, SIGN.y - deep * sin(SIGN.tilt), -SIGN.r - deep * cos(SIGN.tilt)], { yaw: PI, tilt: SIGN.tilt });   // et au dos, pour qui regarde la roue du dehors
+        put(m, s => plate(s, C.MONTHS[i].he, SIGN.w, 'night'), [0, SIGN.y, -SIGN.r], { tilt: -SIGN.tilt });
+        const deep = SIGN.w * ATLAS.h / ATLAS.w * 0.1 + 0.05; put(m, s => plate(s, C.MONTHS[i].he, SIGN.w, 'night'), [0, SIGN.y - deep * sin(SIGN.tilt), -SIGN.r - deep * cos(SIGN.tilt)], { yaw: PI, tilt: SIGN.tilt });   // et au dos, pour qui regarde la roue du dehors
         m.style(COL.brass, MAT.gold); [-24, 0, 24].forEach(x => m.lathe(x, -SIGN.r + 2.1, [[2.4, 6.5], [2.4, 7.1], [0.95, 7.6], [0.9, 8.5]], 14));
         m.style(COL.gem, MAT.gem); [-1, 1].forEach(s => { const a = s * 0.165; m.ball(sin(a) * 443, 7, -cos(a) * 443, 2.3, 14, 0.7); });
         return m;
@@ -221,7 +225,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         });
         m.style(COL.wood, MAT.wood).box(-1.7, 20.6, z - 16, 1.7, 24.4, z + 16, 0.3);
         // Dans le sens de l'année, on marche vers +x : la face tournée vers -x annonce le mois i, l'autre le mois d'avant.
-        put(m, s => plate(s, C.MONTHS[i].he, 21), [-1.8, 17.2, z], { yaw: PI / 2 }); put(m, s => plate(s, C.MONTHS[(i + 11) % 12].he, 21), [1.8, 17.2, z], { yaw: -PI / 2 });
+        put(m, s => plate(s, C.MONTHS[i].he, 21, 'night'), [-1.8, 17.2, z], { yaw: PI / 2 }); put(m, s => plate(s, C.MONTHS[(i + 11) % 12].he, 21, 'night'), [1.8, 17.2, z], { yaw: -PI / 2 });
         return m;
     }
     function plaza() {
@@ -240,7 +244,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         const rail = []; for (let k = 0; k <= 44; k++) { const a = mix(-2.45, 2.45, k / 44); rail.push([sin(a) * r, 3.5, -U - cos(a) * r]); } m.tube(rail, 0.42, 7);
         [-1, 1].forEach(s => { m.style(COL.pale, MAT.stone).box(s * 11.6 - 1.7, -1, -R.rim - 1.7, s * 11.6 + 1.7, 17, -R.rim + 1.7, 0.2).style(COL.brass, MAT.gold).ball(s * 11.6, 18.4, -R.rim, 1.5, 12); m.style(COL.wood, MAT.wood).box(s * 10.5 - 0.6, 0, -R.out, s * 10.5 + 0.6, 6.6, -R.rim, 0.1); });
         m.style(COL.pale, MAT.paving).box(-10, -1.5, -R.out, 10, 0.03, -R.rim + 1);
-        m.style(COL.wood, MAT.wood).box(-13, 14.4, -R.rim - 1.2, 13, 17.4, -R.rim + 1.2, 0.2); put(m, s => plate(s, 'אדר ב׳', 17), [0, 12.4, -R.rim + 1.5], {});
+        m.style(COL.wood, MAT.wood).box(-13, 14.4, -R.rim - 1.2, 13, 17.4, -R.rim + 1.2, 0.2); put(m, s => plate(s, 'אדר ב׳', 17, 'night'), [0, 12.4, -R.rim + 1.5], {});
         if (!leap) { m.style(COL.dark, MAT.wood).box(-10, 0, -R.rim - 0.5, 10, 11, -R.rim + 0.3, 0.1).style(COL.brass, MAT.gold); [-6, 0, 6].forEach(x => m.box(x - 0.5, 0.4, -R.rim + 0.2, x + 0.5, 10.6, -R.rim + 0.7, 0.1)); }
         put(m, s => scroll(s, 1), [0, 8.2, -U - 12], { tilt: -0.6 }); m.style(COL.wood, MAT.wood).lathe(0, -U - 12, [[5.4, 0], [5, 1], [1.4, 1.6], [1.2, 4], [3.6, 4.6], [0, 4.7]], 18); if (leap) root.YearWheelQuests.CANNONS2.forEach(p => put(m, cannon, [p[0], 0, p[1]]));
         return m;
