@@ -8308,7 +8308,8 @@
     "credits": "Texte hébreu : {source}. Crédit et licence de chaque version : voir sefaria.org.",
     "license_pd": "domaine public",
     "license_cc0": "CC0, domaine public",
-    "license_unknown": "licence non précisée par Sefaria"
+    "license_unknown": "licence non précisée par Sefaria",
+    "paras": "§ {a} à {b}"
   },
   "shortcuts": {
     "title": "Mes raccourcis",
@@ -8537,7 +8538,16 @@
     "level_daf": "Daf",
     "level_amud": "Amoud",
     "level_part": "Partie",
-    "level_para": "Paragraphe"
+    "level_para": "Paragraphe",
+    "level_current": "Traité en cours",
+    "not_so": "Ce n'est pas le cas ?",
+    "ticked_one": "{n} traité coché",
+    "ticked_many": "{n} traités cochés",
+    "ticked_note": "{ticked} comme étudiés.",
+    "ticked_edit": "Modifier",
+    "ticks_intro": "Cochez les traités déjà étudiés. Le plan reprend le traité en cours, puis les autres dans l'ordre.",
+    "ticks_all": "Tout est coché : il ne resterait rien à étudier.",
+    "ticks_cancel": "Tout ce qui précède est étudié"
   },
   "siyoum": {
     "title": "Siyoum",

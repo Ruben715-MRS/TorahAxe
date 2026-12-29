@@ -302,3 +302,10 @@ test('commencer plus loin : ce qui précède est compté, le rythme ne porte que
     assert.deepStrictEqual(P.today(even, start).from, 60);
     assert.strictEqual(P.perDay(even).avg, 10);
 });
+
+test('traités cochés : gardés avec le plan', () => {
+    const plan = base({ src: { kind: 'michna', id: '@chass', done: ['avot'], part: [1, 2] }, total: 4192, skip: 108 });
+    assert.deepStrictEqual(plan.src.done, ['avot']);
+    assert.deepStrictEqual(plan.src.part, [1, 2, 0]);
+    assert.strictEqual(plan.read, 108);
+});

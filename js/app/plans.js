@@ -7,12 +7,11 @@
 // s'affichent en tête de la Bibliothèque et dans « Mon étude du jour » (onglet Aujourd'hui). Tout passe par textContent, jamais par du HTML.
 
 const PLANS_KEY = 'torahaxe_plans_v1';
-const PLAN_MONTHS = ['janvier', tx('février'), 'mars', 'avril', 'mai', 'juin', 'juillet', tx('août'), 'septembre', 'octobre', 'novembre', tx('décembre')];
 const PLAN_DURATIONS = [1, 3, 6, 12, 24, 60];   // en mois
 const PLAN_QUANTITIES = [1, 2, 3];   // par jour d'étude ; « Autre » pour un autre nombre
 const PLAN_EXPORT_DAYS = 1830;       // environ six ans d'étude : au-delà, l'agenda et le PDF s'arrêtent
-const PLAN_DAY_LETTERS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
-const PLAN_DAY_NAMES = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+// Les jours de la semaine dans la langue de l'application (0 = dimanche, le 4 janvier 2026) : { weekday: 'narrow' } pour l'initiale, 'long' pour le nom.
+function plansWeekday(i, form) { return new Date(2026, 0, 4 + i).toLocaleDateString(uiLocale(), { weekday: form }); }
 
 function plansAll() {
     try {
@@ -88,8 +87,22 @@ function plansMishnaSource(src, index) {
     const many = list.length > 1;
     const name = src.id === '@chass' ? t('plans.chass_title') : seder ? t('plans.seder_title', { name: seder.fr }) : list[0].fr;
     const he = src.id === '@chass' ? 'ששה סדרי משנה' : seder ? 'סדר ' + PLAN_SEDER_HE[seder.id] : list[0].he || '';
+    // Des traités cochés (`src.done`) : eux d'abord, avec le début du traité en cours (`src.part` : [traité, chapitre, michna]) ; puis la suite du traité
+    // en cours, puis les autres dans l'ordre. `skip` : ce qui est déjà étudié.
+    let skip;
+    if (src.done) {
+        const part = src.part || [0, 0, 0];
+        const current = list[Math.min(part[0], list.length - 1)];
+        const ticked = u => src.done.indexOf(u.tr.id) >= 0;
+        const before = u => u.tr === current && (u.c < part[1] || (!chapters && u.c === part[1] && u.m < part[2]));
+        const front = units.filter(u => ticked(u) || before(u));
+        const rest = units.filter(u => !ticked(u) && !before(u));
+        skip = front.length;
+        units.splice(0, units.length, ...front, ...rest.filter(u => u.tr === current), ...rest.filter(u => u.tr !== current));
+    }
+    const groups = many ? index.sedarim.map(x => ({ label: x.fr, items: x.tractates.filter(tr => list.indexOf(tr) >= 0) })).filter(g => g.items.length) : null;
     const at = rank => units[Math.min(Math.max(0, rank), units.length - 1)];
-    return { title: many ? name : t('plans.michna_title', { name: name }), name: name, he: he, total: units.length, unit: chapters ? 'chapter' : 'mishna',
+    return { skip: skip, groups: groups, ids: list.map(tr => tr.id), title: many ? name : t('plans.michna_title', { name: name }), name: name, he: he, total: units.length, unit: chapters ? 'chapter' : 'mishna',
         where: rank => {
             const x = at(rank);
             const where = chapters ? t('plans.where_chapter', { n: x.c + 1 }) : t('plans.where_mishna', { c: x.c + 1, m: x.m + 1 });
@@ -174,7 +187,7 @@ function plansSeferSource(src, book) {
 // total, unit (clé de traduction), where(rang), open(from, to, plan) }.
 const plansSources = {};
 function plansSource(src) {
-    const key = src.kind + ':' + src.id + ':' + (src.by || '');
+    const key = JSON.stringify([src.kind, src.id, src.by || '', src.done || null, src.part || null]);
     if (plansSources[key]) return plansSources[key];
     let p;
     if (src.kind === 'sefer') {
@@ -221,9 +234,12 @@ function plansUnits(unit, n) {
     return t('plans.unit_' + unit + (n > 1 ? '_many' : '_one'), { n: n });
 }
 
-function plansDate(fixed) {
-    const g = CalendarYearCore.fixedToGregorian(fixed);
-    return PLAN_DAY_NAMES[PlanCore.weekday(fixed)] + ' ' + g.day + (g.day === 1 ? 'er' : '') + ' ' + PLAN_MONTHS[g.month - 1] + ' ' + g.year;
+// La date civile dans la langue de l'application : « lundi 12 novembre 2040 », « Monday, November 12, 2040 » ; `weekday` faux : sans le jour.
+function plansDate(fixed, weekday) {
+    const options = { day: 'numeric', month: 'long', year: 'numeric' };
+    if (weekday !== false) options.weekday = 'long';
+    const text = plansFormat(fixed, options);
+    return UI_LANG === LanguageCore.BASE && CalendarYearCore.fixedToGregorian(fixed).day === 1 ? text.replace(/\b1 /, '1er ') : text;
 }
 function plansHebrewDate(fixed) {
     const h = HebrewCalendarCore.hebrewFromFixed(fixed);
@@ -587,12 +603,15 @@ function plansChoose(src) {
     s.qty = 1;
     s.custom = false;
     s.at = null;        // le point de départ (null : au début)
+    s.done = null;      // les traités cochés comme étudiés (null : tout ce qui précède le point de départ)
     s.choosing = false;
+    s.ticking = false;
 }
 
 function plansSetupBack() {
     const s = sefState.setup || {};
-    // Du choix du point de départ, on revient au programme.
+    // Des traités à cocher, on revient au point de départ ; de là, au programme.
+    if (s.ticking) { s.ticking = false; sefRender(); sefTop(); return; }
     if (s.choosing) { s.choosing = false; sefRender(); sefTop(); return; }
     // Du programme, on revient à la liste des livres.
     if (s.src && s.picked) { s.src = null; sefRender(); sefTop(); return; }
@@ -695,7 +714,10 @@ function plansSeg(label, choices, current, onPick) {
 
 // La source à lire et le rythme en unités du plan (une daf = deux amoudim).
 function plansSetupSrc(s) {
-    return (s.src.kind === 'michna' || s.src.kind === 'sefer') && s.unit === 'chapter' ? { kind: s.src.kind, id: s.src.id, by: 'chapter' } : s.src;
+    const src = { kind: s.src.kind, id: s.src.id };
+    if ((src.kind === 'michna' || src.kind === 'sefer') && s.unit === 'chapter') src.by = 'chapter';
+    if (s.done) { src.done = s.done.slice(); src.part = [0, 1, 2].map(i => (s.at && s.at[i]) || 0); }
+    return src;
 }
 
 function plansDraft(s, total, start) {
@@ -756,14 +778,58 @@ function plansDrawStart(body, s, src) {
     const walk = plansTreeWalk(tree, s.at || []);
     const list = uiList();
     walk.levels.forEach((level, i) => {
-        list.appendChild(uiSelectRow({ id: 'plan-start-' + i, title: t('plans.level_' + level.name), value: String(level.index),
+        list.appendChild(uiSelectRow({ id: 'plan-start-' + i, title: t(s.done && level.name === 'tractate' ? 'plans.level_current' : 'plans.level_' + level.name), value: String(level.index),
             options: level.nodes.map((n, k) => [String(k), n.label]),
             onChange: v => { s.at = walk.levels.slice(0, i).map(l => l.index).concat(Number(v)); plansDrawSetup(); } }));
     });
     body.appendChild(sefEl('p', 'plan-setup-book', src.title));
     body.appendChild(list);
-    body.appendChild(uiListFoot(t('plans.start_note')));
+    const note = uiListFoot(s.done ? t('plans.ticked_note', { ticked: plansTicked(s.done.length) }) : t('plans.start_note'));
+    // Étudié dans le désordre : on coche les traités (pour un ordre ou toute la Michna).
+    if (src.groups) {
+        note.appendChild(document.createTextNode(' '));
+        note.appendChild(sefButton('plan-link plan-inline', t(s.done ? 'plans.ticked_edit' : 'plans.not_so'), () => { s.ticking = true; plansDrawSetup(); sefTop(); }));
+    }
+    body.appendChild(note);
     body.appendChild(sefButton('btn plan-go', t('plans.start_ok'), () => { s.choosing = false; plansDrawSetup(); sefTop(); }));
+}
+
+// « 3 traités cochés ».
+function plansTicked(n) { return t(n === 1 ? 'plans.ticked_one' : 'plans.ticked_many', { n: n }); }
+
+// Les traités à cocher ; au premier passage, ceux qui précèdent le traité en cours le sont déjà.
+function plansDrawTicks(body, s, src) {
+    const ticked = new Set(s.done || src.ids.slice(0, (s.at && s.at[0]) || 0));
+    body.appendChild(sefEl('p', 'plan-setup-book', src.title));
+    body.appendChild(sefEl('p', 'tool-small', t('plans.ticks_intro')));
+    src.groups.forEach(group => {
+        body.appendChild(uiListHead(group.label));
+        const list = uiList();
+        group.items.forEach(tr => {
+            const row = sefEl('label', 'ui-row');
+            const box = sefEl('input', 'plan-tick');
+            box.type = 'checkbox';
+            box.checked = ticked.has(tr.id);
+            box.onchange = () => { if (box.checked) ticked.add(tr.id); else ticked.delete(tr.id); error.textContent = ''; };
+            row.appendChild(box);
+            row.appendChild(sefEl('span', 'ui-row-title plan-pick-title', tr.fr));
+            row.appendChild(sefHebrew('span', 'plan-pick-value', tr.he));
+            list.appendChild(row);
+        });
+        body.appendChild(list);
+    });
+    const error = sefEl('p', 'tool-small');
+    error.setAttribute('role', 'alert');
+    body.appendChild(error);
+    body.appendChild(sefButton('btn plan-go', t('plans.start_ok'), () => {
+        if (ticked.size >= src.ids.length) { error.textContent = t('plans.ticks_all'); return; }
+        s.done = src.ids.filter(id => ticked.has(id));
+        s.ticking = false;
+        s.choosing = false;
+        plansDrawSetup();
+        sefTop();
+    }));
+    body.appendChild(sefButton('plan-link muted', t('plans.ticks_cancel'), () => { s.done = null; s.ticking = false; plansDrawSetup(); sefTop(); }));
 }
 
 function plansDrawSetup() {
@@ -778,14 +844,15 @@ function plansDrawSetup() {
     body.appendChild(sefEl('p', 'tool-small', t('sefarim.loading')));
     const wanted = plansSetupSrc(s);
     plansSource(wanted).then(src => {
-        if (sefState.view !== 'plan' || sefState.setup !== s || !s.src || (plansSetupSrc(s).by || '') !== (wanted.by || '')) return;
+        if (sefState.view !== 'plan' || sefState.setup !== s || !s.src || JSON.stringify(plansSetupSrc(s)) !== JSON.stringify(wanted)) return;
         const screen = document.getElementById('screen-tool-sefarim');
         const top = screen ? screen.scrollTop : 0;
         toolClear(body);
         if (!src) { body.appendChild(sefEl('p', 'tool-small', t('sefarim.unavailable'))); return; }
+        if (s.ticking && src.groups) { plansDrawTicks(body, s, src); return; }
         if (s.choosing && src.tree) { plansDrawStart(body, s, src); return; }
         const start = plansFixedToday();
-        s.skip = plansStartRank(s, src);
+        s.skip = src.skip !== undefined ? Math.min(src.skip, src.total - 1) : plansStartRank(s, src);
         const draft = plansDraft(s, src.total, start);
         const label = key => body.appendChild(sefEl('p', 'plan-setup-label', t(key)));
 
@@ -795,7 +862,7 @@ function plansDrawSetup() {
         // Où commencer, pour qui a déjà avancé de son côté.
         if (src.tree) {
             const from = uiList();
-            from.appendChild(plansPickRow(t('plans.start_at'), s.skip ? src.where(s.skip) : t('plans.start_begin'), () => { s.choosing = true; plansDrawSetup(); sefTop(); }));
+            from.appendChild(plansPickRow(t('plans.start_at'), s.done ? plansTicked(s.done.length) : s.skip ? src.where(s.skip) : t('plans.start_begin'), () => { s.choosing = true; plansDrawSetup(); sefTop(); }));
             body.appendChild(from);
         }
 
@@ -852,7 +919,8 @@ function plansDrawSetup() {
         const days = sefEl('div', 'plan-days');
         days.setAttribute('role', 'group');
         days.setAttribute('aria-label', t('plans.which_days'));
-        PLAN_DAY_LETTERS.forEach((letter, i) => {
+        s.days.forEach((unused, i) => {
+            const letter = plansWeekday(i, 'narrow');
             const b = sefButton('plan-day' + (s.days[i] ? ' active' : ''), letter, () => {
                 const next = s.days.slice();
                 next[i] = !next[i];
@@ -860,7 +928,7 @@ function plansDrawSetup() {
                 plansDrawSetup();
             });
             b.setAttribute('aria-pressed', s.days[i] ? 'true' : 'false');
-            b.setAttribute('aria-label', PLAN_DAY_NAMES[i]);
+            b.setAttribute('aria-label', plansWeekday(i, 'long'));
             days.appendChild(b);
         });
         body.appendChild(days);

@@ -21646,3 +21646,5 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .plan-result > p { margin: 0; }
 .plan-result > p + p { margin-top: 4px; }
 .plan-siyoum-line { font-weight: 700; }
+.plan-inline { display: inline; margin: 0; padding: 4px 0; font-size: inherit; text-decoration: underline; }
+.plan-tick { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--primary-blue); }

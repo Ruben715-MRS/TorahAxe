@@ -7,8 +7,7 @@
 
 // « 7 janvier 2027 · 28 Tévet ».
 function cyclesDate(fixed) {
-    const g = CalendarYearCore.fixedToGregorian(fixed);
-    return g.day + (g.day === 1 ? 'er' : '') + ' ' + PLAN_MONTHS[g.month - 1] + ' ' + g.year + ' · ' + siyoumHebrewDate(fixed, false);
+    return plansDate(fixed, false) + ' · ' + siyoumHebrewDate(fixed, false);
 }
 
 // La ligne sous le nom : ce qui se termine, et quand.

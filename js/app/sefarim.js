@@ -649,7 +649,7 @@ function sefRange(book, from, to) {
     if (a.part === z.part && a.chapter === z.chapter) {
         const part = book.parts[a.part];
         const label = sefChapterLabel(part, a.chapter);
-        const paras = a.para === z.para ? '§ ' + (a.para + 1) : '§ ' + (a.para + 1) + ' à ' + (z.para + 1);
+        const paras = a.para === z.para ? '§ ' + (a.para + 1) : t('sefarim.paras', { a: a.para + 1, b: z.para + 1 });
         return (book.parts.length > 1 ? part.fr + ' · ' : '') + (label ? label + ', ' : '') + paras;
     }
     if (a.part === z.part) {

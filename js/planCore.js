@@ -39,6 +39,11 @@
             log: []
         };
         if (p.src && raw.src.by === 'chapter') p.src.by = 'chapter';
+        // Des traités étudiés dans le désordre : ceux qui sont cochés, et où l'on en est dans le traité en cours.
+        if (p.src && Array.isArray(raw.src.done)) {
+            p.src.done = raw.src.done.map(String);
+            p.src.part = [0, 1, 2].map(function (i) { return Math.max(0, Math.floor(Number(raw.src.part && raw.src.part[i]) || 0)); });
+        }
         var pace = Math.floor(Number(raw.pace) || 0);
         if (pace > 0) p.pace = pace;
         var skip = Math.min(p.total - 1, Math.floor(Number(raw.skip) || 0));

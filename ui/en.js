@@ -5204,7 +5204,16 @@ window.TORAHAXE_UI = {
    "level_daf": "Daf",
    "level_amud": "Amud",
    "level_part": "Part",
-   "level_para": "Paragraph"
+   "level_para": "Paragraph",
+   "level_current": "Current tractate",
+   "not_so": "Not the case?",
+   "ticked_one": "{n} tractate ticked",
+   "ticked_many": "{n} tractates ticked",
+   "ticked_note": "{ticked} as studied.",
+   "ticked_edit": "Change",
+   "ticks_intro": "Tick the tractates you have already studied. The plan resumes your current tractate, then the others in order.",
+   "ticks_all": "Everything is ticked: there would be nothing left to study.",
+   "ticks_cancel": "Everything before is studied"
   },
   "pourim": {
    "aria": "{n} mitzvot ticked out of {total}",
@@ -5562,7 +5571,8 @@ window.TORAHAXE_UI = {
    "notes_open": "Be'er Mayim Chaim open",
    "notes_name": "Be'er Mayim Chaim",
    "loading": "Loading…",
-   "unavailable": "This book could not be loaded. Check your connection and try again."
+   "unavailable": "This book could not be loaded. Check your connection and try again.",
+   "paras": "§ {a} to {b}"
   },
   "shortcuts": {
    "add": "Add",
