@@ -58,11 +58,14 @@ test('la rampe de l’Omer : 49 gerbes à la suite, puis la terrasse, sans jamai
 const onTower = (a, r) => { const q = C.TOWER.start + a; return [Math.sin(q) * r, -Math.cos(q) * r]; }, onPeak = (x, z) => C.toWorld(0, z, x);
 test('du pied de la tour jusque sur la table de Chabbat, en marchant, sans un saut', () => {
     const T = C.TOWER, B = C.TABLE, e = C.entry('tower'), w = C.walker(e.x, e.z, 0), days = new Set(), go = p => assert.ok(walk(solid, w, [p]), 'bloqué à ' + [w.x, w.y, w.z].map(v => v.toFixed(1)).join() + ' vers ' + p.map(v => v.toFixed(1)).join());
-    go(onTower(-0.3, 100)); go(onTower(-0.12, 77)); for (let k = 0; k <= 60; k++) go(onTower((T.span - 0.11) * k / 60, 75));
-    assert.ok(Math.abs(w.y - T.top) < 0.3); go(onTower(T.span - 0.11, 60)); go(onTower(T.span + 0.3, 59)); go(onTower(-0.1, 50));
-    for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat2 / 2) * k / 80, 46.5)); days.add(C.tishriAt(w)); }
+    go(onTower(-0.3, T.r1 + 14)); go(onTower(-0.12, 109)); for (let k = 0; k <= 60; k++) go(onTower((T.span - T.flat / 2) * k / 60, 107));
+    assert.ok(Math.abs(w.y - T.top) < 0.3); go(onTower(T.span - T.flat / 2, 91)); go(onTower(T.span + 0.3, 90)); go(onTower(-0.08, 80));
+    for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat2 / 2) * k / 80, 77)); days.add(C.tishriAt(w)); assert.ok(!C.onThird(w)); }
+    // La haute terrasse, puis la troisième rampe.
+    assert.ok(Math.abs(w.y - T.high) < 0.3, 'haute terrasse : ' + w.y); go(onTower(T.span - T.flat2 / 2, 62)); go(onTower(T.span + 0.3, 62)); go(onTower(-0.1, 50));
+    for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat3 / 2) * k / 80, 47)); assert.ok(C.onThird(w) && !C.omerAt(w) && !C.tishriAt(w)); }
     for (let n = 1; n <= 22; n++) assert.ok(days.has(n), n + ' Tichri');
-    assert.ok(Math.abs(w.y - T.peak) < 0.3, 'au sommet : ' + w.y); go(onTower(T.span - T.flat2 / 2, 33)); assert.strictEqual(C.summitAt(w), 'peak');
+    assert.ok(Math.abs(w.y - T.peak) < 0.3, 'au sommet : ' + w.y); go(onTower(T.span - T.flat3 / 2, 33)); assert.strictEqual(C.summitAt(w), 'peak');
     go(onPeak(0, B.z + B.steps * B.step + 3)); go(onPeak(0, B.z + 1)); go(onPeak(0, 5)); assert.strictEqual(C.summitAt(w), 'table'); assert.ok(Math.abs(w.y - T.peak - B.high) < 0.15, 'sur la table : ' + w.y);
     // On va d'un bout à l'autre de la table, devant les assiettes et les 'hallot (derrière, le linge descend jusqu'au bord).
     [[12, 6], [19, 2], [19, -8], [19, 2], [12, 6], [-12, 6], [-19, 2], [-19, -8], [-19, 2], [-12, 6]].forEach(p => go(onPeak(...p))); assert.strictEqual(C.summitAt(w), 'table');
@@ -72,13 +75,13 @@ test('au sommet : on peut sauter de la table, mais pas tomber de la tour', () =>
     let down = 0; for (let k = 0; k < 48; k++) {
         const p = onPeak(0, 4), on = k % 2, w = on ? C.walker(p[0], p[1], 0, T.peak + C.TABLE.high) : C.walker(top.x, top.z, 0, T.peak), a = k / 48 * C.TAU;
         for (let n = 0; n < 400; n++) solid.step(w, [Math.sin(a), -Math.cos(a)], 1 / 30, n % 25 === 0);
-        assert.ok(w.y > T.top - 0.5, 'tombé : ' + [w.x, w.y, w.z].join()); if (on && Math.abs(w.y - T.peak) < 0.2) down++;
+        assert.ok(w.y > T.high - 0.5, 'tombé : ' + [w.x, w.y, w.z].join()); if (on && Math.abs(w.y - T.peak) < 0.2) down++;
     }
     assert.ok(down > 6, 'descendus de la table : ' + down);
 });
 test('les jours de Tichri : chacun a son nom et sa phrase', () => {
     for (let n = 1; n <= 22; n++) assert.ok(C.feastOf(n), n); assert.strictEqual(C.feastOf(0), ''); assert.strictEqual(C.feastOf(10), 'kippur'); assert.strictEqual(C.feastOf(15), 'sukkot');
-    const fr = JSON.parse(read('ui/fr.json')).yearwheel, en = read('ui/en.js'); C.TISHRI.flatMap(f => ['tishri_' + f[0], 'text_' + f[0]]).concat('at_peak', 'text_peak', 'at_table', 'text_table', 'peak', 'peak_small').forEach(k => { assert.ok(fr[k], k); assert.ok(en.includes('"' + k + '":'), 'anglais : ' + k); });
+    const fr = JSON.parse(read('ui/fr.json')).yearwheel, en = read('ui/en.js'); C.TISHRI.flatMap(f => ['tishri_' + f[0], 'text_' + f[0]]).concat('at_third', 'text_third', 'at_peak', 'text_peak', 'at_table', 'text_table', 'peak', 'peak_small').forEach(k => { assert.ok(fr[k], k); assert.ok(en.includes('"' + k + '":'), 'anglais : ' + k); });
 });
 test('le Séfer Torah : le texte du Tikkoun, de Béréchit au premier Chabbat, lettre pour lettre', () => {
     const plain = q => q.normalize('NFD').replace(/\u05be/g, ' ').replace(/[^\u05d0-\u05ea ]/g, '').replace(/ +/g, ' ').trim(), book = JSON.parse(read('data/torah/torah.json')), P = S.PAGE;

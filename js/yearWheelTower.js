@@ -2,8 +2,8 @@
 // === TORAHAXE — « LA ROUE DE L'ANNÉE » : LA TOUR DES FÊTES, DU PIED AU SOMMET ===
 // =========================================================================
 // Ses mesures, ses rampes et ses garde-corps sont dans js/yearWheelCore.js (TOWER) ; ici, ses formes :
-//  - `base` : les deux étages, leurs rampes, la terrasse et le sol du sommet (rien n'y arrête le marcheur : YearWheelCore s'en charge) ;
-//  - `signs`, `omer` : la porte de Pessah, les plaques, les tables de Chavouot et les 49 gerbes ;  - `tishri` : ce que l'on traverse le long de la seconde rampe ;
+//  - `base` : les trois étages, leurs rampes, les terrasses et le sol du sommet (rien n'y arrête le marcheur : YearWheelCore s'en charge) ;
+//  - `signs`, `omer` : la porte de Pessah, les plaques, les tables de Chavouot et les 49 gerbes ;  - `tishri` : ce que l'on traverse le long de la deuxième rampe ;
 //  - `feast` : la table de Chabbat géante, ses chaises et son escalier ;
 //  - `sefer` : le Séfer Torah ouvert, qui tourne au-dessus de la table (l'écran le pose et le fait tourner). `PAGE` : son texte, `drawPage` le dessine sous les noms gravés.
 //
@@ -15,10 +15,10 @@
     'use strict';
     const M = root.Gl3d.Mesh, C = root.YearWheelCore, S = root.YearWheelScene, W = root.YearWheelWonders, K = S.KIT, lin = root.AliyaGameScene.lin, T = C.TOWER;
     const { put, plate, spot, around, stand, shofar, goblet, candle, tablets, sheaf, soft, COL, MAT } = K, { sin, cos, PI, abs, min, max } = Math, TAU = PI * 2, noise = C.noise, smooth = C.smooth;
-    const mix = (a, b, k) => a + (b - a) * k, end = T.start + T.span, front = C.axisOf(0), ramp = a => C.rampY(a - T.start), ramp2 = a => C.rampY2(a - T.start);
+    const mix = (a, b, k) => a + (b - a) * k, end = T.start + T.span, front = C.axisOf(0), ramp = a => C.rampY(a - T.start), ramp2 = a => C.rampY2(a - T.start), ramp3 = a => C.rampY3(a - T.start);
     const at = (a, r, y) => [sin(a) * r, y, -cos(a) * r], VELVET = lin('#7a1420'), NIGHT = lin('#1d2c5e');
 
-    // --- Les deux étages --------------------------------------------------------------------------------------------------------------------------------------
+    // --- Les trois étages --------------------------------------------------------------------------------------------------------------------------------------
     function base() {
         const m = new M();
         const wall = (r, a0, a1, low, high, mat, color, n, reps) => { m.style(color, mat); around(m, a0, a1, (a, t) => [r, mix(low(a), high(a), t)], n, reps ? 6 : 1, (q, t) => { const a = mix(a0, a1, q); return [a * r, reps ? mix(low(a), high(a), t) / 11.2 : t * 0.998 + 0.001]; }); };
@@ -26,10 +26,10 @@
         // Un garde-corps ouvert là où la rampe arrive.
         const guard = (r, y, flat) => { const a0 = end + 0.02, a1 = end + TAU - flat - 0.02, p = []; wall(r - 0.5, a0, a1, () => y, () => y + 2.2, MAT.wood, COL.wood, 110); for (let k = 0; k <= 120; k++) p.push(at(mix(a0, a1, k / 120), r - 0.4, y + 2.4)); m.style(COL.brass, MAT.gold).tube(p, 0.7, 8); };
         // Une rampe, son parement, ses garde-corps et ses bornes. `low` : le sol d'où elle part.
-        const slope = (r0, r1, y, low, post) => {
+        const slope = (r0, r1, y, low, post, mat, skin) => {
             m.style(COL.pale, MAT.paving); around(m, T.start, end, (a, t) => [mix(r0, r1, t), y(a)], 150, 3, (q, t) => [q * T.span * (r0 + r1) / 2, mix(r0, r1, t)]);
-            wall(r1, T.start, end, () => low - 1, y, MAT.carved, COL.wood, 150, true);
-            wall(r1 + 0.7, T.start, end, a => y(a) - 1.6, a => y(a) + 2, MAT.carved, COL.wood, 150); wall(r1 - 0.7, T.start, end, a => y(a) - 0.2, a => y(a) + 2, MAT.wood, COL.wood, 150);
+            wall(r1, T.start, end, () => low - 1, y, mat, skin, 150, true);
+            wall(r1 + 0.7, T.start, end, a => y(a) - 1.6, a => y(a) + 2, mat, skin, 150); wall(r1 - 0.7, T.start, end, a => y(a) - 0.2, a => y(a) + 2, MAT.wood, COL.wood, 150);
             [[2.1, 0.55], [-1.7, 0.45]].forEach(q => { const pts = []; for (let k = 0; k <= 180; k++) { const a = mix(T.start, end, k / 180); pts.push(at(a, r1, y(a) + q[0])); } m.style(COL.brass, MAT.gold).tube(pts, q[0] > 0 ? 0.95 : 0.6, 8); });
             [T.start, end].forEach((a, k) => {
                 const s = sin(a), c = -cos(a), h = y(a), g = post;
@@ -38,17 +38,19 @@
                 if (k) m.style(COL.brass, MAT.gold).tube([at(a, r0, h + 2.2), at(a, r1, h + 2.2)], 0.7, 8).style(COL.wood, MAT.wood).tube([at(a, r0, h + 0.9), at(a, r1, h + 0.9)], 0.9, 6);
             });
         };
-        slope(T.r0, T.r1, ramp, 0, 1); slope(T.inner, T.r2, ramp2, T.top, 0.76);
+        slope(T.r0, T.r1, ramp, 0, 1, MAT.carved, COL.wood); slope(T.mid, T.r2, ramp2, T.top, 0.8, MAT.carved, COL.wood);
+        // Le troisième étage, en volumes simples : de la pierre claire et lisse, car 'Hanouka et Pourim viennent des Sages et non de Vayikra 23. Son décor reste à faire.
+        const STONE = lin('#d9c7a0'); slope(T.inner, T.r3, ramp3, T.high, 0.76, MAT.stone, STONE);
         // Le bois sculpté, des ceintures de laiton, des pierres vertes.
-        wall(T.r0, 0, TAU, () => -1, () => T.top - 0.05, MAT.carved, lin('#9c6735'), 120, true); wall(T.inner, 0, TAU, () => T.top - 1, () => T.peak - 0.05, MAT.carved, lin('#a8713a'), 96, true);
-        [0.4, 33.6, 44.8, 54.6].forEach(y => ring(T.r0, y, 0.8, 120)); [57, 82, 104, 110.6].forEach(y => ring(T.inner, y, 0.75, 96));
-        m.style(COL.gem, MAT.gem); for (let k = 0; k < 24; k++) { const p = at(k / 24 * TAU, T.r0, 49.6); m.ball(p[0], p[1], p[2], 1.5, 10); } for (let k = 0; k < 18; k++) { const p = at(k / 18 * TAU, T.inner, 107.3); m.ball(p[0], p[1], p[2], 1.3, 10); }
-        // Le sol de la terrasse, puis celui du sommet : la pierre, deux cercles de laiton, et un tapis bleu nuit semé d'étoiles sous la table.
-        m.style(COL.pale, MAT.paving); around(m, 0, TAU, (a, t) => [mix(T.inner - 1, T.r0, t), T.top], 90, 3, (q, t) => [q * 330, mix(T.inner, T.r0, t)]);
+        wall(T.r0, 0, TAU, () => -1, () => T.top - 0.05, MAT.carved, lin('#9c6735'), 120, true); wall(T.mid, 0, TAU, () => T.top - 1, () => T.high - 0.05, MAT.carved, lin('#a8713a'), 110, true); wall(T.inner, 0, TAU, () => T.high - 1, () => T.peak - 0.05, MAT.stone, STONE, 96, true);
+        [0.4, T.top - 22.4, T.top - 11.2, T.top - 1.4].forEach(y => ring(T.r0, y, 0.8, 140)); [T.top + 1, T.high - 30, T.high - 8, T.high - 1.4].forEach(y => ring(T.mid, y, 0.75, 120)); [T.high + 1, T.peak - 8, T.peak - 1.4].forEach(y => ring(T.inner, y, 0.75, 96));
+        m.style(COL.gem, MAT.gem); for (let k = 0; k < 32; k++) { const p = at(k / 32 * TAU, T.r0, T.top - 6.4); m.ball(p[0], p[1], p[2], 1.5, 10); } for (let k = 0; k < 26; k++) { const p = at(k / 26 * TAU, T.mid, T.high - 4.7); m.ball(p[0], p[1], p[2], 1.3, 10); }
+        // Le sol des deux terrasses, puis celui du sommet : la pierre, deux cercles de laiton, et un tapis bleu nuit semé d'étoiles sous la table.
+        m.style(COL.pale, MAT.paving); around(m, 0, TAU, (a, t) => [mix(T.mid - 1, T.r0, t), T.top], 110, 3, (q, t) => [q * 520, mix(T.mid, T.r0, t)]); around(m, 0, TAU, (a, t) => [mix(T.inner - 1, T.mid, t), T.high], 90, 3, (q, t) => [q * 340, mix(T.inner, T.mid, t)]);
         const disc = (r0, r1, y, mat, color) => { m.style(color, mat); around(m, 0, TAU, (a, t) => [mix(r0, r1, t), T.peak + y], 72, 3, (q, t) => [q * 200, mix(r0, r1, t)]); };
         disc(0.01, T.inner, 0, MAT.paving, COL.pale); disc(33.6, 34.4, 0.05, MAT.gold, COL.brass); disc(0.01, 31, 0.05, MAT.cloth, NIGHT); disc(30, 31, 0.09, MAT.gold, COL.brass);
         m.style(COL.brass, MAT.gold); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 30 * Math.sqrt((k + 0.5) / 46) * 0.95, q = 0.4 + 0.35 * noise(k, 3); m.sheet((u, v) => { const b = u * TAU, d = v * q * (1 + 0.55 * cos(b * 6)); return [sin(a) * r + sin(b) * d, T.peak + 0.1, -cos(a) * r + cos(b) * d]; }, 36, 1); }
-        guard(T.r0, T.top, T.flat); guard(T.inner, T.peak, T.flat2);
+        guard(T.r0, T.top, T.flat); guard(T.mid, T.high, T.flat2); guard(T.inner, T.peak, T.flat3);
         return m;
     }
     function signs() {
@@ -64,10 +66,10 @@
             paint([1.15, 0.78, 0.4], 0.46, [[-7, 0], [7, 0], [7, 5.2], [-7, 5.2]]); paint([1.5, 1.1, 0.6], 0.5, [[-3.4, 0], [3.4, 0], [0.8, 5.2], [-0.2, 5.2]]);
         }, at(front, T.r0 + 0.6, 0), { yaw: front + PI });
         [0.36, 0.6, 0.84].forEach(k => on(T.r1 + 1.6, T.start + T.span * k, ramp(T.start + T.span * k) * 0.5, 30, 'ספירת העומר'));
-        // Au premier étage, face à Nissan : Chavouot, ses tables, et, tout en haut du mur, le nom de Chabbat.
-        on(T.inner + 1, front, 74, 20, 'שבועות'); on(T.inner + 1, front, 96, 24, 'שבת');
-        put(m, s => { stand(s, 4.6, 1); put(s, q => tablets(q, 1.05), [0, 1, 0]); }, at(front - 0.15, 46, T.top), { yaw: front - 0.15 + PI });
-        // Autour, sur le parement de la seconde rampe.
+        // Face à Nissan, au premier étage : Chavouot, ses tables, et, tout en haut, sous le sommet, le nom de Chabbat.
+        on(T.mid + 1, front, T.top + 20, 24, 'שבועות'); on(T.inner + 1, front, T.peak - 16, 24, 'שבת');
+        put(m, s => { stand(s, 4.6, 1); put(s, q => tablets(q, 1.05), [0, 1, 0]); }, at(front - 0.1, T.mid + 6.5, T.top), { yaw: front - 0.15 + PI });
+        // Autour, sur le parement de la deuxième rampe.
         [[0.34, 'ראש השנה'], [0.5, 'כיפור'], [0.7, 'סוכות'], [0.88, 'שמחת תורה']].forEach(q => { const a = T.start + T.span * q[0]; on(T.r2 + 1.6, a, mix(T.top, ramp2(a), 0.52), 13 + 14 * q[0], q[1]); });
         [0.12, 0.2, 0.42, 0.6, 0.79].forEach((k, n) => { const a = T.start + T.span * k; [-1, 1].forEach(s => sheaf(m, ...[at(a + s * 0.03, T.r2 + 3.4, 0)].flatMap(p => [p[0], T.top, p[2]]), 1, n * 2 + s)); });
         return m;
@@ -80,8 +82,8 @@
     function omer() { const m = new M(); for (let n = 1; n <= 49; n++) { const a = T.start + C.sheafAngle(n), p = at(a, T.r1 - 3.4, ramp(a)); sheaf(m, p[0], p[1], p[2], n % 7 ? 0.82 : 1.15, n); } return m; }
 
     // --- La montée de Tichri ------------------------------------------------------------------------------------------------------------------------------------
-    // Un point de la seconde rampe : `day` de 0 à 22. Le repère d'un portique : +x vers le mur, +z vers celui qui monte.
-    const dayAngle = day => T.start + (T.span - T.flat2) * day / 22, middle = (T.inner + T.r2) / 2;
+    // Un point de la deuxième rampe : `day` de 0 à 22. Le repère d'un portique : +x vers le mur, +z vers celui qui monte.
+    const dayAngle = day => T.start + (T.span - T.flat2) * day / 22, middle = (T.mid + T.r2) / 2;
     const over = (m, day, draw) => { const a = dayAngle(day); return put(m, draw, at(a, middle, ramp2(a)), { yaw: a + PI / 2 }); };
     function tishri() {
         const m = new M(), posts = (s, h, w, mat, color) => [-6, 6].forEach(x => s.style(color, mat).box(x - w, -2, -w, x + w, h, w, 0.15).style(COL.brass, MAT.gold).box(x - w - 0.2, h - 0.7, -w - 0.2, x + w + 0.2, h, w + 0.2, 0.1));
@@ -94,25 +96,25 @@
         });
         soft(m, () => over(m, 9.5, s => [-1, 1].forEach(c => s.style([0.95, 0.94, 0.9], MAT.cloth).sheet((u, v) => { const w = 5.6 - 4.4 * u * (0.45 + 0.55 * Math.pow(abs(v - 0.35) / 0.65, 1.4)); return [c * w, 11 - v * 10.4 * (1 - 0.72 * u * u), 0.9 + 0.3 * sin(u * 26) * (0.4 + v)]; }, 30, 8))));
         // Souccot : on traverse la soucca. Son toit suit la pente ; il est fait de branches, et l'on voit le ciel au travers.
-        const from = 15.2, to = 19.4, high = 12.6, spans = 4, a0 = dayAngle(from), a1 = dayAngle(to), roof = (a, r, up) => at(a, r, ramp2(a) + high + (up || 0));
+        const from = 15.2, to = 19.4, high = 12.6, spans = 6, a0 = dayAngle(from), a1 = dayAngle(to), roof = (a, r, up) => at(a, r, ramp2(a) + high + (up || 0));
         for (let k = 0; k <= spans; k++) {
-            const a = mix(a0, a1, k / spans); [T.inner + 0.9, T.r2 - 0.7].forEach(r => m.style(COL.wood, MAT.wood).rod(at(a, r, ramp2(a) - 2), roof(a, r), 0.55, 9)); m.rod(roof(a, T.inner + 0.3), roof(a, T.r2 + 0.5), 0.5, 8);
-            if (k < spans) { const b = mix(a0, a1, (k + 1) / spans); [T.inner + 0.9, T.r2 - 0.7].forEach(r => m.rod(roof(a, r), roof(b, r), 0.45, 8)); }
+            const a = mix(a0, a1, k / spans); [T.mid + 0.9, T.r2 - 0.7].forEach(r => m.style(COL.wood, MAT.wood).rod(at(a, r, ramp2(a) - 2), roof(a, r), 0.55, 9)); m.rod(roof(a, T.mid + 0.3), roof(a, T.r2 + 0.5), 0.5, 8);
+            if (k < spans) { const b = mix(a0, a1, (k + 1) / spans); [T.mid + 0.9, T.r2 - 0.7].forEach(r => m.rod(roof(a, r), roof(b, r), 0.45, 8)); }
         }
-        for (let k = 0; k <= 30; k++) { const a = mix(a0 - 0.02, a1 + 0.02, k / 30); m.style(COL.wood, MAT.wood).rod(roof(a, T.inner + 0.2, 0.6), roof(a, T.r2 + 1, 0.6), 0.16, 5); }
+        for (let k = 0; k <= 50; k++) { const a = mix(a0 - 0.02, a1 + 0.02, k / 50); m.style(COL.wood, MAT.wood).rod(roof(a, T.mid + 0.2, 0.6), roof(a, T.r2 + 1, 0.6), 0.16, 5); }
         over(m, from, s => put(s, q => plate(q, 'סוכות', 7.4), [0, high - 1.7, 0.7]));
         soft(m, () => {
-            for (let k = 0; k < 84; k++) {
-                const a = mix(a0, a1, noise(k, 1.3) * 1.1 - 0.05), r = mix(T.inner + 0.6, T.r2 - 1.6, noise(k, 5.1)), b = noise(k, 9.7) * TAU, p = roof(a, r, 0.9 + 0.35 * noise(k, 4));
+            for (let k = 0; k < 150; k++) {
+                const a = mix(a0, a1, noise(k, 1.3) * 1.1 - 0.05), r = mix(T.mid + 0.6, T.r2 - 1.6, noise(k, 5.1)), b = noise(k, 9.7) * TAU, p = roof(a, r, 0.9 + 0.35 * noise(k, 4));
                 m.style(lin(k % 3 ? '#5f8a3c' : '#47702f'), MAT.straw).sheet((u, v) => { const q = (u - 0.5) * 7, w = (v - 0.5) * 1.7 * sin(PI * min(1, u + 0.1)); return [p[0] + cos(b) * q - sin(b) * w, p[1] + 0.7 * sin(u * 3), p[2] + sin(b) * q + cos(b) * w]; }, 5, 1);
             }
             // Les fruits suspendus.
-            for (let k = 0; k < 18; k++) { const a = mix(a0, a1, (k + 0.7) / 18.5), r = middle + (k % 3 - 1) * 3.1, p = roof(a, r), y = p[1] - 1.9 - (k % 2) * 0.8; m.style(COL.linen, MAT.plain).rod(p, [p[0], y, p[2]], 0.05, 4); m.style(lin(['#a52422', '#d6a92c', '#5a2b52', '#c9702a'][k % 4]), MAT.fruit).ball(p[0], y - 0.5, p[2], 0.62, 10, k % 4 === 2 ? 1.3 : 1); }
+            for (let k = 0; k < 30; k++) { const a = mix(a0, a1, (k + 0.7) / 30.5), r = middle + (k % 3 - 1) * 3.1, p = roof(a, r), y = p[1] - 1.9 - (k % 2) * 0.8; m.style(COL.linen, MAT.plain).rod(p, [p[0], y, p[2]], 0.05, 4); m.style(lin(['#a52422', '#d6a92c', '#5a2b52', '#c9702a'][k % 4]), MAT.fruit).ball(p[0], y - 0.5, p[2], 0.62, 10, k % 4 === 2 ? 1.3 : 1); }
             // Une étoffe blanche tendue du côté du vide.
-            m.style(COL.linen, MAT.cloth).sheet((u, v) => { const a = mix(a0, a1, u), y = ramp2(a); return at(a, T.r2 - 0.3 + 0.18 * sin(u * 60), mix(y + 2.6, y + high - 0.4 - 1.1 * abs(sin(u * PI * spans)), v)); }, 64, 3);
+            m.style(COL.linen, MAT.cloth).sheet((u, v) => { const a = mix(a0, a1, u), y = ramp2(a); return at(a, T.r2 - 0.3 + 0.18 * sin(u * 60), mix(y + 2.6, y + high - 0.4 - 1.1 * abs(sin(u * PI * spans)), v)); }, 96, 3);
         });
         // La porte de Chabbat, en haut de la rampe.
-        const gate = end - T.flat2 / 2; put(m, s => { [-7.1, 7.1].forEach(x => s.style(COL.pale, MAT.stone).box(x - 0.9, -1, -0.9, x + 0.9, 11, 0.9, 0.15).style(COL.brass, MAT.gold).box(x - 1.15, 10.4, -1.15, x + 1.15, 11.4, 1.15, 0.1).ball(x, 16.2, 0, 1, 12)); s.style(COL.wood, MAT.wood).box(-8.2, 11.4, -1, 8.2, 15.2, 1, 0.2); put(s, q => plate(q, 'שבת', 11), [0, 13.3, 1.15]); put(s, q => plate(q, 'שבת', 11), [0, 13.3, -1.15], { yaw: PI }); }, at(gate, T.inner, T.peak), { yaw: gate + PI });
+        const gate = end - T.flat3 / 2; put(m, s => { [-7.1, 7.1].forEach(x => s.style(COL.pale, MAT.stone).box(x - 0.9, -1, -0.9, x + 0.9, 11, 0.9, 0.15).style(COL.brass, MAT.gold).box(x - 1.15, 10.4, -1.15, x + 1.15, 11.4, 1.15, 0.1).ball(x, 16.2, 0, 1, 12)); s.style(COL.wood, MAT.wood).box(-8.2, 11.4, -1, 8.2, 15.2, 1, 0.2); put(s, q => plate(q, 'שבת', 11), [0, 13.3, 1.15]); put(s, q => plate(q, 'שבת', 11), [0, 13.3, -1.15], { yaw: PI }); }, at(gate, T.inner, T.peak), { yaw: gate + PI });
         return m;
     }
 

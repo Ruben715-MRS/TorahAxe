@@ -8,7 +8,7 @@
 //  - Repère du monde : x vers l'est, z vers le sud, y vers le haut. Un cap de 0 regarde vers le nord (-z), et il augmente vers l'est.
 //  - Repère d'un mois : u, la distance au centre ; v, l'écart à l'axe du mois (positif vers le mois suivant).
 // La tour suit les fêtes de Vayikra 23 : Pessah au pied, une rampe de 49 gerbes pour l'Omer (23:15), Chavouot sur la terrasse,
-// une seconde rampe pour les jours de Tichri, du 1 au 22 (23:24-36), et Chabbat au sommet (js/yearWheelTower.js).
+// une seconde rampe pour les jours de Tichri, du 1 au 22 (23:24-36), une troisième pour 'Hanouka et Pourim, instituées par les Sages, et Chabbat au sommet (js/yearWheelTower.js).
 //
 // À RELIRE PAR UN RAV : les phrases des mois et des lieux (ui/fr.json et ui/en.js, `yearwheel`), la place des aliments sur le plateau (PLATE), et l'usage des dix morceaux.
 (function (root, factory) {
@@ -63,15 +63,16 @@
     }
 
     // --- La tour -----------------------------------------------------------------------------------------------------------------------------------------
-    // Deux étages, chacun avec une rampe qui en fait presque le tour. L'ouverture qui reste, tournée vers Nissan, montre la porte de Pessah en bas, et le départ de la seconde rampe en haut.
-    // Du dehors vers le centre : la première rampe (r1 à r0), la terrasse, à la hauteur `top` (r0 à r2), la seconde rampe (r2 à inner), puis le sommet, à la hauteur `peak`.
-    // `scroll` : la hauteur du milieu du Séfer Torah, au-dessus de la table. `flat`, `flat2` : la fin plate de chaque rampe, par où l'on entre à l'étage.
-    const GAP = 0.68, TOWER = { inner: 40, r2: 53, r0: 66, r1: 86, top: 56, peak: 112, scroll: 147, flat: 0.22, flat2: 0.32, gap: GAP, start: axisOf(0) + GAP / 2, span: TAU - GAP };
+    // Trois étages, chacun avec une rampe qui en fait presque le tour. L'ouverture qui reste, tournée vers Nissan, montre la porte de Pessah en bas, et le départ des deux autres rampes plus haut.
+    // Du dehors vers le centre : la première rampe (r1 à r0), l'Omer ; la terrasse, à la hauteur `top` (r0 à r2) ; la deuxième rampe (r2 à mid), Tichri ; la haute terrasse, à la hauteur `high` (mid à r3) ; la troisième rampe (r3 à inner), 'Hanouka et Pourim ; puis le sommet, à la hauteur `peak`.
+    // `scroll` : la hauteur du milieu du Séfer Torah, au-dessus de la table. `flat`, `flat2`, `flat3` : la fin plate de chaque rampe, par où l'on entre à l'étage.
+    const GAP = 0.68, TOWER = { inner: 40, r3: 54, mid: 70, r2: 84, r0: 98, r1: 118, top: 62, high: 118, peak: 168, scroll: 203, flat: 0.16, flat2: 0.2, flat3: 0.32, gap: GAP, start: axisOf(0) + GAP / 2, span: TAU - GAP };
     const rampAngle = (x, z) => mod(angleAt(x, z) - TOWER.start, TAU);
-    const rampY = a => TOWER.top * clamp(a / (TOWER.span - TOWER.flat), 0, 1), rampY2 = a => TOWER.top + (TOWER.peak - TOWER.top) * clamp(a / (TOWER.span - TOWER.flat2), 0, 1);
+    const rampY = a => TOWER.top * clamp(a / (TOWER.span - TOWER.flat), 0, 1), rampY2 = a => TOWER.top + (TOWER.high - TOWER.top) * clamp(a / (TOWER.span - TOWER.flat2), 0, 1), rampY3 = a => TOWER.high + (TOWER.peak - TOWER.high) * clamp(a / (TOWER.span - TOWER.flat3), 0, 1);
     function towerY(r, x, z) {
         if (r < TOWER.inner) return TOWER.peak;
         const a = rampAngle(x, z), on = a < TOWER.span;
+        if (r < TOWER.mid) return r < TOWER.r3 && on ? rampY3(a) : TOWER.high;
         if (r < TOWER.r0) return r < TOWER.r2 && on ? rampY2(a) : TOWER.top;
         return on ? rampY(a) : 0;
     }
@@ -79,16 +80,18 @@
     const sheafAngle = n => (TOWER.span - TOWER.flat) * n / 50;
     function omerAt(w) {
         const r = Math.hypot(w.x, w.z);
-        if (r < TOWER.inner || r > TOWER.r1 || w.y < 0.5) return 0;
+        if (r < TOWER.mid || r > TOWER.r1 || w.y < 0.5) return 0;
         const a = rampAngle(w.x, w.z);
         if (r < TOWER.r0) return r < TOWER.r2 && a < TOWER.span ? 0 : 50;
         return a > TOWER.span ? 0 : clamp(Math.floor(a / (TOWER.span - TOWER.flat) * 50), 0, 50);
     }
-    // Les jours de Tichri, de 1 à 22, le long de la seconde rampe ; et la fête, ou le temps, de chacun.
+    // Les jours de Tichri, de 1 à 22, le long de la deuxième rampe ; et la fête, ou le temps, de chacun.
     function tishriAt(w) {
         const r = Math.hypot(w.x, w.z), a = rampAngle(w.x, w.z);
-        return r < TOWER.inner || r > TOWER.r2 || a > TOWER.span || w.y < TOWER.top - 1 ? 0 : clamp(1 + Math.floor(a / (TOWER.span - TOWER.flat2) * 22), 1, 22);
+        return r < TOWER.mid || r > TOWER.r2 || a > TOWER.span || w.y < TOWER.top - 1 ? 0 : clamp(1 + Math.floor(a / (TOWER.span - TOWER.flat2) * 22), 1, 22);
     }
+    // La troisième rampe et sa terrasse : 'Hanouka et Pourim, instituées par les Sages.
+    const onThird = w => { const r = Math.hypot(w.x, w.z); return r >= TOWER.inner && r < TOWER.mid && w.y > TOWER.high - 1; };
     const TISHRI = [['rosh', 1, 2], ['ten', 3, 9], ['kippur', 10, 10], ['build', 11, 14], ['sukkot', 15, 21], ['atseret', 22, 22]];
     const feastOf = day => (TISHRI.find(f => day >= f[1] && day <= f[2]) || [''])[0];
     // Le sommet : 'peak', le sol ; 'table', sur la table de Chabbat ; '' ailleurs. La table (demi-longueur, demi-largeur, hauteur), dans un repère où +z regarde vers Nissan.
@@ -246,7 +249,7 @@
                 if (r > r0 && r < r1 && Math.abs(a - TOWER.span) * r < 1.4) return true;
                 return [0, TOWER.span].some(q => { const g = q + TOWER.start; return Math.hypot(x - Math.sin(g) * r1, z + Math.cos(g) * r1) < post; });
             };
-            return tier(TOWER.r0, TOWER.r1, TOWER.top, TOWER.flat, 3.4) || tier(TOWER.inner, TOWER.r2, TOWER.peak, TOWER.flat2, 2.6);
+            return tier(TOWER.r0, TOWER.r1, TOWER.top, TOWER.flat, 3.4) || tier(TOWER.mid, TOWER.r2, TOWER.high, TOWER.flat2, 2.7) || tier(TOWER.inner, TOWER.r3, TOWER.peak, TOWER.flat3, 2.6);
         }
         // Le vide se mesure de sol à sol : en l'air, on continue d'avancer. Au sommet, on peut sauter de la table : on retombe sur le sol du sommet.
         const cliff = (w, x, z, floorAt) => { if (Math.hypot(w.x, w.z) >= TOWER.r1 + 1) return false; const under = floorAt(x, z, w.y); return !(under >= TOWER.peak - 0.1 || floorAt(w.x, w.z, w.y) - under <= 1.6); };
@@ -352,9 +355,9 @@
     const walker = (x, z, yaw, y) => ({ x, z, y: y || 0, yaw: yaw || 0, vy: 0, landed: true, moved: 0, walked: 0, run: null, idle: 9, leap: false });
     // Où l'on arrive en choisissant un mois sur la carte : sur le chemin rond, à l'entrée du mois, tourné vers la suite.
     function entry(place) {
-        if (place === 'tower') { const p = toWorld(0, 122, 0); return walker(p[0], p[1], axisOf(0) + Math.PI); }
+        if (place === 'tower') { const p = toWorld(0, TOWER.r1 + 26, 0); return walker(p[0], p[1], axisOf(0) + Math.PI); }
         // Au sommet, sous la porte de Chabbat, tourné vers la table.
-        if (place === 'peak') { const a = TOWER.start + TOWER.span - TOWER.flat2 / 2; return walker(Math.sin(a) * 23, -Math.cos(a) * 23, a + Math.PI, TOWER.peak); }
+        if (place === 'peak') { const a = TOWER.start + TOWER.span - TOWER.flat3 / 2; return walker(Math.sin(a) * 23, -Math.cos(a) * 23, a + Math.PI, TOWER.peak); }
         if (place === 'adar2') return walker(0, -(BALCONY.u - 14), 0);
         const p = toWorld(place, R.path, -62); return walker(p[0], p[1], axisOf(place) + Math.PI / 2 - 0.35);
     }
@@ -384,5 +387,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

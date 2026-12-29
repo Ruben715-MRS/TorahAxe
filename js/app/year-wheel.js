@@ -182,9 +182,10 @@ const YearWheel = (function () {
         // La montée de Tichri, puis le sommet.
         const feast = C.feastOf(C.tishriAt(me)), top = C.summitAt(me);
         if (feast) return say('tishri' + feast, card(T('tishri_' + feast), '', T('text_' + feast)));
+        if (C.onThird(me)) return say('third', card(T('at_third'), '', T('text_third')));
         if (top) return say(top, card(T('at_' + top), 'שבת', T('text_' + top)));
         if (atGate(20)) return say('egypt', card(T('at_egypt'), 'מצרים', T('text_egypt'), '', [button('mg-btn', T('enter_egypt'), toEgypt)]));
-        if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < 128 ? say('tower', card(T('tower'), '', T(total() === 12 ? 'year_done' : 'text_tower'))) : say('', null);
+        if (p === 'tower' || p === 'plaza') return Math.hypot(me.x, me.z) < C.TOWER.r1 + 32 ? say('tower', card(T('tower'), '', T(total() === 12 ? 'year_done' : 'text_tower'))) : say('', null);
         if (p === TISHRI && tenDays()) return;
         if (questOf(p) && quest(p)) return;
         const at = C.lookAt(me);

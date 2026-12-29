@@ -226,9 +226,9 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     }
     function plaza() {
         const m = new M(), n = 60, ring = (r0, r1, mat, color, y) => { m.style(color, mat); around(m, 0, TAU, (a, t) => [mix(r0, r1, t), y || 0], n, 2, (q, t) => [q * 520, mix(r0, r1, t)]); };
-        ring(T.r1 - 22, 104, MAT.paving, COL.pale); ring(104, 107, MAT.gold, COL.brass, 0.06); ring(107, 148, MAT.paving, lin('#d3b98c')); ring(148, 151, MAT.gold, COL.brass, 0.06); ring(151, R.plaza, MAT.paving, COL.pale); ring(R.plaza - 0.8, R.plaza + 0.8, MAT.gold, COL.brass, 0.12);
+        ring(T.r0 - 2, 127, MAT.paving, COL.pale); ring(127, 130, MAT.gold, COL.brass, 0.06); ring(130, 155, MAT.paving, lin('#d3b98c')); ring(155, 158, MAT.gold, COL.brass, 0.06); ring(158, R.plaza, MAT.paving, COL.pale); ring(R.plaza - 0.8, R.plaza + 0.8, MAT.gold, COL.brass, 0.12);
         // Douze rayons de laiton, un par mois.
-        for (let k = 0; k < 12; k++) { const a = k * C.SECTOR, s = sin(a), c = -cos(a); m.style(COL.brass, MAT.gold).tube([[s * 107, 0.02, c * 107], [s * 148, 0.02, c * 148]], 0.4, 6); m.style(COL.gem, MAT.gem).ball(s * 127, 0.05, c * 127, 1.7, 12, 0.35); }
+        for (let k = 0; k < 12; k++) { const a = k * C.SECTOR, s = sin(a), c = -cos(a); m.style(COL.brass, MAT.gold).tube([[s * 130, 0.02, c * 130], [s * 155, 0.02, c * 155]], 0.4, 6); m.style(COL.gem, MAT.gem).ball(s * 142.5, 0.05, c * 142.5, 1.7, 12, 0.35); }
         return m;
     }
     const clouds = () => new M().style([1, 1, 1], MAT.cloud).lathe(0, 0, [[0, -62], [500, -62], [1500, -62], [4600, -70]], 40);
