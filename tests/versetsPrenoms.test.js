@@ -40,25 +40,27 @@ test('versets des prénoms : les exemples de prénoms ont bien les bonnes lettre
     });
 });
 
-test('verset du prénom chez \'Habad : chaque Amida du siddour a sa place pour lui, avant le dernier « Yihyou leratzon »', () => {
+test('verset du prénom, \'Habad et ashkénaze : chaque fin d\'Amida a sa place pour lui, avant le dernier « Yihyou leratzon »', () => {
     const SiddurCore = require('../js/siddurCore.js');
-    const dir = path.join(__dirname, '..', 'data', 'siddur', 'habad');
-    let found = 0;
-    fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json').forEach((f) => {
-        const segs = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).segments || [];
-        segs.forEach((raw, i) => {
-            const tree = SiddurCore.analyseSegment(raw, { n: 1 });
-            const bare = SiddurCore.stripNiqqud(SiddurCore.plain(tree)).trim();
-            if (!/^אלהי,? נצור/.test(bare)) return;
-            found++;
-            const split = SiddurCore.splitNameVerse(tree);
-            if (split) {
-                assert.match(SiddurCore.stripNiqqud(SiddurCore.plain(split.after)), /^יהיו לרצון/, f);
-                assert.match(SiddurCore.stripNiqqud(SiddurCore.plain(split.before)), /(וענני|קדשתך)[:.]?$/, f);
-            } else {
-                assert.match(SiddurCore.stripNiqqud(segs[i + 1] || ''), /^יהיו לרצון/, f);
-            }
+    const bareOf = (raw) => SiddurCore.stripNiqqud(SiddurCore.plain(SiddurCore.analyseSegment(raw || '', { n: 1 }))).trim();
+    [['habad', 10], ['ashkenaz', 15]].forEach(([rite, min]) => {
+        const dir = path.join(__dirname, '..', 'data', 'siddur', rite);
+        let found = 0;
+        fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json').forEach((f) => {
+            const segs = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).segments || [];
+            segs.forEach((raw, i) => {
+                if (!/נצו?ר לשוני/.test(bareOf(raw))) return;
+                found++;
+                const split = SiddurCore.splitNameVerse(SiddurCore.analyseSegment(raw, { n: 1 }));
+                if (split) {
+                    assert.match(SiddurCore.stripNiqqud(SiddurCore.plain(split.after)).trim(), /^יהיו לרצון/, rite + '/' + f);
+                    assert.match(SiddurCore.stripNiqqud(SiddurCore.plain(split.before)).trim(), /(וענני|קדשתך)[:.]?$/, rite + '/' + f);
+                } else {
+                    const end = [i, i + 1].find((k) => /וענני:?$/.test(bareOf(segs[k])));
+                    assert.ok(end !== undefined && /^יהיו לרצון/.test(bareOf(segs[end + 1])), rite + '/' + f + ' ' + i);
+                }
+            });
         });
+        assert.ok(found >= min, rite + ' ' + found);
     });
-    assert.ok(found >= 10, String(found));
 });

@@ -829,18 +829,20 @@
         return null;
     }
 
-    // « Élokaï netsor » ('Habad) : un seul segment porte la prière et le dernier « Yihyou leratzon », et le verset du prénom se dit entre les deux.
-    // Rend { before, after, frBefore, frAfter } (deux arbres), ou null si le segment n'est pas celui-là (à Roch haChana, « Yihyou » a son propre segment).
+    // La fin de la Amida ('Habad, ashkénaze) : quand un même segment porte « Élokaï netsor » et le dernier « Yihyou leratzon », le verset du prénom se dit entre les deux.
+    // Rend { before, after, frBefore, frAfter } (deux arbres), ou null si le segment n'est pas celui-là (quand « Yihyou » a son propre segment).
+    var NETSOR = /נצו?ר לשוני/;
     var YIHYOU = /י[\u0591-\u05C7]*ה[\u0591-\u05C7]*י[\u0591-\u05C7]*ו[\u0591-\u05C7]*[\s\u05BE]+ל[\u0591-\u05C7]*ר[\u0591-\u05C7]*צ[\u0591-\u05C7]*ו[\u0591-\u05C7]*ן/g;
     function splitNameVerse(tree, fr) {
-        if (!tree || !tree.c || !/^אלהי,? נצור/.test(stripNiqqud(plain(tree)).trim())) return null;
+        if (!tree || !tree.c || !NETSOR.test(stripNiqqud(plain(tree)))) return null;
         for (var j = tree.c.length - 1; j >= 0; j--) {
             var k = tree.c[j];
             if (k.t !== 'text') continue;
             var at = -1, m;
             YIHYOU.lastIndex = 0;
             while ((m = YIHYOU.exec(k.v))) at = m.index;
-            if (at < 0) continue;
+            // Le « Yihyou » qui précède la prière (ouverture du même segment) n'est pas celui-là.
+            if (at < 0 || !NETSOR.test(stripNiqqud(plain(tree.c.slice(0, j)) + k.v.slice(0, at)))) continue;
             var frAt = fr ? Math.max(fr.lastIndexOf('Que les paroles de ma bouche'), fr.lastIndexOf('May the words of my mouth')) : -1;
             return {
                 before: { t: 'tag', n: 'root', c: tree.c.slice(0, j).concat([{ t: 'text', v: k.v.slice(0, at).replace(/\s+$/, '') }]) },
