@@ -497,6 +497,9 @@ const YearWheel = (function () {
         g.fillStyle = '#e9c878'; g.fillRect(0, low, w, 4); g.fillRect(x, foot, wide, 5); g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         [['הרבי מליובאוויטש', 56, 46], ['ג׳ בתמוז', 46, 102]].forEach(q => { g.font = '700 ' + q[1] + 'px "Frank Ruhl Libre", serif'; g.fillText(q[0], w / 2, low + q[2]); });
         g.font = '700 92px "Frank Ruhl Libre", serif'; g.fillText('ארבעת המינים', x + wide / 2, foot + 74);
+        // La banderole de Pessa'h (C.BANNER) : de la toile claire, un galon bleu et un filet d'or, les lettres en bleu.
+        const top = 652, tall = h - top, mid = x + wide / 2; g.fillStyle = '#efe3c4'; g.fillRect(x, top, wide, tall); g.fillStyle = '#24508f'; g.fillRect(x, top + 4, wide, 8); g.fillRect(x, h - 12, wide, 8); g.fillStyle = '#c2912f'; g.fillRect(x, top + 15, wide, 3); g.fillRect(x, h - 18, wide, 3);
+        g.fillStyle = '#1b3f78'; g.font = '700 82px "Frank Ruhl Libre", serif'; g.fillText('פסח כשר ושמח', mid, top + tall / 2 + 4);
         return sheet;
     }
     function build() {

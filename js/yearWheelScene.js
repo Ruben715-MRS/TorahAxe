@@ -407,7 +407,9 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         m.style(lin('#d3b184'), MAT.plaster).box(-w / 2, -1, -d / 2 - 2, w / 2, 0.05, d / 2, 0.05); m.style(lin('#a5302a'), MAT.cloth).box(-7, 0.02, -5, 7, 0.16, 4, 0.05); m.style(COL.brass, MAT.gold).box(-7, 0.03, -5.4, 7, 0.17, -5, 0.02).box(-7, 0.03, 4, 7, 0.17, 4.4, 0.02);
         m.style(lin('#b06a40'), MAT.plaster).lathe(-8.6, 4.6, [[2.8, 0], [3, 1.6], [2.5, 3.6], [1.5, 4.7], [1.2, 4.7], [1.3, 3.4]], 18); m.style([5, 1.5, 0.3], MAT.glow).lathe(-8.6, 4.6, [[0, 3.6], [1.3, 3.6]], 12);
         m.style(lin('#a8713f'), MAT.wood).box(5.4, 0, 3, 11.4, 2.2, 6.6, 0.2); put(m, s => matsa(s, 1.5, 2), [7.2, 2.3, 4.8]); put(m, s => matsa(s, 1.5, 2, 5), [7.4, 2.54, 4.72]); candle(m, 10.2, 2.2, 4.8, 0.45, true);
-        m.style(COL.dark, MAT.wood); [-8, 0, 8].forEach(x => m.box(x - 0.3, h - 1.6, d / 2 - 1, x + 0.3, h - 1.1, d / 2 - 0.5)); m.style(lin('#d8c9a4'), MAT.cloth).sheet((u, v) => [mix(-9, 9, u), h - 1.3 - 2.4 * v - 0.7 * sin(u * PI * 2) * sin(u * PI * 2), d / 2 - 1.1 + 0.15 * sin(u * 30)], 24, 4);
+        m.style(COL.dark, MAT.wood); [-8, 0, 8].forEach(x => m.box(x - 0.3, h - 1.6, d / 2 - 1, x + 0.3, h - 1.1, d / 2 - 0.5));
+        // La banderole : « פסח כשר ושמח ». Elle pend un peu entre ses trois crochets. On la lit depuis la cour, face vers -z : la droite du texte est du côté de -x.
+        const B = C.BANNER; m.style([1, 1, 1], MAT.photo).sheet((u, v) => [mix(-B.w / 2, B.w / 2, u), h - 1.2 - B.h * v - 0.3 * Math.pow(sin(u * PI * 2), 2), d / 2 - 1.12 + 0.1 * sin(u * 26) * (0.3 + 0.7 * v)], 48, 4, (u, v) => [mix(B.uv[2] - 0.002, B.uv[0] + 0.002, u), mix(B.uv[1] + 0.003, B.uv[3] - 0.003, v)]);
         return m;
     }
     // Le foyer où l'on brûle le 'hamets, sur trois pierres.

@@ -527,6 +527,13 @@ test('la carte : les mois à partir de Nissan ou de Tichri, au choix, et le choi
     const js = read('js/app/year-wheel.js'), css = read('css/mishkan-game.css'); assert.match(js, /savePrefs\(PREFS_KEY, \{ hero, order,/); assert.match(js, /order = p\.order === 'Tishri' \? 'Tishri' : 'Nisan'/); assert.match(css, /\.yw-order \{/);
     const year = C.MONTHS.map((m, i) => i).concat('adar2'), from = year.indexOf(rank('Tishri')); assert.deepStrictEqual(year.slice(from).concat(year.slice(0, from)), [6, 7, 8, 9, 10, 11, 'adar2', 0, 1, 2, 3, 4, 5]);
 });
+test('Nissan : la banderole « Pessah cacher vésaméa’h » se lit dans le bon sens, depuis la cour', () => {
+    const B = C.BANNER, m = S.NISAN.houses(), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.photo) out.push([m.v[k], m.v[k + 1], m.v[k + 12], m.v[k + 13]]);
+    assert.ok(out.length > 200, 'dessinée : ' + out.length); assert.ok(out.every(p => p[2] > B.uv[0] && p[2] < B.uv[2] && p[3] > B.uv[1] && p[3] < B.uv[3]), 'rien que sa place dans l’image');
+    // Le lecteur regarde vers le centre : sa droite est du côté des x négatifs, et le haut de l'image est en haut.
+    const by = a => out.slice().sort((p, q) => p[a] - q[a]), x = by(0), y = by(1); assert.ok(x[0][2] > x[x.length - 1][2] + 0.5); assert.ok(y[0][3] > y[y.length - 1][3]);
+    assert.ok(Math.abs(B.w / B.h - (B.uv[2] - B.uv[0]) * 1280 / ((B.uv[3] - B.uv[1]) * 768)) < 0.1, 'lettres non déformées'); assert.ok(B.uv[1] > C.SPECIES.uv[3]); assert.ok(read('js/app/year-wheel.js').includes("'פסח כשר ושמח'"));
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });
