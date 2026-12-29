@@ -325,7 +325,7 @@ test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la f�
     const app = f => read('js/app/' + f), files = fs.readdirSync(path.join(__dirname, '../js/app')), P = require('../js/periodsData.js').PERIODS, HC = require('../js/hebrewCalendarCore.js');
     const opened = C.MONTHS.map(m => m.open).concat(...ids.map(id => [Q.QUESTS[id].open].concat(Q.QUESTS[id].places.map(p => p[4]))), 'openPessah', 'openPourim', 'openChavouot').filter(Boolean), feasts = HC.feastsOf(5787, false).map(f => f.id);
     new Set(opened).forEach(name => {
-        const src = app(files.find(f => app(f).includes('function ' + name + '('))); if (/Game$/.test(name)) return;
+        const src = app(files.find(f => app(f).includes('function ' + name + '('))); if (/Game$/.test(name) || name === 'sefOpenTanya') return;   // un jeu, un livre
         const direct = src.match(new RegExp('function ' + name + "\\(from\\) \\{ openPeriod\\('(\\w+)'")), ahead = src.match(/feastAhead\(body, \{([^\n]*)\}\);/);
         assert.ok(direct || ahead, name + ' : pas de descriptif');
         const id = direct ? direct[1] : ahead[1].match(/period: '(\w+)'/)[1], feast = !direct && ahead[1].match(/feast: '(\w+)'/);
@@ -338,7 +338,7 @@ test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la f�
 const points = (m, mat, x, z, r) => { const out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === mat && Math.hypot(m.v[k] - x, m.v[k + 2] - z) < r) out.push([m.v[k], m.v[k + 1], m.v[k + 2]]); return out; };
 test('les fruits d’un arbre sont sur son feuillage, et tout autour', () => {
     const MAT = S.KIT.MAT, shevat = S.near('Shevat'), tishri = S.near('Tishri');
-    [[shevat, 264, 58], [shevat, 336, -66], [shevat, 337, 66], [tishri, 206, -40.5]].forEach(([m, u, v]) => {
+    [[shevat, 264, 58], [shevat, 336, -66], [shevat, 337, 66], [tishri, 206, 40.5]].forEach(([m, u, v]) => {
         const leaf = points(m, MAT.leaf, v, -u, 7), fruit = points(m, MAT.fruit, v, -u, 7).filter(p => p[1] > 2.5), c = [0, 1, 2].map(q => leaf.reduce((s, p) => s + p[q], 0) / leaf.length), name = u + ' ' + v;
         assert.ok(fruit.length > 300, name + ' : des fruits');
         // Aucun fruit en l'air : il y a toujours des feuilles à côté.
@@ -416,6 +416,40 @@ test('le linge des ’hallot : on marche dessus, sans s’y enfoncer', () => {
     cloth.forEach(p => { const y = solid.floorAt(p[0], p[2], T.peak + C.TABLE.high + 5); seen++; if (y < p[1] - 0.12) deep++; }); assert.strictEqual(deep, 0, deep + ' sur ' + seen);
     // En retombant d'un saut au milieu du linge, puis en y marchant.
     const at = C.toWorld(0, -6.5, 3), w = C.walker(at[0], at[1], 0, T.peak + C.TABLE.high + 7); w.landed = false; for (let n = 0; n < 60; n++) solid.step(w, [0, 0], 1 / 30); assert.ok(w.landed && w.y > T.peak + C.TABLE.high + 3.9, 'debout sur le linge : ' + (w.y - T.peak - C.TABLE.high));
+});
+test('Tichri : les fêtes sont dans l’ordre de l’année, Kippour du côté d’Éloul, Souccot du côté de ’Hechvan', () => {
+    const P = Q.QUESTS.Tishri.places, scales = P.find(p => p[0] === 'kippour'), hut = Q.QUESTS.Tishri.end, i = rank('Tishri'), near = (p, id) => { const w = C.toWorld(i, p[0], p[1]), a = C.axisOf(rank(id)) - C.angleAt(w[0], w[1]); return Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); };
+    assert.ok(near([scales[1], scales[2]], 'Elul') < near([scales[1], scales[2]], 'Heshvan')); assert.ok(near(hut, 'Heshvan') < near(hut, 'Elul'));
+    // La balance et la soucca sont bien dessinées là où le jeu les attend.
+    const m = S.month(i), wide = (mat, u, v) => points(m, mat, v, -u, 15).length; assert.ok(wide(S.KIT.MAT.gold, 372, -40) > 200 && wide(S.KIT.MAT.fruit, 372, 44) > 100); assert.strictEqual(wide(S.KIT.MAT.fruit, 372, -44), 0);
+});
+test('Sim’hat Torah : les rabbins tournent autour de la Torah sans se lâcher la main', () => {
+    const i = rank('Tishri'), ring = Q.FOLK.Tishri.filter(f => f[1] === 'hora'), skin = S.KIT.MAT.skin; assert.ok(ring.length >= 10);
+    const hands = (f, t) => { const p = Q.folkAt(i, f, t, 0), m = S.PEOPLE[f[0]]();
+        return [-1, 1].map(s => { let best = null; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === skin && (!best || s * m.v[k] > s * best[0])) best = [m.v[k], m.v[k + 1], m.v[k + 2]]; assert.ok(best[1] > 2); best[0] -= s * 0.1; const c = Math.cos(p[2]), n = Math.sin(p[2]); return [p[0] + best[0] * c - best[2] * n, best[1] + p[5], p[1] + best[0] * n + best[2] * c]; }); };
+    [0, 1.3, 7.7].forEach(t => { const all = ring.map(f => hands(f, t)), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); all.forEach((h, k) => { const n = all[(k + 1) % all.length]; assert.ok(Math.min(far(h[0], n[1]), far(h[1], n[0])) < 0.16, 'les mains à ' + Math.min(far(h[0], n[1]), far(h[1], n[0]))); }); });
+    const a = Q.folkAt(i, ring[0], 1, 0), b = Q.folkAt(i, ring[0], 2, 0); assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) > 1, 'ils tournent');
+});
+test('les plaques des mois : entières au-dessus du bord, presque droites', () => {
+    const g = S.SIGN, half = g.w * 160 / 512 / 2 * 1.12; assert.ok(g.y - half * Math.cos(g.tilt) > 7, 'le bas de la plaque'); assert.ok(g.tilt < 0.5);
+    C.MONTHS.forEach((q, i) => { const m = S.rimPart(i); let low = 99; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.sign) low = Math.min(low, m.v[k + 1]); assert.ok(low > 7.2, q.id + ' : ' + low);
+        // Rien ne passe devant les lettres, ni sur la face, ni au dos.
+        const c = Math.cos(g.tilt), n = Math.sin(g.tilt), out = []; for (let k = 0; k < m.v.length; k += 14) { const y = m.v[k + 1] - g.y, z = m.v[k + 2] + g.r, up = y * c - z * n; if (m.v[k + 1] > 8.6 && Math.abs(m.v[k]) < 40 && Math.abs(up) < 12) out.push([y * n + z * c, m.v[k + 9] === S.KIT.MAT.sign]); }
+        const face = Math.max(...out.map(o => o[0])), back = Math.min(...out.map(o => o[0])); assert.ok(out.length && face <= 1.2, q.id + ' : devant ' + face); assert.ok(back > -3.3, q.id + ' : derrière ' + back);
+        const side = out.filter(o => o[1]).map(o => o[0]); assert.ok(Math.max(...side) > face - 1.2 && Math.min(...side) < back + 1.2, q.id + ' : les lettres au fond');
+    });
+});
+test('la neige tombe en Tévet, et nulle part ailleurs', () => {
+    assert.match(S.shaders.sceneVs, /vMat==54\)\{[^}]*uTime/); const d = S.flakes(50); assert.strictEqual(d.i.length, 300);
+    const app = read('js/app/year-wheel.js'); assert.strictEqual(app.split('out.snows.push').length - 1, 2); assert.match(app, /if \(id === 'Tevet' && [^\n]*\n[^\n]*out\.snows\.push/);
+});
+test('Kislev : le 770, à l’entrée du mois, entier et assez léger', () => {
+    const m = new globalThis.Gl3d.Mesh(), H = C.HOUSE770; S.house770(m); let lo = [99, 99, 99], hi = [-99, -99, -99]; m.v.forEach((v, k) => { assert.ok(Number.isFinite(v)); const q = k % 14; if (q < 3) { lo[q] = Math.min(lo[q], v); hi[q] = Math.max(hi[q], v); } });
+    assert.ok(m.i.length / 3 < 24000, 'triangles : ' + m.i.length / 3); assert.ok(hi[1] > 25 && hi[1] < 36, 'moins haut que la ’hanoukia'); assert.ok(H.v < 0, 'le 19 vient avant le 25');
+    // Aucune fiole dans le bâtiment, et l'on ne passe pas à travers la façade.
+    Q.QUESTS.Kislev.items.forEach(t => assert.ok(t.v < H.v + lo[0] - 1 || t.v > H.v + hi[0] + 1 || t.u < H.u - hi[2] - 1 || t.u > H.u - lo[2] + 1, 'fiole ' + t.id));
+    const from = C.toWorld(rank('Kislev'), H.u - 5, H.v + 10), to = C.toWorld(rank('Kislev'), H.u + 8, H.v + 10), w = C.walker(from[0], from[1]); for (let n = 0; n < 120; n++) { const d = Math.hypot(to[0] - w.x, to[1] - w.z) || 1; solid.step(w, [(to[0] - w.x) / d, (to[1] - w.z) / d], 1 / 30); }
+    assert.ok(C.toLocal(rank('Kislev'), w.x, w.z)[0] < H.u, 'la façade arrête');
 });
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));

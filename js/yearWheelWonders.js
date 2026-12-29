@@ -7,11 +7,12 @@
 //  - `mount` : le mont Sinaï (son relief est dans js/yearWheelCore.js) ; `sinai` : la nuée, la fumée, le feu, les éclairs (Chemot 19:16-18), comme dans « Le don de la Torah ».
 //  - `blaze` : les flammes, la fumée et les étincelles du Beth Hamikdach, le 9 Av ; `scorch` : la suie et les braises sur ses murs. Les flammes dorment quand uChar descend à 0.
 //  - `drops` : la pluie ; c'est la carte graphique qui la fait tomber.
+//  - `flakes` : la neige de Tévet, sur le même principe.
 (function (root) {
     'use strict';
     const M = root.Gl3d.Mesh, V = root.Gl3d.V, C = root.YearWheelCore, lin = root.AliyaGameScene.lin;
     const { sin, cos, PI, max, min, abs } = Math, TAU = PI * 2, smooth = C.smooth, mix = (a, b, k) => a + (b - a) * k;
-    const MAT = { mount: 41, rain: 42, chased: 43, horn: 44, scorched: 47, seared: 48 }, GOLD = 1, FRUIT = 12, GEM = 36, WOOD = 6;
+    const MAT = { mount: 41, rain: 42, chased: 43, horn: 44, scorched: 47, seared: 48, brick: 53, snow: 54 }, GOLD = 1, FRUIT = 12, GEM = 36, WOOD = 6;
     const SILVER = [0.93, 0.93, 0.95], GILT = [0.95, 0.68, 0.27], TURQUOISE = [0.03, 0.5, 0.52], RUBY = [0.3, 0.012, 0.03];
     const near01 = n => { const s = sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
 
@@ -22,6 +23,12 @@
  if(vMat==42){float L=uGait.w*2.,H=uPlace.w,k=aAnim.y;vec2 q=mod(aPos.xz*L-uPlace.xz+uGait.w,vec2(L))-uGait.w+uPlace.xz;
   float y=mod(k*H*7.-uTime*(26.+9.*fract(k*13.)),H),d=length(vec3(q.x,y+uPlace.y,q.y)-uEye);float wide=max(.007,d*.00085)*aUv.x;
   p=vec3(q.x,uPlace.y+y+aPos.y,q.y)+uRight*wide+vec3(.05,0.,.02)*aPos.y;vAppear=aAnim.x<uGait.x&&d>4.5?1.:0.;if(vAppear<=0.)p=vec3(0.,-900.,0.);
+  vUv=aUv;vNor=vec3(0.,1.,0.);vWorld=p;gl_Position=uVP*vec4(p,1.);return;}
+ if(vMat==54){
+  // La neige : le même pavage, mais chaque flocon est un petit rond tourné vers la caméra, qui descend lentement en se balançant.
+  float L=uGait.w*2.,H=uPlace.w,k=aAnim.y,s=fract(k*37.);vec2 q=aPos.xz*L+vec2(sin(uTime*(.5+.5*s)+k*40.),cos(uTime*(.4+.4*k)+s*40.))*(.5+.7*s)+vec2(uTime*.7,uTime*.25);
+  q=mod(q-uPlace.xz+uGait.w,vec2(L))-uGait.w+uPlace.xz;p=vec3(q.x,uPlace.y+mod(k*H*7.-uTime*(2.4+1.9*s),H),q.y);float d=length(p-uEye),r=max(min((.05+.055*s)*aPos.y,d*.0062),d*.0011);
+  p+=uRight*aUv.x*r+normalize(cross(uRight,p-uEye))*aUv.y*r;vAppear=aAnim.x<uGait.x&&d>3.5?1.:0.;if(vAppear<=0.)p=vec3(0.,-900.,0.);
   vUv=aUv;vNor=vec3(0.,1.,0.);vWorld=p;gl_Position=uVP*vec4(p,1.);return;}`;
     const top = `
 uniform float uBurn;uniform float uChar;
@@ -33,6 +40,11 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
  float curl=abs(fract((a/6.2832)+r*2.6)-.5)*2.;float leaf=abs(sin(a*3.+r*9.))*smoothstep(.36,.62,r);return max(smoothstep(.35,.8,curl)*smoothstep(.56,.42,r),leaf*.9);}
 `;
     const matter = `
+ else if(vMat==53){
+  // La brique : des rangs décalés, chaque brique sa teinte, et le mortier clair que l'on ne voit que de près.
+  vec2 t=normalize(vec2(-vNor.z,vNor.x)+vec2(1e-4,0.)),q=vec2(dot(P.xz,t)/.92,P.y/.34);q.x+=.5*mod(floor(q.y),2.);vec2 c=floor(q),f=fract(q),e=min(f,1.-f)*vec2(.92,.34);
+  float far=smoothstep(130.,35.,dist),own=hash(vec3(c,3.)),joint=smoothstep(.012,.04,min(e.x,e.y)),g=fbm(P*.35);
+  base*=(.8+.35*g)*mix(1.,.62+.72*own,far);base=mix(mix(base,vec3(.42,.37,.32),.55*far),base,mix(1.,joint,far));N=bump(N,P,joint*.03*near);rough=.9;}
  else if(vMat==41){
   vec3 L=P;float a=fbm(L*.11),b=fbm(L*.4+3.),c=noise(L*2.2),band=noise(vec3(L.x*.05,L.y*.62+a*3.,L.z*.05));
   base=mix(vec3(.25,.15,.11),vec3(.56,.4,.28),a*.9+.4*(band-.3))*(.5+.8*b)*(.82+.36*c);
@@ -226,6 +238,11 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
         const m = new M(); for (let k = 0; k < n; k++) { const x = near01(k * 3 + 1), z = near01(k * 3 + 2), w = 0.75 + 0.7 * near01(k * 3 + 5), first = m.n; m.style([1, 1, 1], MAT.rain, near01(k + 0.5), near01(k * 5 + 8)); [[-1, 0], [1, 0], [1, 1], [-1, 1]].forEach(q => m.vertex([x, q[1] * w, z], [0, 1, 0], q[0], q[1])); m.quad(first, first + 1, first + 2, first + 3); }
         return m;
     }
+    // `n` flocons. aPos.y : la taille ; aAnim : [rang de 0 à 1, départ] ; aUv : le coin du carré.
+    function flakes(n) {
+        const m = new M(); for (let k = 0; k < n; k++) { const x = near01(k * 3 + 11), z = near01(k * 3 + 12), w = 0.8 + 0.7 * near01(k * 3 + 15), first = m.n; m.style([1, 1, 1], MAT.snow, near01(k + 0.7), near01(k * 5 + 18)); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => m.vertex([x, w, z], [0, 1, 0], q[0], q[1])); m.quad(first, first + 1, first + 2, first + 3); }
+        return m;
+    }
     // Où une goutte touche le sol : de petits éclats, chacun à une place nouvelle à chaque fois.
     function splashes(t, x, z, much) {
         const out = []; for (let k = 0; k < 70 * much; k++) { const q = t * 2.6 + near01(k) * 9, turn = Math.floor(q), a = q - turn, b = near01(turn * 7.3 + k) * TAU, r = 1.5 + 22 * Math.sqrt(near01(turn * 3.1 + k * 1.9)), px = x + cos(b) * r, pz = z + sin(b) * r; out.push([px, C.ground(px, pz) + 0.1 + 0.25 * a, pz, 0.12 + 0.3 * a, 0.8, 0.9, 1, 0.55 * (1 - a), 3, 0]); }
@@ -249,5 +266,5 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
     // La même vie pour la lueur autour de la flamme : autour de 1, irrégulière.
     const seedOf = p => near01(p[0] * 1.7 + p[2] * 0.93), flicker = (t, seed) => 1 + 0.09 * sin(t * 7.3 + seed * 40) + 0.07 * sin(t * 12.7 + seed * 90) + 0.06 * sin(t * 2.1 + seed * 17) * sin(t * 19 + seed * 60);
 
-    root.YearWheelWonders = { MAT, glsl: { rainVs, top, matter, scorch, candle }, seedOf, flicker, crown, shofar, cradle, hornAt, mount, sinai, blaze, drops, splashes };
+    root.YearWheelWonders = { MAT, glsl: { rainVs, top, matter, scorch, candle }, seedOf, flicker, crown, shofar, cradle, hornAt, mount, sinai, blaze, drops, flakes, splashes };
 }(self));

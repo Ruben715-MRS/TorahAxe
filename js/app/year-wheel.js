@@ -1,7 +1,7 @@
 // =========================================================================
 // === « LA ROUE DE L'ANNÉE » : LA PROMENADE EN 3D ===
 // =========================================================================
-// La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les quêtes des autres mois dans js/yearWheelQuests.js, les formes dans js/yearWheelScene.js, js/yearWheelMonths.js et js/yearWheelTower.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
+// La géographie, la marche et la recherche du 'hamets sont dans js/yearWheelCore.js, les quêtes des autres mois dans js/yearWheelQuests.js, les formes dans js/yearWheelScene.js, js/yearWheelMonths.js, js/yearWheel770.js et js/yearWheelTower.js, le rendu dans js/gl3d.js. Ici : le personnage, la caméra
 // qui le suit, les panneaux et les portes vers le reste de l'application. Les textes : ui/fr.json et ui/en.js (yearwheel).
 // Pour que le téléphone suive : on ne dessine que ce qui est dans l'image (Gl3d.frustum), et le détail d'un mois n'est fabriqué que lorsqu'on s'en approche.
 const YearWheel = (function () {
@@ -263,7 +263,7 @@ const YearWheel = (function () {
     function airs() {
         const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, 326, 26), low = passing ? 0.3 : 1;
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
-        const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] + 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
+        const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] - 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
         const all = { playSouccaBand: inHut, playSimhaBand: on && !inHut ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
@@ -319,7 +319,7 @@ const YearWheel = (function () {
     let seenFolk = [], folkFrame = -1;
     function folk() {
         if (folkFrame === frames) return seenFolk; folkFrame = frames; seenFolk = [];
-        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && f[1] === 'ring' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'seat' || f[1] === 'cheer' ? 0.14 : f[1] === 'line' || f[1] === 'dance' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4], p[5] || 0]); }); });
+        Object.keys(Q.FOLK).forEach(id => { if (!detail[id] || !detail[id].mesh) return; const i = rank(id), since = doneAt[id] === undefined ? 0 : Math.max(0.01, clock - Math.max(0, doneAt[id])); Q.FOLK[id].forEach(f => { const p = id === 'Adar' && f[1] === 'ring' && world.leap && since ? Q.balconyAt(f, since) : Q.folkAt(i, f, clock, f[1] === 'ring' ? since : 0); seenFolk.push([f[0], p[0], p[1], p[2], p[3] * 1.65, f[1] === 'seat' || f[1] === 'cheer' ? 0.14 : f[1] === 'line' || f[1] === 'dance' || f[1] === 'hora' || (f[1] === 'ring' && since) ? 0.42 : 0, p[4], p[5] || 0]); }); });
         return seenFolk;
     }
     // Envoie une forme : `turn`, le cap de son mois. On garde la boule qui la contient, pour savoir si elle est dans l'image.
@@ -339,7 +339,8 @@ const YearWheel = (function () {
         // Le temps qu'il fait : l'orage autour du Sinaï, le ciel gris quand la pluie est venue en 'Hechvan.
         const st = sinaiState(), rainy = quests.Heshvan.done && mode === 'play' ? inMonth(rank('Heshvan')) * smooth(0, 3, clock - doneAt.Heshvan) : 0, stormy = mode === 'play' ? inMonth(SIVAN) * st.storm : 0;
         const fire = blazeState(), smoky = mode === 'play' ? inMonth(AV) * fire.smoke * 0.85 * (1 - 0.85 * smooth(42, 20, Math.hypot(me.x - vines[0], me.z - vines[1]))) : 0; roar(fire); revel(); selihot(); airs();   // dans les vignes de Tou BéAv, le ciel s'éclaircit
-        gloom += (Math.max(stormy, rainy, smoky) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > rainy ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
+        const snowy = mode === 'play' ? inMonth(rank('Tevet')) : 0;   // la neige de Tévet : un ciel blanc, un peu couvert
+        gloom += (Math.max(stormy, rainy, smoky, snowy * 0.4) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > Math.max(rainy, snowy * 0.4) ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
         const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;
         const focus = over ? [0, 20, 0] : [me.x + fwd[0] / flat * 42, me.y, me.z + fwd[2] / flat * 42], grid = size / 16, center = focus.map(v => Math.round(v / grid) * grid), key = center.join();
@@ -366,6 +367,7 @@ const YearWheel = (function () {
         // Le Séfer Torah est en lévitation : il monte et descend lentement, et tourne sur lui-même, un tour en trois quarts de minute.
         if (forms.sefer) { const y = C.TOWER.scroll + (calm() ? 0 : 1.1 * Math.sin(clock * 0.7)); add(forms.sefer.mesh, [0, y, 0], forms.sefer.r + 1, [0, y, 0, C.axisOf(0) + Math.PI + (calm() ? 0 : clock * 0.14)], undefined, forms.sefer.faces); }
         const high = !over && C.summitAt(me) ? 1 : 0; summit += (high - summit) * near(2, dt);
+        fx.snows.forEach(q => { if (forms.flakes) add(forms.flakes.mesh, [q[0], q[1] + q[3] / 2, q[2]], Math.hypot(q[4], q[3]), [q[0], q[1], q[2], q[3]], [q[5], 0, 0, q[4]], forms.flakes.faces, true); });
         fx.rains.forEach(q => { if (forms.drops) add(forms.drops.mesh, [q[0], q[1] + q[3] / 2, q[2]], Math.hypot(q[4], q[3]), [q[0], q[1], q[2], q[3]], [q[5], 0, 0, q[4]], forms.drops.faces, true); });
         if (!over) living(hero, me.x, me.y, me.z, me.yaw, stride, gait, 0.86);
         // Une lueur sur les morceaux tout proches ; avec un indice, une colonne de lumière sur le plus proche.
@@ -386,7 +388,7 @@ const YearWheel = (function () {
     const HOLDERS = [-32, -24, -16, -8, 8, 16, 24, 32], wicks = HOLDERS.map(() => 0);
     // Ce qui bouge dans les quêtes : les objets à trouver, les flammes, le grand feu, la pluie, la fête. `light` : la lumière qui éclaire les alentours.
     function effects(add, over) {
-        const out = { marks: [], candles: [], fires: [], clouds: [], rains: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
+        const out = { marks: [], candles: [], fires: [], clouds: [], rains: [], snows: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
         // Les bougies posées dans le décor : le chamach, la table de Chabbat, la recherche du 'hamets…
         fixed.concat(Object.values(detail)).forEach(p => (p.flames || []).forEach(f => out.candles.push(f)));
         C.MONTHS.forEach((m, i) => { if (over && finished(i)) { const p = C.toWorld(i, 443, 0); for (let k = 0; k < 4; k++) out.marks.push([p[0], 12 + k * 9, p[1], 9 - k]); } });
@@ -394,6 +396,12 @@ const YearWheel = (function () {
             const q = Q.QUESTS[id], s = quests[id], i = rank(id), a = Math.abs(turnTo(C.axisOf(i), C.angleAt(me.x, me.z))), since = s.done ? clock - doneAt[id] : -1; if (a > 0.9 && !over) return;
             if (id === 'Tishri' && !over) dayLamps(out);
             if (id === 'Heshvan') [[-40, 384, 17], [34, 372, 20], [4, 244, 14], [-6, 404, 15]].forEach((n, k) => { const w = C.toWorld(i, n[1], n[0] + 6 * Math.sin(clock * 0.05 + k)); out.clouds.push([w[0], 44 + k * 2, w[1], n[2]]); if (a < 0.5 && !over) out.rains.push([w[0], C.ground(w[0], w[1]), w[1], 41 + k * 2, n[2] * 0.8, 0.45]); });
+            // Tévet : il neige, dès que l'on arrive. De près autour de soi, plus large au loin ; vue des mois voisins, la neige tombe sur tout le mois.
+            if (id === 'Tevet' && !over && mode === 'play') {
+                const w = C.toWorld(i, 330, 0), much = inMonth(i); if (a < 0.6) out.snows.push([w[0], -3, w[1], 46, 84, 1]);
+                if (much > 0.02) out.snows.push([me.x, me.y - 4, me.z, 22, 15, 0.75 * much], [me.x, me.y - 4, me.z, 38, 38, much]);
+                if (a < 0.6) [[-50, 372, 19], [38, 384, 21], [-8, 330, 18], [54, 300, 16], [-44, 286, 16], [10, 240, 15]].forEach((n, k) => { const p = C.toWorld(i, n[1], n[0] + 6 * Math.sin(clock * 0.05 + k)); out.clouds.push([p[0], 47 + k % 3 * 2, p[1], n[2]]); });
+            }
             if (!over) q.items.forEach(t => {
                 const w = C.toWorld(i, t.u, t.v), y = C.ground(w[0], w[1]), got = s.got.indexOf(t.id) >= 0, d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d > 170) return;
                 if (q.kind === 'gather') { if (!got) { put(q.form === 'fruit' || !q.form ? t.id : q.form, w, y + 0.15 + 0.12 * Math.sin(clock * 2 + t.u), clock * 0.7 + t.u, 1.15); if (d < 26) out.marks.push([w[0], y + 0.6, w[1], 0.8]); } }
@@ -485,7 +493,7 @@ const YearWheel = (function () {
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { const m = S.PEOPLE[id](); forms[id] = make(m); forms[id + '~'] = make(S.thin(m, 0.12)); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
-        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
+        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { forms.flakes = make(S.flakes(2200)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
         restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
         const next = () => {

@@ -14,6 +14,7 @@
 // les 8 et 9 Tévet (Meguilat Taanit, dernier chapitre) ; Esther en Tévet (Esther 2:16) ; les sept espèces (Devarim 8:8) ; les mitsvot de Pourim (Esther 9:22, Méguila 7a-b) ; le 7 Adar (Méguila 13b).
 // les dix jours de techouva (js/yearWheelMonths.js, `tenDays`) : jeûne de Guedalia (Zacharie 8:19, Roch Hachana 18b) ; « cherchez Hachem » (Yechaya 55:6, Roch Hachana 18a) ; la techouva, la prière et la tsedaka (Roch Hachana 16b, Ounetané Tokef) ;
 // Chabbat Chouva (Hochéa 14:2) ; le repas de la veille de Kippour (Yoma 81b), le pardon demandé aux autres (Michna Yoma 8:9) ; « vous serez purs » (Vayikra 16:30) ; du rouge au blanc (Yechaya 1:18).
+// le 19 Kislev 5559 (1798), sortie de prison de Rabbi Chnéour Zalman de Liadi, auteur du Tanya, et le nom « Roch Hachana de la 'Hassidout » (chabad.org, « 19 Kislev ») ; la façade du 770 (js/yearWheel770.js).
 // À RELIRE PAR UN RAV : tous les textes de ces quêtes et ceux des dix cases (`ten_text_…`), l'ordre d'allumage montré en Kislev, et l'usage du mot « allumer » pour les stèles des jours de jeûne
 // (en Av : la phrase sur l'incendie, et le Temple montré en feu avec les mesures de la Michna Middot, donc celles du second Temple).
 (function (root, factory) {
@@ -39,13 +40,13 @@
         Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23], ['toubeav', 250, 40, 17, 'openTouBeav']] },
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 18], ['selihot', 366, -62, 21]] },
         Tishri: {
-            kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
-            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, 40, 17, 'openKippurGame'], ['simha', 404, 0, 13]]
+            kind: 'gather', told: true, end: [364, 44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, 34], [208, -36], [332, -6], [400, -74]]),
+            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, -40, 17, 'openKippurGame'], ['simha', 404, 0, 15]]
         },
         Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, -34, 15], ['ark', 262, 50, 18, 'openArkGame']] },
         Kislev: {
-            kind: 'gather', form: 'jug', end: [360, 0, 20], items: spots([1, 2, 3, 4, 5, 6, 7, 8], [[204, -36], [212, 40], [262, -56], [268, 58], [328, -72], [332, 74], [398, -46], [402, 48]]),
-            places: [['oil', 238, 0, 13], ['sevivon', 254, -34, 12]]
+            kind: 'gather', form: 'jug', end: [360, 0, 20], items: spots([1, 2, 3, 4, 5, 6, 7, 8], [[204, -36], [212, 40], [262, -56], [268, 58], [314, -36], [332, 74], [398, -46], [402, 48]]),
+            places: [['oil', 238, 0, 13], ['sevivon', 254, -34, 12], ['habad', C.HOUSE770.u - 9, C.HOUSE770.v, 17, 'sefOpenTanya']]
         },
         Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, -46], [354, 0]]), places: [['last', 206, -32, 13, 'openHanouka'], ['esther', 210, 34, 15], ['camp', 336, 18, 13]] },
         Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, -34], [203, 36], [258, -50], [258, 54], [330, -62], [330, 62], [392, 66]]), places: [['almond', 366, 0, 19]] },
@@ -104,14 +105,16 @@
     // Les canons à confettis : [u, v] en Adar, [x, z] sur le balcon d'Adar II. Ils partent chacun son tour.
     const CANNONS = [[317, -36], [226, 21], [322, 31], [226, -21]], CANNONS2 = [[-21, -(C.BALCONY.u - 4)], [21, -(C.BALCONY.u - 4)]], CANNON_MOUTH = 3.1;
     const VINES = { u: 250, v: 40 };   // la clairière de Tou BéAv
-    const FOLK = {
+// Sim'hat Torah : la ronde autour du Séfer Torah. Son milieu, son rayon, et combien ils sont.
+    const HORA = { u: 406, r: 7.4, count: 15 };
+        const FOLK = {
         Iyar: ring(['kid', 'manA', 'womanA', 'kid', 'manB', 'womanB'], 240, 0, 12.5).concat([['manA', 'at', 317, 13, 0.95], ['kid', 'at', 315, 16.5, 0.7], ['womanB', 'at', 317, 38, -0.9]]),
         Sivan: [['manA', 'at', 268, -34, 0], ['womanA', 'at', 264, -28, 0.1], ['kid', 'at', 270, -25, 0], ['manB', 'at', 272, 25, 0], ['womanB', 'at', 266, 31, -0.1], ['manC', 'at', 270, 37, 0], ['kid', 'at', 264, 25, 0]],
         Tamuz: [['manC', 'at', 350, -16, 0.4], ['womanB', 'at', 346, 17, -0.4]],
         // En Av, la ronde de Tou BéAv ne s'arrête jamais.
         Av: [['manB', 'at', 329, -16, 0.2], ['womanA', 'at', 328, 16, -0.2]].concat(ring(['whiteA', 'whiteB', 'whiteC', 'whiteA', 'whiteB', 'whiteC', 'whiteB'], VINES.u, VINES.v, 6.5).map(f => (f[1] = 'dance', f))),
         Elul: [['manA', 'line', 288, 40, 350, -46, 0], ['manB', 'line', 288, 40, 350, -46, 24], ['kid', 'line', 288, 40, 350, -46, 28], ['manC', 'line', 288, 40, 350, -46, 56]],
-        Tishri: [['manA', 'at', 372, -50, 2.6], ['kid', 'at', 367, -36, -2.4], ['womanA', 'at', 356, -58, 0.4], ['manC', 'at', 398, -8, 0.3], ['manB', 'at', 398, 8, -0.3]],
+        Tishri: [['manA', 'at', 372, 50, -2.6], ['kid', 'at', 367, 36, 2.4], ['womanA', 'at', 356, 58, -0.4]].concat(Array.from({ length: HORA.count }, (_, k) => ['rabbi' + 'ABCDE'[(k * 2) % 5], 'hora', HORA.u, 0, HORA.r, k / HORA.count * Math.PI * 2])),
         Heshvan: [['manB', 'line', 401.5, -62, 401.5, 62, 0]],
         Kislev: [['manA', 'at', 352, -9, 0.2], ['womanA', 'at', 351, 10, -0.2], ['kid', 'at', 349, -5, 0], ['kid', 'at', 348, 5, 0]],
         Tevet: [['manC', 'at', 358, 14, 0.4], ['womanB', 'at', 223, 29, Math.PI]],
@@ -127,6 +130,8 @@
         if (f[1] === 'at') { const p = C.toWorld(i, f[2], f[3]); return [p[0], p[1], C.axisOf(i) + f[4], 0, kid]; }
         // Au banquet : assis, on se balance ; debout, on saute sur place. Le dernier nombre : de combien le corps est au-dessus du sol (ou plus bas que lui, pour qui est assis).
         if (f[1] === 'seat' || f[1] === 'cheer') { const p = C.toWorld(i, f[2], f[3]), sit = f[1] === 'seat'; return [p[0], p[1], C.axisOf(i) + f[4] + (sit ? 0.16 : 0.4) * Math.sin(beat * 0.5), beat * 0.5, kid, sit ? (kid < 1 ? 0.05 : -0.5) + 0.05 * Math.sin(beat) : 0.55 * Math.abs(Math.sin(beat * 0.5))]; }
+        // Sim'hat Torah : tous du même pas, le visage vers la Torah. Les mains ne se lâchent pas.
+        if (f[1] === 'hora') { const a = f[5] + clock * 0.26, p = C.toWorld(i, f[2] - Math.cos(a) * f[4], f[3] + Math.sin(a) * f[4]); return [p[0], p[1], C.axisOf(i) - a, clock * 2.6, 1, 0.24 * Math.abs(Math.sin(clock * 2.6 * 1.65))]; }
         if (f[1] === 'dance') dance = clock + 1;
         if (f[1] === 'ring' || f[1] === 'dance') { const a = f[5] + dance * 0.3, p = C.toWorld(i, f[2] - Math.cos(a) * f[4], f[3] + Math.sin(a) * f[4]); return [p[0], p[1], C.axisOf(i) + (dance ? Math.PI / 2 - a : -a), dance * 0.3 * f[4], kid]; }
         const du = f[4] - f[2], dv = f[5] - f[3], len = Math.hypot(du, dv), s = (clock * 4 + f[6]) % len, p = C.toWorld(i, f[2] + du * s / len, f[3] + dv * s / len);
@@ -136,5 +141,5 @@
     // La ronde de Pourim, sur le balcon d'Adar II, autour de la méguila.
     const balconyAt = (f, dance) => { const a = f[5] + dance * 0.3; return [Math.sin(a) * 12, -(C.BALCONY.u + 12) - Math.cos(a) * 12, a + Math.PI / 2, dance * 3.6, small(f[0])]; };
 
-    return { balconyAt, QUESTS, FOLK, VINES, FEAST, READING, CANNONS, CANNONS2, CANNON_MOUTH, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
+    return { balconyAt, QUESTS, FOLK, HORA, VINES, FEAST, READING, CANNONS, CANNONS2, CANNON_MOUTH, BALCONY_END, fresh, load, ready, left, touch, take, goal, endOf, atEnd, placeAt, folkAt };
 }));
