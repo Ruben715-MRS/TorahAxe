@@ -4973,8 +4973,8 @@ function sdMenoraFigure() {
 // Le verset du prénom (fin de l'Amida, juste avant le dernier « Yihyou leratzon ») : un verset qui commence et finit par la première et la dernière lettre du prénom.
 // Liste : data/siddur/versets-prenoms.json (versets pour les prénoms, éd. Kehot). Un bouton à usage unique ouvre la liste ; le choix est gardé (sdPrefs.nameVerses),
 // le bouton est alors remplacé par le ou les versets, avec un petit réglage discret pour en changer.
-// Deux prénoms : un verset pour chacun, dans l'ordre des prénoms (Acheri haIch, au nom du Rav Elyashiv ; Choul'han Yossef, au nom du Rav Ovadia Yossef),
-// ou bien un seul verset, de la première lettre du premier à la dernière du second (Zékhèr David, cité par Torah-Box). Les deux usages sont proposés.
+// Deux prénoms : un verset pour chacun, dans l'ordre des prénoms (Achré haIch, au nom du Rav Elyashiv ; Choul'han Yossef, au nom du Rav Ovadia Yossef),
+// ou bien un seul verset, de la première lettre du premier à la dernière du second (avis rapporté par Torah-Box). Les deux usages sont proposés.
 // Le choix se fait en écrivant les prénoms séparés par un espace ; ils sont gardés (sdPrefs.nameText) pour rouvrir la liste au même endroit.
 let sdNameData = null;
 function sdLoadNameVerses() {
