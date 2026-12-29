@@ -494,7 +494,10 @@ test('Iyar : dans l’ordre des jours, le drapeau du 5 près de Nissan, puis Pes
 });
 test('Kislev : la toupie tourne sur sa pointe, et l’on ne passe pas au travers', () => {
     const m = S.sevivon(), hull = S.spun(), far = q => { let r = 0; for (let k = 0; k < q.v.length; k += 14) r = Math.max(r, Math.hypot(q.v[k], q.v[k + 2])); return r; }, low = q => Math.min(...Array.from({ length: q.v.length / 14 }, (_, k) => q.v[k * 14 + 1]));
-    assert.ok(Math.abs(far(m) - far(hull)) < 0.25, far(m) + ' / ' + far(hull)); assert.ok(Math.abs(low(m) - 1.2) < 0.01, 'la pointe sur le socle');
+    assert.ok(Math.abs(far(m) - far(hull)) < 0.25, far(m) + ' / ' + far(hull)); assert.ok(Math.abs(low(m) - 1.23) < 0.01, 'le bout au fond de la coupelle');
+    // La pointe prolonge le cube : aucun de ses coins ne dépasse des faces.
+    for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 1] < 5.04) assert.ok(Math.max(Math.abs(m.v[k]), Math.abs(m.v[k + 2])) < 2.6, 'un coin dépasse');
+    const cup = points(S.near('Kislev'), S.KIT.MAT.gold, C.SEVIVON.v, -C.SEVIVON.u, 1.2), y = cup.map(p => p[1]); assert.ok(Math.max(...y) - Math.min(...y) > 0.25, 'la coupelle retient le bout');
     let n = 0; for (let k = 9; k < m.v.length; k += 14) if (m.v[k] === S.KIT.MAT.sign) n++; assert.strictEqual(n, 16, 'quatre lettres');
     assert.match(read('js/app/year-wheel.js'), /forms\.sevivon\.mesh[^\n]*clock \* 2\.6/);
 });

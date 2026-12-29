@@ -128,7 +128,13 @@
 
     // --- 'Hanouka ------------------------------------------------------------------------------------------------------------------------------------------------------------------
     // La toupie, sans son socle, pointe en bas : l'écran la fait tourner. `spun` : la place qu'elle occupe en tournant, pour que l'on ne passe pas au travers.
-    function sevivon() { const s = new M(); s.style(COL.wood, MAT.wood).box(-2.6, 5, -2.6, 2.6, 10.2, 2.6, 0.35).lathe(0, 0, [[0, 1.2], [0.35, 1.7], [3.1, 5.1]], 4).lathe(0, 0, [[0.55, 10.2], [0.5, 13], [0, 13.1]], 12); ['נ', 'ג', 'ה', 'ש'].forEach((l, k) => { const a = k * PI / 2; put(s, q => plate(q, l, 4.9), [sin(a) * 2.7, 7.6, cos(a) * 2.7], { yaw: -a }); }); return s; }
+    function sevivon() { const s = new M(); s.style(COL.wood, MAT.wood).box(-2.6, 5, -2.6, 2.6, 10.2, 2.6, 0.35); taper(s, 0.2, 1.56, 2.27, 5.03); s.lathe(0, 0, [[0.55, 10.2], [0.5, 13], [0, 13.1]], 12); ['נ', 'ג', 'ה', 'ש'].forEach((l, k) => { const a = k * PI / 2; put(s, q => plate(q, l, 4.9), [sin(a) * 2.7, 7.6, cos(a) * 2.7], { yaw: -a }); }); s.style(COL.brass, MAT.gold).ball(0, 1.5, 0, 0.27, 12); return s; }
+    // La pointe : quatre pans droits dans le prolongement des quatre faces du cube, de la demi-largeur `r0` (en bas) à `r1` (en haut).
+    function taper(m, r0, y0, r1, y1) {
+        for (let k = 0; k < 4; k++) { const a = k * PI / 2, d = [cos(a), sin(a)], n = G.V.norm([d[0] * (y1 - y0), r0 - r1, d[1] * (y1 - y0)]), q = m.n; [[r0, y0, -1], [r1, y1, -1], [r1, y1, 1], [r0, y0, 1]].forEach(p => m.vertex([d[0] * p[0] - d[1] * p[0] * p[2], p[1], d[1] * p[0] + d[0] * p[0] * p[2]], n, p[0] * p[2] * 0.3, p[1] * 0.3)); m.quad(q, q + 1, q + 2, q + 3); }
+    }
+    // Son socle, et la coupelle de laiton où le bout arrondi est calé.
+    function topStand(m) { K.stand(m, 5, 1.2); m.style(COL.brass, MAT.gold).lathe(0, 0, [[1.15, 1.18], [1.08, 1.44], [0.92, 1.5], [0.74, 1.44], [0.42, 1.26], [0, 1.23]], 28); }
     const spun = () => new M().style(COL.wood, MAT.wood).lathe(0, 0, [[0, 1.2], [0.35, 1.7], [3.8, 5.1], [3.8, 10.2], [0.6, 10.2], [0.6, 13], [0, 13.1]], 16);
     // Un beignet : la pâte dorée, sa ceinture plus claire, le sucre glace et la confiture.
     function donut(m, r, k) {
@@ -381,7 +387,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         },
         Kislev(m, on) {
             on(s => { K.stand(s, 5.4, 1.6); put(s, q => jug(q, true), [0, 1.6, 0], { size: 4.2 }); }, 238, 0);
-            on(s => K.stand(s, 5, 1.2), C.SEVIVON.u, C.SEVIVON.v); on(donuts, C.DONUTS.u, C.DONUTS.v);
+            on(topStand, C.SEVIVON.u, C.SEVIVON.v); on(donuts, C.DONUTS.u, C.DONUTS.v);
             // Des maisons aux fenêtres éclairées, un peu de neige sur les toits.
             [[208, -14, 0.2], [206, 18, -0.2], [262, 34, -0.4], [330, 52, -0.5], [404, 74, -0.4], [404, -74, 0.4]].forEach(p => on(s => { home(s, 10, 8, 8); s.style([2.2, 1.3, 0.45], MAT.glow).box(1.8, 3.4, 4, 3.6, 5.6, 4.1); s.style(lin('#eef2f6'), MAT.plaster).box(-5.3, 8.3, -4.3, 5.3, 8.9, 4.3, 0.25); }, p[0], p[1], p[2]));
             [[258, 8], [336, 34], [330, -30], [212, 56], [398, 20]].forEach((p, k) => on(s => cypress(s, k + 4), p[0], p[1])); wild(m, 8, 150, [lin('#6f8296'), lin('#8496a6')], [lin('#dfe8f0')], (u, v) => abs(v - C.HOUSE770.v) > 19 || u < 327 || u > 358);
