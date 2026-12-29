@@ -421,7 +421,8 @@ function michnaCommParagraphs(c, i) {
 function michnaChrono() {
     const box = toolEl('tool-michna-chrono');
     if (!box || box.firstChild || typeof chrAddTargetButton !== 'function' || typeof ChronologieCore === 'undefined') return;
-    chrAddTargetButton(box, model => ChronologieCore.forText(model, 'michna'), 'screen-tool-michna');
+    // L'écran peut se réafficher avant que la frise soit chargée : on revérifie au moment d'ajouter, sinon le bouton vient en double.
+    chrAddTargetButton(box, model => ChronologieCore.forText(model, 'michna'), 'screen-tool-michna', () => !box.firstChild);
 }
 
 function michnaRender() {

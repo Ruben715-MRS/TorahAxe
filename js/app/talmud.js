@@ -535,7 +535,8 @@ function talmudCommParagraphs(page, seg) {
 function talmudChrono() {
     const box = toolEl('tool-talmud-chrono');
     if (!box || box.firstChild || typeof chrAddTargetButton !== 'function' || typeof ChronologieCore === 'undefined') return;
-    chrAddTargetButton(box, model => ChronologieCore.forText(model, 'talmud'), 'screen-tool-talmud');
+    // L'écran peut se réafficher avant que la frise soit chargée : on revérifie au moment d'ajouter, sinon le bouton vient en double.
+    chrAddTargetButton(box, model => ChronologieCore.forText(model, 'talmud'), 'screen-tool-talmud', () => !box.firstChild);
 }
 
 function talmudRender() {
