@@ -506,6 +506,12 @@ test('Kislev : le panier de beignets, plus haut que l’enfant, et rien autour n
     assert.ok(Math.max(...dough.map(p => p[1])) - y0 > 8); assert.ok(dough.every(p => Math.hypot(p[0] - D.v, p[2] + D.u) < 5.6), 'rien ne dépasse du panier');
     Q.QUESTS.Kislev.items.forEach(t => assert.ok(Math.hypot(t.u - D.u, t.v - D.v) > 12, 'fiole ' + t.id)); assert.ok(m.i.length / 3 < 90000, 'triangles : ' + m.i.length / 3);
 });
+test('une croix réduit chaque panneau à son titre, et il le reste quand on repasse devant', () => {
+    const js = read('js/app/year-wheel.js'), css = read('css/mishkan-game.css');
+    assert.match(js, /classList\.contains\('is-card'\)\) cross\(\);/); assert.match(js, /ui\.note\.append\(x\); fold\(folded\.has\(noteKey\)\);/);
+    assert.match(css, /\.is-title > :not\(b\):not\(\.yw-fold\) \{ display: none; \}/);
+    const T = JSON.parse(read('ui/fr.json')).yearwheel; assert.ok(T.note_less && T.note_more);
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });

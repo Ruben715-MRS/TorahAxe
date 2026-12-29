@@ -233,6 +233,16 @@
 .yw-bottom .mg-visit-note.is-small .yw-text, .yw-bottom .mg-visit-note.is-small .yw-small { display: none; }
 .yw-bottom .mg-visit-note.is-small b { margin: 0; }
 .yw-bottom .mg-visit-note.is-small .mg-btn { width: auto; margin: 0; }
+/* La croix d'un panneau : elle le réduit à son titre, puis devient un « + » pour le rouvrir. */
+.yw-bottom .mg-visit-note.is-card { position: relative; }
+.yw-bottom .mg-visit-note.is-card b { padding-right: 34px; }
+.yw-fold { position: absolute; top: 0; right: 0; width: 46px; height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 26px !important; line-height: 1; }
+.yw-bottom .mg-visit-note.is-small { padding-right: 46px; }
+.yw-bottom .mg-visit-note.is-small b { padding-right: 0; }
+.yw-bottom .mg-visit-note.is-small .yw-fold { top: 50%; transform: translateY(-50%); }
+.yw-bottom .mg-visit-note.is-title { width: fit-content; cursor: pointer; }
+.yw-bottom .mg-visit-note.is-title > :not(b):not(.yw-fold) { display: none; }
+.yw-bottom .mg-visit-note.is-title .yw-fold { transform: rotate(45deg); }
 .yw-acts { display: flex; gap: 8px; }
 .yw-acts .mg-btn { flex: 1; }
 .yw-bottom .mg-visit-note.is-small .is-quiet { display: none; }

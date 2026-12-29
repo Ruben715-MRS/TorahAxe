@@ -6893,6 +6893,8 @@ window.TORAHAXE_UI = {
     "at_egypt": "The gate of Pesach",
     "text_egypt": "Behind this gate lies Egypt: the slavery, Pharaoh and the ten plagues. Go in if you want to live through them!",
     "enter_egypt": "Enter Egypt",
+    "note_less": "Collapse to title",
+    "note_more": "Reopen",
     "title": "The Wheel of the Year",
     "subtitle": "Walk through the twelve months, step into the festivals and climb the tower.",
     "quit": "Quit",

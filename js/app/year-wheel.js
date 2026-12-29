@@ -57,7 +57,7 @@ const YearWheel = (function () {
         ui.where = el('div', 'yw-where'); ui.count = button('mg-icon yw-count', '', hint); ui.count.hidden = true;
         // Dehors, puis « Quitter » : une seule touche ramène au titre.
         top.append(button('mg-icon mg-quit', T('quit'), showTitle), ui.where, ui.count, button('mg-icon', T('map'), showMap));
-        note.setAttribute('role', 'status'); note.hidden = true; low.append(note); note.addEventListener('click', e => { if (e.target.closest('button')) return; notedAt = clock; note.classList.remove('is-small'); });
+        note.setAttribute('role', 'status'); note.hidden = true; low.append(note); note.addEventListener('click', e => { if (!e.target.closest('button')) fold(false); });
         pad.append(knob); pad.setAttribute('aria-hidden', 'true');
         const move = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1, l = Math.max(1, Math.hypot(x, y)); stick = [x / l, y / l]; knob.style.transform = 'translate(' + stick[0] * 38 + 'px,' + stick[1] * 38 + 'px)'; };
         pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); });
@@ -67,10 +67,14 @@ const YearWheel = (function () {
         layerPlay(top, low, pad, hop); ui.note = note; pad.style.pointerEvents = 'auto'; here = null; noteKey = '';
     }
     function layerPlay(...nodes) { ui.layer.replaceChildren(...nodes); }
-    function say(key, fill) { if (!ui.note || key === noteKey) return; noteKey = key; notedAt = clock; ui.note.classList.remove('is-act', 'is-card', 'is-small'); ui.note.replaceChildren(); ui.note.hidden = !key; if (key) fill(ui.note); }
+    function say(key, fill) { if (!ui.note || key === noteKey) return; noteKey = key; notedAt = clock; ui.note.classList.remove('is-act', 'is-card', 'is-small', 'is-title'); ui.note.replaceChildren(); ui.note.hidden = !key; if (!key) return; fill(ui.note); if (ui.note.classList.contains('is-card')) cross(); }
+    // La croix, en haut à droite d'un panneau : elle le réduit à son titre. Elle devient alors un « + », qui le rouvre, comme un toucher sur le titre. `folded` : les panneaux que le joueur a réduits le restent quand il repasse devant.
+    const folded = new Set();
+    function fold(on) { const n = ui.note, x = n.querySelector('.yw-fold'); if (on) folded.add(noteKey); else folded.delete(noteKey); notedAt = clock; n.classList.remove('is-small'); n.classList.toggle('is-title', on); if (x) { x.setAttribute('aria-label', T(on ? 'note_more' : 'note_less')); x.setAttribute('aria-expanded', String(!on)); } }
+    function cross() { const x = button('yw-fold', '×', () => fold(!ui.note.classList.contains('is-title'))); x.addEventListener('mousedown', e => e.preventDefault()); ui.note.append(x); fold(folded.has(noteKey)); }
     // Sur un téléphone, un panneau déjà lu se réduit à son titre et à sa porte, pour laisser voir le personnage ; un toucher le rouvre.
     const little = () => Math.min(canvas.clientWidth, canvas.clientHeight) < 520;
-    function shrink() { if (ui.note && !ui.note.hidden && ui.note.classList.contains('is-card') && little() && clock - notedAt > 6) ui.note.classList.add('is-small'); }
+    function shrink() { if (ui.note && !ui.note.hidden && ui.note.classList.contains('is-card') && !ui.note.classList.contains('is-title') && little() && clock - notedAt > 6) ui.note.classList.add('is-small'); }
     function card(name, he, text, small, acts) {
         return box => {
             const b = el('b', '', name); if (he) b.append(hebrew(he)); box.append(b, el('span', 'yw-text', text)); box.classList.add('is-card');
