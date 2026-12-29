@@ -366,7 +366,7 @@ const MishkanGame = (function () {
         });
         if (inner.at && inner.since >= 0) parts.push({ mesh: panMesh, t: 9 });
         dust = dust.filter(d => clock - d.born < 1.5);
-        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, dust, fires, incense: inner.at && inner.since >= 0 ? clock - inner.since : -1 });
+        const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, high: 1 - ease(30, 75, c.eye[1]), dust, fires, incense: inner.at && inner.since >= 0 ? clock - inner.since : -1 });
         if (game && game.phase === 'place' && mode === 'play') game.spots.forEach(p => { for (let k = 0; k < 4; k++) puffs.push([p.x, 0.25 + k * 0.55, p.z, 1.1 - k * 0.18, 1.6, 1.0, 0.25, 0.42 + 0.14 * Math.sin(clock * 4 - k), 3, 0]); });
         const pillar = ease(0, 1, night) * cloud;
         vp = engine.frame({

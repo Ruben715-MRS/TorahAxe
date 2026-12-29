@@ -650,8 +650,10 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
     const CLOUD = [];
     for (let k = 0; k < 46; k++) CLOUD.push({ x: 18 + rnd() * 34, y: 11.5 + rnd() * 3.5, z: 18.5 + rnd() * 13, s: 4.2 + rnd() * 2.6, seed: rnd(), order: 0.35 + rnd() * 0.5 });
     for (let k = 0; k < 62; k++) { const h = k / 61, a = rnd() * 6.28, r = rnd() * (5 + h * 8); CLOUD.push({ x: 32 + Math.cos(a) * r, y: 15 + h * 66, z: 25 + Math.sin(a) * r, s: 6 + h * 7 + rnd() * 3, seed: rnd(), order: 0.55 * (1 - h) }); }
+    // La colonne se prolonge très haut dans le ciel, où elle se défait peu à peu (`thin`) ; `s.high` l'efface quand on regarde d'en haut, sinon elle cacherait le camp.
+    for (let k = 0; k < 54; k++) { const h = k / 53, a = rnd() * 6.28, r = rnd() * (12 + h * 5); CLOUD.push({ x: 32 + Math.cos(a) * r, y: 80 + h * 135, z: 25 + Math.sin(a) * r, s: 14 + h * 6 + rnd() * 4, seed: rnd(), order: 0, high: true, thin: 1 - 0.75 * smooth(0.6, 1, h) }); }
     // `s.incense` : depuis quand l'encens brûle dans le Saint des saints (-1 : pas encore).
-    // `s` : { time, built(id) (secondes depuis la pose, ou -1), cloud (0 à 1), night, dust: [{ x, y, z, born, size }] }.
+    // `s` : { time, built(id) (secondes depuis la pose, ou -1), cloud (0 à 1), high (0 à 1 : le haut de la nuée), night, dust: [{ x, y, z, born, size }] }.
     function puffs(s) {
         const out = [], t = s.time;
         s.dust.forEach(d => { const a = (t - d.born) / 1.4; if (a < 0 || a > 1) return; out.push([d.x + d.dx * a, d.y + 0.9 * a, d.z + d.dz * a, d.size * (0.5 + a * 1.3), 0.62, 0.46, 0.3, 0.42 * (1 - a) * (1 - a), 0, d.seed]); });
@@ -676,7 +678,7 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
             out.push([f.x, 0.9, f.z, 2.4, 0.5, 0.2, 0.05, 0.4 + 0.05 * Math.sin(t * 9 + n), 3, 0]);
             const puffs = f.near ? 9 : 5; for (let k = 0; k < puffs; k++) { const a = (t * 0.07 + k / puffs + n * 0.13) % 1; out.push([f.x + a * 2.6 * Math.sin(n + 1), 1.4 + a * 15, f.z + a * 1.8 * Math.cos(n * 2), 0.4 + a * 2, 0.5, 0.47, 0.45, 0.24 * (1 - a) * Math.min(1, a * 7), 0, k * 0.17 + n * 0.05]); }
         });
-        if (s.cloud > 0) CLOUD.forEach(c => { const a = Math.min(1, Math.max(0, (s.cloud - c.order * 0.6) / 0.4)); if (!a) return; const e = 1 - (1 - a) * (1 - a); out.push([c.x + Math.sin(t * 0.13 + c.seed * 20) * 0.9, c.y + (1 - e) * 45 + Math.sin(t * 0.17 + c.seed * 9) * 0.5, c.z + Math.cos(t * 0.11 + c.seed * 14) * 0.9, c.s * (0.6 + 0.4 * e), 1, 1, 1, 0.82 * e, 2, c.seed]); });
+        if (s.cloud > 0) CLOUD.forEach(c => { const a = Math.min(1, Math.max(0, (s.cloud - c.order * 0.6) / 0.4)), w = c.high ? c.thin * s.high : 1; if (!a || !w) return; const e = 1 - (1 - a) * (1 - a); out.push([c.x + Math.sin(t * 0.13 + c.seed * 20) * 0.9, c.y + (1 - e) * 45 + Math.sin(t * 0.17 + c.seed * 9) * 0.5, c.z + Math.cos(t * 0.11 + c.seed * 14) * 0.9, c.s * (0.6 + 0.4 * e), 1, 1, 1, 0.82 * e * w, 2, c.seed]); });
         return out;
     }
 
