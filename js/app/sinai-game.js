@@ -203,11 +203,12 @@ const SinaiGame = (function () {
     function chord(list, len, volume) { const ctx = ctxNow(); if (ctx && typeof playNote === 'function') list.forEach((f, k) => playNote(ctx, f, ctx.currentTime + 0.02 + k * 0.12, len, { type: 'sine', volume, attack: len * 0.3 })); }
     function strike() {
         const a = near01(Math.floor(clock * 7)) * 6.283, m = mountAt(); bolt = { at: clock, x: m[0] + Math.cos(a) * 70, z: m[2] + 30 + Math.sin(a) * 45, seed: Math.floor(clock * 10) };
-        later(() => { if (roaring()) { sound('playThunderSound'); buzz(20); } }, 350 + 500 * near01(bolt.seed));
+        later(() => { if (roaring()) { sound('playSinaiThunder'); buzz(20); } }, 350 + 500 * near01(bolt.seed));
     }
     const roaring = () => { const id = idOf(); return !passing && mode === 'play' && (id === 'storm' || id === 'walk' || id === 'lift' || id === 'gift' && since() < C.GIFT[1].at - 0.8); };
     function ambience() {
         if (roaring() && clock > nextBolt) { const early = idOf() === 'storm' ? 1 - smooth(0, 9, since()) : 0; nextBolt = clock + 2.1 + 2.4 * near01(Math.floor(clock * 3)) + 1.6 * early; strike(); }
+        if (!roaring()) sound('stopSinaiThunder', 0.8);
         if (!roaring() && horn > clock) { horn = 0; sound('stopShofarSound', 0.8); }      // et le chofar se tait avec le monde
         if (roaring() && clock >= horn && clock > act.at + 0.5) { const force = at => 0.05 + 0.17 * (idOf() === 'storm' ? smooth(0, 15, at) : 1); horn = clock + BLAST; chofar(force(since()), force(since() + BLAST)); }
         if (mode !== 'play' || clock < tune) return;
@@ -517,7 +518,7 @@ const SinaiGame = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; horn = 0; sound('stopShofarSound'); }
+    function pause() { running = false; horn = 0; sound('stopShofarSound'); sound('stopSinaiThunder'); }
 
     // --- Le montage --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
@@ -532,7 +533,7 @@ const SinaiGame = (function () {
         new MutationObserver(() => root && resume()).observe(root, { attributes: true, attributeFilter: ['class'] });
     }
     function open(node, onLeave) {
-        close(); sound('loadShofarSound');
+        close(); sound('loadShofarSound'); sound('loadSinaiThunder');
         root = node; onLeft = onLeave; leave = () => { close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas'); canvas.setAttribute('aria-hidden', 'true');
         ui = { pins: el('div', 'dt-pins'), layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')), turn: turnHint(T('turn')) };

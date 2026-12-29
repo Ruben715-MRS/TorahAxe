@@ -48,6 +48,7 @@ function openExodusGame(fromScreen) {
     if (raw && ExodusGameArt.KINDS.indexOf(raw.hero) >= 0) exodusgameHero = raw.hero;
     exodusgameWire();
     if (typeof loadShofarSound === 'function') loadShofarSound();
+    if (typeof loadSinaiThunder === 'function') loadSinaiThunder();
     exodusgameSetup();
 }
 
@@ -57,6 +58,7 @@ function exodusgameStop() {
     cancelAnimationFrame(exodusgameFrame);
     clearTimeout(exodusgameTimer);
     if (typeof stopShofarSound === 'function') stopShofarSound();
+    if (typeof stopSinaiThunder === 'function') stopSinaiThunder();
     exodusgameFrame = 0;
 }
 
@@ -191,6 +193,7 @@ function exodusgamePause() {
     if (exodusgameState === 'paused') { exodusgameRun(); return; }
     exodusgameState = 'paused';
     if (typeof stopShofarSound === 'function') stopShofarSound();
+    if (typeof stopSinaiThunder === 'function') stopSinaiThunder();
     cancelAnimationFrame(exodusgameFrame);
     exodusgameNote(t('exodusgame.paused'));
     exodusgamePauseLabel();
@@ -214,7 +217,7 @@ function exodusgameLoop(now) {
     ExodusGameCore.tick(g, dt).forEach(exodusgameEvent);
     // Les sons du Sinaï suivent l'image (une pause les retient).
     while (g.scene === 'torah' && exodusgameCue < EXODUSGAME_CUES.length && g.t >= EXODUSGAME_CUES[exodusgameCue][0]) {
-        const sound = EXODUSGAME_CUES[exodusgameCue][1] === 'shofar' ? window.playShofarSound : window.playThunderSound;
+        const sound = EXODUSGAME_CUES[exodusgameCue][1] === 'shofar' ? window.playShofarSound : window.playSinaiThunder;
         if (typeof sound === 'function') sound();
         if (typeof triggerHaptic === 'function') triggerHaptic('place');
         exodusgameCue += 1;

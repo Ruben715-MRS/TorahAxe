@@ -134,7 +134,7 @@ const YearWheel = (function () {
         ui.count.hidden = finished(here) || !(id || here === 0); ui.count.textContent = T(id ? 'count_' + id : 'count', { n, total: of });
     }
     // Le geste final d'un mois.
-    const FINAL_SOUND = { Sivan: 'playThunderSound', Elul: 'playShofarSound', Adar: 'playTambourineSound', Heshvan: 'playThunderSound' };
+    const FINAL_SOUND = { Sivan: 'playSinaiThunder', Elul: 'playShofarSound', Adar: 'playTambourineSound', Heshvan: 'playThunderSound' };
     function finish(id) {
         quests[id].done = true; doneAt[id] = clock; hintUntil = -1; told = null; sound(FINAL_SOUND[id] || 'playVictorySound'); buzz(20); noteKey = ''; count(); save();
         if (id === 'Sivan') { sound('playShofarSound', { volume: 0.5 }); setTimeout(() => sound('playVictorySound'), 8600); }
@@ -223,12 +223,13 @@ const YearWheel = (function () {
     function blazeState() { const u = quests.Av.done ? clock - doneAt.Av : -1; return u < 0 ? { burn: 1, smoke: 1, soot: 1 } : { burn: 1 - smooth(0, 5, u), smoke: 1 - smooth(1, 9, u), soot: 1 - smooth(2, 10, u) }; }
     const quake = () => (mode === 'play' && here === SIVAN ? sinaiState().shake * smooth(130, 55, Math.hypot(me.x - peak[0], me.z - peak[1])) : 0);
     function thunderstorm(st) {
+        if (here !== SIVAN) sound('stopSinaiThunder', 1.2);
         if (here !== SIVAN && nextHorn > clock) { nextHorn = 0; sound('stopShofarSound', 1.2); }      // on quitte le mois : le chofar du Sinaï s'éteint
         if (mode !== 'play' || here !== SIVAN || passing || document.hidden) return;
         const d = Math.hypot(me.x - peak[0], me.z - peak[1]), close = smooth(220, 55, d);
         if (st.storm > 0.6 && clock > nextBolt) {
             const seed = Math.floor(clock * 10); bolt = { at: clock, seed }; nextBolt = clock + 2.4 + 3.2 * (Math.sin(seed * 12.9) * 0.5 + 0.5); const mine = canvas;
-            setTimeout(() => { if (canvas === mine && running && here === SIVAN) sound('playThunderSound'); }, 200 + d * 3);
+            setTimeout(() => { if (canvas === mine && running && here === SIVAN) sound('playSinaiThunder', 0.25 + 0.3 * close); }, 200 + d * 3);
         }
         // Le chofar : sans arrêt pendant l'orage, de plus en plus fort (Chemot 19:19) ; une fois la Torah donnée, quand on revient près de la montagne, avec un silence entre deux sonneries.
         const u = given(), storm = u < 0;
@@ -440,7 +441,7 @@ const YearWheel = (function () {
         if (!engine.lost()) draw(ms);
     }
     function resume() { if (running || !engine || !ui.ready || !root.getClientRects().length) return; running = true; last = 0; requestAnimationFrame(loop); }
-    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar', 'Hatikva'].forEach(q => sound('play' + q + 'Band', 0)); }
+    function pause() { running = false; nextHorn = 0; sound('stopShofarSound'); sound('stopSinaiThunder'); ['Adar', 'Elul', 'Soucca', 'Simha', 'Days', 'Kislev', 'Nissan', 'Iyar', 'Hatikva'].forEach(q => sound('play' + q + 'Band', 0)); }
 
     // --- Le montage ----------------------------------------------------------------------------------------------------------------------------------------------------------------
     function touch() {
@@ -460,7 +461,7 @@ const YearWheel = (function () {
     }
     let leave = () => {};
     function open(node, onLeave) {
-        close(); sound('loadShofarSound');
+        close(); sound('loadShofarSound'); sound('loadSinaiThunder');
         root = node; onLeft = onLeave; leave = () => { back = null; burnAt = -99; close(); onLeave(); };
         canvas = el('canvas', 'mg-canvas'); canvas.setAttribute('aria-hidden', 'true');
         ui = { layer: el('div', 'mg-safe'), veil: el('div', 'mg-veil', T('loading')) };

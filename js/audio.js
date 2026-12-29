@@ -142,15 +142,19 @@ function playThunderSound() {
 // Un vrai chofar, et non un son fabriqué : l'enregistrement des sonneries de l'Admor de Sitré Haïm, remis par Ruben (assets/sounds/chofar.m4a). C'est le seul chofar de l'application.
 // Chaque sonnerie est jouée entière : [début, fin] en secondes dans l'enregistrement.
 const SHOFAR_CALLS = { tekia: [0.42, 8.95], shevarim: [9.5, 12.98], terua: [12.97, 15.7], gedola: [16.88, 30.8] };
-let shofarBuffer = null, shofarLoading = null, shofarDecoder = null, shofarOn = null, shofarAsked = 0;
+let shofarBuffer = null, shofarLoading = null, shofarOn = null, shofarAsked = 0;
 // À l'ouverture d'un jeu où il sonne, pour qu'il parte à l'heure.
 function loadShofarSound() {
     if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
-    // Dans l'application iPhone, Capacitor livre les fichiers audio sans code de réponse (status 0, ok faux) : ce n'est pas une erreur.
-    if (!shofarLoading) shofarLoading = fetch('assets/sounds/chofar.m4a').then(r => { if (!r.ok && r.status !== 0) throw new Error(r.status); return r.arrayBuffer(); })
-        .then(data => new Promise((ok, no) => { shofarDecoder = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100); shofarDecoder.decodeAudioData(data, ok, no); }))
-        .then(buffer => { shofarBuffer = buffer; shofarDecoder = null; }).catch(e => { shofarLoading = null; console.warn('chofar', e); });
+    if (!shofarLoading) shofarLoading = fetchRecording('assets/sounds/chofar.m4a').then(buffer => { shofarBuffer = buffer; }).catch(e => { shofarLoading = null; console.warn('chofar', e); });
     return shofarLoading;
+}
+// Un enregistrement de l'application, prêt à jouer.
+const recordingDecoders = new Set();   // gardés le temps du décodage
+function fetchRecording(url) {
+    // Dans l'application iPhone, Capacitor livre les fichiers audio sans code de réponse (status 0, ok faux) : ce n'est pas une erreur.
+    return fetch(url).then(r => { if (!r.ok && r.status !== 0) throw new Error(r.status); return r.arrayBuffer(); })
+        .then(data => new Promise((ok, no) => { const decoder = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100), end = f => x => { recordingDecoders.delete(decoder); f(x); }; recordingDecoders.add(decoder); decoder.decodeAudioData(data, end(ok), end(no)); }));
 }
 // `call` : la sonnerie (la tékia par défaut) ; `volume` : sa force ; `to` : la force à la fin, quand elle grandit. Une seule sonnerie à la fois.
 function playShofarSound(o) {
@@ -170,6 +174,33 @@ function levelShofarSound(level) { const on = shofarOn; if (on) try { on.out.gai
 function stopShofarSound(fade) {
     shofarAsked++; const on = shofarOn; if (!on) return; shofarOn = null;
     try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3; const held = on.out.gain.value; on.out.gain.cancelScheduledValues(now); on.out.gain.setValueAtTime(held, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
+}
+
+// --- LE TONNERRE DU SINAÏ ---
+// Au don de la Torah, un vrai coup de tonnerre, remis par Ruben (assets/sounds/tonnerre.m4a) : le coup, puis six secondes de roulement. Les autres orages gardent `playThunderSound`.
+// Origine, d'après le fichier : « Thunder Sound effect », MrSoundtabel, https://www.youtube.com/watch?v=T-BOPr7NXME. Droits d'utilisation à confirmer.
+let sinaiThunderBuffer = null, sinaiThunderLoading = null, sinaiThunderOn = null, sinaiThunderAsked = 0;
+function loadSinaiThunder() {
+    if (typeof fetch !== 'function' || (typeof appSettings !== 'undefined' && !appSettings.sound)) return Promise.resolve();
+    if (!sinaiThunderLoading) sinaiThunderLoading = fetchRecording('assets/sounds/tonnerre.m4a').then(buffer => { sinaiThunderBuffer = buffer; }).catch(e => { sinaiThunderLoading = null; console.warn('tonnerre', e); });
+    return sinaiThunderLoading;
+}
+// Un nouveau coup couvre le roulement du précédent, qui s'efface. La hauteur change un peu d'un coup à l'autre.
+function playSinaiThunder(volume = 0.5) {
+    const ctx = getAudioCtx(); if (!ctx) return;
+    const ask = ++sinaiThunderAsked, since = Date.now();
+    if (!sinaiThunderBuffer) { loadSinaiThunder().then(() => { if (sinaiThunderBuffer && ask === sinaiThunderAsked && Date.now() - since < 800) playSinaiThunder(volume); }); return; }
+    stopSinaiThunder(1);
+    try {
+        const source = ctx.createBufferSource(), out = ctx.createGain(); source.buffer = sinaiThunderBuffer; source.playbackRate.value = 0.92 + 0.12 * Math.random();
+        out.gain.setValueAtTime(volume, ctx.currentTime); source.connect(out); out.connect(ctx.destination); source.start(ctx.currentTime + 0.01);
+        const mine = sinaiThunderOn = { ctx, source, out }; source.onended = () => { if (sinaiThunderOn === mine) sinaiThunderOn = null; out.disconnect(); };
+    } catch (e) {}
+}
+// Le roulement s'éteint : le monde fait silence, la partie est en pause, ou l'on s'en va.
+function stopSinaiThunder(fade) {
+    sinaiThunderAsked++; const on = sinaiThunderOn; if (!on) return; sinaiThunderOn = null;
+    try { const now = on.ctx.currentTime, long = fade > 0 ? fade : 0.3, held = on.out.gain.value; on.out.gain.cancelScheduledValues(now); on.out.gain.setValueAtTime(held, now); on.out.gain.linearRampToValueAtTime(0, now + long); on.source.stop(now + long + 0.02); } catch (e) {}
 }
 
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.

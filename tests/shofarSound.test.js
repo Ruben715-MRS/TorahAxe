@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), wait = () => new Promise(r => setTimeout(r, 20));
 function room(sound, reply) {
     const log = [], gain = () => ({ gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {}, setTargetAtTime() {} }, connect() {}, disconnect() {} });
-    const ctx = { currentTime: 0, state: 'running', destination: {}, createGain: gain, createBufferSource: () => ({ connect() {}, start: (at, from, long) => log.push(['start', from, +long.toFixed(2)]), stop: () => log.push(['stop']) }) };
+    const ctx = { currentTime: 0, state: 'running', destination: {}, createGain: gain, createBufferSource: () => ({ playbackRate: { value: 1 }, connect() {}, start: (at, from, long) => log.push(['start', from, long && +long.toFixed(2)]), stop: () => log.push(['stop']) }) };
     const box = { console, setTimeout, Date, appSettings: { sound }, fetch: u => { log.push(['fetch', u]); return Promise.resolve(Object.assign({ ok: true, status: 200, arrayBuffer: () => ({}) }, reply)); }, AudioContext: function () { return ctx; }, OfflineAudioContext: function () { this.decodeAudioData = (d, ok) => ok({}); } };
     box.window = box; vm.runInNewContext(read('js/audio.js') + ';this.calls = SHOFAR_CALLS;', box); return { box, log };
 }
@@ -27,4 +27,14 @@ test('La roue de l’année : le chofar du Sinaï s’entend, avant comme aprè
 test('dans l’application iPhone, le fichier arrive sans code de réponse (status 0) : le chofar sonne quand même', async () => {
     const a = room(true, { ok: false, status: 0 }); a.box.playShofarSound(); await wait(); assert.deepStrictEqual(a.log.map(l => l[0]), ['fetch', 'start']);
     const b = room(true, { ok: false, status: 404 }); b.box.console = { warn() {} }; b.box.playShofarSound(); await wait(); assert.deepStrictEqual(b.log.map(l => l[0]), ['fetch']);
+});
+test('le don de la Torah : un vrai tonnerre dans tous les jeux, qui se tait avec la partie ; les autres orages gardent le leur', async () => {
+    const { box, log } = room(true); box.playSinaiThunder(); await wait(); box.playSinaiThunder(0.3); box.stopSinaiThunder();
+    assert.deepStrictEqual(log.map(l => l[0]), ['fetch', 'start', 'stop', 'start', 'stop']); assert.strictEqual(log[0][1], 'assets/sounds/tonnerre.m4a');
+    const cut = room(true); cut.box.playSinaiThunder(); cut.box.stopSinaiThunder(); await wait(); assert.deepStrictEqual(cut.log.map(l => l[0]), ['fetch']);
+    const mute = room(false); mute.box.loadSinaiThunder(); mute.box.playSinaiThunder(); await wait(); assert.deepStrictEqual(mute.log, []);
+    const phone = room(true, { ok: false, status: 0 }); phone.box.playSinaiThunder(); await wait(); assert.deepStrictEqual(phone.log.map(l => l[0]), ['fetch', 'start']);
+    assert.ok(fs.statSync(path.join(__dirname, '../assets/sounds/tonnerre.m4a')).size > 5e4);
+    ['sinai-game', 'year-wheel', 'exodus-game'].forEach(f => { const s = read('js/app/' + f + '.js'); [/playSinaiThunder/, /loadSinaiThunder/, /stopSinaiThunder/].forEach(r => assert.match(s, r, f)); });
+    ['sinai-game', 'exodus-game'].forEach(f => assert.doesNotMatch(read('js/app/' + f + '.js'), /playThunderSound/)); assert.match(read('js/app/year-wheel.js'), /Heshvan: 'playThunderSound'/);
 });
