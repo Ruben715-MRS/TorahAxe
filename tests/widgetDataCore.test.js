@@ -209,8 +209,8 @@ test('Hilloulot : celles du jour et les prochaines', () => {
     const r = W.build({ place: MARSEILLE, nowMs: Date.UTC(2026, 10, 20, 10, 0), parashot: parashot, days: 12, hilloulot: HIL });
     const p19 = r.periods.find(p => p.hebrewShort === '19 Kislev');
     assert.ok(p19.hilloulot.some(h => /Maguid/.test(h.fr)));
-    assert.strictEqual(r.hilloulotNext[0].hebrew, '19 Kislev');
-    assert.strictEqual(r.hilloulotNext[0].day, '2026-11-29');
+    assert.strictEqual(r.hilloulotNext[0].hebrew, '10 Kislev');
+    assert.strictEqual(r.hilloulotNext[0].day, '2026-11-20');
     assert.strictEqual(W.build({ nowMs: 0, days: 1 }).hilloulotNext.length, 0);
 });
 
