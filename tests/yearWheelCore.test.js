@@ -82,14 +82,28 @@ test('’Hanouka sur la tour : une lumière de plus chaque soir, la nouvelle à 
         // Celui qui monte a le mur à sa droite : la première lumière est la plus proche du mur, la nouvelle la plus éloignée.
         assert.ok(far.slice(0, n).every((r, k) => !k || r < far[k - 1])); assert.ok(f[0][1] > y + 3.5);
     }
-    assert.ok(read('js/app/year-wheel.js').includes('if (!over) nightLamps(out);'), 'les flammes sont posées à chaque image');
+    assert.ok(read('js/app/year-wheel.js').includes('climbLamps(out); nightLamps(out);'), 'les flammes sont posées à chaque image');
     const fr = JSON.parse(read('ui/fr.json')).yearwheel, en = read('ui/en.js'); ['night_1', 'night_n', 'at_pourim3', 'text_pourim3'].concat([1, 2, 3, 4, 5, 6, 7, 8].map(n => 'text_night_' + n)).forEach(k => { assert.ok(fr[k], k); assert.ok(en.includes('"' + k + '":'), k); });
+});
+test('la tour : dix cases entre Roch Hachana et Kippour, dans l’ordre, posées sur la pente', () => {
+    const T = C.TOWER, D = C.CLIMB, got = [], feasts = []; let w = null;
+    for (let k = 0; k <= 400; k++) { const a = (T.span - T.flat2) * (0.9 + k / 400 * 9.4) / 22, p = onTower(a, D.r); if (!w) { w = C.walker(p[0], p[1], 0); w.y = solid.floorAt(p[0], p[1], C.rampY2(a) + 0.6); } else assert.ok(walk(solid, w, [p]), 'bloqué au jour ' + (0.9 + k / 400 * 9.4)); const n = C.climbAt(w); if (got[got.length - 1] !== n) got.push(n); feasts.push(n || C.feastOf(C.tishriAt(w))); }
+    assert.deepStrictEqual(got, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0]); assert.strictEqual(feasts[0], 'rosh'); assert.ok(feasts.includes('kippur'));
+    for (let n = 1; n <= 10; n++) { const a = C.climbAngle(n); [-0.045, 0, 0.045].forEach(e => [-3.5, 0, 3.5].forEach(x => { const r = D.r + x, y = C.rampY2(a + e - T.start), f = solid.floorAt(Math.sin(a + e) * r, -Math.cos(a + e) * r, y + 0.5) - y; assert.ok(f > 0.15 && f < 0.5, 'case ' + n + ' : ' + f); })); C.climbLamps(n).forEach(p => assert.ok(Math.hypot(p[0], p[2]) < T.r2 - 1.7)); }
+});
+test('le garçon : pas de sac, mais un talit katan par-dessus sa tunique, avec des tsitsit aux quatre coins', () => {
+    const m = S.PEOPLE.boy(), K = S.KIT.MAT, corners = new Set(), back = []; for (let k = 0; k < m.v.length; k += 14) { const x = m.v[k], y = m.v[k + 1], z = m.v[k + 2]; if (m.v[k + 9] === K.plain && m.v[k + 6] > 0.9 && y < 1.25 && y > 0.7) corners.add([Math.sign(x), Math.sign(z)].join()); if (y > 1.4 && y < 2.6 && Math.abs(x) < 0.3) back.push(z); }
+    assert.strictEqual(corners.size, 4); assert.ok(Math.max(...back) < 0.55, 'plus rien dans le dos');
 });
 test('la Méguila de la tour : le texte d’Esther, lettre pour lettre, à lire de droite à gauche en montant', () => {
     const plain = q => q.normalize('NFD').replace(/[\u05be\u05c0]/g, ' ').replace(/[^\u05d0-\u05ea ]/g, '').replace(/ +/g, ' ').trim(), book = JSON.parse(read('data/tanakh/esther.json'));
     assert.deepStrictEqual(S.MEGUILA.lines, book.chapters[0].slice(0, 8).map(plain));
     const T = C.TOWER, P = C.MEGUILA, m = S.TOWER.third(), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.photo && m.v[k + 13] > P.uv[1]) out.push([C.rampAngle(m.v[k], m.v[k + 2]), m.v[k + 12], m.v[k + 1] - C.rampY3(C.rampAngle(m.v[k], m.v[k + 2])), m.v[k + 13]]);
     assert.ok(out.length > 100); const a = out.slice().sort((p, q) => p[0] - q[0]), y = out.slice().sort((p, q) => p[2] - q[2]); assert.ok(a[0][1] > 0.99 && a[a.length - 1][1] < 0.01, 'le début est en bas de la montée'); assert.ok(y[0][3] > y[y.length - 1][3]); assert.ok(a[a.length - 1][0] < T.span - T.flat3 && y[0][2] > 2);
+    S.TOWER.third().v.forEach((q, k, v) => { if (k % 14) return; const g = C.rampAngle(v[k], v[k + 2]); if (Math.hypot(v[k], v[k + 2]) > 44 && g > a[0][0] + 0.03 && g < a[a.length - 1][0] - 0.03) assert.ok(v[k + 1] - C.rampY3(g) < 4.6, 'rien de haut devant'); });
+    // Rien du mur ne la traverse : les ceintures de laiton et les pierres restent derrière.
+    const near = Math.min(...Array.from({ length: m.v.length / 14 }, (q, k) => k * 14).filter(k => m.v[k + 9] === S.KIT.MAT.photo && m.v[k + 13] > P.uv[1]).map(k => Math.hypot(m.v[k], m.v[k + 2]))), belt = S.TOWER.base(), in3 = []; for (let k = 0; k < belt.v.length; k += 14) { const r = Math.hypot(belt.v[k], belt.v[k + 2]), q = C.rampAngle(belt.v[k], belt.v[k + 2]), h = belt.v[k + 1] - C.rampY3(q); if (r > T.inner - 1 && r < T.inner + 3 && q > a[0][0] && q < a[a.length - 1][0] && h > 2.6 && h < 8.6) in3.push(r); }
+    assert.ok(in3.length > 50 && Math.max(...in3) < near - 0.1, Math.max(...in3) + ' / ' + near);
     assert.ok(Math.abs(P.w / P.h - C.PHOTO.w / (C.PHOTO.h * (P.uv[3] - P.uv[1]))) < 0.01);
 });
 test('au sommet : on peut sauter de la table, mais pas tomber de la tour', () => {

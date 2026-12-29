@@ -104,7 +104,9 @@
         const m = new M(), posts = (s, h, w, mat, color) => [-6, 6].forEach(x => s.style(color, mat).box(x - w, -2, -w, x + w, h, w, 0.15).style(COL.brass, MAT.gold).box(x - w - 0.2, h - 0.7, -w - 0.2, x + w + 0.2, h, w + 0.2, 0.1));
         // Roch Hachana : on passe sous le chofar.
         over(m, 1.5, s => { posts(s, 10.4, 0.75, MAT.stone, COL.pale); s.style(COL.wood, MAT.wood).box(-7, 10.4, -1.1, 7, 13.6, 1.1, 0.2); put(s, q => plate(q, 'ראש השנה', 9.4), [0, 12, 1.25]); W.cradle(s, 0.6, 15.2, 13.6); put(s, q => shofar(q, 0.6), [0, 15.2, 0]); });
-        // Kippour : tout est blanc, et la porte est encore ouverte.
+        // Entre les deux, les dix cases des dix jours de techouva, celles du mois de Tichri, couchées sur la pente.
+        for (let k = 0; k < 10; k++) { const a = C.climbAngle(k + 1), e = 0.01; put(m, s => S.dayTile(s, k, C.CLIMB), at(a, C.CLIMB.r, ramp2(a)), { yaw: a + PI / 2, tilt: Math.atan((ramp2(a + e) - ramp2(a - e)) / (2 * e * C.CLIMB.r)) }); }
+        // Kippour : tout est blanc, et la porte est encore ouverte.
         over(m, 9.5, s => {
             posts(s, 11, 0.7, MAT.stone, [0.93, 0.92, 0.88]); s.style([0.93, 0.92, 0.88], MAT.stone).box(-7, 11, -1, 7, 14, 1, 0.2); put(s, q => plate(q, 'כיפור', 9), [0, 12.5, 1.15]);
             [-1, 1].forEach(c => { s.style([0.9, 0.88, 0.83], MAT.wood).box(c * 5.15 - 0.2, -1.6, -6, c * 5.15 + 0.2, 10.2, -0.7, 0.08).style(COL.brass, MAT.gold); [2.5, 5.5, 8.5].forEach(y => s.box(c * 5.15 - 0.3, y - 0.2, -5.8, c * 5.15 + 0.3, y + 0.2, -0.9, 0.05)); });
@@ -157,20 +159,21 @@
         along(m, 0.085, lane, s => { posts(s, MAT.stone, COL.pale, COL.pale); s.style(COL.pale, MAT.stone).box(-7, 11, -1, 7, 14.6, 1, 0.2).style(COL.brass, MAT.gold).box(-4.8, 11.25, 0.95, 4.8, 14.35, 1.1, 0.05); printed(s, C.HANOUKA, 12.8, 1.13); });
         for (let n = 1; n <= 8; n++) along(m, C.NIGHTS.first + C.NIGHTS.step * (n - 1), C.NIGHTS.r, s => hanoukia(s, n));
         soft(m, () => { for (let n = 0; n < 8; n++) {
-            const a0 = C.third(C.NIGHTS.first + C.NIGHTS.step * (n + 0.32)), a1 = C.third(C.NIGHTS.first + C.NIGHTS.step * (n + 0.68)), foot = u => 3.4 - 1.5 * (1 - abs(2 * u - 1)), hem = [], a = u => mix(a0, a1, u), out = u => T.inner + 0.3 + 0.1 * sin(u * 22);
-            m.style(BLUE, MAT.cloth).sheet((u, v) => at(a(u), out(u), ramp3(a(u)) + mix(foot(u), 10, v)), 20, 3); for (let k = 0; k <= 20; k++) hem.push(at(a(k / 20), out(k / 20) + 0.05, ramp3(a(k / 20)) + foot(k / 20))); m.style(COL.brass, MAT.gold).tube(hem, 0.12, 5).rod(at(a0 - 0.01, T.inner + 0.35, ramp3(a0) + 10), at(a1 + 0.01, T.inner + 0.35, ramp3(a1) + 10), 0.16, 6);
+            const a0 = C.third(C.NIGHTS.first + C.NIGHTS.step * (n + 0.32)), a1 = C.third(C.NIGHTS.first + C.NIGHTS.step * (n + 0.68)), foot = u => 3.4 - 1.5 * (1 - abs(2 * u - 1)), hem = [], a = u => mix(a0, a1, u), out = u => T.inner + 0.95 + 0.1 * sin(u * 22);
+            m.style(BLUE, MAT.cloth).sheet((u, v) => at(a(u), out(u), ramp3(a(u)) + mix(foot(u), 10, v)), 20, 3); for (let k = 0; k <= 20; k++) hem.push(at(a(k / 20), out(k / 20) + 0.05, ramp3(a(k / 20)) + foot(k / 20))); m.style(COL.brass, MAT.gold).tube(hem, 0.12, 5).rod(at(a0 - 0.01, T.inner + 0.98, ramp3(a0) + 10), at(a1 + 0.01, T.inner + 0.98, ramp3(a1) + 10), 0.16, 6);
         } });
         // Pourim : le portique de toutes les couleurs, et la couronne.
         along(m, C.POURIM.from, lane, s => { posts(s, MAT.wood, GAY[3], GAY[2]); s.style(GAY[0], MAT.wood).box(-7, 11, -1, 7, 14.4, 1, 0.2); put(s, q => plate(q, 'פורים', 8.6), [0, 12.7, 1.15]); s.style(GAY[3], MAT.cloth).box(-2.2, 14.4, -0.95, 2.2, 14.9, 0.95, 0.2); put(s, q => K.crown(q, 0.36), [0, 14.88, 0]); });
+        // Elle passe devant les ceintures de laiton du mur (`ring`, dans `base`), qui dépassent de 0,75.
         // La Méguila, déroulée le long du mur : elle se lit de droite à gauche, dans le sens où l'on monte. Un bâton de bois à chaque bout.
-        const P = C.MEGUILA, R = T.inner + 0.75, b0 = C.third(C.POURIM.scroll), b1 = b0 + P.w / R, low = 2.6, page = (u, v, r) => { const a = mix(b1, b0, u); return at(a, r + 0.06 * sin(u * 30), ramp3(a) + low + v * P.h); };
+        const P = C.MEGUILA, R = T.inner + 1.3, b0 = C.third(C.POURIM.scroll), b1 = b0 + P.w / R, low = 2.6, page = (u, v, r) => { const a = mix(b1, b0, u); return at(a, r + 0.06 * sin(u * 30), ramp3(a) + low + v * P.h); };
         m.style([1, 1, 1], MAT.photo).sheet((u, v) => page(u, v, R), 72, 2, (u, v) => [mix(P.uv[0] + 0.001, P.uv[2] - 0.001, u), mix(P.uv[3] - 0.002, P.uv[1] + 0.002, v)]);
         [[b0, -0.35], [b1, 0.35]].forEach(q => { const a = q[0] + q[1] / R, y = ramp3(q[0]) + low; m.style(COL.parchment, MAT.wood).rod(at(a, R + 0.1, y), at(a, R + 0.1, y + P.h), 0.5, 14); m.style(COL.wood, MAT.wood).rod(at(a, R + 0.1, y - 1.3), at(a, R + 0.1, y + P.h + 1.3), 0.2, 10); [y - 0.05, y + P.h + 0.05].forEach(h => { const c = at(a, R + 0.1, h); m.style(COL.silver, MAT.gold).rod([c[0], h - 0.12, c[2]], [c[0], h + 0.12, c[2]], 0.72, 16); }); [y - 1.4, y + P.h + 1.4].forEach(h => m.ball(...at(a, R + 0.1, h), 0.32, 10)); });
         // Du côté du vide : la crécelle, puis une table de Michloa'h manot.
-        along(m, 0.745, 50.2, rattle, 0.5);
+        along(m, 0.895, 50.2, rattle, 0.5);
         along(m, 0.83, 50.3, s => { const F = S.TREATS; F.table(s, 5.4, 2.4, 2.1, COL.linen); put(s, q => F.basket(q, 'hamantash', 1.05, 0.7), [-1.35, 2.17, 0]); put(s, q => F.basket(q, 'pomegranate', 0.85, 0.7), [0.95, 2.17, 0]); put(s, q => F.bottle(q, '#4a1230'), [2.2, 2.17, 0.1]); }, PI / 2);
-        // Des mâts, et au-dessus de la rampe des guirlandes de fanions et des ballons.
-        const masts = [0.715, 0.77, 0.86, 0.915]; masts.forEach(f => { const a = C.third(f), y = ramp3(a); m.style(COL.wood, MAT.wood).rod(at(a, T.r3 - 1.5, y - 1), at(a, T.r3 - 1.5, y + 12.6), 0.3, 9); });
+        // Des mâts, avant et après la Méguila (rien de haut ne la cache quand on la lit du bord), et au-dessus de la rampe des guirlandes de fanions et des ballons.
+        const masts = [0.712, 0.878, 0.912]; masts.forEach(f => { const a = C.third(f), y = ramp3(a); m.style(COL.wood, MAT.wood).rod(at(a, T.r3 - 1.5, y - 1), at(a, T.r3 - 1.5, y + 12.6), 0.3, 9); });
         soft(m, () => masts.forEach((f, n) => {
             const a = C.third(f), y = ramp3(a), line = q => at(a, mix(T.inner + 0.2, T.r3 - 1.5, q), y + 12.4 - 1.1 * sin(PI * q)), rope = []; for (let k = 0; k <= 12; k++) rope.push(line(k / 12)); m.style(COL.linen, MAT.cloth).tube(rope, 0.06, 4);
             for (let k = 0; k < 8; k++) { const q = (k + 0.5) / 8; m.style(GAY[(k + n) % 5], MAT.cloth).sheet((u, v) => { const p = line(q + (u - 0.5) * 0.1 * (1 - v)); return [p[0], p[1] - v * 1.4, p[2]]; }, 2, 2); }

@@ -196,7 +196,8 @@ void main(){
     const withDrum = o => drum(S.person(Object.assign({ arms: 'shoulder' }, o)), 0.62, 3.36, -0.2, 0.42);
     function pack(m, color) { return m.style(color, 7).ball(0.02, 2.05, 0.42, 0.34, 12, 1.15).tube([[-0.2, 2.5, 0.22], [0, 2.42, 0.5], [0.24, 2.5, 0.22]], 0.05, 6); }
     // Les enfants : la même forme, plus petite à l'écran.
-    function boy(o) { return pack(S.person(Object.assign({ robe: lin('#1f8a92'), head: 'cap', headColor: lin('#f3eee2'), hair: lin('#3a2416'), belt: lin('#f2c14e') }, o)), lin('#b5793e')); }
+    // `light` : sans son sac (La roue de l'année).
+    function boy(o, light) { const m = S.person(Object.assign({ robe: lin('#1f8a92'), head: 'cap', headColor: lin('#f3eee2'), hair: lin('#3a2416'), belt: lin('#f2c14e') }, o)); return light ? m : pack(m, lin('#b5793e')); }
     function girl(o) {
         const q = Object.assign({ robe: lin('#c8503f'), head: 'none', hair: lin('#4a2b18'), belt: lin('#f2c14e'), wide: 1.05 }, o), m = S.person(q);
         m.style(q.hair, 9).ball(0, 3.1, 0.06, 0.275, 12, 1.02).tube([[0, 3.05, 0.26], [0.02, 2.7, 0.4], [0, 2.35, 0.42]], t => 0.12 * (1 - 0.45 * t), 8); m.style(lin('#f2c14e'), 7).ball(0, 2.36, 0.42, 0.09, 8).lathe(0, 0, [[0.262, 3.18], [0.29, 3.2], [0.27, 3.26]], 14);

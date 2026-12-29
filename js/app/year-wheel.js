@@ -181,6 +181,7 @@ const YearWheel = (function () {
         if (day) return say('omer' + day, card(T('omer', { n: day }), 'ספירת העומר', omerText(day)));
         // La montée de Tichri, puis le sommet.
         const feast = C.feastOf(C.tishriAt(me)), top = C.summitAt(me);
+        if (climbDays()) return;
         if (feast) return say('tishri' + feast, card(T('tishri_' + feast), '', T('text_' + feast)));
         if (thirdRamp()) return;
         if (C.onThird(me)) return say('third', card(T('at_third'), '', T('text_third')));
@@ -263,6 +264,17 @@ const YearWheel = (function () {
         if (!lit[n]) { lit[n] = clock + 0.01; lastLit = n; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound', { call: 'gedola' }); }
         const all = Object.keys(lit).length === 10; say('ten' + n + all, card(T('ten_' + n), '', T('ten_text_' + n), all ? T('ten_all') : '', [n === 10 && door('openKippurGame', T('to_kippour'))])); return true;
     }
+    // Les dix mêmes cases, sur la tour, entre Roch Hachana et Kippour : elles s'allument à mesure que l'on monte.
+    const climbed = {}; let lastClimb = 0;
+    function climbDays() {
+        const n = C.climbAt(me); if (!n) return false;
+        if (!climbed[n]) { climbed[n] = clock + 0.01; lastClimb = n; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (Object.keys(climbed).length === 10) sound('playShofarSound', { call: 'gedola' }); }
+        const all = Object.keys(climbed).length === 10; say('climb' + n + all, card(T('ten_' + n), '', T('ten_text_' + n), all ? T('ten_all') : '', [n === 10 && door('openKippurGame', T('to_kippour'))])); return true;
+    }
+    function climbLamps(out) {
+        if (Math.hypot(me.x, me.z) > C.TOWER.r1 || me.y < C.TOWER.top - 6 || me.y > C.TOWER.high + 6) return;
+        for (let n = 1; n <= 10; n++) if (climbed[n]) C.climbLamps(n).forEach(p => out.candles.push([p[0], p[1], p[2], 1.2 * smooth(0, 0.5, clock - climbed[n])]));
+    }
     // La troisième rampe de la tour : chaque 'hanoukia s'allume quand on arrive devant elle. La nouvelle lumière d'abord, puis les autres, une à une ; le chamach brûle déjà.
     const nights = {};
     function thirdRamp() {
@@ -286,8 +298,8 @@ const YearWheel = (function () {
     function airs() {
         const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, C.FLAG.u, C.FLAG.v), low = passing ? 0.3 : 1;
         const TAMUZ = rank('Tamuz'), portrait = C.toWorld(TAMUZ, C.HILOULA.u, C.HILOULA.v), near3 = mode === 'play' && here === TAMUZ; if (near3 !== songNear) { songNear = near3; sound('loadMashiachSong', near3); }
-        if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
-        const aroundHut = on && me.y < 5 && here === TISHRI ? C.nearSoucca(hut) : 0, dancing = on ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, inHut = aroundHut >= dancing ? aroundHut : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
+        if (on && (me.y < 3 && C.dayAt(hut) || C.climbAt(me))) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
+        const aroundHut = on && me.y < 5 && here === TISHRI ? C.nearSoucca(hut) : 0, dancing = on ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, inHut = aroundHut >= dancing ? aroundHut : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 || Object.keys(climbed).length === 10 && clock - climbed[lastClimb] < 14 ? 0.25 : 1;
         const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? (C.thirdAt(me) > 0 ? 0.8 : inside(rank('Kislev'))) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0, playMashiachBand: on && near3 ? smooth(38, 14, Math.hypot(me.x - portrait[0], me.z - portrait[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
@@ -445,7 +457,7 @@ const YearWheel = (function () {
             if (id === 'Heshvan' && here === i && !over) { out.rain = { x: me.x, z: me.z, much: grow }; out.rains.push([me.x, me.y - 3, me.z, 30, 24, grow], [me.x, me.y - 3, me.z, 42, 60, grow]); for (let k = 0; k < 7; k++) out.clouds.push([me.x + Math.sin(k * 0.9) * 62, 40 + (k % 3) * 4, me.z + Math.cos(k * 0.9) * 62, 21 * grow]); }
             if (id === 'Adar') { const z = Q.endOf(id, world.leap); if (since < 25 || !over) out.party = { x: z.x, z: z.z, much: since < 25 ? 1 : 0.35 }; }
         });
-        if (!over) nightLamps(out);
+        if (!over) { climbLamps(out); nightLamps(out); }
         return out;
     }
     const crossing = q => { const u = 312 + (clock * 5.2 + q[2]) % 98; return C.toWorld(0, u, q[1]).concat(u); };
@@ -544,7 +556,7 @@ const YearWheel = (function () {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
-            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); Object.keys(nights).forEach(n => { nights[n] = -99; }); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
+            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); [lit, climbed, nights].forEach(all => Object.keys(all).forEach(n => { all[n] = -99; })); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
             cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);

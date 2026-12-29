@@ -313,15 +313,17 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
     // Les dix jours de techouva : dix dalles, de la couronne de Roch Hachana à la balance de Kippour, avec la lettre de chaque jour. Elles passent du rouge au blanc :
     // « même rouges comme l'écarlate, vos fautes deviendront blanches comme la neige » (Yechaya 1:18). De chaque côté, une lampe qui s'allume quand on passe (js/app/year-wheel.js).
     function tenDays(m) {
-        const D = C.DAY, red = lin('#8c2420'), white = [0.9, 0.88, 0.84];
+        const D = C.DAY;
         soft(m, () => m.style(COL.pale, MAT.paving).sheet((a, b) => { const p = C.dayLine(a * 1.12 - 0.06), w = 1.7 * (b * 2 - 1); return [p.v + w * cos(p.yaw), 0.08, -p.u + w * sin(p.yaw)]; }, 60, 1));
-        C.DAYS.forEach((d, k) => put(m, s => {
-            const w = D.wide, l = D.deep, h = D.high, tone = [0, 1, 2].map(q => red[q] + (white[q] - red[q]) * Math.pow(k / 9, 1.3));
-            s.style(tone, MAT.stone).box(-w, -0.6, -l, w, h, l, 0.12);
-            s.style(COL.brass, MAT.gold); [-1, 1].forEach(c => s.box(c * (w - 0.55) - 0.09, h - 0.1, -l + 0.46, c * (w - 0.55) + 0.09, h + 0.05, l - 0.46, 0.02).box(-w + 0.46, h - 0.1, c * (l - 0.55) - 0.09, w - 0.46, h + 0.05, c * (l - 0.55) + 0.09, 0.02));
-            put(s, q => q.style(lin('#1d2c5e'), MAT.stitched).sheet((a, b) => [(a - 0.5) * 5.4, (b - 0.5) * 5.4, 0], 1, 1, (a, b) => K.spot(C.DAY_NAMES[k], 0.375 + a * 0.25, 0.11 + b * 0.78)), [0, h + 0.03, 0], { tilt: -PI / 2 });
-            [-1, 1].forEach(c => s.style(COL.brass, MAT.gold).lathe(c * D.lamp, 0, [[0.62, -0.4], [0.62, 0.2], [0.2, 0.45], [0.16, 2], [0.3, 2.15], [0.62, 2.5], [0.56, 2.52], [0, 2.3]], 14));
-        }, [d.v, 0, -d.u], { yaw: d.yaw }));
+        C.DAYS.forEach((d, k) => put(m, s => dayTile(s, k, D), [d.v, 0, -d.u], { yaw: d.yaw }));
+    }
+    // La case du jour k + 1, et ses deux lampes. `D` : ses mesures (C.DAY, ou C.CLIMB sur la tour).
+    function dayTile(s, k, D) {
+        const red = lin('#8c2420'), white = [0.9, 0.88, 0.84], w = D.wide, l = D.deep, h = D.high, tone = [0, 1, 2].map(q => red[q] + (white[q] - red[q]) * Math.pow(k / 9, 1.3));
+        s.style(tone, MAT.stone).box(-w, -0.6, -l, w, h, l, 0.12);
+        s.style(COL.brass, MAT.gold); [-1, 1].forEach(c => s.box(c * (w - 0.55) - 0.09, h - 0.1, -l + 0.46, c * (w - 0.55) + 0.09, h + 0.05, l - 0.46, 0.02).box(-w + 0.46, h - 0.1, c * (l - 0.55) - 0.09, w - 0.46, h + 0.05, c * (l - 0.55) + 0.09, 0.02));
+        put(s, q => q.style(lin('#1d2c5e'), MAT.stitched).sheet((a, b) => [(a - 0.5) * 5.4, (b - 0.5) * 5.4, 0], 1, 1, (a, b) => K.spot(C.DAY_NAMES[k], 0.375 + a * 0.25, 0.11 + b * 0.78)), [0, h + 0.03, 0], { tilt: -PI / 2 });
+        [-1, 1].forEach(c => s.style(COL.brass, MAT.gold).lathe(c * D.lamp, 0, [[0.62, -0.4], [0.62, 0.2], [0.2, 0.45], [0.16, 2], [0.3, 2.15], [0.62, 2.5], [0.56, 2.52], [0, 2.3]], 14));
     }
     const NEAR = {
         Iyar(m, on) {
@@ -488,5 +490,5 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         Shevat: () => { const m = new M(), y = C.monthGround(10, 240, 0) + 2.3; Q.QUESTS.Shevat.items.forEach((q, k) => put(m, s => { const f = ITEMS[q.id](); s.v = f.v; s.i = f.i; s.n = f.n; }, [-3.3 + k * 1.1, y, -240 + (k % 2 ? 1.2 : -1)], { size: 0.62 })); return m; }
     };
 
-    Object.assign(S, { TREATS: { table, basket, bottle, hamantash }, sevivon, spun, NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
+    Object.assign(S, { dayTile, TREATS: { table, basket, bottle, hamantash }, sevivon, spun, NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
 }(self));
