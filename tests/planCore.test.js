@@ -258,3 +258,34 @@ test('schedule : date de fin dépassée = tout ce qui reste aujourd\'hui ; plan 
     assert.deepStrictEqual(P.schedule(plan, plan.end + 3), [{ d: plan.end + 3, from: 45, to: 50 }]);
     assert.deepStrictEqual(P.schedule(P.markDone(plan, plan.end, 45, 50), plan.end), []);
 });
+
+test('au rythme : la même part chaque jour d\'étude, et la date de fin suit le rythme', () => {
+    const start = day(2026, 12, 6);
+    const days = [true, true, true, true, true, true, false];
+    const end = P.endForPace({ start: start, days: days }, 10, 3);
+    assert.strictEqual(end, day(2026, 12, 9));   // 3 + 3 + 3 + 1 : quatre jours
+    const plan = base({ total: 10, pace: 3, end: end });
+    assert.deepStrictEqual(P.schedule(plan, start).map(x => x.to - x.from), [3, 3, 3, 1]);
+    // Le Chabbat ne compte pas : une unité par jour, 7 unités, fin le dimanche suivant.
+    assert.strictEqual(P.endForPace({ start: start, days: days }, 7, 1), day(2026, 12, 13));
+    assert.strictEqual(P.suggestEnd(plan, start, null, 1), null);
+});
+
+test('un plan garde son unité « chapitre » ; au rythme, le retard se compte en jours', () => {
+    const plan = base({ src: { kind: 'michna', id: '@chass', by: 'chapter' }, total: 525, pace: 1, end: day(2028, 12, 1) });
+    assert.strictEqual(plan.src.by, 'chapter');
+    const td = P.today(plan, plan.start + 3);
+    assert.strictEqual(td.behindDays, 3);
+    assert.strictEqual(td.to - td.from, 4);
+});
+
+test('toute la Michna : l\'index compte les michnayot de chaque chapitre', () => {
+    const index = require('../data/michna/index.json');
+    let chapters = 0, mishnayot = 0;
+    index.sedarim.forEach(s => s.tractates.forEach(t => {
+        assert.deepStrictEqual(t.counts, require('../data/michna/' + t.id + '.json').chapters.map(c => c.length), t.id);
+        chapters += t.counts.length;
+        mishnayot += t.counts.reduce((a, b) => a + b, 0);
+    }));
+    assert.deepStrictEqual([chapters, mishnayot], [525, 4192]);
+});

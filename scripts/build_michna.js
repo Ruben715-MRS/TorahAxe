@@ -200,7 +200,7 @@ async function main() {
             }
             const masks = structure.map((mishnayot, ch) => mishnayot.map((_, i) => have.reduce((m, id, k) => m | (aligned[id][ch][i].length ? 1 << k : 0), 0)));
             fs.writeFileSync(path.join(DIR, 'counts-' + tr.id + '.json'), JSON.stringify({ v: 1, order: have, chapters: masks }));
-            meta[tr.id] = { chapters: structure.length, mishnayot: structure.reduce((n, ch) => n + ch.length, 0), comm: have };
+            meta[tr.id] = { chapters: structure.length, mishnayot: structure.reduce((n, ch) => n + ch.length, 0), comm: have, counts: structure.map(ch => ch.length) };
             console.log('✓', tr.id, have.join(','));
         }
     }
@@ -211,7 +211,7 @@ async function main() {
         source: 'Sefaria : Mishnah, version « Torat Emet 357 » (CC-BY-NC) ; commentateurs : voir js/app/michna.js (MICHNA_COMMENTATORS)',
         sedarim: SEDARIM.map(s => ({
             id: s.id, he: s.he, fr: s.fr,
-            tractates: s.tractates.map(t => ({ id: t[0], he: t[2], fr: t[3], chapters: meta[t[0]].chapters, mishnayot: meta[t[0]].mishnayot, comm: meta[t[0]].comm }))
+            tractates: s.tractates.map(t => ({ id: t[0], he: t[2], fr: t[3], chapters: meta[t[0]].chapters, mishnayot: meta[t[0]].mishnayot, comm: meta[t[0]].comm, counts: meta[t[0]].counts }))
         }))
     };
     fs.writeFileSync(path.join(DIR, 'index.json'), JSON.stringify(index));

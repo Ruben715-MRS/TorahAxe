@@ -104,9 +104,12 @@
     function days(entry) { return Math.max(1, entry.done - entry.start + 1); }
 
     function hasHadran(entry) { return !!entry && !!entry.src && HADRAN_KINDS.indexOf(entry.src.kind) >= 0; }
-    // Le Kaddich du siyoum (Kaddich Déit'hadata) se dit à la fin d'un traité complet de Guémara (ou d'un ordre entier de la Michna, qu'un plan
-    // ne couvre pas : un plan de Michna est un seul traité).
-    function hasKaddich(entry) { return !!entry && !!entry.src && entry.src.kind === 'talmud'; }
+    // Le Kaddich du siyoum (Kaddich Déit'hadata) se dit à la fin d'un traité complet de Guémara (ou d'un ordre entier de la Michna, ou de
+    // toute la Michna).
+    function hasKaddich(entry) {
+        var src = entry && entry.src;
+        return !!src && (src.kind === 'talmud' || (src.kind === 'michna' && src.id.charAt(0) === '@'));   // « @ » : un ordre ou toute la Michna
+    }
 
     return {
         KINDS: KINDS, emptyStore: emptyStore, normalize: normalize, normalizeEntry: normalizeEntry, doneDay: doneDay, fromPlan: fromPlan,

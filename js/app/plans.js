@@ -9,6 +9,8 @@
 const PLANS_KEY = 'torahaxe_plans_v1';
 const PLAN_MONTHS = ['janvier', tx('février'), 'mars', 'avril', 'mai', 'juin', 'juillet', tx('août'), 'septembre', 'octobre', 'novembre', tx('décembre')];
 const PLAN_DURATIONS = [1, 3, 6, 12, 24, 60];   // en mois
+const PLAN_QUANTITIES = [1, 2, 3];   // par jour d'étude ; « Autre » pour un autre nombre
+const PLAN_EXPORT_DAYS = 1830;       // environ six ans d'étude : au-delà, l'agenda et le PDF s'arrêtent
 const PLAN_DAY_LETTERS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const PLAN_DAY_NAMES = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 
@@ -41,10 +43,16 @@ function plansIsrael() {
     return home ? !!home.israel : false;
 }
 // Un jour de Yom Tov (pas les demi-fêtes) : Roch Hachana, Kippour, les premiers et derniers jours de Souccot et de Pessa'h, Chavouot.
+const plansYomTov = new Map();
 function plansIsYomTov(fixed) {
     const israel = plansIsrael();
-    const info = HebrewCalendarCore.dayInfo(fixed, israel);
-    return info.feasts.some(f => f.kind === 'moed') && !HebrewCalendarCore.cholHamoedOf(fixed, israel);
+    const key = (israel ? 'i' : 'd') + fixed;
+    let off = plansYomTov.get(key);
+    if (off === undefined) {
+        off = HebrewCalendarCore.dayInfo(fixed, israel).feasts.some(f => f.kind === 'moed') && !HebrewCalendarCore.cholHamoedOf(fixed, israel);
+        plansYomTov.set(key, off);
+    }
+    return off;
 }
 
 // --- Les textes ---------------------------------------------------------------------------------------------------------
@@ -56,32 +64,84 @@ function plansFetch(url) {
     return plansJson[url];
 }
 
-// Les textes qu'on peut mettre dans un plan, hors livres d'étude : [{ kind, list: [{ id, fr }] }].
-function plansOtherSources() {
-    return Promise.all([plansFetch('data/tanakh/index.json'), plansFetch('data/michna/index.json'), plansFetch('data/talmud/index.json')]).then(([tk, mi, ta]) => {
-        const out = [];
-        if (tk) out.push({ kind: 'tanakh', list: tk.books.filter(b => b.available !== false).map(b => ({ id: b.id, fr: b.fr })) });
-        if (mi) out.push({ kind: 'michna', list: [].concat(...mi.sedarim.map(s => s.tractates)).map(x => ({ id: x.id, fr: x.fr })) });
-        if (ta) out.push({ kind: 'talmud', list: [].concat(...ta.sedarim.map(s => s.tractates)).map(x => ({ id: x.id, fr: x.fr })) });
-        return out;
-    });
+const PLAN_SEDER_HE = { zeraim: 'זרעים', moed: 'מועד', nashim: 'נשים', nezikin: 'נזיקין', kodashim: 'קדשים', tohorot: 'טהרות' };
+
+// Les traités d'une source de Michna : un traité, un ordre (« @moed ») ou toute la Michna (« @chass »).
+function plansMishnaTractates(index, id) {
+    const all = [].concat(...index.sedarim.map(s => s.tractates));
+    if (id === '@chass') return all;
+    if (id.charAt(0) === '@') { const seder = index.sedarim.find(s => s.id === id.slice(1)); return seder ? seder.tractates : []; }
+    return all.filter(x => x.id === id);
+}
+
+// La Michna, comptée en michnayot ou en chapitres (`src.by`).
+function plansMishnaSource(src, index) {
+    const list = plansMishnaTractates(index, src.id);
+    if (!list.length || !list.every(x => Array.isArray(x.counts))) return null;
+    const chapters = src.by === 'chapter';
+    const units = [];   // { tr, c, m } : la michna (ou le chapitre) de chaque rang
+    list.forEach(tr => tr.counts.forEach((n, c) => {
+        if (chapters) units.push({ tr: tr, c: c, m: 0 });
+        else for (let m = 0; m < n; m++) units.push({ tr: tr, c: c, m: m });
+    }));
+    const seder = src.id.charAt(0) === '@' && src.id !== '@chass' ? index.sedarim.find(s => s.id === src.id.slice(1)) : null;
+    const many = list.length > 1;
+    const name = src.id === '@chass' ? t('plans.chass_title') : seder ? t('plans.seder_title', { name: seder.fr }) : list[0].fr;
+    const he = src.id === '@chass' ? 'ששה סדרי משנה' : seder ? 'סדר ' + PLAN_SEDER_HE[seder.id] : list[0].he || '';
+    const at = rank => units[Math.min(Math.max(0, rank), units.length - 1)];
+    return { title: many ? name : t('plans.michna_title', { name: name }), name: name, he: he, total: units.length, unit: chapters ? 'chapter' : 'mishna',
+        where: rank => {
+            const x = at(rank);
+            const where = chapters ? t('plans.where_chapter', { n: x.c + 1 }) : t('plans.where_mishna', { c: x.c + 1, m: x.m + 1 });
+            return many ? x.tr.fr + ', ' + where : where;
+        },
+        open: from => { const x = at(from); michnaOpenAt(x.tr.id, x.c + 1, x.m + 1, 'screen-main'); } };
+}
+
+// Un livre d'étude, compté en paragraphes ou en chapitres. `ranks(from, to)` : les mêmes parts en paragraphes, pour le lecteur.
+function plansSeferSource(src, book) {
+    const open = (from, to, plan, ranks) => {
+        sefOpenRange(book.id, ranks(from, to).from, ranks(from, to).to, plan.title, plan.id);
+        sefState.read.uf = from;
+        sefState.read.ut = to;
+    };
+    const base = { title: book.fr, name: book.fr, he: book.he || '' };
+    if (src.by !== 'chapter') {
+        const ranks = (from, to) => ({ from: from, to: to });
+        return Object.assign(base, { total: SefarimCore.total(book), unit: 'para', ranks: ranks,
+            where: rank => { const pos = SefarimCore.posOf(book, rank); return sefWhere(book, pos.part, pos.chapter, pos.para); },
+            range: (from, to) => sefRange(book, from, to),
+            open: (from, to, plan) => open(from, to, plan, ranks) });
+    }
+    const chapters = [];
+    let start = 0;
+    book.parts.forEach((part, pi) => part.chapters.forEach((n, c) => {
+        if (n) chapters.push({ part: pi, chapter: c, from: start, to: start + n });
+        start += n;
+    }));
+    const at = rank => chapters[Math.min(Math.max(0, rank), chapters.length - 1)];
+    const ranks = (from, to) => ({ from: from < chapters.length ? chapters[from].from : start, to: to > 0 ? at(to - 1).to : 0 });
+    return Object.assign(base, { total: chapters.length, unit: 'chapter', ranks: ranks,
+        where: rank => {
+            const x = at(rank);
+            const part = book.parts[x.part];
+            const label = sefChapterLabel(part, x.chapter);
+            return [book.parts.length > 1 ? part.fr : '', label].filter(Boolean).join(' · ') || part.fr;
+        },
+        open: (from, to, plan) => open(from, to, plan, ranks) });
 }
 
 // Ce qu'il faut savoir d'un texte pour le découper et l'ouvrir : { title, name et he (le nom seul, en français et en hébreu, pour le diplôme du siyoum),
 // total, unit (clé de traduction), where(rang), open(from, to, plan) }.
 const plansSources = {};
 function plansSource(src) {
-    const key = src.kind + ':' + src.id;
+    const key = src.kind + ':' + src.id + ':' + (src.by || '');
     if (plansSources[key]) return plansSources[key];
     let p;
     if (src.kind === 'sefer') {
         p = sefLoadIndex().then(index => {
             const book = index && SefarimCore.find(index, src.id);
-            if (!book) return null;
-            return { title: book.fr, name: book.fr, he: book.he || '', total: SefarimCore.total(book), unit: 'para',
-                where: rank => { const pos = SefarimCore.posOf(book, rank); return sefWhere(book, pos.part, pos.chapter, pos.para); },
-                range: (from, to) => sefRange(book, from, to),
-                open: (from, to, plan) => sefOpenRange(book.id, from, to, plan.title, plan.id) };
+            return book ? plansSeferSource(src, book) : null;
         });
     } else if (src.kind === 'tanakh') {
         p = Promise.all([plansFetch('data/tanakh/index.json'), plansFetch('data/tanakh/' + src.id + '.json')]).then(([index, data]) => {
@@ -92,15 +152,7 @@ function plansSource(src) {
                 open: from => tanakhOpenAt(src.id, from) };
         });
     } else if (src.kind === 'michna') {
-        p = Promise.all([plansFetch('data/michna/index.json'), plansFetch('data/michna/' + src.id + '.json')]).then(([index, data]) => {
-            const tr = index && [].concat(...index.sedarim.map(s => s.tractates)).find(x => x.id === src.id);
-            if (!tr || !data || !Array.isArray(data.chapters)) return null;
-            const counts = data.chapters.map(c => c.length);
-            const at = rank => { let n = rank; for (let c = 0; c < counts.length; c++) { if (n < counts[c]) return { c: c, m: n }; n -= counts[c]; } return { c: counts.length - 1, m: counts[counts.length - 1] - 1 }; };
-            return { title: t('plans.michna_title', { name: tr.fr }), name: tr.fr, he: tr.he || '', total: counts.reduce((a, b) => a + b, 0), unit: 'mishna',
-                where: rank => { const x = at(rank); return t('plans.where_mishna', { c: x.c + 1, m: x.m + 1 }); },
-                open: from => { const x = at(from); michnaOpenAt(src.id, x.c + 1, x.m + 1, 'screen-main'); } };
-        });
+        p = plansFetch('data/michna/index.json').then(index => (index ? plansMishnaSource(src, index) : null));
     } else if (src.kind === 'talmud') {
         p = plansFetch('data/talmud/index.json').then(index => {
             const tr = index && [].concat(...index.sedarim.map(s => s.tractates)).find(x => x.id === src.id);
@@ -205,9 +257,13 @@ function plansMoreInReader(planId) {
     if (!plan) return;
     const m = PlanCore.morePortion(plan, plansIsYomTov);
     if (m.to <= m.from) return;
-    sefState.read = { from: m.from, to: m.to, title: plan.title, planId: plan.id };
-    sefRender();
-    sefTop();
+    plansSource(plan.src).then(src => {
+        if (!src || !src.ranks) return;
+        const r = src.ranks(m.from, m.to);
+        sefState.read = { from: r.from, to: r.to, uf: m.from, ut: m.to, title: plan.title, planId: plan.id };
+        sefRender();
+        sefTop();
+    });
 }
 
 // Les boutons sous la part d'un plan, dans le lecteur des livres : « Étudié » pour la part du jour ou, quand on lit la suite, « Marquer la suite
@@ -220,14 +276,16 @@ function plansDoneButton(body, planId, r) {
     if (!plan) return;
     const td = PlanCore.today(plan, fixed, plansIsYomTov);
     const portion = td.to > td.from;
-    const extra = !!r && (td.done ? r.from > td.from : !(portion && r.from === td.from));
+    const uf = r && (r.uf !== undefined ? r.uf : r.from);
+    const ut = r && (r.ut !== undefined ? r.ut : r.to);
+    const extra = !!r && (td.done ? uf > td.from : !(portion && uf === td.from));
     if (!portion && !td.done && !extra) return;
     const box = sefEl('div', 'plan-reader-actions plan-row');
     const redo = () => plansDoneButton(body, planId, r);
     if (extra) {
-        const isDone = plan.read >= r.to;
+        const isDone = plan.read >= ut;
         const b = sefButton('plan-b' + (isDone ? ' done' : ''), isDone ? t('plans.more_done') : t('plans.more_mark_long'), () => {
-            if (isDone) plansMoreUnmark(planId, fixed, r.from); else plansMoreMark(planId, fixed, r.from, r.to);
+            if (isDone) plansMoreUnmark(planId, fixed, uf); else plansMoreMark(planId, fixed, uf, ut);
             redo();
         });
         b.setAttribute('aria-pressed', isDone ? 'true' : 'false');
@@ -291,7 +349,8 @@ function plansExportBox(row, fixed) {
     const status = sefEl('span', 'plan-more-t');
     status.setAttribute('role', 'status');
     const say = text => { status.textContent = text; };
-    const days = PlanCore.schedule(row.plan, fixed, plansIsYomTov);
+    const all = PlanCore.schedule(row.plan, fixed, plansIsYomTov);
+    const days = all.slice(0, PLAN_EXPORT_DAYS);
     const calendar = { capacitor: window.Capacitor };
     const file = (ext, make) => {
         const name = plansFileName(row.plan, ext);
@@ -322,6 +381,7 @@ function plansExportBox(row, fixed) {
     box.appendChild(buttons);
     if (direct) box.appendChild(sefButton('plan-link', t('ics.button_file'), ics));
     box.appendChild(status);
+    if (all.length > days.length) box.appendChild(sefEl('span', 'plan-more-t', t('plans.export_capped', { n: days.length })));
     box.appendChild(sefEl('span', 'plan-more-t', t(direct ? 'plans.export_note' : 'plans.export_note_file')));
     return box;
 }
@@ -455,10 +515,13 @@ function plansHomeCards(box, fixed) {
     });
 }
 
-// --- Le réglage d'un nouveau plan ---------------------------------------------------------------------------------------
-// src : { kind, id } (le texte choisi) ou null (on choisit d'abord un texte du Tanakh, de la Michna ou du Talmud).
+// --- Un nouveau plan : choisir le livre, puis le programme ----------------------------------------------------------------
+// src : { kind, id } (le livre choisi) ou null (on le choisit d'abord, dans la liste par catégories).
 function plansOpenSetup(src) {
-    sefState.setup = { src: src, months: 12, until: null, days: PlanCore.DEFAULT_DAYS.slice(), yomTov: false, mode: 'catchup', from: sefState.view, fromBook: sefState.book };
+    sefState.setup = { src: null, picked: !src, rhythm: 'pace', unit: null, qty: 1, custom: false, months: 12, until: null,
+        days: PlanCore.DEFAULT_DAYS.slice(), yomTov: false, mode: 'catchup', from: sefState.view, fromBook: sefState.book };
+    if (src) plansChoose(src);
+    sefState.pickOpen = {};
     sefState.view = 'plan';
     const screen = document.getElementById('screen-tool-sefarim');
     if (screen && screen.classList.contains('hidden')) { sefState.pending = true; openTool('sefarim', 'screen-main'); return; }
@@ -466,18 +529,169 @@ function plansOpenSetup(src) {
     sefTop();
 }
 
+// Le livre est choisi : son unité de départ.
+function plansChoose(src) {
+    const s = sefState.setup;
+    s.src = { kind: src.kind, id: src.id };
+    s.unit = { michna: 'mishna', talmud: 'amud', sefer: 'para', tanakh: 'chapter' }[src.kind];
+    s.qty = 1;
+    s.custom = false;
+}
+
 function plansSetupBack() {
     const s = sefState.setup || {};
+    // Du programme, on revient à la liste des livres.
+    if (s.src && s.picked) { s.src = null; sefRender(); sefTop(); return; }
     sefState.view = s.from === 'book' && s.fromBook ? 'book' : 'shelf';
     sefState.book = s.fromBook || sefState.book;
     sefRender();
     sefTop();
 }
 
+function plansPick(src) {
+    plansChoose(src);
+    sefRender();
+    sefTop();
+}
+
+// Un groupe qui se déplie ; son état est gardé quand on revient du programme.
+function plansGroup(key, title, value, fill) {
+    const det = sefEl('details', 'plan-pick');
+    det.open = !!sefState.pickOpen[key];
+    det.ontoggle = () => { sefState.pickOpen[key] = det.open; };
+    const sum = sefEl('summary', 'ui-row');
+    sum.appendChild(sefEl('span', 'ui-row-title plan-pick-title', title));
+    if (value) sum.appendChild(sefEl('span', 'plan-pick-value', value));
+    det.appendChild(sum);
+    const box = sefEl('div', 'plan-pick-body');
+    fill(box);
+    det.appendChild(box);
+    return det;
+}
+function plansPickRow(title, value, onClick, he) {
+    const row = sefButton('ui-row is-link', '', onClick);
+    row.appendChild(sefEl('span', 'ui-row-title plan-pick-title', title));
+    if (value) row.appendChild(he ? sefHebrew('span', 'plan-pick-value', value) : sefEl('span', 'plan-pick-value', value));
+    return row;
+}
+
+function plansDrawPicker(body) {
+    body.appendChild(sefEl('p', 'tool-small', t('plans.pick_intro')));
+    const list = sefEl('div', 'plan-picker');
+    body.appendChild(list);
+    Promise.all([plansFetch('data/tanakh/index.json'), plansFetch('data/michna/index.json'), plansFetch('data/talmud/index.json'), sefLoadIndex()]).then(([tk, mi, ta, sf]) => {
+        if (!list.isConnected) return;
+        SefarimCore.shelves(sf || { books: [] }).concat(sf ? [] : [{ id: 'textes', items: [] }]).forEach(shelf => {
+            const card = sefEl('div', 'ui-list');
+            card.appendChild(plansGroup(shelf.id, sefShelfName(shelf.id), '', box => {
+                if (shelf.id !== 'textes') {
+                    shelf.items.map(sefItem).filter(Boolean).forEach(it => {
+                        const src = it.id === '@avot' ? { kind: 'michna', id: 'avot' } : { kind: 'sefer', id: it.id };
+                        if (it.id.charAt(0) !== '@' || it.id === '@avot') box.appendChild(plansPickRow(it.fr, it.he, () => plansPick(src), true));
+                    });
+                    return;
+                }
+                if (tk) box.appendChild(plansGroup('tanakh', t('plans.kind_tanakh'), t('plans.count_books', { n: tk.books.length }), sub => {
+                    ['torah', 'nevi', 'ketouvim'].forEach(group => {
+                        sub.appendChild(uiListHead(t('plans.group_' + group)));
+                        tk.books.filter(b => b.group === group && b.available !== false).forEach(b => sub.appendChild(plansPickRow(b.fr, b.he, () => plansPick({ kind: 'tanakh', id: b.id }), true)));
+                    });
+                }));
+                if (mi) box.appendChild(plansGroup('michna', t('plans.kind_michna'), '', sub => {
+                    const all = [].concat(...mi.sedarim.map(x => x.tractates));
+                    sub.appendChild(plansPickRow(t('plans.chass'), t('plans.count_tractates', { n: all.length }), () => plansPick({ kind: 'michna', id: '@chass' })));
+                    sub.appendChild(plansGroup('seder', t('plans.one_seder'), String(mi.sedarim.length), rows => {
+                        mi.sedarim.forEach(x => rows.appendChild(plansPickRow(x.fr, t('plans.count_tractates', { n: x.tractates.length }), () => plansPick({ kind: 'michna', id: '@' + x.id }))));
+                    }));
+                    sub.appendChild(plansGroup('tractate', t('plans.one_tractate'), String(all.length), rows => {
+                        mi.sedarim.forEach(x => {
+                            rows.appendChild(uiListHead(x.fr));
+                            x.tractates.forEach(tr => rows.appendChild(plansPickRow(tr.fr, tr.he, () => plansPick({ kind: 'michna', id: tr.id }), true)));
+                        });
+                    }));
+                }));
+                box.appendChild(plansGroup('talmud', t('plans.kind_talmud'), '', sub => {
+                    if (ta) sub.appendChild(plansGroup('bavli', t('plans.bavli'), t('plans.count_tractates', { n: [].concat(...ta.sedarim.map(x => x.tractates)).length }), rows => {
+                        ta.sedarim.forEach(x => {
+                            rows.appendChild(uiListHead(x.fr));
+                            x.tractates.forEach(tr => rows.appendChild(plansPickRow(tr.fr, tr.he, () => plansPick({ kind: 'talmud', id: tr.id }), true)));
+                        });
+                    }));
+                    if (sf && SefarimCore.find(sf, 'yerouchalmi')) sub.appendChild(plansPickRow(t('plans.yerouchalmi'), '', () => plansPick({ kind: 'sefer', id: 'yerouchalmi' })));
+                }));
+            }));
+            list.appendChild(card);
+        });
+    });
+}
+
+// Des choix sur une ligne, à cases égales.
+function plansSeg(label, choices, current, onPick) {
+    const seg = sefEl('div', 'segmented plan-seg');
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', label);
+    choices.forEach(([value, text]) => {
+        const on = value === current;
+        const b = sefButton(on ? 'active' : '', text, () => onPick(value));
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        seg.appendChild(b);
+    });
+    return seg;
+}
+
+// La source à lire et le rythme en unités du plan (une daf = deux amoudim).
+function plansSetupSrc(s) {
+    return (s.src.kind === 'michna' || s.src.kind === 'sefer') && s.unit === 'chapter' ? { kind: s.src.kind, id: s.src.id, by: 'chapter' } : s.src;
+}
+
 function plansDraft(s, total, start) {
-    const end = s.until && s.until >= start ? s.until : PlanCore.endAfter(start, s.months, {
+    const pace = s.rhythm === 'pace' ? s.qty * (s.unit === 'daf' ? 2 : 1) : 0;
+    let end = s.until && s.until >= start ? s.until : PlanCore.endAfter(start, s.months, {
         toGregorian: f => CalendarYearCore.fixedToGregorian(f), toFixed: (y, m, d) => CalendarYearCore.gregorianToFixed(y, m, d) });
-    return PlanCore.normalize({ id: 'p' + Date.now().toString(36), src: s.src, title: '', total: total, start: start, end: end, days: s.days, yomTov: s.yomTov, mode: s.mode });
+    if (pace) end = PlanCore.endForPace({ start: start, days: s.days, yomTov: s.yomTov }, total, pace, plansIsYomTov);
+    return PlanCore.normalize({ id: 'p' + Date.now().toString(36), src: plansSetupSrc(s), pace: pace, title: '', total: total, start: start, end: end, days: s.days, yomTov: s.yomTov, mode: s.mode });
+}
+
+// « environ 1 an et 9 mois »
+function plansSpan(days) {
+    const months = Math.max(1, Math.round(days / 30.44));
+    const y = Math.floor(months / 12), m = months % 12;
+    const years = y ? t(y > 1 ? 'plans.span_years' : 'plans.span_year', { n: y }) : '';
+    const rest = m ? t('plans.span_months', { n: m }) : '';
+    return t('plans.span_about', { span: years && rest ? t('plans.span_and', { a: years, b: rest }) : years || rest });
+}
+
+// Le résultat : le siyoum prévu (au rythme) ou la part de chaque jour (par durée).
+function plansResult(s, src, draft, start) {
+    const per = PlanCore.perDay(draft, plansIsYomTov);
+    const end = PlanCore.siyoum(draft, plansIsYomTov);
+    const box = sefEl('div', 'plan-result');
+    box.setAttribute('aria-live', 'polite');
+    const siyoum = () => {
+        const p = sefEl('p', 'plan-siyoum-line');
+        p.appendChild(document.createTextNode(t('plans.siyoum', { date: plansDate(end) }) + ' '));
+        p.appendChild(sefHebrew('span', 'sef-he-small', plansHebrewDate(end)));
+        return p;
+    };
+    if (s.rhythm === 'pace') {
+        box.appendChild(siyoum());
+        box.appendChild(sefEl('p', 'tool-small', plansSpan(end - start + 1) + ' · ' + t('plans.study_days', { n: per.days })));
+    } else {
+        const big = sefEl('p', 'plan-per-day');
+        if (per.avg >= 1) {
+            big.appendChild(sefEl('strong', '', (per.avg % 1 ? '≈ ' : '') + plansUnits(src.unit, Math.round(per.avg))));
+            big.appendChild(document.createTextNode(' ' + t('plans.per_day')));
+        } else {
+            // Moins d'une unité par jour : « 1 page tous les 3 jours d'étude ».
+            big.appendChild(sefEl('strong', '', plansUnits(src.unit, 1)));
+            big.appendChild(document.createTextNode(' ' + t('plans.every_n_days', { n: Math.round(1 / Math.max(per.avg, 1e-9)) })));
+        }
+        box.appendChild(big);
+        if (per.avg >= 1 && per.min !== per.max) box.appendChild(sefEl('p', 'tool-small', t('plans.per_day_range', { min: per.min, max: per.max })));
+        box.appendChild(siyoum());
+        box.appendChild(sefEl('p', 'tool-small', t('plans.study_days', { n: per.days })));
+    }
+    return box;
 }
 
 function plansDrawSetup() {
@@ -487,87 +701,73 @@ function plansDrawSetup() {
     if (!s) { plansSetupBack(); return; }
     const title = toolEl('sef-title');
     if (title) title.textContent = t('plans.setup_title');
-
-    // Sans texte choisi : la liste des textes du Tanakh, de la Michna et du Talmud.
-    if (!s.src) {
-        body.appendChild(sefEl('p', 'tool-small', t('plans.pick_intro')));
-        const sel = sefEl('select', 'plan-select');
-        sel.setAttribute('aria-label', t('plans.pick_label'));
-        sel.appendChild(sefEl('option', '', t('plans.pick_placeholder'))).value = '';
-        plansOtherSources().then(groups => {
-            groups.forEach(g => {
-                const og = sefEl('optgroup');
-                og.label = t('plans.kind_' + g.kind);
-                g.list.forEach(x => { const o = sefEl('option', '', x.fr); o.value = g.kind + ':' + x.id; og.appendChild(o); });
-                sel.appendChild(og);
-            });
-        });
-        sel.onchange = () => {
-            if (!sel.value) return;
-            const [kind, id] = sel.value.split(':');
-            s.src = { kind: kind, id: id };
-            plansDrawSetup();
-        };
-        body.appendChild(sel);
-        return;
-    }
+    if (!s.src) { plansDrawPicker(body); return; }
 
     body.appendChild(sefEl('p', 'tool-small', t('sefarim.loading')));
-    plansSource(s.src).then(src => {
-        if (sefState.view !== 'plan' || sefState.setup !== s) return;
+    const wanted = plansSetupSrc(s);
+    plansSource(wanted).then(src => {
+        if (sefState.view !== 'plan' || sefState.setup !== s || !s.src || (plansSetupSrc(s).by || '') !== (wanted.by || '')) return;
+        const screen = document.getElementById('screen-tool-sefarim');
+        const top = screen ? screen.scrollTop : 0;
         toolClear(body);
         if (!src) { body.appendChild(sefEl('p', 'tool-small', t('sefarim.unavailable'))); return; }
         const start = plansFixedToday();
         const draft = plansDraft(s, src.total, start);
+        const label = key => body.appendChild(sefEl('p', 'plan-setup-label', t(key)));
 
-        body.appendChild(sefEl('p', 'plan-setup-label', t('plans.study_daily')));
         body.appendChild(sefEl('p', 'plan-setup-book', src.title));
+        body.appendChild(plansSeg(t('plans.rhythm'), [['pace', t('plans.by_pace')], ['duration', t('plans.by_duration')]], s.rhythm, v => { s.rhythm = v; plansDrawSetup(); }));
 
-        // La part par jour, en grand, puis la durée.
-        const per = PlanCore.perDay(draft, plansIsYomTov);
-        const big = sefEl('p', 'plan-per-day');
-        if (per.avg >= 1) {
-            const n = Math.round(per.avg);
-            big.appendChild(sefEl('strong', '', (per.avg % 1 ? '≈ ' : '') + plansUnits(src.unit, n)));
-            big.appendChild(document.createTextNode(' ' + t('plans.per_day')));
-        } else {
-            // Moins d'une unité par jour : « 1 page tous les 3 jours d'étude ».
-            big.appendChild(sefEl('strong', '', plansUnits(src.unit, 1)));
-            big.appendChild(document.createTextNode(' ' + t('plans.every_n_days', { n: Math.round(1 / Math.max(per.avg, 1e-9)) })));
+        // L'unité : michna ou chapitre ; amoud ou daf (au rythme seulement) ; paragraphe ou chapitre.
+        const units = { michna: ['mishna', 'chapter'], sefer: ['para', 'chapter'], talmud: s.rhythm === 'pace' ? ['amud', 'daf'] : null }[s.src.kind];
+        if (units) {
+            label('plans.unit_label');
+            body.appendChild(plansSeg(t('plans.unit_label'), units.map(u => [u, t('plans.pick_unit_' + u)]), s.unit, v => { s.unit = v; plansDrawSetup(); }));
         }
-        body.appendChild(big);
-        if (per.avg >= 1 && per.min !== per.max) body.appendChild(sefEl('p', 'tool-small', t('plans.per_day_range', { min: per.min, max: per.max })));
 
-        body.appendChild(sefEl('p', 'plan-setup-label', t('plans.how_long')));
-        const seg = sefEl('div', 'segmented plan-durations');
-        seg.setAttribute('role', 'group');
-        seg.setAttribute('aria-label', t('plans.how_long'));
-        PLAN_DURATIONS.forEach(m => {
-            const on = !s.until && s.months === m;
-            const b = sefButton(on ? 'active' : '', t('plans.months_' + m), () => { s.months = m; s.until = null; plansDrawSetup(); });
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-            seg.appendChild(b);
-        });
-        body.appendChild(seg);
-        const dateRow = sefEl('label', 'plan-until');
-        dateRow.appendChild(sefEl('span', '', t('plans.until')));
-        const input = sefEl('input');
-        input.type = 'date';
-        const g0 = CalendarYearCore.fixedToGregorian(start + 1);
-        input.min = g0.year + '-' + String(g0.month).padStart(2, '0') + '-' + String(g0.day).padStart(2, '0');
-        if (s.until) { const g = CalendarYearCore.fixedToGregorian(s.until); input.value = g.year + '-' + String(g.month).padStart(2, '0') + '-' + String(g.day).padStart(2, '0'); }
-        // Sélecteur natif d'iPhone : la date est retenue tout de suite, l'écran n'est redessiné qu'à la fermeture du sélecteur (js/app/date-input.js).
-        dateInputSetup(input);
-        dateInputWire(input, value => {
-            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-            s.until = m ? CalendarYearCore.gregorianToFixed(+m[1], +m[2], +m[3]) : null;
-            if (s.until !== null && s.until <= start) s.until = null;
-        }, plansDrawSetup);
-        dateRow.appendChild(input);
-        body.appendChild(dateRow);
+        if (s.rhythm === 'pace') {
+            label('plans.how_many');
+            const current = s.custom ? 'other' : s.qty;
+            body.appendChild(plansSeg(t('plans.how_many'), PLAN_QUANTITIES.map(n => [n, String(n)]).concat([['other', t('plans.other_qty')]]), current, v => {
+                s.custom = v === 'other';
+                s.qty = v === 'other' ? Math.max(4, s.qty) : v;
+                plansDrawSetup();
+            }));
+            if (s.custom) {
+                const row = sefEl('label', 'plan-until');
+                row.appendChild(sefEl('span', '', t('plans.other_qty_label')));
+                const input = sefEl('input');
+                input.type = 'number';
+                input.inputMode = 'numeric';
+                input.min = '1';
+                input.value = String(s.qty);
+                input.onchange = () => { s.qty = Math.min(999, Math.max(1, Math.floor(Number(input.value) || 1))); plansDrawSetup(); };
+                row.appendChild(input);
+                body.appendChild(row);
+            }
+        } else {
+            label('plans.how_long');
+            body.appendChild(plansSeg(t('plans.how_long'), PLAN_DURATIONS.map(m => [m, t('plans.months_' + m)]), s.until ? 0 : s.months, m => { s.months = m; s.until = null; plansDrawSetup(); }));
+            const dateRow = sefEl('label', 'plan-until');
+            dateRow.appendChild(sefEl('span', '', t('plans.until')));
+            const input = sefEl('input');
+            input.type = 'date';
+            const g0 = CalendarYearCore.fixedToGregorian(start + 1);
+            input.min = g0.year + '-' + String(g0.month).padStart(2, '0') + '-' + String(g0.day).padStart(2, '0');
+            if (s.until) { const g = CalendarYearCore.fixedToGregorian(s.until); input.value = g.year + '-' + String(g.month).padStart(2, '0') + '-' + String(g.day).padStart(2, '0'); }
+            // Sélecteur natif d'iPhone : la date est retenue tout de suite, l'écran n'est redessiné qu'à la fermeture du sélecteur (js/app/date-input.js).
+            dateInputSetup(input);
+            dateInputWire(input, value => {
+                const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+                s.until = m ? CalendarYearCore.gregorianToFixed(+m[1], +m[2], +m[3]) : null;
+                if (s.until !== null && s.until <= start) s.until = null;
+            }, plansDrawSetup);
+            dateRow.appendChild(input);
+            body.appendChild(dateRow);
+        }
 
         // Les jours d'étude.
-        body.appendChild(sefEl('p', 'plan-setup-label', t('plans.which_days')));
+        label('plans.which_days');
         const days = sefEl('div', 'plan-days');
         days.setAttribute('role', 'group');
         days.setAttribute('aria-label', t('plans.which_days'));
@@ -583,52 +783,29 @@ function plansDrawSetup() {
             days.appendChild(b);
         });
         body.appendChild(days);
-        const yt = sefEl('label', 'plan-check');
-        const box = sefEl('input');
-        box.type = 'checkbox';
-        box.checked = !s.yomTov;
-        box.onchange = () => { s.yomTov = !box.checked; plansDrawSetup(); };
-        yt.appendChild(box);
-        yt.appendChild(sefEl('span', '', ' ' + t('plans.skip_yomtov')));
-        body.appendChild(yt);
 
-        // Ce qui se passe en cas de retard.
-        body.appendChild(sefEl('p', 'plan-setup-label', t('plans.if_behind')));
-        [['catchup', 'plans.mode_catchup', 'plans.mode_catchup_sub'], ['spread', 'plans.mode_spread', 'plans.mode_spread_sub']].forEach(([mode, key, sub]) => {
-            const row = sefEl('label', 'plan-mode');
-            const r = sefEl('input');
-            r.type = 'radio';
-            r.name = 'plan-mode';
-            r.checked = s.mode === mode;
-            r.onchange = () => { s.mode = mode; };
-            row.appendChild(r);
-            const text = sefEl('span', '');
-            text.appendChild(sefEl('strong', '', ' ' + t(key)));
-            text.appendChild(sefEl('span', 'tool-small', ' ' + t(sub)));
-            row.appendChild(text);
-            body.appendChild(row);
-        });
+        body.appendChild(plansResult(s, src, draft, start));
 
-        // Le siyoum prévu.
-        const end = PlanCore.siyoum(draft, plansIsYomTov);
-        const siyoum = sefEl('p', 'plan-siyoum');
-        siyoum.appendChild(sefEl('span', 'plan-siyoum-star', '★ '));
-        siyoum.appendChild(document.createTextNode(t('plans.siyoum', { date: plansDate(end) }) + ' '));
-        siyoum.appendChild(sefHebrew('span', 'sef-he-small plan-siyoum-he', plansHebrewDate(end)));
-        body.appendChild(siyoum);
-        body.appendChild(sefEl('p', 'tool-small', t('plans.study_days', { n: per.days })));
+        // Yom Tov et retard.
+        const options = uiList();
+        options.appendChild(uiSwitchRow({ title: t('plans.skip_yomtov'), checked: !s.yomTov, onChange: on => { s.yomTov = !on; plansDrawSetup(); } }));
+        options.appendChild(uiSelectRow({ id: 'plan-mode', title: t('plans.if_behind'), value: s.mode, stacked: false,
+            options: [['catchup', t('plans.mode_catchup')], ['spread', t('plans.mode_spread')]], onChange: v => { s.mode = v; plansDrawSetup(); } }));
+        body.appendChild(options);
+        body.appendChild(uiListFoot(t(s.mode === 'spread' ? 'plans.mode_spread_sub' : 'plans.mode_catchup_sub')));
 
-        const go = sefButton('btn plan-go', t('plans.start'), () => {
+        body.appendChild(sefButton('btn plan-go', t('plans.start'), () => {
             const plan = plansDraft(s, src.total, start);
             plan.title = src.title;
             plansPut(plan);
             sefState.setup = null;
             sefState.view = 'shelf';
+            sefState.shelf = 'plans';
             sefRender();
             sefTop();
             if (typeof homeRefresh === 'function') homeRefresh();
-        });
-        body.appendChild(go);
+        }));
         body.appendChild(sefEl('p', 'tool-small', t('plans.note')));
+        if (screen) screen.scrollTop = top;
     });
 }

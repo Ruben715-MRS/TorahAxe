@@ -89,7 +89,7 @@ function siyoumKind(entry) { return t('siyoum.kind_' + entry.src.kind); }
 // Le nom hébreu du diplôme : « מסכת ברכות » pour un traité, le nom du livre sinon.
 function siyoumHebrewTitle(entry) {
     if (!entry.he) return '';
-    return entry.src.kind === 'michna' || entry.src.kind === 'talmud' ? 'מסכת ' + entry.he : entry.he;
+    return (entry.src.kind === 'michna' || entry.src.kind === 'talmud') && entry.src.id.charAt(0) !== '@' ? 'מסכת ' + entry.he : entry.he;
 }
 function siyoumUnits(entry) {
     return entry.unit && typeof plansUnits === 'function' ? plansUnits(entry.unit, entry.total) : '';

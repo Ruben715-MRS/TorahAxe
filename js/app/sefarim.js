@@ -302,7 +302,7 @@ function sefDrawShelfList(list) {
     if (!query && (current === 'all' || current === 'plans') && typeof plansDrawList === 'function') plansDrawList(list);
     if (current === 'plans') {
         if (!hasPlans) list.appendChild(sefEl('p', 'tool-small', t('sefarim.plans_none')));
-        if (typeof plansOpenSetup === 'function') list.appendChild(sefButton('btn btn-secondary sef-other-plan', t('plans.other'), () => plansOpenSetup(null)));
+        if (typeof plansOpenSetup === 'function') list.appendChild(sefButton('action-btn-wide', t('plans.new'), () => plansOpenSetup(null)));
         return;
     }
 
@@ -329,8 +329,6 @@ function sefDrawShelfList(list) {
         return;
     }
     if (current === 'all' && !query) {
-        // Un plan pour un autre texte de l'application : un livre du Tanakh, un traité de Michna ou de Talmud.
-        if (typeof plansOpenSetup === 'function') list.appendChild(sefButton('btn btn-secondary sef-other-plan', t('plans.other'), () => plansOpenSetup(null)));
         list.appendChild(sefEl('p', 'tool-small', t('sefarim.shelf_note')));
     }
 }

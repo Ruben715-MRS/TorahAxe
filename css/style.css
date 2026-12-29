@@ -21624,3 +21624,25 @@ button.mot-row:hover, button.mot-row:focus-visible { background: var(--surface-2
 .exodusgame-recap img { width: 30px; height: 30px; }
 .exodusgame-recap li.is-right b { color: var(--progress-green); }
 .exodusgame-recap li.is-wrong b { color: var(--danger-red-text); }
+
+/* Nouveau plan d'étude (js/app/plans.js) : les livres par catégories, puis le programme. */
+.plan-picker .ui-list { margin: 8px 0; }
+.plan-pick > summary { list-style: none; cursor: pointer; }
+.plan-pick > summary::-webkit-details-marker { display: none; }
+.plan-pick > summary::after { content: '▸'; flex: 0 0 auto; color: var(--muted-text); }
+.plan-pick[open] > summary { background: var(--surface-2); }
+.plan-pick[open] > summary::after { content: '▾'; }
+.plan-pick-body { border-top: 1px solid var(--border-soft); }
+.plan-pick-body > * + * { border-top: 1px solid var(--border-soft); }
+.plan-pick-body > .ui-list-head { margin: 0; padding: 12px 14px 4px calc(14px + var(--pick-in, 12px)); }
+.plan-pick-body > .ui-row, .plan-pick-body > .plan-pick > summary { padding-inline-start: 26px; }
+.plan-pick-body .plan-pick-body > .ui-row, .plan-pick-body .plan-pick-body > .plan-pick > summary { padding-inline-start: 38px; }
+.plan-pick-body .plan-pick-body .plan-pick-body > .ui-row { padding-inline-start: 50px; }
+.plan-pick-title { flex: 1 1 auto; min-width: 0; }
+.plan-pick-value { flex: 0 0 auto; color: var(--muted-text); font-size: 13.5px; }
+.plan-seg { margin: 8px 0; }
+.plan-seg button { min-width: 0; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+.plan-result { margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
+.plan-result > p { margin: 0; }
+.plan-result > p + p { margin-top: 4px; }
+.plan-siyoum-line { font-weight: 700; }

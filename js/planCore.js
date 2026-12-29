@@ -5,7 +5,7 @@
 // d'un livre du Tanakh, amoudim d'un traité du Talmud) en parts égales sur les jours d'étude choisis, entre `start` et `end` (jours fixes, inclus).
 // Tout reste sur l'appareil (localStorage, js/app/plans.js) ; rien n'est envoyé.
 //
-// Un plan : { id, src: { kind, id }, title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
+// Un plan : { id, src: { kind, id, by (« chapter » : le texte est compté en chapitres) }, pace (rythme choisi : unités par jour d'étude ; 0 = plan par durée), title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
 //   Yom Tov), noShorten (vrai : « non merci » à la suggestion d'avancer la date de fin), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
 //   inCalendar (vrai : ajouté au calendrier du téléphone), read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
 // `isOff(fixed)` : vrai si ce jour est un Yom Tov (donné par l'écran, qui a le calendrier) ; ignoré quand plan.yomTov est vrai.
@@ -38,6 +38,9 @@
             read: 0,
             log: []
         };
+        if (p.src && raw.src.by === 'chapter') p.src.by = 'chapter';
+        var pace = Math.floor(Number(raw.pace) || 0);
+        if (pace > 0) p.pace = pace;
         if (!p.id || !p.src || !p.src.kind || !p.src.id || !p.total || !p.start || p.end < p.start) return null;
         if (!p.days.some(Boolean)) p.days = DEFAULT_DAYS.slice();
         p.log = (Array.isArray(raw.log) ? raw.log : []).filter(function (e) {
@@ -59,13 +62,26 @@
         return n;
     }
 
-    // Les unités qui devraient être étudiées à la fin du jour `fixed` (part égale par jour d'étude ; tout, après la fin du plan).
+    // Ce qui devrait être étudié après `k` jours d'étude sur `all` : au rythme choisi, ou en parts égales.
+    function due(plan, k, all) {
+        return plan.pace ? Math.min(plan.total, plan.pace * k) : Math.round(plan.total * k / all);
+    }
+
+    // La date de fin d'un plan au rythme : le jour d'étude où la dernière unité est atteinte.
+    function endForPace(plan, total, pace, isOff) {
+        var need = Math.max(1, Math.ceil(total / Math.max(1, pace)));
+        var d = plan.start;
+        for (var i = 0; i < 40000; i++, d++) if (isStudyDay(plan, d, isOff) && --need === 0) return d;
+        return d;
+    }
+
+    // Les unités qui devraient être étudiées à la fin du jour `fixed` (tout, après la fin du plan).
     function target(plan, fixed, isOff) {
         var all = countDays(plan, plan.start, plan.end, isOff);
         if (!all) return plan.total;
         if (fixed < plan.start) return 0;
         if (fixed >= plan.end) return plan.total;
-        return Math.round(plan.total * countDays(plan, plan.start, fixed, isOff) / all);
+        return due(plan, countDays(plan, plan.start, fixed, isOff), all);
     }
 
     // La part moyenne d'un jour d'étude, et ses bornes (la part d'un jour varie d'une unité selon les arrondis) : { avg, min, max, days }.
@@ -94,7 +110,11 @@
         var behind = Math.max(0, expectedBefore - before);
         // Les jours de retard : les jours d'étude passés dont la part n'est pas encore faite.
         var behindDays = 0;
-        if (behind > 0) for (var d = plan.start; d < Math.min(fixed, plan.end + 1); d++) if (isStudyDay(plan, d, isOff) && target(plan, d, isOff) > before) behindDays++;
+        // (Les jours sont comptés au fil de l'eau : un plan de la Michna entière dure des années.)
+        if (behind > 0) {
+            var all = countDays(plan, plan.start, plan.end, isOff);
+            for (var d = plan.start, k = 0; d < Math.min(fixed, plan.end + 1); d++) if (isStudyDay(plan, d, isOff) && due(plan, ++k, all) > before) behindDays++;
+        }
         var out = { from: before, to: before, study: study, done: !!mark, behind: behind, behindDays: behindDays,
             finished: plan.read >= plan.total, late: fixed > plan.end && plan.read < plan.total, ahead: 0, aheadDays: 0 };
         // L'avance : ce qui est étudié au-delà de ce que le calendrier prévoit à la fin du jour (aujourd'hui si la part est marquée, hier sinon),
@@ -102,7 +122,10 @@
         if (plan.read < plan.total) {
             var ref = mark ? fixed : fixed - 1;
             out.ahead = Math.max(0, plan.read - target(plan, ref, isOff));
-            if (out.ahead > 0) for (var a = Math.max(ref + 1, plan.start); a < plan.end; a++) if (isStudyDay(plan, a, isOff) && target(plan, a, isOff) <= plan.read) out.aheadDays++;
+            if (out.ahead > 0) {
+                var n = countDays(plan, plan.start, plan.end, isOff), j = countDays(plan, plan.start, ref, isOff);
+                for (var a = Math.max(ref + 1, plan.start); a < plan.end; a++) if (isStudyDay(plan, a, isOff) && due(plan, ++j, n) <= plan.read) out.aheadDays++;
+            }
         }
         if (mark) { out.to = mark.to; out.behind = 0; out.behindDays = 0; return out; }
         if (out.finished) return out;
@@ -131,7 +154,7 @@
         for (var d = p.start; d <= p.end; d++) if (isStudyDay(p, d, isOff)) days.push(d);
         days.forEach(function (day, i) {
             if (day < first || read >= p.total) return;
-            var before = Math.round(p.total * i / days.length), after = Math.round(p.total * (i + 1) / days.length);
+            var before = due(p, i, days.length), after = due(p, i + 1, days.length);
             var to = p.mode === 'spread' ? read + Math.round((p.total - read) / (days.length - i)) : Math.max(after, read + after - before);
             to = Math.min(p.total, to);
             if (to > read) out.push({ d: day, from: read, to: to });
@@ -206,7 +229,7 @@
     // du plan ; sinon null. (Le plan est alors resserré : voir shortenEnd.)
     function suggestEnd(plan, fixed, isOff, minDays) {
         var p = normalize(plan);
-        if (p.noShorten) return null;
+        if (p.noShorten || p.pace) return null;   // au rythme choisi, la date suit le rythme
         var day = projectedEnd(p, fixed, isOff);
         if (day === null || day < fixed) return null;
         return p.end - day >= (minDays || 7) ? day : null;
@@ -252,5 +275,5 @@
     }
 
     return { weekday: weekday, normalize: normalize, isStudyDay: isStudyDay, countDays: countDays, target: target, perDay: perDay, siyoum: siyoum,
-        today: today, schedule: schedule, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, declineShorten: declineShorten, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, DEFAULT_DAYS: DEFAULT_DAYS };
+        today: today, schedule: schedule, markDone: markDone, unmark: unmark, morePortion: morePortion, projectedEnd: projectedEnd, suggestEnd: suggestEnd, shortenEnd: shortenEnd, declineShorten: declineShorten, addMore: addMore, undoMore: undoMore, progress: progress, endAfter: endAfter, endForPace: endForPace, DEFAULT_DAYS: DEFAULT_DAYS };
 }));
