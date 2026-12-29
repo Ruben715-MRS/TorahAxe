@@ -6727,6 +6727,8 @@ window.TORAHAXE_UI = {
     "story": "Story",
     "story_title": "The story",
     "story_done": "{n} / 14 lived",
+    "note_less": "Collapse to title",
+    "note_more": "Reopen",
     "close": "Close",
     "jump": "Jump",
     "next": "Continue",

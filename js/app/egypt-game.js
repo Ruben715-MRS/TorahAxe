@@ -23,7 +23,7 @@ const EgyptGame = (function () {
         mode = 'play'; const top = el('div', 'mg-top'), pad = el('div', 'mg-stick'), knob = el('i'), note = el('div', 'mg-visit-note'), low = el('div', 'mg-bottom yw-bottom'), where = el('div', 'yw-where');
         const way = el('div', 'eg-way'), arrow = el('i'), far = el('span'); arrow.setAttribute('aria-hidden', 'true'); way.append(arrow, far); way.hidden = true;
         top.append(button('mg-icon mg-quit', T('quit'), () => leave()), where, way, button('mg-icon', T('story'), showStory));
-        note.setAttribute('role', 'status'); note.hidden = true; low.append(note); note.addEventListener('click', e => { if (e.target.closest('button')) return; notedAt = clock; note.classList.remove('is-small'); });
+        note.setAttribute('role', 'status'); note.hidden = true; low.append(note); note.addEventListener('click', e => { if (!e.target.closest('button')) fold(false); });
         pad.append(knob); pad.setAttribute('aria-hidden', 'true');
         const move = e => { const r = pad.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1, l = Math.max(1, Math.hypot(x, y)); stick = [x / l, y / l]; knob.style.transform = 'translate(' + stick[0] * 38 + 'px,' + stick[1] * 38 + 'px)'; };
         pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); }); pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
@@ -31,9 +31,13 @@ const EgyptGame = (function () {
         const hop = button('mg-icon yw-jump', T('jump'), () => {}); hop.addEventListener('pointerdown', () => { jump = true; }); hop.addEventListener('mousedown', e => e.preventDefault()); hop.addEventListener('keydown', e => { if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat) jump = true; });
         layer(top, low, pad, hop); ui.note = note; ui.where = where; ui.way = way; ui.arrow = arrow; ui.far = far; pad.style.pointerEvents = 'auto';
     }
-    function say(key, fill) { if (!ui.note || key === noteKey) return; noteKey = key; notedAt = clock; ui.note.classList.remove('is-act', 'is-card', 'is-small'); ui.note.replaceChildren(); ui.note.hidden = !key; if (key) fill(ui.note); }
+    function say(key, fill) { if (!ui.note || key === noteKey) return; noteKey = key; notedAt = clock; ui.note.classList.remove('is-act', 'is-card', 'is-small', 'is-title'); ui.note.replaceChildren(); ui.note.hidden = !key; if (!key) return; fill(ui.note); if (ui.note.classList.contains('is-card')) cross(); }
+    // La croix d'un panneau, comme dans « La roue de l'année » : elle le réduit à son titre, et le « + » le rouvre. Pendant une scène où l'on ne marche pas (`act`), le panneau s'ouvre toujours en entier : son bouton est la seule sortie.
+    const folded = new Set();
+    function fold(on) { const n = ui.note, x = n.querySelector('.yw-fold'); if (on) folded.add(noteKey); else folded.delete(noteKey); notedAt = clock; n.classList.remove('is-small'); n.classList.toggle('is-title', on); if (x) { x.setAttribute('aria-label', T(on ? 'note_more' : 'note_less')); x.setAttribute('aria-expanded', String(!on)); } }
+    function cross() { const x = button('yw-fold', '×', () => fold(!ui.note.classList.contains('is-title'))); x.addEventListener('mousedown', e => e.preventDefault()); ui.note.append(x); fold(!act && folded.has(noteKey)); }
     const little = () => Math.min(canvas.clientWidth, canvas.clientHeight) < 520;
-    function shrink() { if (ui.note && !ui.note.hidden && ui.note.classList.contains('is-card') && !act && little() && clock - notedAt > 9) ui.note.classList.add('is-small'); }
+    function shrink() { if (ui.note && !ui.note.hidden && ui.note.classList.contains('is-card') && !ui.note.classList.contains('is-title') && !act && little() && clock - notedAt > 9) ui.note.classList.add('is-small'); }
     const line = text => box => box.append(document.createTextNode(text));
     function card(name, he, text, acts) {
         return box => {
@@ -49,7 +53,7 @@ const EgyptGame = (function () {
         box.append(head, list); stick = [0, 0]; mode = 'map'; layer(box);
         const now = list.querySelector('.is-next'); if (now) now.scrollIntoView({ block: 'nearest' });
     }
-    function go(k) { sound('playCardSlideSound'); through(() => { E.goTo(game, k); save(); told = null; act = null; arrive(); }); }
+    function go(k) { sound('playCardSlideSound'); through(() => { E.goTo(game, k); folded.clear(); save(); told = null; act = null; arrive(); }); }
     // On se tient à quelques pas du début de l'étape, tourné vers lui.
     function arrive() {
         const s = E.current(game); if (game.step === 0 || game.over) me = E.entry();

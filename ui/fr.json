@@ -4973,6 +4973,8 @@
     "story": "Récit",
     "story_title": "Le récit",
     "story_done": "{n} / 14 vécues",
+    "note_less": "Réduire au titre",
+    "note_more": "Rouvrir",
     "close": "Fermer",
     "jump": "Sauter",
     "next": "Continuer",
