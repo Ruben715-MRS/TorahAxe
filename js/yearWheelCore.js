@@ -220,12 +220,15 @@
         const ridge = 0.5 - 0.5 * Math.cos((u - wave - FIELD.first) / FIELD.step * TAU);
         return -0.3 + smooth(0, 1.7, edge) * (0.4 + ridge * (0.26 + 0.16 * noise(u / 1.3, v / 2.1)));
     }
+    // Le joint de laiton entre deux mois : [distance au milieu, hauteur]. On marche dessus : le dessin (js/yearWheelScene.js, `soil`) et le sol suivent ce même profil.
+    const JOINT = [[0, 0.22], [0.45, 0.2], [0.7, 0.1], [0.8, -0.03]];
+    function joint(d) { for (let k = 1; k < JOINT.length; k++) { const a = JOINT[k - 1], b = JOINT[k]; if (d <= b[0]) return a[1] + (b[1] - a[1]) * (d - a[0]) / (b[0] - a[0]); } return -1; }
     function ground(x, z) {
         const r = Math.hypot(x, z);
         if (r < TOWER.r1) return towerY(r, x, z);
         if (r < R.plaza || r > R.edge) return 0;
         const i = monthAt(x, z), p = toLocal(i, x, z);
-        return monthGround(i, p[0], p[1]);
+        return Math.max(monthGround(i, p[0], p[1]), joint(Math.abs(p[0] * Math.sin(SECTOR / 2) - Math.abs(p[1]) * Math.cos(SECTOR / 2))));
     }
 
     // --- Ce qui arrête le marcheur ----------------------------------------------------------------------------------------------------------------------
@@ -401,5 +404,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

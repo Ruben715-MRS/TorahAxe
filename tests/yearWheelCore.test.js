@@ -510,6 +510,17 @@ test('les pieds ne s’enfoncent pas : on marche sur le sol dessiné, dans chaqu
         assert.ok(n > 4000, q.id + ' : ' + n);
     });
 });
+test('le joint entre deux mois : les pieds se posent dessus, sans s’y enfoncer, et on le traverse sans s’arrêter', () => {
+    C.MONTHS.forEach((q, i) => {
+        const m = S.month(i), K = S.KIT.MAT, yaw = C.axisOf(i), at = k => [0, 1, 2].map(c => m.v[k * 14 + c]); let n = 0;
+        for (let f = 0; f < m.hard; f += 3) {
+            const t = [m.i[f], m.i[f + 1], m.i[f + 2]]; if (t.some(k => m.v[k * 14 + 9] !== K.gold)) continue; const p = t.map(at), c = [0, 1, 2].map(k => (p[0][k] + p[1][k] + p[2][k]) / 3), r = Math.hypot(c[0], c[2]); if (r > C.R.edge - 1 || r < C.R.plaza + 1 || c[1] < 0.02) continue;
+            const w = C.toWorld(i, -c[2], c[0]); assert.ok(Math.abs(solid.heightAt(w[0], w[1]) - c[1]) < 0.02, q.id + ' : ' + solid.heightAt(w[0], w[1]) + ' / ' + c[1]); assert.ok(m.v[t[0] * 14 + 4] > 0, 'tourné vers le haut'); n++;
+        }
+        assert.ok(n > 100, q.id + ' : ' + n);
+        const a = yaw + C.SECTOR / 2, r = 190, on = (x, d) => [Math.sin(a) * x + Math.cos(a) * d, -Math.cos(a) * x + Math.sin(a) * d], s = on(r, -5), w = C.walker(s[0], s[1]); assert.ok(walk(solid, w, [on(r, 5)]), q.id);
+    });
+});
 test('Iyar : dans l’ordre des jours, le drapeau du 5 près de Nissan, puis Pessah Chéni au milieu du mois', () => {
     const i = rank('Iyar'), half = C.FLAG.u * Math.tan(C.SECTOR / 2), at = id => Q.QUESTS.Iyar.places.find(p => p[0] === id);
     assert.ok(C.FLAG.v < -half / 2 && C.FLAG.v > -half + 20, 'au début du mois'); assert.ok(C.SECOND.v > C.FLAG.v + 25 && Math.abs(C.SECOND.v) < half / 8, 'au milieu');

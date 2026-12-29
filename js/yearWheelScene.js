@@ -190,8 +190,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         }
         for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) { const q = first + a * (nv + 1) + b; m.quad(q, q + 1, q + nv + 2, q + nv + 1); }
         // Le joint de laiton entre deux mois.
-        const s = half, bar = r => [-sin(s) * r, -cos(s) * r];
-        const p = bar(R.plaza), q = bar(R.rim); m.style(COL.brass, MAT.gold).tube([[p[0], 0.05, p[1]], [q[0], 0.05, q[1]]], 0.55, 6);
+        const s = half, side = C.JOINT.slice(1).reverse().map(q => [-q[0], q[1]]).concat(C.JOINT), last = side.length - 1;
+        m.style(COL.brass, MAT.gold).sheet((a, b) => { const x = (1 - b) * last, k = min(last - 1, Math.floor(x)), q = [0, 1].map(c => mix(side[k][c], side[k + 1][c], x - k)), r = mix(R.plaza, R.rim, a); return [-sin(s) * r + cos(s) * q[0], q[1], -cos(s) * r - sin(s) * q[0]]; }, 24, last);
         return m;
     }
     // Le bord de la roue : une moulure de bois sculpté, un filet de laiton, et le nom du mois, debout sur le dessus, tourné vers le centre.
