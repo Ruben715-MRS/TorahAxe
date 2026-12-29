@@ -140,7 +140,7 @@ function chemSheetBuild() {
     done.type = 'button';
     done.onclick = () => readerSheetClose(CHEM_SHEET);
     head.append(title, done);
-    const first = chemEl('button', 'btn-secondary chem-first', t('chemirat.first_day'));
+    const first = chemEl('button', 'action-btn-wide chem-first', t('chemirat.first_day'));
     first.type = 'button';
     first.onclick = () => chemPick(1);
     top.append(head, first);
