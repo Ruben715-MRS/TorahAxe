@@ -554,7 +554,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
                 if (y > 0.1) out.push([b.x + cos(a) * wide + sway * sin(t * 2.3 + k), y, b.z + sin(a) * wide + sway * cos(t * 1.9 + k * 2), 0.3, c[0], c[1], c[2], smooth(BURST, BURST - 1.2, age), 4, k * 0.137]);
             }
         });
-        if (s.party) for (let k = 0; k < 130 * s.party.much; k++) { const a = k * 2.399 + sin(t + k) * 0.05, r = 2 + Math.sqrt(k / 130) * 17, q = (t * 0.16 + k * 0.618) % 1, c = PAPER[k % PAPER.length]; out.push([s.party.x + cos(a) * r + sin(t * 2 + k), 21 * (1 - q), s.party.z + sin(a) * r, 0.3, c[0], c[1], c[2], 0.95, 4, k * 0.137]); }
+        if (s.party) for (let k = 0; k < 130 * s.party.much; k++) { const a = k * 2.399 + sin(t + k) * 0.05, r = 2 + Math.sqrt(k / 130) * 17, q = (t * 0.16 + k * 0.618) % 1, c = PAPER[k % PAPER.length]; out.push([s.party.x + cos(a) * r + sin(t * 2 + k), (s.party.y || 0) + 21 * (1 - q), s.party.z + sin(a) * r, 0.3, c[0], c[1], c[2], 0.95, 4, k * 0.137]); }
         (s.marks || []).forEach(p => { for (let k = 0; k < 5; k++) out.push([p[0], p[1] + k * 0.6, p[2], (1 - k * 0.12) * p[3], 1.5, 0.98, 0.28, 0.34 + 0.1 * sin(t * 4 - k), 3, 0]); });
         return out;
     }

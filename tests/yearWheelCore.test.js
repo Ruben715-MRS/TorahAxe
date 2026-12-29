@@ -57,13 +57,14 @@ test('la rampe de l’Omer : 49 gerbes à la suite, puis la terrasse, sans jamai
 // Des points de la tour : `a`, l'angle depuis le départ des rampes ; `r`, la distance au centre. Et, au sommet, dans le repère de la table (x de côté, z vers Nissan).
 const onTower = (a, r) => { const q = C.TOWER.start + a; return [Math.sin(q) * r, -Math.cos(q) * r]; }, onPeak = (x, z) => C.toWorld(0, z, x);
 test('du pied de la tour jusque sur la table de Chabbat, en marchant, sans un saut', () => {
-    const T = C.TOWER, B = C.TABLE, e = C.entry('tower'), w = C.walker(e.x, e.z, 0), days = new Set(), go = p => assert.ok(walk(solid, w, [p]), 'bloqué à ' + [w.x, w.y, w.z].map(v => v.toFixed(1)).join() + ' vers ' + p.map(v => v.toFixed(1)).join());
+    const T = C.TOWER, B = C.TABLE, e = C.entry('tower'), w = C.walker(e.x, e.z, 0), days = new Set(), nights = [], go = p => assert.ok(walk(solid, w, [p]), 'bloqué à ' + [w.x, w.y, w.z].map(v => v.toFixed(1)).join() + ' vers ' + p.map(v => v.toFixed(1)).join());
     go(onTower(-0.3, T.r1 + 14)); go(onTower(-0.12, 109)); for (let k = 0; k <= 60; k++) go(onTower((T.span - T.flat / 2) * k / 60, 107));
     assert.ok(Math.abs(w.y - T.top) < 0.3); go(onTower(T.span - T.flat / 2, 91)); go(onTower(T.span + 0.3, 90)); go(onTower(-0.08, 80));
     for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat2 / 2) * k / 80, 77)); days.add(C.tishriAt(w)); assert.ok(!C.onThird(w)); }
     // La haute terrasse, puis la troisième rampe.
     assert.ok(Math.abs(w.y - T.high) < 0.3, 'haute terrasse : ' + w.y); go(onTower(T.span - T.flat2 / 2, 62)); go(onTower(T.span + 0.3, 62)); go(onTower(-0.1, 50));
-    for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat3 / 2) * k / 80, 47)); assert.ok(C.onThird(w) && !C.omerAt(w) && !C.tishriAt(w)); }
+    for (let k = 0; k <= 80; k++) { go(onTower((T.span - T.flat3 / 2) * k / 80, 47)); assert.ok(C.onThird(w) && !C.omerAt(w) && !C.tishriAt(w)); nights.push(C.thirdAt(w)); }
+    assert.deepStrictEqual([...new Set(nights)], [0, 1, 2, 3, 4, 5, 6, 7, 8, 'pourim']); assert.strictEqual(nights[nights.length - 1], 0, 'sur la terrasse, Pourim est passé');
     for (let n = 1; n <= 22; n++) assert.ok(days.has(n), n + ' Tichri');
     assert.ok(Math.abs(w.y - T.peak) < 0.3, 'au sommet : ' + w.y); go(onTower(T.span - T.flat3 / 2, 33)); assert.strictEqual(C.summitAt(w), 'peak');
     go(onPeak(0, B.z + B.steps * B.step + 3)); go(onPeak(0, B.z + 1)); go(onPeak(0, 5)); assert.strictEqual(C.summitAt(w), 'table'); assert.ok(Math.abs(w.y - T.peak - B.high) < 0.15, 'sur la table : ' + w.y);
@@ -74,6 +75,22 @@ test('au départ de chaque rampe : les mois qu’elle couvre, dans l’ordre de 
     const T = C.TOWER, m = S.TOWER.months(), seen = {}; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.sign) { const r = Math.hypot(m.v[k], m.v[k + 2]), n = r > T.r0 - 1 ? 0 : r > T.mid - 1 ? 1 : 2; (seen[n] = seen[n] || []).push([r, m.v[k + 1]]); }
     assert.deepStrictEqual(Object.keys(seen), ['0', '1', '2']); [0, T.top, T.high].forEach((y, n) => seen[n].forEach(p => assert.ok(p[1] > y + 11 && p[1] < y + 17, n + ' : ' + p)));
     [[T.r0, T.r1, 0], [T.mid, T.r2, T.top], [T.inner, T.r3, T.high]].forEach(q => { const r = (q[0] + q[1]) / 2, p = onTower(-0.1, r), w = C.walker(p[0], p[1], 0, q[2]); assert.ok(walk(solid, w, [onTower(0.05, r), onTower(0.15, r)]), 'sous le portique'); });
+});
+test('’Hanouka sur la tour : une lumière de plus chaque soir, la nouvelle à gauche et allumée en premier, le chamach plus haut', () => {
+    const T = C.TOWER; for (let n = 1; n <= 8; n++) {
+        const f = C.nightFlames(n), y = C.rampY3(C.nightAngle(n) - T.start), far = f.map(p => Math.hypot(p[0], p[2])); assert.strictEqual(f.length, n + 1); assert.ok(f.slice(0, n).every(p => Math.abs(p[1] - f[0][1]) < 1e-9), 'sur une même ligne'); assert.ok(f[n][1] > f[0][1] + 0.5);
+        // Celui qui monte a le mur à sa droite : la première lumière est la plus proche du mur, la nouvelle la plus éloignée.
+        assert.ok(far.slice(0, n).every((r, k) => !k || r < far[k - 1])); assert.ok(f[0][1] > y + 3.5);
+    }
+    assert.ok(read('js/app/year-wheel.js').includes('if (!over) nightLamps(out);'), 'les flammes sont posées à chaque image');
+    const fr = JSON.parse(read('ui/fr.json')).yearwheel, en = read('ui/en.js'); ['night_1', 'night_n', 'at_pourim3', 'text_pourim3'].concat([1, 2, 3, 4, 5, 6, 7, 8].map(n => 'text_night_' + n)).forEach(k => { assert.ok(fr[k], k); assert.ok(en.includes('"' + k + '":'), k); });
+});
+test('la Méguila de la tour : le texte d’Esther, lettre pour lettre, à lire de droite à gauche en montant', () => {
+    const plain = q => q.normalize('NFD').replace(/[\u05be\u05c0]/g, ' ').replace(/[^\u05d0-\u05ea ]/g, '').replace(/ +/g, ' ').trim(), book = JSON.parse(read('data/tanakh/esther.json'));
+    assert.deepStrictEqual(S.MEGUILA.lines, book.chapters[0].slice(0, 8).map(plain));
+    const T = C.TOWER, P = C.MEGUILA, m = S.TOWER.third(), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.photo && m.v[k + 13] > P.uv[1]) out.push([C.rampAngle(m.v[k], m.v[k + 2]), m.v[k + 12], m.v[k + 1] - C.rampY3(C.rampAngle(m.v[k], m.v[k + 2])), m.v[k + 13]]);
+    assert.ok(out.length > 100); const a = out.slice().sort((p, q) => p[0] - q[0]), y = out.slice().sort((p, q) => p[2] - q[2]); assert.ok(a[0][1] > 0.99 && a[a.length - 1][1] < 0.01, 'le début est en bas de la montée'); assert.ok(y[0][3] > y[y.length - 1][3]); assert.ok(a[a.length - 1][0] < T.span - T.flat3 && y[0][2] > 2);
+    assert.ok(Math.abs(P.w / P.h - C.PHOTO.w / (C.PHOTO.h * (P.uv[3] - P.uv[1]))) < 0.01);
 });
 test('au sommet : on peut sauter de la table, mais pas tomber de la tour', () => {
     const T = C.TOWER, top = C.entry('peak'); assert.strictEqual(C.summitAt(top), 'peak'); assert.strictEqual(solid.touching(top.x, top.z, T.peak), 0);
@@ -464,7 +481,7 @@ test('Tamouz : le panneau du 3, au tout début du mois, avec sa photo entière',
     assert.strictEqual(C.monthAt(at[0], at[1]), i); Q.QUESTS.Tamuz.items.forEach(t => assert.ok(t.v > H.v, 'avant la stèle ' + t.id)); assert.ok(p && p[2] < 0);
     const m = S.near('Tamuz'), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === PHOTO) out.push([m.v[k + 1], m.v[k + 5], m.v[k + 3]]);
     assert.strictEqual(out.length, 4); assert.ok(Math.min(...out.map(o => o[0])) > 2 && Math.abs(Math.max(...out.map(o => o[0])) - Math.min(...out.map(o => o[0])) - H.h) < 0.01); assert.ok(out.every(o => o[1] > 0.8 && o[2] < -0.3), 'tourné vers le chemin et vers la porte de Sivan');
-    [H, C.SPECIES].forEach(p => assert.ok(Math.abs(p.w / p.h - (p.uv[2] - p.uv[0]) * 1280 / ((p.uv[3] - p.uv[1]) * 768)) < 0.01, 'sans déformer la photo')); assert.ok(S.shaders.sceneFs.includes('vMat==' + PHOTO));
+    [H, C.SPECIES].forEach(p => assert.ok(Math.abs(p.w / p.h - (p.uv[2] - p.uv[0]) * 1280 / ((p.uv[3] - p.uv[1]) * C.PHOTO.h)) < 0.01, 'sans déformer la photo')); assert.ok(S.shaders.sceneFs.includes('vMat==' + PHOTO));
     assert.ok(fs.statSync(path.join(__dirname, '..', 'assets/portraits/rabbi_loubavitch.jpg')).size > 20000); assert.ok(read('js/app/year-wheel.js').includes('assets/portraits/rabbi_loubavitch.jpg'));
 });
 test('l’accueil : les mois passent au premier plan dans l’ordre de l’année', () => {
@@ -540,7 +557,7 @@ test('Nissan : la banderole « Pessah cacher vésaméa’h » se lit dans le bon
     assert.ok(out.length > 200, 'dessinée : ' + out.length); assert.ok(out.every(p => p[2] > B.uv[0] && p[2] < B.uv[2] && p[3] > B.uv[1] && p[3] < B.uv[3]), 'rien que sa place dans l’image');
     // Le lecteur regarde vers le centre : sa droite est du côté des x négatifs, et le haut de l'image est en haut.
     const by = a => out.slice().sort((p, q) => p[a] - q[a]), x = by(0), y = by(1); assert.ok(x[0][2] > x[x.length - 1][2] + 0.5); assert.ok(y[0][3] > y[y.length - 1][3]);
-    assert.ok(Math.abs(B.w / B.h - (B.uv[2] - B.uv[0]) * 1280 / ((B.uv[3] - B.uv[1]) * 768)) < 0.1, 'lettres non déformées'); assert.ok(B.uv[1] > C.SPECIES.uv[3]); assert.ok(read('js/app/year-wheel.js').includes("'פסח כשר ושמח'"));
+    assert.ok(Math.abs(B.w / B.h - (B.uv[2] - B.uv[0]) * 1280 / ((B.uv[3] - B.uv[1]) * C.PHOTO.h)) < 0.1, 'lettres non déformées'); assert.ok(B.uv[1] > C.SPECIES.uv[3]); assert.ok(read('js/app/year-wheel.js').includes("'פסח כשר ושמח'"));
 });
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));

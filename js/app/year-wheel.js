@@ -182,6 +182,7 @@ const YearWheel = (function () {
         // La montée de Tichri, puis le sommet.
         const feast = C.feastOf(C.tishriAt(me)), top = C.summitAt(me);
         if (feast) return say('tishri' + feast, card(T('tishri_' + feast), '', T('text_' + feast)));
+        if (thirdRamp()) return;
         if (C.onThird(me)) return say('third', card(T('at_third'), '', T('text_third')));
         if (top) return say(top, card(T('at_' + top), 'שבת', T('text_' + top)));
         if (atGate(20)) return say('egypt', card(T('at_egypt'), 'מצרים', T('text_egypt'), '', [button('mg-btn', T('enter_egypt'), toEgypt)]));
@@ -245,7 +246,7 @@ const YearWheel = (function () {
     const ADAR = C.MONTHS.findIndex(m => m.id === 'Adar'), shots = Q.CANNONS.map(p => C.toWorld(ADAR, p[0], p[1])); let pops = [], nextPop = 1, popped = 0;
     function revel() {
         pops = pops.filter(p => clock - p.at < S.BURST);
-        const there = mode !== 'play' || document.hidden ? 0 : here === 'adar2' ? 1 : inside(ADAR); if (frames % 6 === 0 || !there) sound('playAdarBand', passing ? there * 0.3 : there);
+        const there = mode !== 'play' || document.hidden ? 0 : here === 'adar2' ? 1 : C.thirdAt(me) === 'pourim' ? 0.8 : inside(ADAR); if (frames % 6 === 0 || !there) sound('playAdarBand', passing ? there * 0.3 : there);
         if (there < 0.3 || passing || clock < nextPop) return;
         const two = here === 'adar2' ? Q.CANNONS2 : shots, w = two[popped % two.length], d = Math.hypot(w[0] - me.x, w[1] - me.z); popped++; nextPop = clock + (calm() ? 7 : 2.8);
         pops.push({ x: w[0], y: C.ground(w[0], w[1]) + Q.CANNON_MOUTH, z: w[1], at: clock, seed: popped, much: calm() ? 0.25 : 1 }); sound('playConfettiSound', smooth(150, 10, d));
@@ -262,6 +263,19 @@ const YearWheel = (function () {
         if (!lit[n]) { lit[n] = clock + 0.01; lastLit = n; const all = Object.keys(lit).length === 10; sound('playCorrectSound', 1 + n * 0.05); buzz(12); if (all) sound('playShofarSound', { call: 'gedola' }); }
         const all = Object.keys(lit).length === 10; say('ten' + n + all, card(T('ten_' + n), '', T('ten_text_' + n), all ? T('ten_all') : '', [n === 10 && door('openKippurGame', T('to_kippour'))])); return true;
     }
+    // La troisième rampe de la tour : chaque 'hanoukia s'allume quand on arrive devant elle. La nouvelle lumière d'abord, puis les autres, une à une ; le chamach brûle déjà.
+    const nights = {};
+    function thirdRamp() {
+        const n = C.thirdAt(me); if (!n) return false;
+        if (n === 'pourim') return say('pourim3', card(T('at_pourim3'), 'פורים', T('text_pourim3'))), true;
+        if (!nights[n]) { nights[n] = clock + 0.01; sound('playCorrectSound', 1 + n * 0.06); buzz(12); if (n === 8 && Object.keys(nights).length === 8) setTimeout(() => { if (running) sound('playVictorySound'); }, 2200); }
+        say('night' + n, card(n === 1 ? T('night_1') : T('night_n', { n }), '', T('text_night_' + n))); return true;
+    }
+    function nightLamps(out) {
+        if (Math.hypot(me.x, me.z) > C.TOWER.r1 || me.y < C.TOWER.high - 6) return;
+        for (let n = 1; n <= 8; n++) { const on = nights[n], list = C.nightFlames(n); list.forEach((p, k) => { const last = k === n, z = last ? 1 : on ? smooth(0, 0.4, clock - on - 0.2 - k * 0.22) : 0; if (z > 0) out.candles.push([p[0], p[1], p[2], (last ? 0.44 : 0.5) * z]); }); }
+        if (C.thirdAt(me) === 'pourim' && !calm()) { const a = C.third(0.82), y = C.rampY3(a - C.TOWER.start); out.party = { x: Math.sin(a) * 47, y, z: -Math.cos(a) * 47, much: 0.8 }; }
+    }
     function dayLamps(out) {
         if (Math.abs(turnTo(C.axisOf(TISHRI), C.angleAt(me.x, me.z))) > 0.6) return;
         C.DAYS.forEach((d, k) => { const w = C.toWorld(TISHRI, d.u, d.v), on = lit[k + 1]; if (on) [-1, 1].forEach(c => { const p = C.toWorld(TISHRI, d.u - c * C.DAY.lamp * Math.sin(d.yaw), d.v + c * C.DAY.lamp * Math.cos(d.yaw)); out.candles.push([p[0], 2.4, p[1], 1.5 * smooth(0, 0.5, clock - on)]); }); else if (Math.hypot(w[0] - me.x, w[1] - me.z) < 30) out.marks.push([w[0], 0.9, w[1], 0.6]); });
@@ -274,7 +288,7 @@ const YearWheel = (function () {
         const TAMUZ = rank('Tamuz'), portrait = C.toWorld(TAMUZ, C.HILOULA.u, C.HILOULA.v), near3 = mode === 'play' && here === TAMUZ; if (near3 !== songNear) { songNear = near3; sound('loadMashiachSong', near3); }
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
         const aroundHut = on && me.y < 5 && here === TISHRI ? C.nearSoucca(hut) : 0, dancing = on ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, inHut = aroundHut >= dancing ? aroundHut : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
-        const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0, playMashiachBand: on && near3 ? smooth(38, 14, Math.hypot(me.x - portrait[0], me.z - portrait[1])) : 0 };
+        const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? (C.thirdAt(me) > 0 ? 0.8 : inside(rank('Kislev'))) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0, playMashiachBand: on && near3 ? smooth(38, 14, Math.hypot(me.x - portrait[0], me.z - portrait[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
 
@@ -431,6 +445,7 @@ const YearWheel = (function () {
             if (id === 'Heshvan' && here === i && !over) { out.rain = { x: me.x, z: me.z, much: grow }; out.rains.push([me.x, me.y - 3, me.z, 30, 24, grow], [me.x, me.y - 3, me.z, 42, 60, grow]); for (let k = 0; k < 7; k++) out.clouds.push([me.x + Math.sin(k * 0.9) * 62, 40 + (k % 3) * 4, me.z + Math.cos(k * 0.9) * 62, 21 * grow]); }
             if (id === 'Adar') { const z = Q.endOf(id, world.leap); if (since < 25 || !over) out.party = { x: z.x, z: z.z, much: since < 25 ? 1 : 0.35 }; }
         });
+        if (!over) nightLamps(out);
         return out;
     }
     const crossing = q => { const u = 312 + (clock * 5.2 + q[2]) % 98; return C.toWorld(0, u, q[1]).concat(u); };
@@ -495,7 +510,7 @@ const YearWheel = (function () {
     // Les photos des panneaux, chacune avec sa légende dessous, sur une seule image : à gauche le Rabbi de Loubavitch (le 3 Tamouz), à droite les quatre espèces (Tichri). Leurs places : `uv`, dans js/yearWheelCore.js. Si un fichier ne vient pas, la légende reste.
     const picture = src => new Promise(done => { const i = new Image(), end = ok => done(ok ? i : null); i.onload = () => end(true); i.onerror = () => end(false); setTimeout(end, 4000); i.src = src; }), pictures = () => Promise.all(['assets/portraits/rabbi_loubavitch.jpg', 'assets/images/quatre_especes.jpg'].map(picture));
     function photo(images) {
-        const sheet = document.createElement('canvas'), g = sheet.getContext('2d'), w = 512, h = sheet.height = 768, low = 633, x = w, wide = 768, foot = 511; sheet.width = w + wide;
+        const sheet = document.createElement('canvas'), g = sheet.getContext('2d'), w = 512, h = 768, low = 633, x = w, wide = 768, foot = 511; sheet.width = C.PHOTO.w; sheet.height = C.PHOTO.h;
         g.fillStyle = '#10182c'; g.fillRect(0, 0, w + wide, h); if (images[0]) g.drawImage(images[0], 0, 0, w, low); if (images[1]) g.drawImage(images[1], x, 0, wide, foot);
         g.fillStyle = '#e9c878'; g.fillRect(0, low, w, 4); g.fillRect(x, foot, wide, 5); g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         [['הרבי מליובאוויטש', 56, 46], ['ג׳ בתמוז', 46, 102]].forEach(q => { g.font = '700 ' + q[1] + 'px "Frank Ruhl Libre", serif'; g.fillText(q[0], w / 2, low + q[2]); });
@@ -503,6 +518,9 @@ const YearWheel = (function () {
         // La banderole de Pessa'h (C.BANNER) : de la toile claire, un galon bleu et un filet d'or, les lettres en bleu.
         const top = 652, tall = h - top, mid = x + wide / 2; g.fillStyle = '#efe3c4'; g.fillRect(x, top, wide, tall); g.fillStyle = '#24508f'; g.fillRect(x, top + 4, wide, 8); g.fillRect(x, h - 12, wide, 8); g.fillStyle = '#c2912f'; g.fillRect(x, top + 15, wide, 3); g.fillRect(x, h - 18, wide, 3);
         g.fillStyle = '#1b3f78'; g.font = '700 82px "Frank Ruhl Libre", serif'; g.fillText('פסח כשר ושמח', mid, top + tall / 2 + 4);
+        // La tour : l'enseigne de 'Hanouka (C.HANOUKA), argent sur bleu nuit, et la Méguila (C.MEGUILA).
+        g.fillStyle = '#16305f'; g.fillRect(0, h, C.PHOTO.w, 128); g.strokeStyle = '#d9dde6'; g.lineWidth = 4; g.strokeRect(12, h + 14, 376, 100); g.fillStyle = '#eef1f7'; g.font = '700 88px "Frank Ruhl Libre", serif'; g.fillText('חנוכה', 200, h + 68);
+        S.MEGUILA.draw(g, h + 128, C.PHOTO.w, 256);
         return sheet;
     }
     function build() {
@@ -526,7 +544,7 @@ const YearWheel = (function () {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
-            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
+            clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); Object.keys(nights).forEach(n => { nights[n] = -99; }); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
             cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);

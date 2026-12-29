@@ -4,6 +4,7 @@
 // Ses mesures, ses rampes et ses garde-corps sont dans js/yearWheelCore.js (TOWER) ; ici, ses formes :
 //  - `base` : les trois étages, leurs rampes, les terrasses et le sol du sommet (rien n'y arrête le marcheur : YearWheelCore s'en charge) ;
 //  - `signs`, `omer` : la porte de Pessah, les plaques, les tables de Chavouot et les 49 gerbes ;  - `tishri` : ce que l'on traverse le long de la deuxième rampe ;
+//  - `third` : les huit soirs de 'Hanouka, puis Pourim et sa Méguila, le long de la troisième rampe (js/app/year-wheel.js y pose les flammes) ;
 //  - `feast` : la table de Chabbat géante, ses chaises et son escalier ;
 //  - `sefer` : le Séfer Torah ouvert, qui tourne au-dessus de la table (l'écran le pose et le fait tourner). `PAGE` : son texte, `drawPage` le dessine sous les noms gravés.
 //
@@ -39,7 +40,7 @@
             });
         };
         slope(T.r0, T.r1, ramp, 0, 1, MAT.carved, COL.wood); slope(T.mid, T.r2, ramp2, T.top, 0.8, MAT.carved, COL.wood);
-        // Le troisième étage, en volumes simples : de la pierre claire et lisse, car 'Hanouka et Pourim viennent des Sages et non de Vayikra 23. Son décor reste à faire.
+        // Le troisième étage, sans bois sculpté : de la pierre claire et lisse, car 'Hanouka et Pourim viennent des Sages et non de Vayikra 23. Son décor est dans `third`.
         const STONE = lin('#d9c7a0'); slope(T.inner, T.r3, ramp3, T.high, 0.76, MAT.stone, STONE);
         // Le bois sculpté, des ceintures de laiton, des pierres vertes.
         wall(T.r0, 0, TAU, () => -1, () => T.top - 0.05, MAT.carved, lin('#9c6735'), 120, true); wall(T.mid, 0, TAU, () => T.top - 1, () => T.high - 0.05, MAT.carved, lin('#a8713a'), 110, true); wall(T.inner, 0, TAU, () => T.high - 1, () => T.peak - 0.05, MAT.stone, STONE, 96, true);
@@ -130,6 +131,72 @@
         // La porte de Chabbat, en haut de la rampe.
         const gate = end - T.flat3 / 2; put(m, s => { [-7.1, 7.1].forEach(x => s.style(COL.pale, MAT.stone).box(x - 0.9, -1, -0.9, x + 0.9, 11, 0.9, 0.15).style(COL.brass, MAT.gold).box(x - 1.15, 10.4, -1.15, x + 1.15, 11.4, 1.15, 0.1).ball(x, 16.2, 0, 1, 12)); s.style(COL.wood, MAT.wood).box(-8.2, 11.4, -1, 8.2, 15.2, 1, 0.2); put(s, q => plate(q, 'שבת', 11), [0, 13.3, 1.15]); put(s, q => plate(q, 'שבת', 11), [0, 13.3, -1.15], { yaw: PI }); }, at(gate, T.inner, T.peak), { yaw: gate + PI });
         return m;
+    }
+
+    // --- 'Hanouka et Pourim -----------------------------------------------------------------------------------------------------------------------------------
+    // Le même repère que `over`, sur la troisième rampe : `f`, la part de la montée ; `r`, la distance au centre.
+    const lane = (T.inner + T.r3) / 2, along = (m, f, r, draw, turn) => { const a = C.third(f); return put(m, draw, at(a, r, ramp3(a)), { yaw: a + PI / 2 + (turn || 0) }); }, BLUE = lin('#24508f');
+    const GAY = ['#c33b32', '#e0b030', '#2f7f9e', '#7b2f6b', '#4f8f3a'].map(lin);
+    // Une partie de l'image des photos, sur un panneau de largeur w et de hauteur h centré en y.
+    const printed = (s, P, y, z) => s.style([1, 1, 1], MAT.photo).sheet((u, v) => [mix(-P.w / 2, P.w / 2, u), mix(y - P.h / 2, y + P.h / 2, v), z], 2, 1, (u, v) => [mix(P.uv[0] + 0.002, P.uv[2] - 0.002, u), mix(P.uv[3] - 0.002, P.uv[1] + 0.002, v)]);
+    // La 'hanoukia du soir n, sur son socle de pierre : huit coupelles sur une même ligne, et le chamach au milieu, plus haut.
+    function hanoukia(s, n) {
+        s.style(COL.pale, MAT.stone).box(-2.4, -1.4, -1, 2.4, 2.1, 1, 0.12).style(COL.brass, MAT.gold).box(-2.5, 2.1, -1.1, 2.5, 2.3, 1.1, 0.06); put(s, q => plate(q, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳'][n - 1], 3), [0, 1.25, 1.12]);
+        s.style(COL.silver, MAT.gold).lathe(0, 0, [[0.8, 2.3], [0.7, 2.45], [0.2, 2.62], [0.13, 3], [0.13, 4.6], [0.26, 4.72], [0.26, 4.86], [0, 4.86]], 14);
+        C.CUPS.slice(0, 4).forEach(x => { const pts = []; for (let k = 0; k <= 16; k++) { const a = PI * k / 16; pts.push([-cos(a) * x, 3.86 - sin(a) * x * 0.58, 0]); } s.tube(pts, 0.075, 7); });
+        C.CUPS.forEach(x => s.lathe(x, 0, [[0.07, 3.8], [0.19, 3.96], [0.19, 4.08], [0, 4.06]], 10));
+    }
+    // La crécelle : un manche, une roue dentée, et le cadre dont la languette claque sur les dents.
+    function rattle(s) {
+        stand(s, 1.5, 0.7); s.style(COL.wood, MAT.wood).rod([0, 0.6, 0], [0, 4.7, 0], 0.17, 10).lathe(0, 0, [[0.28, 0.7], [0.34, 1.3], [0.2, 2], [0.32, 2.5], [0.17, 2.9]], 12); s.style(COL.brass, MAT.gold); for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; s.rod([0, 3.9, 0], [cos(a) * 0.62, 3.9, sin(a) * 0.62], 0.13, 6); }
+        s.style(GAY[0], MAT.wood).box(-0.75, 4.35, -0.55, 2.9, 4.6, 0.55, 0.06).box(-0.75, 3.2, -0.55, 2.9, 3.45, 0.55, 0.06).box(2.65, 3.4, -0.55, 2.9, 4.4, 0.55, 0.05); s.style(GAY[1], MAT.wood).box(0.6, 3.72, -0.09, 2.7, 4.08, 0.09, 0.03);
+    }
+    function third() {
+        const m = new M(), posts = (s, mat, c1, c2) => [-6, 6].forEach((x, k) => s.style(k ? c2 : c1, mat).box(x - 0.7, -2, -0.7, x + 0.7, 11, 0.7, 0.12).style(COL.brass, MAT.gold).box(x - 0.9, 10.4, -0.9, x + 0.9, 11, 0.9, 0.1));
+        // 'Hanouka : le portique, puis une 'hanoukia par soir. Entre elles, des étoffes bleues sur le mur.
+        along(m, 0.085, lane, s => { posts(s, MAT.stone, COL.pale, COL.pale); s.style(COL.pale, MAT.stone).box(-7, 11, -1, 7, 14.6, 1, 0.2).style(COL.brass, MAT.gold).box(-4.8, 11.25, 0.95, 4.8, 14.35, 1.1, 0.05); printed(s, C.HANOUKA, 12.8, 1.13); });
+        for (let n = 1; n <= 8; n++) along(m, C.NIGHTS.first + C.NIGHTS.step * (n - 1), C.NIGHTS.r, s => hanoukia(s, n));
+        soft(m, () => { for (let n = 0; n < 8; n++) {
+            const a0 = C.third(C.NIGHTS.first + C.NIGHTS.step * (n + 0.32)), a1 = C.third(C.NIGHTS.first + C.NIGHTS.step * (n + 0.68)), foot = u => 3.4 - 1.5 * (1 - abs(2 * u - 1)), hem = [], a = u => mix(a0, a1, u), out = u => T.inner + 0.3 + 0.1 * sin(u * 22);
+            m.style(BLUE, MAT.cloth).sheet((u, v) => at(a(u), out(u), ramp3(a(u)) + mix(foot(u), 10, v)), 20, 3); for (let k = 0; k <= 20; k++) hem.push(at(a(k / 20), out(k / 20) + 0.05, ramp3(a(k / 20)) + foot(k / 20))); m.style(COL.brass, MAT.gold).tube(hem, 0.12, 5).rod(at(a0 - 0.01, T.inner + 0.35, ramp3(a0) + 10), at(a1 + 0.01, T.inner + 0.35, ramp3(a1) + 10), 0.16, 6);
+        } });
+        // Pourim : le portique de toutes les couleurs, et la couronne.
+        along(m, C.POURIM.from, lane, s => { posts(s, MAT.wood, GAY[3], GAY[2]); s.style(GAY[0], MAT.wood).box(-7, 11, -1, 7, 14.4, 1, 0.2); put(s, q => plate(q, 'פורים', 8.6), [0, 12.7, 1.15]); s.style(GAY[3], MAT.cloth).box(-2.2, 14.4, -0.95, 2.2, 14.9, 0.95, 0.2); put(s, q => K.crown(q, 0.36), [0, 14.88, 0]); });
+        // La Méguila, déroulée le long du mur : elle se lit de droite à gauche, dans le sens où l'on monte. Un bâton de bois à chaque bout.
+        const P = C.MEGUILA, R = T.inner + 0.75, b0 = C.third(C.POURIM.scroll), b1 = b0 + P.w / R, low = 2.6, page = (u, v, r) => { const a = mix(b1, b0, u); return at(a, r + 0.06 * sin(u * 30), ramp3(a) + low + v * P.h); };
+        m.style([1, 1, 1], MAT.photo).sheet((u, v) => page(u, v, R), 72, 2, (u, v) => [mix(P.uv[0] + 0.001, P.uv[2] - 0.001, u), mix(P.uv[3] - 0.002, P.uv[1] + 0.002, v)]);
+        [[b0, -0.35], [b1, 0.35]].forEach(q => { const a = q[0] + q[1] / R, y = ramp3(q[0]) + low; m.style(COL.parchment, MAT.wood).rod(at(a, R + 0.1, y), at(a, R + 0.1, y + P.h), 0.5, 14); m.style(COL.wood, MAT.wood).rod(at(a, R + 0.1, y - 1.3), at(a, R + 0.1, y + P.h + 1.3), 0.2, 10); [y - 0.05, y + P.h + 0.05].forEach(h => { const c = at(a, R + 0.1, h); m.style(COL.silver, MAT.gold).rod([c[0], h - 0.12, c[2]], [c[0], h + 0.12, c[2]], 0.72, 16); }); [y - 1.4, y + P.h + 1.4].forEach(h => m.ball(...at(a, R + 0.1, h), 0.32, 10)); });
+        // Du côté du vide : la crécelle, puis une table de Michloa'h manot.
+        along(m, 0.745, 50.2, rattle, 0.5);
+        along(m, 0.83, 50.3, s => { const F = S.TREATS; F.table(s, 5.4, 2.4, 2.1, COL.linen); put(s, q => F.basket(q, 'hamantash', 1.05, 0.7), [-1.35, 2.17, 0]); put(s, q => F.basket(q, 'pomegranate', 0.85, 0.7), [0.95, 2.17, 0]); put(s, q => F.bottle(q, '#4a1230'), [2.2, 2.17, 0.1]); }, PI / 2);
+        // Des mâts, et au-dessus de la rampe des guirlandes de fanions et des ballons.
+        const masts = [0.715, 0.77, 0.86, 0.915]; masts.forEach(f => { const a = C.third(f), y = ramp3(a); m.style(COL.wood, MAT.wood).rod(at(a, T.r3 - 1.5, y - 1), at(a, T.r3 - 1.5, y + 12.6), 0.3, 9); });
+        soft(m, () => masts.forEach((f, n) => {
+            const a = C.third(f), y = ramp3(a), line = q => at(a, mix(T.inner + 0.2, T.r3 - 1.5, q), y + 12.4 - 1.1 * sin(PI * q)), rope = []; for (let k = 0; k <= 12; k++) rope.push(line(k / 12)); m.style(COL.linen, MAT.cloth).tube(rope, 0.06, 4);
+            for (let k = 0; k < 8; k++) { const q = (k + 0.5) / 8; m.style(GAY[(k + n) % 5], MAT.cloth).sheet((u, v) => { const p = line(q + (u - 0.5) * 0.1 * (1 - v)); return [p[0], p[1] - v * 1.4, p[2]]; }, 2, 2); }
+            for (let k = 0; k < 3; k++) { const b = a + (k - 1) * 0.022, top = at(b, T.r3 - 1.5 + (k % 2) * 0.7, y + 14.6 + (k % 2) * 1.2); m.style(COL.linen, MAT.plain).rod(at(a, T.r3 - 1.5, y + 12.5), [top[0], top[1] - 0.9, top[2]], 0.03, 3).style(GAY[(k + n * 2) % 5], MAT.fruit).ball(top[0], top[1], top[2], 0.85, 14, 1.18); }
+        }));
+        return m;
+    }
+    // Le début du rouleau d'Esther (1:1-8), lettre pour lettre celui de data/tanakh/esther.json, sans voyelles ni téamim.
+    const ESTHER = `ויהי בימי אחשורוש הוא אחשורוש המלך מהדו ועד כוש שבע ועשרים ומאה מדינה
+בימים ההם כשבת המלך אחשורוש על כסא מלכותו אשר בשושן הבירה
+בשנת שלוש למלכו עשה משתה לכל שריו ועבדיו חיל פרס ומדי הפרתמים ושרי המדינות לפניו
+בהראתו את עשר כבוד מלכותו ואת יקר תפארת גדולתו ימים רבים שמונים ומאת יום
+ובמלואת הימים האלה עשה המלך לכל העם הנמצאים בשושן הבירה למגדול ועד קטן משתה שבעת ימים בחצר גנת ביתן המלך
+חור כרפס ותכלת אחוז בחבלי בוץ וארגמן על גלילי כסף ועמודי שש מטות זהב וכסף על רצפת בהט ושש ודר וסחרת
+והשקות בכלי זהב וכלים מכלים שונים ויין מלכות רב כיד המלך
+והשתיה כדת אין אנס כי כן יסד המלך על כל רב ביתו לעשות כרצון איש ואיש`.split('\n');
+    // La Méguila, sur l'image des photos : quatre colonnes de sept lignes, de droite à gauche, à l'encre noire sur le parchemin. Les lignes sont aussi larges que la colonne, comme chez le sofer.
+    function drawMeguila(g, top, w, h) {
+        const cols = 4, rows = 7, side = 26, gap = 34, wide = (w - 2 * side - (cols - 1) * gap) / cols, pitch = (h - 34) / rows, words = ESTHER.join(' ').split(' ');
+        g.save(); g.fillStyle = '#ead9b0'; g.fillRect(0, top, w, h); g.fillStyle = 'rgba(120,80,30,.28)'; for (let k = 1; k < cols; k++) g.fillRect(w - side - k * (wide + gap) + gap / 2 - 1, top, 2, h);
+        g.fillStyle = '#1c120a'; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.direction = 'rtl'; g.font = '400 100px "' + FONT + '", "Frank Ruhl Libre", serif';
+        // La plus petite largeur de ligne qui tient en vingt-huit lignes : les lignes sont alors presque égales.
+        const size = words.map(q => g.measureText(q).width), cut = most => { const out = [[]]; let sum = 0; words.forEach((q, n) => { if (sum && sum + 26 + size[n] > most) { out.push([]); sum = 0; } out[out.length - 1].push(n); sum += size[n] + (sum ? 26 : 0); }); return out; };
+        let most = max(...size); while (cut(most).length > cols * rows) most += 4; const px = min(pitch * 0.86, 100 * wide / most), k0 = px / 100; g.font = '400 ' + px + 'px "' + FONT + '", "Frank Ruhl Libre", serif';
+        cut(most).forEach((line, k, all) => { const sum = line.reduce((a, n) => a + size[n] * k0, 0), space = k === all.length - 1 ? 26 * k0 : (wide - sum) / max(1, line.length - 1), y = top + 17 + (k % rows + 0.76) * pitch; let x = w - side - Math.floor(k / rows) * (wide + gap); line.forEach(n => { g.fillText(words[n], x, y); x -= size[n] * k0 + space; }); });
+        g.restore();
     }
 
     // --- La table de Chabbat -----------------------------------------------------------------------------------------------------------------------------------
@@ -297,6 +364,7 @@
         return m;
     }
 
-    S.TOWER = { base, signs, months, omer, tishri, feast };
+    S.TOWER = { base, signs, months, omer, tishri, third, feast };
+    S.MEGUILA = { lines: ESTHER, draw: drawMeguila };
     S.leaf = leaf; S.sefer = sefer; S.PAGE = { lines: PAGE, column: COLUMN, font: FONT, draw: drawPage };
 }(self));

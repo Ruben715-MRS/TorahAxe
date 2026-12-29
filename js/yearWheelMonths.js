@@ -488,5 +488,5 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         Shevat: () => { const m = new M(), y = C.monthGround(10, 240, 0) + 2.3; Q.QUESTS.Shevat.items.forEach((q, k) => put(m, s => { const f = ITEMS[q.id](); s.v = f.v; s.i = f.i; s.n = f.n; }, [-3.3 + k * 1.1, y, -240 + (k % 2 ? 1.2 : -1)], { size: 0.62 })); return m; }
     };
 
-    Object.assign(S, { sevivon, spun, NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
+    Object.assign(S, { TREATS: { table, basket, bottle, hamantash }, sevivon, spun, NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
 }(self));

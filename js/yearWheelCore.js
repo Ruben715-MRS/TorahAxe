@@ -90,6 +90,18 @@
         const r = Math.hypot(w.x, w.z), a = rampAngle(w.x, w.z);
         return r < TOWER.mid || r > TOWER.r2 || a > TOWER.span || w.y < TOWER.top - 1 ? 0 : clamp(1 + Math.floor(a / (TOWER.span - TOWER.flat2) * 22), 1, 22);
     }
+    // La troisième rampe : huit 'hanoukiot, une par soir, puis Pourim. `third(f)` : l'angle à la part f de la montée. Une 'hanoukia est contre le mur, à NIGHTS.r du centre ; elle s'allume quand on arrive à NIGHTS.near.
+    const NIGHTS = { first: 0.145, step: 0.066, r: 43.4, near: 0.022 }, POURIM = { from: 0.68, to: 0.94, scroll: 0.725 };
+    const third = f => TOWER.start + (TOWER.span - TOWER.flat3) * f, nightAngle = n => third(NIGHTS.first + NIGHTS.step * (n - 1));
+    // 'pourim', le soir de 'Hanouka (1 à 8), ou 0.
+    function thirdAt(w) {
+        const r = Math.hypot(w.x, w.z); if (r < TOWER.inner || r > TOWER.r3 || w.y < TOWER.high - 1) return 0;
+        const f = rampAngle(w.x, w.z) / (TOWER.span - TOWER.flat3); if (f > POURIM.to) return 0;
+        return f >= POURIM.from - 0.015 ? 'pourim' : clamp(Math.floor((f + NIGHTS.near - NIGHTS.first) / NIGHTS.step) + 1, 0, 8);
+    }
+    // Les flammes du soir n, dans l'ordre où l'on allume : la nouvelle, à gauche, puis les autres vers la droite (Choul'han Aroukh, Ora'h 'Haïm 676:5) ; à la fin, le chamach, plus haut. [x, hauteur], x vers la droite de celui qui regarde.
+    const CUPS = [1.95, 1.45, 0.95, 0.45, -0.45, -0.95, -1.45, -1.95];
+    const nightFlames = n => CUPS.slice(0, n).reverse().map(x => [x, 4.12]).concat([[0, 4.92]]).map(p => { const a = nightAngle(n), r = NIGHTS.r - p[0]; return [Math.sin(a) * r, rampY3(a - TOWER.start) + p[1], -Math.cos(a) * r]; });
     // La troisième rampe et sa terrasse : 'Hanouka et Pourim, instituées par les Sages.
     const onThird = w => { const r = Math.hypot(w.x, w.z); return r >= TOWER.inner && r < TOWER.mid && w.y > TOWER.high - 1; };
     const TISHRI = [['rosh', 1, 2], ['ten', 3, 9], ['kippur', 10, 10], ['build', 11, 14], ['sukkot', 15, 21], ['atseret', 22, 22]];
@@ -161,13 +173,15 @@
     // Et la toupie, qui tourne (js/app/year-wheel.js) ; le panier de beignets.
     const SEVIVON = { u: 254, v: -34 }, DONUTS = { u: 274, v: 14 };
     // La banderole de Pessa'h, au mur de la maison ouverte (js/yearWheelScene.js, `court`) ; `uv` : sa place sur l'image des photos.
-    const BANNER = { w: 18, h: 2.7, uv: [0.4, 652 / 768, 1, 1] };
+    const BANNER = { w: 18, h: 2.7, uv: [0.4, 652 / 1152, 1, 768 / 1152] };
+    // L'image des photos, en points ; sous les photos, l'enseigne de 'Hanouka et la Méguila de la tour (js/yearWheelTower.js).
+    const PHOTO = { w: 1280, h: 1152 }, HANOUKA = { w: 9, h: 2.7, uv: [0, 772 / 1152, 400 / 1280, 892 / 1152] }, MEGUILA = { w: 30, h: 6, uv: [0, 896 / 1152, 1, 1] };
     // Iyar, dans l'ordre des jours : le drapeau d'Israël (le 5) près de la porte par où l'on arrive de Nissan, la table de Pessah Chéni (le 14) au milieu du mois.
     const FLAG = { u: 326, v: -52 }, SECOND = { u: 322, v: -4 };
     // Tamouz : le panneau du 3 (js/yearWheelMonths.js), tout au début du mois, près de la porte par où l'on arrive de Sivan. Tourné vers elle et vers le chemin rond.
-    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 1] };
+    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 768 / 1152] };
     // Tichri : la soucca (js/yearWheelScene.js), son milieu et la moitié de sa profondeur et de sa largeur ; à côté, le panneau des quatre espèces. `uv` : la part de l'image commune qui revient à chaque panneau.
-    const SOUCCA = { u: 372, v: 44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: 73, yaw: 0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 768] };
+    const SOUCCA = { u: 372, v: 44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: 73, yaw: 0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 1152] };
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
     const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [8, DONUTS.u, DONUTS.v, 7, 7], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6], [6, SOUCCA.u, SOUCCA.v, 12, 16], [6, SPECIES.u - 1, SPECIES.v, 5, 8]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
     // La musique de Souccot, de 0 à 1 : elle commence à une vingtaine de coudées de la soucca, et elle est entière à cinq. `p` : [u, v].
@@ -387,5 +401,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));
