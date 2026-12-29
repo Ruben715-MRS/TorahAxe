@@ -475,6 +475,16 @@ test('Tichri : dans la soucca, on entre et l’on fait le tour de la table', () 
     const i = rank('Tishri'), H = C.SOUCCA, to = (x, z) => C.toWorld(i, H.u - z, H.v + x), from = to(0, 16), w = C.walker(from[0], from[1]);
     [[0, 6], [8, 5], [8, -3], [6.4, -4.6]].forEach(p => assert.ok(walk(solid, w, [to(p[0], p[1])]), 'bloqué avant ' + p)); assert.ok(w.y < 0.4);
 });
+test('les pieds ne s’enfoncent pas : on marche sur le sol dessiné, dans chaque mois', () => {
+    C.MONTHS.forEach((q, i) => {
+        const m = S.month(i), G = S.KIT.MAT.ground, at = k => [0, 1, 2].map(c => m.v[k * 14 + c]); let n = 0;
+        for (let f = 0; f < m.i.length; f += 3) {
+            const t = [m.i[f], m.i[f + 1], m.i[f + 2]]; if (t.some(k => m.v[k * 14 + 9] !== G)) continue; const p = t.map(at);
+            [[1 / 3, 1 / 3, 1 / 3], [0.45, 0.45, 0.1], [0.1, 0.45, 0.45], [0.45, 0.1, 0.45]].forEach(w => { const c = [0, 1, 2].map(k => p[0][k] * w[0] + p[1][k] * w[1] + p[2][k] * w[2]); if (i === 2 && C.sinaiRise(-c[2], c[0])) return; const gap = c[1] - C.monthGround(i, -c[2], c[0]); if (i !== 2) assert.ok(Math.abs(gap) < 0.02, q.id + ' : ' + gap); else assert.ok(gap < 0.02, q.id + ' : ' + gap); n++; });
+        }
+        assert.ok(n > 4000, q.id + ' : ' + n);
+    });
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });

@@ -164,14 +164,30 @@
     // La musique de Souccot, de 0 à 1 : elle commence à une vingtaine de coudées de la soucca, et elle est entière à cinq. `p` : [u, v].
     const nearSoucca = p => smooth(22, 5, Math.hypot(Math.max(0, Math.abs(p[0] - SOUCCA.u) - SOUCCA.deep), Math.max(0, Math.abs(p[1] - SOUCCA.v) - SOUCCA.wide)));
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
-    function monthGround(i, u, v) {
+    function relief(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
         const free = smooth(9, 30, Math.abs(u - R.path)) * smooth(0, 14, u - R.plaza) * smooth(0, 14, R.edge - u) * smooth(0, 22, half - Math.abs(v));
         let h = free * noise(u / 21 + i * 7, v / 21 + i * 3) * (i === 0 ? 0.7 : 1);
         FLAT.forEach(q => { if (q[0] === i) h *= smooth(0, 7, Math.max(Math.abs(u - q[1]) - q[3], Math.abs(v - q[2]) - q[4])); });
-        // Le mont Sinaï : assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
-        if (i === 2) h += sinaiRise(u, v);
         return h;
+    }
+    // Le sol est dessiné en facettes (js/yearWheelScene.js, `soil`) : on marche, et l'on pose les objets, sur ces mêmes facettes, sinon les pieds s'enfoncent là où une facette passe au-dessus d'un creux.
+    // GRID(i) : le nombre de carreaux du mois, du centre vers le bord et d'une porte à l'autre. La hauteur de chaque coin n'est calculée qu'une fois.
+    const GRID = i => (i === 0 || i === 2 ? [62, 46] : [40, 28]), corners = {};
+    function monthGround(i, u, v) {
+        const [nu, nv] = GRID(i), at = (a, b) => { const r = R.plaza + (R.rim - R.plaza) * a / nu, t = SECTOR * (b / nv - 0.5); return [r * Math.cos(t), r * Math.sin(t)]; };
+        const a = (Math.hypot(u, v) - R.plaza) / (R.rim - R.plaza) * nu, b = (Math.atan2(v, u) / SECTOR + 0.5) * nv; let h;
+        if (a < 0 || a > nu || b < 0 || b > nv) h = relief(i, u, v);
+        else {
+            const a0 = Math.min(nu - 1, Math.floor(a)), b0 = Math.min(nv - 1, Math.floor(b)), all = corners[i] || (corners[i] = new Float64Array((nu + 1) * (nv + 1)).fill(NaN));
+            const high = (x, y) => { const n = x * (nv + 1) + y; if (Number.isNaN(all[n])) { const w = at(x, y); all[n] = relief(i, w[0], w[1]); } return all[n]; };
+            // Chaque carreau est coupé en deux, de son premier coin au coin opposé ; `o` : le troisième coin de la moitié où l'on est.
+            const p = at(a0, b0), q = at(a0 + 1, b0 + 1), o = (q[0] - p[0]) * (v - p[1]) - (q[1] - p[1]) * (u - p[0]) > 0 ? [a0, b0 + 1] : [a0 + 1, b0], c = at(o[0], o[1]);
+            const d = (q[1] - c[1]) * (p[0] - c[0]) + (c[0] - q[0]) * (p[1] - c[1]), s = ((q[1] - c[1]) * (u - c[0]) + (c[0] - q[0]) * (v - c[1])) / d, t = ((c[1] - p[1]) * (u - c[0]) + (p[0] - c[0]) * (v - c[1])) / d;
+            h = s * high(a0, b0) + t * high(a0 + 1, b0 + 1) + (1 - s - t) * high(o[0], o[1]);
+        }
+        // Le mont Sinaï : assez raide pour qu'on ne puisse pas y monter (« Gardez-vous de gravir la montagne », Chemot 19:12).
+        return i === 2 ? h + sinaiRise(u, v) : h;
     }
     function ground(x, z) {
         const r = Math.hypot(x, z);
@@ -354,5 +370,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

@@ -176,11 +176,11 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
 
     // --- Le sol, le bord et les portes ---------------------------------------------------------------------------------------------------------------------------------
     function soil(m, i) {
-        const half = C.SECTOR / 2, nu = i === 0 || i === 2 ? 62 : 40, nv = i === 0 || i === 2 ? 46 : 28, prev = SOIL[(i + 11) % 12], own = SOIL[i], next = SOIL[(i + 1) % 12];
+        const half = C.SECTOR / 2, [nu, nv] = C.GRID(i), prev = SOIL[(i + 11) % 12], own = SOIL[i], next = SOIL[(i + 1) % 12];
         const at = (a, b) => { const u = mix(R.plaza, R.rim, a), t = mix(-half, half, b); return [u, t, u * cos(t), u * sin(t)]; };
         const first = m.n, e = 0.4;
         for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) {
-            const q = at(a / nu, b / nv), u = q[2], v = q[3], low = (x, w) => C.monthGround(i, x, w) - (i === 2 && C.sinaiRise(x, w) ? C.sinaiRise(x, w) + 1.5 : 0), y = low(u, v);
+            const q = at(a / nu, b / nv), u = q[2], v = q[3], low = (x, w) => C.relief(i, x, w) - (i === 2 && C.sinaiRise(x, w) ? 1.5 : 0), y = low(u, v);
             const n = V.norm([-(low(u, v + e) - y) / e, 1, (low(u + e, v) - y) / e]);
             const patch = smooth(0.35, 0.65, noise(u / 13 + i * 5, v / 13)), side = q[1] / half, w = smooth(0.86, 1, abs(side)) * 0.5, other = side < 0 ? prev : next;
             let c = V.mix(own[0], own[1], patch); c = V.mix(c, V.mix(other[0], other[1], patch), w);
