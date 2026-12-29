@@ -254,6 +254,14 @@
         if (onRamp(x, z)) return false;
         return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; }) || inCamp(x, z);
     }
+    // La caméra qui suit le personnage peut-elle se placer en (x, z) quand il est en `p` ? Ni dans une tente, ni de l'autre côté des rideaux de la cour ; les habitants et les bêtes ne la gênent pas.
+    function clear(p, x, z) {
+        var yard = p.x > 0 && p.x < 100.2 && p.z > 0 && p.z < 50;
+        if (yard !== (x > 0 && x < 100.2 && z > 0 && z < 50)) return false;
+        if (x > 18 && x < 51.4 && z > 18 && z < 32) return false;
+        if (yard) { var a = PLACES.altar; return !(rampY(p.x, p.z) === 0 && Math.abs(x - a.x) < a.w / 2 + 0.6 && Math.abs(z - a.z) < a.d / 2 + 0.6); }
+        return !CAMPS.some(function (c) { var q = c.local({ x: x, z: z }); return Math.abs(q.u) < c.half + 6 && q.d > -2 && q.d < c.deep + 4 && c.tents.some(function (t) { return Math.abs(q.u - t.u) < t.w / 2 + 0.5 && Math.abs(q.d - t.d) < t.deep / 2 + 0.8; }); });
+    }
     // Avance de (dx, dz) en glissant le long des obstacles. `veil` : on vient de buter sur la parokhet.
     function walk(p, dx, dz) {
         var out = { x: p.x, z: p.z, veil: false };
@@ -292,5 +300,5 @@
     }
 
     return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
-        next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked, OUT: OUT, CAMPS: CAMPS, PRINCES: PRINCES, camp: camp, campAt: campAt, campDoor: campDoor };
+        next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked, clear: clear, OUT: OUT, CAMPS: CAMPS, PRINCES: PRINCES, camp: camp, campAt: campAt, campDoor: campDoor };
 }));

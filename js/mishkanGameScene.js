@@ -47,6 +47,8 @@ void main(){
  else if(vMat==14||vMat==18)w=aUv.x*(.22*sin(uTime*3.4-aUv.x*1.1+p.x)+.08*sin(uTime*6.1-aUv.x*2.3+aUv.y));
  p+=aNor*w*uWind;
  // Un habitant ou une bête : la même forme posée à plusieurs endroits (uPlace), à sa taille (uGait.z), qui se balance un peu (uGait.x : son moment).
+ // Le personnage du joueur marche : ses pieds et ses bras tournent autour de aAnim.y (uGait.w : l'ampleur du pas ; uGait.x : où il en est).
+ if(uGait.w>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.w*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;}
  if(uGait.z>0.){p*=uGait.z;p.x+=sin(uTime*.9+uGait.x)*.012*p.y*uGait.y;p.z+=sin(uTime*.7+uGait.x*2.)*.01*p.y*uGait.y;float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;vNor=vec3(aNor.x*c-aNor.z*s,aNor.y,aNor.x*s+aNor.z*c);}
  vWorld=p;gl_Position=uVP*vec4(p,1.);
  if(vAppear<=0.&&uMode!=2)gl_Position=vec4(2.,2.,2.,1.);
@@ -186,7 +188,7 @@ void main(){
   float w=mix(.62,.02,pow(y,.8))*smoothstep(0.,.14,y);float f=smoothstep(w,w*.15,abs(q.x))*smoothstep(1.,.55,y+(n-.5)*.5);
   vec3 c=mix(vec3(1.,.2,.03),vec3(1.,.72,.3),f*f)*f*vC.a;o=vec4(c*vC.rgb,f*.15*vC.a);}
  else if(vK.x<2.5){
-  float n=fbm(vec3(vQ*1.25,vK.y*41.+uTime*.05)),n2=fbm(vec3(vQ*3.1,vK.y*17.-uTime*.09));
+  float n=fbm(vec3(vQ*1.25-vec2(0.,uTime*.09),vK.y*41.+uTime*.11)),n2=fbm(vec3(vQ*3.1-vec2(0.,uTime*.2),vK.y*17.-uTime*.2));
   float body=1.-r+(n-.5)*.75+(n2-.5)*.3;float a=smoothstep(.12,.62,body)*vC.a;a*=smoothstep(1.5,9.,length(uEye-vW));
   vec3 nn=normalize(uRight*vQ.x+uUp*vQ.y-uForward*sqrt(max(0.,1.-r*r))+(n2-.5)*.7);
   float l=clamp(dot(nn,uSun)*.5+.5,0.,1.);vec3 c=mix(uZen*.6+uHor*.5,uHor*.45+uSunC*.42,l*l);c*=.72+.5*n;
@@ -565,7 +567,7 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
     // Leurs matières y ont d'autres numéros : on ne garde que le bois et l'étoffe.
     function figures() {
         const A = root.AliyaGameScene, K = root.KippurGameScene.FORMS, P1 = A.person, hex = lin, wood = A.MAT.wood, cloth = A.MAT.cloth;
-        const plain = m => { for (let k = 0; k < m.v.length; k += 14) { const q = m.v[k + 9]; m.v[k + 9] = q === wood ? MAT.wood : q === cloth ? MAT.tent : MAT.plain; m.v[k + 10] = m.v[k + 11] = 0; } return m; };
+        const plain = (m, walks) => { for (let k = 0; k < m.v.length; k += 14) { const q = m.v[k + 9]; m.v[k + 9] = q === wood ? MAT.wood : q === cloth ? MAT.tent : MAT.plain; if (!walks) m.v[k + 10] = m.v[k + 11] = 0; } return m; };
         const out = {
             man0: P1({ robe: hex('#b98f5a'), mantle: hex('#6b3a2a'), beard: 0.34, belt: hex('#5a2f1c'), headColor: hex('#e8dcc0') }), man1: P1({ robe: hex('#d8cba8'), mantle: hex('#38597d'), beard: 0.3, belt: hex('#38597d'), headColor: hex('#c9a868') }),
             woman0: P1({ robe: hex('#8a3b3a'), head: 'veil', headColor: hex('#ead9b4'), belt: hex('#d9b45c'), wide: 1.08 }), woman1: P1({ robe: hex('#2f6f78'), head: 'veil', headColor: hex('#f0e6d0'), belt: hex('#a4552f'), wide: 1.08 }),
@@ -574,6 +576,8 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
             levi0: P1({ robe: hex('#ded6c0'), mantle: hex('#8a7a5c'), beard: 0.36, belt: hex('#7a5a2c'), headColor: hex('#f3eee2') }), lamb0: K.lamb(), goat0: K.goat()
         };
         Object.keys(out).forEach(id => plain(out[id]));
+        const heroes = GameHero.forms(['down']);
+        Object.keys(heroes).forEach(id => { out[id] = plain(heroes[id], true); });
         return out;
     }
     // Où poser chaque habitant et chaque bête d'un campement : { form, place, gait }.
@@ -649,9 +653,20 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
     const rnd = random(5);
     const CLOUD = [];
     for (let k = 0; k < 46; k++) CLOUD.push({ x: 18 + rnd() * 34, y: 11.5 + rnd() * 3.5, z: 18.5 + rnd() * 13, s: 4.2 + rnd() * 2.6, seed: rnd(), order: 0.35 + rnd() * 0.5 });
-    for (let k = 0; k < 62; k++) { const h = k / 61, a = rnd() * 6.28, r = rnd() * (5 + h * 8); CLOUD.push({ x: 32 + Math.cos(a) * r, y: 15 + h * 66, z: 25 + Math.sin(a) * r, s: 6 + h * 7 + rnd() * 3, seed: rnd(), order: 0.55 * (1 - h) }); }
-    // La colonne se prolonge très haut dans le ciel, où elle se défait peu à peu (`thin`) ; `s.high` l'efface quand on regarde d'en haut, sinon elle cacherait le camp.
-    for (let k = 0; k < 54; k++) { const h = k / 53, a = rnd() * 6.28, r = rnd() * (12 + h * 5); CLOUD.push({ x: 32 + Math.cos(a) * r, y: 80 + h * 135, z: 25 + Math.sin(a) * r, s: 14 + h * 6 + rnd() * 4, seed: rnd(), order: 0, high: true, thin: 1 - 0.75 * smooth(0.6, 1, h) }); }
+    // La colonne : ses volutes montent sans s'arrêter, en tournant lentement, puis se défont tout en haut (`p` : où en est chacune, de 0 à 1) ; une autre naît alors en bas.
+    const COLUMN = [];
+    for (let k = 0; k < 116; k++) COLUMN.push({ p: k / 116, a: rnd() * 6.28, r: Math.sqrt(rnd()), s: rnd(), seed: rnd() });
+    function column(s, out) {
+        COLUMN.forEach(c => {
+            const p = (c.p + s.time * 0.018) % 1, y = 15 + 200 * (0.6 * p + 0.4 * p * p), low = Math.min(1, (y - 15) / 66), up = Math.max(0, (y - 81) / 134);
+            const a = Math.min(1, Math.max(0, (s.cloud - 0.33 * (1 - low)) / 0.4)), e = 1 - (1 - a) * (1 - a);
+            // `s.high` efface le haut de la nuée quand on regarde d'en haut, sinon elle cacherait le camp.
+            const show = e * smooth(0, 0.05, p) * (1 - smooth(0.62, 1, p)) * (1 + (s.high - 1) * smooth(68, 92, y));
+            if (show < 0.01) return;
+            const turn = c.a + s.time * 0.05 + p * 4, r = c.r * (5 + 8 * low + 4 * up) * (1 + 0.12 * Math.sin(s.time * 0.21 + c.seed * 30)), lean = low * low * (1 + up);
+            out.push([32 + Math.cos(turn) * r + 1.8 * lean * Math.sin(s.time * 0.16 - y * 0.03), y + (1 - e) * 45, 25 + Math.sin(turn) * r + 1.5 * lean * Math.cos(s.time * 0.13 - y * 0.025), (6 + 7 * low + 7 * up + 3 * c.s) * (0.6 + 0.4 * e), 1, 1, 1, 0.82 * show, 2, c.seed]);
+        });
+    }
     // `s.incense` : depuis quand l'encens brûle dans le Saint des saints (-1 : pas encore).
     // `s` : { time, built(id) (secondes depuis la pose, ou -1), cloud (0 à 1), high (0 à 1 : le haut de la nuée), night, dust: [{ x, y, z, born, size }] }.
     function puffs(s) {
@@ -678,7 +693,11 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
             out.push([f.x, 0.9, f.z, 2.4, 0.5, 0.2, 0.05, 0.4 + 0.05 * Math.sin(t * 9 + n), 3, 0]);
             const puffs = f.near ? 9 : 5; for (let k = 0; k < puffs; k++) { const a = (t * 0.07 + k / puffs + n * 0.13) % 1; out.push([f.x + a * 2.6 * Math.sin(n + 1), 1.4 + a * 15, f.z + a * 1.8 * Math.cos(n * 2), 0.4 + a * 2, 0.5, 0.47, 0.45, 0.24 * (1 - a) * Math.min(1, a * 7), 0, k * 0.17 + n * 0.05]); }
         });
-        if (s.cloud > 0) CLOUD.forEach(c => { const a = Math.min(1, Math.max(0, (s.cloud - c.order * 0.6) / 0.4)), w = c.high ? c.thin * s.high : 1; if (!a || !w) return; const e = 1 - (1 - a) * (1 - a); out.push([c.x + Math.sin(t * 0.13 + c.seed * 20) * 0.9, c.y + (1 - e) * 45 + Math.sin(t * 0.17 + c.seed * 9) * 0.5, c.z + Math.cos(t * 0.11 + c.seed * 14) * 0.9, c.s * (0.6 + 0.4 * e), 1, 1, 1, 0.82 * e * w, 2, c.seed]); });
+        // La nuée posée sur la Tente roule doucement sur elle-même ; la colonne monte au-dessus.
+        if (s.cloud > 0) {
+            CLOUD.forEach(c => { const a = Math.min(1, Math.max(0, (s.cloud - c.order * 0.6) / 0.4)); if (!a) return; const e = 1 - (1 - a) * (1 - a), q = c.seed * 20; out.push([c.x + Math.sin(t * 0.27 + q) * 1.7, c.y + (1 - e) * 45 + Math.sin(t * 0.33 + q * 2) * 0.7, c.z + Math.cos(t * 0.23 + q * 1.4) * 1.5, c.s * (0.6 + 0.4 * e) * (1 + 0.08 * Math.sin(t * 0.4 + q)), 1, 1, 1, 0.82 * e, 2, c.seed]); });
+            column(s, out);
+        }
         return out;
     }
 

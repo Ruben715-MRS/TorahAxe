@@ -5711,7 +5711,13 @@
     "unsupported": "Ce téléphone ne peut pas afficher le jeu en 3D.",
     "restarting": "Le jeu redémarre…",
     "turn": "Tourne ton téléphone : le Michkan est bien plus beau en grand.",
-    "anyway": "Continuer comme ça"
+    "anyway": "Continuer comme ça",
+    "hero_aria": "Choisir le personnage",
+    "boy": "Le garçon",
+    "girl": "La fille",
+    "eyes": "Par mes yeux",
+    "see_hero": "Voir mon personnage",
+    "see_eyes": "Voir par ses yeux"
   },
   "exodusgame": {
     "title": "Sortie d’Égypte",

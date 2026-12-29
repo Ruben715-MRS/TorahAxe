@@ -7465,7 +7465,13 @@ window.TORAHAXE_UI = {
     "unsupported": "This phone cannot display the 3D game.",
     "restarting": "The game is restarting…",
     "turn": "Turn your phone: the Mishkan looks much better on a wide screen.",
-    "anyway": "Continue like this"
+    "anyway": "Continue like this",
+    "hero_aria": "Choose your character",
+    "boy": "The boy",
+    "girl": "The girl",
+    "eyes": "My own eyes",
+    "see_hero": "See my character",
+    "see_eyes": "See through their eyes"
   },
   "exodusgame": {
     "title": "Out of Egypt",

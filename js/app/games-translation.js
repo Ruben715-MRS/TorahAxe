@@ -21,7 +21,7 @@ if (UI_LANG !== LanguageCore.BASE) {
     MishkanGameCore.CAMPS.forEach(c => { ['name', 'prince'].forEach(f => { if (c[f]) c[f] = translationGame('mishkanGame', c[f]); }); });
     MishkanGameCore.STEPS.concat(MishkanGameCore.END).forEach(s => { s.ref = translationCite(s.ref); });
     const way = AliyaGameCore, stops = way.HALTS.concat(way.VISIT, Object.values(way.NOTES), way.PLANTS, way.FIELD, way.BASKET, way.END);
-    translateGameData('aliyaGame', stops, ['name', 'text', 'hint', 'go', 'title', 'ask', 'act', 'tied']);
+    translateGameData('aliyaGame', stops, ['name', 'text', 'hint', 'go', 'title', 'ask', 'act', 'tied', 'kidAsk', 'kidText']);
     stops.forEach(s => { if (s.ref) s.ref = translationCite(s.ref); });
     const kippur = KippurGameCore;
     translateGameData('kippurGame', [kippur.CHAPTERS, kippur.MOVES, kippur.COUNT, kippur.PARADE, kippur.LOTS], ['name', 'text', 'end', 'title', 'ask', 'hint', 'act', 'go', 'choices', 'items', 'source']);

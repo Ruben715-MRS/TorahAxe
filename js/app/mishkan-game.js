@@ -27,6 +27,7 @@ const MishkanGame = (function () {
     // La visite de Kippour : `at` (où l'on est, ou null), `since` (depuis quand l'encens brûle), `dark` (le noir du passage de la parokhet), `go` (ce qui suit ce noir).
     let inner = { at: false, since: -1, dark: 0, go: null }, panMesh = null;
     let stick = [0, 0];
+    let body = GameHeroCore.body(), frames = 0;   // le garçon ou la fille que l'on incarne pendant la visite (js/app/game-hero.js)
     const keys = {};
 
     const T = (key, vars) => t('mishkangame.' + key, vars);
@@ -49,6 +50,7 @@ const MishkanGame = (function () {
         cloud = cloudGoal = 1; nightGoal = 0; shadowUntil = clock + 1;
         const box = el('div', 'mg-title');
         box.append(hebrew('מִשְׁכָּן', 'p'), el('h1', '', T('title')), el('p', '', T('subtitle')));
+        box.append(GameHero.picker());
         const row = el('div', 'mg-row');
         row.append(button('mg-btn', T('start'), start), button('mg-btn is-quiet', T('visit'), () => { wide(); visit(); }));
         box.append(row);
@@ -181,6 +183,7 @@ const MishkanGame = (function () {
         inner = { at: false, since: -1, dark: 0, go: null };
         stick = [0, 0];
         walker = { x: 114, z: 25, yaw: 0, pitch: 0.04, step: 0 };
+        body = GameHeroCore.body(facing());
         const pad = el('div', 'mg-stick'), knob = el('i');
         pad.append(knob);
         pad.setAttribute('aria-hidden', 'true');
@@ -203,7 +206,8 @@ const MishkanGame = (function () {
         ui.note.textContent = ui.hint;
         bottom.append(ui.look, ui.note);
         layer(topBar([ui.up, nightButton('mg-icon')]), bottom);
-        ui.layer.append(pad);
+        ui.eye = GameHero.eyeButton();
+        ui.layer.append(pad, ui.eye);
         pad.style.pointerEvents = 'auto';
     }
 
@@ -238,6 +242,7 @@ const MishkanGame = (function () {
         const d = C.campDoor(id);
         inner = { at: false, since: -1, dark: 0, go: null };
         Object.assign(walker, { x: d.x, z: d.z, yaw: d.yaw, pitch: id === 'moise' ? 0 : 0.1, step: 99 });
+        body = GameHeroCore.body(facing());
         sound('playCardSlideSound');
         fly('');
     }
@@ -281,6 +286,12 @@ const MishkanGame = (function () {
     // Il ressort sans tourner le dos à l'arche (Yoma 52b-53a) : on se retrouve face à la parokhet.
     function leaveInner() { through(() => { inner.at = false; stand(C.INNER.out, 0); }); }
 
+    // Le cap du regard, compté comme celui des personnages (0 vers le nord).
+    const facing = () => Math.atan2(-Math.cos(walker.yaw), Math.sin(walker.yaw));
+    // Dans le Michkan, où seuls les cohanim entrent, on ne voit pas d'enfant : la visite y continue par les yeux. (Choix de mise en scène, à relire par un rav.)
+    const within = () => inner.at || !!inner.go || C.inHoly(walker);
+    const seeHero = () => mode === 'visit' && !GameHero.eyes() && !within();
+
     function walk(dt) {
         const side = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA || keys.KeyQ ? 1 : 0);
         const ahead = (keys.ArrowUp || keys.KeyW || keys.KeyZ ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0);
@@ -296,6 +307,7 @@ const MishkanGame = (function () {
         const next = inner.at ? C.walkInner(walker, dx * 0.5, dz * 0.5) : C.walk(walker, dx, dz);
         if (next.out) leaveInner();
         walker.step += Math.hypot(next.x - walker.x, next.z - walker.z);
+        GameHeroCore.step(body, next.x - walker.x, next.z - walker.z, dt, clock);
         walker.x = next.x; walker.z = next.z;
         visitNote();
     }
@@ -314,7 +326,11 @@ const MishkanGame = (function () {
                 // En haut de la rampe, face au feu, le regard s'abaisse un peu : sinon il passerait par-dessus.
                 const pitch = walker.pitch - 0.42 * clamp((rise - 1) / 1.7, 0, 1) * clamp(Math.sin(walker.yaw) * 2 - 0.8, 0, 1), cp = Math.cos(pitch), eye = [walker.x, y, walker.z];
                 g = { eye, target: [eye[0] - Math.cos(walker.yaw) * cp * 10, y + Math.sin(pitch) * 10, eye[2] - Math.sin(walker.yaw) * cp * 10], fov: 62 };
-                k = V.len(V.sub(cam.eye, eye)) > 4 ? 1 - Math.exp(-dt * 3) : 1 - Math.exp(-dt * 22);
+                if (seeHero()) {
+                    const p = pitch - 0.15, q = Math.cos(p);
+                    g = GameHero.camera(body, [walker.x, rise + GameHeroCore.HEAD, walker.z], [-Math.cos(walker.yaw) * q, Math.sin(p), -Math.sin(walker.yaw) * q], canvas.clientHeight > canvas.clientWidth, (x, z) => C.clear(walker, x, z), C.rampY, dt);
+                } else { body.dist = 0; body.ready = true; }
+                k = V.len(V.sub(cam.eye, g.eye)) > 4 ? 1 - Math.exp(-dt * 3) : 1 - Math.exp(-dt * 22);
             }
         }
         cam.eye = V.mix(cam.eye, g.eye, k); cam.target = V.mix(cam.target, g.target, k); cam.fov += (g.fov - cam.fov) * k;
@@ -325,7 +341,7 @@ const MishkanGame = (function () {
             const d = inside ? V.sub(target, eye) : V.sub(eye, target), c = Math.cos(turn[0]), s = Math.sin(turn[0]), q = [d[0] * c - d[2] * s, d[1] + turn[1] * V.len(d) * (inside ? 1 : -1), d[0] * s + d[2] * c];
             if (inside) target = V.add(eye, q); else { eye = V.add(target, q); eye[1] = Math.max(1.5, eye[1]); }
         }
-        shift += ((mode === 'play' ? 0.24 : mode === 'end' ? 0.5 : sky === 'camp' && mode === 'visit' && canvas.clientHeight > canvas.clientWidth ? 0.2 : 0) - shift) * (1 - Math.exp(-dt * 2));
+        shift += ((mode === 'play' ? 0.24 : mode === 'end' ? 0.5 : sky === 'camp' && mode === 'visit' && canvas.clientHeight > canvas.clientWidth ? 0.2 : seeHero() && !sky ? GameHero.lift(canvas) : 0) - shift) * (1 - Math.exp(-dt * 2));
         const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
         const wideK = clamp(1.6 / aspect, 1, 2.1);
         return { eye, target, fov: 2 * Math.atan(Math.tan(rad(cam.fov) / 2) * wideK), near: 0.2, shift: shift };
@@ -335,7 +351,7 @@ const MishkanGame = (function () {
     const ease = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
     function draw(ms) {
         const dt = Math.min(0.05, ms / 1000);
-        clock += dt;
+        clock += dt; frames++;
         if (mode === 'visit' && !sky) walk(dt);
         const step = (v, g, s) => (v < g ? Math.min(g, v + dt * s) : Math.max(g, v - dt * s));
         cloud = step(cloud, cloudGoal, 0.17); night = step(night, nightGoal, 0.28);
@@ -364,13 +380,19 @@ const MishkanGame = (function () {
             if (q.camp.fire && away < 75) hearth = q.camp.fire;
             if (away < 170 && c.eye[1] < 30) q.folk.forEach(p => { const v = seen([p.place[0], 1.5, p.place[2]], 2.5), d = Math.hypot(p.place[0] - c.eye[0], p.place[2] - c.eye[2]); if (v && d < 130 || d < 70) parts.push({ mesh: forms[p.form], t: 9, place: p.place, gait: p.gait, hidden: !v }); });
         });
+        // Le garçon ou la fille, avec son ombre qui l'accompagne.
+        const hero = seeHero() && (sky || V.len(V.sub(c.eye, [walker.x, C.rampY(walker.x, walker.z) + 2.6, walker.z])) > GameHeroCore.NEAR);
+        if (hero) parts.push({ mesh: forms['hero_' + GameHero.who()], t: 9, place: [walker.x, C.rampY(walker.x, walker.z), walker.z, body.yaw], gait: [body.phase, 0, GameHeroCore.SIZE, body.legs] });
+        if (hero !== body.drawn) { body.drawn = hero; shadowUntil = Math.max(shadowUntil, clock + 0.1); }
+        const strolls = hero && clock - body.movedAt < 0.4 && frames % 2 === 0;
+        if (ui.eye) ui.eye.hidden = !!sky || within();
         if (inner.at && inner.since >= 0) parts.push({ mesh: panMesh, t: 9 });
         dust = dust.filter(d => clock - d.born < 1.5);
         const puffs = S.puffs({ time: clock, built, cloud: inside ? 0 : cloud, high: 1 - ease(30, 75, c.eye[1]), dust, fires, incense: inner.at && inner.since >= 0 ? clock - inner.since : -1 });
         if (game && game.phase === 'place' && mode === 'play') game.spots.forEach(p => { for (let k = 0; k < 4; k++) puffs.push([p.x, 0.25 + k * 0.55, p.z, 1.1 - k * 0.18, 1.6, 1.0, 0.25, 0.42 + 0.14 * Math.sin(clock * 4 - k), 3, 0]); });
         const pillar = ease(0, 1, night) * cloud;
         vp = engine.frame({
-            ms, camera: c, parts, puffs, shadows: clock < shadowUntil || night !== nightGoal,
+            ms, camera: c, parts, puffs, shadows: strolls || clock < shadowUntil || night !== nightGoal,
             light: { dir: L.sun, center: [shade[0], 3, shade[1]], size: 74 },
             uniforms: {
                 uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: ease(0, 1, night), uWind: 1, uFog: 0.00036,

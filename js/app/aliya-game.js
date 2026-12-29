@@ -19,6 +19,8 @@ const AliyaGame = (function () {
     let convoy = [], camp = true, carry = 'none', waveAt = 0, placed = false, spotNodes = [], tune = 0, noteKey = '';
     // Le jour de Kippour : `path` (le chemin entre les parokhot qui reste à faire, ou null), `at` (dans le Saint des saints), `since` (depuis quand l'encens brûle, ou -1), `prayed` (l'endroit de la courte prière, ou null).
     let kippur = calm();
+    // Le garçon ou la fille que l'on incarne (js/app/game-hero.js) ; `spot` : sa place pendant une vue où l'on ne marche pas.
+    let body = GameHeroCore.body(), spot = null, held = null;
     function calm() { return { path: null, at: false, since: -1, prayed: null }; }
     const CITY = ['cityWalls', 'street', 'east', 'west', 'mount', 'porticos', 'soreg', 'courts', 'altar', 'sanctuary'], keys = {}, timers = new Set();
     function later(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); }
@@ -121,9 +123,10 @@ const AliyaGame = (function () {
         const box = el('div', 'mg-visit-note');
         box.setAttribute('role', 'status');
         layer(topBar(go.concat(right || [])), bottomOf(box));
-        ui.layer.append(pad);
+        ui.eye = GameHero.eyeButton();
+        ui.layer.append(pad, ui.eye);
         pad.style.pointerEvents = 'auto';
-        ui.note = box; ui.pad = pad; ui.moves = go.concat(right || []);
+        ui.note = box; ui.pad = pad; ui.moves = go.concat(right || [], ui.eye);
         stick = [0, 0];
         goal = null;
         shiftGoal = 0;
@@ -133,9 +136,12 @@ const AliyaGame = (function () {
     function titled(o, more) { return box => { const b = el('b', '', o.name); b.append(hebrew(o.he)); box.append(b, document.createTextNode(o.text)); if (o.ref) { const s = el('small', '', o.ref); s.style.display = 'block'; box.append(s); } if (more) { box.classList.add('is-act'); box.append(more); } }; }
 
     function groundAt(p) { return p.up ? C.mountY(p.x, p.z) : p.z < 266 ? C.roadAt(p.z).y : S.ground(p.x, p.z); }
-    function stand(x, z, yaw, up) { walker = { x, z, yaw, pitch: 0, up: !!up, step: 0, y: 0 }; walker.y = groundAt(walker); pilot = look = null; cam.eye = [x, walker.y + EYE, z]; cam.target = ahead(cam.eye, yaw, 0); }
+    function stand(x, z, yaw, up) { walker = { x, z, yaw, pitch: 0, up: !!up, step: 0, y: 0 }; walker.y = groundAt(walker); pilot = look = spot = null; body = GameHeroCore.body(yaw); cam.eye = [x, walker.y + EYE, z]; cam.target = ahead(cam.eye, yaw, 0); }
     const ahead = (e, yaw, pitch) => [e[0] + Math.sin(yaw) * Math.cos(pitch) * 10, e[1] + Math.sin(pitch) * 10, e[2] - Math.cos(yaw) * Math.cos(pitch) * 10];
     const walking = () => !goal && !passing && !kippur.path && !kippur.at && (mode === 'visit' || mode === 'play' && (game.phase === 'field' || game.phase === 'walk'));
+    // Au-delà de la limite des cohanim, on ne voit pas d'enfant : la promenade y continue par les yeux. (Choix de mise en scène, à relire par un rav.)
+    const within = () => !!kippur.path || kippur.at || walker.up && (walker.x < C.LINE || C.inHoly(walker));
+    const playsHero = () => !GameHero.eyes() && (mode === 'play' || mode === 'visit') && !within();
     // Un court moment de noir : la nuit sur la place, le passage sous les portes de 'Houlda.
     function through(fn) { if (passing) return; pilot = null; stick = [0, 0]; passing = fn; }
     function enterMount(then) { sound('playCardSlideSound'); through(() => { stand(0, -61, 0.5, true); if (then) then(); }); }
@@ -182,6 +188,7 @@ const AliyaGame = (function () {
         }
         const n = C.walk(walker, dx, dz, stop);
         walker.step += Math.hypot(n.x - walker.x, n.z - walker.z);
+        GameHeroCore.step(body, n.x - walker.x, n.z - walker.z, dt, clock); body.live = clock;
         walker.x = n.x; walker.z = n.z;
         if (mode === 'visit') visitNote(); else if (field) fieldNote(); else if (C.reached(game, walker)) reach();
     }
@@ -193,7 +200,7 @@ const AliyaGame = (function () {
         const box = el('div', 'mg-title'), row = el('div', 'mg-row'), top = el('div', 'mg-top');
         box.append(hebrew('עֲלִיָּה לָרֶגֶל', 'p'), el('h1', '', T('title')), el('p', '', T('subtitle')));
         row.append(button('mg-btn', T('start'), start), button('mg-btn is-quiet', T('visit'), () => { wide(); visit(); }));
-        box.append(row);
+        box.append(GameHero.picker(), row);
         top.append(button('mg-icon mg-quit', T('quit'), () => leave()));
         layer(top, box);
     }
@@ -227,6 +234,7 @@ const AliyaGame = (function () {
         pilot = null;
         const y = S.ground(C.TABLE.x, C.TABLE.z);
         carry = 'table'; hourGoal = 0.35;
+        spot = [C.TABLE.x - 0.3, S.ground(C.TABLE.x - 0.3, C.TABLE.z - 2.5), C.TABLE.z - 2.5, Math.PI];   // de l'autre côté de la table
         view([C.TABLE.x + 0.4, y + 6.1, C.TABLE.z + 3.7], [C.TABLE.x, y + 2.2, C.TABLE.z - 0.1], 44, 0.24);
         askBasket();
     }
@@ -250,6 +258,8 @@ const AliyaGame = (function () {
         say('go' + h.id, plain(h.go || C.HALTS[game.i - 1].text));
         if (h.pass) enterMount(reach);
     }
+    // Le garçon ou la fille accompagne son père, qui lit et balance la corbeille : un enfant ne le fait pas, et une femme apporte sans lire (Michna Bikourim 1:5). À relire par un rav.
+    const told = h => (GameHero.eyes() ? h : Object.assign({}, h, h.kidAsk && { ask: h.kidAsk }, h.kidText && { text: h.kidText }));
     function face(x, z, pitch) { look = [Math.atan2(x - walker.x, walker.z - z), pitch || 0]; }
     function reach() {
         if (!C.arrive(game)) return;
@@ -267,7 +277,7 @@ const AliyaGame = (function () {
         ask();
     }
     function ask(wrong) {
-        const h = C.halt(game);
+        const h = told(C.halt(game));
         clearSpots();
         if (h.act) { layer(topBar(), info(h, h.act, () => { answer(); })); return; }
         const list = game.choices.map(id => (h.spots || h.choices).find(c => c.id === id));
@@ -282,7 +292,7 @@ const AliyaGame = (function () {
         if (r !== 'right') return;
         clearSpots();
         sound('playCorrectSound', 1 + game.i * 0.04);
-        const after = () => { layer(topBar(), info(Object.assign({}, h, { he: h.he || h.verse && h.choices[0].he }), T('continue'), () => { C.next(game); if (game.phase === 'done') finish(); else go(); })); };
+        const after = () => { layer(topBar(), info(Object.assign({}, told(h), { he: h.he || h.verse && h.choices[0].he }), T('continue'), () => { C.next(game); if (game.phase === 'done') finish(); else go(); })); };
         if (h.id === 'night') { layer(topBar()); through(() => { hour = 2; hourGoal = 2; look = null; stand(24, 784, C.heading(772)); after(); }); return; }
         if (h.id === 'ox') { camp = false; tune = 0; }
         if (h.id === 'song') hourGoal = 3;
@@ -342,12 +352,17 @@ const AliyaGame = (function () {
         else if (!goal) {
             const eye = [walker.x, walker.y + EYE + Math.sin(walker.step * 1.5) * 0.06, walker.z];
             g = { eye, target: ahead(eye, walker.yaw, walker.pitch), fov: 60 };
-            k = V.len(V.sub(cam.eye, eye)) > 5 ? near(3, dt) : near(24, dt);
+            if (playsHero()) {
+                const p = walker.pitch - 0.14, q = Math.cos(p), snapped = !body.ready;
+                g = GameHero.camera(body, [walker.x, walker.y + GameHeroCore.HEAD, walker.z], [Math.sin(walker.yaw) * q, Math.sin(p), -Math.cos(walker.yaw) * q], canvas.clientHeight > canvas.clientWidth, (x, z) => C.clear(walker, x, z), (x, z) => (walker.up ? C.mountY(x, z) : z < 266 ? C.roadAt(z).y : S.ground(x, z)), dt);
+                if (snapped) { cam.eye = g.eye; cam.target = g.target; }
+            } else { body.dist = 0; body.ready = true; }
+            k = V.len(V.sub(cam.eye, g.eye)) > 5 ? near(3, dt) : near(24, dt);
         }
         cam.eye = V.mix(cam.eye, g.eye, k); cam.target = V.mix(cam.target, g.target, k); cam.fov += (g.fov - cam.fov) * k;
         let target = cam.target, eye = cam.eye;
         if (goal) { const d = V.sub(target, eye), c = Math.cos(turn[0]), s = Math.sin(turn[0]); target = V.add(eye, [d[0] * c - d[2] * s, d[1] + turn[1] * V.len(d), d[0] * s + d[2] * c]); }
-        shift += (shiftGoal - shift) * near(2, dt);
+        shift += ((!goal && playsHero() ? Math.max(GameHero.lift(canvas), shiftGoal) : shiftGoal) - shift) * near(2, dt);
         const wideK = clamp(1.6 / (canvas.clientWidth / Math.max(1, canvas.clientHeight)), 1, 1.9);
         return { eye, target, fov: 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * wideK), near: 0.3, shift };
     }
@@ -375,12 +390,15 @@ const AliyaGame = (function () {
             if (V.dot(q, fwd) < -h.r && !shade) return;
             parts.push({ mesh: h.mesh, t: 9, noShadow: !shade });
         });
-        convoy.forEach(m => add(forms[m.look], [m.x, m.z < 31 ? C.roadAt(m.z).y : S.ground(m.x, m.z) + 0.02, m.z, m.yaw], [m.step, m.gait, m.size, 0]));
+        const heroNow = held = heroAt(c.eye);
+        convoy.forEach(m => heroNow && !goal && Math.hypot(m.x - c.eye[0], m.z - c.eye[2]) < 2.6 * m.size || add(forms[m.look], [m.x, m.z < 31 ? C.roadAt(m.z).y : S.ground(m.x, m.z) + 0.02, m.z, m.yaw], [m.step, m.gait, m.size, 0]));
         STAND.forEach((p, k) => add(forms[p[0]], [p[1], p[4] || (p[2] < 0 ? C.mountY(p[1], p[2]) : C.roadAt(p[2]).y), p[2], p[3]], [clock * 3 + k, 0.13, p[0] === 'child' ? 0.68 : 1, 0]));
         if (mode === 'play') {
             game.tied.forEach(id => { const f = S.FRUIT[id]; add(forms.reed, [f[0], f[1], f[2], Math.PI], [0, 0, 1.15, 0]); });
             carried(c, fwd, add);
         }
+        if (heroNow) add(forms['hero_' + GameHero.who() + heroNow.arms], heroNow.place, [body.phase, body.legs, GameHeroCore.SIZE, 0]);
+        if (ui.eye) { const no = within() || !!goal; if (ui.eye.hidden !== no) ui.eye.hidden = no; }
         if (walker.up && walker.x < 0 && mode !== 'title') S.VESSELS.forEach(v => parts.push({ mesh: forms[v.id], t: 9, place: v.place, noShadow: true }));
         // Un cohen s'occupe de la ménorah ; le jour de Kippour, il n'y a personne d'autre dans la maison (Lévitique 16:17).
         if (hall && !kippur.path && !kippur.at && !kippur.prayed) add(forms.kohen, [C.THINGS.step[0] - 0.25, L.ulam + 1.2, C.THINGS.step[1], -E], [0, 0, 1, 0]);
@@ -415,11 +433,26 @@ const AliyaGame = (function () {
     function basketParts(place, size) { return [forms.basket].concat(game ? game.stack.map(id => forms['layer_' + id]) : C.SPECIES.map(s => forms['layer_' + s.id])).map(m => ({ mesh: m, t: 9, place, gait: [0, 0, size, 0], noShadow: size < 1 })); }
     // La corbeille du joueur : sur la table, dans les mains, sur l'épaule, ou balancée avec le cohen.
     let sway = 0;
+    // Où dessiner le garçon ou la fille, ou null : par ses yeux, trop près de la caméra, ou chez les cohanim.
+    function heroAt(eye) {
+        if (!playsHero()) return null;
+        const beside = carry === 'read' || carry === 'wave';
+        // Aux côtés de son père, un pas en retrait.
+        const place = beside ? [PAIR.x + PAIR.ux * 2.5 - PAIR.uz * 0.9, L.priests, PAIR.z + PAIR.uz * 2.5 + PAIR.ux * 0.9, Math.atan2(-PAIR.ux, PAIR.uz)] : spot || [walker.x, walker.y, walker.z, body.yaw];
+        if (beside || spot || clock - (body.live || 0) > 0.1) body.legs = 0;
+        if (V.len(V.sub(eye, [place[0], place[1] + 2.6, place[2]])) < GameHeroCore.NEAR) return null;
+        return { place, arms: carry === 'hands' ? '_hold' : carry === 'shoulder' ? '_shoulder' : '' };
+    }
     function carried(c, fwd, add) {
         const frame = (place, size) => basketParts(place, size).forEach(p => add.call(null, p.mesh, place, p.gait));
         if (carry === 'table') { const y = S.ground(C.TABLE.x, C.TABLE.z) + 1.9; frame([C.TABLE.x, y, C.TABLE.z, 0], 1); return; }
         if (carry === 'read' || carry === 'wave') { pair(frame, add); return; }
         if (carry === 'none') { if (mode === 'play' && game.i >= C.HALTS.length - 1) add(forms.kohen, [-66, L.priests, -300.5, -1], [0, 0, 1, 0]); return; }
+        if (held && held.arms) {
+            const [x, y, z, a] = held.place, s = Math.sin(a), k = Math.cos(a), up = Math.abs(Math.sin(body.phase)) * body.legs * 0.06, at = (f, r, u) => [x + s * f + k * r, y + u + up, z - k * f + s * r, a];
+            if (carry === 'hands') frame(at(0.98, 0, 1.52), 0.5); else frame(at(0, 0.46, 2.26), 0.38);
+            return;
+        }
         if (goal) return;   // vue de loin : la corbeille ne doit pas flotter devant l'image
         const yaw = Math.atan2(fwd[0], -fwd[2]), s = Math.sin(yaw), k = Math.cos(yaw), at = (f, r, u) => [c.eye[0] + s * f + k * r, c.eye[1] + u, c.eye[2] - k * f + s * r, yaw];
         sway += (Math.sin(walker.step * 1.5) * 0.05 - sway) * 0.2;
@@ -512,6 +545,7 @@ const AliyaGame = (function () {
         // Un morceau du décor à la fois : l'écran reste vivant, et on peut quitter entre deux.
         const work = Object.keys(S.CHUNKS).map(id => () => { const m = S.CHUNKS[id][0](); chunks[id] = Object.assign({ mesh: engine.upload(m) }, bounds(m)); });
         work.push(() => Object.keys(S.LOOKS).forEach(id => { forms[id] = engine.upload(S.person(S.LOOKS[id])); }));
+        work.push(() => { const heroes = GameHero.forms(['down', 'hold', 'shoulder']); Object.keys(heroes).forEach(id => { forms[id] = engine.upload(heroes[id]); }); });
         work.push(() => { ['ox', 'basket', 'reed'].forEach(id => { forms[id] = engine.upload(S[id]()); }); Object.keys(S.LAYERS).forEach(id => { forms['layer_' + id] = engine.upload(S.LAYERS[id]()); }); });
         work.push(() => { S.VESSELS.forEach(v => { forms[v.id] = engine.upload(v.make()); }); ['pan', 'spoon'].forEach(id => { forms[id] = engine.upload(S[id]()); }); });
         const step = () => {

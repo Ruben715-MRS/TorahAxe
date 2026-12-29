@@ -73,11 +73,14 @@
             text: '« Je t’exalterai, Seigneur, car tu m’as relevé. »' },
         { id: 'read', here: true, title: 'Le remerciement', ask: 'Tu lis un passage de la Torah en hébreu. Que raconte-t-il ?', ref: 'Deutéronome 26:3-10 ; Michna Bikourim 3:6-7',
             choices: [{ id: 'exodus', name: 'La sortie d’Égypte et le pays reçu' }, { id: 'creation', name: 'La création du monde' }, { id: 'noah', name: 'Le déluge' }], hint: 'On remercie pour la terre qui a donné ces fruits. Comment y est-on arrivé ?', he: 'הִגַּדְתִּי הַיּוֹם לַה׳ אֱלֹהֶיךָ',
+            kidAsk: 'Ton père lit un passage de la Torah en hébreu. Que raconte-t-il ?', kidText: 'La corbeille est maintenant sur l’épaule de ton père. On lit pour chacun, mot à mot : ainsi, celui qui ne sait pas lire n’a pas honte.',
             text: 'Ta corbeille est encore sur ton épaule. On lit pour chacun, mot à mot : ainsi, celui qui ne sait pas lire n’a pas honte.' },
         { id: 'wave', here: true, act: 'Balancer la corbeille', title: 'Avec le cohen', ref: 'Michna Bikourim 3:6 ; Rambam, Bikourim 3:12', he: 'וְעַתָּה הִנֵּה הֵבֵאתִי אֶת רֵאשִׁית פְּרִי הָאֲדָמָה',
+            kidText: 'Ton père descend la corbeille et la tient par le bord. Le cohen met ses mains dessous et ils la balancent ensemble. Puis ton père finit la lecture : « Maintenant j’apporte les premiers fruits de cette terre. »',
             text: 'Tu descends la corbeille et tu la tiens par le bord. Le cohen met ses mains dessous et vous la balancez ensemble. Puis tu finis la lecture : « Maintenant j’apporte les premiers fruits de cette terre. »' },
         { id: 'place', here: true, title: 'Près de l’autel', ask: 'À quel coin de l’autel pose-t-on la corbeille ?', ref: 'Michna Bikourim 3:6 ; Bartenoura',
             spots: [{ id: 'sw', name: 'Sud-ouest', x: -70.6, z: -303.6 }, { id: 'se', name: 'Sud-est', x: -41.4, z: -303.6 }, { id: 'ne', name: 'Nord-est', x: -38.4, z: -335.6 }], hint: 'C’est du côté de la rampe, au sud, et le plus près du Sanctuaire, à l’ouest.',
+            kidText: 'Ton père la pose au pied de l’autel, au coin sud-ouest. Il se prosterne, puis vous ressortez. Les fruits sont pour les cohanim. Ce soir, vous dormirez à Jérusalem.',
             text: 'Tu la poses au pied de l’autel, au coin sud-ouest. Tu te prosternes, puis tu ressors. Les fruits sont pour les cohanim. Ce soir, tu dormiras à Jérusalem.' }
     ];
     var END = { he: 'וְשָׂמַחְתָּ בְכָל הַטּוֹב אֲשֶׁר נָתַן לְךָ ה׳ אֱלֹהֶיךָ וּלְבֵיתֶךָ', ref: 'Deutéronome 26:11', text: 'Et tu te réjouiras pour tous les biens que l’Éternel, ton Dieu, aura donnés à toi et à ta famille.' };
@@ -204,6 +207,12 @@
         }
         return WALLS.some(function (w) { return x > w[0] - R && x < w[2] + R && z > w[1] - R && z < w[3] + R; });
     }
+    // La caméra qui suit le personnage peut-elle se placer en (x, z) quand il est en `p` ? Ni dans un mur, ni dans une maison de la rue, ni dans une plante.
+    function clear(p, x, z) {
+        if (p.up) return !(x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) && !WALLS.some(function (w) { return x > w[0] - 0.5 && x < w[2] + 0.5 && z > w[1] - 0.5 && z < w[3] + 0.5; });
+        if (p.z < 275 && z > 28 && Math.abs(x - roadAt(z).x) > 7.5) return false;
+        return !PLANTS.some(function (t) { return (x - t.x) * (x - t.x) + (z - t.z) * (z - t.z) < 6; });
+    }
     function walk(p, dx, dz, stop) {
         var out = { x: p.x, z: p.z, up: p.up, kohen: p.kohen }, n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dz)) / 0.4));
         for (var i = 0; i < n; i++) {
@@ -306,6 +315,6 @@
     }
 
     return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, RISE: RISE, altarY: altarY, onAltar: onAltar, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
-        roadAt: roadAt, heading: heading, halfWidth: halfWidth, mountY: mountY, blocked: blocked, walk: walk, guide: guide, createGame: createGame, plant: plant, tie: tie, put: put, halt: halt, arrive: arrive, reached: reached,
+        roadAt: roadAt, heading: heading, halfWidth: halfWidth, mountY: mountY, blocked: blocked, clear: clear, walk: walk, guide: guide, createGame: createGame, plant: plant, tie: tie, put: put, halt: halt, arrive: arrive, reached: reached,
         answer: answer, next: next, found: found, near: near, nearPlant: nearPlant };
 }));

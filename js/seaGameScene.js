@@ -135,7 +135,7 @@ void main(){
 }`;
     // La colonne : ici, la nuée bouillonne et le feu monte.
     const swap = (s, a, b) => { if (!s.includes(a)) throw new Error('bouffées : ' + a); return s.replace(a, b); };
-    const puffFs = swap(swap(S.shaders.puffFs, 'vec3(vQ*1.25,vK.y*41.+uTime*.05)', 'vec3(vQ*1.25-vec2(0.,uTime*mix(.16,.42,uNight)),vK.y*41.+uTime*.12)'), 'vec3(vQ*3.1,vK.y*17.-uTime*.09)', 'vec3(vQ*3.1-vec2(0.,uTime*mix(.3,1.1,uNight)),vK.y*17.-uTime*.2)');
+    const puffFs = swap(swap(S.shaders.puffFs, 'vec3(vQ*1.25-vec2(0.,uTime*.09),vK.y*41.+uTime*.11)', 'vec3(vQ*1.25-vec2(0.,uTime*mix(.16,.42,uNight)),vK.y*41.+uTime*.12)'), 'vec3(vQ*3.1-vec2(0.,uTime*.2),vK.y*17.-uTime*.2)', 'vec3(vQ*3.1-vec2(0.,uTime*mix(.3,1.1,uNight)),vK.y*17.-uTime*.2)');
     const shaders = Object.assign({}, S.shaders, { sceneVs, sceneFs, puffFs });
 
     // --- Le sol, en JavaScript (pareil que `ground` plus haut) ------------------------------------------------------------------------------------------------
@@ -196,7 +196,7 @@ void main(){
     const withDrum = o => drum(S.person(Object.assign({ arms: 'shoulder' }, o)), 0.62, 3.36, -0.2, 0.42);
     function pack(m, color) { return m.style(color, 7).ball(0.02, 2.05, 0.42, 0.34, 12, 1.15).tube([[-0.2, 2.5, 0.22], [0, 2.42, 0.5], [0.24, 2.5, 0.22]], 0.05, 6); }
     // Les enfants : la même forme, plus petite à l'écran.
-    function boy() { return pack(S.person({ robe: lin('#1f8a92'), head: 'cap', headColor: lin('#f3eee2'), hair: lin('#3a2416'), belt: lin('#f2c14e') }), lin('#b5793e')); }
+    function boy(o) { return pack(S.person(Object.assign({ robe: lin('#1f8a92'), head: 'cap', headColor: lin('#f3eee2'), hair: lin('#3a2416'), belt: lin('#f2c14e') }, o)), lin('#b5793e')); }
     function girl(o) {
         const q = Object.assign({ robe: lin('#c8503f'), head: 'none', hair: lin('#4a2b18'), belt: lin('#f2c14e'), wide: 1.05 }, o), m = S.person(q);
         m.style(q.hair, 9).ball(0, 3.1, 0.06, 0.275, 12, 1.02).tube([[0, 3.05, 0.26], [0.02, 2.7, 0.4], [0, 2.35, 0.42]], t => 0.12 * (1 - 0.45 * t), 8); m.style(lin('#f2c14e'), 7).ball(0, 2.36, 0.42, 0.09, 8).lathe(0, 0, [[0.262, 3.18], [0.29, 3.2], [0.27, 3.26]], 14);
