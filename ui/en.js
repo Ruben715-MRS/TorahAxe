@@ -5192,7 +5192,19 @@ window.TORAHAXE_UI = {
    "span_months": "{n} months",
    "span_and": "{a} and {b}",
    "span_about": "about {span}",
-   "export_capped": "The calendar and PDF stop after the next {n} study days."
+   "export_capped": "The calendar and PDF stop after the next {n} study days.",
+   "start_at": "Start at",
+   "start_begin": "The beginning",
+   "start_note": "Everything before this point counts as already studied.",
+   "start_ok": "Confirm",
+   "remaining": "{left} left out of {total}.",
+   "level_tractate": "Tractate",
+   "level_chapter": "Chapter",
+   "level_mishna": "Mishnah",
+   "level_daf": "Daf",
+   "level_amud": "Amud",
+   "level_part": "Part",
+   "level_para": "Paragraph"
   },
   "pourim": {
    "aria": "{n} mitzvot ticked out of {total}",

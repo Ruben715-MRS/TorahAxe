@@ -8525,7 +8525,19 @@
     "span_months": "{n} mois",
     "span_and": "{a} et {b}",
     "span_about": "environ {span}",
-    "export_capped": "L'agenda et le PDF s'arrêtent aux {n} prochains jours d'étude."
+    "export_capped": "L'agenda et le PDF s'arrêtent aux {n} prochains jours d'étude.",
+    "start_at": "Commencer à",
+    "start_begin": "Début",
+    "start_note": "Tout ce qui précède est compté comme déjà étudié.",
+    "start_ok": "Valider",
+    "remaining": "Il reste {left} sur {total}.",
+    "level_tractate": "Traité",
+    "level_chapter": "Chapitre",
+    "level_mishna": "Michna",
+    "level_daf": "Daf",
+    "level_amud": "Amoud",
+    "level_part": "Partie",
+    "level_para": "Paragraphe"
   },
   "siyoum": {
     "title": "Siyoum",

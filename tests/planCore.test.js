@@ -289,3 +289,16 @@ test('toute la Michna : l\'index compte les michnayot de chaque chapitre', () =>
     }));
     assert.deepStrictEqual([chapters, mishnayot], [525, 4192]);
 });
+
+test('commencer plus loin : ce qui précède est compté, le rythme ne porte que sur le reste', () => {
+    const start = day(2026, 12, 6);
+    const plan = base({ total: 100, skip: 60, pace: 10, end: day(2026, 12, 9) });
+    assert.strictEqual(plan.read, 60);
+    assert.strictEqual(P.progress(plan), 0.6);
+    assert.deepStrictEqual(P.schedule(plan, start).map(x => [x.from, x.to]), [[60, 70], [70, 80], [80, 90], [90, 100]]);
+    assert.strictEqual(P.today(plan, start).behindDays, 0);
+    // Par durée : les 40 unités restantes sur les jours d'étude.
+    const even = base({ total: 100, skip: 60, end: day(2026, 12, 9) });
+    assert.deepStrictEqual(P.today(even, start).from, 60);
+    assert.strictEqual(P.perDay(even).avg, 10);
+});

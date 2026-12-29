@@ -5,7 +5,7 @@
 // d'un livre du Tanakh, amoudim d'un traité du Talmud) en parts égales sur les jours d'étude choisis, entre `start` et `end` (jours fixes, inclus).
 // Tout reste sur l'appareil (localStorage, js/app/plans.js) ; rien n'est envoyé.
 //
-// Un plan : { id, src: { kind, id, by (« chapter » : le texte est compté en chapitres) }, pace (rythme choisi : unités par jour d'étude ; 0 = plan par durée), title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
+// Un plan : { id, src: { kind, id, by (« chapter » : le texte est compté en chapitres) }, pace (rythme choisi : unités par jour d'étude ; 0 = plan par durée), skip (unités déjà étudiées avant le plan : il commence après elles), title, total, start, end, days: [7 booléens, dimanche d'abord], yomTov (vrai : on étudie aussi les jours de
 //   Yom Tov), noShorten (vrai : « non merci » à la suggestion d'avancer la date de fin), mode ('catchup' : la part prévue reste la même et le retard s'ajoute ; 'spread' : le reste est réparti sur les jours qui restent),
 //   inCalendar (vrai : ajouté au calendrier du téléphone), read (unités étudiées), log: [{ d, from, to }] (ce qui a été marqué « étudié », jour par jour) }.
 // `isOff(fixed)` : vrai si ce jour est un Yom Tov (donné par l'écran, qui a le calendrier) ; ignoré quand plan.yomTov est vrai.
@@ -41,12 +41,14 @@
         if (p.src && raw.src.by === 'chapter') p.src.by = 'chapter';
         var pace = Math.floor(Number(raw.pace) || 0);
         if (pace > 0) p.pace = pace;
+        var skip = Math.min(p.total - 1, Math.floor(Number(raw.skip) || 0));
+        if (skip > 0) p.skip = skip;
         if (!p.id || !p.src || !p.src.kind || !p.src.id || !p.total || !p.start || p.end < p.start) return null;
         if (!p.days.some(Boolean)) p.days = DEFAULT_DAYS.slice();
         p.log = (Array.isArray(raw.log) ? raw.log : []).filter(function (e) {
             return e && Number.isInteger(e.d) && Number.isInteger(e.from) && Number.isInteger(e.to) && e.from >= 0 && e.to > e.from && e.to <= p.total;
         }).map(function (e) { return { d: e.d, from: e.from, to: e.to }; });
-        p.read = Math.min(p.total, Math.max(0, Math.floor(Number(raw.read) || 0)));
+        p.read = Math.min(p.total, Math.max(p.skip || 0, Math.floor(Number(raw.read) || 0)));
         return p;
     }
 
@@ -64,7 +66,8 @@
 
     // Ce qui devrait être étudié après `k` jours d'étude sur `all` : au rythme choisi, ou en parts égales.
     function due(plan, k, all) {
-        return plan.pace ? Math.min(plan.total, plan.pace * k) : Math.round(plan.total * k / all);
+        var skip = plan.skip || 0, left = plan.total - skip;
+        return skip + (plan.pace ? Math.min(left, plan.pace * k) : Math.round(left * k / all));
     }
 
     // La date de fin d'un plan au rythme : le jour d'étude où la dernière unité est atteinte.
@@ -79,7 +82,7 @@
     function target(plan, fixed, isOff) {
         var all = countDays(plan, plan.start, plan.end, isOff);
         if (!all) return plan.total;
-        if (fixed < plan.start) return 0;
+        if (fixed < plan.start) return plan.skip || 0;
         if (fixed >= plan.end) return plan.total;
         return due(plan, countDays(plan, plan.start, fixed, isOff), all);
     }
@@ -87,9 +90,10 @@
     // La part moyenne d'un jour d'étude, et ses bornes (la part d'un jour varie d'une unité selon les arrondis) : { avg, min, max, days }.
     function perDay(plan, isOff) {
         var all = countDays(plan, plan.start, plan.end, isOff);
-        if (!all) return { avg: plan.total, min: plan.total, max: plan.total, days: 0 };
-        var avg = plan.total / all;
-        return { avg: avg, min: Math.max(Math.floor(avg), plan.total ? 1 : 0), max: Math.ceil(avg), days: all };
+        var left = plan.total - (plan.skip || 0);
+        if (!all) return { avg: left, min: left, max: left, days: 0 };
+        var avg = left / all;
+        return { avg: avg, min: Math.max(Math.floor(avg), left ? 1 : 0), max: Math.ceil(avg), days: all };
     }
 
     // Le dernier jour d'étude du plan (le jour du siyoum prévu), ou `end` s'il n'y en a pas.
@@ -212,13 +216,14 @@
     var MIN_HISTORY = 7;
     function projectedEnd(plan, fixed, isOff) {
         var p = normalize(plan);
-        if (p.read <= 0 || p.read >= p.total) return null;
+        var studied = p.read - (p.skip || 0);   // le rythme réel : ce qui a été étudié avec le plan
+        if (studied <= 0 || p.read >= p.total) return null;
         var done = false;
         p.log.forEach(function (e) { if (e.d === fixed) done = true; });
         var ref = done ? fixed : fixed - 1;
         var elapsed = countDays(p, p.start, ref, isOff);
         if (elapsed < MIN_HISTORY) return null;
-        var need = Math.max(1, Math.ceil((p.total - p.read) * elapsed / p.read - 1e-9));
+        var need = Math.max(1, Math.ceil((p.total - p.read) * elapsed / studied - 1e-9));
         for (var d = Math.max(ref + 1, p.start); d <= p.end; d++) {
             if (isStudyDay(p, d, isOff) && --need === 0) return d;
         }

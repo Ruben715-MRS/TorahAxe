@@ -95,8 +95,47 @@ function plansMishnaSource(src, index) {
             const where = chapters ? t('plans.where_chapter', { n: x.c + 1 }) : t('plans.where_mishna', { c: x.c + 1, m: x.m + 1 });
             return many ? x.tr.fr + ', ' + where : where;
         },
-        open: from => { const x = at(from); michnaOpenAt(x.tr.id, x.c + 1, x.m + 1, 'screen-main'); } };
+        open: from => { const x = at(from); michnaOpenAt(x.tr.id, x.c + 1, x.m + 1, 'screen-main'); },
+        tree: () => {
+            let rank = 0;
+            const nodes = list.map(tr => ({ label: tr.fr, kids: tr.counts.map((n, c) => (chapters ? { label: String(c + 1), at: rank++ }
+                : { label: String(c + 1), kids: Array.from({ length: n }, (_, m) => ({ label: String(m + 1), at: rank++ })) })) }));
+            const names = chapters ? ['chapter'] : ['chapter', 'mishna'];
+            return many ? { names: ['tractate'].concat(names), nodes: nodes } : { names: names, nodes: nodes[0].kids };
+        } };
 }
+
+// Les parties, chapitres et (`paras`) paragraphes d'un livre, pour choisir où commencer. Les chapitres sans texte sont omis.
+function plansSeferTree(book, paras) {
+    let rank = 0;
+    const parts = [];
+    book.parts.forEach(part => {
+        const kids = [];
+        part.chapters.forEach((n, c) => {
+            if (!n) return;
+            kids.push(paras ? { label: String(c + 1), kids: Array.from({ length: n }, (_, p) => ({ label: String(p + 1), at: rank++ })) }
+                : { label: String(c + 1), at: rank++ });
+        });
+        if (kids.length) parts.push({ label: part.fr, kids: kids });
+    });
+    const names = paras ? ['chapter', 'para'] : ['chapter'];
+    return parts.length > 1 ? { names: ['part'].concat(names), nodes: parts } : { names: names, nodes: parts[0].kids };
+}
+
+// Le point de départ : `path` (le rang choisi à chaque niveau) → le rang de l'unité. Un niveau sans choix prend le premier : passer de la michna au
+// chapitre garde ainsi le même traité et le même chapitre.
+function plansTreeWalk(tree, path) {
+    const chosen = [];
+    let nodes = tree.nodes, node = null;
+    for (let i = 0; i < tree.names.length; i++) {
+        const k = Math.min(path[i] || 0, nodes.length - 1);
+        node = nodes[k];
+        chosen.push({ name: tree.names[i], index: k, nodes: nodes });
+        nodes = node.kids;
+    }
+    return { rank: node.at, levels: chosen };
+}
+function plansStartRank(s, src) { return s.at && src.tree ? plansTreeWalk(src.tree(), s.at).rank : 0; }
 
 // Un livre d'étude, compté en paragraphes ou en chapitres. `ranks(from, to)` : les mêmes parts en paragraphes, pour le lecteur.
 function plansSeferSource(src, book) {
@@ -108,7 +147,7 @@ function plansSeferSource(src, book) {
     const base = { title: book.fr, name: book.fr, he: book.he || '' };
     if (src.by !== 'chapter') {
         const ranks = (from, to) => ({ from: from, to: to });
-        return Object.assign(base, { total: SefarimCore.total(book), unit: 'para', ranks: ranks,
+        return Object.assign(base, { total: SefarimCore.total(book), unit: 'para', ranks: ranks, tree: () => plansSeferTree(book, true),
             where: rank => { const pos = SefarimCore.posOf(book, rank); return sefWhere(book, pos.part, pos.chapter, pos.para); },
             range: (from, to) => sefRange(book, from, to),
             open: (from, to, plan) => open(from, to, plan, ranks) });
@@ -121,7 +160,7 @@ function plansSeferSource(src, book) {
     }));
     const at = rank => chapters[Math.min(Math.max(0, rank), chapters.length - 1)];
     const ranks = (from, to) => ({ from: from < chapters.length ? chapters[from].from : start, to: to > 0 ? at(to - 1).to : 0 });
-    return Object.assign(base, { total: chapters.length, unit: 'chapter', ranks: ranks,
+    return Object.assign(base, { total: chapters.length, unit: 'chapter', ranks: ranks, tree: () => plansSeferTree(book, false),
         where: rank => {
             const x = at(rank);
             const part = book.parts[x.part];
@@ -149,7 +188,8 @@ function plansSource(src) {
             if (!b || !data || !Array.isArray(data.chapters)) return null;
             return { title: b.fr, name: b.fr, he: b.he || '', total: data.chapters.length, unit: 'chapter',
                 where: rank => t('plans.where_chapter', { n: rank + 1 }),
-                open: from => tanakhOpenAt(src.id, from) };
+                open: from => tanakhOpenAt(src.id, from),
+                tree: () => ({ names: ['chapter'], nodes: data.chapters.map((_, c) => ({ label: String(c + 1), at: c })) }) };
         });
     } else if (src.kind === 'michna') {
         p = plansFetch('data/michna/index.json').then(index => (index ? plansMishnaSource(src, index) : null));
@@ -159,7 +199,17 @@ function plansSource(src) {
             if (!tr) return null;
             return { title: t('plans.talmud_title', { name: tr.fr }), name: tr.fr, he: tr.he || '', total: tr.amudim, unit: 'amud',
                 where: rank => TalmudCore.amoudLabel(tr.start, rank),
-                open: from => { openTool('talmud', 'screen-main'); talmudOpenAt(src.id, TalmudCore.amoudLabel(tr.start, from)); } };
+                open: from => { openTool('talmud', 'screen-main'); talmudOpenAt(src.id, TalmudCore.amoudLabel(tr.start, from)); },
+                tree: () => {
+                    const dafs = [];
+                    for (let rank = 0; rank < tr.amudim; rank++) {
+                        const label = TalmudCore.amoudLabel(tr.start, rank);
+                        const daf = label.slice(0, -1);
+                        if (!dafs.length || dafs[dafs.length - 1].label !== daf) dafs.push({ label: daf, kids: [] });
+                        dafs[dafs.length - 1].kids.push({ label: label.slice(-1), at: rank });
+                    }
+                    return { names: ['daf', 'amud'], nodes: dafs };
+                } };
         });
     } else p = Promise.resolve(null);
     plansSources[key] = p.then(s => { if (!s) delete plansSources[key]; return s; });
@@ -536,10 +586,14 @@ function plansChoose(src) {
     s.unit = { michna: 'mishna', talmud: 'amud', sefer: 'para', tanakh: 'chapter' }[src.kind];
     s.qty = 1;
     s.custom = false;
+    s.at = null;        // le point de départ (null : au début)
+    s.choosing = false;
 }
 
 function plansSetupBack() {
     const s = sefState.setup || {};
+    // Du choix du point de départ, on revient au programme.
+    if (s.choosing) { s.choosing = false; sefRender(); sefTop(); return; }
     // Du programme, on revient à la liste des livres.
     if (s.src && s.picked) { s.src = null; sefRender(); sefTop(); return; }
     sefState.view = s.from === 'book' && s.fromBook ? 'book' : 'shelf';
@@ -648,8 +702,9 @@ function plansDraft(s, total, start) {
     const pace = s.rhythm === 'pace' ? s.qty * (s.unit === 'daf' ? 2 : 1) : 0;
     let end = s.until && s.until >= start ? s.until : PlanCore.endAfter(start, s.months, {
         toGregorian: f => CalendarYearCore.fixedToGregorian(f), toFixed: (y, m, d) => CalendarYearCore.gregorianToFixed(y, m, d) });
-    if (pace) end = PlanCore.endForPace({ start: start, days: s.days, yomTov: s.yomTov }, total, pace, plansIsYomTov);
-    return PlanCore.normalize({ id: 'p' + Date.now().toString(36), src: plansSetupSrc(s), pace: pace, title: '', total: total, start: start, end: end, days: s.days, yomTov: s.yomTov, mode: s.mode });
+    const skip = s.skip || 0;
+    if (pace) end = PlanCore.endForPace({ start: start, days: s.days, yomTov: s.yomTov }, total - skip, pace, plansIsYomTov);
+    return PlanCore.normalize({ id: 'p' + Date.now().toString(36), src: plansSetupSrc(s), pace: pace, skip: skip, read: skip, title: '', total: total, start: start, end: end, days: s.days, yomTov: s.yomTov, mode: s.mode });
 }
 
 // « environ 1 an et 9 mois »
@@ -667,6 +722,7 @@ function plansResult(s, src, draft, start) {
     const end = PlanCore.siyoum(draft, plansIsYomTov);
     const box = sefEl('div', 'plan-result');
     box.setAttribute('aria-live', 'polite');
+    if (draft.skip) box.appendChild(sefEl('p', 'tool-small', t('plans.remaining', { left: plansUnits(src.unit, src.total - draft.skip), total: src.total })));
     const siyoum = () => {
         const p = sefEl('p', 'plan-siyoum-line');
         p.appendChild(document.createTextNode(t('plans.siyoum', { date: plansDate(end) }) + ' '));
@@ -694,6 +750,22 @@ function plansResult(s, src, draft, start) {
     return box;
 }
 
+// Le choix du point de départ : une liste par niveau (traité, chapitre, michna…).
+function plansDrawStart(body, s, src) {
+    const tree = src.tree();
+    const walk = plansTreeWalk(tree, s.at || []);
+    const list = uiList();
+    walk.levels.forEach((level, i) => {
+        list.appendChild(uiSelectRow({ id: 'plan-start-' + i, title: t('plans.level_' + level.name), value: String(level.index),
+            options: level.nodes.map((n, k) => [String(k), n.label]),
+            onChange: v => { s.at = walk.levels.slice(0, i).map(l => l.index).concat(Number(v)); plansDrawSetup(); } }));
+    });
+    body.appendChild(sefEl('p', 'plan-setup-book', src.title));
+    body.appendChild(list);
+    body.appendChild(uiListFoot(t('plans.start_note')));
+    body.appendChild(sefButton('btn plan-go', t('plans.start_ok'), () => { s.choosing = false; plansDrawSetup(); sefTop(); }));
+}
+
 function plansDrawSetup() {
     const body = toolEl('sef-body');
     toolClear(body);
@@ -711,12 +783,21 @@ function plansDrawSetup() {
         const top = screen ? screen.scrollTop : 0;
         toolClear(body);
         if (!src) { body.appendChild(sefEl('p', 'tool-small', t('sefarim.unavailable'))); return; }
+        if (s.choosing && src.tree) { plansDrawStart(body, s, src); return; }
         const start = plansFixedToday();
+        s.skip = plansStartRank(s, src);
         const draft = plansDraft(s, src.total, start);
         const label = key => body.appendChild(sefEl('p', 'plan-setup-label', t(key)));
 
         body.appendChild(sefEl('p', 'plan-setup-book', src.title));
         body.appendChild(plansSeg(t('plans.rhythm'), [['pace', t('plans.by_pace')], ['duration', t('plans.by_duration')]], s.rhythm, v => { s.rhythm = v; plansDrawSetup(); }));
+
+        // Où commencer, pour qui a déjà avancé de son côté.
+        if (src.tree) {
+            const from = uiList();
+            from.appendChild(plansPickRow(t('plans.start_at'), s.skip ? src.where(s.skip) : t('plans.start_begin'), () => { s.choosing = true; plansDrawSetup(); sefTop(); }));
+            body.appendChild(from);
+        }
 
         // L'unité : michna ou chapitre ; amoud ou daf (au rythme seulement) ; paragraphe ou chapitre.
         const units = { michna: ['mishna', 'chapter'], sefer: ['para', 'chapter'], talmud: s.rhythm === 'pace' ? ['amud', 'daf'] : null }[s.src.kind];
