@@ -829,6 +829,28 @@
         return null;
     }
 
+    // « Élokaï netsor » ('Habad) : un seul segment porte la prière et le dernier « Yihyou leratzon », et le verset du prénom se dit entre les deux.
+    // Rend { before, after, frBefore, frAfter } (deux arbres), ou null si le segment n'est pas celui-là (à Roch haChana, « Yihyou » a son propre segment).
+    var YIHYOU = /י[\u0591-\u05C7]*ה[\u0591-\u05C7]*י[\u0591-\u05C7]*ו[\u0591-\u05C7]*[\s\u05BE]+ל[\u0591-\u05C7]*ר[\u0591-\u05C7]*צ[\u0591-\u05C7]*ו[\u0591-\u05C7]*ן/g;
+    function splitNameVerse(tree, fr) {
+        if (!tree || !tree.c || !/^אלהי,? נצור/.test(stripNiqqud(plain(tree)).trim())) return null;
+        for (var j = tree.c.length - 1; j >= 0; j--) {
+            var k = tree.c[j];
+            if (k.t !== 'text') continue;
+            var at = -1, m;
+            YIHYOU.lastIndex = 0;
+            while ((m = YIHYOU.exec(k.v))) at = m.index;
+            if (at < 0) continue;
+            var frAt = fr ? Math.max(fr.lastIndexOf('Que les paroles de ma bouche'), fr.lastIndexOf('May the words of my mouth')) : -1;
+            return {
+                before: { t: 'tag', n: 'root', c: tree.c.slice(0, j).concat([{ t: 'text', v: k.v.slice(0, at).replace(/\s+$/, '') }]) },
+                after: { t: 'tag', n: 'root', c: [{ t: 'text', v: k.v.slice(at) }].concat(tree.c.slice(j + 1)) },
+                frBefore: frAt > 0 ? fr.slice(0, frAt).trim() : fr || null, frAfter: frAt > 0 ? fr.slice(frAt).trim() : null
+            };
+        }
+        return null;
+    }
+
     // « Hachkivénou » du Chéma du coucher (séfarade) : un seul segment porte le texte des nuits de semaine puis celui des nuits de Chabbat et de Yom Tov, chacun sous sa consigne.
     // Rend { week, shabbat, shabbatText, frWeek, frShabbat } (deux arbres, et le texte hébreu du second sans sa consigne), ou null si le segment n'est pas celui-là.
     function splitHashkivenu(tree, fr) {
@@ -1037,7 +1059,7 @@
         zimounRole: zimounRole, mcRowKind: mcRowKind, mcTables: mcTables, tahanounEnd: tahanounEnd,
         RC_SECTIONS: RC_SECTIONS, OCCASIONS: OCCASIONS, FAST_OCCASIONS: FAST_OCCASIONS, FAST_SELIHOT: FAST_SELIHOT, MINHA_FAST_TORAH: MINHA_FAST_TORAH, yomKippourKatan: yomKippourKatan, chemaQoliToday: chemaQoliToday, withChemaQoli: withChemaQoli, OCC_HE: OCC_HE, HALLEL_TAIL_FROM: HALLEL_TAIL_FROM, occasionsOf: occasionsOf, shabbatOccasionsOf: shabbatOccasionsOf, isRoshChodeshWeekday: isRoshChodeshWeekday, officeFor: officeFor,
         addReveilToChaharit: addReveilToChaharit, reveilIds: reveilIds,
-        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, splitHashkivenu: splitHashkivenu, nightVerse: nightVerse,
+        fingerprint: fingerprint, parse: parse, splitAtaHoreta: splitAtaHoreta, splitHashkivenu: splitHashkivenu, splitNameVerse: splitNameVerse, nightVerse: nightVerse,
         YT_NAMES: YT_NAMES, RANGE_NAMES: RANGE_NAMES, parseRangeId: parseRangeId, yomTovFestival: yomTovFestival, yomTovName: yomTovName, yomTovOffice: yomTovOffice, plain: plain, stripNiqqud: stripNiqqud, niqqudSlice: niqqudSlice, lookupScanText: lookupScanText, cleanLookupWord: cleanLookupWord, conditionOf: conditionOf, analyseSegment: analyseSegment, groups: groups,
         contextFor: contextFor, mevarchim: mevarchim, evaluate: evaluate, frWithoutNahem: frWithoutNahem, hebrewDayFixed: hebrewDayFixed, notesFor: notesFor, omerSegment: omerSegment, decemberStart: decemberStart, dayPsalm: dayPsalm
     };

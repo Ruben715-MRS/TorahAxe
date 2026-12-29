@@ -5701,12 +5701,33 @@ function sdRenderSection(section) {
             continue;
         }
         const g = byHeader[i];
+        // Amida 'Habad : le livre n'imprime pas la consigne du verset du prénom ; il se dit entre « Élokaï netsor » et le dernier « Yihyou leratzon ».
+        // (Les sections reprises du siddour séfarade ont leur consigne, plus bas.)
+        const netsor = !g && sdRite() === 'habad' && !sdFromSefarade.has(SiddurCore.parseRangeId(section.id).base) && /^אלהי,? נצור/.test(bares[i]);
+        const split = netsor ? SiddurCore.splitNameVerse(trees[i], frOf(i)) : null;
+        if (split) {
+            headFor(i, i);
+            const part = (tr, f) => {
+                const el = sdRenderSegment(tr, i, f);
+                markSegment(el, i, section.segments[i]);
+                out.appendChild(el);
+                if (!sdPrefs.fr || !f) return;
+                const frEl = sdEl('p', 'sd-fr-seg', f);
+                frEl.lang = UI_LANG;
+                out.appendChild(frEl);
+            };
+            part(split.before, split.frBefore);
+            out.appendChild(sdNameVerseBlock());
+            part(split.after, split.frAfter);
+            hatAfter(i, i); flushEnd();
+            i++; continue;
+        }
         if (!g) {
             headFor(i, i);
             // Amida, autres rites : la prière personnelle, une seule fois, juste avant « Car Tu entends la prière de toute bouche » (ou, quand la bénédiction est d'un seul tenant, au début de la bénédiction).
             if (amida && sdRite() !== 'sefarade' && open && open.id === 'tefila' && !persoDone && (/^כי אתה שומע/.test(bares[i]) || (/^שמע קולנו/.test(bares[i]) && /כי אתה שומע/.test(bares[i])))) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
             out.appendChild(seg(i)); hatAfter(i, i); flushEnd();
-            if (/^נוהגים לומר כאן פסוק/.test(bares[i])) out.appendChild(sdNameVerseBlock());      // « On a l'usage de dire ici un verset… » : le verset du prénom, juste dessous
+            if (netsor || /^נוהגים לומר כאן פסוק/.test(bares[i])) out.appendChild(sdNameVerseBlock());      // « On a l'usage de dire ici un verset… » : le verset du prénom, juste dessous
             // Amida séfarade : la note juste après le passage de l'astérisque.
             if (i === persoStarAt && !persoDone) { persoDone = true; const pc = sdPersoCard(section.id); if (pc) out.appendChild(pc); }
             if (section.id === 'chabbat-havdala' && /בורא עצי/.test(bares[i])) out.appendChild(sdBesamimGuide());

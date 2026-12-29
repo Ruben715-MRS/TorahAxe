@@ -39,3 +39,26 @@ test('versets des prénoms : les exemples de prénoms ont bien les bonnes lettre
         assert.ok(!/[(){}]/.test(v.he), v.id + ' : marque de paracha');
     });
 });
+
+test('verset du prénom chez \'Habad : chaque Amida du siddour a sa place pour lui, avant le dernier « Yihyou leratzon »', () => {
+    const SiddurCore = require('../js/siddurCore.js');
+    const dir = path.join(__dirname, '..', 'data', 'siddur', 'habad');
+    let found = 0;
+    fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json').forEach((f) => {
+        const segs = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).segments || [];
+        segs.forEach((raw, i) => {
+            const tree = SiddurCore.analyseSegment(raw, { n: 1 });
+            const bare = SiddurCore.stripNiqqud(SiddurCore.plain(tree)).trim();
+            if (!/^אלהי,? נצור/.test(bare)) return;
+            found++;
+            const split = SiddurCore.splitNameVerse(tree);
+            if (split) {
+                assert.match(SiddurCore.stripNiqqud(SiddurCore.plain(split.after)), /^יהיו לרצון/, f);
+                assert.match(SiddurCore.stripNiqqud(SiddurCore.plain(split.before)), /(וענני|קדשתך)[:.]?$/, f);
+            } else {
+                assert.match(SiddurCore.stripNiqqud(segs[i + 1] || ''), /^יהיו לרצון/, f);
+            }
+        });
+    });
+    assert.ok(found >= 10, String(found));
+});
