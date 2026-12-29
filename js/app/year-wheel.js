@@ -276,7 +276,7 @@ const YearWheel = (function () {
     }
 
     // En Av, quand on regarde vers le Temple, l'image se relève aussi : on voit le toit en feu. En Iyar, de même devant le drapeau. De tout près, non. `lo`, `hi` : de quelle distance à quelle distance.
-    const pole = C.toWorld(1, C.FLAG.u, C.FLAG.v + 6);
+    const spinAt = C.toWorld(8, C.SEVIVON.u, C.SEVIVON.v), pole = C.toWorld(1, C.FLAG.u, C.FLAG.v + 6);
     function raised(p, lo, hi, much) { const x = p[0] - me.x, z = p[1] - me.z, d = Math.hypot(x, z) || 1; return much * smooth(0.55, 0.95, (Math.sin(cam.yaw) * x - Math.cos(cam.yaw) * z) / d) * smooth(lo, lo * 2, d) * smooth(hi, hi * 0.7, d) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch); }
 
     // La hauteur sous la caméra, socles et tables compris (elle n'entre pas dessous) ; le bord de la roue ne la gêne pas.
@@ -357,6 +357,8 @@ const YearWheel = (function () {
             if (close2) CROSSING.forEach((q, k) => { const w = crossing(q), u = w[2], s = (q[3] || 1) * smooth(311.9, 312.9, u) * smooth(410, 408.5, u); living(q[0], w[0], C.ground(w[0], w[1]), w[1], C.axisOf(0), u * 1.65 + k, 0.46, s); });
             C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0 || over) return; const w = C.toWorld(0, h.u, h.v); add(forms.hamets.mesh, [w[0], C.ground(w[0], w[1]) + 0.5, w[1]], 2, [w[0], C.ground(w[0], w[1]) + 0.05, w[1], h.id * 2], [0, 0, 1.15, 0], forms.hamets.faces); });
         }
+        // La toupie de 'Hanouka tourne sur sa pointe, tantôt plus vite, tantôt plus lentement : on a le temps de lire ses lettres.
+        if (forms.sevivon && detail.Kislev && detail.Kislev.mesh) { const y = C.ground(spinAt[0], spinAt[1]) - 0.05; add(forms.sevivon.mesh, [spinAt[0], y + 7, spinAt[1]], 8, [spinAt[0], y, spinAt[1], C.axisOf(rank('Kislev')) + Math.PI + 0.35 + (calm() ? 0 : clock * 2.6 + 2.2 * Math.sin(clock * 0.5))], undefined, forms.sevivon.faces); }
         folk().forEach(q => { const d = Math.hypot(q[1] - c.eye[0], q[2] - c.eye[2]); if (d < 190) living(d > 26 ? q[0] + '~' : q[0], q[1], C.ground(q[1], q[2]) + q[7], q[2], q[3], q[4], q[5], q[6]); });
         // La 'hanoukia : une lumière de plus par fiole trouvée, de droite à gauche.
         const lamps = quests.Kislev.done ? 8 : quests.Kislev.got.length; wicks.forEach((w, k) => { wicks[k] += ((k >= 8 - lamps ? 1 : 0) - w) * near(3.5, dt); });
@@ -504,7 +506,7 @@ const YearWheel = (function () {
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { const m = S.PEOPLE[id](); forms[id] = make(m); forms[id + '~'] = make(S.thin(m, 0.12)); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
-        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.drops = make(S.drops(1600)); }, () => { forms.flakes = make(S.flakes(2200)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
+        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.sevivon = make(S.sevivon()); world.bake(S.spun(), 0, [spinAt[0], C.ground(spinAt[0], spinAt[1]), spinAt[1]]); }, () => { forms.drops = make(S.drops(1600)); }, () => { forms.flakes = make(S.flakes(2200)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
         restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
         const next = () => {

@@ -47,7 +47,7 @@
         Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, -34, 15], ['ark', 262, 50, 18, 'openArkGame']] },
         Kislev: {
             kind: 'gather', form: 'jug', end: [360, 0, 20], items: spots([1, 2, 3, 4, 5, 6, 7, 8], [[204, -36], [212, 40], [262, -56], [268, 58], [314, -36], [332, 74], [398, -46], [402, 48]]),
-            places: [['oil', 238, 0, 13], ['sevivon', 254, -34, 12], ['habad', C.HOUSE770.u - 9, C.HOUSE770.v, 17, 'sefOpenTanya']]
+            places: [['oil', 238, 0, 13], ['sevivon', C.SEVIVON.u, C.SEVIVON.v, 12], ['beignets', C.DONUTS.u, C.DONUTS.v, 12], ['habad', C.HOUSE770.u - 9, C.HOUSE770.v, 17, 'sefOpenTanya']]
         },
         Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, -46], [354, 0]]), places: [['last', 206, -32, 13, 'openHanouka'], ['esther', 210, 34, 15], ['camp', 336, 18, 13]] },
         Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, -34], [203, 36], [258, -50], [258, 54], [330, -62], [330, 62], [392, 66]]), places: [['almond', 366, 0, 19]] },

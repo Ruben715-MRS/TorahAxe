@@ -492,6 +492,17 @@ test('Iyar : dans l’ordre des jours, le drapeau du 5 près de Nissan, puis Pes
     // Le mât est bien dessiné là où le jeu l'attend.
     const m = S.month(i), x = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.flag) x.push(m.v[k]); assert.ok(Math.abs(Math.min(...x) - C.FLAG.v - 0.85) < 0.1);
 });
+test('Kislev : la toupie tourne sur sa pointe, et l’on ne passe pas au travers', () => {
+    const m = S.sevivon(), hull = S.spun(), far = q => { let r = 0; for (let k = 0; k < q.v.length; k += 14) r = Math.max(r, Math.hypot(q.v[k], q.v[k + 2])); return r; }, low = q => Math.min(...Array.from({ length: q.v.length / 14 }, (_, k) => q.v[k * 14 + 1]));
+    assert.ok(Math.abs(far(m) - far(hull)) < 0.25, far(m) + ' / ' + far(hull)); assert.ok(Math.abs(low(m) - 1.2) < 0.01, 'la pointe sur le socle');
+    let n = 0; for (let k = 9; k < m.v.length; k += 14) if (m.v[k] === S.KIT.MAT.sign) n++; assert.strictEqual(n, 16, 'quatre lettres');
+    assert.match(read('js/app/year-wheel.js'), /forms\.sevivon\.mesh[^\n]*clock \* 2\.6/);
+});
+test('Kislev : le panier de beignets, plus haut que l’enfant, et rien autour ne le touche', () => {
+    const m = S.near('Kislev'), D = C.DONUTS, MAT = S.KIT.MAT, dough = points(m, MAT.fruit, D.v, -D.u, 7), y0 = C.monthGround(rank('Kislev'), D.u, D.v); assert.ok(dough.length > 1500);
+    assert.ok(Math.max(...dough.map(p => p[1])) - y0 > 8); assert.ok(dough.every(p => Math.hypot(p[0] - D.v, p[2] + D.u) < 5.6), 'rien ne dépasse du panier');
+    Q.QUESTS.Kislev.items.forEach(t => assert.ok(Math.hypot(t.u - D.u, t.v - D.v) > 12, 'fiole ' + t.id)); assert.ok(m.i.length / 3 < 90000, 'triangles : ' + m.i.length / 3);
+});
 test('les paniers de raisin : pas un grain ne dépasse', () => {
     const MAT = S.KIT.MAT, m = S.ITEMS.grape(); const far = mat => Math.max(...points(m, mat, 0, 0, 9).map(p => Math.hypot(p[0], p[2]))); assert.ok(far(MAT.fruit) < far(MAT.wicker) - 0.05, far(MAT.fruit) + ' / ' + far(MAT.wicker));
 });

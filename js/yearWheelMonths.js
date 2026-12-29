@@ -126,6 +126,26 @@
     // Une treille : trois poteaux, le cep, les feuilles et cinq grappes.
     function vine(s) { s.style(COL.wood, MAT.wood); [-4, 0, 4].forEach(d => s.rod([d, -0.4, 0], [d, 5.6, 0], 0.2, 6)); s.rod([-4.8, 5.4, 0], [4.8, 5.4, 0], 0.16, 6); s.style(COLS.bark, MAT.wood).tube([[-3.4, 0, -0.3], [-3.2, 2.4, 0], [-2, 5, 0], [3.8, 5.6, 0]], 0.2, 6); s.style(lin('#5e8f34'), MAT.leaf); for (let k = 0; k < 9; k++) A.blob(s, -4.2 + k * 1.05, 5.7 + sin(k * 2) * 0.25, cos(k * 3) * 0.4, 1, k * 0.71); [-3, -1.6, 0, 1.5, 3].forEach((d, k) => FRUITS.grape(s, d, 4.8, 0.7 * (k % 2 ? 1 : -1), 1.1)); }
 
+    // --- 'Hanouka ------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    // La toupie, sans son socle, pointe en bas : l'écran la fait tourner. `spun` : la place qu'elle occupe en tournant, pour que l'on ne passe pas au travers.
+    function sevivon() { const s = new M(); s.style(COL.wood, MAT.wood).box(-2.6, 5, -2.6, 2.6, 10.2, 2.6, 0.35).lathe(0, 0, [[0, 1.2], [0.35, 1.7], [3.1, 5.1]], 4).lathe(0, 0, [[0.55, 10.2], [0.5, 13], [0, 13.1]], 12); ['נ', 'ג', 'ה', 'ש'].forEach((l, k) => { const a = k * PI / 2; put(s, q => plate(q, l, 4.9), [sin(a) * 2.7, 7.6, cos(a) * 2.7], { yaw: -a }); }); return s; }
+    const spun = () => new M().style(COL.wood, MAT.wood).lathe(0, 0, [[0, 1.2], [0.35, 1.7], [3.8, 5.1], [3.8, 10.2], [0.6, 10.2], [0.6, 13], [0, 13.1]], 16);
+    // Un beignet : la pâte dorée, sa ceinture plus claire, le sucre glace et la confiture.
+    function donut(m, r, k) {
+        const e = r * 0.66; m.style(lin(['#b5682a', '#a85c22', '#c07434'][k % 3]), MAT.fruit).lathe(0, 0, [[0, -e], [r * 0.6, -e * 0.86], [r * 0.93, -e * 0.42], [r, -e * 0.16]], 18).lathe(0, 0, [[r, e * 0.16], [r * 0.93, e * 0.42], [r * 0.6, e * 0.86], [0, e]], 18);
+        m.style(lin('#ecc98c'), MAT.fruit).lathe(0, 0, [[r, -e * 0.16], [r * 1.015, 0], [r, e * 0.16]], 18);
+        m.style([0.9, 0.89, 0.87], MAT.plaster).sheet((u, v) => { const a = u * TAU, q = v * (0.72 + 0.09 * sin(a * 5 + k) + 0.05 * sin(a * 9 + k * 2)), y = e * Math.sqrt(max(0, 1 - q * q * 0.94)); return [cos(a) * r * q, y + 0.05, sin(a) * r * q]; }, 30, 5);
+        return m.style(lin('#b3122a'), MAT.gem).ball(0, e + 0.02, 0, r * 0.25, 12, 0.6);
+    }
+    // Le panier géant : l'osier, son anse, un linge blanc qui déborde, et les beignets en pile. Chaque étage repose sur celui d'en dessous.
+    function donuts(m) {
+        const r = 5.4, h = 4.4; wicker(m, r, h); m.style(lin('#b07a3c'), MAT.wicker); const arch = [], rim = [];
+        for (let k = 0; k <= 24; k++) { const a = k / 24 * PI; arch.push([cos(a) * (r - 0.1), h - 0.6 + sin(a) * 7.6, 0]); } for (let k = 0; k <= 32; k++) { const a = k / 32 * TAU; rim.push([cos(a) * r, h, sin(a) * r]); } m.tube(arch, 0.3, 8).tube(rim, 0.26, 7);
+        soft(m, () => m.style(COL.linen, MAT.cloth).sheet((u, v) => { const a = u * TAU, tip = 1.5 + 0.7 * abs(sin(a * 4)), q = v * 3; return q < 1 ? [cos(a) * mix(r - 1.3, r - 0.1, q), mix(h - 0.5, h + 0.34, q), sin(a) * mix(r - 1.3, r - 0.1, q)] : [cos(a) * (r + 0.36 * min(1, (q - 1) * 3) + 0.1 * sin(a * 16) * (q - 1)), h + 0.34 - (q - 1) / 2 * tip, sin(a) * (r + 0.36 * min(1, (q - 1) * 3) + 0.1 * sin(a * 16) * (q - 1))]; }, 96, 9));
+        m.style(lin('#7a4218'), MAT.fruit).lathe(0, 0, [[0, h + 1.6], [2, h + 1.2], [3.6, h + 0.2], [r - 0.4, h - 0.4]].reverse(), 24);
+        [[9, 3.85, 0.55, 0.3, 0], [6, 2.35, 1.75, 0.22, 0.4], [3, 1.1, 2.95, 0.14, 0.2], [1, 0, 4.05, 0, 0]].forEach((q, j) => { for (let k = 0; k < q[0]; k++) { const a = k / q[0] * TAU + q[4]; put(m, s => donut(s, 1.36, k + j), [sin(a) * q[1], h + q[2], cos(a) * q[1]], { yaw: -a, tilt: q[3] }); } });
+    }
+
     // --- Dans la soucca ----------------------------------------------------------------------------------------------------------------------------------------------------------
     // Une guirlande de papier : des anneaux de couleur passés l'un dans l'autre, tendue de `a` à `b`, qui retombe de `sag`.
     const PAPER = ['#c8322b', '#e6b32e', '#2f6fb0', '#4c9a48', '#d9742a', '#7b3f8c'].map(lin);
@@ -361,7 +381,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         },
         Kislev(m, on) {
             on(s => { K.stand(s, 5.4, 1.6); put(s, q => jug(q, true), [0, 1.6, 0], { size: 4.2 }); }, 238, 0);
-            on(s => { K.stand(s, 5, 1.2); s.style(COL.wood, MAT.wood).box(-2.6, 5, -2.6, 2.6, 10.2, 2.6, 0.35).lathe(0, 0, [[0, 1.2], [0.35, 1.7], [3.1, 5.1]], 4).lathe(0, 0, [[0.55, 10.2], [0.5, 13], [0, 13.1]], 12); ['נ', 'ג', 'ה', 'ש'].forEach((l, k) => { const a = k * PI / 2; put(s, q => plate(q, l, 4.9), [sin(a) * 2.7, 7.6, cos(a) * 2.7], { yaw: -a }); }); }, 254, -34, 0.35);
+            on(s => K.stand(s, 5, 1.2), C.SEVIVON.u, C.SEVIVON.v); on(donuts, C.DONUTS.u, C.DONUTS.v);
             // Des maisons aux fenêtres éclairées, un peu de neige sur les toits.
             [[208, -14, 0.2], [206, 18, -0.2], [262, 34, -0.4], [330, 52, -0.5], [404, 74, -0.4], [404, -74, 0.4]].forEach(p => on(s => { home(s, 10, 8, 8); s.style([2.2, 1.3, 0.45], MAT.glow).box(1.8, 3.4, 4, 3.6, 5.6, 4.1); s.style(lin('#eef2f6'), MAT.plaster).box(-5.3, 8.3, -4.3, 5.3, 8.9, 4.3, 0.25); }, p[0], p[1], p[2]));
             [[258, 8], [336, 34], [330, -30], [212, 56], [398, 20]].forEach((p, k) => on(s => cypress(s, k + 4), p[0], p[1])); wild(m, 8, 150, [lin('#6f8296'), lin('#8496a6')], [lin('#dfe8f0')], (u, v) => abs(v - C.HOUSE770.v) > 19 || u < 327 || u > 358);
@@ -456,5 +476,5 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         Shevat: () => { const m = new M(), y = C.monthGround(10, 240, 0) + 2.3; Q.QUESTS.Shevat.items.forEach((q, k) => put(m, s => { const f = ITEMS[q.id](); s.v = f.v; s.i = f.i; s.n = f.n; }, [-3.3 + k * 1.1, y, -240 + (k % 2 ? 1.2 : -1)], { size: 0.62 })); return m; }
     };
 
-    Object.assign(S, { NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
+    Object.assign(S, { sevivon, spun, NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });
 }(self));

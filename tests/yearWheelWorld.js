@@ -13,5 +13,6 @@ module.exports = function yearWheelWorld() {
     ['food', 'houses'].forEach(id => add(id, S.NISAN[id](), C.axisOf(0)));
     Object.keys(S.NEAR).forEach(id => add(id, S.near(id), C.axisOf(C.MONTHS.findIndex(m => m.id === id.split(':')[0]))));
     C.NISAN.palms.forEach((p, k) => { const w = C.toWorld(0, p[0], p[1]); add('palm' + k, S.palm(1 + k % 2)(), 0, [w[0], C.ground(w[0], w[1]), w[1]]); });
+    const top = C.toWorld(8, C.SEVIVON.u, C.SEVIVON.v); add('sevivon', S.spun(), 0, [top[0], C.ground(top[0], top[1]), top[1]]);
     return (made = { C, S, Q: globalThis.YearWheelQuests, world, faces, times });
 };

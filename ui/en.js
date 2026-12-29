@@ -7199,6 +7199,8 @@ window.TORAHAXE_UI = {
     "text_oil": "In the Temple, only one jug of pure oil was found, with the seal of the Kohen Gadol. It should have lasted one day: it lasted eight (Shabbat 21b).",
     "at_sevivon": "The dreidel",
     "text_sevivon": "Nun, gimel, hei, shin: “Nes gadol hayah sham”, a great miracle happened there. In Israel, a pei is written: “here”.",
+    "at_beignets": "The doughnuts",
+    "text_beignets": "On Hanukkah, we eat foods fried in oil, in memory of the miracle of the jug: doughnuts, called “sufganiyot”, and potato pancakes.",
     "at_habad": "770",
     "text_habad": "On 19 Kislev, Rabbi Shneur Zalman of Liadi, author of the Tanya, was freed from prison: it is the “Rosh Hashanah of Chassidut”. This is 770, in Brooklyn, the home of the Lubavitcher Rebbe.",
     "to_habad": "Open the Tanya",
