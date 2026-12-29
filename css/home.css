@@ -863,7 +863,7 @@ div.home-card:active { background: var(--surface); }
 .chem-where-text { display: flex; flex-direction: column; min-width: 0; }
 .chem-where-arrow { flex: none; color: var(--muted-text); }
 .chem-days-top { position: sticky; top: -8px; z-index: 1; display: flex; flex-direction: column; gap: 8px; margin-top: -8px; padding: 8px 0; background: var(--surface); }
-.chem-first { width: 100%; min-height: 44px; }
+.settings-link-btn.chem-first { width: 100%; min-height: 48px; padding: 11px 14px; font-size: 14px; text-align: center; }
 .chem-days-list { display: flex; flex-direction: column; }
 .chem-days-list .reader-sheet-label { margin: 14px 0 4px; }
 .chem-day { display: flex; align-items: center; gap: 12px; flex: none; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--border-soft); background: none; color: var(--text-dark); font: inherit; text-align: start; cursor: pointer; scroll-margin-top: 110px; }
