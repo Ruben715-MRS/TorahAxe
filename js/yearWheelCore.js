@@ -156,9 +156,13 @@
     // Kislev : le 770 (js/yearWheel770.js), à l'entrée du mois, puisque le 19 vient avant 'Hanouka. Le milieu du pied de sa façade.
     const HOUSE770 = { u: 340, v: -62 };
     // Tamouz : le panneau du 3 (js/yearWheelMonths.js), tout au début du mois, près de la porte par où l'on arrive de Sivan. Tourné vers elle et vers le chemin rond.
-    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6 };
+    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 1] };
+    // Tichri : la soucca (js/yearWheelScene.js), son milieu et la moitié de sa profondeur et de sa largeur ; à côté, le panneau des quatre espèces. `uv` : la part de l'image commune qui revient à chaque panneau.
+    const SOUCCA = { u: 372, v: 44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: 73, yaw: 0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 768] };
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
-    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
+    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6], [6, SOUCCA.u, SOUCCA.v, 12, 16], [6, SPECIES.u - 1, SPECIES.v, 5, 8]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
+    // La musique de Souccot, de 0 à 1 : elle commence à une vingtaine de coudées de la soucca, et elle est entière à cinq. `p` : [u, v].
+    const nearSoucca = p => smooth(22, 5, Math.hypot(Math.max(0, Math.abs(p[0] - SOUCCA.u) - SOUCCA.deep), Math.max(0, Math.abs(p[1] - SOUCCA.v) - SOUCCA.wide)));
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function monthGround(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
@@ -350,5 +354,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { HILOULA, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

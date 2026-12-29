@@ -42,7 +42,7 @@
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 18], ['selihot', 366, -62, 21]] },
         Tishri: {
             kind: 'gather', told: true, end: [364, 44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, 34], [208, -36], [332, -6], [400, -74]]),
-            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, -40, 17, 'openKippurGame'], ['simha', 404, 0, 15]]
+            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, -40, 17, 'openKippurGame'], ['simha', 404, 0, 15], ['especes', C.SPECIES.u - 6, C.SPECIES.v - 2, 11, 'openLoulav']]
         },
         Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, -34, 15], ['ark', 262, 50, 18, 'openArkGame']] },
         Kislev: {

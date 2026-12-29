@@ -27,12 +27,13 @@
         return m;
     }
     // Le panneau du 3 Tamouz : la photo du Rabbi de Loubavitch et sa légende (l'image vient de l'écran, js/app/year-wheel.js), dans un cadre doré, sur un socle de pierre.
-    function portrait(m) {
-        const H = C.HILOULA, w = H.w / 2, y = H.low, top = y + H.h, e = 0.4;
+    const portrait = m => panel(m, C.HILOULA);
+    function panel(m, H) {
+        const w = H.w / 2, y = H.low, top = y + H.h, e = 0.4;
         m.style(COL.pale, MAT.stone).box(-w - 1.4, -1, -1.5, w + 1.4, 0.7, 1.5, 0.15).box(-w - 0.8, 0.7, -1, w + 0.8, y - e, 1, 0.12);
         m.style(COL.wood, MAT.wood).box(-w - e, y - e, -0.45, w + e, top + e, 0, 0.08);
         m.style(COL.brass, MAT.gold).box(-w - e, y - e, -0.05, w + e, y, 0.35, 0.08).box(-w - e, top, -0.05, w + e, top + e, 0.35, 0.08).box(-w - e, y, -0.05, -w, top, 0.35, 0.08).box(w, y, -0.05, w + e, top, 0.35, 0.08);
-        return m.style([1, 1, 1], MAT.photo).sheet((a, b) => [mix(-w, w, a), mix(y, top, b), 0.1], 1, 1, (a, b) => [a, 1 - b]);
+        return m.style([1, 1, 1], MAT.photo).sheet((a, b) => [mix(-w, w, a), mix(y, top, b), 0.1], 1, 1, (a, b) => [mix(H.uv[0] + 0.002, H.uv[2] - 0.002, a), mix(H.uv[3] - 0.002, H.uv[1] + 0.002, b)]);
     }
     // La grande lampe où se fait le geste final des mois de jeûne.
     function greatLamp(m) {
@@ -124,6 +125,51 @@
 
     // Une treille : trois poteaux, le cep, les feuilles et cinq grappes.
     function vine(s) { s.style(COL.wood, MAT.wood); [-4, 0, 4].forEach(d => s.rod([d, -0.4, 0], [d, 5.6, 0], 0.2, 6)); s.rod([-4.8, 5.4, 0], [4.8, 5.4, 0], 0.16, 6); s.style(COLS.bark, MAT.wood).tube([[-3.4, 0, -0.3], [-3.2, 2.4, 0], [-2, 5, 0], [3.8, 5.6, 0]], 0.2, 6); s.style(lin('#5e8f34'), MAT.leaf); for (let k = 0; k < 9; k++) A.blob(s, -4.2 + k * 1.05, 5.7 + sin(k * 2) * 0.25, cos(k * 3) * 0.4, 1, k * 0.71); [-3, -1.6, 0, 1.5, 3].forEach((d, k) => FRUITS.grape(s, d, 4.8, 0.7 * (k % 2 ? 1 : -1), 1.1)); }
+
+    // --- Dans la soucca ----------------------------------------------------------------------------------------------------------------------------------------------------------
+    // Une guirlande de papier : des anneaux de couleur passés l'un dans l'autre, tendue de `a` à `b`, qui retombe de `sag`.
+    const PAPER = ['#c8322b', '#e6b32e', '#2f6fb0', '#4c9a48', '#d9742a', '#7b3f8c'].map(lin);
+    function chain(m, a, b, sag) {
+        const long = hypot(b[0] - a[0], b[2] - a[2]), n = Math.round(long / 0.62), yaw = Math.atan2(b[2] - a[2], b[0] - a[0]);
+        for (let k = 0; k <= n; k++) { const t = k / n; put(m, s => s.style(PAPER[k % 6], MAT.cloth).sheet((u, v) => [cos(u * TAU) * 0.43, sin(u * TAU) * 0.34, (v - 0.5) * 0.3], 10, 1), [mix(a[0], b[0], t), mix(a[1], b[1], t) - sag * 4 * t * (1 - t), mix(a[2], b[2], t)], { yaw, tilt: k % 2 ? PI / 2 : 0 }); }
+    }
+    // Une tenture au mur, face vers +z : l'étoffe, son galon doré, et un fruit brodé (une grappe ou une grenade).
+    function hanging(m, color, fruit) {
+        const disc = (x, y, r, c) => put(m, s => s.style(c, MAT.cloth).ball(0, 0, 0, r, 12, 0.12), [x, y, 0.2], { tilt: PI / 2 });
+        m.style(COL.brass, MAT.gold).rod([-2.9, 0, 0.25], [2.9, 0, 0.25], 0.14, 7).ball(-3, 0, 0.25, 0.26, 9).ball(3, 0, 0.25, 0.26, 9);
+        m.style(lin(color), MAT.cloth).box(-2.5, -7.6, 0, 2.5, 0, 0.16, 0.03); m.style(lin('#d6a92c'), MAT.cloth); [-2.15, 2.15].forEach(x => m.box(x - 0.1, -7.2, 0.12, x + 0.1, -0.5, 0.2)); [-7.2, -0.6].forEach(y => m.box(-2.25, y - 0.1, 0.12, 2.25, y + 0.1, 0.2));
+        for (let k = 0; k < 16; k++) m.rod([-2.4 + k * 0.32, -7.55, 0.08], [-2.4 + k * 0.32, -8.2, 0.08], 0.06, 4);
+        const green = lin('#5f9a3c');
+        if (fruit === 'grape') { [4, 3, 2, 1].forEach((n, r) => { for (let k = 0; k < n; k++) disc((k - (n - 1) / 2) * 0.76, -3 - r * 0.68, 0.42, lin(k % 2 ? '#a77bc4' : '#c49bdb')); }); disc(-0.6, -2.1, 0.55, green); disc(0.6, -2.1, 0.55, green); }
+        else { disc(0, -4.2, 1.4, lin('#e2553f')); [-0.4, 0, 0.4].forEach(x => disc(x, -2.75, 0.26, lin('#e6b32e'))); disc(-1.1, -2.6, 0.45, green); disc(1.1, -2.6, 0.45, green); }
+        return m;
+    }
+    // Le milieu du sol de la soucca est à l'origine, l'entrée vers +z. Un tapis, la table du repas de fête (les quatre espèces viennent au milieu, AFTER.Tishri), des tentures, des guirlandes et des fruits suspendus.
+    function insideSoucca(m) {
+        [['#7e1f1c', 9, 6.2, 0.1], ['#d2a63a', 8.3, 5.5, 0.13], ['#23456f', 7.9, 5.1, 0.16]].forEach(q => m.style(lin(q[0]), MAT.cloth).box(-q[1], 0, -q[2] - 0.6, q[1], q[3], q[2] - 0.6));
+        put(m, s => {
+            table(s, 10, 3.4, 2.4, COL.linen); const top = 2.47;
+            put(s, q => { q.style(COL.wood, MAT.wood).box(-1.3, 0, -0.9, 1.3, 0.12, 0.9, 0.05); [-0.42, 0.42].forEach(z => put(q, h => loaf(h, 2.2), [0, 0.1, z])); }, [-3.5, top, 0.2]);
+            goblet(s, -1.8, top, 1.1, 0.3); [2, 2.7].forEach(x => { s.style(COL.brass, MAT.gold).lathe(x, -1, [[0.32, top], [0.26, top + 0.1], [0.1, top + 0.22], [0.1, top + 0.7], [0.2, top + 0.8], [0, top + 0.8]], 12); candle(s, x, top + 0.78, -1, 0.2, true); });
+            put(s, q => basket(q, 'pomegranate', 0.95, 0.6), [3.8, top, 0.15]);
+        }, [0, 0, -2]);
+        m.style(COL.wood, MAT.wood).box(-4.2, 1.25, -6.2, 4.2, 1.55, -5, 0.06); [-3.7, 3.7].forEach(x => m.box(x - 0.2, 0, -6, x + 0.2, 1.3, -5.2)); m.style(lin('#8f1f1a'), MAT.cloth).box(-4, 1.52, -6.1, 4, 1.72, -5.1, 0.07);
+        // Au fond et sur les côtés.
+        put(m, s => plate(s, 'סוכות', 8), [0, 11.6, -9.6]); put(m, s => hanging(s, '#7e1f1c', 'grape'), [-8, 12.4, -9.95]); put(m, s => hanging(s, '#23456f', 'pomegranate'), [8, 12.4, -9.95]);
+        put(m, s => hanging(s, '#2f6a4a', 'pomegranate'), [-12.95, 12.4, 0], { yaw: -PI / 2 }); put(m, s => hanging(s, '#6a2f63', 'grape'), [12.95, 12.4, 0], { yaw: PI / 2 });
+        [-1, 1].forEach(c => { sheaf(m, c * 10.6, 0, -7.7, 0.85, c); }); put(m, s => basket(s, 'grape', 1.5, 1.2), [-7.4, 0, -8]); put(m, s => basket(s, 'fig', 1.5, 1.2), [7.4, 0, -8]);
+        soft(m, () => {
+            [[[-12.6, 15.4, -9.5], [0, 15.4, -9.5]], [[0, 15.4, -9.5], [12.6, 15.4, -9.5]], [[-12.5, 15.4, 9], [-12.5, 15.4, -9.4]], [[12.5, 15.4, 9], [12.5, 15.4, -9.4]], [[-12.4, 17.4, 9.6], [0, 17.4, 9.6]], [[0, 17.4, 9.6], [12.4, 17.4, 9.6]], [[-12.4, 17.2, -9], [12.4, 17.2, 9]], [[-12.4, 17.2, 9], [12.4, 17.2, -9]]].forEach((q, k) => chain(m, q[0], q[1], k < 6 ? 1.5 : 2.2));
+            // Les fruits de la terre d'Israël et des courges, au bout d'un fil.
+            [[-9.5, -4], [-5, -6.5], [-3.5, 5.5], [3.2, -6.5], [9.4, -4], [8.8, 5.2], [-9.4, 5.4], [2.6, 5.8], [-4.4, -1.5], [9.8, 0.8]].forEach((p, k) => {
+                const y = 13.6 + (k % 3) * 0.8; m.style(COL.linen, MAT.plain).rod([p[0], 18.2, p[1]], [p[0], y, p[1]], 0.05, 4);
+                if (k % 3 === 0) { FRUITS.grape(m, p[0], y, p[1], 1.9); m.style(lin('#5f9a3c'), MAT.leaf).ball(p[0], y + 0.1, p[1], 0.5, 8, 0.3); } else if (k % 3 === 1) FRUITS.pomegranate(m, p[0], y - 0.5, p[1], 1.9);
+                else m.style(lin('#d9822b'), MAT.fruit).lathe(p[0], p[1], [[0, y - 2.2], [0.6, y - 2], [0.75, y - 1.5], [0.4, y - 0.9], [0.3, y - 0.4], [0.1, y], [0, y]], 12);
+            });
+            // Deux lanternes.
+            [-6.4, 6.4].forEach(x => { m.style(COL.brass, MAT.gold).rod([x, 18.2, -1], [x, 13.4, -1], 0.06, 5).lathe(x, -1, [[0, 13.6], [0.95, 12.7], [0.95, 12.5], [0, 12.5]], 8).lathe(x, -1, [[0, 10.5], [0.8, 10.5], [0.8, 10.8], [0, 10.8]], 8); for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; m.rod([x + cos(a) * 0.76, 10.7, -1 + sin(a) * 0.76], [x + cos(a) * 0.76, 12.6, -1 + sin(a) * 0.76], 0.05, 4); } m.style([1.9, 1.15, 0.42], MAT.glow).lathe(x, -1, [[0, 10.8], [0.62, 10.9], [0.62, 12.4], [0, 12.5]], 12); });
+        });
+    }
 
     // --- Le banquet de Pourim ----------------------------------------------------------------------------------------------------------------------------------------------------
     const bottle = (m, color) => m.style(lin(color), MAT.gem).lathe(0, 0, [[0, 0], [0.3, 0], [0.3, 1.05], [0.11, 1.4], [0.11, 1.75], [0, 1.75]], 12).style(COL.linen, MAT.cloth).lathe(0, 0, [[0.305, 0.3], [0.305, 0.85]], 12);
@@ -302,7 +348,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             on(s => roundTree(s, 0, 0, 0, lin('#3f7a34'), 2, (x, y, z) => s.style(lin('#e6cf3a'), MAT.fruit).ball(x, y, z, 0.3, 9, 1.35), 20), 206, 40.5); on(s => { const p = S.palm(1)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 208, -42);
             on(s => { s.style(lin('#3c6b2f'), MAT.leaf); [0, 1, 2, 3, 4].forEach(k => A.blob(s, cos(k * 1.3) * 1.5, 1.4 + (k % 2) * 0.8, sin(k * 1.3) * 1.3, 1.5, k * 0.3)); }, 338, -9);
             on(s => { s.style(COLS.bark, MAT.wood); A.trunk(s, 0, 0, 0, 5.5, 0.5, 0.4, 2); soft(s, () => { s.style(lin('#7f9a55'), MAT.straw); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 1.2 + (k % 5) * 0.5; s.tube([[0.4, 5.6, 0], [cos(a) * r, 7.2, sin(a) * r], [cos(a) * r * 1.5, 5, sin(a) * r * 1.5], [cos(a) * r * 1.6, 1.6 + (k % 4) * 0.5, sin(a) * r * 1.6]], 0.13, 4); } }); }, 406, -80); on(s => s.style([0.06, 0.2, 0.24], MAT.gem).lathe(0, 0, [[0, 0.16], [6, 0.16]], 26, 1.4), 402, -86);
-            on(s => { table(s, 6, 3, 2.4, COL.linen); }, 374, 44); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5, 0.35, 0.05); put(s, q => plate(q, 'כיפור', 6), [0, 5.4, 0.4]); }, 360, -52);
+            on(insideSoucca, C.SOUCCA.u, C.SOUCCA.v); on(s => panel(s, C.SPECIES), C.SPECIES.u, C.SPECIES.v, C.SPECIES.yaw); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5, 0.35, 0.05); put(s, q => plate(q, 'כיפור', 6), [0, 5.4, 0.4]); }, 360, -52);
             on(s => { s.style(COL.wood, MAT.wood).lathe(0, 0, [[4.2, 0], [4, 0.8], [1.2, 1.4], [1, 3.4], [2.8, 4], [0, 4.1]], 18); put(s, q => scroll(q, 0.95), [0, 7.6, 0]); put(s, q => plate(q, 'שמחת תורה', 7), [0, 2.4, 4.1], { tilt: -0.25 }); }, 406, 0);
             wild(m, 6, 250, [lin('#8f9a45'), lin('#7d8a3a')], [lin('#e0b030'), lin('#c9702a')], (u, v) => hypot(u - 372, v - 44) > 17 && hypot(u - 236, v) > 14 && hypot(u - 406, v) > 10 && !C.DAYS.some(d => hypot(u - d.u, v - d.v) < 8));
             tenDays(m);

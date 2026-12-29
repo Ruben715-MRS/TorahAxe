@@ -258,13 +258,13 @@ const YearWheel = (function () {
         C.DAYS.forEach((d, k) => { const w = C.toWorld(TISHRI, d.u, d.v), on = lit[k + 1]; if (on) [-1, 1].forEach(c => { const p = C.toWorld(TISHRI, d.u - c * C.DAY.lamp * Math.sin(d.yaw), d.v + c * C.DAY.lamp * Math.cos(d.yaw)); out.candles.push([p[0], 2.4, p[1], 1.5 * smooth(0, 0.5, clock - on)]); }); else if (Math.hypot(w[0] - me.x, w[1] - me.z) < 30) out.marks.push([w[0], 0.9, w[1], 0.6]); });
     }
 
-    // Les airs des fêtes : Souccot dans la soucca, « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, l'Hatikva auprès du drapeau d'Israël, Sim'hat Torah auprès du Séfer.
+    // Les airs des fêtes : Souccot dans la soucca et tout autour (entre elle et les danseurs de Sim'hat Torah, le plus proche des deux airs), « Avinou Malkénou » sur les dix cases, 'Hanouka dans tout Kislev, Pessah dans tout Nissan, Lag BaOmer auprès du feu, l'Hatikva auprès du drapeau d'Israël, Sim'hat Torah auprès du Séfer.
     let dayStep = -9;
     function airs() {
         const on = mode === 'play' && !document.hidden && here !== 'adar2', hut = C.toLocal(TISHRI, me.x, me.z), blaze = C.toWorld(1, 240, 0), flag = C.toWorld(1, 326, 26), low = passing ? 0.3 : 1;
         if (on && me.y < 3 && C.dayAt(hut)) dayStep = clock;   // d'une case à l'autre, la musique ne se coupe pas
-        const inHut = on && me.y < 5 ? smooth(2.5, 0, Math.max(Math.abs(hut[0] - 372) - 10, Math.abs(hut[1] - 44) - 13)) : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
-        const all = { playSouccaBand: inHut, playSimhaBand: on && !inHut ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0 };
+        const aroundHut = on && me.y < 5 && here === TISHRI ? C.nearSoucca(hut) : 0, dancing = on ? smooth(34, 14, Math.hypot(hut[0] - 406, hut[1])) : 0, inHut = aroundHut >= dancing ? aroundHut : 0, blown = Object.keys(lit).length === 10 && clock - lit[lastLit] < 14 ? 0.25 : 1;
+        const all = { playSouccaBand: inHut, playSimhaBand: inHut ? 0 : dancing, playDaysBand: on && !inHut && clock - dayStep < 2 ? blown : 0, playKislevBand: on ? inside(rank('Kislev')) : 0, playNissanBand: on ? inside(0) : 0, playIyarBand: on ? smooth(46, 18, Math.hypot(me.x - blaze[0], me.z - blaze[1])) : 0, playHatikvaBand: on ? smooth(38, 16, Math.hypot(me.x - flag[0], me.z - flag[1])) : 0 };
         Object.keys(all).forEach(name => { if (frames % 6 === 0 || !all[name]) sound(name, all[name] * low); });
     }
 
@@ -480,13 +480,14 @@ const YearWheel = (function () {
         S.PAGE.draw(g, A.rows * A.h, sheet.width, A.page); S.PRAYER.draw(g, A.rows * A.h + A.page, sheet.width, A.prayer);
         return sheet;
     }
-    // La photo du Rabbi de Loubavitch et, dessous, sa légende, pour le panneau du 3 Tamouz. Si le fichier ne vient pas, la légende reste.
-    const portrait = () => new Promise(done => { const i = new Image(), end = ok => done(ok ? i : null); i.onload = () => end(true); i.onerror = () => end(false); setTimeout(end, 4000); i.src = 'assets/portraits/rabbi_loubavitch.jpg'; });
-    function photo(image) {
-        const sheet = document.createElement('canvas'), g = sheet.getContext('2d'), w = sheet.width = 512, h = sheet.height = 768, low = 633;
-        g.fillStyle = '#10182c'; g.fillRect(0, 0, w, h); if (image) g.drawImage(image, 0, 0, w, low);
-        g.fillStyle = '#e9c878'; g.fillRect(0, low, w, 4); g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
+    // Les photos des panneaux, chacune avec sa légende dessous, sur une seule image : à gauche le Rabbi de Loubavitch (le 3 Tamouz), à droite les quatre espèces (Tichri). Leurs places : `uv`, dans js/yearWheelCore.js. Si un fichier ne vient pas, la légende reste.
+    const picture = src => new Promise(done => { const i = new Image(), end = ok => done(ok ? i : null); i.onload = () => end(true); i.onerror = () => end(false); setTimeout(end, 4000); i.src = src; }), pictures = () => Promise.all(['assets/portraits/rabbi_loubavitch.jpg', 'assets/images/quatre_especes.jpg'].map(picture));
+    function photo(images) {
+        const sheet = document.createElement('canvas'), g = sheet.getContext('2d'), w = 512, h = sheet.height = 768, low = 633, x = w, wide = 768, foot = 511; sheet.width = w + wide;
+        g.fillStyle = '#10182c'; g.fillRect(0, 0, w + wide, h); if (images[0]) g.drawImage(images[0], 0, 0, w, low); if (images[1]) g.drawImage(images[1], x, 0, wide, foot);
+        g.fillStyle = '#e9c878'; g.fillRect(0, low, w, 4); g.fillRect(x, foot, wide, 5); g.textAlign = 'center'; g.textBaseline = 'middle'; g.direction = 'rtl';
         [['הרבי מליובאוויטש', 56, 46], ['ג׳ בתמוז', 46, 102]].forEach(q => { g.font = '700 ' + q[1] + 'px "Frank Ruhl Libre", serif'; g.fillText(q[0], w / 2, low + q[2]); });
+        g.font = '700 92px "Frank Ruhl Libre", serif'; g.fillText('ארבעת המינים', x + wide / 2, foot + 74);
         return sheet;
     }
     function build() {
@@ -515,7 +516,7 @@ const YearWheel = (function () {
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
         };
-        Promise.all([portrait(), fonts()]).then(got => { if (canvas !== mine) return; engine.texture(atlas()); engine.texture(photo(got[0]), true); next(); });
+        Promise.all([pictures(), fonts()]).then(got => { if (canvas !== mine) return; engine.texture(atlas()); engine.texture(photo(got[0]), true); next(); });
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller quelque part, regarder l'état.

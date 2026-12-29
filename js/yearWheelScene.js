@@ -98,8 +98,8 @@ ${W.glsl.top}void main(){
   // La mer de nuages, sous la roue.
   float t=uTime*.6;vec3 q=vec3(P.x*.0052+t*.004,0.,P.z*.0052);float n=fbm(q),n2=fbm(q*3.3+vec3(0.,t*.01,0.));float h=n+.32*n2,l=clamp((h-fbm(q+vec3(uSun.x,0.,uSun.z)*.12)-.32*n2)*3.2+.55,0.,1.);
   base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));o=vec4(mix(base,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.95,fogc),1.);return;}
- // La photo du 3 Tamouz (js/app/year-wheel.js) : ses couleurs, un peu éclairées même à l'ombre.
- else if(vMat==55){base=texture(uPhoto,vUv).rgb;rough=.9;extra=base*1.5;}
+ // La photo du 3 Tamouz (js/app/year-wheel.js) : ses couleurs, éclairées quand le soleil est derrière.
+ else if(vMat==55){base=texture(uPhoto,vUv).rgb;rough=.9;extra=base*mix(1.5,0.,smoothstep(0.,.35,dot(N,uSun)));}
  else if(vMat==46){float g=texture(uAtlas,vUv).r;base=mix(base*(.8+.3*noise(P*5.)),vec3(.86,.6,.25),g);metal=g*.8;rough=mix(.85,.4,g);N=bump(N,P,g*.05*near);}
  // Une page imprimée : le titre et les refrains à l'encre rouge (vUv.x y vaut 2 de plus), le reste et le cadre à l'encre noire. vUv.x < 0 : du papier sans texte.
  else if(vMat==52){float rub=step(1.5,vUv.x),tx=vUv.x-2.*rub,px=fract(tx*2.),t=texture(uAtlas,vec2(tx,vUv.y)).r,g=vUv.x<0.?0.:smoothstep(.12,.75,t);rub*=step(.075,px)*step(px,.925);base*=.9+.1*noise(P*2.3)+.05*noise(P*9.)*near;base=mix(base,mix(vec3(.022,.016,.012),vec3(.42,.022,.02),rub),g);rough=.92;}
