@@ -67,6 +67,8 @@
     // Du dehors vers le centre : la première rampe (r1 à r0), l'Omer ; la terrasse, à la hauteur `top` (r0 à r2) ; la deuxième rampe (r2 à mid), Tichri ; la haute terrasse, à la hauteur `high` (mid à r3) ; la troisième rampe (r3 à inner), 'Hanouka et Pourim ; puis le sommet, à la hauteur `peak`.
     // `scroll` : la hauteur du milieu du Séfer Torah, au-dessus de la table. `flat`, `flat2`, `flat3` : la fin plate de chaque rampe, par où l'on entre à l'étage.
     const GAP = 0.68, TOWER = { inner: 40, r3: 54, mid: 70, r2: 84, r0: 98, r1: 118, top: 62, high: 118, peak: 168, scroll: 203, flat: 0.16, flat2: 0.2, flat3: 0.32, gap: GAP, start: axisOf(0) + GAP / 2, span: TAU - GAP };
+    // Le rayon d'un pilier d'angle, aux deux bouts d'un garde-corps.
+    const CORNER = 1.35;
     const rampAngle = (x, z) => mod(angleAt(x, z) - TOWER.start, TAU);
     const rampY = a => TOWER.top * clamp(a / (TOWER.span - TOWER.flat), 0, 1), rampY2 = a => TOWER.top + (TOWER.high - TOWER.top) * clamp(a / (TOWER.span - TOWER.flat2), 0, 1), rampY3 = a => TOWER.high + (TOWER.peak - TOWER.high) * clamp(a / (TOWER.span - TOWER.flat3), 0, 1);
     function towerY(r, x, z) {
@@ -276,6 +278,7 @@
             const a = rampAngle(x, z);
             // `r0`, `r1` : le bord intérieur et le bord extérieur d'une rampe ; `high` : l'étage où elle mène ; `post` : ses deux bornes.
             const tier = (r0, r1, high, flat, post) => {
+                if (high < TOWER.peak && y > high - 1.2 && [TOWER.span, TOWER.span - flat].some(q => { const g = q + TOWER.start; return Math.hypot(x - Math.sin(g) * (r0 - 0.4), z + Math.cos(g) * (r0 - 0.4)) < CORNER + 0.6; })) return true;
                 if (r > r0 - 1.6 && r < r0 + 1) return y < high - 1.2 || !(a > TOWER.span - flat + 0.02 && a < TOWER.span - 0.03);
                 if (a < TOWER.span && r > r1 - 1.7 && r < r1 + 1.5) return true;
                 if (r > r0 && r < r1 && Math.abs(a - TOWER.span) * r < 1.4) return true;
@@ -419,5 +422,5 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

@@ -28,8 +28,15 @@
         // `row` : la hauteur d'un rang de pierres ; sans elle, un seul rang de longues pierres qui suit la pente (les garde-corps). Un nombre entier de blocs par tour : ceux des rampes tombent en face.
         const wall = (r, a0, a1, low, high, n, row) => { const all = Math.round(TAU * r / (row ? 2 * row : 5)); m.style(COL.stone, MAT.ashlar); around(m, a0, a1, (a, t) => [r, mix(low(a), high(a), t)], n, row ? 6 : 1, (q, t) => { const a = mix(a0, a1, q); return [(a - end) / TAU * all, row ? mix(low(a), high(a), t) / row : t * 0.998 + 0.001]; }); };
         const ring = (r, y, thick, n) => { const p = []; for (let k = 0; k <= n; k++) p.push(at(k / n * TAU, r, y)); m.style(COL.brass, MAT.gold).tube(p, thick, 8); };
-        // Un garde-corps ouvert là où la rampe arrive.
-        const guard = (r, y, flat) => { const a0 = end + 0.02, a1 = end + TAU - flat - 0.02, p = []; wall(r - 0.5, a0, a1, () => y, () => y + 2.2, 110); for (let k = 0; k <= 120; k++) p.push(at(mix(a0, a1, k / 120), r - 0.4, y + 2.4)); m.style(COL.brass, MAT.gold).tube(p, 0.7, 8); };
+        // Un garde-corps ouvert là où la rampe arrive : un muret épais, fermé aux deux bouts. Un pilier d'angle, à chaque bout, le relie au muret qui ferme la rampe ; au sommet, ce sont les piliers de la porte de Chabbat.
+        const guard = (r, y, flat, posts) => {
+            const a0 = end, a1 = end + TAU - flat, p = []; wall(r, a0, a1, () => y - 0.05, () => y + 2.2, 110); wall(r - 0.8, a0, a1, () => y, () => y + 2.2, 110);
+            for (let k = 0; k <= 120; k++) p.push(at(mix(a0, a1, k / 120), r - 0.4, y + 2.4)); m.style(COL.brass, MAT.gold).tube(p, 0.7, 8);
+            [a0, a1].forEach(a => {
+                const q = at(a, r - 0.4, 0), g = posts; m.style(COL.stone, MAT.ashlar).sheet((u, v) => at(a, r - 0.8 * u, y + 2.2 * v), 1, 1, (u, v) => [0.2 + 0.1 * u, 0.1 + 0.8 * v]); m.style(COL.brass, MAT.gold).ball(q[0], y + 2.4, q[2], 0.7, 8);
+                if (g) m.style(COL.pale, MAT.stone).lathe(q[0], q[2], [[0, y - 2.6], [C.CORNER * g, y - 1.4], [C.CORNER * g, y + 3.4], [C.CORNER * g + 0.35, y + 3.7], [C.CORNER * g + 0.35, y + 4.2], [0, y + 4.3]], 14).style(COL.gem, MAT.gem).ball(q[0], y + 5.1, q[2], 0.95 * g, 12);
+            });
+        };
         // Une rampe, son parement, ses garde-corps et ses bornes. `low` : le sol d'où elle part.
         const slope = (r0, r1, y, low, post, row) => {
             m.style(COL.pale, MAT.paving); around(m, T.start, end, (a, t) => [mix(r0, r1, t), y(a)], 150, 3, (q, t) => [q * T.span * (r0 + r1) / 2, mix(r0, r1, t)]);
@@ -39,8 +46,9 @@
             [T.start, end].forEach((a, k) => {
                 const s = sin(a), c = -cos(a), h = y(a), g = post;
                 m.style(COL.stone, MAT.ashlar).sheet((u, v) => { const r = mix(r0, r1, u); return [s * r, mix(low - 1, h, v), c * r]; }, 2, 2, (u, v) => [mix(0, r1 - r0, u) / row / 2, mix(low - 1, h, v) / row]);
-                m.style(COL.pale, MAT.stone).lathe(s * r1, c * r1, [[2.2 * g, h - 1.5], [2.2 * g, h + 3.6 * g], [2.7 * g, h + 4 * g], [2.7 * g, h + 4.6 * g], [0, h + 4.7 * g]], 14).style(COL.gem, MAT.gem).ball(s * r1, h + 6 * g, c * r1, 1.6 * g, 12);
-                if (k) m.style(COL.brass, MAT.gold).tube([at(a, r0, h + 2.2), at(a, r1, h + 2.2)], 0.7, 8).style(COL.wood, MAT.wood).tube([at(a, r0, h + 0.9), at(a, r1, h + 0.9)], 0.9, 6);
+                m.style(COL.pale, MAT.stone).lathe(s * r1, c * r1, [[0, h - 1.5 - 1.6 * g], [2.2 * g, h - 1.5], [2.2 * g, h + 3.6 * g], [2.7 * g, h + 4 * g], [2.7 * g, h + 4.6 * g], [0, h + 4.7 * g]], 14).style(COL.gem, MAT.gem).ball(s * r1, h + 6 * g, c * r1, 1.6 * g, 12);
+                // Le bout de la rampe : le même muret, à la même hauteur que le garde-corps de l'étage, et son laiton.
+                if (k) { const off = d => (u, v) => { const q = mix(r0 - 0.4, r1, u); return [s * q - cos(a) * d, h - 0.05 + 2.25 * v, c * q - sin(a) * d]; }, stones = (u, v) => [mix(r0, r1, u) / 5, v * 0.998 + 0.001]; [0, 0.8].forEach(d => m.style(COL.stone, MAT.ashlar).sheet(off(d), 4, 1, stones)); m.style(COL.brass, MAT.gold).tube([off(0.4)(0, 1.09), off(0.4)(1, 1.09)], 0.7, 8); }
             });
         };
         slope(T.r0, T.r1, ramp, 0, 1, ROWS[0]); slope(T.mid, T.r2, ramp2, T.top, 0.8, ROWS[1]); slope(T.inner, T.r3, ramp3, T.high, 0.76, ROWS[2]);
@@ -53,7 +61,7 @@
         const disc = (r0, r1, y, mat, color) => { m.style(color, mat); around(m, 0, TAU, (a, t) => [mix(r0, r1, t), T.peak + y], 72, 3, (q, t) => [q * 200, mix(r0, r1, t)]); };
         disc(0.01, T.inner, 0, MAT.paving, COL.pale); disc(33.6, 34.4, 0.05, MAT.gold, COL.brass); disc(0.01, 31, 0.05, MAT.cloth, NIGHT); disc(30, 31, 0.09, MAT.gold, COL.brass);
         m.style(COL.brass, MAT.gold); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 30 * Math.sqrt((k + 0.5) / 46) * 0.95, q = 0.4 + 0.35 * noise(k, 3); m.sheet((u, v) => { const b = u * TAU, d = v * q * (1 + 0.55 * cos(b * 6)); return [sin(a) * r + sin(b) * d, T.peak + 0.1, -cos(a) * r + cos(b) * d]; }, 36, 1); }
-        guard(T.r0, T.top, T.flat); guard(T.mid, T.high, T.flat2); guard(T.inner, T.peak, T.flat3);
+        guard(T.r0, T.top, T.flat, 1); guard(T.mid, T.high, T.flat2, 0.85); guard(T.inner, T.peak, T.flat3, 0);
         return m;
     }
     function signs() {
