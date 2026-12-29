@@ -636,6 +636,15 @@ function talmudSegment(raw) {
     return p;
 }
 
+// « Marquer comme lu » au bas du dernier amoud du Daf Yomi d'aujourd'hui.
+function talmudDafYomiButton(box, tr, page) {
+    if (typeof studyReadButton !== 'function') return;
+    const fixed = homeDay().fixed;
+    if (TalmudCore.dafYomiEnd(tr, ZmanimCore.dafYomi(fixed)) !== page) return;
+    const read = studyReadButton('daf', fixed);
+    if (read) box.appendChild(read);
+}
+
 function talmudRenderText(tr) {
     const box = toolEl('tool-talmud-text');
     const msg = toolEl('tool-talmud-msg');
@@ -655,6 +664,7 @@ function talmudRenderText(tr) {
         box.classList.toggle('talmud-daf-mode', talmudState.view === 'daf');
         if (talmudState.view === 'daf') {
             box.appendChild(talmudDafNode(tr, book, wanted.page));
+            talmudDafYomiButton(box, tr, wanted.page);
             if (typeof savedTextsDecorate === 'function') savedTextsDecorate('talmud');
             return;
         }
@@ -698,6 +708,7 @@ function talmudRenderText(tr) {
             talmudCommParagraphs(wanted.page, i).forEach(x => block.appendChild(x));
             box.appendChild(block);
         });
+        talmudDafYomiButton(box, tr, wanted.page);
         if (focused) {
             const again = box.querySelector('[data-badge="' + focused + '"]');
             if (again) again.focus();

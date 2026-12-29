@@ -48,6 +48,40 @@ function studyCheck(kind, fixed) {
     return b;
 }
 
+// « Marquer comme lu », à la fin de la lecture du jour ('Hafets 'Haïm, Michna Yomit, Daf Yomi, mitsva du jour) : la même coche que sur la carte d'« Aujourd'hui ».
+// Null si le suivi est désactivé ou si la carte de cette étude est masquée.
+function studyReadButton(kind, fixed) {
+    if (!studyOn() || !studyCardOn(kind)) return null;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'settings-link-btn chem-read';
+    b.lang = UI_LANG;
+    b.dir = 'auto';
+    b.dataset.studyRead = kind;
+    b.studyRender = () => {
+        const done = StudyCore.isDone(studyStore(), kind, fixed);
+        b.classList.toggle('is-done', done);
+        b.setAttribute('aria-pressed', done ? 'true' : 'false');
+        b.textContent = done ? t('chemirat.read_done') : t('chemirat.read_todo');
+        if (!done) return;
+        const check = document.createElement('span');
+        check.className = 'chem-check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+        b.prepend(check);
+    };
+    b.onclick = () => {
+        studyToggle(kind, fixed);
+        // Une même étude peut avoir plusieurs boutons à l'écran (plusieurs mitsvot le même jour) : tous suivent.
+        document.querySelectorAll('[data-study-read="' + kind + '"]').forEach(x => x.studyRender());
+        // La coche apparaît d'un petit bond, au toucher seulement (pas à chaque réouverture de l'écran).
+        const tick = b.querySelector('.chem-check');
+        if (tick) tick.classList.add('is-new');
+    };
+    b.studyRender();
+    return b;
+}
+
 // Le réglage (Réglages) : une case à cocher, avec une phrase d'explication.
 function stRender(body) {
     const group = document.createElement('div');

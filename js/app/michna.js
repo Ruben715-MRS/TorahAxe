@@ -481,6 +481,15 @@ function michnaVow(text) {
     return michnaState.vowels === 'full' ? text : MichnaCore.stripMarks(text);
 }
 
+// « Marquer comme lu » sous la seconde michna de la Michna Yomit d'aujourd'hui, ou null.
+function michnaYomiButton(id, chapter, mishna) {
+    if (typeof studyReadButton !== 'function' || typeof MishnaYomiCore === 'undefined') return null;
+    const fixed = homeDay().fixed;
+    const today = MishnaYomiCore.forFixed(fixed);
+    const last = today && today.second;
+    return last && last.id === id && last.chapter === chapter && last.mishna === mishna ? studyReadButton('mishna', fixed) : null;
+}
+
 function michnaRenderText(tr) {
     const box = toolEl('tool-michna-text');
     const msg = toolEl('tool-michna-msg');
@@ -501,7 +510,6 @@ function michnaRenderText(tr) {
         const fr = michnaState.fr ? michnaFr[tr.id] : null;
         if (fr === false) box.appendChild(michnaFrNote('tools.michna_fr_none'));
         else if (fr && !MichnaCore.hasFrench(fr, c)) box.appendChild(michnaFrNote('tools.michna_fr_none_chapter'));
-        const firstBlock = box.children.length;   // le titre, et la ligne « pas de traduction » s'il y en a une, précèdent les michnayot
         (book.chapters[c] || []).forEach((text, i) => {
             const block = michnaNode('div', 'tanakh-block michna-block');
             block.dataset.mishna = c + ':' + i;
@@ -538,6 +546,8 @@ function michnaRenderText(tr) {
             }
             michnaCommParagraphs(c, i).forEach(x => block.appendChild(x));
             box.appendChild(block);
+            const read = michnaYomiButton(tr.id, c + 1, i + 1);
+            if (read) box.appendChild(read);
         });
         if (focused) {
             const again = box.querySelector('[data-badge="' + focused + '"]');
@@ -546,7 +556,7 @@ function michnaRenderText(tr) {
         if (typeof savedTextsDecorate === 'function') savedTextsDecorate('michna');   // marque-page doré, étoiles (js/app/saved-texts.js)
         // Venu d'un repère du Talmud : la michna citée défile à l'écran et clignote un instant.
         if (michnaScrollTarget) {
-            const target = box.children[firstBlock + michnaScrollTarget - 1];   // le titre (et la ligne « pas de traduction ») d'abord, puis une michna par bloc
+            const target = box.querySelectorAll('.michna-block')[michnaScrollTarget - 1];
             michnaScrollTarget = 0;
             if (target) {
                 target.classList.add('is-flash');

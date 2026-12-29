@@ -574,3 +574,13 @@ test('sugyotAll : tous les titres livrés mènent à un amoud et à un segment q
         for (let d = first; d <= last; d++) assert.ok(C.dafSugyot(data, tr.id, d).length, tr.id + ' ' + d);
     });
 });
+
+test('Daf Yomi : le bouton « Marquer comme lu » va au bas du b, ou du a quand le traité s’arrête là', () => {
+    const tr = { id: 'berakhot', start: '2a', amudim: 4 };   // 2a, 2b, 3a, 3b
+    const key = 0;   // berakhot
+    assert.strictEqual(T.dafYomiEnd(tr, { id: key, daf: 3 }), 3);
+    assert.strictEqual(T.dafYomiEnd({ id: 'berakhot', start: '2a', amudim: 3 }, { id: key, daf: 3 }), 2);
+    assert.strictEqual(T.dafYomiEnd(tr, { id: key, daf: 4 }), -1);
+    assert.strictEqual(T.dafYomiEnd({ id: 'autre', start: '2a', amudim: 4 }, { id: key, daf: 3 }), -1);
+    assert.strictEqual(T.dafYomiEnd(tr, null), -1);
+});

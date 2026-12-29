@@ -311,6 +311,11 @@ function update613() {
     placeholder.textContent = cmdText('cmd_mitzvot_theme_placeholder');
     theme.appendChild(placeholder);
 
+    // La mitsva du jour porte « Marquer comme lu » au bas de son détail.
+    const fixed = homeDay().fixed;
+    const mitsvaToday = homeMitsvaOfDay(fixed);
+    const todayItems = mitsvaToday ? mitsvaToday.items : [];
+
     kinds.forEach(k => {
         const outer = kinds.length > 1 ? document.createElement('optgroup') : theme;
         if (kinds.length > 1) outer.label = cmdText('cmd_mitzvot_kind_title_' + k);
@@ -362,6 +367,8 @@ function update613() {
                     li.appendChild(name);
                     makeExpandable(li, name, detail);
                 } else li.append(name, r, sanctionLine(c.sanction));
+                const read = todayItems.some(x => x.kind === c.kind && x.n === c.n) ? studyReadButton('mitsva', fixed) : null;
+                if (read) (li.querySelector('.cmd-detail') || li).appendChild(read);
                 list.appendChild(li);
             });
             section.appendChild(list);

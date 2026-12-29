@@ -115,6 +115,13 @@
         return page < 0 ? null : { id: id, label: label, page: page };
     }
 
+    // L'amoud (indice depuis 0) où se termine le Daf Yomi `daf` dans le traité `tr` : le b, ou le a quand le traité s'arrête là ; -1 pour un autre traité.
+    function dafYomiEnd(tr, daf) {
+        if (!tr || !daf || DAF_YOMI[daf.id] !== tr.id) return -1;
+        var b = pageOf(tr, daf.daf + 'b');
+        return b >= 0 ? b : pageOf(tr, daf.daf + 'a');
+    }
+
     // Les résumés de data/talmud/resume.json : { sedarim: { <ordre>: phrase }, tractates: { <traité>: { book: phrase, chapters: [phrase par chapitre] } } }.
     // Les trois phrases d'un amoud : celle de l'ordre, celle du traité et celle du chapitre où l'amoud commence ('' si le fichier ne la donne pas).
     // `chapter` (depuis 1) : un chapitre précis ; sinon, celui du segment 0 de l'amoud `page`.
@@ -563,7 +570,7 @@
         vocalWord: vocalWord, countWords: countWords,
         dafTokens: dafTokens, dafLines: dafLines, dafHeight: dafHeight, dafShown: dafShown, dafFallback: dafFallback, dafSlice: dafSlice,
         tractates: tractates, find: find, rank: rank, amoudLabel: amoudLabel, pageOf: pageOf, hebrewAmoud: hebrewAmoud, dafOf: dafOf,
-        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, dafSugyot: dafSugyot, sugyotAll: sugyotAll, DAF_YOMI: DAF_YOMI, wordAt: wordAt, readingsOf: readingsOf, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
+        chapterAt: chapterAt, chaptersStartingIn: chaptersStartingIn, step: step, isHadran: isHadran, dafYomiTarget: dafYomiTarget, dafYomiEnd: dafYomiEnd, dafSugyot: dafSugyot, sugyotAll: sugyotAll, DAF_YOMI: DAF_YOMI, wordAt: wordAt, readingsOf: readingsOf, lookup: lookup, plainLookup: plainLookup, summaryOf: summaryOf, refOf: refOf, sugyotIn: sugyotIn, michnaRefIn: michnaRefIn, talmudOfMishna: talmudOfMishna,
         hebrewNumber: M.hebrewNumber, maskIds: M.maskIds, parseComment: M.parseComment, stripMarks: M.stripMarks, splitLineParts: M.splitLineParts
     };
 }));

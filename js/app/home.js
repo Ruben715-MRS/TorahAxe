@@ -1637,6 +1637,13 @@ function homeOpenWomen() {
     if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('femmes');
 }
 
+// Les commandements du jour `fixed` ({ items }), ou null hors du cycle.
+function homeMitsvaOfDay(fixed) {
+    if (typeof MitsvaOfDayCore === 'undefined' || typeof CommandmentsCore === 'undefined') return null;
+    return MitsvaOfDayCore.of(fixed, { yearOf: f => HebrewCalendarCore.hebrewFromFixed(f).year, shevat16: y => HebrewCalendarCore.hebrewToGregorian(y, 'Shevat', 16).fixed },
+        CommandmentsCore.list613('pos'), CommandmentsCore.list613('neg'));
+}
+
 function homeOpenMitsva(c) {
     openTool('commandments', 'screen-main');
     if (typeof toolCommandmentsPick === 'function') toolCommandmentsPick('mitzvot');
@@ -2117,10 +2124,7 @@ function homeRenderToday(content) {
         secondRow.push(card);
     }
     // La mitsva du jour : le cycle annuel du Séfer ha-Mitsvot (Chabad.org), leçon 1 le 16 Chevat (voir js/mitsvaOfDayCore.js). Pas de carte hors du cycle ou sans commandement.
-    const mitsva = cardOn('mitsva') && typeof MitsvaOfDayCore !== 'undefined' && typeof CommandmentsCore !== 'undefined'
-        ? MitsvaOfDayCore.of(day.fixed, { yearOf: f => HebrewCalendarCore.hebrewFromFixed(f).year, shevat16: y => HebrewCalendarCore.hebrewToGregorian(y, 'Shevat', 16).fixed },
-            CommandmentsCore.list613('pos'), CommandmentsCore.list613('neg'))
-        : null;
+    const mitsva = cardOn('mitsva') ? homeMitsvaOfDay(day.fixed) : null;
     let mitsvaCard = null;
     if (mitsva) {
         const c = mitsva.items[0];
