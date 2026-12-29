@@ -74,6 +74,20 @@
         [0.12, 0.2, 0.42, 0.6, 0.79].forEach((k, n) => { const a = T.start + T.span * k; [-1, 1].forEach(s => sheaf(m, ...[at(a + s * 0.03, T.r2 + 3.4, 0)].flatMap(p => [p[0], T.top, p[2]]), 1, n * 2 + s)); });
         return m;
     }
+    // Au départ de chaque rampe, un portique où sont gravés les mois qu'elle couvre, dans l'ordre de l'année : le premier à droite, une flèche, le dernier à gauche. [bord intérieur, bord extérieur, hauteur, premier mois, dernier mois]
+    const MONTHS_AT = [[T.r0, T.r1, ramp, 0, 2], [T.mid, T.r2, ramp2, 6, 6], [T.inner, T.r3, ramp3, 8, 11]];
+    function months() {
+        const m = new M(); MONTHS_AT.forEach(q => {
+            const r = (q[0] + q[1]) / 2, a = T.start + 4.5 / r, half = (q[1] - q[0]) / 2, x = half - 1, two = q[3] !== q[4], w = two ? half * 0.8 : 9, high = 11.5, tall = w * 0.3125 + 1.6;
+            put(m, s => {
+                [-x, x].forEach(c => s.style(COL.pale, MAT.stone).box(c - 0.8, -2, -0.8, c + 0.8, high, 0.8, 0.15).style(COL.brass, MAT.gold).box(c - 1, high - 0.7, -1, c + 1, high, 1, 0.1));
+                s.style(COL.pale, MAT.stone).box(-half, high, -1.1, half, high + tall, 1.1, 0.2); const y = high + tall / 2, sign = (i, c) => put(s, p => plate(p, C.MONTHS[i].he, w), [c, y, 1.25]);
+                if (!two) return sign(q[3], 0);
+                sign(q[3], half - 0.3 - w / 2); sign(q[4], 0.3 + w / 2 - half); const g = half - 0.6 - w; s.style(COL.brass, MAT.gold).rod([g, y, 1.4], [-g * 0.4, y, 1.4], 0.16, 8); [-1, 1].forEach(c => s.rod([-g, y, 1.4], [-g * 0.1, y + c * g * 0.75, 1.4], 0.16, 8)); s.rod([-g * 0.4, y, 1.4], [-g, y, 1.4], 0.16, 8);
+            }, at(a, r, q[2](a)), { yaw: a + PI / 2 });
+        });
+        return m;
+    }
     // Un battant, son gond en x = 0 ; `c` : -1, celui de gauche ; 1, celui de droite.
     function leaf(c) {
         const s = new M(), x = (a, b) => [min(-c * a, -c * b), max(-c * a, -c * b)], q = x(0, 6.95); s.style(COL.dark, MAT.wood).box(q[0], 0.1, -0.3, q[1], 16.9, 0.3, 0.1); s.style(COL.brass, MAT.gold);
@@ -88,7 +102,7 @@
     function tishri() {
         const m = new M(), posts = (s, h, w, mat, color) => [-6, 6].forEach(x => s.style(color, mat).box(x - w, -2, -w, x + w, h, w, 0.15).style(COL.brass, MAT.gold).box(x - w - 0.2, h - 0.7, -w - 0.2, x + w + 0.2, h, w + 0.2, 0.1));
         // Roch Hachana : on passe sous le chofar.
-        over(m, 0.7, s => { posts(s, 10.4, 0.75, MAT.stone, COL.pale); s.style(COL.wood, MAT.wood).box(-7, 10.4, -1.1, 7, 13.6, 1.1, 0.2); put(s, q => plate(q, 'ראש השנה', 9.4), [0, 12, 1.25]); W.cradle(s, 0.6, 15.2, 13.6); put(s, q => shofar(q, 0.6), [0, 15.2, 0]); });
+        over(m, 1.5, s => { posts(s, 10.4, 0.75, MAT.stone, COL.pale); s.style(COL.wood, MAT.wood).box(-7, 10.4, -1.1, 7, 13.6, 1.1, 0.2); put(s, q => plate(q, 'ראש השנה', 9.4), [0, 12, 1.25]); W.cradle(s, 0.6, 15.2, 13.6); put(s, q => shofar(q, 0.6), [0, 15.2, 0]); });
         // Kippour : tout est blanc, et la porte est encore ouverte.
         over(m, 9.5, s => {
             posts(s, 11, 0.7, MAT.stone, [0.93, 0.92, 0.88]); s.style([0.93, 0.92, 0.88], MAT.stone).box(-7, 11, -1, 7, 14, 1, 0.2); put(s, q => plate(q, 'כיפור', 9), [0, 12.5, 1.15]);
@@ -283,6 +297,6 @@
         return m;
     }
 
-    S.TOWER = { base, signs, omer, tishri, feast };
+    S.TOWER = { base, signs, months, omer, tishri, feast };
     S.leaf = leaf; S.sefer = sefer; S.PAGE = { lines: PAGE, column: COLUMN, font: FONT, draw: drawPage };
 }(self));

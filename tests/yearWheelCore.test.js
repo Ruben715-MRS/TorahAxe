@@ -70,6 +70,11 @@ test('du pied de la tour jusque sur la table de Chabbat, en marchant, sans un sa
     // On va d'un bout à l'autre de la table, devant les assiettes et les 'hallot (derrière, le linge descend jusqu'au bord).
     [[12, 6], [19, 2], [19, -8], [19, 2], [12, 6], [-12, 6], [-19, 2], [-19, -8], [-19, 2], [-12, 6]].forEach(p => go(onPeak(...p))); assert.strictEqual(C.summitAt(w), 'table');
 });
+test('au départ de chaque rampe : les mois qu’elle couvre, dans l’ordre de l’année, et l’on passe dessous', () => {
+    const T = C.TOWER, m = S.TOWER.months(), seen = {}; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.sign) { const r = Math.hypot(m.v[k], m.v[k + 2]), n = r > T.r0 - 1 ? 0 : r > T.mid - 1 ? 1 : 2; (seen[n] = seen[n] || []).push([r, m.v[k + 1]]); }
+    assert.deepStrictEqual(Object.keys(seen), ['0', '1', '2']); [0, T.top, T.high].forEach((y, n) => seen[n].forEach(p => assert.ok(p[1] > y + 11 && p[1] < y + 17, n + ' : ' + p)));
+    [[T.r0, T.r1, 0], [T.mid, T.r2, T.top], [T.inner, T.r3, T.high]].forEach(q => { const r = (q[0] + q[1]) / 2, p = onTower(-0.1, r), w = C.walker(p[0], p[1], 0, q[2]); assert.ok(walk(solid, w, [onTower(0.05, r), onTower(0.15, r)]), 'sous le portique'); });
+});
 test('au sommet : on peut sauter de la table, mais pas tomber de la tour', () => {
     const T = C.TOWER, top = C.entry('peak'); assert.strictEqual(C.summitAt(top), 'peak'); assert.strictEqual(solid.touching(top.x, top.z, T.peak), 0);
     let down = 0; for (let k = 0; k < 48; k++) {
