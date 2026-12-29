@@ -150,6 +150,8 @@
     // Le chemin du cohen gadol, le jour de Kippour : par le sud, entre les parokhot, jusqu'au nord, puis le long du rideau jusqu'au milieu, face à la pierre (Yoma 5:1, Bartenoura).
     var KIPPUR = [[-154.2, AXIS + 9], [-156.5, AXIS + 9], [-156.5, AXIS - 9], [-159, AXIS - 9], [-159, AXIS], [-163.5, AXIS]];
     var OUT = [-150.5, AXIS + 2.8];
+    // « Au Temple » : en haut des quinze marches, devant la porte de Nicanor, l'entrée de la cour. De là, on va où l'on veut.
+    var ENTRY = [-13, AXIS];
     function stairs(d, count) { return Math.max(0, Math.min(count, Math.ceil(d / 0.5))) * 0.5; }
     // L'autel, où l'on monte par la rampe : une pente sans marches, puis le chemin des cohanim autour du feu (Middot 3:1 et 3:3).
     // `mid` : le milieu ; `top` : la demi-largeur du haut ; `high` : sa hauteur ; `walk` et `fire` : on marche entre les deux.
@@ -209,7 +211,11 @@
     }
     // La caméra qui suit le personnage peut-elle se placer en (x, z) quand il est en `p` ? Ni dans un mur, ni dans une maison de la rue, ni dans une plante.
     function clear(p, x, z) {
-        if (p.up) return !(x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) && !WALLS.some(function (w) { return x > w[0] - 0.5 && x < w[2] + 0.5 && z > w[1] - 0.5 && z < w[3] + 0.5; });
+        // Chez les cohanim aussi : ni dans l'autel (sauf quand on est dessus), ni dans les murs et les objets du Sanctuaire.
+        if (p.up) {
+            var hits = function (w) { return x > w[0] - 0.5 && x < w[2] + 0.5 && z > w[1] - 0.5 && z < w[3] + 0.5; };
+            return !(x < LIMIT.x0 || x > LIMIT.x1 || z < LIMIT.z0 || z > LIMIT.z1) && !WALLS.some(hits) && !(altarY(p.x, p.z) > 0 ? INSIDE.slice(2) : INSIDE).some(hits);
+        }
         if (p.z < 275 && z > 28 && Math.abs(x - roadAt(z).x) > 7.5) return false;
         return !PLANTS.some(function (t) { return (x - t.x) * (x - t.x) + (z - t.z) * (z - t.z) < 6; });
     }
@@ -314,7 +320,7 @@
         return p.up ? null : best;
     }
 
-    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, RISE: RISE, altarY: altarY, onAltar: onAltar, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
+    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, RISE: RISE, altarY: altarY, onAltar: onAltar, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, ENTRY: ENTRY, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
         roadAt: roadAt, heading: heading, halfWidth: halfWidth, mountY: mountY, blocked: blocked, clear: clear, walk: walk, guide: guide, createGame: createGame, plant: plant, tie: tie, put: put, halt: halt, arrive: arrive, reached: reached,
         answer: answer, next: next, found: found, near: near, nearPlant: nearPlant };
 }));

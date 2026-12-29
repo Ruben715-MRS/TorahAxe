@@ -119,7 +119,7 @@ const AliyaGame = (function () {
         pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); move(e); });
         pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) move(e); });
         ['pointerup', 'pointercancel'].forEach(n => pad.addEventListener(n, () => { stick = [0, 0]; knob.style.transform = ''; }));
-        const go = guided ? [button('mg-icon', T('guide'), () => { pilot = guided; })] : [];
+        const go = guided ? [button('mg-icon', T('guide'), () => { pilot = mode === 'visit' && walker.kohen ? C.OUT : guided; })] : [];
         const box = el('div', 'mg-visit-note');
         box.setAttribute('role', 'status');
         layer(topBar(go.concat(right || [])), bottomOf(box));
@@ -139,8 +139,9 @@ const AliyaGame = (function () {
     function stand(x, z, yaw, up) { walker = { x, z, yaw, pitch: 0, up: !!up, step: 0, y: 0 }; walker.y = groundAt(walker); pilot = look = spot = null; body = GameHeroCore.body(yaw); cam.eye = [x, walker.y + EYE, z]; cam.target = ahead(cam.eye, yaw, 0); }
     const ahead = (e, yaw, pitch) => [e[0] + Math.sin(yaw) * Math.cos(pitch) * 10, e[1] + Math.sin(pitch) * 10, e[2] - Math.cos(yaw) * Math.cos(pitch) * 10];
     const walking = () => !goal && !passing && !kippur.path && !kippur.at && (mode === 'visit' || mode === 'play' && (game.phase === 'field' || game.phase === 'walk'));
-    // Au-delà de la limite des cohanim, on ne voit pas d'enfant : la promenade y continue par les yeux. (Choix de mise en scène, à relire par un rav.)
-    const within = () => !!kippur.path || kippur.at || walker.up && (walker.x < C.LINE || C.inHoly(walker));
+    // La vue choisie est gardée partout, chez les cohanim aussi (demande de Ruben). Entre les parokhot seulement, on voit par les yeux du cohen gadol.
+    // Un enfant se voit donc au-delà de la limite des cohanim et dans le Saint : À RELIRE PAR UN RAV.
+    const within = () => !!kippur.path || kippur.at;
     const playsHero = () => !GameHero.eyes() && (mode === 'play' || mode === 'visit') && !within();
     // Un court moment de noir : la nuit sur la place, le passage sous les portes de 'Houlda.
     function through(fn) { if (passing) return; pilot = null; stick = [0, 0]; passing = fn; }
@@ -323,8 +324,8 @@ const AliyaGame = (function () {
         mode = 'visit'; kippur = calm(); game = null; goal = null; carry = 'none'; convoy = []; placed = false; hour = hourGoal = 3; dark = 1; turn = [0, 0]; tune = 0;
         stand(16, 424, -0.1);
         const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-        // Sans refaire tout le chemin : droit au pied du Sanctuaire.
-        const temple = button('mg-icon', T('temple'), () => { if (passing || kippur.path || kippur.at) return; sound('playCardSlideSound'); through(() => { kippur = calm(); toHouse(-76, AX); walker.pitch = 0.3; }); });
+        // Sans refaire tout le chemin : à l'entrée de la cour, libre d'aller partout (`kohen` : la limite des cohanim n'arrête pas).
+        const temple = button('mg-icon', T('temple'), () => { if (passing || kippur.path || kippur.at) return; sound('playCardSlideSound'); through(() => { kippur = calm(); toHouse(C.ENTRY[0], C.ENTRY[1]); say('', null); }); });
         controls([-26.5, AX], [temple]);
         say('hint', box => { plain(coarse ? T('hint_touch') : T('hint_keys'))(box); box.append(service()); });
     }
@@ -401,7 +402,7 @@ const AliyaGame = (function () {
         if (ui.eye) { const no = within() || !!goal; if (ui.eye.hidden !== no) ui.eye.hidden = no; }
         if (walker.up && walker.x < 0 && mode !== 'title') S.VESSELS.forEach(v => parts.push({ mesh: forms[v.id], t: 9, place: v.place, noShadow: true }));
         // Un cohen s'occupe de la ménorah ; le jour de Kippour, il n'y a personne d'autre dans la maison (Lévitique 16:17).
-        if (hall && !kippur.path && !kippur.at && !kippur.prayed) add(forms.kohen, [C.THINGS.step[0] - 0.25, L.ulam + 1.2, C.THINGS.step[1], -E], [0, 0, 1, 0]);
+        if (mode === 'visit' && walker.up && walker.x < C.HOUSE.holy && !kippur.path && !kippur.at && !kippur.prayed) add(forms.kohen, [C.THINGS.step[0] - 0.25, L.ulam + 1.2, C.THINGS.step[1], -E], [0, 0, 1, 0]);
         if (kippur.path || kippur.at) {
             const y = Math.atan2(fwd[0], -fwd[2]), s = Math.sin(y), k = Math.cos(y), at = (f, r, u) => [c.eye[0] + s * f + k * r, c.eye[1] + u, c.eye[2] - k * f + s * r];
             const down = kippur.since >= 0, p = down ? [C.THINGS.stone[0], L.ulam + 0.13, C.THINGS.stone[1]] : at(1.35, 0.5, -0.95 + 0.03 * Math.sin(walker.step * 2)), q = at(1.3, -0.5, -0.85 + 0.03 * Math.sin(walker.step * 2 + 1));
@@ -433,7 +434,7 @@ const AliyaGame = (function () {
     function basketParts(place, size) { return [forms.basket].concat(game ? game.stack.map(id => forms['layer_' + id]) : C.SPECIES.map(s => forms['layer_' + s.id])).map(m => ({ mesh: m, t: 9, place, gait: [0, 0, size, 0], noShadow: size < 1 })); }
     // La corbeille du joueur : sur la table, dans les mains, sur l'épaule, ou balancée avec le cohen.
     let sway = 0;
-    // Où dessiner le garçon ou la fille, ou null : par ses yeux, trop près de la caméra, ou chez les cohanim.
+    // Où dessiner le garçon ou la fille, ou null : par ses yeux, trop près de la caméra, ou entre les parokhot.
     function heroAt(eye) {
         if (!playsHero()) return null;
         const beside = carry === 'read' || carry === 'wave';

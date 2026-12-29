@@ -126,3 +126,16 @@ test('avec les cohanim, on monte sur l’autel par la rampe, on en fait le tour,
     assert.strictEqual(C.near(s).id, 'altarTop');
     assert.ok(C.blocked({ up: true }, -56, -280), 'sans les cohanim, on ne passe pas');
 });
+
+test('« Au Temple » mène à la porte de la cour, et de là on va librement jusqu\'au Sanctuaire ; la caméra suit sans entrer dans l\'autel ni dans les murs', () => {
+    let p = { x: C.ENTRY[0], z: C.ENTRY[1], up: true, kohen: true };
+    assert.ok(!C.blocked(p, p.x, p.z) && p.x > -18, 'devant la porte, pas dedans');
+    assert.strictEqual(C.near(p).id, 'nicanor');
+    for (let k = 0; k < 60; k++) p = C.walk(p, -0.4, 0);
+    assert.ok(p.x < C.LINE, 'la limite des cohanim n\'arrête pas');
+    assert.ok(C.clear(p, p.x + 8, p.z), 'la caméra recule vers la porte');
+    assert.ok(!C.clear(p, -56, -321), 'pas dans l\'autel');
+    assert.ok(C.clear({ x: -52, z: -309.8, up: true, kohen: true }, -52, -302), 'sauf quand on est dessus');
+    const holy = { x: -134, z: C.AXIS + 2.8, up: true, kohen: true };
+    assert.ok(C.clear(holy, -126, holy.z) && !C.clear(holy, -126, C.AXIS + C.HOUSE.half + 1), 'dans le Saint, pas dans le mur');
+});
