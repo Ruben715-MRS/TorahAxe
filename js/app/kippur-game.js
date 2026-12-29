@@ -463,7 +463,7 @@ const KippurGame = (function () {
         const put = (id, p, yaw, size) => parts.push({ mesh: forms[id], t: 9, place: [p[0], p[1], p[2], yaw], gait: [0, 0, size, 0], noShadow: true });
         const laid = act.burn >= 0 || s.id === 'fetch' && rails || s.id === 'take';
         if (laid && behind()) { parts.push({ mesh: forms.pan, t: 9, place: S.panAt(A.THINGS.stone[0], U + 0.13, A.THINGS.stone[1], 0.5, 1), gait: [0, 0, 1, 0], noShadow: true }); if (s.id === 'fetch' || s.id === 'take') put('spoon', [A.THINGS.stone[0] + 1.1, U + 0.16, A.THINGS.stone[1] - 0.9], 2, 1); }
-        else if (s.hold === 'pan') { const p = at(1.35, 0.5, -0.95 + sway); parts.push({ mesh: forms.pan, t: 9, place: S.panAt(p[0], p[1], p[2], y + E, 0.6), gait: [0, 0, 0.6, 0], noShadow: true }); put('spoon', at(1.3, -0.5, -0.85 - sway), y, 0.7); }
+        else if (s.hold === 'pan') { const reach = A.holdAt({ x: c.eye[0], z: c.eye[2] }, y), p = at(reach, A.HOLD.side, -0.95 + sway); parts.push({ mesh: forms.pan, t: 9, place: S.panAt(p[0], p[1], p[2], y + E, 0.6), gait: [0, 0, 0.6, 0], noShadow: true }); put('spoon', at(reach - 0.05, -A.HOLD.side, -0.85 - sway), y, 0.7); }
         if (s.hold === 'bowl') { const d = clock - act.toss, up = d < 0.5 ? Math.sin(d / 0.5 * Math.PI) * (game.k === 1 ? 0.3 : -0.16) : 0; put('bowl', at(1.35, 0.1, -0.78 + up + 0.012 * Math.sin(clock * 1.6)), y, 1.5); }
         if (s.game === 'handful') { const p = at(1.35, 0, -0.74 + 0.012 * Math.sin(clock * 1.6)); put('hands', p, y, 0.95); if (act.level > 0.02) put('grains', [p[0], p[1] - 0.24 + act.level * 0.18, p[2]], y, 0.42 + act.level * 0.62); }
     }

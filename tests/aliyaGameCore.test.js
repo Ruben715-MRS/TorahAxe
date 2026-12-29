@@ -65,7 +65,7 @@ test('en se laissant guider, on arrive à chaque étape', () => {
 
 test('l\'intérieur du Temple : mesures, chemin des cohanim, et rien d\'ouvert sans l\'avoir demandé', () => {
     const H = C.HOUSE, k = H.holy;
-    assert.deepStrictEqual([H.front - H.ulam, H.ulam - H.wall, H.wall - H.holy, H.holy - H.veil, H.veil - H.inner, H.inner - H.back, H.front - H.end], [5, 11, 6, 40, 1, 20, 100]);   // Middot 4:7
+    assert.deepStrictEqual([H.front - H.ulam, H.ulam - H.wall, H.wall - H.holy, H.holy - H.veil, H.veil - H.back, H.front - H.end], [5, 11, 6, 40, 21, 100]);   // Middot 4:7
     assert.deepStrictEqual([H.half * 2, H.high, H.door * 2, H.gate * 2, H.side * 2, H.body * 2], [20, 40, 10, 20, 100, 70]);                                                          // 4:1, 4:6-7, 3:7
     assert.strictEqual(C.mountY(-100, C.AXIS) - C.mountY(-74, C.AXIS), 6);                                                                                                             // 3:6, douze marches
     assert.strictEqual(C.mountY(-130, C.AXIS), C.LEVEL.ulam);
@@ -79,6 +79,9 @@ test('l\'intérieur du Temple : mesures, chemin des cohanim, et rien d\'ouvert s
     // Le cohen gadol passe par le sud, puis par le nord (Yoma 5:1).
     const K = C.KIPPUR;
     assert.ok(K[1][1] > C.AXIS && K[2][1] < C.AXIS && K[1][0] === K[2][0] && K[1][0] < H.veil && K[1][0] > H.inner);
+    // Entre les parokhot, la pelle et la cuillère ne touchent aucun rideau, virages compris.
+    assert.strictEqual(C.holdAt({ x: K[1][0], z: C.AXIS }, 0), C.HOLD.far, 'en marchant vers le nord, les bras tendus');
+    [K[1], K[2]].forEach(q => { for (let a = -Math.PI / 2; a <= 0; a += 0.05) { const f = C.holdAt({ x: q[0], z: q[1] }, a); [-1, 1].forEach(k => { const x = q[0] + Math.sin(a) * f + Math.cos(a) * k * C.HOLD.side, z = q[1] - Math.cos(a) * f + Math.sin(a) * k * C.HOLD.side - C.AXIS; assert.ok(!(z < 7.3 && x > H.veil - 0.43) && !(z > -7.3 && x < H.inner + 0.43), [q, a, f].join()); }); } });
     assert.ok(k > H.veil && C.THINGS.table[1] < C.AXIS && C.THINGS.menorah[1] > C.AXIS && C.THINGS.goldAltar[0] > C.THINGS.table[0]);
 });
 

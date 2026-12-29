@@ -145,10 +145,25 @@
     var LINE = -28;          // la limite de la cour des cohanim : on ne la passe que pour l'offrande
     // Le Sanctuaire, d'est en ouest (Middot 4:7) : mur de l'oulam 5, oulam 11, mur 6, le Saint 40, une coudée entre les deux parokhot, le Saint des saints 20, mur 6, puis les cellules.
     // `half` : la demi-largeur du dedans ; `high` : sa hauteur (4:6) ; `door`, `gate` : les demi-largeurs des deux entrées (4:1 ; 3:7).
-    var HOUSE = { front: -94, ulam: -99, wall: -110, holy: -116, veil: -156, inner: -157, back: -177, end: -194, half: 10, high: 40, door: 5, gate: 10, side: 50, ulamSide: 45, body: 35 };
+    // `inner` : la seconde parokhet. Une coudée les sépare (Yoma 5:1), mais on en dessine 2,4, prises sur le Saint des saints : sinon la pelle et la cuillère, tenues à la main, traversent les rideaux (demande de Ruben).
+    var HOUSE = { front: -94, ulam: -99, wall: -110, holy: -116, veil: -156, inner: -158.4, back: -177, end: -194, half: 10, high: 40, door: 5, gate: 10, side: 50, ulamSide: 45, body: 35 };
     var THINGS = { table: [-144, AXIS - 7], menorah: [-144, AXIS + 7], step: [-141.9, AXIS + 7], goldAltar: [-139, AXIS], marbleTable: [-105, AXIS - 12], goldTable: [-105, AXIS + 12], laver: [-84, -298], stone: [-168, AXIS] };
     // Le chemin du cohen gadol, le jour de Kippour : par le sud, entre les parokhot, jusqu'au nord, puis le long du rideau jusqu'au milieu, face à la pierre (Yoma 5:1, Bartenoura).
-    var KIPPUR = [[-154.2, AXIS + 9], [-156.5, AXIS + 9], [-156.5, AXIS - 9], [-159, AXIS - 9], [-159, AXIS], [-163.5, AXIS]];
+    var KIPPUR = [[-154.2, AXIS + 9], [-157.2, AXIS + 9], [-157.2, AXIS - 9], [-160.4, AXIS - 9], [-160.4, AXIS], [-163.5, AXIS]];
+    // À quelle distance devant soi tenir la pelle (à droite) et la cuillère (à gauche), pour qu'elles ne touchent pas les parokhot : `yaw`, le cap du regard.
+    // La première parokhet s'ouvre au sud, la seconde au nord.
+    var HOLD = { far: 1.35, near: 0.57, side: 0.5, r: 0.45 };
+    function holdAt(p, yaw) {
+        var s = Math.sin(yaw), c = Math.cos(yaw);
+        function hits(f) {
+            return [-1, 1].some(function (k) {
+                var x = p.x + s * f + c * k * HOLD.side, z = p.z - c * f + s * k * HOLD.side - AXIS;
+                return [[HOUSE.veil, 1], [HOUSE.inner, -1]].some(function (q) { return z * q[1] < 7.3 && (p.x > q[0] ? x - q[0] : q[0] - x) < HOLD.r; });
+            });
+        }
+        for (var f = HOLD.far; f > HOLD.near; f -= 0.01) if (!hits(f)) return f;
+        return HOLD.near;
+    }
     var OUT = [-150.5, AXIS + 2.8];
     // « Au Temple » : en haut des quinze marches, devant la porte de Nicanor, l'entrée de la cour. De là, on va où l'on veut.
     var ENTRY = [-13, AXIS];
@@ -320,7 +335,7 @@
         return p.up ? null : best;
     }
 
-    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, RISE: RISE, altarY: altarY, onAltar: onAltar, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, OUT: OUT, ENTRY: ENTRY, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
+    return { SPECIES: SPECIES, DECOYS: DECOYS, PLANTS: PLANTS, FIELD: FIELD, BASKET: BASKET, HALTS: HALTS, END: END, VISIT: VISIT, ROAD: ROAD, AXIS: AXIS, LEVEL: LEVEL, ALTAR: ALTAR, RISE: RISE, altarY: altarY, onAltar: onAltar, LINE: LINE, HOUSE: HOUSE, THINGS: THINGS, KIPPUR: KIPPUR, HOLD: HOLD, holdAt: holdAt, OUT: OUT, ENTRY: ENTRY, NOTES: NOTES, inHoly: inHoly, atLine: atLine, atVeil: atVeil, WALLS: WALLS, TOUR: TOUR, TABLE: TABLE, TOTAL: TOTAL,
         roadAt: roadAt, heading: heading, halfWidth: halfWidth, mountY: mountY, blocked: blocked, clear: clear, walk: walk, guide: guide, createGame: createGame, plant: plant, tie: tie, put: put, halt: halt, arrive: arrive, reached: reached,
         answer: answer, next: next, found: found, near: near, nearPlant: nearPlant };
 }));

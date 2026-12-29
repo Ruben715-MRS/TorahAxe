@@ -45,9 +45,9 @@ uniform mat4 uLightVP;uniform sampler2DShadow uShadow;uniform float uTexel;unifo
 const float AXZ=-317.5;
 float lightAt(vec3 P,vec3 L,float k){vec3 d=L-P;return 1./(1.+dot(d,d)*k);}
 // Dans le Saint : un peu de jour par la porte, à l'est, et les lampes de la ménorah. Derrière les parokhot : rien que les braises de la pelle (uKippur).
-float lampSees(vec3 P){return uKippur>.5?step(P.x,-155.6):step(-156.5,P.x);}
-vec3 hallAmbient(vec3 P){float far=step(P.x,-156.5),open=exp((P.x+116.)/15.)*(1.-far);return (uHor*.5+uSunC*.1)*(.05+.6*open)*(1.-.93*far)+uLampC*lightAt(P,uLampP,.012)*.17*lampSees(P);}
-vec3 hallMirror(vec3 P,vec3 R){float far=step(P.x,-156.5);vec3 lo=vec3(mix(-156.,-177.,far),144.,AXZ-10.),hi=vec3(mix(-116.,-157.,far),184.,AXZ+10.);vec3 inv=1./(R+vec3(1e-4));vec3 t=clamp(max((lo-P)*inv,(hi-P)*inv),0.,300.);float k=min(t.x,min(t.y,t.z));vec3 H=P+R*k;
+float lampSees(vec3 P){return uKippur>.5?step(P.x,-155.6):step(-157.2,P.x);}
+vec3 hallAmbient(vec3 P){float far=step(P.x,-157.2),open=exp((P.x+116.)/15.)*(1.-far);return (uHor*.5+uSunC*.1)*(.05+.6*open)*(1.-.93*far)+uLampC*lightAt(P,uLampP,.012)*.17*lampSees(P);}
+vec3 hallMirror(vec3 P,vec3 R){float far=step(P.x,-157.2);vec3 lo=vec3(mix(-156.,-177.,far),144.,AXZ-10.),hi=vec3(mix(-116.,-158.4,far),184.,AXZ+10.);vec3 inv=1./(R+vec3(1e-4));vec3 t=clamp(max((lo-P)*inv,(hi-P)*inv),0.,300.);float k=min(t.x,min(t.y,t.z));vec3 H=P+R*k;
  vec3 w=exp(-(t-vec3(k))*.4);w/=w.x+w.y+w.z;float e=smoothstep(-.2,.2,R.x);
  vec3 c=vec3(.75,.47,.16)*(w.z+w.x*max(e,far))+mix(vec3(.45,.4,.32),vec3(.7,.45,.16),step(0.,R.y))*w.y+vec3(.12,.07,.17)*w.x*(1.-e)*(1.-far);
  vec3 r=c*(hallAmbient(H)*1.8+uLampC*lightAt(H,uLampP,.03)*.5*lampSees(H));
@@ -100,7 +100,7 @@ void main(){
  if(vMat==10)col=mix(col,env*.75+vec3(.01,.05,.06),.65);
  float fog=1.-exp(-pow(dist*uFog,1.35));vec3 fd=normalize(vec3(-Vw.x,.03,-Vw.z));col=mix(col,skyLite(fd)*.92,fog*(1.-hall));
  // L'encens remplit la maison : un voile de fumée, plus épais au loin et vers le haut.
- if(uSmoke>0.&&P.x<-156.4){float n=noise(P*.35+vec3(0.,-uTime*.25,uTime*.08))*.6+noise(P*.9+vec3(uTime*.1,-uTime*.4,0.))*.4;float k=(1.-exp(-length(uEye-P)*(.035+.07*n)))*smoothstep(0.,.55,uSmoke*1.6-(1.-clamp((P.y-144.)/40.,0.,1.)));col=mix(col,vec3(.62,.5,.4)*(.3+.5*n)+uLampC*lightAt(P,uLampP,.03)*.12,clamp(k,0.,.85));}
+ if(uSmoke>0.&&P.x<-157.2){float n=noise(P*.35+vec3(0.,-uTime*.25,uTime*.08))*.6+noise(P*.9+vec3(uTime*.1,-uTime*.4,0.))*.4;float k=(1.-exp(-length(uEye-P)*(.035+.07*n)))*smoothstep(0.,.55,uSmoke*1.6-(1.-clamp((P.y-144.)/40.,0.,1.)));col=mix(col,vec3(.62,.5,.4)*(.3+.5*n)+uLampC*lightAt(P,uLampP,.03)*.12,clamp(k,0.,.85));}
  o=vec4(min(col,vec3(30.)),1.);
 }`;
     const shaders = Object.assign({}, B, { sceneVs, sceneFs });
@@ -424,10 +424,10 @@ void main(){
         m.box(H.back - 0.1, y, z - 10, H.back + 0.1, y + 40, z + 10); for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) m.box(H.back, y + 1.2 + b * 7.7, z - 10 + a * 4 + 0.35, H.back + 0.24, y + 8.1 + b * 7.7, z - 6 + a * 4 - 0.35, 0.11);
         m.box(H.holy - 0.1, y + 20.4, z - 10, H.holy + 0.05, y + 40, z + 10);
         // Le plafond à caissons.
-        m.box(H.back, y + 39.8, z - 10, H.holy, y + 40.1, z + 10); for (let x = H.back + 2; x < H.holy; x += 4) if (Math.abs(x + 156.5) > 0.8) m.box(x - 0.3, y + 39, z - 10, x + 0.3, y + 39.9, z + 10, 0.08); for (let a = -2; a <= 2; a++) m.box(H.back, y + 39.1, z + a * 4 - 0.3, H.holy, y + 39.9, z + a * 4 + 0.3, 0.08);
+        m.box(H.back, y + 39.8, z - 10, H.holy, y + 40.1, z + 10); for (let x = H.back + 2; x < H.holy; x += 4) if ((x > H.veil + 0.3 || x < H.inner - 0.3)) m.box(x - 0.3, y + 39, z - 10, x + 0.3, y + 39.9, z + 10, 0.08); for (let a = -2; a <= 2; a++) m.box(H.back, y + 39.1, z + a * 4 - 0.3, H.holy, y + 39.9, z + a * 4 + 0.3, 0.08);
         // Quatre portes : deux couvrent l'épaisseur du mur, deux se rabattent dans la maison ; derrière elles, le mur n'a pas d'or (Middot 4:1).
         [-1, 1].forEach(s => { const leaf = (x0, z0, x1, z1, inX) => { m.box(x0, y, z0, x1, y + 19.8, z1, 0.05); for (let r = 0; r < 5; r++) { const a = y + 0.6 + r * 3.85, b = a + 3.3; if (inX) m.box(x0 + 0.5, a, z0 - 0.08, x1 - 0.5, b, z1 + 0.08, 0.09); else m.box(x0 - 0.08, a, z0 + 0.5, x1 + 0.08, b, z1 - 0.5, 0.09); } }; const o = z + s * 4.86; leaf(H.holy + 0.4, o - 0.1, H.wall, o + 0.1, true); const a = z + s * 5.15, b = z + s * 9.8; leaf(H.holy - 0.45, Math.min(a, b), H.holy - 0.25, Math.max(a, b), false); });
-        // Les deux parokhot, à une coudée l'une de l'autre : la première s'ouvre au sud, la seconde au nord (Yoma 5:1). Le bord replié est tenu par une agrafe d'or.
+        // Les deux parokhot (leur écart : js/aliyaGameCore.js, HOUSE) : la première s'ouvre au sud, la seconde au nord (Yoma 5:1). Le bord replié est tenu par une agrafe d'or.
         [[H.veil, 1], [H.inner, -1]].forEach(q => {
             const edge = v => mix(7.3, 9.95, smooth(7, 14, v)), wave = (d, v) => 0.1 * Math.sin(d * 3.1) + 0.05 * Math.sin(d * 7.3 + v * 0.1);
             m.style(COL.white, MAT.veil).sheet((u, v) => { const h = v * 39.6, d = mix(-9.95, edge(h), u); return [q[0] + wave(d, h) * (1.1 - 0.5 * v), y + 0.05 + h, z + q[1] * d]; }, 90, 26, (u, v) => [mix(-9.95, 9.95, u) / 2 + 20, v * 19.8]);

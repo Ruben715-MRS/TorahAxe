@@ -405,7 +405,7 @@ const AliyaGame = (function () {
         if (mode === 'visit' && walker.up && walker.x < C.HOUSE.holy && !kippur.path && !kippur.at && !kippur.prayed) add(forms.kohen, [C.THINGS.step[0] - 0.25, L.ulam + 1.2, C.THINGS.step[1], -E], [0, 0, 1, 0]);
         if (kippur.path || kippur.at) {
             const y = Math.atan2(fwd[0], -fwd[2]), s = Math.sin(y), k = Math.cos(y), at = (f, r, u) => [c.eye[0] + s * f + k * r, c.eye[1] + u, c.eye[2] - k * f + s * r];
-            const down = kippur.since >= 0, p = down ? [C.THINGS.stone[0], L.ulam + 0.13, C.THINGS.stone[1]] : at(1.35, 0.5, -0.95 + 0.03 * Math.sin(walker.step * 2)), q = at(1.3, -0.5, -0.85 + 0.03 * Math.sin(walker.step * 2 + 1));
+            const reach = C.holdAt({ x: c.eye[0], z: c.eye[2] }, y), down = kippur.since >= 0, p = down ? [C.THINGS.stone[0], L.ulam + 0.13, C.THINGS.stone[1]] : at(reach, C.HOLD.side, -0.95 + 0.03 * Math.sin(walker.step * 2)), q = at(reach - 0.05, -C.HOLD.side, -0.85 + 0.03 * Math.sin(walker.step * 2 + 1));
             parts.push({ mesh: forms.pan, t: 9, place: S.panAt(p[0], p[1], p[2], down ? 0.5 : y + E, down ? 1 : 0.6), gait: [0, 0, down ? 1 : 0.6, 0], noShadow: true });
             if (!down) parts.push({ mesh: forms.spoon, t: 9, place: [q[0], q[1], q[2], y], gait: [0, 0, 0.7, 0], noShadow: true });
         }
