@@ -178,7 +178,7 @@ const TefilinPlayer = function (spec) {
         ui.range.addEventListener('input', () => { ui.dragging = true; playing = false; time = WAIT + ui.range.value / 1000 * play().secs; dirty = 2; controls(); });
         ['change', 'pointerup', 'blur'].forEach(n => ui.range.addEventListener(n, () => { ui.dragging = false; }));
         ui.bar.append(ui.play, ui.range);
-        const row = el('div', 'tk-row');
+        const row = el('div', 'tk-actions');
         ui.prev = button('mg-btn is-quiet', tx('Précédente'), () => go(step - 1));
         ui.next = button('mg-btn', '', () => (step === steps().length - 1 ? leave() : go(step + 1)));
         row.append(ui.prev, ui.next);
