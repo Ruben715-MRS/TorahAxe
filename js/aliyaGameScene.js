@@ -25,6 +25,11 @@ uniform mat4 uVP;uniform float uTime;uniform vec4 uPlace;uniform vec4 uGait;
 out vec3 vWorld;out vec3 vNor;out vec3 vCol;out vec2 vUv;out float vAppear;flat out int vMat;
 void main(){
  vec3 p=aPos,n=aNor;vCol=aCol;vUv=aUv;vMat=int(aMat+.5);vAppear=1.;
+ // Le personnage du joueur (uGait.w) : sa jambe se plie au genou, comme dans la roue de l'année.
+ if(uGait.w>0.&&uGait.y>0.){
+  if(aAnim.y>1.&&aAnim.y<1.7){float k=max(0.,cos(uGait.x)*aAnim.x)*uGait.y*1.5*smoothstep(1.,.62,p.y),c=cos(-k),s=sin(-k);p.y-=.82;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=.82;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+  p.y-=1.-cos(uGait.y*1.1*sin(uGait.x));
+ }
  if(uGait.y>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.y*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
  if(uGait.z>0.)p*=uGait.z;
  float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);

@@ -48,8 +48,13 @@ void main(){
  p+=aNor*w*uWind;
  // Un habitant ou une bête : la même forme posée à plusieurs endroits (uPlace), à sa taille (uGait.z), qui se balance un peu (uGait.x : son moment).
  // Le personnage du joueur marche : ses pieds et ses bras tournent autour de aAnim.y (uGait.w : l'ampleur du pas ; uGait.x : où il en est).
- if(uGait.w>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.w*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;}
- if(uGait.z>0.){p*=uGait.z;p.x+=sin(uTime*.9+uGait.x)*.012*p.y*uGait.y;p.z+=sin(uTime*.7+uGait.x*2.)*.01*p.y*uGait.y;float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;vNor=vec3(aNor.x*c-aNor.z*s,aNor.y,aNor.x*s+aNor.z*c);}
+ vec3 n=aNor;
+ if(uGait.w>0.&&uGait.w>0.){
+  if(aAnim.y>1.&&aAnim.y<1.7){float k=max(0.,cos(uGait.x)*aAnim.x)*uGait.w*1.5*smoothstep(1.,.62,p.y),c=cos(-k),s=sin(-k);p.y-=.82;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=.82;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+  p.y-=1.-cos(uGait.w*1.1*sin(uGait.x));
+ }
+ if(uGait.w>0.&&aAnim.x!=0.){float a=sin(uGait.x)*uGait.w*aAnim.x,c=cos(a),s=sin(a);p.y-=aAnim.y;p.yz=vec2(p.y*c-p.z*s,p.y*s+p.z*c);p.y+=aAnim.y;n.yz=vec2(n.y*c-n.z*s,n.y*s+n.z*c);}
+ if(uGait.z>0.){p*=uGait.z;p.x+=sin(uTime*.9+uGait.x)*.012*p.y*uGait.y;p.z+=sin(uTime*.7+uGait.x*2.)*.01*p.y*uGait.y;float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;vNor=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);}
  vWorld=p;gl_Position=uVP*vec4(p,1.);
  if(vAppear<=0.&&uMode!=2)gl_Position=vec4(2.,2.,2.,1.);
 }`;

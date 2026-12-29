@@ -397,7 +397,7 @@ const AliyaGame = (function () {
             game.tied.forEach(id => { const f = S.FRUIT[id]; add(forms.reed, [f[0], f[1], f[2], Math.PI], [0, 0, 1.15, 0]); });
             carried(c, fwd, add);
         }
-        if (heroNow) add(forms['hero_' + GameHero.who() + heroNow.arms], heroNow.place, [body.phase, body.legs, GameHeroCore.SIZE, 0]);
+        if (heroNow) add(forms['hero_' + GameHero.who() + heroNow.arms], heroNow.place, [body.phase, body.legs, GameHeroCore.SIZE, 1]);
         if (ui.eye) { const no = within() || !!goal; if (ui.eye.hidden !== no) ui.eye.hidden = no; }
         if (walker.up && walker.x < 0 && mode !== 'title') S.VESSELS.forEach(v => parts.push({ mesh: forms[v.id], t: 9, place: v.place, noShadow: true }));
         // Un cohen s'occupe de la ménorah ; le jour de Kippour, il n'y a personne d'autre dans la maison (Lévitique 16:17).
@@ -449,7 +449,7 @@ const AliyaGame = (function () {
         if (carry === 'read' || carry === 'wave') { pair(frame, add); return; }
         if (carry === 'none') { if (mode === 'play' && game.i >= C.HALTS.length - 1) add(forms.kohen, [-66, L.priests, -300.5, -1], [0, 0, 1, 0]); return; }
         if (held && held.arms) {
-            const [x, y, z, a] = held.place, s = Math.sin(a), k = Math.cos(a), up = Math.abs(Math.sin(body.phase)) * body.legs * 0.06, at = (f, r, u) => [x + s * f + k * r, y + u + up, z - k * f + s * r, a];
+            const [x, y, z, a] = held.place, s = Math.sin(a), k = Math.cos(a), up = -GameHeroCore.dip(body), at = (f, r, u) => [x + s * f + k * r, y + u + up, z - k * f + s * r, a];
             if (carry === 'hands') frame(at(0.98, 0, 1.52), 0.5); else frame(at(0, 0.46, 2.26), 0.38);
             return;
         }
