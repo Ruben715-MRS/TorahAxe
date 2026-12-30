@@ -204,4 +204,4 @@ Correction du compte : la liste d'au moins 4 consonnes avec voyelles passe de 1 
 
 ## Sens mot à mot (essai, 27/12/2026), à valider
 
-`data/michna/mots-berakhot.json` : le sens de chaque mot de Berakhot, chapitre 1, à sa place dans la phrase. Écrit avec le Bartenoura et la traduction de Schwab, sans relecture spécialisée.
+`data/michna/mots-berakhot.json` : le sens de chaque mot du traité Berakhot (57 michnayot), à sa place dans la phrase. Repris le 30/12/2026 d’après le contexte et la traduction de Schwab, sans relecture spécialisée. Source : `scripts/sources/michna-mots/`, produit par `node scripts/build_michna_mots.js berakhot`.
