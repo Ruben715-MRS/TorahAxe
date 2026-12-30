@@ -17,7 +17,7 @@ if (UI_LANG !== LanguageCore.BASE) {
     });
     GemaraCore.ABBREVIATIONS.forEach(b => { b.sages = b.sages.map(sage); });
     translateGameData('catalog', [GamesCatalog.SECTIONS, GamesCatalog.GAMES], ['title', 'fr', 'desc', 'card', 'kw', 'q', 'chips', 'items']);
-    translateGameData('mishkanGame', [MishkanGameCore.STEPS, MishkanGameCore.END, MishkanGameCore.NOTES, MishkanGameCore.RAMP], ['sky', 'tents', 'flock', 'moise', 'name', 'hint', 'ask', 'where', 'text', 'label', 'holy', 'parokhet', 'inner', 'incense']);
+    translateGameData('mishkanGame', [MishkanGameCore.STEPS, MishkanGameCore.END, MishkanGameCore.NOTES, MishkanGameCore.RAMP], ['sky', 'tents', 'flock', 'moise', 'name', 'hint', 'ask', 'where', 'short', 'text', 'label', 'holy', 'parokhet', 'inner', 'incense']);
     MishkanGameCore.CAMPS.forEach(c => { ['name', 'prince'].forEach(f => { if (c[f]) c[f] = translationGame('mishkanGame', c[f]); }); });
     MishkanGameCore.STEPS.concat(MishkanGameCore.END).forEach(s => { s.ref = translationCite(s.ref); });
     const way = AliyaGameCore, stops = way.HALTS.concat(way.VISIT, Object.values(way.NOTES), way.PLANTS, way.FIELD, way.BASKET, way.END);

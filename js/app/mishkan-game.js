@@ -20,6 +20,9 @@ const MishkanGame = (function () {
     let cloud = 1, cloudGoal = 1, night = 0, nightGoal = 0, exposure = 1, flash = 0;
     let shift = 0;            // l'image remonte quand un panneau occupe le bas de l'écran
     let cam = { eye: [120, 26, 70], target: [45, 4, 25], fov: 42 }, goal = null, camSpeed = 1.6;
+    // Montrer au lieu d'expliquer : la pièce choisie trop tôt qui tombe ou repart (`trial`), la silhouette dorée de la bonne (`guide`), la main des premiers pas (`novice`), et la photo de chaque pièce.
+    let trial = null, guide = false, novice = false;
+    const pictures = {};
     let turn = [0, 0];        // le regard ajouté par le doigt, pendant la construction
     let spotNodes = [], dust = [], vp = null, shadowUntil = 1;
     let walker = { x: 114, z: 25, yaw: 0, pitch: 0, step: 0 }, sky = '';   // `sky` : la vue du ciel, sur 'camp' ou sur 'michkan' ('' : on marche)
@@ -45,14 +48,16 @@ const MishkanGame = (function () {
     function showTitle() {
         mode = 'title';
         game = null;
+        trial = null; guide = false;
         clearSpots();
         C.STEPS.forEach(s => { builtAt[s.id] = clock - 99; });
         cloud = cloudGoal = 1; nightGoal = 0; shadowUntil = clock + 1;
         const box = el('div', 'mg-title');
         box.append(hebrew('מִשְׁכָּן', 'p'), el('h1', '', T('title')), el('p', '', T('subtitle')));
-        box.append(GameHero.picker());
-        const row = el('div', 'mg-row');
-        row.append(button('mg-btn', T('start'), start), button('mg-btn is-quiet', T('visit'), () => { wide(); visit(); }));
+        box.append(button('mg-btn mg-go', T('start'), start));
+        // Le personnage ne sert qu'à la visite : il se choisit à côté d'elle.
+        const row = el('div', 'mg-row mg-later');
+        row.append(button('mg-icon', T('visit'), () => { wide(); visit(); }), GameHero.picker());
         box.append(row);
         const top = el('div', 'mg-top');
         top.append(button('mg-icon mg-quit', T('quit'), () => leave()));
@@ -71,6 +76,8 @@ const MishkanGame = (function () {
         wide();
         mode = 'play';
         game = C.createGame();
+        trial = null; guide = false;
+        novice = !progressStore().games.mishkangame;   // jusqu'à la première partie finie
         builtAt = {};
         dust = [];
         cloud = cloudGoal = 0; nightGoal = 0; shadowUntil = clock + 1;
@@ -101,7 +108,7 @@ const MishkanGame = (function () {
         if (game.phase === 'choose') {
             const cards = el('div', 'mg-cards');
             cards.style.gridTemplateColumns = 'repeat(' + game.choices.length + ', minmax(0, 1fr))';
-            game.choices.forEach(id => { const c = C.step(id), b = button('mg-card', '', () => pick(id)); b.append(hebrew(c.he), document.createTextNode(c.name)); cards.append(b); });
+            game.choices.forEach(id => { const c = C.step(id), b = button('mg-card has-picture', '', () => pick(id)), name = el('span', '', c.name); name.prepend(hebrew(c.he)); b.append(picture(id), name); cards.append(b); if (novice && !game.i && id === s.id) b.append(hand()); });
             bottom.append(cards);
         } else if (!note) question.textContent = s.ask;
         layer(topBar(), bottom);
@@ -109,23 +116,75 @@ const MishkanGame = (function () {
 
     function pick(id) {
         const s = C.current(game), r = C.choose(game, id);
-        if (r === 'wrong') { sound('playWrongSound'); buzz(40); ask(T('not_yet', { hint: s.hint })); }
-        else if (r === 'place') { sound('playCardSlideSound'); view(S.VIEWS[id].place); ask(); spots(); }
+        if (r === 'wrong') { const kind = C.trial(game, id); sound('playWrongSound'); buzz(40); view(S.VIEWS[id].show, 3.2); attempt(id, kind, 0.7); ask(T(kind === 'there' ? 'already' : 'not_yet', { hint: s.hint })); }
+        else if (r === 'place') { trial = null; guide = false; sound('playCardSlideSound'); view(S.VIEWS[id].place); ask(); spots(); }
         else if (r === 'built') put(id);
     }
     function spots() {
         clearSpots();
         game.spots.forEach(p => { const node = button('mg-spot', p.label, () => where(p.id)); node.style.visibility = 'hidden'; root.append(node); spotNodes.push({ node, spot: p }); });
+        // La première fois, la main va d'un endroit à l'autre : elle dit de toucher, pas lequel.
+        if (!novice || game.results.some(r => C.step(r.id).spots)) return;
+        const mine = spotNodes, h = hand();
+        const tap = k => { if (spotNodes !== mine) return; mine[k % mine.length].node.append(h); later(() => tap(k + 1), 1800); };
+        tap(0);
     }
     function where(spotId) {
         const s = C.current(game), r = C.place(game, spotId);
-        if (r === 'wrong') { sound('playWrongSound'); buzz(40); spots(); ask(s.where); }
+        if (r === 'wrong') { sound('playWrongSound'); buzz(40); attempt(s.id, 'back', 0, s.spots.find(p => p.id === spotId)); spots(); ask(s.where); }
         else if (r === 'built') { clearSpots(); put(s.id); }
+    }
+
+    // La pièce choisie trop tôt arrive quand même (`wait` : le temps que la caméra la rejoigne), puis tombe ou repart. `spot` : au mauvais endroit.
+    function attempt(id, kind, wait, spot) {
+        const p = C.PLACES[id];
+        trial = { id, kind, at: clock + wait, dx: spot && p ? spot.x - p.x : 0, dz: spot && p ? spot.z - p.z : 0 };
+        guide = false;
+        shadowUntil = clock + wait + 3.2;
+        if (kind === 'fall') later(() => { if (trial && trial.id === id) sound('playArcadeSfx', 'drop'); }, (wait + 1.2) * 1000);
+    }
+    // Les formes de l'essai à cet instant ; une fois fini, la silhouette de la bonne pièce prend la suite.
+    function trialParts() {
+        const s = trial, t = clock - s.at, over = s.kind === 'fall' ? 2.9 : s.kind === 'there' ? 1.4 : 2.1;
+        if (t > over) { trial = null; guide = true; if (game.phase === 'choose') view(S.VIEWS[C.current(game).id].show, 2.2); return []; }
+        if (t < 0 || s.kind === 'there') return [];
+        if (s.kind === 'fall') return meshes[s.id].map(p => ({ mesh: p.mesh, t, mode: s.id === 'planks' ? 4 : 5 }));
+        const down = Math.max(0, 1 - t / 0.5), up = Math.max(0, t - 1.2), shake = t > 0.5 && t < 1.2 ? 0.14 * Math.sin(t * 34) : 0;
+        return meshes[s.id].map(p => ({ mesh: p.mesh, t: 99, place: [s.dx + shake, 7 * down * down + 14 * up * up, s.dz, 0], gait: [0, 0, 1, 0] }));
+    }
+    // La main qui montre quoi toucher.
+    function hand() {
+        const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+        svg.setAttribute('viewBox', '4 5 18 19'); svg.setAttribute('class', 'mg-hand'); svg.setAttribute('aria-hidden', 'true');
+        path.setAttribute('d', 'M18.84 15.87l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z');
+        svg.append(path);
+        return svg;
+    }
+    // La photo d'une pièce, prise une fois avec le moteur du jeu : rien à télécharger, et elle suit les formes. L'image suivante de la boucle recouvre aussitôt la prise de vue.
+    function picture(id) {
+        if (pictures[id]) return pictures[id];
+        const W = 330, H = 220, out = el('canvas', 'mg-picture'), v = S.PICTURES[id], L = S.light(0), w = canvas.clientWidth, h = canvas.clientHeight, cut = Math.min(w / W, h / H);
+        out.width = W; out.height = H; out.setAttribute('aria-hidden', 'true');
+        if (!w || !h || engine.lost()) return out;
+        const built = x => (x === id ? 99 : -1), size = Math.max(9, V.len(V.sub(v[0], v[1])) * 0.6);
+        engine.frame({
+            ms: 0, camera: { eye: v[0], target: v[1], fov: 2 * Math.atan(Math.tan(rad(v[2]) / 2) * h / (H * cut)), near: 0.2 }, shadows: true,
+            parts: meshes[id].map(p => ({ mesh: p.mesh, t: 99 })).concat({ mesh: land, t: 9, far: true }), puffs: S.puffs({ time: 3, built, cloud: 0, high: 0, dust: [], incense: -1 }),
+            light: { dir: L.sun, center: v[1], size },
+            uniforms: { uSun: L.sun, uSunC: L.sunC, uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: 3, uNight: 0, uWind: 1, uFog: 0.00036, uRoof: 0, uDoor: 1, uRoom: [20, 50], uLampP: [34, 3.3, 27.4], uLampC: [0, 0, 0], uFireP: [C.PLACES.altar.x, 4.6, C.PLACES.altar.z], uFireC: id === 'altar' ? [9, 3.9, 1.1] : [0, 0, 0], uSigns: 2, uPillarP: [32, 30, 25], uPillarC: [0, 0, 0] },
+            post: { cut: 1.1, uniforms: { uExposure: 0.8, uBloom: 0.16, uFlash: 0 } }
+        });
+        const k = canvas.width / w, pen = out.getContext('2d');
+        pen.imageSmoothingQuality = 'high';
+        pen.drawImage(canvas, (w - W * cut) / 2 * k, (h - H * cut) / 2 * k, W * cut * k, H * cut * k, 0, 0, W, H);
+        shadowUntil = Math.max(shadowUntil, clock + 0.1);   // la prise de vue a pris la place des ombres
+        return (pictures[id] = out);
     }
 
     // La pièce arrive : la caméra s'approche, la poussière se lève, puis on lit ce que c'est.
     function put(id) {
         const s = C.step(id), time = S.PARTS[id].time;
+        trial = null; guide = false;
         builtAt[id] = clock;
         shadowUntil = clock + time + 0.6;
         view(S.VIEWS[id].show);
@@ -136,9 +195,14 @@ const MishkanGame = (function () {
         later(() => sound('playCorrectSound', 1 + game.i * 0.04), 200);
         if (id === 'menorah') later(() => sound('playCorrectSound', 1.6), 1700);
         const card = el('div', 'mg-info'), head = el('div', 'mg-info-head');
-        head.append(el('h2', '', s.name), hebrew(s.he), el('small', '', s.ref));
+        head.append(el('h2', '', s.name), hebrew(s.he));
         const end = game.i === C.STEPS.length - 1;
-        card.append(head, el('p', '', s.text), button('mg-btn', end ? T('watch') : T('continue'), () => { C.next(game); turn = [0, 0]; if (game.phase === 'done') finish(); else ask(); }));
+        // Une seule phrase ; le reste, et le verset, pour qui veut en savoir plus.
+        const line = el('p', '', s.short + ' '), more = button('mg-more', T('more'), () => { line.textContent = s.text; head.append(el('small', '', s.ref)); });
+        line.append(more);
+        const go = button('mg-btn', end ? T('watch') : T('continue'), () => { C.next(game); turn = [0, 0]; if (game.phase === 'done') finish(); else ask(); });
+        if (novice && !game.i) later(() => go.append(hand()), time * 1000);
+        card.append(head, line, go);
         const bottom = el('div', 'mg-bottom');
         bottom.append(card);
         layer(topBar(), bottom);
@@ -353,6 +417,8 @@ const MishkanGame = (function () {
     function draw(ms) {
         const dt = Math.min(0.05, ms / 1000);
         clock += dt; frames++;
+        // Pendant la page de titre, une photo toutes les quelques images : les cartes sont prêtes au premier choix.
+        if (mode === 'title' && frames > 20 && frames % 4 === 0) { const next = C.STEPS.find(s => !pictures[s.id]); if (next) picture(next.id); }
         if (mode === 'visit' && !sky) walk(dt);
         const step = (v, g, s) => (v < g ? Math.min(g, v + dt * s) : Math.max(g, v - dt * s));
         cloud = step(cloud, cloudGoal, 0.17); night = step(night, nightGoal, 0.28);
@@ -367,6 +433,8 @@ const MishkanGame = (function () {
         exposure += (wanted - exposure) * (1 - Math.exp(-dt * 1.8));
         const parts = [];
         Object.keys(meshes).forEach(id => { const t = built(id); if (t >= 0) meshes[id].forEach(p => parts.push({ mesh: p.mesh, t: t, mode: t > S.PARTS[id].time + 6 ? 0 : p.mode, fade: p.fade && mode === 'visit' && !sky ? 1 : 0 })); });
+        if (mode === 'play' && trial) parts.push(...trialParts());
+        if (mode === 'play' && guide && C.current(game)) meshes[C.current(game).id].forEach(p => parts.push({ mesh: p.mesh, t: 99, fade: 2, noShadow: true }));
         parts.push({ mesh: camp, t: 9, far: true }, { mesh: land, t: 9, far: true });
         // Le camp : ce qui est dans l'image, et, près de soi, les habitants. Les ombres suivent celui qui marche hors de la cour (par pas de seize coudées : on ne les recalcule qu'alors).
         const out = mode === 'visit' && !sky && !C.inHoly(walker) && (walker.x < -6 || walker.x > 116 || walker.z < -6 || walker.z > 56);
@@ -484,6 +552,7 @@ const MishkanGame = (function () {
         timers.clear();
         mode = 'title';
         game = null;
+        trial = null; guide = false;
         Object.keys(keys).forEach(k => { keys[k] = false; });
         const old = canvas, gl = engine && old.getContext('webgl2'), lose = gl && gl.getExtension('WEBGL_lose_context');
         engine = canvas = null;
@@ -519,7 +588,7 @@ const MishkanGame = (function () {
 
     // `debug` sert aux essais : avancer d'une image à la fois, regarder l'état.
     // `ui` : ce que « La montée à Jérusalem » (js/app/aliya-game.js) partage avec ce jeu.
-    return { open, close, ui: { el, button, hebrew, sound, buzz, wide, turnHint }, debug: { draw: ms => draw(ms), start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { fly(v === true ? 'camp' : v || ''); }, goTo, pause, resume }) } };
+    return { open, close, ui: { el, button, hebrew, sound, buzz, wide, turnHint }, debug: { draw: ms => draw(ms), picture, start, pick, where, visit, showTitle, info: () => ({ mode, clock, walker, game, cam, night, cloud, exposure, quality: engine && engine.quality }), set: f => f({ walker, turn, night: v => { night = nightGoal = v; shadowUntil = clock + 1; }, sky: v => { fly(v === true ? 'camp' : v || ''); }, goTo, pause, resume }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js).

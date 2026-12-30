@@ -33,39 +33,39 @@
     // Les étapes, dans l'ordre d'Exode 40. `spots` : les endroits proposés, le premier est le bon. `hint` : l'aide après une erreur de choix ; `where` : après une erreur de place.
     var STEPS = [
         { id: 'sockets', he: 'אֲדָנִים', name: 'Les socles d’argent', ref: 'Exode 40:18 ; 26:19-25', hint: 'On commence par ce qui touche le sol et porte tout le reste.',
-            text: 'Deux socles d’argent sous chaque planche : 96 socles en tout. C’est la fondation du Michkan.' },
+            short: 'Ils portent tout le Michkan.', text: 'Deux socles d’argent sous chaque planche : 96 socles en tout. C’est la fondation du Michkan.' },
         { id: 'planks', he: 'קְרָשִׁים', name: 'Les planches dorées', ref: 'Exode 40:18 ; 26:15-25', hint: 'Les socles attendent les murs.',
-            text: '48 planches d’acacia couvertes d’or : 20 au sud, 20 au nord et 8 à l’ouest. Elles sont hautes de 10 coudées, environ 5 mètres !' },
+            short: 'Ce sont les murs, couverts d’or.', text: '48 planches d’acacia couvertes d’or : 20 au sud, 20 au nord et 8 à l’ouest. Elles sont hautes de 10 coudées, environ 5 mètres !' },
         { id: 'bars', he: 'בְּרִיחִים', name: 'Les barres', ref: 'Exode 40:18 ; 26:26-29', hint: 'Il faut quelque chose pour tenir les planches ensemble.',
-            text: 'Cinq barres de chaque côté tiennent les planches. Celle du milieu traverse tout le mur, d’un bout à l’autre.' },
+            short: 'Elles tiennent les planches ensemble.', text: 'Cinq barres de chaque côté tiennent les planches. Celle du milieu traverse tout le mur, d’un bout à l’autre.' },
         { id: 'pillars', he: 'עַמּוּדִים', name: 'Les piliers', ref: 'Exode 40:18 ; 26:32, 37', hint: 'Avant la tente, on dresse ce qui portera les rideaux.',
-            text: 'Quatre piliers au fond pour la parokhet, et cinq à l’entrée pour le rideau de la porte.' },
+            short: 'Ils porteront les rideaux.', text: 'Quatre piliers au fond pour la parokhet, et cinq à l’entrée pour le rideau de la porte.' },
         { id: 'tent', he: 'אֹהֶל', name: 'La tente et ses couvertures', ref: 'Exode 40:19 ; 26:1-14', hint: 'Les murs sont prêts : il manque le toit.',
-            text: 'D’abord les tentures de lin, bleues, pourpres et écarlates. Puis celles en poil de chèvre, et par-dessus les peaux.' },
+            short: 'C’est le toit, en plusieurs couches.', text: 'D’abord les tentures de lin, bleues, pourpres et écarlates. Puis celles en poil de chèvre, et par-dessus les peaux.' },
         { id: 'ark', he: 'אֲרוֹן הָעֵדוּת', name: 'L’arche', ref: 'Exode 40:20-21 ; 25:10-22', hint: 'Le premier objet qui entre est le plus saint.', ask: 'Où va l’arche ?', where: 'L’arche va tout au fond, dans le Saint des saints, à l’ouest.',
-            text: 'Moché y place les Tables, met les barres, puis pose le couvercle d’or avec ses deux kerouvim.',
+            short: 'Moché y place les Tables.', text: 'Moché y place les Tables, met les barres, puis pose le couvercle d’or avec ses deux kerouvim.',
             spots: [{ id: 'ark', label: 'Au fond' }, { id: 'arkDoor', label: 'À l’entrée', x: 45, z: 25 }] },
         { id: 'parokhet', he: 'פָּרֹכֶת', name: 'La parokhet', ref: 'Exode 40:21 ; 26:31-33', hint: 'L’arche doit maintenant être cachée.',
-            text: 'Ce rideau sépare le Saint du Saint des saints. Derrière lui, on ne voit plus l’arche.' },
+            short: 'Ce rideau cache l’arche.', text: 'Ce rideau sépare le Saint du Saint des saints. Derrière lui, on ne voit plus l’arche.' },
         { id: 'table', he: 'שֻׁלְחָן', name: 'La table des pains', ref: 'Exode 40:22-23 ; 25:23-30', hint: 'Vient l’ustensile qui porte douze pains.', ask: 'De quel côté va la table ?', where: 'La table va au nord. Quand on entre, le nord est à droite.',
-            text: 'Elle est au nord. Elle porte douze pains, un par tribu, en deux rangées de six. On les change chaque Chabbat.',
+            short: 'Elle porte douze pains, un par tribu.', text: 'Elle est au nord. Elle porte douze pains, un par tribu, en deux rangées de six. On les change chaque Chabbat.',
             spots: [{ id: 'table', label: 'Nord' }, { id: 'tableS', label: 'Sud', x: 34, z: 27.5 }] },
         { id: 'menorah', he: 'מְנוֹרָה', name: 'La ménorah', ref: 'Exode 40:24-25 ; 25:31-40', hint: 'En face de la table, il faut de la lumière.', ask: 'Où va la ménorah ?', where: 'La ménorah va au sud, en face de la table.',
-            text: 'Elle est au sud, en face de la table. Elle est faite d’un seul bloc d’or, avec sept lampes. Moché les allume !',
+            short: 'Sept lampes, dans un seul bloc d’or.', text: 'Elle est au sud, en face de la table. Elle est faite d’un seul bloc d’or, avec sept lampes. Moché les allume !',
             spots: [{ id: 'menorah', label: 'Sud' }, { id: 'menorahC', label: 'Au milieu', x: 43, z: 25 }, { id: 'menorahN', label: 'Nord', x: 41, z: 22.5 }] },
         { id: 'goldAltar', he: 'מִזְבַּח הַזָּהָב', name: 'L’autel d’or', ref: 'Exode 40:26-27 ; 30:1-8', hint: 'Il reste un ustensile d’or, pour l’encens.', ask: 'Où va l’autel d’or ?', where: 'L’autel d’or va au milieu, devant la parokhet.',
-            text: 'Il est au milieu, devant la parokhet. On y brûle l’encens, la ketoret, chaque matin et chaque soir.',
+            short: 'On y brûle l’encens, matin et soir.', text: 'Il est au milieu, devant la parokhet. On y brûle l’encens, la ketoret, chaque matin et chaque soir.',
             spots: [{ id: 'goldAltar', label: 'Au milieu' }, { id: 'goldAltarN', label: 'Au nord', x: 45, z: 22 }, { id: 'goldAltarS', label: 'Au sud', x: 45, z: 28 }] },
         { id: 'massakh', he: 'מָסַךְ הַפֶּתַח', name: 'Le rideau de l’entrée', ref: 'Exode 40:28 ; 26:36-37', hint: 'L’intérieur est fini : on ferme la porte.',
-            text: 'Un rideau brodé ferme l’entrée, à l’est, du côté où le soleil se lève.' },
+            short: 'Ce rideau ferme l’entrée, à l’est.', text: 'Un rideau brodé ferme l’entrée, à l’est, du côté où le soleil se lève.' },
         { id: 'altar', he: 'מִזְבַּח הָעֹלָה', name: 'L’autel de cuivre', ref: 'Exode 40:29 ; 27:1-8', hint: 'Dehors, devant l’entrée, brûle un feu.', ask: 'Où va le grand autel ?', where: 'Le grand autel va devant l’entrée du Michkan, dans la cour.',
-            text: 'Il est dans la cour, devant l’entrée. On y monte par une rampe, au sud, car la Torah interdit les marches.',
+            short: 'Les cohanim y montent par une rampe.', text: 'Il est dans la cour, devant l’entrée. On y monte par une rampe, au sud, car la Torah interdit les marches.',
             spots: [{ id: 'altar', label: 'Devant l’entrée' }, { id: 'altarN', label: 'Sur le côté', x: 40, z: 10 }] },
         { id: 'laver', he: 'כִּיּוֹר', name: 'La cuve', ref: 'Exode 40:30-32 ; 30:17-21', hint: 'Avant de servir, les cohanim se lavent les mains et les pieds.', ask: 'Où va la cuve ?', where: 'La cuve va entre la Tente et l’autel, un peu vers le sud.',
-            text: 'Elle est entre la Tente et l’autel. Les cohanim s’y lavent les mains et les pieds avant de servir.',
+            short: 'Les cohanim s’y lavent les mains et les pieds.', text: 'Elle est entre la Tente et l’autel. Les cohanim s’y lavent les mains et les pieds avant de servir.',
             spots: [{ id: 'laver', label: 'Entre la Tente et l’autel' }, { id: 'laverE', label: 'Près de la porte', x: 88, z: 25 }] },
         { id: 'court', he: 'חָצֵר', name: 'La cour et sa porte', ref: 'Exode 40:33 ; 27:9-19', hint: 'Il ne reste qu’à entourer le tout.',
-            text: 'Des toiles de lin blanc autour de 100 coudées sur 50, et un rideau de couleurs pour la porte. Moché a fini l’ouvrage !' }
+            short: 'Des toiles de lin blanc entourent le tout.', text: 'Des toiles de lin blanc autour de 100 coudées sur 50, et un rideau de couleurs pour la porte. Moché a fini l’ouvrage !' }
     ];
     var END = { he: 'וַיְכַס הֶעָנָן אֶת אֹהֶל מוֹעֵד וּכְבוֹד ה׳ מָלֵא אֶת הַמִּשְׁכָּן', ref: 'Exode 40:34', text: 'Alors la nuée enveloppa la Tente d’assignation et la majesté du Seigneur remplit le Tabernacle.' };   // Bible du Rabbinat (data/tanakh/exode.json)
 
@@ -129,6 +129,12 @@
         if (g.phase !== 'place' || !g.spots.some(function (s) { return s.id === spotId; })) return '';
         if (spotId !== current(g).spots[0].id) { g.clean = false; g.spots = g.spots.filter(function (s) { return s.id !== spotId; }); return 'wrong'; }
         return built(g);
+    }
+    // Une pièce choisie trop tôt : 'fall' (rien ne la porte encore, elle tombe), 'back' (elle tiendrait, mais ce n'est pas son tour : elle repart), 'there' (déjà posée).
+    var NEEDS = { planks: 'sockets', bars: 'planks', tent: 'planks', parokhet: 'pillars', massakh: 'pillars' };
+    function trial(g, id) {
+        var done = function (x) { return g.results.some(function (r) { return r.id === x; }); };
+        return done(id) ? 'there' : NEEDS[id] && !done(NEEDS[id]) ? 'fall' : 'back';
     }
     function built(g) { g.phase = 'show'; g.spots = []; g.results.push({ id: current(g).id, right: g.clean }); return 'built'; }
     function next(g) {
@@ -306,6 +312,6 @@
         return best;
     }
 
-    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, top: top, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, current: current, choose: choose, place: place,
+    return { PLACES: PLACES, STEPS: STEPS, END: END, VISIT: VISIT, NOTES: NOTES, RAMP: RAMP, rampY: rampY, top: top, WALLS: WALLS, POSTS: POSTS, VEIL_X: VEIL_X, INNER: INNER, step: step, spot: spot, createGame: createGame, trial: trial, current: current, choose: choose, place: place,
         next: next, found: found, walk: walk, atVeil: atVeil, walkInner: walkInner, near: near, inHoly: inHoly, blocked: blocked, clear: clear, OUT: OUT, CAMPS: CAMPS, PRINCES: PRINCES, camp: camp, campAt: campAt, campDoor: campDoor };
 }));
