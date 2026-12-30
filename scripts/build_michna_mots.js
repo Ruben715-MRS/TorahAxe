@@ -49,6 +49,24 @@ function read(id) {
     return out;
 }
 
+// Une expression réunie à un endroit doit l'être partout (le test le vérifie aussi) : liste toutes les michnayot à corriger d'un coup.
+function splitPhrases(chapters) {
+    const bare = key => key.replace(/^ו/, ''), phrases = new Set(), found = [];
+    const all = Object.entries(chapters).flatMap(([c, ms]) => ms.map((rows, i) => [(Number(c) + 1) + '.' + (i + 1), rows]));
+    all.forEach(([, rows]) => rows.forEach(r => { if (r[0].includes(' ')) phrases.add(bare(r[0])); }));
+    all.forEach(([ref, rows]) => {
+        const words = [], starts = new Map();
+        rows.forEach(r => { const keys = r[0].split(' '); starts.set(words.length, keys.length); words.push(...keys); });
+        phrases.forEach(p => {
+            const len = p.split(' ').length;
+            for (let at = 0; at + len <= words.length; at++) {
+                if (bare(words.slice(at, at + len).join(' ')) === p && ![...starts].some(([from, n]) => from <= at && from + n >= at + len)) found.push(ref + ' : « ' + p + ' » découpé autrement ailleurs');
+            }
+        });
+    });
+    return found;
+}
+
 function build(id) {
     const he = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8')).chapters;
     const src = read(id), chapters = {}, errors = [];
@@ -68,6 +86,7 @@ function build(id) {
         });
         (chapters[c] = chapters[c] || [])[i] = rows;
     });
+    errors.push(...splitPhrases(chapters));
     Object.keys(chapters).forEach(c => { if (chapters[c].length !== he[c].length || chapters[c].includes(undefined)) errors.push('chapitre ' + (Number(c) + 1) + ' incomplet'); });
     if (errors.length) throw new Error(errors.join('\n'));
     const body = Object.keys(chapters).map(c => JSON.stringify(c) + ':[\n' + chapters[c].map(rows => '[\n' + rows.map(r => JSON.stringify(r)).join(',\n') + '\n]').join(',\n') + '\n]').join(',\n');
