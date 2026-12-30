@@ -464,6 +464,23 @@
         if (left <= Math.max(0.05, t.v * dt)) { t.a = STOPS[t.next].a; t.v = 0; t.rest = TRAIN.rest; t.next = (t.next + 1) % STOPS.length; } else t.a = mod(t.a - t.v * dt / TRAIN.r, TAU);
         return t;
     }
+    // Les noms des parachiot en lettres latines, tels qu'on les lit partout dans l'application (data/torah/parashot.json).
+    const PARACHA_NAMES = ['Béréchit', "Noa'h", 'Lekh Lekha', 'Vayéra', 'Hayé Sara', 'Toledot', 'Vayétsé', "Vayichla'h", 'Vayéchev', 'Miqqets', 'Vayigach', "Vayé'hi", 'Chemot', "Va'éra", 'Bo', "Béchalla'h", 'Yitro', 'Michpatim', 'Térouma', 'Tétsavé', 'Ki Tissa', 'Vayaqhel', 'Pekoudé', 'Vayikra', 'Tsav', 'Chemini', 'Tazria', 'Metsora', "A'hare Mot", 'Qedoshim', 'Emor', 'Béhar', 'Béhoukotaï', 'Bamidbar', 'Nasso', "Béha'alotekha", "Chela'h", "Qora'h", "'Houqat", 'Balaq', "Pinh'as", 'Matot', 'Masé', 'Devarim', "Va'et'hanan", 'Ékev', "Ré'é", 'Choftim', 'Ki Tetsé', 'Ki Tavo', 'Nitsavim', 'Vayélekh', "Ha'azinou", 'Vézot Ha-Bérakha'];
+    const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    // L'arrêt devant lequel on se tient, au pied du bord : son rang dans STOPS, ou -1.
+    function stopNear(w) { const r = Math.hypot(w.x, w.z); return r < R.edge - 36 || r > R.edge ? -1 : STOPS.findIndex(s => apart(s.a, angleAt(w.x, w.z)) * TRAIN.r < 13); }
+    // L'arrêt le plus proche d'un angle.
+    const nearestStop = a => STOPS.reduce((best, s, k) => (apart(s.a, a) < apart(STOPS[best].a, a) ? k : best), 0);
+    // La place du joueur : le banc de derrière du deuxième wagon. `ahead` : à quelle distance devant le milieu du train ; `y` : le dessous du personnage assis ; `s` : sa taille.
+    const SEAT = { bench: 3.2, floor: 2.45, back: -1.2, front: 2.1, first: TRAIN.head - 10.3, ahead: TRAIN.head - 10.3 - TRAIN.wagon - 1.2, s: 0.86 };
+    const seatY = s => TRAIN.y + SEAT.bench - 1.25 * s;
+    // Où l'on descend : au pied du bord, à la hauteur du train, sur un sol plat et libre, dans le même mois.
+    function landing(at, a) {
+        const month = monthAt(Math.sin(a) * 400, -Math.cos(a) * 400), spots = []; for (let r = R.edge - 7; r > R.plaza + 40; r -= 3) for (let d = -60; d <= 60; d += 3) spots.push([R.edge - 7 - r + Math.abs(d) * 0.8, r, d]);
+        const free = (x, z) => { const y = at.heightAt(x, z); return y < 3 && monthAt(x, z) === month && Math.abs(at.floorAt(x, z, y) - y) < 0.3 && !at.touching(x, z, y); };
+        const good = spots.sort((p, q) => p[0] - q[0]).find(p => { const b = a + p[2] / p[1], x = Math.sin(b) * p[1], z = -Math.cos(b) * p[1]; return free(x, z) && [0, 1, 2, 3, 4, 5, 6, 7].every(k => free(x + 2.4 * Math.sin(k * TAU / 8), z + 2.4 * Math.cos(k * TAU / 8))); });
+        if (!good) return entry(month); const b = a + good[2] / good[1], x = Math.sin(b) * good[1], z = -Math.cos(b) * good[1]; return walker(x, z, b - Math.PI / 2 - 0.4, at.heightAt(x, z));
+    }
 
-    return { BOOKS, PARACHOT, TRAIN, STOPS, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, STOPS, stopNear, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

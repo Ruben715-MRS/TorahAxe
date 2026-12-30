@@ -362,7 +362,7 @@ test('en Av, Tou BéAv : les jeunes filles dansent en blanc, sans attendre, au m
     assert.ok(Math.hypot(place[1] - C.TEMPLE.front, place[2]) > 60);
     assert.strictEqual(Q.placeAt('Av', [Q.VINES.u, Q.VINES.v])[0], 'toubeav');
 });
-test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la fête, il ne dit pas seulement que ce n’est pas le jour', () => {
+test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la fête, il ne dit pas seulement que ce n’est pas le jour', () => {
     const app = f => read('js/app/' + f), files = fs.readdirSync(path.join(__dirname, '../js/app')), P = require('../js/periodsData.js').PERIODS, HC = require('../js/hebrewCalendarCore.js');
     const opened = C.MONTHS.map(m => m.open).concat(...ids.map(id => [Q.QUESTS[id].open].concat(Q.QUESTS[id].places.map(p => p[4]))), 'openPessah', 'openPourim', 'openChavouot').filter(Boolean), feasts = HC.feastsOf(5787, false).map(f => f.id);
     new Set(opened).forEach(name => {
@@ -419,7 +419,7 @@ test('les confettis partent d’un canon, montent, redescendent, et tiennent dan
     assert.ok(at(S.BURST).every(p => p[7] === 0), 'ils s’effacent'); const all = [0.1, 2.9, 5.7].map(age => ({ x: 0, y: 3, z: 0, age, seed: 2, much: 1 })); assert.ok(S.puffs(3, { bursts: all, party: { x: 0, z: 0, much: 1 } }).length < 520);
     assert.match(S.shaders.puffFs, /vK\.x>3\.5&&vK\.x<4\.5/); assert.strictEqual(Q.CANNONS.length, 4);
 });
-test('la musique d’Adar : seize mesures pleines, l’air de « Michénikhnas Adar », et le réglage du son est respecté', () => {
+test('la musique d’Adar : seize mesures pleines, l’air de « Michénikhnas Adar », et le réglage du son est respecté', () => {
     const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.song = ADAR_SONG; this.band = playAdarBand; this.state = () => WHEEL_BANDS.adar.on; this.appSettings = appSettings;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
     assert.strictEqual(box.song.length, 16); box.song.forEach((b, n) => assert.strictEqual(b[0].reduce((s, q) => s + q[1], 0), 8, 'mesure ' + n));
     // Sol mi do do do do do do… sol mi ré do ré do mi (ici en ré).
@@ -428,7 +428,7 @@ test('la musique d’Adar : seize mesures pleines, l’air de « Michénikhnas A
 });
 
 // --- Éloul, le linge des 'hallot, et les dix jours de Tichri ---
-test('la musique d’Éloul : « Adon HaSeli’hot », note pour note, et le réglage du son est respecté', () => {
+test('la musique d’Éloul : « Adon HaSeli’hot », note pour note, et le réglage du son est respecté', () => {
     const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.song = ELUL_SONG; this.band = playElulBand; this.state = () => WHEEL_BANDS.elul.on;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
     assert.strictEqual(box.song.length, 16); box.song.forEach((b, n) => assert.strictEqual(b[0].reduce((s, q) => s + q[1], 0), 8, 'mesure ' + n));
     const notes = n => box.song[n][0].map(q => 'mi fa fa# sol sol# la la# si do do# ré ré#'.split(' ')[(q[0] + 12) % 12]).join(' ');
@@ -584,7 +584,7 @@ test('la carte : les mois à partir de Nissan ou de Tichri, au choix, et le choi
     const js = read('js/app/year-wheel.js'), css = read('css/mishkan-game.css'); assert.match(js, /savePrefs\(PREFS_KEY, \{ hero, order,/); assert.match(js, /order = p\.order === 'Tishri' \? 'Tishri' : 'Nisan'/); assert.match(css, /\.yw-order \{/);
     const year = C.MONTHS.map((m, i) => i).concat('adar2'), from = year.indexOf(rank('Tishri')); assert.deepStrictEqual(year.slice(from).concat(year.slice(0, from)), [6, 7, 8, 9, 10, 11, 'adar2', 0, 1, 2, 3, 4, 5]);
 });
-test('Nissan : la banderole « Pessah cacher vésaméa’h » se lit dans le bon sens, depuis la cour', () => {
+test('Nissan : la banderole « Pessah cacher vésaméa’h » se lit dans le bon sens, depuis la cour', () => {
     const B = C.BANNER, m = S.NISAN.houses(), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.photo) out.push([m.v[k], m.v[k + 1], m.v[k + 12], m.v[k + 13]]);
     assert.ok(out.length > 200, 'dessinée : ' + out.length); assert.ok(out.every(p => p[2] > B.uv[0] && p[2] < B.uv[2] && p[3] > B.uv[1] && p[3] < B.uv[3]), 'rien que sa place dans l’image');
     // Le lecteur regarde vers le centre : sa droite est du côté des x négatifs, et le haut de l'image est en haut.
@@ -693,4 +693,19 @@ test('sur le balcon d’Adar II, on n’entre pas dans les murs : ni en courant,
     } }); assert.ok(far > 28, 'on va jusqu’au garde-corps');
     // Et l’on passe toujours d’Adar au balcon, puis retour.
     const w = C.walker(0, -410, 0); assert.ok(walk(solid, w, [[0, -430], [0, -450], [0, -B.u - 5], [0, -450], [0, -430], [0, -410]]));
+});
+test('on monte dans le train à chaque arrêt, et l’on en descend partout, à pied sec', () => {
+    assert.deepStrictEqual(C.PARACHA_NAMES, JSON.parse(read('data/torah/parashot.json')).parashot.map(p => p.fr).concat(C.PARACHA_NAMES.length > 53 && JSON.parse(read('data/torah/parashot.json')).parashot.length === 53 ? ['Vézot Ha-Bérakha'] : []));
+    const feet = C.MONTHS.map((m, i) => onFoot(i)), reach = w => { const i = C.monthAt(w.x, w.z), p = C.toLocal(i, w.x, w.z); return feet[i](p[0], p[1], 1.8); };
+    // Au pied de chaque panneau, on peut se tenir devant l’arrêt, en venant à pied de l’entrée du mois.
+    C.STOPS.forEach((s, k) => { let ok = false; for (let r = 390; r < 424 && !ok; r += 3) for (let d = -12; d <= 12 && !ok; d += 3) { const a = s.a + d / 436, w = C.walker(Math.sin(a) * r, -Math.cos(a) * r); ok = C.stopNear(w) === k && !solid.touching(w.x, w.z, 0) && reach(w); } assert.ok(ok, 'arrêt ' + C.PARACHOT[s.n].he); assert.strictEqual(C.nearestStop(s.a), k); });
+    // Où que soit le train, on descend dans le mois devant lequel il passe, tout près, et l’on rejoint l’entrée.
+    for (let k = 0; k < 360; k++) { const a = (k + 0.5) / 360 * C.TAU, w = C.landing(solid, a), at = 'angle ' + k; assert.strictEqual(C.monthAt(w.x, w.z), C.monthAt(Math.sin(a) * 400, -Math.cos(a) * 400), at); assert.ok(!solid.inside(w) && w.y < 3, at); assert.ok(Math.hypot(w.x - Math.sin(a) * 420, w.z + Math.cos(a) * 420) < 75, at + ' : ' + Math.hypot(w.x - Math.sin(a) * 420, w.z + Math.cos(a) * 420)); assert.ok(reach(w), at + ' : on ne rejoint pas l’entrée'); }
+});
+test('dans le train, les enfants sont assis : les jambes devant, les pieds sur le plancher, la tête au-dessus du bord', () => {
+    ['boy', 'girl', 'kid'].forEach(id => {
+        const s = id === 'kid' ? 0.8 : C.SEAT.s, m = S.TRAIN.sit(S.PEOPLE[id](), id === 'girl'), y0 = C.seatY(s) - C.TRAIN.y; let low = 9, high = -9, ahead = 9;
+        for (let k = 0; k < m.v.length; k += 14) { low = Math.min(low, y0 + m.v[k + 1] * s); high = Math.max(high, y0 + m.v[k + 1] * s); ahead = Math.min(ahead, m.v[k + 2] * s); }
+        assert.ok(low > C.SEAT.floor - 0.05 && low < C.SEAT.floor + 0.35, id + ' pieds ' + low); assert.ok(high > 4.7, id + ' tête ' + high); assert.ok(ahead < -0.6 && ahead > -1.2, id + ' genoux ' + ahead);
+    });
 });

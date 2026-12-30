@@ -212,7 +212,7 @@
 .yw-where { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px; font-weight: 700; font-size: 18px; text-shadow: 0 1px 8px #000c, 0 1px 2px #000a; white-space: nowrap; overflow: hidden; }
 .yw-where .mg-he { font-size: 25px; line-height: 1.2; color: #ffd873; }
 .yw-count { border-color: var(--gold); }
-/* « L’Égypte » : la flèche vers le but, et la liste du récit. */
+/* « L’Égypte » : la flèche vers le but, et la liste du récit. */
 .eg-way { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 14px; background: #0b1020c9; color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
 .eg-way[hidden] { display: none; }
 .eg-way i { width: 13px; height: 18px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%); }
@@ -233,7 +233,7 @@
 .yw-bottom .mg-visit-note.is-small .yw-text, .yw-bottom .mg-visit-note.is-small .yw-small { display: none; }
 .yw-bottom .mg-visit-note.is-small b { margin: 0; }
 .yw-bottom .mg-visit-note.is-small .mg-btn { width: auto; margin: 0; }
-/* La croix d'un panneau : elle le réduit à son titre, puis devient un « + » pour le rouvrir. */
+/* La croix d'un panneau : elle le réduit à son titre, puis devient un « + » pour le rouvrir. */
 .yw-bottom .mg-visit-note.is-card { position: relative; }
 .yw-bottom .mg-visit-note.is-card b { padding-right: 34px; }
 .yw-fold { position: absolute; top: 0; right: 0; width: 46px; height: 44px; padding: 0; border: 0; background: none; color: var(--soft); font-size: 26px !important; line-height: 1; }
@@ -243,6 +243,12 @@
 .yw-bottom .mg-visit-note.is-title { width: fit-content; cursor: pointer; }
 .yw-bottom .mg-visit-note.is-title > :not(b):not(.yw-fold) { display: none; }
 .yw-bottom .mg-visit-note.is-title .yw-fold { transform: rotate(45deg); }
+/* À bord du train : la paracha à gauche, « Descendre » à droite. */
+.mg-bottom.is-ride .mg-visit-note { width: 100%; max-width: 560px; margin: 0 auto; }
+.yw-bottom .mg-visit-note.is-ride { display: flex; align-items: center; justify-content: space-between; gap: 14px; pointer-events: auto; }
+.yw-bottom .mg-visit-note.is-ride[hidden] { display: none; }
+.mg-visit-note.is-ride .yw-text { display: block; font-size: 14px; color: var(--soft); }
+.mg-visit-note.is-ride .mg-btn { flex: none; width: auto; margin: 0; }
 .yw-acts { display: flex; gap: 8px; }
 .yw-acts .mg-btn { flex: 1; }
 .yw-bottom .mg-visit-note.is-small .is-quiet { display: none; }

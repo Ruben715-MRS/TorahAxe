@@ -55,10 +55,26 @@
         const m = wheels(new M(), [-2.7, 2.7], 0.8), L = T.wagon / 2 - 0.45, c = PAINT[k];
         m.box(-L - 0.5, 0.95, -0.3, L + 0.5, 1.25, 0.3).style(COL.wood, MAT.wood).box(-L, 1.2, -1.75, L, 1.55, 1.75, 0.05);
         m.style(c, MAT.plain).box(-L, 1.5, 1.6, L, 4, 1.8, 0.05).box(-L, 1.5, -1.8, L, 4, -1.6, 0.05).box(-L, 1.5, -1.7, -L + 0.2, 4.3, 1.7, 0.05).box(L - 0.2, 1.5, -1.7, L, 4.3, 1.7, 0.05);
-        m.style(COL.brass, MAT.gold); [-1.7, 1.7].forEach(z => m.rod([-L, 4.05, z], [L, 4.05, z], 0.15, 8)); [-L + 0.1, L - 0.1].forEach(x => m.rod([x, 4.35, -1.7], [x, 4.35, 1.7], 0.15, 8));
-        m.style(CREAM, MAT.wood).box(-1.6, 1.5, -1.5, -0.9, 2.3, 1.5, 0.05).box(1.7, 1.5, -1.5, 2.4, 2.3, 1.5, 0.05);
+        m.style(COL.brass, MAT.gold); [-1.7, 1.7].forEach(z => m.rod([-L, 4.05, z], [L, 4.05, z], 0.15, 8)); [-L + 0.1, L - 0.1].forEach(x => { m.rod([x, 4.35, -1.7], [x, 4.35, 1.7], 0.15, 8); [-1.7, 1.7].forEach(z => { m.rod([x, 1.3, z], [x, 4.35, z], 0.15, 8); m.ball(x, 4.38, z, 0.22, 10); }); });   // un montant et sa boule à chaque coin : les quatre barres s'y rejoignent
+        // Le plancher, puis les deux bancs et leurs dossiers : assis, un enfant dépasse du bord des épaules et de la tête.
+        m.style(COL.wood, MAT.wood).box(-L + 0.2, 1.5, -1.6, L - 0.2, C.SEAT.floor, 1.6); [C.SEAT.back, C.SEAT.front].forEach(x => m.style(CREAM, MAT.wood).box(x - 0.45, C.SEAT.floor - 0.05, -1.5, x + 0.4, C.SEAT.bench, 1.5, 0.05).box(x - 0.62, C.SEAT.floor - 0.05, -1.5, x - 0.44, C.SEAT.bench + 0.6, 1.5, 0.05));
         name(m, FIRST[k], min(2 * L - 0.8, 7), 0, 2.72, 1.84); put(m, s => name(s, FIRST[k], min(2 * L - 0.8, 7), 0, 2.72, 1.84), [0, 0, 0], { yaw: PI });
         return m;
     }
-    Object.assign(S, { TRAIN: { rails, stops, engine, wagon } });
+    // Une personne assise : les cuisses partent vers l'avant à la hauteur des hanches, les jambes pendent à partir du genou. Le bas de la tunique, derrière et sur les côtés, se pose sur le banc ; une robe (`dress`) suit les jambes.
+    function sit(m, dress) {
+        const out = new M(), v = out.v = m.v.slice(), hip = 1.42, knee = 0.8, smooth = C.smooth; out.i = m.i.slice(); out.n = m.n;
+        for (let k = 0; k < v.length; k += 14) {
+            const y = v[k + 1], z = v[k + 2], leg = v[k + 11] > 1 && v[k + 11] < 1.7; if (!leg || y > hip) continue;
+            v[k + 10] = v[k + 11] = 0;
+            if (z > 0.24 || (!dress && Math.abs(v[k]) > 0.4)) { v[k + 1] = Math.max(y, 1.27); continue; }
+            // `bend` : 0 debout, 1 couché vers l'avant ; au genou, il revient à 0. L'épaisseur de la jambe, z, tourne avec elle.
+            const bend = smooth(hip, hip - 0.2, y) * smooth(knee - 0.2, knee, y), a = bend * PI / 2, down = hip - y, along = min(down, hip - knee), drop = Math.max(0, down - along);
+            const on = smooth(0, 0.2, down), ny = v[k + 4], nz = v[k + 5];
+            v[k + 1] = hip - drop - (1 - on) * along - z * sin(a); v[k + 2] = -along * on + z * cos(a);
+            v[k + 4] = ny * cos(a) - nz * sin(a); v[k + 5] = nz * cos(a) + ny * sin(a);
+        }
+        return out;
+    }
+    Object.assign(S, { TRAIN: { rails, stops, engine, wagon, sit } });
 }(typeof self !== 'undefined' ? self : this));
