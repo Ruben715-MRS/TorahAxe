@@ -3472,6 +3472,8 @@ window.TORAHAXE_UI = {
    "michna_sedarim_label": "Orders of the Mishnah",
    "michna_source": "Mishnah: Sefaria, Torat Emet 357 (CC BY-NC license: non-commercial use); Bikkurim 1 to 3: Romm edition, Vilna 1913 (public domain).",
    "michna_src_bartenura": "Bartenura: Sefaria, Torat Emet (CC BY-NC: non-commercial use).",
+   "michna_src_fr_torahaxe": "French translation: TorahAxe, from the Hebrew.",
+   "michna_src_fr_own": "Mishnah {list} of this chapter, not translated by Schwab: TorahAxe translation from the Hebrew.",
    "michna_src_fr_rivon": "French translation: Maximes des Pères, Rabbi Rivon Krygier (2023), via Sefaria (CC BY-NC: non-commercial use).",
    "michna_src_gra": "Gra: Eliyahu Rabbah (Vilna 1901) and commentary on Avot (Vilna 1836), via Sefaria (public domain).",
    "michna_src_melekhet": "Melechet Shlomo: Sefaria, Romm edition, Vilna 1913 (public domain).",
