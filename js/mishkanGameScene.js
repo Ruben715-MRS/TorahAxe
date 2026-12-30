@@ -41,6 +41,15 @@ void main(){
  if(uMode==1){float k=clamp(t/.65,0.,1.);float e=1.-(1.-k)*(1.-k)*(1.-k);p.y+=aAnim.y*(1.-e);vAppear=t>0.?1.:0.;}
  else if(uMode==2){vAppear=smoothstep(0.,1.7,t)*1.02-aAnim.y;}
  else if(uMode==3){float k=clamp(t/1.1,0.,1.);float e=1.-(1.-k)*(1.-k)*(1.-k);if(aAnim.y>0.)p.x+=aAnim.y*(1.-e);else p.y-=aAnim.y*(1.-e);vAppear=t>0.?1.:0.;}
+ // Une pièce posée trop tôt : elle arrive, puis tombe. 4 : les murs s'ouvrent vers l'extérieur ; 5 : l'étoffe ou les barres s'affaissent. Le sable les avale à la fin.
+ else if(uMode==4||uMode==5){
+  float k=clamp((uT-.6-aAnim.x*.1)/.7,0.,1.);k*=k;
+  if(uMode==5)p.y=mix(p.y,.12+.2*fract(p.y*.37),k);
+  else{float a=1.54*k,c=cos(a),s=sin(a);
+   if(aPos.x<20.02){float r=p.x-20.;p.x=20.+r*c-p.y*s;p.y=p.y*c+r*s;vNor.xy=vec2(aNor.x*c-aNor.y*s,aNor.y*c+aNor.x*s);}
+   else{float d=aPos.z<25.?-1.:1.,z0=25.+5.*d,r=(p.z-z0)*d;p.z=z0+d*(r*c+p.y*s);p.y=p.y*c-r*s;float n=aNor.z*d;vNor.y=aNor.y*c-n*s;vNor.z=d*(n*c+aNor.y*s);}
+   p.y=max(p.y,.05);}
+  p.y+=8.*pow(1.-clamp(uT/.45,0.,1.),2.)-smoothstep(2.3,2.9,uT)*2.5;}
  float w=0.;float ph=p.x*.55+p.z*.6;
  if(vMat==4)w=.16*sin(3.14159*clamp(aUv.y/5.,0.,1.))*sin(uTime*1.3+ph);
  else if(vMat==5||vMat==15)w=.07*(1.-clamp(aUv.y/10.,0.,1.))*sin(uTime*1.1+ph*1.6);
@@ -94,6 +103,8 @@ vec3 embroidery(vec2 p,bool wings,out float gloss){
 void main(){
  if(vAppear<=0.)discard;
  vec3 P=vWorld,E=uEye-P;float dist=length(E);vec3 Vw=E/dist;
+ // La silhouette dorée de la pièce attendue : un point de l'image sur deux, plus vive sur les bords.
+ if(uFade>1.5){if(mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),2.)<.5)discard;float rim=1.-abs(dot(normalize(vNor),Vw)),dim=1.-.72*uRoof*step(19.9,P.x)*step(P.x,50.3)*step(20.,P.z)*step(P.z,30.);o=vec4(dim*vec3(2.6,1.45,.22)*(1.+.3*sin(uTime*3.2)+1.2*rim*rim),1.);return;}
  if(uFade>0.){float k=smoothstep(3.4,1.2,dist)*uFade;if(k>hash(vec3(gl_FragCoord.xy,1.)))discard;}
  vec3 N=normalize(vNor);if(vMat!=12&&dot(N,Vw)<0.)N=-N;vec3 G0=N;
  vec3 base=vCol;float metal=0.,rough=.85,thin=0.,ao=1.;float near=smoothstep(60.,8.,dist);
@@ -644,6 +655,13 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
         end: [[128, 11, 44], [40, 13, 24], 50]
     };
 
+    // La photo de chaque pièce, pour les cartes à choisir : seule sur le sable. [œil, cible, ouverture], pour une image de trois sur deux.
+    const PICTURES = {
+        sockets: [[52.5, 4.2, 37.5], [47, 0.4, 30.6], 30], planks: [[66, 15, 56], [34, 4, 25], 34], bars: [[55, 7, 38.5], [45, 5, 28.5], 44], pillars: [[76, 11, 38], [43, 4.4, 25], 34], tent: [[72, 20, 58], [34, 5, 25], 34],
+        ark: [[32, 5.2, 30], [25, 2, 25], 38], parokhet: [[48, 6, 30], [30, 4.8, 25], 38], table: [[39, 4.6, 28], [34, 1.6, 22.5], 36], menorah: [[35.6, 3.2, 34.2], [34, 1.75, 27.5], 34], goldAltar: [[42, 4, 29], [37, 1.4, 25], 30],
+        massakh: [[72, 6, 32], [50.6, 4.8, 25], 38], altar: [[84, 13, 48], [62.5, 2, 28], 40], laver: [[62, 4.6, 38], [55.3, 1.6, 32], 34], court: [[172, 46, 86], [50, 0, 25], 36]
+    };
+
     // --- La lumière selon l'heure (0 : le matin, 1 : la nuit) -------------------------------------------------------------------------------------------
     const DAY = { sun: G.V.norm([0.74, 0.44, 0.56]), sunC: [4.9, 3.75, 2.45], zen: [0.07, 0.2, 0.58], hor: [0.5, 0.56, 0.68], gnd: [0.34, 0.225, 0.13] };
     const NIGHT = { sun: G.V.norm([0.45, 0.62, 0.55]), sunC: [0.16, 0.22, 0.4], zen: [0.006, 0.013, 0.045], hor: [0.03, 0.045, 0.1], gnd: [0.02, 0.022, 0.035] };
@@ -714,5 +732,5 @@ void main(){vec3 c=texture(uTex,vUv).rgb+texture(uGlow,vUv).rgb*uBloom;vec2 q=vU
         return out;
     }
 
-    root.MishkanGameScene = { shaders: { common, sceneVs, sceneFs, skyFs, puffVs, puffFs, postFs }, PARTS, VIEWS, pan, land, camp, campMesh, figures, folk, signs, light, puffs, dustOf, LAMPS };
+    root.MishkanGameScene = { shaders: { common, sceneVs, sceneFs, skyFs, puffVs, puffFs, postFs }, PARTS, VIEWS, PICTURES, pan, land, camp, campMesh, figures, folk, signs, light, puffs, dustOf, LAMPS };
 }(self));

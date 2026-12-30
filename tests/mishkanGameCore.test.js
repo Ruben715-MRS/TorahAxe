@@ -136,3 +136,19 @@ test('le camp : on arrive chez la bonne tribu, et l’on va à pied de la porte 
     const q = c.at(p[0], p[1]);
     assert.ok(G.blocked(q.x, q.z));
 });
+
+test('une pièce choisie trop tôt : elle tombe si rien ne la porte, repart sinon ; une pièce déjà posée est reconnue', () => {
+    const g = G.createGame({ rng: rng() });
+    const build = id => { while (G.current(g).id !== id) { const s = G.current(g); G.choose(g, s.id); if (s.spots) G.place(g, s.id); G.next(g); } };
+    ['planks', 'bars', 'tent', 'parokhet', 'massakh'].forEach(id => assert.strictEqual(G.trial(g, id), 'fall', id));
+    ['pillars', 'ark', 'table', 'court'].forEach(id => assert.strictEqual(G.trial(g, id), 'back', id));
+    build('bars');
+    assert.strictEqual(G.trial(g, 'tent'), 'back', 'les planches portent la tente');
+    assert.strictEqual(G.trial(g, 'parokhet'), 'fall', 'il manque les piliers');
+    build('court');
+    assert.strictEqual(G.trial(g, 'laver'), 'there');
+});
+
+test('chaque étape a sa phrase courte, bien plus brève que la fiche', () => {
+    G.STEPS.forEach(s => { assert.ok(s.short && s.short.length <= 50, s.id); assert.ok(s.short.length < s.text.length, s.id); });
+});
