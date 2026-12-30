@@ -648,3 +648,17 @@ test('du 770 au Tanya, puis retour : un seul appui ramène au jeu ; venu d’ail
     run('screen-yearwheel', 'read', { direct: true }); run('screen-yearwheel', 'book', null); run('screen-yearwheel', 'read', {}); run('screen-main', 'read', { direct: false }); run('screen-main', 'book', null);
     assert.deepStrictEqual(seen, ['sortie', 'sortie', 'book', 'book', 'shelf']);
 });
+
+test('le train des parachiot : 54 noms, chacun dans son mois de lecture, et des arrêts qui ne se gênent pas', () => {
+    const P = JSON.parse(read('data/torah/parashot.json')).parashot, cal = JSON.parse(read('data/torah/calendar.json')).sabbaths, seen = P.map(() => ({}));
+    assert.deepStrictEqual(C.PARACHOT.map(p => [p.he, p.book + 1]), P.map(p => [p.he, p.book]));
+    Object.keys(cal).forEach(day => { const d = day.split('-').map(Number), h = H.gregorianToHebrew(d[0], d[1], d[2]), id = h.month === 'AdarII' ? 'Adar' : h.month; cal[day].forEach(n => { if (seen[n]) seen[n][id] = (seen[n][id] || 0) + 1; }); });
+    C.PARACHOT.forEach((p, n) => { const s = seen[n]; if (n === 53) return assert.strictEqual(p.month, 6); assert.strictEqual(s[C.MONTHS[p.month].id], Math.max(...Object.values(s)), p.he); });
+    for (let i = 0; i < 12; i++) { const s = C.stopsOf(i); s.forEach((q, k) => { assert.ok(Math.abs(q.v * 440) - q.w / 2 > S.SIGN.w / 2 + 3, 'la plaque du mois reste libre'); assert.ok(q.w > 14); if (k) assert.ok((q.v - s[k - 1].v) * 440 > q.w + 2); }); }
+    assert.deepStrictEqual(C.stopsOf(6).map(q => q.n), [52, 53, 0]); assert.deepStrictEqual(C.stopsOf(7).map(q => q.n), [1, 2, 3, 4]);
+});
+test('le train roule dans le sens de l’année, s’arrête à chaque arrêt et fait le tour', () => {
+    const t = C.train(0), seen = []; let time = 0, last = t.a, turn = 0, resting = true;
+    while (turn < C.TAU && time < 900) { C.ride(t, 1 / 30); time += 1 / 30; const d = (t.a - last + C.TAU) % C.TAU; assert.ok(d * C.TRAIN.r <= C.TRAIN.fast / 30 + 0.1); turn += d; last = t.a; if (t.rest > 0 && !resting) seen.push(C.STOPS.findIndex(s => s.a === t.a)); resting = t.rest > 0; }
+    assert.deepStrictEqual(seen, [1, 2, 3, 4, 5, 6, 0]); assert.ok(time > 180 && time < 330, time + ' s');
+});

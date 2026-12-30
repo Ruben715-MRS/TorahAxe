@@ -190,15 +190,15 @@
     // Et la toupie, qui tourne (js/app/year-wheel.js) ; le panier de beignets.
     const SEVIVON = { u: 254, v: -34 }, DONUTS = { u: 274, v: 14 };
     // La banderole de Pessa'h, au mur de la maison ouverte (js/yearWheelScene.js, `court`) ; `uv` : sa place sur l'image des photos.
-    const BANNER = { w: 18, h: 2.7, uv: [0.4, 652 / 1152, 1, 768 / 1152] };
+    const BANNER = { w: 18, h: 2.7, uv: [0.4, 652 / 2032, 1, 768 / 2032] };
     // L'image des photos, en points ; sous les photos, l'enseigne de 'Hanouka et la Méguila de la tour (js/yearWheelTower.js).
-    const PHOTO = { w: 1280, h: 1152 }, HANOUKA = { w: 9, h: 2.7, uv: [0, 772 / 1152, 400 / 1280, 892 / 1152] }, MEGUILA = { w: 30, h: 6, uv: [0, 896 / 1152, 1, 1] };
+    const PHOTO = { w: 1280, h: 2032 }, HANOUKA = { w: 9, h: 2.7, uv: [0, 772 / 2032, 400 / 1280, 892 / 2032] }, MEGUILA = { w: 30, h: 6, uv: [0, 896 / 2032, 1, 1152 / 2032] };
     // Iyar, dans l'ordre des jours : le drapeau d'Israël (le 5) près de la porte par où l'on arrive de Nissan, la table de Pessah Chéni (le 14) au milieu du mois.
     const FLAG = { u: 326, v: -52 }, SECOND = { u: 322, v: -4 };
     // Tamouz : le panneau du 3 (js/yearWheelMonths.js), tout au début du mois, près de la porte par où l'on arrive de Sivan. Tourné vers elle et vers le chemin rond.
-    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 768 / 1152] };
+    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 768 / 2032] };
     // Tichri : la soucca (js/yearWheelScene.js), son milieu et la moitié de sa profondeur et de sa largeur ; à côté, le panneau des quatre espèces. `uv` : la part de l'image commune qui revient à chaque panneau.
-    const SOUCCA = { u: 372, v: 44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: 73, yaw: 0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 1152] };
+    const SOUCCA = { u: 372, v: 44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: 73, yaw: 0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 2032] };
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
     const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [8, DONUTS.u, DONUTS.v, 7, 7], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6], [6, SOUCCA.u, SOUCCA.v, 12, 16], [6, SPECIES.u - 1, SPECIES.v, 5, 8]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
     // La musique de Souccot, de 0 à 1 : elle commence à une vingtaine de coudées de la soucca, et elle est entière à cinq. `p` : [u, v].
@@ -422,5 +422,43 @@
     // Le lieu du mois en cours, d'après la date hébraïque ({ month, year }) : le rang du mois, ou 'adar2'.
     function placeOfDate(hebrew) { return hebrew.month === 'AdarII' ? 'adar2' : Math.max(0, MONTHS.findIndex(m => m.id === hebrew.month)); }
 
-    return { BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    // Les 54 noms des parachiot, sous les photos : cinq par rang.
+    const CELL_NAME = { w: 256, h: 80, top: 1152 }, parachaCell = n => { const x = n % 5 * CELL_NAME.w, y = CELL_NAME.top + Math.floor(n / 5) * CELL_NAME.h; return [(x + 2) / PHOTO.w, (y + 1) / PHOTO.h, (x + CELL_NAME.w - 2) / PHOTO.w, (y + CELL_NAME.h - 1) / PHOTO.h]; };
+
+    // --- Le train des parachiot ---------------------------------------------------------------------------------------------------------------------------
+    // Une voie sur le dessus du bord, dans le sens de l'année. Chaque paracha a son arrêt, dans le mois où on la lit en général : le mois le plus fréquent dans data/torah/calendar.json (diaspora, 2025 à 2036).
+    // Va'éra tombe aussi souvent en Tévet qu'en Chevat : elle est rangée en Tévet, avec Chemot. Vézot Haberakha se lit à Sim'hat Torah, en Tichri.
+    const BOOKS = [{ he: 'בראשית', color: '#2f7a4c' }, { he: 'שמות', color: '#a5342c' }, { he: 'ויקרא', color: '#2a5da6' }, { he: 'במדבר', color: '#b9691a' }, { he: 'דברים', color: '#67438f' }];
+    // [nom, rang du mois], livre par livre.
+    const PARACHOT = [[
+        ['בראשית', 6], ['נח', 7], ['לך לך', 7], ['וירא', 7], ['חיי שרה', 7], ['תולדות', 8], ['ויצא', 8], ['וישלח', 8], ['וישב', 8], ['מקץ', 9], ['ויגש', 9], ['ויחי', 9]
+    ], [
+        ['שמות', 9], ['וארא', 9], ['בא', 10], ['בשלח', 10], ['יתרו', 10], ['משפטים', 10], ['תרומה', 11], ['תצוה', 11], ['כי תשא', 11], ['ויקהל', 11], ['פקודי', 11]
+    ], [
+        ['ויקרא', 0], ['צו', 0], ['שמיני', 0], ['תזריע', 1], ['מצורע', 1], ['אחרי מות', 1], ['קדשים', 1], ['אמור', 1], ['בהר', 1], ['בחקתי', 1]
+    ], [
+        ['במדבר', 2], ['נשא', 2], ['בהעלותך', 2], ['שלח', 2], ['קרח', 3], ['חקת', 3], ['בלק', 3], ['פינחס', 3], ['מטות', 3], ['מסעי', 3]
+    ], [
+        ['דברים', 4], ['ואתחנן', 4], ['עקב', 4], ['ראה', 4], ['שפטים', 5], ['כי תצא', 5], ['כי תבוא', 5], ['נצבים', 5], ['וילך', 5], ['האזינו', 6], ['וזאת הברכה', 6]
+    ]].flatMap((list, book) => list.map(p => ({ he: p[0], month: p[1], book })));
+    // `open` : les mois dont les arrêts sont construits. `r`, `y` : le milieu de la voie et le dessus des rails ; `wagon` : d'un wagon au suivant ; `head` : du milieu du train au milieu de la locomotive.
+    const RIM_TOP = 6.6, TRAIN = { r: 436, y: RIM_TOP + 0.45, gauge: 1.3, wagon: 9.6, head: 24.6, fast: 14, pull: 3, rest: 5, open: [6, 7] };
+    // Les arrêts d'un mois, dans l'ordre de l'année, de part et d'autre de la grande plaque du mois : { n : la paracha, v : l'angle depuis l'axe du mois, w : la largeur du panneau }. En Tichri, Béréchit vient après Vézot Haberakha.
+    function stopsOf(i) {
+        const all = PARACHOT.map((p, n) => n).filter(n => PARACHOT[n].month === i); if (i === 6) all.push(all.shift());
+        const half = Math.ceil(all.length / 2), from = 37, to = 112;
+        return all.map((n, k) => { const left = k < half, many = left ? half : all.length - half, q = left ? k : k - half, step = (to - from) / many; return { n, v: ((left ? -to : from) + step * (q + 0.5)) / 440, w: Math.min(24, step - 2.4) }; });
+    }
+    const STOPS = [].concat(...TRAIN.open.map(i => stopsOf(i).map(q => ({ n: q.n, a: mod(axisOf(i) + q.v, TAU) }))));
+    // La marche du train : { a : l'angle de son milieu, v : sa vitesse, rest : ce qui reste d'arrêt, next : l'arrêt qui vient }. Il ralentit avant chaque arrêt, attend, puis repart.
+    const train = k => ({ a: STOPS[k || 0].a, v: 0, rest: TRAIN.rest, next: ((k || 0) + 1) % STOPS.length });
+    function ride(t, dt) {
+        if (t.rest > 0) { t.rest -= dt; return t; }
+        const left = mod(STOPS[t.next].a - t.a, TAU) * TRAIN.r;
+        t.v = Math.min(TRAIN.fast, t.v + TRAIN.pull * dt, Math.sqrt(2 * TRAIN.pull * left) + 0.05);
+        if (left <= Math.max(0.05, t.v * dt)) { t.a = STOPS[t.next].a; t.v = 0; t.rest = TRAIN.rest; t.next = (t.next + 1) % STOPS.length; } else t.a = mod(t.a + t.v * dt / TRAIN.r, TAU);
+        return t;
+    }
+
+    return { BOOKS, PARACHOT, TRAIN, STOPS, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

@@ -247,6 +247,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         m.style(COL.pale, MAT.paving).box(-10, -1.5, -R.out, 10, 0.03, -R.rim + 1);
         m.style(COL.wood, MAT.wood).box(-13, 14.4, -R.rim - 1.2, 13, 17.4, -R.rim + 1.2, 0.2); put(m, s => plate(s, 'אדר ב׳', 17, 'night'), [0, 12.4, -R.rim + 1.5], {});
         if (!leap) { m.style(COL.dark, MAT.wood).box(-10, 0, -R.rim - 0.5, 10, 11, -R.rim + 0.3, 0.1).style(COL.brass, MAT.gold); [-6, 0, 6].forEach(x => m.box(x - 0.5, 0.4, -R.rim + 0.2, x + 0.5, 10.6, -R.rim + 0.7, 0.1)); }
+        // Le pont du train, par-dessus le passage.
+        m.style(COL.wood, MAT.wood).box(-11, 5.75, -438.7, 11, 6.56, -433.3, 0.08).style(COL.brass, MAT.gold).box(-11, 5.95, -433.32, 11, 6.35, -433.16).box(-11, 5.95, -438.84, 11, 6.35, -438.68);
         put(m, s => scroll(s, 1), [0, 8.2, -U - 12], { tilt: -0.6 }); m.style(COL.wood, MAT.wood).lathe(0, -U - 12, [[5.4, 0], [5, 1], [1.4, 1.6], [1.2, 4], [3.6, 4.6], [0, 4.7]], 18); if (leap) root.YearWheelQuests.CANNONS2.forEach(p => put(m, cannon, [p[0], 0, p[1]]));
         return m;
     }
@@ -532,6 +534,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         // Les bougies et les lampes : [[x, y, z, taille, éclat], …], y au pied de la flamme. La lueur vacille avec elle.
         (s.candles || []).forEach(p => { const z = p[3], seed = W.seedOf(p); if (z < 0.03) return; out.push([p[0], p[1] + z, p[2], z, 1, 1, 1, 1, 1.3, seed], [p[0], p[1] + z * 0.8, p[2], z * 2.6 * (p[4] || 1), 1.4, 0.72, 0.24, 0.34 * W.flicker(t, seed), 3, 0]); });
         // Les nuages de 'Hechvan : [[x, y, z, taille], …].
+        (s.steam || []).forEach(p => out.push([p[0], p[1], p[2], p[3], 1.05, 1.05, 1.08, p[4], 0, p[5]]));
         (s.clouds || []).forEach((p, n) => { for (let k = 0; k < 11; k++) { const a = k * 2.399, r = Math.sqrt(k / 11) * p[3]; out.push([p[0] + cos(a) * r * 1.3, p[1] + sin(k * 2) * p[3] * 0.12, p[2] + sin(a) * r * 0.8, p[3] * (0.75 - 0.3 * k / 11), 0.86, 0.9, 0.97, 0.8, 2, k * 0.13 + n * 0.3]); } });
         // Les éclats de la pluie autour du personnage ; la nuée, le feu et les éclairs du Sinaï.
         if (s.rain) out.push(...W.splashes(t, s.rain.x, s.rain.z, s.rain.much));
