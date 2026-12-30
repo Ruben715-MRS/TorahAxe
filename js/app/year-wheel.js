@@ -464,7 +464,7 @@ const YearWheel = (function () {
         return out;
     }
     // Le train des parachiot : la locomotive, un wagon par livre, trois enfants debout sur les bancs, et la vapeur qui reste derrière elle. Quand les mouvements sont réduits, il attend à son arrêt.
-    let rail = C.train(2), steam = [];
+    let rail = C.train(0), steam = [];
     function railway(add, living, dt) {
         if (!forms.engine || !forms.wagon4) return []; if (!calm()) C.ride(rail, dt);
         const T = C.TRAIN, seat = (d, y, inward) => { const a = rail.a + d / T.r, r = T.r - (inward || 0); return [Math.sin(a) * r, y, -Math.cos(a) * r, a]; }, car = (f, d) => { const p = seat(d, T.y); add(f.mesh, [p[0], p[1] + 3, p[2]], 7, p, undefined, f.faces); };
@@ -576,7 +576,7 @@ const YearWheel = (function () {
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
             clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); [lit, climbed, nights].forEach(all => Object.keys(all).forEach(n => { all[n] = -99; })); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
-            cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
+            cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); rail = C.train(C.firstStop(today === 'adar2' ? 11 : today)); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
         };

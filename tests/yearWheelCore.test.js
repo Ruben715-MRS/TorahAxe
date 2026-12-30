@@ -655,10 +655,16 @@ test('le train des parachiot : 54 noms, chacun dans son mois de lecture, et des 
     Object.keys(cal).forEach(day => { const d = day.split('-').map(Number), h = H.gregorianToHebrew(d[0], d[1], d[2]), id = h.month === 'AdarII' ? 'Adar' : h.month; cal[day].forEach(n => { if (seen[n]) seen[n][id] = (seen[n][id] || 0) + 1; }); });
     C.PARACHOT.forEach((p, n) => { const s = seen[n]; if (n === 53) return assert.strictEqual(p.month, 6); assert.strictEqual(s[C.MONTHS[p.month].id], Math.max(...Object.values(s)), p.he); });
     for (let i = 0; i < 12; i++) { const s = C.stopsOf(i); s.forEach((q, k) => { assert.ok(Math.abs(q.v * 440) - q.w / 2 > S.SIGN.w / 2 + 3, 'la plaque du mois reste libre'); assert.ok(q.w > 14); if (k) assert.ok((q.v - s[k - 1].v) * 440 > q.w + 2); }); }
+    // Tout autour de la roue, les parachiot se suivent dans l’ordre de la Torah, et Béréchit vient après Vézot Haberakha.
+    assert.strictEqual(C.STOPS.length, 54); C.STOPS.forEach((s, k) => { const next = C.STOPS[(k + 1) % 54]; assert.strictEqual(next.n, (s.n + 1) % 54); assert.ok((next.a - s.a + C.TAU) % C.TAU < 0.4); });
+    // En Nissan et en Sivan, les panneaux sont à côté de la mer et du mont Sinaï, pas derrière.
+    C.stopsOf(0).concat(C.stopsOf(2)).forEach(q => assert.ok(Math.abs(q.v * 440) - q.w / 2 > C.SEA.wide));
+    // Le passage d’Adar II reste libre, et chaque mois a son premier arrêt.
+    C.STOPS.forEach(s => assert.ok(Math.abs(Math.sin(s.a) * 441) > 24 || Math.cos(s.a) < 0)); for (let i = 0; i < 12; i++) assert.strictEqual(C.STOPS[C.firstStop(i)].n, C.stopsOf(i)[0].n);
     assert.deepStrictEqual(C.stopsOf(6).map(q => q.n), [52, 53, 0]); assert.deepStrictEqual(C.stopsOf(7).map(q => q.n), [1, 2, 3, 4]);
 });
 test('le train roule dans le sens de l’année, s’arrête à chaque arrêt et fait le tour', () => {
     const t = C.train(0), seen = []; let time = 0, last = t.a, turn = 0, resting = true;
-    while (turn < C.TAU && time < 900) { C.ride(t, 1 / 30); time += 1 / 30; const d = (t.a - last + C.TAU) % C.TAU; assert.ok(d * C.TRAIN.r <= C.TRAIN.fast / 30 + 0.1); turn += d; last = t.a; if (t.rest > 0 && !resting) seen.push(C.STOPS.findIndex(s => s.a === t.a)); resting = t.rest > 0; }
-    assert.deepStrictEqual(seen, [1, 2, 3, 4, 5, 6, 0]); assert.ok(time > 180 && time < 330, time + ' s');
+    while (turn < C.TAU && time < 1500) { C.ride(t, 1 / 30); time += 1 / 30; const d = (t.a - last + C.TAU) % C.TAU; assert.ok(d * C.TRAIN.r <= C.TRAIN.fast / 30 + 0.1); turn += d; last = t.a; if (t.rest > 0 && !resting) seen.push(C.STOPS.findIndex(s => s.a === t.a)); resting = t.rest > 0; }
+    assert.deepStrictEqual(seen, C.STOPS.map((s, k) => (k + 1) % 54)); assert.ok(time > 400 && time < 720, time + ' s');
 });

@@ -442,14 +442,16 @@
         ['דברים', 4], ['ואתחנן', 4], ['עקב', 4], ['ראה', 4], ['שפטים', 5], ['כי תצא', 5], ['כי תבוא', 5], ['נצבים', 5], ['וילך', 5], ['האזינו', 6], ['וזאת הברכה', 6]
     ]].flatMap((list, book) => list.map(p => ({ he: p[0], month: p[1], book })));
     // `open` : les mois dont les arrêts sont construits. `r`, `y` : le milieu de la voie et le dessus des rails ; `wagon` : d'un wagon au suivant ; `head` : du milieu du train au milieu de la locomotive.
-    const RIM_TOP = 6.6, TRAIN = { r: 436, y: RIM_TOP + 0.45, gauge: 1.3, wagon: 9.6, head: 24.6, fast: 14, pull: 3, rest: 5, open: [6, 7] };
-    // Les arrêts d'un mois, dans l'ordre de l'année, de part et d'autre de la grande plaque du mois : { n : la paracha, v : l'angle depuis l'axe du mois, w : la largeur du panneau }. En Tichri, Béréchit vient après Vézot Haberakha.
+    const RIM_TOP = 6.6, TRAIN = { r: 436, y: RIM_TOP + 0.45, gauge: 1.3, wagon: 9.6, head: 24.6, fast: 14, pull: 3, rest: 3, open: MONTHS.map((m, i) => i) };
+    // Les arrêts d'un mois, dans l'ordre de l'année, de part et d'autre de la grande plaque du mois : { n : la paracha, v : l'angle depuis l'axe du mois, w : la largeur du panneau }. En Tichri, Béréchit vient après Vézot Haberakha. De part et d'autre du passage d'Adar II, entre Adar et Nissan, les quais s'écartent.
     function stopsOf(i) {
         const all = PARACHOT.map((p, n) => n).filter(n => PARACHOT[n].month === i); if (i === 6) all.push(all.shift());
-        const half = Math.ceil(all.length / 2), from = 37, to = 112;
-        return all.map((n, k) => { const left = k < half, many = left ? half : all.length - half, q = left ? k : k - half, step = (to - from) / many; return { n, v: ((left ? -to : from) + step * (q + 0.5)) / 440, w: Math.min(24, step - 2.4) }; });
+        const half = i === 0 ? 1 : Math.ceil(all.length / 2), from = i === 0 ? 66 : i === 2 ? 68 : 37;   // en Nissan et en Sivan, de part et d'autre de la mer et du mont Sinaï, qui les cacheraient
+        return all.map((n, k) => { const left = k < half, to = i === (left ? 0 : 11) ? 100 : 112, many = left ? half : all.length - half, q = left ? k : k - half, step = (to - from) / many; return { n, v: ((left ? -to : from) + step * (q + 0.5)) / 440, w: Math.min(24, step - 2.4) }; });
     }
     const STOPS = [].concat(...TRAIN.open.map(i => stopsOf(i).map(q => ({ n: q.n, a: mod(axisOf(i) + q.v, TAU) }))));
+    // Le premier arrêt d'un mois : le train en part quand on entre dans la roue.
+    const firstStop = i => STOPS.findIndex(s => PARACHOT[s.n].month === i);
     // La marche du train : { a : l'angle de son milieu, v : sa vitesse, rest : ce qui reste d'arrêt, next : l'arrêt qui vient }. Il ralentit avant chaque arrêt, attend, puis repart.
     const train = k => ({ a: STOPS[k || 0].a, v: 0, rest: TRAIN.rest, next: ((k || 0) + 1) % STOPS.length });
     function ride(t, dt) {
@@ -460,5 +462,5 @@
         return t;
     }
 
-    return { BOOKS, PARACHOT, TRAIN, STOPS, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BOOKS, PARACHOT, TRAIN, STOPS, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));
