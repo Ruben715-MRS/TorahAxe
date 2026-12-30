@@ -684,3 +684,13 @@ test('entre Adar et Nissan, le bord s’ouvre du bon côté sur le passage d’A
     const span = i => { const m = S.rimPart(i), a = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.ashlar) a.push(Math.atan2(m.v[k], -m.v[k + 2])); return [Math.min(...a), Math.max(...a)]; }, half = C.SECTOR / 2;
     assert.ok(span(0)[1] < half - 0.02 && span(0)[0] < -half + 0.001); assert.ok(span(11)[0] > -half + 0.02 && span(11)[1] > half - 0.001);
 });
+test('sur le balcon d’Adar II, on n’entre pas dans les murs : ni en courant, ni en sautant', () => {
+    const e = C.entry('adar2'), B = C.BALCONY, inside = w => { const r = Math.hypot(w.x, w.z); return r > C.R.edge && r < C.R.out + 0.3 && Math.abs(w.x) > 9.9; }, off = w => Math.hypot(w.x, w.z) > C.R.out && Math.hypot(w.x, w.z + B.u) > B.r;
+    // De partout sur le balcon et dans le passage, dans toutes les directions.
+    let far = 0; [[0, -B.u], [22, -B.u - 2], [-22, -B.u - 2], [12, -B.u - 20], [0, -442], [e.x, e.z]].forEach((p, n) => { for (let k = 0; k < 36; k++) for (const jump of [false, true]) {
+        const w = C.walker(p[0], p[1], 0), a = k / 36 * C.TAU; for (let t = 0; t < 150; t++) { solid.step(w, [Math.sin(a), -Math.cos(a)], 1 / 30, jump && t % 24 === 5); assert.ok(!inside(w) && !off(w), 'depuis ' + n + ', cap ' + k + ' : ' + [w.x, w.y, w.z].map(v => v.toFixed(1)).join()); }
+        far = Math.max(far, Math.hypot(w.x, w.z + B.u));
+    } }); assert.ok(far > 28, 'on va jusqu’au garde-corps');
+    // Et l’on passe toujours d’Adar au balcon, puis retour.
+    const w = C.walker(0, -410, 0); assert.ok(walk(solid, w, [[0, -430], [0, -450], [0, -B.u - 5], [0, -450], [0, -430], [0, -410]]));
+});

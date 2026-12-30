@@ -266,7 +266,8 @@
         function heightAt(x, z) {
             const r = Math.hypot(x, z);
             if (r > R.edge) {
-                const free = leap && (Math.hypot(x, z + BALCONY.u) < BALCONY.r - 2 || (Math.abs(x) < BALCONY.door - 1 && z < 0 && r < BALCONY.u));
+                // Le plancher du balcon passe sous le bord de la roue, qui est plein : à côté du passage, on s'arrête à sa face.
+                const free = leap && ((r > R.out && Math.hypot(x, z + BALCONY.u) < BALCONY.r - 2) || (Math.abs(x) < BALCONY.door - 1 && z < 0 && r < BALCONY.u));
                 if (!free) return 99;
             }
             let h = ground(x, z);

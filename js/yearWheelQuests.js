@@ -104,7 +104,7 @@
         return [['reader', 'at', READING.u - 4, READING.v, 0]].concat(row(['kid', 'womanA', 'king', 'queen', 'manA'], 11, 0.58), row(['manB', 'womanB', 'jester', 'manC', 'girl', 'womanA'], 15.5, 0.62));
     }
     // Les canons à confettis : [u, v] en Adar, [x, z] sur le balcon d'Adar II. Ils partent chacun son tour.
-    const CANNONS = [[317, 36], [226, 21], [322, -31], [226, -21]], CANNONS2 = [[-21, -(C.BALCONY.u - 4)], [21, -(C.BALCONY.u - 4)]], CANNON_MOUTH = 3.1;
+    const CANNONS = [[317, 36], [226, 21], [322, -31], [226, -21]], CANNONS2 = [[-23, -(C.BALCONY.u + 4)], [23, -(C.BALCONY.u + 4)]], CANNON_MOUTH = 3.1;
     const VINES = { u: 250, v: -40 };   // la clairière de Tou BéAv
 // Sim'hat Torah : la ronde autour du Séfer Torah. Son milieu, son rayon, et combien ils sont.
     const HORA = { u: 406, r: 7.4, count: 15 };
