@@ -18,7 +18,8 @@
     'use strict';
 
     const TAU = Math.PI * 2, SECTOR = TAU / 12;
-    const R = { plaza: 170, path: 300, edge: 424, rim: 430, out: 456 };
+    // `wall` : la face du mur qui porte la voie ; on marche jusqu'à elle.
+    const R = { plaza: 170, path: 300, edge: 424, wall: 429, rim: 430, out: 456 };
     // Les identifiants sont ceux de js/hebrewCalendarCore.js. `open` : l'écran ou le jeu de l'application qui prolonge le mois.
     const MONTHS = [
         { id: 'Nisan', he: 'ניסן' },
@@ -245,7 +246,7 @@
     function ground(x, z) {
         const r = Math.hypot(x, z);
         if (r < TOWER.r1) return towerY(r, x, z);
-        if (r < R.plaza || r > R.edge) return 0;
+        if (r < R.plaza || r > R.wall) return 0;
         const i = monthAt(x, z), p = toLocal(i, x, z);
         return Math.max(monthGround(i, p[0], p[1]), joint(Math.abs(p[0] * Math.sin(SECTOR / 2) - Math.abs(p[1]) * Math.cos(SECTOR / 2))));
     }
@@ -265,14 +266,14 @@
         // Le relief seul, sans les objets.
         function heightAt(x, z) {
             const r = Math.hypot(x, z);
-            if (r > R.edge) {
+            if (r > R.wall) {
                 // Le plancher du balcon passe sous le bord de la roue, qui est plein : à côté du passage, on s'arrête à sa face.
                 const free = leap && ((r > R.out && Math.hypot(x, z + BALCONY.u) < BALCONY.r - 2) || (Math.abs(x) < BALCONY.door - 1 && z < 0 && r < BALCONY.u));
                 if (!free) return 99;
             }
             let h = ground(x, z);
-            if (r > R.plaza && r <= R.edge && monthAt(x, z) === 0) { const p = toLocal(0, x, z); if (inSea(p[0], p[1])) h = SEA.high; }
-            if (r > R.path && r <= R.edge && monthAt(x, z) === 2) { const p = toLocal(2, x, z); if (onSinai(p[0], p[1])) h = Math.max(h, 40); }
+            if (r > R.plaza && r <= R.wall && monthAt(x, z) === 0) { const p = toLocal(0, x, z); if (inSea(p[0], p[1])) h = SEA.high; }
+            if (r > R.path && r <= R.wall && monthAt(x, z) === 2) { const p = toLocal(2, x, z); if (onSinai(p[0], p[1])) h = Math.max(h, 40); }
             return h;
         }
         // Les murs et les garde-corps de la tour, avec la largeur des épaules.
@@ -478,7 +479,9 @@
     const PARACHA_NAMES = ['Béréchit', "Noa'h", 'Lekh Lekha', 'Vayéra', 'Hayé Sara', 'Toledot', 'Vayétsé', "Vayichla'h", 'Vayéchev', 'Miqqets', 'Vayigach', "Vayé'hi", 'Chemot', "Va'éra", 'Bo', "Béchalla'h", 'Yitro', 'Michpatim', 'Térouma', 'Tétsavé', 'Ki Tissa', 'Vayaqhel', 'Pekoudé', 'Vayikra', 'Tsav', 'Chemini', 'Tazria', 'Metsora', "A'hare Mot", 'Qedoshim', 'Emor', 'Béhar', 'Béhoukotaï', 'Bamidbar', 'Nasso', "Béha'alotekha", "Chela'h", "Qora'h", "'Houqat", 'Balaq', "Pinh'as", 'Matot', 'Masé', 'Devarim', "Va'et'hanan", 'Ékev', "Ré'é", 'Choftim', 'Ki Tetsé', 'Ki Tavo', 'Nitsavim', 'Vayélekh', "Ha'azinou", 'Vézot Ha-Bérakha'];
     const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
     // L'arrêt devant lequel on se tient, au pied du bord : son rang dans STOPS, ou -1.
-    function stopNear(w) { const r = Math.hypot(w.x, w.z); return r < R.edge - 36 || r > R.edge ? -1 : STOPS.findIndex(s => apart(s.a, angleAt(w.x, w.z)) * TRAIN.r < 13); }
+    function stopNear(w) { const r = Math.hypot(w.x, w.z); return r < R.wall - 36 || r > R.wall ? -1 : STOPS.findIndex(s => apart(s.a, angleAt(w.x, w.z)) * TRAIN.r < 13); }
+    // Est-on au pied du mur, même entre deux arrêts ? On y propose aussi le train. Devant le passage d'Adar II, non.
+    const byTrack = w => { const r = Math.hypot(w.x, w.z); return r > R.wall - 20 && r <= R.wall && (Math.abs(w.x) > 16 || w.z > 0); };
     // L'arrêt le plus proche d'un angle.
     const nearestStop = a => STOPS.reduce((best, s, k) => (apart(s.a, a) < apart(STOPS[best].a, a) ? k : best), 0);
     // Ce que l'on annonce à bord : { stop : le train est-il à l'arrêt ?, n : la paracha où il est, ou celle qui vient }.
@@ -494,5 +497,5 @@
         if (!good) return entry(month); const b = a + good[2] / good[1], x = Math.sin(b) * good[1], z = -Math.cos(b) * good[1]; return walker(x, z, b - Math.PI / 2 - 0.4, at.heightAt(x, z));
     }
 
-    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, EXPRESS, express, bookStop, announce, STOPS, stopNear, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, EXPRESS, express, bookStop, announce, STOPS, stopNear, byTrack, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

@@ -7016,6 +7016,7 @@ window.TORAHAXE_UI = {
     "train": "The parashah train",
     "train_small": "One stop for each parashah",
     "text_stop": "The parashah train stops here. It goes all around the year, one parashah after another.",
+    "text_track": "Come aboard: the nearest stop is {name}.",
     "ride_on": "Board the train",
     "ride_off": "Get off",
     "ride_stop": "Stop · Book of {book}",

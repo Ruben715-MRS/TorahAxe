@@ -217,6 +217,7 @@ const YearWheel = (function () {
         // Au pied d'un arrêt du train.
         const stop = p === 'adar2' ? -1 : C.stopNear(me), halt = stop < 0 ? null : C.STOPS[stop].n;
         if (halt !== null && clock - saidAt > 4) return say('stop' + halt, card(paracha(halt), C.PARACHOT[halt].he, T('text_stop'), '', [button('mg-btn', T('ride_on'), () => board(stop))]));
+        if (p !== 'adar2' && halt === null && clock - saidAt > 4 && C.byTrack(me)) { const k = C.nearestStop(C.angleAt(me.x, me.z)), n = C.STOPS[k].n; return say('track' + n, card(T('train'), '', T('text_track', { name: paracha(n) }), '', [button('mg-btn', T('ride_on'), () => board(k))])); }
         // La phrase du mois : à l'arrivée seulement.
         const m = p === 'adar2' ? { open: 'openPourim' } : C.MONTHS[p];
         if (clock - saidAt > 10) return say('', null);
@@ -345,7 +346,7 @@ const YearWheel = (function () {
     function raised(p, lo, hi, much) { const x = p[0] - me.x, z = p[1] - me.z, d = Math.hypot(x, z) || 1; return much * smooth(0.55, 0.95, (Math.sin(cam.yaw) * x - Math.cos(cam.yaw) * z) / d) * smooth(lo, lo * 2, d) * smooth(hi, hi * 0.7, d) * smooth(-0.75, -0.3, cam.pitch) * smooth(0.45, 0, cam.pitch); }
 
     // La hauteur sous la caméra, socles et tables compris (elle n'entre pas dessous) ; le bord de la roue ne la gêne pas.
-    const under = (x, z, y) => { const r = Math.hypot(x, z); if (world.solidAt(x, y, z)) return 99; if (r <= C.R.edge) return world.floorAt(x, z, y + 0.9); const h = world.heightAt(x, z); return h < 50 ? h : r < C.R.out ? 7 : -40; };
+    const under = (x, z, y) => { const r = Math.hypot(x, z); if (world.solidAt(x, y, z)) return 99; if (r <= C.R.wall) return world.floorAt(x, z, y + 0.9); const h = world.heightAt(x, z); return h < 50 ? h : r < C.R.out ? 7 : -40; };
     function camera(dt) {
         const tall = canvas.clientHeight > canvas.clientWidth;
         if (spy) return spy(me);

@@ -5262,6 +5262,7 @@
     "train": "Le train des parachiot",
     "train_small": "Un arrêt par paracha",
     "text_stop": "Le train des parachiot s’arrête ici. Il fait le tour de l’année, une paracha après l’autre.",
+    "text_track": "Monte à bord : l’arrêt le plus proche est {name}.",
     "ride_on": "Monter dans le train",
     "ride_off": "Descendre",
     "ride_stop": "Arrêt · Livre de {book}",

@@ -220,7 +220,7 @@ function onFoot(i) {
     while (todo.length) {
         const [a, b] = todo.pop(), y = ys.get(key(a, b)); at.push([a * s, b * s]);
         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(d => {
-            const p = [a + d[0], b + d[1]], x = p[0] * s, z = p[1] * s, r = Math.hypot(x, z); if (ys.has(key(...p)) || r > C.R.edge || r < C.R.plaza + 2 || C.monthAt(x, z) !== i) return;
+            const p = [a + d[0], b + d[1]], x = p[0] * s, z = p[1] * s, r = Math.hypot(x, z); if (ys.has(key(...p)) || r > C.R.wall - 0.8 || r < C.R.plaza + 2 || C.monthAt(x, z) !== i) return;
             const f = solid.floorAt(x, z, y); if (Math.abs(f - y) > 1.05 || solid.touching(x, z, f)) return; ys.set(key(...p), f); todo.push(p);
         });
     }
@@ -685,7 +685,7 @@ test('entre Adar et Nissan, le bord s’ouvre du bon côté sur le passage d’A
     assert.ok(span(0)[1] < half - 0.02 && span(0)[0] < -half + 0.001); assert.ok(span(11)[0] > -half + 0.02 && span(11)[1] > half - 0.001);
 });
 test('sur le balcon d’Adar II, on n’entre pas dans les murs : ni en courant, ni en sautant', () => {
-    const e = C.entry('adar2'), B = C.BALCONY, inside = w => { const r = Math.hypot(w.x, w.z); return r > C.R.edge && r < C.R.out + 0.3 && Math.abs(w.x) > 9.9; }, off = w => Math.hypot(w.x, w.z) > C.R.out && Math.hypot(w.x, w.z + B.u) > B.r;
+    const e = C.entry('adar2'), B = C.BALCONY, inside = w => { const r = Math.hypot(w.x, w.z); return r > C.R.wall && r < C.R.out + 0.3 && Math.abs(w.x) > 9.9; }, off = w => Math.hypot(w.x, w.z) > C.R.out && Math.hypot(w.x, w.z + B.u) > B.r;
     // De partout sur le balcon et dans le passage, dans toutes les directions.
     let far = 0; [[0, -B.u], [22, -B.u - 2], [-22, -B.u - 2], [12, -B.u - 20], [0, -442], [e.x, e.z]].forEach((p, n) => { for (let k = 0; k < 36; k++) for (const jump of [false, true]) {
         const w = C.walker(p[0], p[1], 0), a = k / 36 * C.TAU; for (let t = 0; t < 150; t++) { solid.step(w, [Math.sin(a), -Math.cos(a)], 1 / 30, jump && t % 24 === 5); assert.ok(!inside(w) && !off(w), 'depuis ' + n + ', cap ' + k + ' : ' + [w.x, w.y, w.z].map(v => v.toFixed(1)).join()); }
@@ -717,4 +717,13 @@ test('la ligne expresse ne s’arrête qu’au début de chaque livre, et l’on
     C.STOPS.forEach((s, k) => { const e = C.express(C.train(k), true), n = C.STOPS[e.next].n; assert.strictEqual(C.PARACHOT[n].book, (C.PARACHOT[s.n].book + 1) % 5); });
     // On quitte l’express à tout moment : pas d’arrêt brusque, et le train s’arrête à une paracha.
     for (let k = 0; k < 40; k++) { const e = C.express(C.train(0), true); for (let i = 0; i < k * 20; i++) C.ride(e, 1 / 30); C.express(e, false); let u = e.v, stopped = false; for (let i = 0; i < 1200 && !stopped; i++) { const moving = u; C.ride(e, 1 / 30); assert.ok(moving - e.v < 0.7 || e.v === 0 && moving < 1.5, 'après ' + k * 20 + ' : ' + moving + ' puis ' + e.v); u = e.v; stopped = moving > 0 && u === 0; } assert.ok(stopped || k === 0 && at(e)); }
+});
+test('on marche jusqu’au mur qui porte le train, sans y entrer, et l’on peut y monter tout du long', () => {
+    // La face dessinée du mur est bien à `wall`.
+    const m = S.rimPart(3); let face = 999; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 1] > -2 && m.v[k + 1] < 5.5) face = Math.min(face, Math.hypot(m.v[k], m.v[k + 2])); assert.ok(Math.abs(face - C.R.wall) < 0.3, 'face ' + face);
+    let close = 0, tries = 0; for (let k = 0; k < 240; k++) {
+        const a = (k + 0.5) / 240 * C.TAU, w = C.landing(solid, a), b = C.angleAt(w.x, w.z), dir = [Math.sin(b), -Math.cos(b)]; if (Math.abs(Math.sin(b) * 430) < 24 && Math.cos(b) > 0) continue;
+        for (let t = 0; t < 120; t++) solid.step(w, dir, 1 / 30, t % 30 === 7); const r = Math.hypot(w.x, w.z); tries++; assert.ok(r <= C.R.wall, 'dans le mur, ' + k + ' : ' + r); if (r > C.R.wall - 1.3) { close++; assert.ok(C.byTrack(w)); }
+    }
+    assert.ok(close > tries * 0.93, close + ' sur ' + tries);
 });
