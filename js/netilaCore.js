@@ -95,5 +95,5 @@
         ]
     };
 
-    return { CASES: CASES, COMPARE: COMPARE, BLESSING: BLESSING, blessing: blessing };
+    return { CASES: CASES, COMPARE: COMPARE, BLESSING: BLESSING, ACHER: ACHER, blessing: blessing };
 }));
