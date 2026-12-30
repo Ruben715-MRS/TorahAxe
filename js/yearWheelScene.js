@@ -187,7 +187,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) {
             const q = at(a / nu, b / nv), u = q[2], v = q[3], low = (x, w) => C.relief(i, x, w) - (i === 2 && C.sinaiRise(x, w) ? 1.5 : 0), y = low(u, v);
             const n = V.norm([-(low(u, v + e) - y) / e, 1, (low(u + e, v) - y) / e]);
-            const patch = smooth(0.35, 0.65, noise(u / 13 + i * 5, v / 13)), side = q[1] / half, w = smooth(0.86, 1, abs(side)) * 0.5, other = side < 0 ? prev : next;
+            const patch = smooth(0.35, 0.65, noise(u / 13 + i * 5, v / 13)), side = q[1] / half, w = smooth(0.86, 1, abs(side)) * 0.5, other = side > 0 ? prev : next;
             let c = V.mix(own[0], own[1], patch); c = V.mix(c, V.mix(other[0], other[1], patch), w);
             // Le fond de la mer est mouillé ; le passage, d'un sable clair.
             if (i === 0) c = V.mix(c, lin('#b59768'), smooth(330, 346, u) * smooth(74, 60, abs(v)));
@@ -202,7 +202,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // Le bord de la roue : la pierre dorée de la tour, un filet de laiton, et le nom du mois, debout sur le dessus, tourné vers le centre.
     const SIGN = { w: 62, y: 18.6, r: 444, tilt: 0.3 };   // la plaque du mois : sa largeur, la hauteur et la distance de son milieu, son penchant
     function rimPart(i) {
-        const m = new M(), half = C.SECTOR / 2, cut = 10.5 / R.rim, a0 = -half + (i === 0 ? cut : 0), a1 = half - (i === 11 ? cut : 0), L = a => a * 440;
+        const m = new M(), half = C.SECTOR / 2, cut = 10.5 / R.rim, a0 = -half + (i === 11 ? cut : 0), a1 = half - (i === 0 ? cut : 0), L = a => a * 440;
         const band = (pts, mat, color, reps) => pts.slice(1).forEach((p, k) => { const o = pts[k], len = hypot(p[0] - o[0], p[1] - o[1]); m.style(color, mat); around(m, a0, a1, (a, t) => [mix(o[0], p[0], t), mix(o[1], p[1], t)], 26, 1, (q, t) => { const a = mix(a0, a1, q); return reps ? [a / C.SECTOR * Math.round(C.SECTOR * 440 * reps / len / 2), 0.001 + t * reps * 0.999] : [L(a), t * len]; }); });
         band([[R.rim - 1, -1], [R.rim - 1, 5.4]], MAT.ashlar, COL.stone, 2);
         band([[R.rim - 1, 5.4], [R.rim, 6.4], [R.rim + 2.4, 6.6]], MAT.gold, COL.brass);
@@ -225,8 +225,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
             m.style(COL.gem, MAT.gem); [-1, 1].forEach(s => m.ball(s * 1.65, 12, z + q, 0.75, 10));
         });
         m.style(COL.wood, MAT.wood).box(-1.7, 20.6, z - 16, 1.7, 24.4, z + 16, 0.3);
-        // Dans le sens de l'année, on marche vers +x : la face tournée vers -x annonce le mois i, l'autre le mois d'avant.
-        put(m, s => plate(s, C.MONTHS[i].he, 21, 'night'), [-1.8, 17.2, z], { yaw: PI / 2 }); put(m, s => plate(s, C.MONTHS[(i + 11) % 12].he, 21, 'night'), [1.8, 17.2, z], { yaw: -PI / 2 });
+        // Dans le sens de l'année, on marche vers -x : la face tournée vers +x annonce le mois i, l'autre le mois d'avant.
+        put(m, s => plate(s, C.MONTHS[i].he, 21, 'night'), [1.8, 17.2, z], { yaw: -PI / 2 }); put(m, s => plate(s, C.MONTHS[(i + 11) % 12].he, 21, 'night'), [-1.8, 17.2, z], { yaw: PI / 2 });
         return m;
     }
     function plaza() {
@@ -247,6 +247,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         m.style(COL.pale, MAT.paving).box(-10, -1.5, -R.out, 10, 0.03, -R.rim + 1);
         m.style(COL.wood, MAT.wood).box(-13, 14.4, -R.rim - 1.2, 13, 17.4, -R.rim + 1.2, 0.2); put(m, s => plate(s, 'אדר ב׳', 17, 'night'), [0, 12.4, -R.rim + 1.5], {});
         if (!leap) { m.style(COL.dark, MAT.wood).box(-10, 0, -R.rim - 0.5, 10, 11, -R.rim + 0.3, 0.1).style(COL.brass, MAT.gold); [-6, 0, 6].forEach(x => m.box(x - 0.5, 0.4, -R.rim + 0.2, x + 0.5, 10.6, -R.rim + 0.7, 0.1)); }
+        // Le pont du train, par-dessus le passage.
+        m.style(COL.wood, MAT.wood).box(-11, 5.75, -438.7, 11, 6.56, -433.3, 0.08).style(COL.brass, MAT.gold).box(-11, 5.95, -433.32, 11, 6.35, -433.16).box(-11, 5.95, -438.84, 11, 6.35, -438.68);
         put(m, s => scroll(s, 1), [0, 8.2, -U - 12], { tilt: -0.6 }); m.style(COL.wood, MAT.wood).lathe(0, -U - 12, [[5.4, 0], [5, 1], [1.4, 1.6], [1.2, 4], [3.6, 4.6], [0, 4.7]], 18); if (leap) root.YearWheelQuests.CANNONS2.forEach(p => put(m, cannon, [p[0], 0, p[1]]));
         return m;
     }
@@ -307,7 +309,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     }
     const DRAW = {
         1(m) {   // Iyar : les gerbes de l'Omer, et le feu de Lag BaOmer
-            for (let k = 0; k < 33; k++) { const row = k % 3, u = 348 + row * 20, v = -58 + Math.floor(k / 3) * 11.6 + (row % 2) * 5; sheaf(m, v, C.monthGround(1, u, v), -u, 1.7, k); }
+            for (let k = 0; k < 33; k++) { const row = k % 3, u = 348 + row * 20, v = 58 - Math.floor(k / 3) * 11.6 - (row % 2) * 5; sheaf(m, v, C.monthGround(1, u, v), -u, 1.7, k); }
             // Le 5 Iyar : le drapeau d'Israël, en haut d'un mât. C'est la carte graphique qui le fait bouger (MAT.flag).
             put(m, flagpole, [C.FLAG.v, C.monthGround(1, C.FLAG.u, C.FLAG.v), -C.FLAG.u]);
             put(m, s => { for (let k = 0; k < 9; k++) { const a = k * 0.7; s.style(COL.dark, MAT.wood).rod([cos(a) * 6, 0, sin(a) * 6], [cos(a) * -1, 9, sin(a) * -1], 0.7, 7); } }, [0, 0, -240]);
@@ -320,8 +322,8 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         },
         5(m) { put(m, s => { stand(s, 15, 4); W.cradle(s, 1.9, 9.6, 4); put(s, q => shofar(q, 1.9), [0, 9.6, 0]); }, [0, 0, -366], { yaw: 0.3 }); put(m, root.YearWheelScene.book, [0, 0, -236]); },   // Elloul
         6(m) {   // Tichri : la soucca, la balance, la couronne
-            put(m, s => { [[-13, -10], [13, -10], [-13, 10], [13, 10]].forEach(p => s.style(COL.wood, MAT.wood).box(p[0] - 0.9, 0, p[1] - 0.9, p[0] + 0.9, 18, p[1] + 0.9, 0.2)); s.style(COL.linen, MAT.cloth).box(-13, 1, -10.4, 13, 16, -10, 0.1).box(-13.4, 1, -10, -13, 16, 10, 0.1).box(13, 1, -10, 13.4, 16, 10, 0.1); for (let k = 0; k < 13; k++) s.style(COL.wood, MAT.wood).rod([-16, 18.3, -11 + k * 1.85], [16, 18.3, -11 + k * 1.85], 0.32, 6); s.style(COL.leaf, MAT.straw); for (let k = 0; k < 44; k++) { const x = -15 + noise(k, 1) * 30, z = -11 + noise(k, 5) * 22, a = noise(k, 9) * 6; s.sheet((u, v) => [x + cos(a) * u * 7 - sin(a) * (v - 0.5) * 2 * sin(PI * min(1, u + 0.1)), 19 + 1.2 * sin(u * 3), z + sin(a) * u * 7 + cos(a) * (v - 0.5) * 2 * sin(PI * min(1, u + 0.1))], 4, 1); } [[-7, '#a52422'], [-1, '#d6a92c'], [5, '#5a2b52']].forEach(q => s.style(lin(q[1]), MAT.fruit).ball(q[0], 15.6, 2, 1.2, 10)); }, [44, 0, -372]);
-            put(m, s => { stand(s, 9, 3); s.style(COL.brass, MAT.gold).lathe(0, 0, [[2.2, 3], [0.9, 5], [0.8, 26], [1.6, 27], [0, 29]], 14).tube([[-13, 24.4, 0], [0, 26, 0], [13, 24.4, 0]], 0.6, 8); [-1, 1].forEach(c => { [0, 2.1, 4.2].forEach(a => s.rod([c * 13, 24.4, 0], [c * 13 + cos(a) * 4.6, 12, sin(a) * 4.6], 0.12, 4)); s.lathe(c * 13, 0, [[0, 10.4], [3.4, 10.9], [5, 12.2], [4.8, 12.3], [3, 11.3], [0, 10.8]], 20); }); }, [-40, 0, -372]);
+            put(m, s => { [[-13, -10], [13, -10], [-13, 10], [13, 10]].forEach(p => s.style(COL.wood, MAT.wood).box(p[0] - 0.9, 0, p[1] - 0.9, p[0] + 0.9, 18, p[1] + 0.9, 0.2)); s.style(COL.linen, MAT.cloth).box(-13, 1, -10.4, 13, 16, -10, 0.1).box(-13.4, 1, -10, -13, 16, 10, 0.1).box(13, 1, -10, 13.4, 16, 10, 0.1); for (let k = 0; k < 13; k++) s.style(COL.wood, MAT.wood).rod([-16, 18.3, -11 + k * 1.85], [16, 18.3, -11 + k * 1.85], 0.32, 6); s.style(COL.leaf, MAT.straw); for (let k = 0; k < 44; k++) { const x = -15 + noise(k, 1) * 30, z = -11 + noise(k, 5) * 22, a = noise(k, 9) * 6; s.sheet((u, v) => [x + cos(a) * u * 7 - sin(a) * (v - 0.5) * 2 * sin(PI * min(1, u + 0.1)), 19 + 1.2 * sin(u * 3), z + sin(a) * u * 7 + cos(a) * (v - 0.5) * 2 * sin(PI * min(1, u + 0.1))], 4, 1); } [[-7, '#a52422'], [-1, '#d6a92c'], [5, '#5a2b52']].forEach(q => s.style(lin(q[1]), MAT.fruit).ball(q[0], 15.6, 2, 1.2, 10)); }, [C.SOUCCA.v, 0, -C.SOUCCA.u]);
+            put(m, s => { stand(s, 9, 3); s.style(COL.brass, MAT.gold).lathe(0, 0, [[2.2, 3], [0.9, 5], [0.8, 26], [1.6, 27], [0, 29]], 14).tube([[-13, 24.4, 0], [0, 26, 0], [13, 24.4, 0]], 0.6, 8); [-1, 1].forEach(c => { [0, 2.1, 4.2].forEach(a => s.rod([c * 13, 24.4, 0], [c * 13 + cos(a) * 4.6, 12, sin(a) * 4.6], 0.12, 4)); s.lathe(c * 13, 0, [[0, 10.4], [3.4, 10.9], [5, 12.2], [4.8, 12.3], [3, 11.3], [0, 10.8]], 20); }); }, [40, 0, -372]);
             put(m, s => { stand(s, 13, 4); cushion(s, 7.4, 4); put(s, q => crown(q, 2.1), [0, 6, 0]); }, [0, 0, -236]);
         },
         7(m) { C.FIELD.plots.forEach((p, k) => ploughed(m, p, k)); },   // 'Hechvan : les pluies et les labours
@@ -503,7 +505,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     }
     const palm = k => root.SinaiGameScene.FORMS['palm' + k] || root.SinaiGameScene.FORMS.palm;
     // Un matin clair. Le soleil est à l'est, un peu au nord : il éclaire la porte de la tour, et traverse la mer par derrière.
-    const LIGHT = { sun: V.norm([0.74, 0.86, -0.3]), sunC: [4.9, 3.9, 2.65], zen: [0.09, 0.3, 0.78], hor: [0.62, 0.72, 0.86], gnd: [0.4, 0.32, 0.21], exp: 0.6 };
+    const LIGHT = { sun: V.norm([-0.74, 0.86, -0.3]), sunC: [4.9, 3.9, 2.65], zen: [0.09, 0.3, 0.78], hor: [0.62, 0.72, 0.86], gnd: [0.4, 0.32, 0.21], exp: 0.6 };
 // Un ciel couvert : `gloom` de 0 (le matin clair) à 1 ; `fire` : l'orage du Sinaï, plus sombre et plus chaud que celui de la pluie.
     const RAINY = { sunC: [1.5, 1.4, 1.25], zen: [0.1, 0.15, 0.24], hor: [0.36, 0.41, 0.48], gnd: [0.22, 0.19, 0.15], exp: 0.74 }, STORMY = { sunC: [1.15, 0.86, 0.68], zen: [0.05, 0.06, 0.11], hor: [0.24, 0.2, 0.22], gnd: [0.12, 0.09, 0.075], exp: 0.95 };
     function light(gloom, fire) { if (!gloom) return LIGHT; const out = { sun: LIGHT.sun }; ['sunC', 'zen', 'hor', 'gnd'].forEach(k => { out[k] = V.mix(LIGHT[k], V.mix(RAINY[k], STORMY[k], fire), gloom); }); out.exp = mix(LIGHT.exp, mix(RAINY.exp, STORMY.exp, fire), gloom); return out; }
@@ -532,6 +534,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         // Les bougies et les lampes : [[x, y, z, taille, éclat], …], y au pied de la flamme. La lueur vacille avec elle.
         (s.candles || []).forEach(p => { const z = p[3], seed = W.seedOf(p); if (z < 0.03) return; out.push([p[0], p[1] + z, p[2], z, 1, 1, 1, 1, 1.3, seed], [p[0], p[1] + z * 0.8, p[2], z * 2.6 * (p[4] || 1), 1.4, 0.72, 0.24, 0.34 * W.flicker(t, seed), 3, 0]); });
         // Les nuages de 'Hechvan : [[x, y, z, taille], …].
+        (s.steam || []).forEach(p => out.push([p[0], p[1], p[2], p[3], 1.05, 1.05, 1.08, p[4], 0, p[5]]));
         (s.clouds || []).forEach((p, n) => { for (let k = 0; k < 11; k++) { const a = k * 2.399, r = Math.sqrt(k / 11) * p[3]; out.push([p[0] + cos(a) * r * 1.3, p[1] + sin(k * 2) * p[3] * 0.12, p[2] + sin(a) * r * 0.8, p[3] * (0.75 - 0.3 * k / 11), 0.86, 0.9, 0.97, 0.8, 2, k * 0.13 + n * 0.3]); } });
         // Les éclats de la pluie autour du personnage ; la nuée, le feu et les éclairs du Sinaï.
         if (s.rain) out.push(...W.splashes(t, s.rain.x, s.rain.z, s.rain.much));

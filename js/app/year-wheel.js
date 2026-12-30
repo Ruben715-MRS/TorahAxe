@@ -324,7 +324,7 @@ const YearWheel = (function () {
         if (spy) return spy(me);
         if (mode === 'title') {
             // Les mois passent au premier plan dans l'ordre de l'année : Nissan, Iyar, Sivan…
-            const a = -clock * 0.045 - 0.35, k = tall ? 1.55 : 1;
+            const a = clock * 0.045 + 0.35, k = tall ? 1.55 : 1;
             return { eye: [Math.sin(a) * 640 * k, 300 * k + 16 * Math.sin(clock * 0.13), Math.cos(a) * 640 * k], target: [0, tall ? 70 : 34, 0], fov: 0.82, near: 2, shift: tall ? -0.18 : 0 };
         }
         const base = [me.x, me.y + 3.7, me.z], cp = Math.cos(cam.pitch), dir = [-Math.sin(cam.yaw) * cp, -Math.sin(cam.pitch), Math.cos(cam.yaw) * cp], want = Math.min(tall ? 17 : 14, dir[1] < 0 ? 2.9 / -dir[1] : 99);   // le regard levé : la caméra se rapproche, sans descendre sous les pieds
@@ -395,6 +395,7 @@ const YearWheel = (function () {
             if (close2) CROSSING.forEach((q, k) => { const w = crossing(q), u = w[2], s = (q[3] || 1) * smooth(311.9, 312.9, u) * smooth(410, 408.5, u); living(q[0], w[0], C.ground(w[0], w[1]), w[1], C.axisOf(0), u * 1.65 + k, 0.46, s); });
             C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0 || over) return; const w = C.toWorld(0, h.u, h.v); add(forms.hamets.mesh, [w[0], C.ground(w[0], w[1]) + 0.5, w[1]], 2, [w[0], C.ground(w[0], w[1]) + 0.05, w[1], h.id * 2], [0, 0, 1.15, 0], forms.hamets.faces); });
         }
+        steam = railway(add, living, dt);
         // La toupie de 'Hanouka tourne sur sa pointe, tantôt plus vite, tantôt plus lentement : on a le temps de lire ses lettres.
         if (forms.sevivon && detail.Kislev && detail.Kislev.mesh) { const y = C.ground(spinAt[0], spinAt[1]) - 0.05; add(forms.sevivon.mesh, [spinAt[0], y + 7, spinAt[1]], 8, [spinAt[0], y, spinAt[1], C.axisOf(rank('Kislev')) + Math.PI + 0.35 + (calm() ? 0 : clock * 2.6 + 2.2 * Math.sin(clock * 0.5))], undefined, forms.sevivon.faces); }
         folk().forEach(q => { const d = Math.hypot(q[1] - c.eye[0], q[2] - c.eye[2]); if (d < 190) living(d > 26 ? q[0] + '~' : q[0], q[1], C.ground(q[1], q[2]) + q[7], q[2], q[3], q[4], q[5], q[6]); });
@@ -417,7 +418,7 @@ const YearWheel = (function () {
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
         const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || ((inAv > 0.05 || hope > 0.05) && [porch[0], 44, porch[1]]) || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, steam, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
             uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2, uPhoto: 3,
                 uStorm: gloom, uBurn: st.burn * flick, uChar: fire.soot, uBlaze: inAv > 0.05 ? 0.6 * inAv : Math.min(1, st.burn) * mix(0.35, 0.62, ember),
                 // La grande clarté dans le ciel : au-dessus du Sinaï, ou, en Av, derrière le feu.
@@ -460,6 +461,16 @@ const YearWheel = (function () {
             if (id === 'Adar') { const z = Q.endOf(id, world.leap); if (since < 25 || !over) out.party = { x: z.x, z: z.z, much: since < 25 ? 1 : 0.35 }; }
         });
         if (!over) { climbLamps(out); nightLamps(out); }
+        return out;
+    }
+    // Le train des parachiot : la locomotive, un wagon par livre, trois enfants debout sur les bancs, et la vapeur qui reste derrière elle. Quand les mouvements sont réduits, il attend à son arrêt.
+    let rail = C.train(0), steam = [];
+    function railway(add, living, dt) {
+        if (!forms.engine || !forms.wagon4) return []; if (!calm()) C.ride(rail, dt);
+        const T = C.TRAIN, seat = (d, y, inward) => { const a = rail.a - d / T.r, r = T.r - (inward || 0); return [Math.sin(a) * r, y, -Math.cos(a) * r, a + Math.PI]; }, car = (f, d) => { const p = seat(d, T.y); add(f.mesh, [p[0], p[1] + 3, p[2]], 7, p, undefined, f.faces); };
+        car(forms.engine, T.head); C.BOOKS.forEach((b, k) => car(forms['wagon' + k], T.head - 10.3 - (4 - k) * T.wagon));   // Béréchit en queue : du centre de la roue, les cinq livres se lisent de droite à gauche
+        [[0, 0.1], [2, 0.3], [3, -0.4]].forEach(q => { const p = seat(T.head - 10.3 - q[0] * T.wagon + q[1], T.y + 3.05); living(Math.hypot(p[0] - me.x, p[2] - me.z) > 40 ? 'kid~' : 'kid', p[0], p[1], p[2], p[3] + Math.PI / 2, 0, 0, 0.8); });
+        const out = [], n = 14, puff = 0.16 + rail.v * 0.03; for (let k = 0; k < n; k++) { const q = (clock * 0.32 + k / n) % 1, p = seat(T.head + 3.6 - q * 3.1 * rail.v * 0.8, T.y + 7.5 + q * 9); out.push([p[0], p[1], p[2], 0.7 + q * 2.6, puff * (1 - q) * Math.min(1, q * 9), k * 0.19]); }
         return out;
     }
     const crossing = q => { const u = 312 + (clock * 5.2 + q[2]) % 98; return C.toWorld(0, u, q[1]).concat(u); };
@@ -535,6 +546,11 @@ const YearWheel = (function () {
         // La tour : l'enseigne de 'Hanouka (C.HANOUKA), argent sur bleu nuit, et la Méguila (C.MEGUILA).
         g.fillStyle = '#16305f'; g.fillRect(0, h, C.PHOTO.w, 128); g.strokeStyle = '#d9dde6'; g.lineWidth = 4; g.strokeRect(12, h + 14, 376, 100); g.fillStyle = '#eef1f7'; g.font = '700 88px "Frank Ruhl Libre", serif'; g.fillText('חנוכה', 200, h + 68);
         S.MEGUILA.draw(g, h + 128, C.PHOTO.w, 256);
+        // Les noms des parachiot, sur la couleur de leur livre (js/yearWheelTrain.js).
+        const N = C.CELL_NAME; C.PARACHOT.forEach((p, n) => {
+            const x = n % 5 * N.w, y = N.top + Math.floor(n / 5) * N.h; g.fillStyle = C.BOOKS[p.book].color; g.fillRect(x, y, N.w, N.h); g.strokeStyle = '#e9c878'; g.lineWidth = 3; g.strokeRect(x + 6, y + 6, N.w - 12, N.h - 12);
+            let px = 62; g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; const w2 = g.measureText(p.he).width; if (w2 > N.w - 34) { px *= (N.w - 34) / w2; g.font = '700 ' + px + 'px "Frank Ruhl Libre", serif'; } g.fillStyle = '#fff6dc'; g.fillText(p.he, x + N.w / 2, y + N.h / 2 + px * 0.05);
+        });
         return sheet;
     }
     function build() {
@@ -545,7 +561,7 @@ const YearWheel = (function () {
         canvas.addEventListener('webglcontextrestored', () => { if (canvas === mine) open(node, onLeft); });
         const date = hebrewToday(), leap = HebrewCalendarCore.leap ? HebrewCalendarCore.leap(date.year) : !!date.leap; today = C.placeOfDate(date); world = C.world(leap);
         baked = {}; const keep = (f, turn, solid) => () => fixed.push(make(f(), turn, solid)), work = [keep(S.clouds), keep(S.plaza), keep(() => S.balcony(leap), 0, 'balcony')];
-        for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), i * C.SECTOR, 'gate' + i)); }
+        for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), C.axisOf(i - 0.5), 'gate' + i)); }
         // Les murs et les garde-corps de la tour sont dans YearWheelCore ; ses objets se lisent sur les formes.
         Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'base' ? '' : 'tower-' + id)));
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
@@ -554,12 +570,13 @@ const YearWheel = (function () {
         work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.sevivon = make(S.sevivon()); world.bake(S.spun(), 0, [spinAt[0], C.ground(spinAt[0], spinAt[1]), spinAt[1]]); }, () => { forms.drops = make(S.drops(1600)); }, () => { forms.flakes = make(S.flakes(2200)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
         restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
+        for (let i = 0; i < 12; i++) work.push(keep(S.TRAIN.rails, C.axisOf(i))); C.TRAIN.open.forEach(i => work.push(keep(() => S.TRAIN.stops(i), C.axisOf(i)))); work.push(() => { forms.engine = make(S.TRAIN.engine()); }); C.BOOKS.forEach((b, k) => work.push(() => { forms['wagon' + k] = make(S.TRAIN.wagon(k)); }));
         const next = () => {
             if (canvas !== mine) return;
             const start = performance.now(); while (work.length && performance.now() - start < 24) work.shift()();
             if (work.length) { setTimeout(next, 0); return; }
             clock = 0; frames = 0; foundAt = hintUntil = -99; saidAt = 0; dark = 1; passing = null; told = null; if (burnAt > 0) burnAt = -99; Object.keys(doneAt).forEach(id => { doneAt[id] = -99; }); [lit, climbed, nights].forEach(all => Object.keys(all).forEach(n => { all[n] = -99; })); bolt = null; pops = []; nextPop = 1; nextBolt = 2; nextHorn = nextRoar = 1; gloom = summit = 0;
-            cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); ui.ready = true; touch();
+            cam = { yaw: 0, pitch: -0.2, dist: 14, y: 0, ready: false, lift: 0 }; me = C.entry(today); rail = C.train(C.firstStop(today === 'adar2' ? 11 : today)); ui.ready = true; touch();
             if (back) { me = back.me; search = back.search; cam.yaw = back.yaw; back = null; play(); } else showTitle();
             resume(); const veil = ui.veil; setTimeout(() => veil.classList.add('is-off'), 150);
         };
@@ -567,7 +584,7 @@ const YearWheel = (function () {
     }
 
     // `debug` sert aux essais : avancer d'une image à la fois, aller quelque part, regarder l'état.
-    return { open, close, atlas, fonts, debug: { spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, reset: () => { C.MONTHS.forEach((m, i) => again(i)); }, all2: id => { quests[id].got = Q.QUESTS[id].items.map(i => i.id); count(); }, finish, info: () => ({ mode, bolt, gloom, quests, after: Object.keys(after), me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
+    return { open, close, atlas, fonts, debug: { train: k => (rail = C.train(k)), spy: f => { spy = f; }, draw, arrive, pause, resume, keys, showTitle, put: (u, v, yaw, i) => { const p = C.toWorld(i || 0, u, v); me = C.walker(p[0], p[1], C.axisOf(i || 0) + (yaw || 0)); me.y = world.floorAt(p[0], p[1], 14); cam.yaw = me.yaw; cam.ready = false; }, at: (x, z, yaw) => { me = C.walker(x, z, yaw); me.y = world.floorAt(x, z, 60); cam.yaw = yaw; cam.ready = false; }, look: p => { cam.pitch = p; dragged = clock + 99; }, all: () => { search.found = C.HAMETS.map(h => h.id); count(); }, reset: () => { C.MONTHS.forEach((m, i) => again(i)); }, all2: id => { quests[id].got = Q.QUESTS[id].items.map(i => i.id); count(); }, finish, info: () => ({ mode, bolt, gloom, quests, after: Object.keys(after), me, cam, clock, here, search, drawn, detail: Object.keys(detail).filter(k => detail[k].mesh), quality: engine && engine.quality, running }) } };
 })();
 
 // Ouvert depuis l'onglet « Jouer » (js/gamesCatalog.js), ou par l'adresse index.html#roue (js/app/home.js).

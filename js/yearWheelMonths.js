@@ -329,7 +329,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         Iyar(m, on) {
             on(s => { s.style(COL.pale, MAT.stone); for (let k = 0; k < 16; k++) { const a = k / 16 * TAU; s.ball(cos(a) * 8.6, 0.3, sin(a) * 8.6, 0.95 + 0.3 * noise(k, 3), 8, 0.7); } }, 240, 0);
             on(s => { table(s, 6, 3.4, 2.3, COL.linen); put(s, q => matsa(q, 1.25, 3), [-1.4, 2.35, 0]); goblet(s, 1.6, 2.35, 0, 0.42); put(s, q => { q.style(COL.pale, MAT.stone).box(-2.6, -1, -0.4, 2.6, 6.4, 0.4, 0.2); plate(q, 'פסח שני', 4.6); }, [0, 0, -3.4]); put(s, q => plate(q, 'פסח שני', 4.6), [0, 5.2, -2.9]); }, C.SECOND.u, C.SECOND.v);
-            on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ל״ג בעומר', 7), [0, 6, 0.5]); }, 252, 13);
+            on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ל״ג בעומר', 7), [0, 6, 0.5]); }, 252, -13);
             on(s => put(s, q => plate(q, 'יום העצמאות', 6.4), [0, 1.35, 5.3], { tilt: -0.35 }), C.FLAG.u, C.FLAG.v);
             on(s => tent(s, lin('#b99b78')), 206, 12, 0.4); on(s => tent(s, lin('#a08263')), 210, -8, -0.3);
             wild(m, 1, 230, [lin('#9a9a45'), lin('#8fa24e')], [lin('#c33b32'), lin('#e0b030')], (u, v) => hypot(u - 240, v) > 10);
@@ -354,7 +354,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             // Deux pancartes : l'une pour qui vient de la place, l'autre pour qui vient du chemin.
             const board = s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5.4, 0.35, 0.05); put(s, q => plate(q, 'ט״ו באב', 6), [0, 4.8, 0.5]); }; on(board, T.u - 11, T.v - 9, PI); on(board, T.u + 30, T.v - 6);
             [[-9, 8], [11.5, -6], [11.5, 6.5]].forEach(p => on(s => { const b = ITEMS.grape(); put(s, q => { q.v = b.v.slice(); q.i = b.i.slice(); q.n = b.n; }, [0, 0, 0], { size: 1.3 }); }, T.u + p[0], T.v + p[1]));
-            Q.QUESTS.Av.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'ט׳ באב', 6), [0, 2, 0.72]); }, 254, -9);
+            Q.QUESTS.Av.items.forEach((q, k) => on(s => stele(s, ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳'][k]), q.u, q.v)); on(greatLamp, 240, 0); on(s => { s.style(COL.pale, MAT.stone).box(-3.4, -1, -0.6, 3.4, 3.2, 0.6, 0.2); put(s, q => plate(q, 'ט׳ באב', 6), [0, 2, 0.72]); }, 254, 9);
             // Des pierres tombées autour de l'esplanade ; dans la grande entrée, des pierres et des poutres de cèdre brûlées, couchées (dressées, elles se croiseraient) : on n'entre pas dans le feu.
             const rnd = random(5); for (let k = 0; k < 46; k++) { const v = (k % 2 ? 1 : -1) * (32 + rnd() * 24), u = 340 + rnd() * 72, t = 0.7 + rnd() * 1.4; on(s => s.style(COL.pale, MAT.stone).box(-t * 1.3, -0.4, -t, t * 1.3, t * 1.1, t, 0.15), u, v, rnd() * 3); }
             put(m, s => {
@@ -363,7 +363,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
                 for (let k = 0; k < 8; k++) { const w = 0.5 + 0.5 * noise(k, 4); put(s, b => b.style(COL.pale, MAT.scorched).box(-w * 1.3, -w * 0.7, -w, w * 1.3, w * 0.7, w, 0.12), [-5.4 + k * 1.5, 0.25 + 0.2 * noise(k, 8), 1.7 + 1.2 * noise(k, 2)], { yaw: k * 1.3, roll: (noise(k, 6) - 0.5) * 0.9 }); }
                 [[-5.6, 4.4, 1.4, 1.6, 7.1, 0.3], [-1.8, 5.1, 0.8, 5.2, 7.9, -0.4], [-4.9, 0.7, 3.4, 0.6, 1.3, 3.1]].forEach(q => s.style(lin('#2a1a12'), MAT.wood).rod([q[0], q[1], q[2]], [q[3], q[4], q[5]], 0.5, 8));
             }, (p => [p[2], p[1], -p[0]])(C.templeAt(-94, 144, -317.5)));
-            [[206, -32], [208, 34], [284, -62], [260, -54]].forEach((p, k) => on(s => cypress(s, k), p[0], p[1])); wild(m, 4, 130, [lin('#8d7d52'), lin('#75683f')], [], (u, v) => hypot(u - T.u, v - T.v) > 11);
+            [[206, 32], [208, -34], [284, 62], [260, 54]].forEach((p, k) => on(s => cypress(s, k), p[0], p[1])); wild(m, 4, 130, [lin('#8d7d52'), lin('#75683f')], [], (u, v) => hypot(u - T.u, v - T.v) > 11);
         },
         Elul(m, on) {
             Q.QUESTS.Elul.items.forEach(q => on(lantern, q.u, q.v));
@@ -373,17 +373,17 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         },
         Tishri(m, on) {
             // Le cédrat, le palmier, le myrte et le saule, là où l'on trouve chaque espèce.
-            on(s => roundTree(s, 0, 0, 0, lin('#3f7a34'), 2, (x, y, z) => s.style(lin('#e6cf3a'), MAT.fruit).ball(x, y, z, 0.3, 9, 1.35), 20), 206, 40.5); on(s => { const p = S.palm(1)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 208, -42);
-            on(s => { s.style(lin('#3c6b2f'), MAT.leaf); [0, 1, 2, 3, 4].forEach(k => A.blob(s, cos(k * 1.3) * 1.5, 1.4 + (k % 2) * 0.8, sin(k * 1.3) * 1.3, 1.5, k * 0.3)); }, 338, -9);
-            on(s => { s.style(COLS.bark, MAT.wood); A.trunk(s, 0, 0, 0, 5.5, 0.5, 0.4, 2); soft(s, () => { s.style(lin('#7f9a55'), MAT.straw); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 1.2 + (k % 5) * 0.5; s.tube([[0.4, 5.6, 0], [cos(a) * r, 7.2, sin(a) * r], [cos(a) * r * 1.5, 5, sin(a) * r * 1.5], [cos(a) * r * 1.6, 1.6 + (k % 4) * 0.5, sin(a) * r * 1.6]], 0.13, 4); } }); }, 406, -80); on(s => s.style([0.06, 0.2, 0.24], MAT.gem).lathe(0, 0, [[0, 0.16], [6, 0.16]], 26, 1.4), 402, -86);
-            on(insideSoucca, C.SOUCCA.u, C.SOUCCA.v); on(s => panel(s, C.SPECIES), C.SPECIES.u, C.SPECIES.v, C.SPECIES.yaw); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5, 0.35, 0.05); put(s, q => plate(q, 'כיפור', 6), [0, 5.4, 0.4]); }, 360, -52);
+            on(s => roundTree(s, 0, 0, 0, lin('#3f7a34'), 2, (x, y, z) => s.style(lin('#e6cf3a'), MAT.fruit).ball(x, y, z, 0.3, 9, 1.35), 20), 206, -40.5); on(s => { const p = S.palm(1)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 208, 42);
+            on(s => { s.style(lin('#3c6b2f'), MAT.leaf); [0, 1, 2, 3, 4].forEach(k => A.blob(s, cos(k * 1.3) * 1.5, 1.4 + (k % 2) * 0.8, sin(k * 1.3) * 1.3, 1.5, k * 0.3)); }, 338, 9);
+            on(s => { s.style(COLS.bark, MAT.wood); A.trunk(s, 0, 0, 0, 5.5, 0.5, 0.4, 2); soft(s, () => { s.style(lin('#7f9a55'), MAT.straw); for (let k = 0; k < 46; k++) { const a = k * 2.399, r = 1.2 + (k % 5) * 0.5; s.tube([[0.4, 5.6, 0], [cos(a) * r, 7.2, sin(a) * r], [cos(a) * r * 1.5, 5, sin(a) * r * 1.5], [cos(a) * r * 1.6, 1.6 + (k % 4) * 0.5, sin(a) * r * 1.6]], 0.13, 4); } }); }, 406, 80); on(s => s.style([0.06, 0.2, 0.24], MAT.gem).lathe(0, 0, [[0, 0.16], [6, 0.16]], 26, 1.4), 402, 86);
+            on(insideSoucca, C.SOUCCA.u, C.SOUCCA.v); on(s => panel(s, C.SPECIES), C.SPECIES.u, C.SPECIES.v, C.SPECIES.yaw); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 5, 0.35, 0.05); put(s, q => plate(q, 'כיפור', 6), [0, 5.4, 0.4]); }, 360, 52);
             on(s => { s.style(COL.wood, MAT.wood).lathe(0, 0, [[4.2, 0], [4, 0.8], [1.2, 1.4], [1, 3.4], [2.8, 4], [0, 4.1]], 18); put(s, q => scroll(q, 0.95), [0, 7.6, 0]); put(s, q => plate(q, 'שמחת תורה', 7), [0, 2.4, 4.1], { tilt: -0.25 }); }, 406, 0);
-            wild(m, 6, 250, [lin('#8f9a45'), lin('#7d8a3a')], [lin('#e0b030'), lin('#c9702a')], (u, v) => hypot(u - 372, v - 44) > 17 && hypot(u - 236, v) > 14 && hypot(u - 406, v) > 10 && !C.DAYS.some(d => hypot(u - d.u, v - d.v) < 8));
+            wild(m, 6, 250, [lin('#8f9a45'), lin('#7d8a3a')], [lin('#e0b030'), lin('#c9702a')], (u, v) => hypot(u - C.SOUCCA.u, v - C.SOUCCA.v) > 17 && hypot(u - 236, v) > 14 && hypot(u - 406, v) > 10 && !C.DAYS.some(d => hypot(u - d.u, v - d.v) < 8));
             tenDays(m);
         },
         Heshvan(m, on) {
-            on(s => { dome(s, 11, 8); put(s, q => plate(q, 'רחל', 5), [0, 7, 5.75]); }, 205, -36, 0.1); on(s => A.oliveTree(s, 0, 0, 0, 1.7, random(4)), 214, -50); on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(6)), 204, -20);
-            on(ark, 264, 50, 0.25);
+            on(s => { dome(s, 11, 8); put(s, q => plate(q, 'רחל', 5), [0, 7, 5.75]); }, 205, 36, -0.1); on(s => A.oliveTree(s, 0, 0, 0, 1.7, random(4)), 214, 50); on(s => A.oliveTree(s, 0, 0, 0, 1.4, random(6)), 204, 20);
+            on(ark, 264, -50, -0.25);
             on(s => { s.style(COL.pale, MAT.stone).lathe(0, 0, [[5, -0.5], [5, 2.4], [3.9, 2.5], [3.8, 0.8]], 26).style([0.05, 0.22, 0.28], MAT.gem).lathe(0, 0, [[0, 1.4], [3.9, 1.4]], 24); s.style(COL.wood, MAT.wood); [-1, 1].forEach(a => s.box(a * 4.4 - 0.3, 2.2, -0.3, a * 4.4 + 0.3, 8, 0.3, 0.05)); s.rod([-4.8, 7.6, 0], [4.8, 7.6, 0], 0.35, 8).rod([0, 7.4, 0], [0, 4.2, 0], 0.07, 5); s.style(lin('#a8713f'), MAT.wood).lathe(0, 0, [[0.6, 3], [0.8, 4.2], [0.7, 4.2], [0.55, 3.1]], 12); }, 240, 0);
             wild(m, 7, 170, [lin('#7c6a3c'), lin('#8a7a48')], [], (u, v) => u < 328);
             // Le bord des champs : l'herbe que la charrue a laissée. Dans les champs, des mottes et quelques pierres remontées.
@@ -397,25 +397,25 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             on(s => { K.stand(s, 5.4, 1.6); put(s, q => jug(q, true), [0, 1.6, 0], { size: 4.2 }); }, 238, 0);
             on(topStand, C.SEVIVON.u, C.SEVIVON.v); on(donuts, C.DONUTS.u, C.DONUTS.v);
             // Des maisons aux fenêtres éclairées, un peu de neige sur les toits.
-            [[208, -14, 0.2], [206, 18, -0.2], [262, 34, -0.4], [330, 52, -0.5], [404, 74, -0.4], [404, -74, 0.4]].forEach(p => on(s => { home(s, 10, 8, 8); s.style([2.2, 1.3, 0.45], MAT.glow).box(1.8, 3.4, 4, 3.6, 5.6, 4.1); s.style(lin('#eef2f6'), MAT.plaster).box(-5.3, 8.3, -4.3, 5.3, 8.9, 4.3, 0.25); }, p[0], p[1], p[2]));
-            [[258, 8], [336, 34], [330, -30], [212, 56], [398, 20]].forEach((p, k) => on(s => cypress(s, k + 4), p[0], p[1])); wild(m, 8, 150, [lin('#6f8296'), lin('#8496a6')], [lin('#dfe8f0')], (u, v) => abs(v - C.HOUSE770.v) > 19 || u < 327 || u > 358);
+            [[208, 14, -0.2], [206, -18, 0.2], [262, -34, 0.4], [330, -52, 0.5], [404, -74, 0.4], [404, 74, -0.4]].forEach(p => on(s => { home(s, 10, 8, 8); s.style([2.2, 1.3, 0.45], MAT.glow).box(1.8, 3.4, 4, 3.6, 5.6, 4.1); s.style(lin('#eef2f6'), MAT.plaster).box(-5.3, 8.3, -4.3, 5.3, 8.9, 4.3, 0.25); }, p[0], p[1], p[2]));
+            [[258, -8], [336, -34], [330, 30], [212, -56], [398, -20]].forEach((p, k) => on(s => cypress(s, k + 4), p[0], p[1])); wild(m, 8, 150, [lin('#6f8296'), lin('#8496a6')], [lin('#dfe8f0')], (u, v) => abs(v - C.HOUSE770.v) > 19 || u < 327 || u > 358);
         },
         Tevet(m, on) {
             Q.QUESTS.Tevet.items.forEach((q, k) => on(s => stele(s, ['ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת'][k]), q.u, q.v)); on(greatLamp, 240, 0);
-            on(s => { s.style(COL.brass, MAT.gold).box(-6.4, 0, -1.4, 6.4, 0.8, 1.4, 0.15).lathe(0, 0, [[0.4, 0.8], [0.35, 5.4], [0.6, 5.6], [0, 5.7]], 12); [1, 2, 3, 4].forEach(k => { const r = k * 1.35, p = []; for (let q = 0; q <= 14; q++) { const a = PI * q / 14; p.push([-cos(a) * r, 5 - sin(a) * r * 0.62, 0]); } s.style(COL.brass, MAT.gold).tube(p, 0.2, 7); [-1, 1].forEach(c => candle(s, c * r, 5, 0, 0.42, true)); }); candle(s, 0, 5.6, 0, 0.46, true); }, 206, -32);
+            on(s => { s.style(COL.brass, MAT.gold).box(-6.4, 0, -1.4, 6.4, 0.8, 1.4, 0.15).lathe(0, 0, [[0.4, 0.8], [0.35, 5.4], [0.6, 5.6], [0, 5.7]], 12); [1, 2, 3, 4].forEach(k => { const r = k * 1.35, p = []; for (let q = 0; q <= 14; q++) { const a = PI * q / 14; p.push([-cos(a) * r, 5 - sin(a) * r * 0.62, 0]); } s.style(COL.brass, MAT.gold).tube(p, 0.2, 7); [-1, 1].forEach(c => candle(s, c * r, 5, 0, 0.42, true)); }); candle(s, 0, 5.6, 0, 0.46, true); }, 206, 32);
             // Le palais où l'on conduit Esther : quatre colonnes, un voile, un trône.
-            on(s => { s.style(COL.linen, MAT.paving).box(-9, -1, -6, 9, 0.7, 6, 0.1); [-7.6, -3, 3, 7.6].forEach(x => { s.style(COL.linen, MAT.plaster).lathe(x, 4.6, [[1, 0.7], [0.75, 1.3], [0.7, 9], [1.1, 9.8]], 14); }); s.style(COL.brass, MAT.gold).box(-9, 9.8, -6, 9, 11, 6, 0.2); s.style(lin('#7b2f6b'), MAT.cloth).sheet((u, v) => [mix(-8.6, 8.6, u), 9.8 - v * 9, -5.4 + 0.4 * sin(u * 40)], 60, 3); s.style(COL.brass, MAT.gold).box(-1.6, 0.7, -3.6, 1.6, 2.5, -0.8, 0.15).box(-1.6, 0.7, -4.2, 1.6, 6.4, -3.6, 0.15); s.style(COL.red, MAT.cloth).box(-1.3, 2.5, -3.6, 1.3, 2.8, -1, 0.1); put(s, q => plate(q, 'אסתר', 6), [0, 10.4, 6.1]); }, 210, 34);
+            on(s => { s.style(COL.linen, MAT.paving).box(-9, -1, -6, 9, 0.7, 6, 0.1); [-7.6, -3, 3, 7.6].forEach(x => { s.style(COL.linen, MAT.plaster).lathe(x, 4.6, [[1, 0.7], [0.75, 1.3], [0.7, 9], [1.1, 9.8]], 14); }); s.style(COL.brass, MAT.gold).box(-9, 9.8, -6, 9, 11, 6, 0.2); s.style(lin('#7b2f6b'), MAT.cloth).sheet((u, v) => [mix(-8.6, 8.6, u), 9.8 - v * 9, -5.4 + 0.4 * sin(u * 40)], 60, 3); s.style(COL.brass, MAT.gold).box(-1.6, 0.7, -3.6, 1.6, 2.5, -0.8, 0.15).box(-1.6, 0.7, -4.2, 1.6, 6.4, -3.6, 0.15); s.style(COL.red, MAT.cloth).box(-1.3, 2.5, -3.6, 1.3, 2.8, -1, 0.1); put(s, q => plate(q, 'אסתר', 6), [0, 10.4, 6.1]); }, 210, -34);
             // Le camp : des feux éteints, des boucliers et des lances.
             on(s => { s.style(COL.dark, MAT.wood); for (let k = 0; k < 5; k++) { const a = k * 1.25; s.rod([cos(a) * 1.8, 0, sin(a) * 1.8], [-cos(a) * 0.5, 8, -sin(a) * 0.5], 0.14, 6); } s.style(lin('#8a5a34'), MAT.copper); [-1, 1].forEach(c => s.ball(c * 2.4, 1.4, 1.2, 1.4, 14, 1)); }, 328, 18); on(s => { s.style(COL.dark, MAT.wood); for (let k = 0; k < 5; k++) { const a = k * 1.25; s.rod([cos(a) * 1.8, 0, sin(a) * 1.8], [-cos(a) * 0.5, 8, -sin(a) * 0.5], 0.14, 6); } }, 328, -20);
             wild(m, 9, 130, [lin('#8c989e'), lin('#a3aeb4')], []);
         },
         Shevat(m, on) {
-            const e = [lin('#d59f3e'), lin('#d8bd72')]; soft(m, () => { ears(m, -44, -200, 10, e[0], false, 7.5, 170); ears(m, 46, -200, 10, e[1], true, 7.5, 150); });
-            on(vine, 263, -52, 0.2);
-            on(s => roundTree(s, 0, 0, 0, lin('#4f8037'), 4, (x, y, z) => FRUITS.fig(s, x, y, z, 1.3)), 264, 58); on(s => roundTree(s, 0, 0, 0, lin('#5d8a3a'), 6, (x, y, z, k) => { put(s, q => FRUITS.pomegranate(q, 0, 0, 0, 1.1), [x, y, z], { yaw: k, tilt: PI - 0.25 }); }), 336, -66);
-            on(s => { A.oliveTree(s, 0, 0, 0, 1.75, random(8)); laden(s, leaves(s), 80, (x, y, z, k) => nut(s.style(BERRY.olive[k % 3], MAT.fruit), x, y, z, 0.19, 1.35, k, 0.9)); }, 337, 66); on(s => { const p = S.palm(2)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 398, 70);
-            on(s => { table(s, 11, 5, 2.3, COL.linen); goblet(s, -4.4, 2.35, 0, 0.5); goblet(s, 4.4, 2.35, 0, 0.5, COL.brass); }, 240, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, 12);
-            [[206, 0], [398, -60], [400, 26]].forEach((p, k) => on(s => blossom(s, 0.62, k + 2), p[0], p[1])); wild(m, 10, 340, [lin('#8fb05a'), lin('#a3bd68')], [lin('#f1cdd6'), lin('#e8e2f0'), lin('#c33b32')]);
+            const e = [lin('#d59f3e'), lin('#d8bd72')]; soft(m, () => { ears(m, 44, -200, 10, e[0], false, 7.5, 170); ears(m, -46, -200, 10, e[1], true, 7.5, 150); });
+            on(vine, 263, 52, -0.2);
+            on(s => roundTree(s, 0, 0, 0, lin('#4f8037'), 4, (x, y, z) => FRUITS.fig(s, x, y, z, 1.3)), 264, -58); on(s => roundTree(s, 0, 0, 0, lin('#5d8a3a'), 6, (x, y, z, k) => { put(s, q => FRUITS.pomegranate(q, 0, 0, 0, 1.1), [x, y, z], { yaw: k, tilt: PI - 0.25 }); }), 336, 66);
+            on(s => { A.oliveTree(s, 0, 0, 0, 1.75, random(8)); laden(s, leaves(s), 80, (x, y, z, k) => nut(s.style(BERRY.olive[k % 3], MAT.fruit), x, y, z, 0.19, 1.35, k, 0.9)); }, 337, -66); on(s => { const p = S.palm(2)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 398, -70);
+            on(s => { table(s, 11, 5, 2.3, COL.linen); goblet(s, -4.4, 2.35, 0, 0.5); goblet(s, 4.4, 2.35, 0, 0.5, COL.brass); }, 240, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, -12);
+            [[206, 0], [398, 60], [400, -26]].forEach((p, k) => on(s => blossom(s, 0.62, k + 2), p[0], p[1])); wild(m, 10, 340, [lin('#8fb05a'), lin('#a3bd68')], [lin('#f1cdd6'), lin('#e8e2f0'), lin('#c33b32')]);
         },
         // Le banquet est une forme à part : quand on lui tourne le dos, on ne le dessine pas.
         'Adar:banquet'(m, on) { on(banquet, Q.FEAST.u, 0); },
@@ -427,7 +427,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             on(s => { table(s, 7, 3.6, 2.3, COL.linen); put(s, b => basket(b, 'hamantash', 1.2, 0.8), [-1.8, 2.35, 0]); put(s, b => basket(b, 'pomegranate', 1.2, 0.8), [1.3, 2.35, 0]); put(s, b => bottle(b, '#4a1230'), [3, 2.35, 0.5]); }, 336, -46);
             on(s => { s.style(COL.pale, MAT.stone).box(-2, -1, -2, 2, 2.4, 2, 0.2).style(COL.brass, MAT.gold).lathe(0, 0, [[1.3, 2.4], [1.5, 2.8], [1.5, 4.8], [1.1, 5.4], [0, 5.5]], 20); s.style(COLS.night, MAT.plain).box(-0.6, 5.42, -0.12, 0.6, 5.54, 0.12); s.style(COL.brass, MAT.gold); for (let k = 0; k < 9; k++) s.lathe(cos(k * 2.4) * 1.7, sin(k * 2.4) * 1.7, [[0, 2.42], [0.32, 2.42], [0.32, 2.52], [0, 2.52]], 10); }, 334, 46);
             Q.CANNONS.forEach(p => on(K.cannon, p[0], p[1]));
-            on(s => { K.stand(s, 5, 1.4); put(s, q => tablets(q, 0.8), [0, 1.4, 0]); s.style(COL.wood, MAT.wood).box(4.6, 0, -0.3, 5.2, 5, 0.3, 0.05); put(s, q => plate(q, 'ז׳ באדר', 5), [4.9, 4.8, 0.45]); }, 262, -52);
+            on(s => { K.stand(s, 5, 1.4); put(s, q => tablets(q, 0.8), [0, 1.4, 0]); s.style(COL.wood, MAT.wood).box(4.6, 0, -0.3, 5.2, 5, 0.3, 0.05); put(s, q => plate(q, 'ז׳ באדר', 5), [4.9, 4.8, 0.45]); }, 262, 52);
             // Les guirlandes de fanions et les ballons, derrière le banquet, et au-dessus du chemin rond, des deux côtés du mois : on passe dessous en arrivant.
             const garland = POSTS => s => {
                 const gay = ['#c33b32', '#e0b030', '#2f7f9e', '#7b2f6b', '#4f8f3a'].map(lin); s.style(COL.wood, MAT.wood); POSTS.forEach(x => s.box(x - 0.4, 0, -0.4, x + 0.4, 12.5, 0.4, 0.1));
@@ -481,7 +481,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             block(-117, -91, 144.6, 246, 53); block(-196, -117, 139, 191, 38); block(-192, -117, 191, 243, 24); [-11.6, 11.6].forEach(z => line([-91.4, 144, z], [-91.4, 184, z], 0.32)); line([-91.4, 184, -11.6], [-91.4, 184, 11.6], 0.32); return m;
         },
         // Les quatre espèces, posées sur la table de la soucca.
-        Tishri: () => { const m = new M(), y = C.monthGround(6, 374, 44) + 2.45; ['loulav', 'hadass', 'arava'].forEach((id, k) => put(m, s => { const q = ITEMS[id](); s.v = q.v; s.i = q.i; s.n = q.n; }, [42.6 + (k ? (k - 1.5) * 0.5 : 0), y, -374], { size: 0.85 })); put(m, s => { const q = ITEMS.etrog(); s.v = q.v; s.i = q.i; s.n = q.n; }, [45.4, y, -374], { size: 0.7 }); return m; },
+        Tishri: () => { const m = new M(), y = C.monthGround(6, 374, C.SOUCCA.v) + 2.45; ['loulav', 'hadass', 'arava'].forEach((id, k) => put(m, s => { const q = ITEMS[id](); s.v = q.v; s.i = q.i; s.n = q.n; }, [C.SOUCCA.v - 1.4 + (k ? (k - 1.5) * 0.5 : 0), y, -374], { size: 0.85 })); put(m, s => { const q = ITEMS.etrog(); s.v = q.v; s.i = q.i; s.n = q.n; }, [C.SOUCCA.v + 1.4, y, -374], { size: 0.7 }); return m; },
         // La pluie est venue : le blé lève dans tous les sillons.
         Heshvan: () => { const m = new M(), rnd = random(3), F = C.FIELD; for (let k = 0; k < 1000; k++) { const u = F.first + F.step * (k % 25 + 0.5) + (rnd() - 0.5) * 0.7, v = -71 + rnd() * 142, h = C.tilth(u, v); if (h > 0.2) tuft(m, v, C.monthGround(7, u, v) + h, -u, 0.9 + rnd() * 0.9, lin(k % 2 ? '#6fa53a' : '#88b84a'), k); } return m; },
         // La date écrite, comme Ye'hezkel l'a reçu : « écris la date de ce jour ».
