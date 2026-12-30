@@ -78,7 +78,9 @@ function hilRender(kevarim) {
             if (entries.length) section(t('tools.hil_today', { date: date }), entries, true);
             else host.appendChild(hEl('p', 'tool-small', t('tools.hil_none_today', { date: date })));
         } else if (entries.length) {
-            section(i === 1 ? t('tools.hil_tonight', { date: date }) : date, entries);
+            // Après la sortie des étoiles, le jour hébraïque a déjà changé : le suivant commence demain soir, pas ce soir.
+            const eve = day.ctx.fixed > day.fixed ? 'tools.hil_tomorrow_eve' : 'tools.hil_tonight';
+            section(i === 1 ? t(eve, { date: date }) : date, entries);
         }
     }
     const all = hEl('button', 'action-btn-wide', t('tools.hil_all'));

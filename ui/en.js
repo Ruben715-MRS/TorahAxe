@@ -4034,6 +4034,7 @@ window.TORAHAXE_UI = {
    "zm_wk_rc": "Rosh Chodesh {month}",
    "hil_today": "Today · {date}",
    "hil_tonight": "From this evening · {date}",
+   "hil_tomorrow_eve": "From tomorrow evening · {date}",
    "hil_none_today": "No yahrzeit recorded on {date}.",
    "hil_all": "All the graves on the map",
    "hil_fav_hint": "Tap ☆ to be reminded the evening before their hilloula (ten masters at most).",

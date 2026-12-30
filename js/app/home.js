@@ -1898,7 +1898,7 @@ function homeHilloulot(content, day, position) {
         const shkia = Z.rounded(homeZmanimOf(day, 0), 'shkia');
         evening = shkia !== null && day.now >= shkia;
     }
-    const found = HilloulotCore.banner(Z.hilloulotFor(homeHil, day.ctx.hebrew), Z.hilloulotFor(homeHil, C.hebrewFromFixed(day.ctx.fixed + 1)), evening);
+    const found = HilloulotCore.banner(Z.hilloulotFor(homeHil, day.ctx.hebrew), Z.hilloulotFor(homeHil, C.hebrewFromFixed(day.ctx.fixed + 1)), evening, day.ctx.fixed > day.fixed);
     if (!found) return;
     const row = hButton('home-hil', () => openTool('hilloulot', 'screen-main'));
     row.id = 'home-hil';

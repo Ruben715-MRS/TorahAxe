@@ -1120,6 +1120,7 @@
     "hil_banner_evening": "Hilloulot de ce soir :",
     "hil_today": "Aujourd'hui · {date}",
     "hil_tonight": "À partir de ce soir · {date}",
+    "hil_tomorrow_eve": "À partir de demain soir · {date}",
     "hil_none_today": "Pas de hilloula recensée le {date}.",
     "hil_all": "Tous les tombeaux sur la carte",
     "hil_fav_hint": "Touchez ☆ pour être rappelé la veille au soir de leur hilloula (dix maîtres au plus).",

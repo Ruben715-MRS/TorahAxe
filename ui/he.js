@@ -3311,6 +3311,7 @@ window.TORAHAXE_UI = {
    "hil_banner_evening": "הילולות הלילה:",
    "hil_today": "היום · {date}",
    "hil_tonight": "מהערב · {date}",
+   "hil_tomorrow_eve": "ממחר בערב · {date}",
    "hil_none_today": "לא ידועה הילולה ב־{date}.",
    "hil_all": "כל הקברים על המפה",
    "hil_fav_hint": "לחצו על ☆ כדי לקבל תזכורת בערב שלפני ההילולה שלהם (עד עשרה מורים).",

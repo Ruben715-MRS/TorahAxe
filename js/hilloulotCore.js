@@ -34,8 +34,10 @@
     }
 
     // Quel jour le bandeau annonce : après le coucher du soleil (`evening`), la nuit qui commence ; sinon le jour, ou à défaut ce soir.
-    // Null quand il n'y a personne : pas de bandeau.
-    function banner(today, tonight, evening) {
+    // `night` : la sortie des étoiles est passée, `today` est déjà le jour hébraïque de cette nuit et `tonight` ne commence que demain soir :
+    // on ne l'annonce pas. Null quand il n'y a personne : pas de bandeau.
+    function banner(today, tonight, evening, night) {
+        if (night) return today.length ? { when: 'evening', entries: today } : null;
         if (evening) return tonight.length ? { when: 'evening', entries: tonight } : null;
         if (today.length) return { when: 'today', entries: today };
         return tonight.length ? { when: 'tonight', entries: tonight } : null;
