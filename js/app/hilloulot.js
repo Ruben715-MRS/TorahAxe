@@ -62,6 +62,7 @@ function hilRender(kevarim) {
     if (!homeHil) { host.appendChild(hEl('p', 'tool-small', t('tools.hil_error'))); return; }
     const C = HebrewCalendarCore;
     const day = homeDay();
+    host.appendChild(hEl('p', 'tool-small', t('tools.hil_intro')));
     host.appendChild(hEl('p', 'tool-small', t('tools.hil_fav_hint')));
     if (hilFavNote) host.appendChild(hEl('p', 'tool-small hil-fav-note', hilFavNote));
     const section = (title, entries, isToday) => {
