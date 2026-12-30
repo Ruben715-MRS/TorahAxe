@@ -1,16 +1,20 @@
 // =========================================================================
-// === NÉTILAT YADAÏM : l'ablution du réveil en animation (outil « netila ») ===
+// === NÉTILAT YADAÏM : les trois ablutions en animation (outil « netila ») ===
 // =========================================================================
+// Trois onglets (réveil, avant le pain, après les toilettes), puis le tableau qui les compare.
 // Une scène dessinée ici (SVG, vue par la personne qui se lave : sa droite est à droite), jouée geste par geste : lecture, pause, avant, arrière.
 // Le contenu vient de js/netilaCore.js ; l'apparence réutilise les cartes des Téfilines (classes tf-*).
 
 const NT_DELAY = 2600;   // durée d'un geste, en millisecondes
+let ntCase = 'reveil';
 let ntStep = 0;
 let ntTimer = null;
 let ntPlaying = false;
 let ntParts = null;      // les éléments de la scène et du lecteur, pour les mettre à jour sans tout reconstruire
 
 const NT_SVG = 'http://www.w3.org/2000/svg';
+function ntRite() { return typeof riteFull === 'function' ? riteFull() : 'sefarade'; }
+function ntSteps() { return (NetilaCore.CASES.find(c => c.id === ntCase) || NetilaCore.CASES[0]).steps; }
 function ntEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -64,7 +68,7 @@ function ntGrip(parent) {
     return g;
 }
 
-// La scène : le bassin, les deux mains, le kéli tenu et le filet d'eau.
+// La scène : le bassin, les deux mains, le kéli tenu, le filet d'eau, le robinet et le pain.
 function ntScene() {
     const svg = ntSvg('svg', { viewBox: '0 8 360 292', class: 'nt-scene', role: 'img' });
     ntSvg('ellipse', { cx: 180, cy: 262, rx: 150, ry: 30, class: 'nt-basin' }, svg);
@@ -83,7 +87,16 @@ function ntScene() {
     const tilt = ntSvg('g', {}, cup);
     ntCup(tilt);
     const grip = ntGrip(tilt);
-    return { svg: svg, left: left, right: right, cup: cup, tilt: tilt, grip: grip, water: water, stream: stream, towel: towel };
+    const tap = ntSvg('g', { class: 'nt-show' }, svg);
+    const flow = ntSvg('g', {}, tap);
+    ntSvg('path', { d: 'M180 78 L180 196', class: 'nt-stream' }, flow);
+    [[166, 214], [186, 226], [200, 210]].forEach((p, i) => ntSvg('circle', { cx: p[0], cy: p[1], r: 3.5, class: 'nt-drop nt-drop-' + i }, flow));
+    ntSvg('path', { d: 'M284 40 L214 40 Q180 40 180 74', class: 'nt-pipe' }, tap);
+    ntSvg('path', { d: 'M228 40 L228 20 M214 20 L242 20', class: 'nt-knob' }, tap);
+    const bread = ntSvg('g', { class: 'nt-show' }, svg);
+    ntSvg('path', { d: 'M104 196 Q102 140 180 138 Q258 140 256 196 Q180 216 104 196 Z', class: 'nt-bread' }, bread);
+    ['M136 152 Q150 170 146 196', 'M176 146 Q190 168 186 200', 'M216 150 Q230 166 224 194'].forEach(d => ntSvg('path', { d: d, class: 'nt-bread-cut' }, bread));
+    return { tap: tap, bread: bread, svg: svg, left: left, right: right, cup: cup, tilt: tilt, grip: grip, water: water, stream: stream, towel: towel };
 }
 
 function ntPlace(el, x, y, angle, mirror, scale) {
@@ -95,6 +108,8 @@ function ntPose(p, step) {
     let holder = 'right';                     // la main qui tient le kéli
     p.water.classList.remove('is-on');
     p.towel.classList.remove('is-on');
+    p.tap.classList.remove('is-on');
+    p.bread.classList.remove('is-on');
     p.left.style.opacity = p.right.style.opacity = '1';
     p.cup.style.opacity = '1';
     if (step.pose === 'take') {
@@ -111,6 +126,17 @@ function ntPose(p, step) {
         ntPlace(p.cup, x, 82, 0, onRight);
         // La main lavée est à plat au-dessus du bassin, doigts tournés vers l'autre côté.
         ntPlace(onRight ? p.right : p.left, onRight ? 224 : 136, 205, onRight ? -58 : 58, !onRight);
+    } else if (step.pose === 'tap') {
+        const onRight = step.on === 'right';
+        p.cup.style.opacity = '0';
+        p.tap.classList.add('is-on');
+        ntPlace(onRight ? p.right : p.left, onRight ? 208 : 152, 210, onRight ? -58 : 58, !onRight);
+        ntPlace(onRight ? p.left : p.right, onRight ? 62 : 298, 225, onRight ? 12 : -12, onRight);
+    } else if (step.pose === 'bread') {
+        p.cup.style.opacity = '0';
+        p.bread.classList.add('is-on');
+        ntPlace(p.left, 70, 200, 24, true);
+        ntPlace(p.right, 290, 200, -24, false);
     } else {
         p.cup.style.opacity = '0';
         const up = step.pose === 'raise';
@@ -140,20 +166,20 @@ function ntSchedule() {
         const screen = toolEl('screen-tool-netila');
         if (!screen || screen.classList.contains('hidden')) { ntStop(); return; }
         ntShow(ntStep + 1);
-        if (ntStep >= NetilaCore.STEPS.length - 1) { ntStop(); ntButtons(); }
+        if (ntStep >= ntSteps().length - 1) { ntStop(); ntButtons(); }
         else ntSchedule();
     }, NT_DELAY);
 }
 function ntButtons() {
     if (!ntParts) return;
-    const last = ntStep >= NetilaCore.STEPS.length - 1;
+    const last = ntStep >= ntSteps().length - 1;
     ntParts.play.textContent = tx(ntPlaying ? 'Pause' : last ? 'Revoir' : 'Lecture');
     ntParts.prev.disabled = ntStep === 0;
     ntParts.next.disabled = last;
 }
 
 function ntShow(n) {
-    const steps = NetilaCore.STEPS;
+    const steps = ntSteps();
     ntStep = Math.max(0, Math.min(steps.length - 1, n));
     const step = steps[ntStep];
     ntPose(ntParts, step);
@@ -161,12 +187,13 @@ function ntShow(n) {
     ntParts.count.textContent = (ntStep + 1) + ' / ' + steps.length;
     ntParts.title.textContent = tx(step.title);
     ntParts.text.textContent = tx(step.text);
-    ntParts.bless.classList.toggle('hidden', step.pose !== 'raise');
+    toolClear(ntParts.bless);
+    if (step.bless) ntParts.bless.appendChild(ntBlessing(step.bless));
     ntButtons();
 }
 
-function ntBlessing() {
-    const b = NetilaCore.BLESSING;
+function ntBlessing(id) {
+    const b = NetilaCore.blessing(id, ntRite());
     const box = ntEl('div', 'tf-bless');
     const he = ntEl('p', 'tf-bless-he', b.he);
     he.lang = 'he'; he.dir = 'rtl';
@@ -178,11 +205,37 @@ function ntBlessing() {
     return box;
 }
 
-function toolNetilaInit() {
+// Les trois ablutions côte à côte.
+function ntCompare() {
+    const c = NetilaCore.COMPARE;
+    const card = ntEl('section', 'tf-card');
+    card.id = 'nt-compare';
+    card.appendChild(ntEl('h3', 'tf-card-title', 'Comparer les trois'));
+    const wrap = ntEl('div', 'mz-table nt-table');
+    const table = ntEl('table');
+    const thead = ntEl('thead'), hr = ntEl('tr');
+    c.head.forEach(h => hr.appendChild(ntEl('th', '', h || undefined)));
+    thead.appendChild(hr); table.appendChild(thead);
+    const tbody = ntEl('tbody');
+    c.rows.forEach(r => { const tr = ntEl('tr'); r.forEach((cell, k) => tr.appendChild(ntEl(k === 0 ? 'th' : 'td', '', cell))); tbody.appendChild(tr); });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    card.appendChild(wrap);
+    return card;
+}
+
+function toolNetilaInit(id) {
+    if (id) ntCase = id;
     const body = toolEl('tool-netila-body');
     if (!body) return;
     ntStop();
     toolClear(body);
+
+    const tabs = ntEl('div');
+    tabs.id = 'nt-tabs';
+    tabs.setAttribute('aria-label', tx('Les trois ablutions'));
+    toolTabs(tabs, NetilaCore.CASES.map(c => ({ id: c.id, label: tx(c.label), btnId: 'nt-tab-' + c.id })), ntCase, toolNetilaInit);
+    body.appendChild(tabs);
 
     const player = ntEl('section', 'tf-card nt-player');
     const parts = ntScene();
@@ -197,7 +250,7 @@ function toolNetilaInit() {
     caption.appendChild(head);
     parts.text = ntEl('p', 'tf-intro');
     caption.appendChild(parts.text);
-    parts.bless = ntBlessing();
+    parts.bless = ntEl('div');
     caption.appendChild(parts.bless);
 
     const bar = ntEl('div', 'nt-bar');
@@ -210,7 +263,7 @@ function toolNetilaInit() {
     parts.prev = button('nt-prev', 'Précédent', 'tf-btn-soft', () => { ntStop(); ntShow(ntStep - 1); });
     parts.play = button('nt-play', 'Lecture', '', () => {
         if (ntPlaying) { ntStop(); ntButtons(); return; }
-        if (ntStep >= NetilaCore.STEPS.length - 1) ntShow(0);
+        if (ntStep >= ntSteps().length - 1) ntShow(0);
         ntPlaying = true;
         ntButtons();
         ntSchedule();
@@ -220,13 +273,14 @@ function toolNetilaInit() {
     player.appendChild(caption);
     body.appendChild(player);
 
-    NetilaCore.KNOW.forEach(k => {
+    (NetilaCore.CASES.find(c => c.id === ntCase) || NetilaCore.CASES[0]).know.forEach(k => {
         const card = ntEl('section', 'tf-card');
         card.appendChild(ntEl('h3', 'tf-card-title', k.title));
         card.appendChild(ntEl('p', 'tf-intro', k.text));
         card.appendChild(ntEl('p', 'tf-src', k.src));
         body.appendChild(card);
     });
+    body.appendChild(ntCompare());
     body.appendChild(ntEl('p', 'tf-note', 'Les usages varient d\'une communauté à l\'autre : en cas de doute, demandez à votre rabbin.'));
 
     ntParts = parts;

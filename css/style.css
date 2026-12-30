@@ -20815,6 +20815,14 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 .nt-drop { fill: #4aa6e8; animation: nt-drop .7s ease-in infinite; }
 .nt-drop-1 { animation-delay: .23s; }
 .nt-drop-2 { animation-delay: .46s; }
+.nt-show { opacity: 0; }
+.nt-show.is-on { opacity: 1; transition: opacity .3s ease .4s; }
+.nt-pipe { fill: none; stroke: #9aa5b1; stroke-width: 18; stroke-linecap: round; }
+.nt-knob { fill: none; stroke: #7d8894; stroke-width: 8; stroke-linecap: round; }
+.nt-bread { fill: #d99a4e; stroke: #9c6426; stroke-width: 2; }
+.nt-bread-cut { fill: none; stroke: #f2cf94; stroke-width: 9; stroke-linecap: round; }
+.nt-table table { font-size: 12px; }
+.nt-table th, .nt-table td { padding: 6px 5px; }
 .nt-towel { opacity: 0; transition: opacity .3s ease; }
 .nt-towel.is-on { opacity: 1; transition-delay: .5s; }
 .nt-cloth { fill: #f7f1e1; stroke: #c4b48c; stroke-width: 2; }
