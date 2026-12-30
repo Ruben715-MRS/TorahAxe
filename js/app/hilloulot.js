@@ -26,8 +26,8 @@ function hilRender(kevarim) {
     if (!homeHil) { host.appendChild(hEl('p', 'tool-small', t('tools.hil_error'))); return; }
     const C = HebrewCalendarCore;
     const day = homeDay();
-    const section = (title, entries) => {
-        const box = hEl('section', 'zm-hil');
+    const section = (title, entries, isToday) => {
+        const box = hEl('section', 'zm-hil' + (isToday ? ' is-today' : ''));
         box.appendChild(hEl('h3', 'zm-hil-sub', title));
         entries.forEach(e => box.appendChild(hilEntry(e, kevarim)));
         host.appendChild(box);
@@ -37,7 +37,7 @@ function hilRender(kevarim) {
         const entries = ZmanimCore.hilloulotFor(homeHil, h);
         const date = h.day + ' ' + hcalMonthName(h.year, h.month);
         if (i === 0) {
-            if (entries.length) section(t('tools.hil_today', { date: date }), entries);
+            if (entries.length) section(t('tools.hil_today', { date: date }), entries, true);
             else host.appendChild(hEl('p', 'tool-small', t('tools.hil_none_today', { date: date })));
         } else if (entries.length) {
             section(i === 1 ? t('tools.hil_tonight', { date: date }) : date, entries);
