@@ -317,7 +317,7 @@ test('la couronne et le chofar : des formes entières, posées sur leur socle, a
 test('les bougies allumées gardent la place de leur flamme, une fois posées dans le décor', () => {
     const of = m => m.flames || [], kislev = of(S.month(8)), tevet = of(S.near('Tevet'));
     assert.strictEqual(kislev.length, 1, 'au départ, le chamach seul'); assert.ok(Math.abs(kislev[0][0]) < 0.01 && Math.abs(kislev[0][2] + 368) < 0.01 && kislev[0][1] > 41 && kislev[0][1] < 43, kislev[0].join());
-    assert.strictEqual(tevet.length, 9, 'la petite hanoukia de Tévet'); tevet.forEach(f => assert.ok(Math.hypot(f[0] + 32, f[2] + 206) < 7, f.join()));
+    assert.strictEqual(tevet.length, 9, 'la petite hanoukia de Tévet'); tevet.forEach(f => assert.ok(Math.hypot(f[0] - 32, f[2] + 206) < 7, f.join()));
     assert.strictEqual(of(S.TOWER.feast()).length, 2, 'la table de Chabbat'); S.TOWER.feast().flames.forEach(f => assert.ok(f[1] > C.TOWER.peak + 14 && f[1] < C.TOWER.peak + 19, f.join()));
 });
 test('une flamme : un feu dessiné et sa lueur, qui vacille ; rien pour une bougie éteinte', () => {
@@ -379,7 +379,7 @@ test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la f�
 const points = (m, mat, x, z, r) => { const out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === mat && Math.hypot(m.v[k] - x, m.v[k + 2] - z) < r) out.push([m.v[k], m.v[k + 1], m.v[k + 2]]); return out; };
 test('les fruits d’un arbre sont sur son feuillage, et tout autour', () => {
     const MAT = S.KIT.MAT, shevat = S.near('Shevat'), tishri = S.near('Tishri');
-    [[shevat, 264, 58], [shevat, 336, -66], [shevat, 337, 66], [tishri, 206, 40.5]].forEach(([m, u, v]) => {
+    [[shevat, 264, -58], [shevat, 336, 66], [shevat, 337, -66], [tishri, 206, -40.5]].forEach(([m, u, v]) => {
         const leaf = points(m, MAT.leaf, v, -u, 7), fruit = points(m, MAT.fruit, v, -u, 7).filter(p => p[1] > 2.5), c = [0, 1, 2].map(q => leaf.reduce((s, p) => s + p[q], 0) / leaf.length), name = u + ' ' + v;
         assert.ok(fruit.length > 300, name + ' : des fruits');
         // Aucun fruit en l'air : il y a toujours des feuilles à côté.
@@ -462,7 +462,7 @@ test('Tichri : les fêtes sont dans l’ordre de l’année, Kippour du côté d
     const P = Q.QUESTS.Tishri.places, scales = P.find(p => p[0] === 'kippour'), hut = Q.QUESTS.Tishri.end, i = rank('Tishri'), near = (p, id) => { const w = C.toWorld(i, p[0], p[1]), a = C.axisOf(rank(id)) - C.angleAt(w[0], w[1]); return Math.abs(Math.atan2(Math.sin(a), Math.cos(a))); };
     assert.ok(near([scales[1], scales[2]], 'Elul') < near([scales[1], scales[2]], 'Heshvan')); assert.ok(near(hut, 'Heshvan') < near(hut, 'Elul'));
     // La balance et la soucca sont bien dessinées là où le jeu les attend.
-    const m = S.month(i), wide = (mat, u, v) => points(m, mat, v, -u, 15).length; assert.ok(wide(S.KIT.MAT.gold, 372, -40) > 200 && wide(S.KIT.MAT.fruit, 372, 44) > 100); assert.strictEqual(wide(S.KIT.MAT.fruit, 372, -44), 0);
+    const m = S.month(i), wide = (mat, u, v) => points(m, mat, v, -u, 15).length; assert.ok(wide(S.KIT.MAT.gold, 372, 40) > 200 && wide(S.KIT.MAT.fruit, 372, -44) > 100); assert.strictEqual(wide(S.KIT.MAT.fruit, 372, 44), 0);
 });
 test('Sim’hat Torah : les rabbins tournent autour de la Torah sans se lâcher la main', () => {
     const i = rank('Tishri'), ring = Q.FOLK.Tishri.filter(f => f[1] === 'hora'), skin = S.KIT.MAT.skin; assert.ok(ring.length >= 10);
@@ -491,7 +491,7 @@ test('la neige tombe en Tévet, et nulle part ailleurs', () => {
 });
 test('Kislev : le 770, à l’entrée du mois, entier et assez léger', () => {
     const m = new globalThis.Gl3d.Mesh(), H = C.HOUSE770; S.house770(m); let lo = [99, 99, 99], hi = [-99, -99, -99]; m.v.forEach((v, k) => { assert.ok(Number.isFinite(v)); const q = k % 14; if (q < 3) { lo[q] = Math.min(lo[q], v); hi[q] = Math.max(hi[q], v); } });
-    assert.ok(m.i.length / 3 < 24000, 'triangles : ' + m.i.length / 3); assert.ok(hi[1] > 25 && hi[1] < 36, 'moins haut que la ’hanoukia'); assert.ok(H.v < 0, 'le 19 vient avant le 25');
+    assert.ok(m.i.length / 3 < 24000, 'triangles : ' + m.i.length / 3); assert.ok(hi[1] > 25 && hi[1] < 36, 'moins haut que la ’hanoukia'); assert.ok(H.v > 0, 'le 19 vient avant le 25');
     // Aucune fiole dans le bâtiment, et l'on ne passe pas à travers la façade.
     Q.QUESTS.Kislev.items.forEach(t => assert.ok(t.v < H.v + lo[0] - 1 || t.v > H.v + hi[0] + 1 || t.u < H.u - hi[2] - 1 || t.u > H.u - lo[2] + 1, 'fiole ' + t.id));
     const from = C.toWorld(rank('Kislev'), H.u - 5, H.v + 10), to = C.toWorld(rank('Kislev'), H.u + 8, H.v + 10), w = C.walker(from[0], from[1]); for (let n = 0; n < 120; n++) { const d = Math.hypot(to[0] - w.x, to[1] - w.z) || 1; solid.step(w, [(to[0] - w.x) / d, (to[1] - w.z) / d], 1 / 30); }
@@ -499,20 +499,20 @@ test('Kislev : le 770, à l’entrée du mois, entier et assez léger', () => {
 });
 test('Tamouz : le panneau du 3, au tout début du mois, avec sa photo entière', () => {
     const i = rank('Tamuz'), H = C.HILOULA, p = Q.QUESTS.Tamuz.places.find(q => q[0] === 'hiloula'), at = C.toWorld(i, H.u, H.v), PHOTO = S.KIT.MAT.photo;
-    assert.strictEqual(C.monthAt(at[0], at[1]), i); Q.QUESTS.Tamuz.items.forEach(t => assert.ok(t.v > H.v, 'avant la stèle ' + t.id)); assert.ok(p && p[2] < 0);
+    assert.strictEqual(C.monthAt(at[0], at[1]), i); Q.QUESTS.Tamuz.items.forEach(t => assert.ok(t.v < H.v, 'avant la stèle ' + t.id)); assert.ok(p && p[2] > 0);
     const m = S.near('Tamuz'), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === PHOTO) out.push([m.v[k + 1], m.v[k + 5], m.v[k + 3]]);
-    assert.strictEqual(out.length, 4); assert.ok(Math.min(...out.map(o => o[0])) > 2 && Math.abs(Math.max(...out.map(o => o[0])) - Math.min(...out.map(o => o[0])) - H.h) < 0.01); assert.ok(out.every(o => o[1] > 0.8 && o[2] < -0.3), 'tourné vers le chemin et vers la porte de Sivan');
+    assert.strictEqual(out.length, 4); assert.ok(Math.min(...out.map(o => o[0])) > 2 && Math.abs(Math.max(...out.map(o => o[0])) - Math.min(...out.map(o => o[0])) - H.h) < 0.01); assert.ok(out.every(o => o[1] > 0.8 && o[2] > 0.3), 'tourné vers le chemin et vers la porte de Sivan');
     [H, C.SPECIES].forEach(p => assert.ok(Math.abs(p.w / p.h - (p.uv[2] - p.uv[0]) * 1280 / ((p.uv[3] - p.uv[1]) * C.PHOTO.h)) < 0.01, 'sans déformer la photo')); assert.ok(S.shaders.sceneFs.includes('vMat==' + PHOTO));
     assert.ok(fs.statSync(path.join(__dirname, '..', 'assets/portraits/rabbi_loubavitch.jpg')).size > 20000); assert.ok(read('js/app/year-wheel.js').includes('assets/portraits/rabbi_loubavitch.jpg'));
 });
 test('l’accueil : les mois passent au premier plan dans l’ordre de l’année', () => {
-    const got = read('js/app/year-wheel.js').match(/const a = (-?clock \* [\d.]+ - [\d.]+), k = tall/); assert.ok(got);
+    const got = read('js/app/year-wheel.js').match(/const a = (-?clock \* [\d.]+ [-+] [\d.]+), k = tall/); assert.ok(got);
     const front = clock => { const a = new Function('clock', 'return ' + got[1])(clock); return C.monthAt(Math.sin(a) * 640, Math.cos(a) * 640); };
     let last = front(0); const seen = [last]; for (let t = 0; t < 140; t += 0.5) { const m = front(t); if (m !== last) { assert.strictEqual(m, (last + 1) % 12); seen.push(last = m); } } assert.ok(seen.length >= 12, 'un tour entier');
 });
 test('Tichri : le panneau des quatre espèces, à côté de la soucca, et la musique tout autour', () => {
     const i = rank('Tishri'), P = C.SPECIES, H = C.SOUCCA, m = S.near('Tishri'), out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.photo) out.push([m.v[k], -m.v[k + 2], m.v[k + 5]]);
-    assert.strictEqual(out.length, 4); out.forEach(p => { assert.ok(p[0] > H.v + H.wide + 3, 'hors de la soucca'); assert.ok(p[2] > 0.8, 'tourné vers le chemin'); }); const at = C.toWorld(i, P.u, P.v); assert.strictEqual(C.monthAt(at[0], at[1]), i);
+    assert.strictEqual(out.length, 4); out.forEach(p => { assert.ok(p[0] < H.v - H.wide - 3, 'hors de la soucca'); assert.ok(p[2] > 0.8, 'tourné vers le chemin'); }); const at = C.toWorld(i, P.u, P.v); assert.strictEqual(C.monthAt(at[0], at[1]), i);
     assert.ok(fs.statSync(path.join(__dirname, '..', 'assets/images/quatre_especes.jpg')).size > 20000); assert.ok(read('js/app/year-wheel.js').includes('assets/images/quatre_especes.jpg'));
     // On l'entend avant d'entrer, de plus en plus fort, et pas dans tout le mois.
     const near = d => C.nearSoucca([H.u - H.deep - d, H.v]); assert.strictEqual(near(-5), 1); assert.strictEqual(near(4), 1); assert.ok(near(8) > near(14) && near(14) > 0.2); assert.strictEqual(near(23), 0);
@@ -544,7 +544,7 @@ test('le joint entre deux mois : les pieds se posent dessus, sans s’y enfoncer
 });
 test('Iyar : dans l’ordre des jours, le drapeau du 5 près de Nissan, puis Pessah Chéni au milieu du mois', () => {
     const i = rank('Iyar'), half = C.FLAG.u * Math.tan(C.SECTOR / 2), at = id => Q.QUESTS.Iyar.places.find(p => p[0] === id);
-    assert.ok(C.FLAG.v < -half / 2 && C.FLAG.v > -half + 20, 'au début du mois'); assert.ok(C.SECOND.v > C.FLAG.v + 25 && Math.abs(C.SECOND.v) < half / 8, 'au milieu');
+    assert.ok(C.FLAG.v > half / 2 && C.FLAG.v < half - 20, 'au début du mois'); assert.ok(C.SECOND.v < C.FLAG.v - 25 && Math.abs(C.SECOND.v) < half / 8, 'au milieu');
     assert.deepStrictEqual([at('atsmaout')[2], at('second')[2]], [C.FLAG.v, C.SECOND.v]);
     // Le mât est bien dessiné là où le jeu l'attend.
     const m = S.month(i), x = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.flag) x.push(m.v[k]); assert.ok(Math.abs(Math.min(...x) - C.FLAG.v - 0.85) < 0.1);
@@ -654,9 +654,9 @@ test('le train des parachiot : 54 noms, chacun dans son mois de lecture, et des 
     assert.deepStrictEqual(C.PARACHOT.map(p => [p.he, p.book + 1]), P.map(p => [p.he, p.book]));
     Object.keys(cal).forEach(day => { const d = day.split('-').map(Number), h = H.gregorianToHebrew(d[0], d[1], d[2]), id = h.month === 'AdarII' ? 'Adar' : h.month; cal[day].forEach(n => { if (seen[n]) seen[n][id] = (seen[n][id] || 0) + 1; }); });
     C.PARACHOT.forEach((p, n) => { const s = seen[n]; if (n === 53) return assert.strictEqual(p.month, 6); assert.strictEqual(s[C.MONTHS[p.month].id], Math.max(...Object.values(s)), p.he); });
-    for (let i = 0; i < 12; i++) { const s = C.stopsOf(i); s.forEach((q, k) => { assert.ok(Math.abs(q.v * 440) - q.w / 2 > S.SIGN.w / 2 + 3, 'la plaque du mois reste libre'); assert.ok(q.w > 14); if (k) assert.ok((q.v - s[k - 1].v) * 440 > q.w + 2); }); }
+    for (let i = 0; i < 12; i++) { const s = C.stopsOf(i); s.forEach((q, k) => { assert.ok(Math.abs(q.v * 440) - q.w / 2 > S.SIGN.w / 2 + 3, 'la plaque du mois reste libre'); assert.ok(q.w > 14); if (k) assert.ok((s[k - 1].v - q.v) * 440 > q.w + 2); }); }
     // Tout autour de la roue, les parachiot se suivent dans l’ordre de la Torah, et Béréchit vient après Vézot Haberakha.
-    assert.strictEqual(C.STOPS.length, 54); C.STOPS.forEach((s, k) => { const next = C.STOPS[(k + 1) % 54]; assert.strictEqual(next.n, (s.n + 1) % 54); assert.ok((next.a - s.a + C.TAU) % C.TAU < 0.4); });
+    assert.strictEqual(C.STOPS.length, 54); C.STOPS.forEach((s, k) => { const next = C.STOPS[(k + 1) % 54]; assert.strictEqual(next.n, (s.n + 1) % 54); assert.ok((s.a - next.a + C.TAU) % C.TAU < 0.4); });
     // En Nissan et en Sivan, les panneaux sont à côté de la mer et du mont Sinaï, pas derrière.
     C.stopsOf(0).concat(C.stopsOf(2)).forEach(q => assert.ok(Math.abs(q.v * 440) - q.w / 2 > C.SEA.wide));
     // Le passage d’Adar II reste libre, et chaque mois a son premier arrêt.
@@ -665,6 +665,22 @@ test('le train des parachiot : 54 noms, chacun dans son mois de lecture, et des 
 });
 test('le train roule dans le sens de l’année, s’arrête à chaque arrêt et fait le tour', () => {
     const t = C.train(0), seen = []; let time = 0, last = t.a, turn = 0, resting = true;
-    while (turn < C.TAU && time < 1500) { C.ride(t, 1 / 30); time += 1 / 30; const d = (t.a - last + C.TAU) % C.TAU; assert.ok(d * C.TRAIN.r <= C.TRAIN.fast / 30 + 0.1); turn += d; last = t.a; if (t.rest > 0 && !resting) seen.push(C.STOPS.findIndex(s => s.a === t.a)); resting = t.rest > 0; }
+    while (turn < C.TAU && time < 1500) { C.ride(t, 1 / 30); time += 1 / 30; const d = (last - t.a + C.TAU) % C.TAU; assert.ok(d * C.TRAIN.r <= C.TRAIN.fast / 30 + 0.1); turn += d; last = t.a; if (t.rest > 0 && !resting) seen.push(C.STOPS.findIndex(s => s.a === t.a)); resting = t.rest > 0; }
     assert.deepStrictEqual(seen, C.STOPS.map((s, k) => (k + 1) % 54)); assert.ok(time > 400 && time < 720, time + ' s');
+});
+test('l’année va de droite à gauche, comme l’hébreu : les mois, les portes, et les jours dans chaque mois', () => {
+    // Du centre, en regardant un mois, le suivant est à gauche.
+    for (let i = 0; i < 12; i++) { const at = v => { const p = C.toWorld(i, 300, v); return C.monthAt(p[0], p[1]); }; assert.strictEqual(at(-100), (i + 1) % 12); assert.strictEqual(at(100), (i + 11) % 12); }
+    // On arrive par la droite de chaque mois, tourné vers la suite.
+    for (let i = 0; i < 12; i++) { const e = C.entry(i), p = C.toLocal(i, e.x, e.z), q = C.toLocal(i, e.x + Math.sin(e.yaw), e.z - Math.cos(e.yaw)); assert.ok(p[1] > 50 && q[1] < p[1] - 0.9); }
+    // Une porte annonce le mois où l’on entre : la face tournée vers la droite porte le nom du mois i, l’autre celui du mois d’avant.
+    for (let i = 0; i < 12; i++) { const m = S.gate(i), face = s => { const u = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.sign && m.v[k + 3] * s > 0.9) u.push(m.v[k + 12], m.v[k + 13]); return u; }, spot = n => { const o = []; [[0, 0], [1, 1]].forEach(q => o.push(...S.KIT.spot(C.MONTHS[n].he, q[0], q[1]).slice(0, 2))); return o; }, same = (u, w) => assert.ok(u.length === 8 && w.every((x, k) => u.some((y, j) => j % 2 === k % 2 && Math.abs(x - y) < 1e-6)), 'porte ' + i); same(face(1), spot(i)); same(face(-1), spot((i + 11) % 12)); }
+    // Les jours datés d’un même mois : du premier, à droite, au dernier, à gauche.
+    const v = (id, n) => { const q = Q.QUESTS[id], p = q.places.find(t => t[0] === n), o = q.items.find(t => t.id === n); return p ? p[2] : o ? o.v : q.end[1]; };
+    [['Iyar', 'atsmaout', 'second', 'end'], ['Tamuz', 'hiloula', 'breach'], ['Av', 'temple', 'toubeav'], ['Tishri', 'kippour', 'end'], ['Heshvan', 'rahel', 'ark'], ['Kislev', 'habad', 'end'], ['Tevet', 'last', '10'], ['Tevet', '8', '9', '10'], ['Adar', 'seven', 'end']].forEach(([id, ...days]) => days.forEach((d, k) => { if (k) assert.ok(v(id, d) < v(id, days[k - 1]), id + ' : ' + d); }));
+    ['Tamuz', 'Av'].forEach(id => Q.QUESTS[id].items.forEach((t, k, all) => { if (k) assert.ok(t.v < all[k - 1].v, id + ' ' + t.id); }));
+});
+test('entre Adar et Nissan, le bord s’ouvre du bon côté sur le passage d’Adar II', () => {
+    const span = i => { const m = S.rimPart(i), a = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === S.KIT.MAT.ashlar) a.push(Math.atan2(m.v[k], -m.v[k + 2])); return [Math.min(...a), Math.max(...a)]; }, half = C.SECTOR / 2;
+    assert.ok(span(0)[1] < half - 0.02 && span(0)[0] < -half + 0.001); assert.ok(span(11)[0] > -half + 0.02 && span(11)[1] > half - 0.001);
 });

@@ -324,7 +324,7 @@ const YearWheel = (function () {
         if (spy) return spy(me);
         if (mode === 'title') {
             // Les mois passent au premier plan dans l'ordre de l'année : Nissan, Iyar, Sivan…
-            const a = -clock * 0.045 - 0.35, k = tall ? 1.55 : 1;
+            const a = clock * 0.045 + 0.35, k = tall ? 1.55 : 1;
             return { eye: [Math.sin(a) * 640 * k, 300 * k + 16 * Math.sin(clock * 0.13), Math.cos(a) * 640 * k], target: [0, tall ? 70 : 34, 0], fov: 0.82, near: 2, shift: tall ? -0.18 : 0 };
         }
         const base = [me.x, me.y + 3.7, me.z], cp = Math.cos(cam.pitch), dir = [-Math.sin(cam.yaw) * cp, -Math.sin(cam.pitch), Math.cos(cam.yaw) * cp], want = Math.min(tall ? 17 : 14, dir[1] < 0 ? 2.9 / -dir[1] : 99);   // le regard levé : la caméra se rapproche, sans descendre sous les pieds
@@ -467,8 +467,8 @@ const YearWheel = (function () {
     let rail = C.train(0), steam = [];
     function railway(add, living, dt) {
         if (!forms.engine || !forms.wagon4) return []; if (!calm()) C.ride(rail, dt);
-        const T = C.TRAIN, seat = (d, y, inward) => { const a = rail.a + d / T.r, r = T.r - (inward || 0); return [Math.sin(a) * r, y, -Math.cos(a) * r, a]; }, car = (f, d) => { const p = seat(d, T.y); add(f.mesh, [p[0], p[1] + 3, p[2]], 7, p, undefined, f.faces); };
-        car(forms.engine, T.head); C.BOOKS.forEach((b, k) => car(forms['wagon' + k], T.head - 10.3 - k * T.wagon));
+        const T = C.TRAIN, seat = (d, y, inward) => { const a = rail.a - d / T.r, r = T.r - (inward || 0); return [Math.sin(a) * r, y, -Math.cos(a) * r, a + Math.PI]; }, car = (f, d) => { const p = seat(d, T.y); add(f.mesh, [p[0], p[1] + 3, p[2]], 7, p, undefined, f.faces); };
+        car(forms.engine, T.head); C.BOOKS.forEach((b, k) => car(forms['wagon' + k], T.head - 10.3 - (4 - k) * T.wagon));   // Béréchit en queue : du centre de la roue, les cinq livres se lisent de droite à gauche
         [[0, 0.1], [2, 0.3], [3, -0.4]].forEach(q => { const p = seat(T.head - 10.3 - q[0] * T.wagon + q[1], T.y + 3.05); living(Math.hypot(p[0] - me.x, p[2] - me.z) > 40 ? 'kid~' : 'kid', p[0], p[1], p[2], p[3] + Math.PI / 2, 0, 0, 0.8); });
         const out = [], n = 14, puff = 0.16 + rail.v * 0.03; for (let k = 0; k < n; k++) { const q = (clock * 0.32 + k / n) % 1, p = seat(T.head + 3.6 - q * 3.1 * rail.v * 0.8, T.y + 7.5 + q * 9); out.push([p[0], p[1], p[2], 0.7 + q * 2.6, puff * (1 - q) * Math.min(1, q * 9), k * 0.19]); }
         return out;
@@ -561,7 +561,7 @@ const YearWheel = (function () {
         canvas.addEventListener('webglcontextrestored', () => { if (canvas === mine) open(node, onLeft); });
         const date = hebrewToday(), leap = HebrewCalendarCore.leap ? HebrewCalendarCore.leap(date.year) : !!date.leap; today = C.placeOfDate(date); world = C.world(leap);
         baked = {}; const keep = (f, turn, solid) => () => fixed.push(make(f(), turn, solid)), work = [keep(S.clouds), keep(S.plaza), keep(() => S.balcony(leap), 0, 'balcony')];
-        for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), i * C.SECTOR, 'gate' + i)); }
+        for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), C.axisOf(i - 0.5), 'gate' + i)); }
         // Les murs et les garde-corps de la tour sont dans YearWheelCore ; ses objets se lisent sur les formes.
         Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'base' ? '' : 'tower-' + id)));
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));

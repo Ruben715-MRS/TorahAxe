@@ -1,7 +1,7 @@
 // =========================================================================
 // === TORAHAXE — « LA ROUE DE L'ANNÉE » : LE TRAIN DES PARACHIOT ===
 // =========================================================================
-// Une voie fait tout le tour de la roue, sur le dessus du bord. Le train la suit dans le sens de l'année : une locomotive et cinq wagons, un par livre de la Torah.
+// Une voie fait tout le tour de la roue, sur le dessus du bord. Le train la suit dans le sens de l'année, de droite à gauche vu du centre : une locomotive et cinq wagons, un par livre de la Torah.
 // Chaque arrêt porte le nom d'une paracha, de la couleur de son livre. Les noms, les mois, les couleurs et la marche du train sont dans js/yearWheelCore.js (PARACHOT, BOOKS, TRAIN, ride).
 (function (root) {
     'use strict';

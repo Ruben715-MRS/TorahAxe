@@ -30,28 +30,28 @@
     const QUESTS = {
         Iyar: {
             kind: 'gather', form: 'wood', end: [240, 0, 15],
-            items: spots([1, 2, 3, 4, 5, 6, 7], [[204, -34], [212, 40], [270, -56], [268, 58], [330, -70], [402, 6], [334, 64]]),
+            items: spots([1, 2, 3, 4, 5, 6, 7], [[204, 34], [212, -40], [270, 56], [268, -58], [330, 70], [402, -6], [334, -64]]),
             places: [['second', C.SECOND.u, C.SECOND.v, 10], ['atsmaout', C.FLAG.u, C.FLAG.v, 13, 'openIsraelDays'], ['sheaves', 370, 0, 36]]
         },
         Sivan: {
             kind: 'light', ordered: true, told: true, reach: 6, end: [240, 0, 14], items: spots(WORDS, arc),
             places: [['ruth', 208, -34, 12], ['bikourim', 208, 34, 12]]
         },
-        Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, -60], [340, -32], [334, 0], [340, 32], [336, 60]]), places: [['breach', 366, 0, 18], ['hiloula', C.HILOULA.u - 6, C.HILOULA.v - 2, 11]] },
-        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, -60], [330, -33], [326, 0], [330, 33], [326, 60]]), places: [['temple', 356, 0, 23], ['toubeav', 250, 40, 17, 'openTouBeav']] },
+        Tamuz: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[336, 60], [340, 32], [334, 0], [340, -32], [336, -60]]), places: [['breach', 366, 0, 18], ['hiloula', C.HILOULA.u - 6, C.HILOULA.v + 2, 11]] },
+        Av: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5], [[326, 60], [330, 33], [326, 0], [330, -33], [326, -60]]), places: [['temple', 356, 0, 23], ['toubeav', 250, -40, 17, 'openTouBeav']] },
         Elul: { kind: 'light', told: true, reach: 6, end: [360, 0, 25], items: spots(['stop', 'regret', 'tell', 'decide', 'ask'], [[260, -16], [276, 18], [320, -16], [328, 22], [336, -40]]), places: [['book', 236, 0, 18], ['selihot', 366, -62, 21]] },
         Tishri: {
-            kind: 'gather', told: true, end: [364, 44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, 34], [208, -36], [332, -6], [400, -74]]),
-            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, -40, 17, 'openKippurGame'], ['simha', 404, 0, 15], ['especes', C.SPECIES.u - 6, C.SPECIES.v - 2, 11, 'openLoulav']]
+            kind: 'gather', told: true, end: [364, -44, 14], open: 'openSouccot', items: spots(['etrog', 'loulav', 'hadass', 'arava'], [[206, -34], [208, 36], [332, 6], [400, 74]]),
+            places: [['crown', 236, 0, 18, 'openRochHachana'], ['kippour', 370, 40, 17, 'openKippurGame'], ['simha', 404, 0, 15], ['especes', C.SPECIES.u - 6, C.SPECIES.v + 2, 11, 'openLoulav']]
         },
-        Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, -34, 15], ['ark', 262, 50, 18, 'openArkGame']] },
+        Heshvan: { kind: 'light', form: 'sprout', reach: 3.4, end: [240, 0, 13], items: spots([1, 2, 3, 4, 5, 6, 7], [[338.5, -48], [347.5, 30], [356.5, -20], [365.5, 58], [374.5, -64], [383.5, 8], [392.5, 40]]), places: [['rahel', 208, 34, 15], ['ark', 262, -50, 18, 'openArkGame']] },
         Kislev: {
-            kind: 'gather', form: 'jug', end: [360, 0, 20], items: spots([1, 2, 3, 4, 5, 6, 7, 8], [[204, -36], [212, 40], [262, -56], [268, 58], [314, -36], [332, 74], [398, -46], [402, 48]]),
+            kind: 'gather', form: 'jug', end: [360, 0, 20], items: spots([1, 2, 3, 4, 5, 6, 7, 8], [[204, 36], [212, -40], [262, 56], [268, -58], [314, 36], [332, -74], [398, 46], [402, -48]]),
             places: [['oil', 238, 0, 13], ['sevivon', C.SEVIVON.u, C.SEVIVON.v, 12], ['beignets', C.DONUTS.u, C.DONUTS.v, 12], ['habad', C.HOUSE770.u - 9, C.HOUSE770.v, 17, 'sefOpenTanya']]
         },
-        Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, -46], [354, 0]]), places: [['last', 206, -32, 13, 'openHanouka'], ['esther', 210, 34, 15], ['camp', 336, 18, 13]] },
-        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, -34], [203, 36], [258, -50], [258, 54], [330, -62], [330, 62], [392, 66]]), places: [['almond', 366, 0, 19]] },
-        Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[254, 29], [330, -52], [330, 52], [320, -16]]), places: [['seven', 262, -52, 13]] }
+        Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, 0], [354, -28]]), places: [['last', 206, 32, 13, 'openHanouka'], ['esther', 210, -34, 15], ['camp', 336, 18, 13]] },
+        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, 34], [203, -36], [258, 50], [258, -54], [330, 62], [330, -62], [392, -66]]), places: [['almond', 366, 0, 19]] },
+        Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[254, -29], [330, -52], [330, 52], [320, 16]]), places: [['seven', 262, 52, 13]] }
     };
     // Les années de treize mois, Pourim se fête en Adar II : le geste final est au bout du balcon.
     const BALCONY_END = { x: 0, z: -(C.BALCONY.u + 4), r: 20 };
@@ -95,17 +95,17 @@
     function feasters() {
         const far = ['toastA', 'womanA', 'jester', 'manA', 'queen', 'toastB', 'womanB', 'king', 'manB', 'toastA', 'kid', 'womanA', 'toastB', 'queen', 'manC', 'jester'], close = ['womanB', 'toastB', 'kid', 'manB', 'womanA', 'jester', 'toastA', 'king', 'womanB', 'manA'];
         return far.map((id, k) => [id, 'seat', FEAST.u + FEAST.seat, -30 + k * 4, Math.PI]).concat(close.map((id, k) => [id, 'seat', FEAST.u - FEAST.seat, -28 + k * 6.2, 0]),
-            [['jester', 'cheer', 317, -47, -1.2], ['queen', 'cheer', 315.5, -42, -1.4], ['danceB', 'cheer', 286, -45, -1.9], ['kid', 'cheer', 284.5, -40, -1.8], ['jester', 'cheer', 325, 6, 0.5], ['kid', 'cheer', 324, 11, -0.6], ['queen', 'cheer', 326, 15, -0.4], ['manC', 'cheer', 346.5, -10, Math.PI + 0.2], ['king', 'cheer', 347, 5, Math.PI], ['danceC', 'cheer', 346.5, 17, Math.PI - 0.2]]);
+            [['jester', 'cheer', 317, 47, 1.2], ['queen', 'cheer', 315.5, 42, 1.4], ['danceB', 'cheer', 286, 45, 1.9], ['kid', 'cheer', 284.5, 40, 1.8], ['jester', 'cheer', 325, -6, -0.5], ['kid', 'cheer', 324, -11, 0.6], ['queen', 'cheer', 326, -15, 0.4], ['manC', 'cheer', 346.5, 10, Math.PI - 0.2], ['king', 'cheer', 347, -5, Math.PI], ['danceC', 'cheer', 346.5, -17, Math.PI + 0.2]]);
     }
     // La lecture de la Méguila : le lecteur derrière sa table, tourné vers le chemin ; devant lui, onze personnes en deux arcs, qui le regardent.
-    const READING = { u: 252, v: 41 };
+    const READING = { u: 252, v: -41 };
     function listeners() {
         const row = (ids, r, wide) => ids.map((id, k) => { const a = (k / (ids.length - 1) * 2 - 1) * wide; return [id, 'at', READING.u + Math.cos(a) * r, READING.v + Math.sin(a) * r, Math.PI + a]; });
         return [['reader', 'at', READING.u - 4, READING.v, 0]].concat(row(['kid', 'womanA', 'king', 'queen', 'manA'], 11, 0.58), row(['manB', 'womanB', 'jester', 'manC', 'girl', 'womanA'], 15.5, 0.62));
     }
     // Les canons à confettis : [u, v] en Adar, [x, z] sur le balcon d'Adar II. Ils partent chacun son tour.
-    const CANNONS = [[317, -36], [226, 21], [322, 31], [226, -21]], CANNONS2 = [[-21, -(C.BALCONY.u - 4)], [21, -(C.BALCONY.u - 4)]], CANNON_MOUTH = 3.1;
-    const VINES = { u: 250, v: 40 };   // la clairière de Tou BéAv
+    const CANNONS = [[317, 36], [226, 21], [322, -31], [226, -21]], CANNONS2 = [[-21, -(C.BALCONY.u - 4)], [21, -(C.BALCONY.u - 4)]], CANNON_MOUTH = 3.1;
+    const VINES = { u: 250, v: -40 };   // la clairière de Tou BéAv
 // Sim'hat Torah : la ronde autour du Séfer Torah. Son milieu, son rayon, et combien ils sont.
     const HORA = { u: 406, r: 7.4, count: 15 };
         const FOLK = {
@@ -115,10 +115,10 @@
         // En Av, la ronde de Tou BéAv ne s'arrête jamais.
         Av: [['manB', 'at', 329, -16, 0.2], ['womanA', 'at', 328, 16, -0.2]].concat(ring(['whiteA', 'whiteB', 'whiteC', 'whiteA', 'whiteB', 'whiteC', 'whiteB'], VINES.u, VINES.v, 6.5).map(f => (f[1] = 'dance', f))),
         Elul: [['manA', 'line', 288, 40, 350, -46, 0], ['manB', 'line', 288, 40, 350, -46, 24], ['kid', 'line', 288, 40, 350, -46, 28], ['manC', 'line', 288, 40, 350, -46, 56]],
-        Tishri: [['manA', 'at', 372, 50, -2.6], ['kid', 'at', 367, 36, 2.4], ['womanA', 'at', 356, 58, -0.4]].concat(Array.from({ length: HORA.count }, (_, k) => ['rabbi' + 'ABCDE'[(k * 2) % 5], 'hora', HORA.u, 0, HORA.r, k / HORA.count * Math.PI * 2])),
-        Heshvan: [['manB', 'line', 401.5, -62, 401.5, 62, 0]],
+        Tishri: [['manA', 'at', 372, -50, 2.6], ['kid', 'at', 367, -36, -2.4], ['womanA', 'at', 356, -58, 0.4]].concat(Array.from({ length: HORA.count }, (_, k) => ['rabbi' + 'ABCDE'[(k * 2) % 5], 'hora', HORA.u, 0, HORA.r, k / HORA.count * Math.PI * 2])),
+        Heshvan: [['manB', 'line', 401.5, 62, 401.5, -62, 0]],
         Kislev: [['manA', 'at', 352, -9, 0.2], ['womanA', 'at', 351, 10, -0.2], ['kid', 'at', 349, -5, 0], ['kid', 'at', 348, 5, 0]],
-        Tevet: [['manC', 'at', 358, 14, 0.4], ['womanB', 'at', 223, 29, Math.PI]],
+        Tevet: [['manC', 'at', 358, 14, 0.4], ['womanB', 'at', 223, -29, Math.PI]],
         Shevat: ring(['kid', 'womanB', 'kid', 'manA', 'kid'], 366, 0, 13),
         // En Adar, la fête a commencé avant que l'on arrive : la ronde autour de la couronne, le grand banquet, et ceux qui attendent la lecture de la Méguila. Les six premiers entrent dans la danse à la fin de la quête.
         Adar: ring(['kid', 'manB', 'womanA', 'kid', 'manC', 'kid'], 236, 0, 20)

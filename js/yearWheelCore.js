@@ -3,10 +3,10 @@
 // =========================================================================
 // Elle s'ouvre depuis l'onglet « Jouer » (js/gamesCatalog.js) ou par l'adresse index.html#roue (js/app/home.js). Le décor est dans js/yearWheelScene.js, l'écran dans js/app/year-wheel.js.
 //
-// Le monde est une roue posée à plat, en coudées : au centre une tour, autour une place, puis douze mois de 30 degrés chacun. Vue d'en haut, l'année
-// tourne comme une montre, à partir du nord : Nissan, « le premier des mois » (Chemot 12:2), puis Iyar… jusqu'à Adar.
+// Le monde est une roue posée à plat, en coudées : au centre une tour, autour une place, puis douze mois de 30 degrés chacun. Vue du centre, l'année
+// va de droite à gauche, comme on écrit l'hébreu ; vue d'en haut, elle tourne à l'inverse d'une montre, à partir du nord : Nissan, « le premier des mois » (Chemot 12:2), puis Iyar… jusqu'à Adar.
 //  - Repère du monde : x vers l'est, z vers le sud, y vers le haut. Un cap de 0 regarde vers le nord (-z), et il augmente vers l'est.
-//  - Repère d'un mois : u, la distance au centre ; v, l'écart à l'axe du mois (positif vers le mois suivant).
+//  - Repère d'un mois : u, la distance au centre ; v, l'écart à l'axe du mois (positif vers la droite quand on regarde vers le bord : on arrive du mois d'avant par là, et le mois suivant est à gauche, du côté négatif).
 // La tour suit les fêtes de Vayikra 23 : Pessah au pied, une rampe de 49 gerbes pour l'Omer (23:15), Chavouot sur la terrasse,
 // une seconde rampe pour les jours de Tichri, du 1 au 22 (23:24-36), une troisième pour 'Hanouka et Pourim, instituées par les Sages, et Chabbat au sommet (js/yearWheelTower.js).
 //
@@ -48,9 +48,9 @@
     }
 
     // --- Se repérer --------------------------------------------------------------------------------------------------------------------------------
-    const axisOf = i => (i + 0.5) * SECTOR;
+    const axisOf = i => -(i + 0.5) * SECTOR;
     const angleAt = (x, z) => mod(Math.atan2(x, -z), TAU);
-    const monthAt = (x, z) => Math.floor(angleAt(x, z) / SECTOR) % 12;
+    const monthAt = (x, z) => 11 - Math.floor(angleAt(x, z) / SECTOR) % 12;
     // Du repère d'un mois au monde, et le contraire.
     function toWorld(i, u, v) { const a = axisOf(i), s = Math.sin(a), c = Math.cos(a); return [s * u + c * v, -c * u + s * v]; }
     function toLocal(i, x, z) { const a = axisOf(i), s = Math.sin(a), c = Math.cos(a); return [s * x - c * z, c * x + s * z]; }
@@ -174,7 +174,7 @@
     // `DAY` : la moitié de la largeur et de la profondeur d'une case, sa hauteur, et l'écart de ses deux lampes.
     const DAY = { wide: 4.7, deep: 4.5, high: 0.3, lamp: 5.7 }, DAY_NAMES = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳'];
     const dayLine = (function () {
-        const u0 = 255.5, u1 = 356.5, side = u => -40 * smooth(u0 + 4, u1 - 6, u), pts = [[u0, 0]], N = 400; let all = 0; const run = [0];
+        const u0 = 255.5, u1 = 356.5, side = u => 40 * smooth(u0 + 4, u1 - 6, u), pts = [[u0, 0]], N = 400; let all = 0; const run = [0];
         for (let k = 1; k <= N; k++) { const u = u0 + (u1 - u0) * k / N, v = side(u); all += Math.hypot(u - pts[k - 1][0], v - pts[k - 1][1]); pts.push([u, v]); run.push(all); }
         return t => {
             if (t < 0 || t > 1) { const e = t < 0 ? 0 : N, far = (t < 0 ? t : t - 1) * all; return { u: pts[e][0] + far, v: pts[e][1], yaw: 0 }; }
@@ -186,28 +186,30 @@
     // Le jour, de 1 à 10, de la case où l'on se tient ; 0 à côté. `p` : [u, v].
     function dayAt(p) { return 1 + DAYS.findIndex(d => { const u = p[0] - d.u, v = p[1] - d.v, c = Math.cos(d.yaw), s = Math.sin(d.yaw); return Math.abs(u * c + v * s) < DAY.deep + 0.3 && Math.abs(v * c - u * s) < DAY.wide + 0.3; }); }
     // Kislev : le 770 (js/yearWheel770.js), à l'entrée du mois, puisque le 19 vient avant 'Hanouka. Le milieu du pied de sa façade.
-    const HOUSE770 = { u: 340, v: -62 };
+    const HOUSE770 = { u: 340, v: 62 };
     // Et la toupie, qui tourne (js/app/year-wheel.js) ; le panier de beignets.
-    const SEVIVON = { u: 254, v: -34 }, DONUTS = { u: 274, v: 14 };
+    const SEVIVON = { u: 254, v: 34 }, DONUTS = { u: 274, v: -14 };
     // La banderole de Pessa'h, au mur de la maison ouverte (js/yearWheelScene.js, `court`) ; `uv` : sa place sur l'image des photos.
     const BANNER = { w: 18, h: 2.7, uv: [0.4, 652 / 2032, 1, 768 / 2032] };
     // L'image des photos, en points ; sous les photos, l'enseigne de 'Hanouka et la Méguila de la tour (js/yearWheelTower.js).
     const PHOTO = { w: 1280, h: 2032 }, HANOUKA = { w: 9, h: 2.7, uv: [0, 772 / 2032, 400 / 1280, 892 / 2032] }, MEGUILA = { w: 30, h: 6, uv: [0, 896 / 2032, 1, 1152 / 2032] };
     // Iyar, dans l'ordre des jours : le drapeau d'Israël (le 5) près de la porte par où l'on arrive de Nissan, la table de Pessah Chéni (le 14) au milieu du mois.
-    const FLAG = { u: 326, v: -52 }, SECOND = { u: 322, v: -4 };
+    const FLAG = { u: 326, v: 52 }, SECOND = { u: 322, v: 4 };
     // Tamouz : le panneau du 3 (js/yearWheelMonths.js), tout au début du mois, près de la porte par où l'on arrive de Sivan. Tourné vers elle et vers le chemin rond.
-    const HILOULA = { u: 319, v: -69, yaw: 0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 768 / 2032] };
+    const HILOULA = { u: 319, v: 69, yaw: -0.5, w: 7.2, h: 10.8, low: 2.6, uv: [0, 0, 0.4, 768 / 2032] };
     // Tichri : la soucca (js/yearWheelScene.js), son milieu et la moitié de sa profondeur et de sa largeur ; à côté, le panneau des quatre espèces. `uv` : la part de l'image commune qui revient à chaque panneau.
-    const SOUCCA = { u: 372, v: 44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: 73, yaw: 0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 2032] };
+    const SOUCCA = { u: 372, v: -44, deep: 10, wide: 13 }, SPECIES = { u: 361, v: -73, yaw: -0.35, w: 10.8, h: 9.15, low: 2.6, uv: [0.4, 0, 1, 651 / 2032] };
     // Les sols, les tapis et les socles posés à plat : la terre s'aplanit dessous, sinon elle passe au travers. [mois, u, v, moitié de la profondeur, moitié de la largeur].
-    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, 58, 10, 10], [8, 240, 0, 10, 10], [8, 252, -36, 9, 9], [8, DONUTS.u, DONUTS.v, 7, 7], [9, 204, -24, 8, 8], [11, 262, -48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6], [6, SOUCCA.u, SOUCCA.v, 12, 16], [6, SPECIES.u - 1, SPECIES.v, 5, 8]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
+    const FLAT = [[0, NISAN.court.u, NISAN.court.v, 11, 14], [0, 232, -31, 12, 12], [4, 378, 0, 48, 30], [7, 252, -58, 10, 10], [8, 240, 0, 10, 10], [8, SEVIVON.u - 2, SEVIVON.v + 2, 9, 9], [8, DONUTS.u, DONUTS.v, 7, 7], [9, 204, 24, 8, 8], [11, 262, 48, 12, 10], [5, 236, 0, 8, 14], [6, 406, 0, 9, 9], [8, HOUSE770.u + 4, HOUSE770.v, 14, 20], [3, HILOULA.u - 1, HILOULA.v, 6, 6], [6, SOUCCA.u, SOUCCA.v, 12, 16], [6, SPECIES.u - 1, SPECIES.v, 5, 8]].concat(DAYS.map(d => [6, d.u, d.v, 7, 7.5]));
     // La musique de Souccot, de 0 à 1 : elle commence à une vingtaine de coudées de la soucca, et elle est entière à cinq. `p` : [u, v].
     const nearSoucca = p => smooth(22, 5, Math.hypot(Math.max(0, Math.abs(p[0] - SOUCCA.u) - SOUCCA.deep), Math.max(0, Math.abs(p[1] - SOUCCA.v) - SOUCCA.wide)));
+    // Les mois dont le décor a changé de côté quand l'année est passée de droite à gauche : leur relief a suivi, si bien que chaque objet a gardé son sol. Nissan, Sivan et Éloul n'ont pas bougé.
+    const TURNED = [1, 3, 4, 6, 7, 8, 9, 10, 11];
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function relief(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
         const free = smooth(9, 30, Math.abs(u - R.path)) * smooth(0, 14, u - R.plaza) * smooth(0, 14, R.edge - u) * smooth(0, 22, half - Math.abs(v));
-        let h = free * noise(u / 21 + i * 7, v / 21 + i * 3) * (i === 0 ? 0.7 : 1);
+        let h = free * noise(u / 21 + i * 7, (TURNED.indexOf(i) >= 0 ? -v : v) / 21 + i * 3) * (i === 0 ? 0.7 : 1);
         FLAT.forEach(q => { if (q[0] === i) h *= smooth(0, 7, Math.max(Math.abs(u - q[1]) - q[3], Math.abs(v - q[2]) - q[4])); });
         return h;
     }
@@ -394,7 +396,7 @@
         // Au sommet, sous la porte de Chabbat, tourné vers la table.
         if (place === 'peak') { const a = TOWER.start + TOWER.span - TOWER.flat3 / 2; return walker(Math.sin(a) * 23, -Math.cos(a) * 23, a + Math.PI, TOWER.peak); }
         if (place === 'adar2') return walker(0, -(BALCONY.u - 14), 0);
-        const p = toWorld(place, R.path, -62); return walker(p[0], p[1], axisOf(place) + Math.PI / 2 - 0.35);
+        const p = toWorld(place, R.path, 62); return walker(p[0], p[1], axisOf(place) - Math.PI / 2 + 0.35);
     }
 
     // --- La recherche du 'hamets ------------------------------------------------------------------------------------------------------------------------------
@@ -443,11 +445,11 @@
     ]].flatMap((list, book) => list.map(p => ({ he: p[0], month: p[1], book })));
     // `open` : les mois dont les arrêts sont construits. `r`, `y` : le milieu de la voie et le dessus des rails ; `wagon` : d'un wagon au suivant ; `head` : du milieu du train au milieu de la locomotive.
     const RIM_TOP = 6.6, TRAIN = { r: 436, y: RIM_TOP + 0.45, gauge: 1.3, wagon: 9.6, head: 24.6, fast: 14, pull: 3, rest: 3, open: MONTHS.map((m, i) => i) };
-    // Les arrêts d'un mois, dans l'ordre de l'année, de part et d'autre de la grande plaque du mois : { n : la paracha, v : l'angle depuis l'axe du mois, w : la largeur du panneau }. En Tichri, Béréchit vient après Vézot Haberakha. De part et d'autre du passage d'Adar II, entre Adar et Nissan, les quais s'écartent.
+    // Les arrêts d'un mois, dans l'ordre de l'année, de droite à gauche, de part et d'autre de la grande plaque du mois : { n : la paracha, v : l'angle depuis l'axe du mois, w : la largeur du panneau }. En Tichri, Béréchit vient après Vézot Haberakha. De part et d'autre du passage d'Adar II, entre Adar et Nissan, les quais s'écartent.
     function stopsOf(i) {
         const all = PARACHOT.map((p, n) => n).filter(n => PARACHOT[n].month === i); if (i === 6) all.push(all.shift());
         const half = i === 0 ? 1 : Math.ceil(all.length / 2), from = i === 0 ? 66 : i === 2 ? 68 : 37;   // en Nissan et en Sivan, de part et d'autre de la mer et du mont Sinaï, qui les cacheraient
-        return all.map((n, k) => { const left = k < half, to = i === (left ? 0 : 11) ? 100 : 112, many = left ? half : all.length - half, q = left ? k : k - half, step = (to - from) / many; return { n, v: ((left ? -to : from) + step * (q + 0.5)) / 440, w: Math.min(24, step - 2.4) }; });
+        return all.map((n, k) => { const right = k < half, to = i === (right ? 0 : 11) ? 100 : 112, many = right ? half : all.length - half, q = right ? k : k - half, step = (to - from) / many; return { n, v: ((right ? to : -from) - step * (q + 0.5)) / 440, w: Math.min(24, step - 2.4) }; });
     }
     const STOPS = [].concat(...TRAIN.open.map(i => stopsOf(i).map(q => ({ n: q.n, a: mod(axisOf(i) + q.v, TAU) }))));
     // Le premier arrêt d'un mois : le train en part quand on entre dans la roue.
@@ -456,9 +458,9 @@
     const train = k => ({ a: STOPS[k || 0].a, v: 0, rest: TRAIN.rest, next: ((k || 0) + 1) % STOPS.length });
     function ride(t, dt) {
         if (t.rest > 0) { t.rest -= dt; return t; }
-        const left = mod(STOPS[t.next].a - t.a, TAU) * TRAIN.r;
+        const left = mod(t.a - STOPS[t.next].a, TAU) * TRAIN.r;
         t.v = Math.min(TRAIN.fast, t.v + TRAIN.pull * dt, Math.sqrt(2 * TRAIN.pull * left) + 0.05);
-        if (left <= Math.max(0.05, t.v * dt)) { t.a = STOPS[t.next].a; t.v = 0; t.rest = TRAIN.rest; t.next = (t.next + 1) % STOPS.length; } else t.a = mod(t.a + t.v * dt / TRAIN.r, TAU);
+        if (left <= Math.max(0.05, t.v * dt)) { t.a = STOPS[t.next].a; t.v = 0; t.rest = TRAIN.rest; t.next = (t.next + 1) % STOPS.length; } else t.a = mod(t.a - t.v * dt / TRAIN.r, TAU);
         return t;
     }
 
