@@ -2270,6 +2270,7 @@ function remindersStart() {
         else if (extra.route === 'tefilin' && typeof openTefilinGuide === 'function') openTefilinGuide('screen-main');
         else if (extra.route === 'wake' && typeof wakeAlarmOpen === 'function') wakeAlarmOpen();
         else if (extra.route === 'quote' && typeof quoteOpenById === 'function') quoteOpenById(extra.id);
+        else if (extra.route === 'hilloulot' && typeof openTool === 'function') openTool('hilloulot', 'screen-main');
     });
     try {
         window.Capacitor.Plugins.App.addListener('appStateChange', (state) => { if (state && state.isActive) TorahAxeNotifications.scheduleZmanim(); });
