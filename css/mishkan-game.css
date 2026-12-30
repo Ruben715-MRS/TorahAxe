@@ -249,6 +249,10 @@
 .yw-bottom .mg-visit-note.is-ride[hidden] { display: none; }
 .mg-visit-note.is-ride .yw-text { display: block; font-size: 14px; color: var(--soft); }
 .mg-visit-note.is-ride .mg-btn { flex: none; width: auto; margin: 0; }
+.yw-bottom .mg-visit-note.is-ride { flex-wrap: wrap; row-gap: 8px; }
+.mg-visit-note.is-ride > div { flex: 1; }
+.mg-visit-note.is-ride .yw-express { flex: 1 0 100%; }
+@media (orientation: landscape) { .mg-bottom.is-ride .mg-visit-note { max-width: 720px; } .yw-bottom .mg-visit-note.is-ride { flex-wrap: nowrap; } .mg-visit-note.is-ride .yw-express { flex: none; order: 1; } .mg-visit-note.is-ride .mg-btn:not(.yw-express) { order: 2; } }
 .yw-acts { display: flex; gap: 8px; }
 .yw-acts .mg-btn { flex: 1; }
 .yw-bottom .mg-visit-note.is-small .is-quiet { display: none; }

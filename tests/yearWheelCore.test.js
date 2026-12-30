@@ -709,3 +709,12 @@ test('dans le train, les enfants sont assis : les jambes devant, les pieds sur l
         assert.ok(low > C.SEAT.floor - 0.05 && low < C.SEAT.floor + 0.35, id + ' pieds ' + low); assert.ok(high > 4.7, id + ' tête ' + high); assert.ok(ahead < -0.6 && ahead > -1.2, id + ' genoux ' + ahead);
     });
 });
+test('la ligne expresse ne s’arrête qu’au début de chaque livre, et l’on revient aux arrêts ordinaires sans à-coup', () => {
+    const at = t => C.STOPS.find(s => s.a === t.a), t = C.train(C.STOPS.findIndex(s => s.n === 0)), seen = [], times = []; C.express(t, true); let time = 0, since = 0, resting = false, v = 0;
+    while (seen.length < 5 && time < 400) { C.ride(t, 1 / 30); time += 1 / 30; since += 1 / 30; assert.ok(Math.abs(t.v - v) < 0.7 || t.v === 0 && v < 1.5, 'à-coup : ' + v + ' puis ' + t.v); v = t.v; if (t.rest > 0 && !resting && t.v === 0 && time > 2) { seen.push(at(t).n); assert.deepStrictEqual(C.announce(t), { stop: true, n: at(t).n }); times.push(since); since = 0; } resting = t.rest > 0; }
+    assert.deepStrictEqual(seen, [12, 23, 33, 43, 0]); assert.ok(Math.max(...times) < 40 && Math.min(...times) > 8, times.join());
+    // Depuis n’importe quel arrêt, l’express mène au livre suivant.
+    C.STOPS.forEach((s, k) => { const e = C.express(C.train(k), true), n = C.STOPS[e.next].n; assert.strictEqual(C.PARACHOT[n].book, (C.PARACHOT[s.n].book + 1) % 5); });
+    // On quitte l’express à tout moment : pas d’arrêt brusque, et le train s’arrête à une paracha.
+    for (let k = 0; k < 40; k++) { const e = C.express(C.train(0), true); for (let i = 0; i < k * 20; i++) C.ride(e, 1 / 30); C.express(e, false); let u = e.v, stopped = false; for (let i = 0; i < 1200 && !stopped; i++) { const moving = u; C.ride(e, 1 / 30); assert.ok(moving - e.v < 0.7 || e.v === 0 && moving < 1.5, 'après ' + k * 20 + ' : ' + moving + ' puis ' + e.v); u = e.v; stopped = moving > 0 && u === 0; } assert.ok(stopped || k === 0 && at(e)); }
+});

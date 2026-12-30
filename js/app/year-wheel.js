@@ -43,7 +43,7 @@ const YearWheel = (function () {
     // --- Les panneaux ----------------------------------------------------------------------------------------------------------------------------------------------
     function layer(...nodes) { ui.layer.replaceChildren(...nodes); ui.note = ui.where = ui.count = null; noteKey = ''; }
     function showTitle() {
-        mode = 'title'; passing = null; stick = [0, 0]; if (aboard) { aboard = false; me = C.entry(today); }
+        mode = 'title'; passing = null; stick = [0, 0]; if (aboard) { offTrain(); me = C.entry(today); }
                 const top = el('div', 'mg-top'), box = el('div', 'mg-title'), row = el('div', 'mg-row'), who = el('div', 'sg-toggle');
         top.append(button('mg-icon mg-quit', T('quit'), () => leave()));
         who.setAttribute('role', 'group'); who.setAttribute('aria-label', T('hero'));
@@ -97,23 +97,24 @@ const YearWheel = (function () {
         box.append(head, pick, grid); stick = [0, 0]; mode = 'map'; layer(box);
     }
     const go = place => { sound('playCardSlideSound'); through(() => arrive(place)); };
-    function arrive(place) { aboard = false; me = C.entry(place); cam.yaw = me.yaw; cam.pitch = -0.2; cam.ready = false; dark = 1; play(); }
+    function arrive(place) { offTrain(); me = C.entry(place); cam.yaw = me.yaw; cam.pitch = -0.2; cam.ready = false; dark = 1; play(); }
     function through(fn) { if (!passing) passing = fn; }
     // --- À bord du train ----------------------------------------------------------------------------------------------------------------------------------------------
     // Le mois où l'on est ; du train, qui roule sur le bord, celui devant lequel on passe.
     const placeNow = () => (aboard ? C.monthAt(me.x, me.z) : C.placeOf(me));
     // On monte : le train est à cet arrêt, et repart quelques secondes après. On regarde vers l'avant, un peu vers les mois.
     function board(k) { sound('playCardSlideSound'); through(() => { rail = C.train(k); aboard = true; hintUntil = -1; told = null; me = C.walker(0, 0, 0); seated(); cam.yaw = me.yaw - 0.5; cam.pitch = -0.22; cam.ready = false; dark = 1; play(); }); }
-    function alight() { sound('playCardSlideSound'); through(() => { aboard = false; me = C.landing(world, rail.a); cam.yaw = me.yaw; cam.pitch = -0.2; cam.ready = false; dark = 1; play(); }); }
+    function alight() { sound('playCardSlideSound'); through(() => { offTrain(); me = C.landing(world, rail.a); cam.yaw = me.yaw; cam.pitch = -0.2; cam.ready = false; dark = 1; play(); }); }
+    function offTrain() { aboard = false; if (rail) C.express(rail, false); }   // sans voyageur, le train reprend tous ses arrêts
     // La place du joueur suit le train.
     function seated() { const a = rail.a - C.SEAT.ahead / C.TRAIN.r; me.x = Math.sin(a) * C.TRAIN.r; me.z = -Math.cos(a) * C.TRAIN.r; me.y = C.seatY(C.SEAT.s); me.yaw = a - Math.PI / 2; me.moved = 0; me.landed = true; }
     // Le bandeau du voyage : la paracha de l'arrêt où l'on est, ou de celui qui vient, et « Descendre ».
     const paracha = n => translationGame('yearwheel', C.PARACHA_NAMES[n]), bookName = n => paracha(C.PARACHOT.findIndex(p => p.book === C.PARACHOT[n].book));
     function rideNote() {
-        const stop = rail.v === 0 && rail.rest > 0, n = C.STOPS[stop ? (rail.next + C.STOPS.length - 1) % C.STOPS.length : rail.next].n;
-        say('ride', box => { ui.ride = { name: el('b'), line: el('span', 'yw-text'), shown: '' }; const words = el('div'); words.append(ui.ride.name, ui.ride.line); box.classList.add('is-ride'); box.append(words, button('mg-btn', T('ride_off'), alight)); });
-        if (!ui.ride || ui.ride.shown === n + ' ' + stop) return;
-        ui.ride.shown = n + ' ' + stop; ui.ride.name.replaceChildren(paracha(n), hebrew(C.PARACHOT[n].he)); ui.ride.line.textContent = T(stop ? 'ride_stop' : 'ride_next', { book: bookName(n) });
+        const { stop, n } = C.announce(rail);
+        say('ride', box => { ui.ride = { name: el('b'), line: el('span', 'yw-text'), line2: button('mg-btn is-quiet yw-express', '', () => { C.express(rail, !rail.express); sound('playCardSlideSound'); rideNote(); }), shown: '' }; const words = el('div'); words.append(ui.ride.name, ui.ride.line); box.classList.add('is-ride'); box.append(words, button('mg-btn', T('ride_off'), alight), ui.ride.line2); });
+        const key = [n, stop, !!rail.express].join(); if (!ui.ride || ui.ride.shown === key) return;
+        ui.ride.shown = key; ui.ride.line2.textContent = rail.express ? T('ride_all') : T('ride_express', { book: bookName(C.STOPS[C.bookStop(rail.next)].n) }); ui.ride.name.replaceChildren(paracha(n), hebrew(C.PARACHOT[n].he)); ui.ride.line.textContent = T(stop ? 'ride_stop' : rail.express ? 'ride_fast' : 'ride_next', { book: bookName(n) });
     }
 
     // --- Les portes vers le reste de l'application -------------------------------------------------------------------------------------------------------------------
@@ -496,7 +497,7 @@ const YearWheel = (function () {
         const T = C.TRAIN, seat = (d, y, inward) => { const a = rail.a - d / T.r, r = T.r - (inward || 0); return [Math.sin(a) * r, y, -Math.cos(a) * r, a + Math.PI]; }, car = (f, d) => { const p = seat(d, T.y); add(f.mesh, [p[0], p[1] + 3, p[2]], 7, p, undefined, f.faces); };
         car(forms.engine, T.head); C.BOOKS.forEach((b, k) => car(forms['wagon' + k], T.head - 10.3 - (4 - k) * T.wagon));   // Béréchit en queue : du centre de la roue, les cinq livres se lisent de droite à gauche
         [[0, C.SEAT.front, 0.55], [2, C.SEAT.back, -0.5], [3, C.SEAT.front, 0.4]].forEach(q => { const p = seat(C.SEAT.first - q[0] * T.wagon + q[1], C.seatY(0.8), q[2]); living(Math.hypot(p[0] - me.x, p[2] - me.z) > 40 ? 'kidSit~' : 'kidSit', p[0], p[1], p[2], p[3] + Math.PI / 2, 0, 0, 0.8); });
-        const out = [], n = 14, puff = 0.16 + rail.v * 0.03; for (let k = 0; k < n; k++) { const q = (clock * 0.32 + k / n) % 1, p = seat(T.head + 3.6 - q * 3.1 * rail.v * 0.8, T.y + 7.5 + q * 9); out.push([p[0], p[1], p[2], 0.7 + q * 2.6, puff * (1 - q) * Math.min(1, q * 9), k * 0.19]); }
+        const out = [], n = 14, puff = 0.16 + Math.min(rail.v, 16) * 0.03; for (let k = 0; k < n; k++) { const q = (clock * 0.32 + k / n) % 1, p = seat(T.head + 3.6 - q * 3.1 * Math.min(rail.v, 16) * 0.8, T.y + 7.5 + q * 9); out.push([p[0], p[1], p[2], 0.7 + q * 2.6, puff * (1 - q) * Math.min(1, q * 9), k * 0.19]); }
         return out;
     }
     const crossing = q => { const u = 312 + (clock * 5.2 + q[2]) % 98; return C.toWorld(0, u, q[1]).concat(u); };

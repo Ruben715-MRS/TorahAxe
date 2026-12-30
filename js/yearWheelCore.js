@@ -457,11 +457,21 @@
     const firstStop = i => STOPS.findIndex(s => PARACHOT[s.n].month === i);
     // La marche du train : { a : l'angle de son milieu, v : sa vitesse, rest : ce qui reste d'arrêt, next : l'arrêt qui vient }. Il ralentit avant chaque arrêt, attend, puis repart.
     const train = k => ({ a: STOPS[k || 0].a, v: 0, rest: TRAIN.rest, next: ((k || 0) + 1) % STOPS.length });
+    // La ligne expresse ne s'arrête qu'à la première paracha de chaque livre : Béréchit, Chemot, Vayikra, Bamidbar, Devarim. `bookStop` : le premier de ces arrêts, à partir de l'arrêt k.
+    const EXPRESS = { fast: 32, pull: 6 }, opens = k => { const n = STOPS[k].n; return n === 0 || PARACHOT[n].book !== PARACHOT[n - 1].book; };
+    const bookStop = k => { while (!opens(k)) k = (k + 1) % STOPS.length; return k; };
+    // On passe d'une marche à l'autre, même en roulant : le prochain arrêt est toujours assez loin pour freiner.
+    function express(t, on) {
+        if (!!t.express === on) return t; t.express = on; if (on) { t.next = bookStop(t.next); t.rest = Math.min(t.rest, 0.8); return t; }
+        const need = t.v * t.v / (2 * TRAIN.pull) + 1; t.next = STOPS.map((s, k) => [mod(t.a - s.a, TAU) * TRAIN.r, k]).filter(p => p[0] > need).sort((p, q) => p[0] - q[0])[0][1]; return t;
+    }
     function ride(t, dt) {
         if (t.rest > 0) { t.rest -= dt; return t; }
         const left = mod(t.a - STOPS[t.next].a, TAU) * TRAIN.r;
-        t.v = Math.min(TRAIN.fast, t.v + TRAIN.pull * dt, Math.sqrt(2 * TRAIN.pull * left) + 0.05);
-        if (left <= Math.max(0.05, t.v * dt)) { t.a = STOPS[t.next].a; t.v = 0; t.rest = TRAIN.rest; t.next = (t.next + 1) % STOPS.length; } else t.a = mod(t.a - t.v * dt / TRAIN.r, TAU);
+        // En express, il va plus vite et freine plus fort ; de retour à la marche ordinaire, il ralentit en douceur.
+        const fast = t.express ? EXPRESS.fast : TRAIN.fast, pull = t.express ? EXPRESS.pull : TRAIN.pull;
+        t.v = Math.min(t.v > fast ? Math.max(fast, t.v - pull * dt) : Math.min(fast, t.v + pull * dt), Math.sqrt(2 * pull * left) + 0.05);
+        if (left <= Math.max(0.05, t.v * dt)) { t.a = STOPS[t.next].a; t.v = 0; t.rest = TRAIN.rest; t.next = (t.next + 1) % STOPS.length; if (t.express) t.next = bookStop(t.next); } else t.a = mod(t.a - t.v * dt / TRAIN.r, TAU);
         return t;
     }
     // Les noms des parachiot en lettres latines, tels qu'on les lit partout dans l'application (data/torah/parashot.json).
@@ -471,6 +481,8 @@
     function stopNear(w) { const r = Math.hypot(w.x, w.z); return r < R.edge - 36 || r > R.edge ? -1 : STOPS.findIndex(s => apart(s.a, angleAt(w.x, w.z)) * TRAIN.r < 13); }
     // L'arrêt le plus proche d'un angle.
     const nearestStop = a => STOPS.reduce((best, s, k) => (apart(s.a, a) < apart(STOPS[best].a, a) ? k : best), 0);
+    // Ce que l'on annonce à bord : { stop : le train est-il à l'arrêt ?, n : la paracha où il est, ou celle qui vient }.
+    const announce = t => { const stop = t.v === 0 && t.rest > 0; return { stop, n: STOPS[stop ? nearestStop(t.a) : t.next].n }; };
     // La place du joueur : le banc de derrière du deuxième wagon. `ahead` : à quelle distance devant le milieu du train ; `y` : le dessous du personnage assis ; `s` : sa taille.
     const SEAT = { bench: 3.2, floor: 2.45, back: -1.2, front: 2.1, first: TRAIN.head - 10.3, ahead: TRAIN.head - 10.3 - TRAIN.wagon - 1.2, s: 0.86 };
     const seatY = s => TRAIN.y + SEAT.bench - 1.25 * s;
@@ -482,5 +494,5 @@
         if (!good) return entry(month); const b = a + good[2] / good[1], x = Math.sin(b) * good[1], z = -Math.cos(b) * good[1]; return walker(x, z, b - Math.PI / 2 - 0.4, at.heightAt(x, z));
     }
 
-    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, STOPS, stopNear, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, EXPRESS, express, bookStop, announce, STOPS, stopNear, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));
