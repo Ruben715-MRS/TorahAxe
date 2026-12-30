@@ -47,7 +47,7 @@ function readerLookupLoadMorph(book) {
     return readerLookupMorphPending[book];
 }
 
-// Le sens de chaque mot à sa place dans la Michna (data/michna/mots-<traité>.json, MichnaLexicon.placed). À l'essai : Berakhot, chapitre 1.
+// Le sens de chaque mot à sa place dans la Michna (data/michna/mots-<traité>.json, MichnaLexicon.placed). À l'essai : le traité Berakhot.
 // Les fiches sont en français : dans une autre langue, le dictionnaire habituel répond.
 const MICHNA_WORD_FILES = ['berakhot'];
 const readerLookupWords = {};          // traité -> fichier ; false : indisponible

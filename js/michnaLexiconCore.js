@@ -317,7 +317,7 @@
     // --- Le sens de chaque mot à sa place (data/michna/mots-<traité>.json) --------------------------------------------------------------------------
     // Un fichier par traité : { chapters: { "<chapitre depuis 0>": [ pour chaque michna : [ [mots sans voyelles, sens dans la phrase, forme de base, nature], … ] ] } }.
     // Les lignes suivent le texte mot à mot (une ligne peut couvrir une expression) : le toucher lit la réponse de CE mot à CET endroit, sans rien deviner.
-    // À l'essai sur Berakhot, chapitre 1 ; sens écrits avec le Bartenoura et la traduction, À RELIRE PAR UN RAV.
+    // Produit par scripts/build_michna_mots.js (forme de base et nature vides quand le dictionnaire ne donne pas ce sens), À RELIRE PAR UN RAV.
     var TOKEN = /[א-ת\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]+/g;
     function wordTokens(text) {
         var out = [], m, re = new RegExp(TOKEN.source, 'g');
@@ -334,7 +334,7 @@
             var keys = rows[i][0].split(' '), to = from + keys.length;
             if (index < to) {
                 for (var k = 0; k < keys.length; k++) if (!tokens[from + k] || tokens[from + k].key !== keys[k]) return null;
-                return { from: from, to: to, entry: { id: 'p' + i, michna: true, placed: true, he: rows[i][2], tr: '', pos: rows[i][3], fr: [rows[i][1]], note: null, root: null, level: 0 } };
+                return { from: from, to: to, entry: { id: 'p' + i, michna: true, placed: true, he: rows[i][2] || tokens.slice(from, to).map(function (t) { return t.text; }).join(' '), tr: '', pos: rows[i][3], fr: [rows[i][1]], note: null, root: null, level: 0 } };
             }
             from = to;
         }

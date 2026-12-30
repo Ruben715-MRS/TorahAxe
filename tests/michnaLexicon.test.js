@@ -189,7 +189,7 @@ test('Michna : le sens de chaque mot à sa place suit le texte mot à mot (data/
             const mishna = text.chapters[c][i];
             const keys = rows.map(r => r[0]).join(' ').split(' ');
             assert.deepStrictEqual(keys, M.wordTokens(mishna).map(t => t.key), file + ' ' + c + ':' + i);
-            rows.forEach(r => assert.ok(r.length === 4 && r.every(Boolean), file + ' ' + r.join('|')));
+            rows.forEach(r => assert.ok(r.length === 4 && r[0] && r[1], file + ' ' + r.join('|')));
         }));
     });
     const berakhot = JSON.parse(fs.readFileSync(dir + 'mots-berakhot.json', 'utf8')).chapters[0][0];
