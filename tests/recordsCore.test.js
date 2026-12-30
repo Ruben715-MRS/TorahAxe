@@ -79,7 +79,7 @@ test('le branchement : l\'écran, les scripts, l\'outil et la carte de l\'Explor
     assert.match(html, /id="screen-tool-records"/);
     assert.ok(html.indexOf('js/recordsCore.js') > 0 && html.indexOf('js/app/records.js') > html.indexOf('js/recordsCore.js'));
     assert.match(read('js/app/tools.js'), /records: \(\) => toolRecordsInit\(\)/);
-    assert.match(read('js/app/home.js'), /ids: \['records'\]/);
+    assert.match(read('js/app/home.js'), /'personalDates', 'records'\]/);
     assert.doesNotMatch(read('js/app/records.js') + read('js/recordsCore.js'), /innerHTML/);
 });
 
