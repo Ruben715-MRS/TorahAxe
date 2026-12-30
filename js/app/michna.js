@@ -14,7 +14,7 @@
 // « Sans voyelles » s'applique à la Michna et aux commentaires. Tout le texte passe par des nœuds texte ; la police est celle des Réglages (--torah-font).
 // Le choix (traité, chapitre, commentateurs cochés, résumé, voyelles) est gardé dans localStorage, sans jamais bloquer si le stockage est refusé.
 // La traduction française (case « Traduction française », data/michna/fr-<traité>.json, scripts/build_michna_fr.js) : Moïse Schwab, Le Talmud de Jérusalem, domaine public.
-// Une ligne de français sous l'hébreu de chaque michna ; 40 traités sur 63 sont couverts (Schwab ; Avot : Rivon Krygier, CC-BY-NC), pour les autres l'écran le dit. Chargée une fois par traité, comme les commentaires.
+// Une ligne de français sous l'hébreu de chaque michna : Schwab (Rivon Krygier pour Avot, CC-BY-NC), complétés par les traductions de TorahAxe. Chargée une fois par traité, comme les commentaires.
 // Les résumés (case « Résumé », data/michna/resume.json) : texte écrit pour l'application, en français, à relire par une personne compétente.
 
 const MICHNA_KEY = 'michnaPrefs';
@@ -149,7 +149,7 @@ function michnaBook(id) {
 }
 
 // Charge (une fois) la traduction française du traité `id` si la case est cochée ; puis réaffiche si on est toujours sur ce traité.
-// Un fichier absent (404) veut dire que Schwab ne traduit pas ce traité : on le retient pour le dire à l'écran. Toute autre erreur laisse l'écran sans traduction, sans bloquer.
+// Un fichier absent (404) veut dire que le traité n'a pas de traduction : on le retient pour le dire à l'écran. Toute autre erreur laisse l'écran sans traduction, sans bloquer.
 function michnaLoadFr(id) {
     if (!michnaState.fr || id in michnaFr || michnaFrPending[id]) return;
     // Une autre langue que le français : data/<langue>/michna/ ; l'écran garde les noms « fr » pour « la traduction ».
@@ -474,7 +474,17 @@ function michnaRender() {
 
 function michnaRenderSource() {
     const frData = michnaState.fr ? michnaFr[michnaState.id] : null;
-    const frSource = frData ? [t(frData.by === 'rivon' ? 'tools.michna_src_fr_rivon' : 'tools.michna_src_fr')] : [];
+    // La source publiée du traité, puis les michnayot du chapitre qu'elle ne traduit pas et que TorahAxe a traduites (champ `own`) ; si tout le chapitre est de TorahAxe, elle seule.
+    let frSource = [];
+    if (frData) {
+        const own = (frData.own || []).map(ref => ref.split('.')).filter(([c]) => Number(c) === michnaState.chapter).map(([, m]) => m);
+        const shown = (frData.chapters[michnaState.chapter - 1] || []).filter(Boolean).length;
+        if (frData.by === 'torahaxe' || (own.length && own.length === shown)) frSource = [t('tools.michna_src_fr_torahaxe')];
+        else {
+            frSource = [t(frData.by === 'rivon' ? 'tools.michna_src_fr_rivon' : 'tools.michna_src_fr')];
+            if (own.length) frSource.push(t('tools.michna_src_fr_own', { list: own.join(', ') }));
+        }
+    }
     toolEl('tool-michna-source').textContent = [t('tools.michna_source')].concat(frSource, michnaCommSources().map(c => t(c.source))).join(' ');
 }
 
@@ -507,7 +517,7 @@ function michnaRenderText(tr) {
         title.lang = 'he';
         box.appendChild(title);
         const c = michnaState.chapter - 1;
-        // La traduction française de Schwab : sous l'hébreu de chaque michna ; si le traité ou le chapitre n'en a pas, une ligne le dit (rien tant que le fichier n'est pas arrivé).
+        // La traduction française : sous l'hébreu de chaque michna ; si le traité ou le chapitre n'en a pas, une ligne le dit (rien tant que le fichier n'est pas arrivé).
         const fr = michnaState.fr ? michnaFr[tr.id] : null;
         if (fr === false) box.appendChild(michnaFrNote('tools.michna_fr_none'));
         else if (fr && !MichnaCore.hasFrench(fr, c)) box.appendChild(michnaFrNote('tools.michna_fr_none_chapter'));

@@ -53,6 +53,7 @@ const HOME_ENTRIES = {
     library: { he: 'מחברים', fr: tx('Auteurs et œuvres'), desc: tx('Qui a écrit quoi, quand et où : Michna, Talmud, Midrach, Kabbale'), kw: tx('livres auteurs œuvres oeuvres qui a écrit dates talmud midrach bibliothèque juive'), ex: { kind: 'art', art: 'spines', q: tx('Auteurs et livres') }, run: homeTool('library') },
     metiers: { he: 'אומנות', fr: tx('Torah et métier'), desc: tx('Bergers, médecins, scribes, marchands, hommes et femmes : de quoi vivaient nos maîtres, de la Bible à nos jours'), card: tx('De quoi vivaient nos maîtres, de la Bible à nos jours'), kw: tx('métier métiers travail profession gagne-pain parnassa berger médecin scribe marchand artisan banquier couturière rachi hillel rambam moïse jacob rachel ruth rabbi akiva femmes derekh eretz'), ex: { kind: 'chain', items: [tx('Hillel'), tx('Journalier'), tx('Yoma 35b')] }, run: homeTool('metiers') },
     kevarim: { he: 'קברים', fr: tx('Tombeaux'), desc: tx('Les kevarim et hilloulot de plus de 250 grands maîtres, sur un planisphère'), kw: tx('tombeau tombe kever kevarim hilloula tsadik tsadikim carte pèlerinage cimetière'), ex: { kind: 'art', art: 'world', q: tx('263 maîtres') }, run: homeTool('kevarim') },
+    hilloulot: { he: 'הילולות', fr: tx('Hilloulot'), desc: tx('La hilloula est l\'anniversaire du décès d\'un grand maître : ceux d\'aujourd\'hui et des jours qui viennent'), card: tx('Les grands maîtres dont c\'est l\'anniversaire du décès'), kw: tx('hilloula hiloula hilloulot hiloulot yahrzeit anniversaire décès tsadik tsadikim maîtres bougie'), ex: { kind: 'word', he: 'נֵר', q: tx('Une bougie pour le maître') }, run: homeTool('hilloulot') },
     letters: { he: 'אלף־בית', fr: tx('Lire l\'hébreu'), desc: tx('Apprendre à lire pas à pas : l\'alphabet, les lettres qui se ressemblent, les voyelles, les premiers mots, l\'écriture Rachi'), card: tx('Pas à pas : lettres, voyelles, premiers mots, écriture Rachi'), kw: tx('rachi rashi écriture alphabet voyelles nekoudot nikoud kamats patah syllabes mots lettres alef bet lire lecture hébreu apprendre débutant néophyte débuter transcription prononciation lettres finales rachi écriture'), ex: { kind: 'word', he: 'א ב ג', q: tx('Alef, bet, guimel…') }, run: homeTool('letters') },
     lexicon: { he: 'עברית', fr: tx('Hébreu'), desc: tx('8 000 mots de la Bible, dans les deux sens, avec leur racine'), kw: tx('dictionnaire français hébreu vocabulaire racine'), ex: { kind: 'word', he: 'מֶלֶךְ', q: tx('roi · racine מ־ל־ך') }, run: homeTool('lexicon') },
     glossary: { he: 'מילון', fr: tx('Glossaire'), desc: tx('Plus de 400 mots de la vie juive, et le mot juste en français : Décalogue, lévirat, mosaïque…'), kw: tx('mot juste français traduction dictionnaire inversé deutéronome décalogue lévirat pontife glossaire lexique vocabulaire mots définition termes vie juive chabbat rabbin hallel kaddich cacherout zimoun erets israel'), ex: { kind: 'choice', q: tx('Louange : Psaumes 113 à 118'), chips: [tx('Hallel')], ok: 0 }, run: homeTool('glossary') },
@@ -77,6 +78,7 @@ const HOME_ENTRIES = {
     tsedaka: { he: 'צדקה', fr: tx('Tsédaka'), desc: tx('Une boîte à remplir pièce après pièce, le calcul du maasser (10 ou 20 %), le carnet des dons, les questions pratiques et les huit degrés du Rambam'), kw: tx('tsedaka tsédaka tzedaka tzedakah maasser maaser maasser kessafim dîme dime don dons donner charité pauvre pauvres argent salaire revenu calcul calculateur calculatrice pourcentage boîte poutchka pouchke tirelire pièce pièces virtuelle vider'), ico: 'tsedaka', short: tx('Boîte et maasser'), exLive: () => tsBoxCaption(), run: homeTool('tsedaka') },
     halakha: { he: 'הלכה למעשה', fr: tx('Halakha pratique'), desc: tx('Les règles à connaître, par thème ou par situation, selon votre rite'), kw: tx('halakha halacha halakhot loi lois règles note notes pratique oubli oublié amida omer havdala deuil chiva bougies gomel birkat hamazon'), ex: { kind: 'word', he: 'שָׁכַחְתִּי', q: tx('« J\'ai oublié… »') }, run: homeTool('halakha') },
     mezouza: { he: 'מזוזה', fr: tx('Mezouza'), desc: tx('Où et comment la fixer selon votre rite (montant, hauteur, inclinaison), la bénédiction, les pièces concernées et les halakhot'), kw: tx('mezouza mezuza mezuzah mézouza mezouzot porte portes maison montant linteau chambre klaf parchemin sofer bénédiction likboa location déménagement inclinée verticale'), ico: 'mezouza', short: tx('Où et comment la fixer'), run: homeTool('mezouza') },
+    netila: { he: 'נטילה', fr: tx('Nétilat'), desc: tx('L\'ablution des mains au réveil, avant le pain et après les toilettes, en animation, avec les bénédictions'), kw: tx('netilat nétilat yadayim yadaim ablution lavage mains laver réveil matin kéli keli récipient natla bénédiction pain motsi hamotsi toilettes acher asher yatsar'), ico: 'netila', short: tx('L\'ablution des mains'), run: homeTool('netila') },
     tsitsit: { he: 'ציצית', fr: tx('Tsitsit'), desc: tx('Le grand et le petit talit : comment les porter, nouer les fils selon votre usage, vérifier un fil abîmé, et les halakhot'), kw: tx('tsitsit tsitsits tzitzit talit talith tallit katan gadol châle de prière franges fils nœuds nouer attacher coins cachère coupé abîmé tekhélet bénédiction'), ico: 'tsitsit', short: tx('Porter, nouer, vérifier'), run: homeTool('tsitsit') },
     deuil: { he: 'אֲבֵלוּת', fr: tx('Deuil'), desc: tx('Les étapes, les gestes et les dates, de l\'enterrement à la Azkara'), kw: tx('deuil endeuillé décès enterrement chiva shiva chelochim chlochim kaddich azkara hazkara condoléances consoler avélout'), ico: 'dates', short: tx('Chiv\'a, Chlochim'), run: homeTool('deuil') },
     records: { he: 'שִׂיאִים', fr: tx('Records'), desc: tx('Le plus long, le plus court, le plus âgé : les extrêmes de la Torah et du Tanakh'), kw: tx('records record plus long court âgé vieux paracha verset mot lettre chapitre livre femmes enfants roi géant durée milieu de la torah quiz anecdotes'), ex: { kind: 'big', value: '969', chips: [tx('Métouchélah'), tx('ans')] }, run: homeTool('records') },
@@ -122,11 +124,11 @@ const HOME_LAYOUT = {
     ],
     explorer: [
         { banner: 'season' },
-        { id: 'sages', title: tx('Maîtres et lignées'), as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'metiers'] },
+        { id: 'sages', title: tx('Maîtres et lignées'), as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'hilloulot', 'metiers'] },
         { id: 'geographie', title: tx('Lieux et temps'), as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
         { id: 'tanakh', title: tx('Découvrir'), as: 'games', ids: ['records'] },
         { id: 'halakha', title: tx('Lois et pratique'), as: 'games', ids: ['halakha'] },
-        { id: 'halakha', title: tx('Lois et pratique'), as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tsitsit', 'tefilin', 'mezouza', 'periods', 'specialReadings', 'measures', 'tsedaka', 'deuil', 'personalDates'], untitled: true },
+        { id: 'halakha', title: tx('Lois et pratique'), as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tsitsit', 'tefilin', 'mezouza', 'netila', 'periods', 'specialReadings', 'measures', 'tsedaka', 'deuil', 'personalDates'], untitled: true },
         { promo: 'tools' }
     ],
     // Les jeux sont rangés par thème (Hébreu, Tanakh, Sages, Halakha, Histoire) : un jeu de plus = un id dans la bonne section. Une section sans jeu n'est
@@ -195,6 +197,7 @@ const HOME_PICTOS = {
     measures: '<path d="M12 4v16M5 20h14M4 8h16M4 8l-2 5a3 3 0 0 0 4 0zM20 8l-2 5a3 3 0 0 0 4 0z"/>',
     tefilin: '<path d="M8 6.5l4-2 4 2v5l-4 2-4-2z"/><path d="M8 6.5l4 2 4-2M12 8.5v5"/><path d="M3 16c4 3 14 3 18 0"/><path d="M12 13.5v3.6"/>',
     mezouza: '<path d="M5 21V3h12v18M3 21h16"/><rect x="12.6" y="6.5" width="2.8" height="7.5" rx="1.3"/>',
+    netila: '<path d="M6 6h10l-1.2 8H7.2zM16 8h2.5a2 2 0 0 1 0 4h-3M6 8H4"/><path d="M9 17v1.5M12 17.5V20M15 17v1.5"/>',
     tsitsit: '<path d="M5 4h14v5H5zM9 9v4M15 9v4M9 13l-2.5 8M9 13v8M9 13l2 8M15 13l-2 8M15 13v8M15 13l2.5 8"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/>',
     tsedaka: '<path d="M4 11h16v7.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M3 8.5h18V11H3z"/><path d="M9.5 8.5h5"/><circle cx="12" cy="4.6" r="2.1"/><path d="M12 18s-2.6-1.4-2.6-2.9a1.3 1.3 0 0 1 2.6-.4 1.3 1.3 0 0 1 2.6.4c0 1.5-2.6 2.9-2.6 2.9z"/>',
     kotel: '<rect x="3" y="6" width="18" height="14" rx="1"/><path d="M3 10.5h18M3 15h18M9 6v4.5M15 6v4.5M6 10.5V15M12 10.5V15M18 10.5V15M9 15v5M15 15v5"/>',
@@ -1898,7 +1901,7 @@ function homeHilloulot(content, day, position) {
         const shkia = Z.rounded(homeZmanimOf(day, 0), 'shkia');
         evening = shkia !== null && day.now >= shkia;
     }
-    const found = HilloulotCore.banner(Z.hilloulotFor(homeHil, day.ctx.hebrew), Z.hilloulotFor(homeHil, C.hebrewFromFixed(day.ctx.fixed + 1)), evening);
+    const found = HilloulotCore.banner(Z.hilloulotFor(homeHil, day.ctx.hebrew), Z.hilloulotFor(homeHil, C.hebrewFromFixed(day.ctx.fixed + 1)), evening, day.ctx.fixed > day.fixed);
     if (!found) return;
     const row = hButton('home-hil', () => openTool('hilloulot', 'screen-main'));
     row.id = 'home-hil';
@@ -2270,6 +2273,7 @@ function remindersStart() {
         else if (extra.route === 'tefilin' && typeof openTefilinGuide === 'function') openTefilinGuide('screen-main');
         else if (extra.route === 'wake' && typeof wakeAlarmOpen === 'function') wakeAlarmOpen();
         else if (extra.route === 'quote' && typeof quoteOpenById === 'function') quoteOpenById(extra.id);
+        else if (extra.route === 'hilloulot' && typeof openTool === 'function') openTool('hilloulot', 'screen-main');
     });
     try {
         window.Capacitor.Plugins.App.addListener('appStateChange', (state) => { if (state && state.isActive) TorahAxeNotifications.scheduleZmanim(); });

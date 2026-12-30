@@ -651,6 +651,15 @@
         </div>
     </div>
 
+<div id="screen-tool-netila" class="list-screen hidden">
+        <button class="back-btn" onclick="toolBack('netila')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
+        <h2 class="header-title">Nétilat Yadaïm</h2>
+        <p class="modes-header-subtitle">Au réveil, avant le pain, après les toilettes : geste par geste.</p>
+        <div class="tool-panel tf-panel">
+            <div id="tool-netila-body" class="tf-body"></div>
+        </div>
+    </div>
+
 <div id="screen-tool-tsitsit" class="list-screen hidden">
         <button class="back-btn" onclick="toolBack('tsitsit')" aria-label="Retour" data-i18n-attr="aria-label:nav.back">‹</button>
         <h2 class="header-title">Tsitsit</h2>
@@ -1083,7 +1092,7 @@
                 <div class="reader-size-row reader-size" role="group" aria-label="Taille du texte" data-i18n-attr="aria-label:tools.reader_size"><button type="button" class="reader-size-btn reader-size-small" data-step="-1" onclick="readerSizeStep(-1)" aria-label="Réduire le texte">A</button><input type="range" class="reader-size-range" min="0" max="4" step="1" value="1" aria-label="Taille du texte" data-i18n-attr="aria-label:tools.reader_size" oninput="readerSizeSet(this.value)"><button type="button" class="reader-size-btn reader-size-big" data-step="1" onclick="readerSizeStep(1)" aria-label="Agrandir le texte">A</button></div>
                 <p class="reader-sheet-label" data-i18n="tools.reader_section_help">Aides à la lecture</p>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_summary_help" title="Une phrase pour l'ordre, une pour le traité et une pour le chapitre"><input type="checkbox" id="tool-michna-summary-on" checked onchange="michnaToggleSummary(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.tanakh_summary_toggle">Résumé</span><small data-i18n="tools.reader_summary_sub">Une ligne repliable au-dessus du texte</small></span></label>
-                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_fr_help" title="La traduction française de Moïse Schwab sous chaque michna, quand elle existe"><input type="checkbox" id="tool-michna-fr-on" checked onchange="michnaToggleFr(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.michna_fr_toggle">Traduction française</span><small data-i18n="tools.michna_fr_sub">Sous chaque michna (Schwab), si elle existe</small></span></label>
+                <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_fr_help" title="La traduction française sous chaque michna : Moïse Schwab, complété par TorahAxe"><input type="checkbox" id="tool-michna-fr-on" checked onchange="michnaToggleFr(this.checked)"> <span class="reader-row-text"><span data-i18n="tools.michna_fr_toggle">Traduction française</span><small data-i18n="tools.michna_fr_sub">Sous chaque michna</small></span></label>
                 <label class="dict-toggle reader-switch" data-i18n-attr="title:tools.michna_lookup_help" title="Touchez un mot du texte pour voir sa fiche dans le dictionnaire hébreu"><input type="checkbox" id="tool-michna-lookup-on" checked onchange="readerLookupToggle('michna', this.checked)"> <span class="reader-row-text"><span data-i18n="tools.talmud_lookup_toggle">Dictionnaire au toucher</span><small data-i18n="tools.reader_lookup_sub">Touchez un mot pour voir sa fiche</small></span></label>
                 <div class="dd-actions"><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-michna-display', '.reader-switch', true)" data-i18n="tools.dd_reset">Tout afficher</button><button type="button" class="reader-sheet-done" onclick="readerSheetSetAll('tool-michna-display', '.reader-switch', false)" data-i18n="tools.dd_none">Tout masquer</button></div>
                 <details class="tanakh-comm-panel" id="tool-michna-comm" hidden>
@@ -1373,6 +1382,7 @@
     <script src="js/hallahCore.js"></script>
     <script src="js/tefilinCore.js"></script>
     <script src="js/mezouzaCore.js"></script>
+    <script src="js/netilaCore.js"></script>
     <script src="js/tsitsitCore.js"></script>
     <script src="js/recordsCore.js"></script>
     <script src="js/deuilCore.js"></script>
@@ -1405,6 +1415,7 @@
     <script src="js/app/library.js"></script>
     <script src="js/kevarimCore.js"></script>
     <script src="js/hilloulotCore.js"></script>
+    <script src="js/hilloulotFavCore.js"></script>
     <script src="js/shabbatPrepCore.js"></script>
     <script src="js/app/kevarim.js"></script>
     <script src="js/app/hilloulot.js"></script>
@@ -1420,6 +1431,7 @@
     <script src="js/app/tefilin.js"></script>
     <script src="js/app/tefilin-day.js"></script>
     <script src="js/app/mezouza.js"></script>
+    <script src="js/app/netila.js"></script>
     <script src="js/app/tsitsit.js"></script>
     <script src="js/app/records.js"></script>
     <script src="js/app/deuil.js"></script>

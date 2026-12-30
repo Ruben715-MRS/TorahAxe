@@ -186,9 +186,9 @@ test('frenchOf et hasFrench : la michna traduite, \'\' sinon', () => {
     assert.strictEqual(M.hasFrench(null, 0), false);
 });
 
-test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à la Michna hébraïque, sans balise ni note', () => {
+test('traduction française : chaque fichier fr-<traité>.json colle à la Michna hébraïque, sans balise ni note', () => {
     const files = fs.readdirSync(DIR).filter(f => /^fr-.+\.json$/.test(f));
-    assert.strictEqual(files.length, 40);
+    assert.strictEqual(files.length, 63);
     files.forEach(f => {
         const id = f.slice(3, -5);
         const tr = M.find(index, id);
@@ -196,7 +196,7 @@ test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à
         const fr = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
         const he = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8'));
         assert.strictEqual(fr.id, id);
-        assert.strictEqual(fr.by, id === 'avot' ? 'rivon' : 'schwab');
+        assert.ok(id === 'avot' ? fr.by === 'rivon' : ['schwab', 'torahaxe'].includes(fr.by), id + ' : source');
         assert.strictEqual(fr.chapters.length, he.chapters.length, id + ' : nombre de chapitres');
         fr.chapters.forEach((ch, c) => {
             assert.ok(ch.length <= he.chapters[c].length, id + ' ' + (c + 1) + ' : plus de michnayot que l\'hébreu');
@@ -208,6 +208,22 @@ test('traduction française (Schwab) : chaque fichier fr-<traité>.json colle à
         });
         assert.ok(fr.chapters.some(ch => ch.some(Boolean)), id + ' : fichier sans traduction');
     });
-    // Les traités que Schwab ne couvre pas n'ont pas de fichier ; l'écran le dit.
-    ['eduyot', 'zevachim', 'kelim'].forEach(id => assert.ok(!fs.existsSync(path.join(DIR, 'fr-' + id + '.json')), id));
+});
+
+test('traduction française : toutes les michnayot en ont une, et les traductions de TorahAxe sont à jour (node scripts/build_michna_fr.js --app)', () => {
+    const { ownOf } = require('../scripts/build_michna_fr.js');
+    M.tractates(index).forEach(tr => {
+        const id = tr.id;
+        const fr = JSON.parse(fs.readFileSync(path.join(DIR, 'fr-' + id + '.json'), 'utf8'));
+        const he = JSON.parse(fs.readFileSync(path.join(DIR, id + '.json'), 'utf8'));
+        he.chapters.forEach((ch, c) => ch.forEach((x, i) => assert.ok(M.frenchOf(fr, c, i), id + ' ' + (c + 1) + '.' + (i + 1) + ' : sans traduction')));
+        const own = ownOf(id);
+        own.forEach((text, ref) => {
+            const [c, i] = ref.split('.').map(n => Number(n) - 1);
+            assert.strictEqual(M.frenchOf(fr, c, i), text, id + ' ' + ref + ' : pas à jour');
+        });
+        // Avec une source publiée, `own` nomme exactement les michnayot de TorahAxe (l'écran le dit) ; sinon tout le traité l'est.
+        if (fr.by === 'torahaxe') assert.strictEqual(own.size, he.chapters.reduce((n, ch) => n + ch.length, 0), id);
+        else assert.deepStrictEqual((fr.own || []).slice().sort(), [...own.keys()].sort(), id + ' : own');
+    });
 });

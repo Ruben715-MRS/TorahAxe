@@ -6,7 +6,7 @@
 //   index.json : { sedarim: [ { id, he, fr, tractates: [ { id, he, fr, chapters, mishnayot } ] } ] }
 //   <traité>.json : { chapters: [ chapitre → [ michna → [texte, [commentaires du Bartenura]] ] ] }
 // Un commentaire est du texte avec <b> (le mot commenté, le dibour hamatkhil), <i> (une citation) et <small> (une variante) ; tout le reste est du texte.
-//   fr-<traité>.json : { v, id, chapters: [ chapitre → [ michna → traduction française ] ] } (Schwab, domaine public ; absent des traités que Schwab ne couvre pas).
+//   fr-<traité>.json : { v, id, chapters: [ chapitre → [ michna → traduction française ] ] } (Schwab, domaine public, et Krygier pour Avot, complétés par les traductions de TorahAxe).
 //   <commentateur>-<traité>.json : { chapters: [ chapitre → [ michna → [commentaires] ] ] } ; counts-<traité>.json : { order, chapters: [ chapitre → [ masque ] ] }.
 
 (function (root, factory) {

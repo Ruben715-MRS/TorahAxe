@@ -9,8 +9,8 @@ const LanguageCore = require('../js/languageCore');
 
 const PACK_FORMAT = 1;
 // Où l'application native va chercher un pack. Le dossier data/ y est publié tel quel (npm run packs:stage ; docs/packs-r2.md).
-// TORAHAXE_PACKS_URL, au moment du build natif, remplace l'adresse par défaut (le site Vercel, qui sert aussi data/ : voir vercel.json pour l'en-tête CORS).
-const PACK_BASE_URL = (process.env.TORAHAXE_PACKS_URL || 'https://torahaxe.vercel.app/').replace(/\/?$/, '/');
+// TORAHAXE_PACKS_URL, au moment du build natif, remplace l'adresse par défaut (compartiment R2 torahaxe-packs, adresse r2.dev : débit limité, à remplacer par un domaine personnalisé).
+const PACK_BASE_URL = (process.env.TORAHAXE_PACKS_URL || 'https://pub-40c656bb5abd4c339b01ec143b632046.r2.dev/').replace(/\/?$/, '/');
 
 // Commentaires du Tanakh hors Rachi et Onkelos (qui restent dans le noyau avec le texte de base).
 const TANAKH_COMMENTATORS = ['abarbanel', 'baalhaturim', 'daatzekenim', 'ibnezra', 'kliyakar', 'malbim', 'netziv', 'orhachaim', 'radak', 'ramban', 'rashbam', 'sforno'];

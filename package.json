@@ -8,6 +8,7 @@
     "build:native": "npm run build:css && node scripts/build.js --native",
     "build:native:slim": "npm run build:css && node scripts/build.js --native --slim",
     "packs:stage": "node scripts/stagePacks.js",
+    "packs:upload": "npm run packs:stage && node scripts/uploadPacks.js",
     "cap:sync": "npm run build:native:slim && npx cap sync",
     "cap:sync:slim": "npm run build:native:slim && npx cap sync",
     "cap:sync:full": "npm run build:native && npx cap sync",

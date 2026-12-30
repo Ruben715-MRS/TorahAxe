@@ -23,7 +23,7 @@
         // Textes gardés
         'torahaxe_saved_texts', 'torahaxe_halakha_kept_v1', 'torahaxe_bookmarks', 'torahaxe_quote_favorites', 'torahaxe_torah_reader_annotations', 'torahaxe_torah_reader_position',
         // Dates personnelles
-        'torahaxe_dates_v1', 'torahaxe_deuil_v1',
+        'torahaxe_dates_v1', 'torahaxe_deuil_v1', 'torahaxe_hil_fav_v1',
         // Pureté familiale et carnet du maasser
         'torahaxe_nidda_v1', 'torahaxe_nidda_v2', 'maasserLedger',
         // Progression, révisions et jeux

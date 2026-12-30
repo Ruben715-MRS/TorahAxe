@@ -27,6 +27,13 @@
         datesCore: function () { return root.PersonalDatesCore; },
         dates: function () { try { return JSON.parse(root.localStorage.getItem('torahaxe_dates_v1') || 'null'); } catch (e) { return null; } },
         rite: function () { try { return root.localStorage.getItem('torahaxe_rite_v1') === 'ashkenaze' ? 'ashkenaze' : 'sefarade'; } catch (e) { return 'sefarade'; } },
+        // Les hilloulot favorites (js/hilloulotFavCore.js) : les maîtres choisis (dix au plus), la liste chargée, et le calendrier pour leurs dates.
+        favorites: function () { try { return JSON.parse(root.localStorage.getItem('torahaxe_hil_fav_v1') || 'null'); } catch (e) { return null; } },
+        hilloulot: function () { if (typeof homeLoadHilloulot !== 'function') return null; return homeLoadHilloulot().then(function () { return typeof homeHil !== 'undefined' ? homeHil : null; }); },
+        hilFavCore: function () { return root.HilloulotFavCore; },
+        hebrewCal: function () { return root.HebrewCalendarCore; },
+        zmanimCore: function () { return root.ZmanimCore; },
+        shortName: function (fr) { return root.HilloulotCore ? root.HilloulotCore.shortName(fr) : fr; },
         // Les téfilines du jour (js/tefilinDayCore.js) : rien pour le profil « Femme ».
         tefilinCore: function () { return root.TefilinDayCore; },
         // Le rite (ashkénaze, 'Habad ou séfarade) règle si l'on met les téfilines à 'Hol haMoed : pour le séfarade, jamais.
@@ -167,22 +174,25 @@
         var wake = wakePlan(place, israelNow);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');
         var quoteP = deps.quoteItems ? deps.quoteItems(deps.now()) : Promise.resolve([]);
-        return Promise.all([pendingOurs(p), quoteP, setAndroidAlarms(wake)]).then(function (r) {
+        var favP = favoriteItems(deps.now());
+        return Promise.all([pendingOurs(p), quoteP, setAndroidAlarms(wake), favP]).then(function (r) {
             var old = r[0], quotes = (r[1] || []).slice(0, QUOTE_ID_SPAN);
+            var all = allItems.concat(r[3] || []).sort(function (a, b) { return a.at - b.at; });
             // Le réveil passe avant tout le reste : les rappels se partagent les places qu'il laisse.
-            var items = allItems.slice(0, Math.max(0, Math.min(core.MAX_PENDING, IOS_MAX - wake.notes.length - quotes.length)));
+            var items = all.slice(0, Math.max(0, Math.min(core.MAX_PENDING, IOS_MAX - wake.notes.length - quotes.length)));
             return Promise.resolve(old.length ? p.cancel({ notifications: old }) : null).then(function () {
                 if (!items.length && !quotes.length && !wake.notes.length) return 0;
                 return permission().then(function (state) {
                     if (state !== 'granted') return 0;
                     var list = items.map(function (item, i) {
-                        var text = item.kind === 'personal' ? dates.describe(item, deps.tr, term) : item.kind === 'tefilin' ? tefilinDay.describe(item, deps.tr, place, deps.locale) : core.describe(item, deps.tr, place, deps.locale);
+                        var text = item.kind === 'hilloula' ? { title: item.title, body: item.body } : item.kind === 'personal' ? dates.describe(item, deps.tr, term) : item.kind === 'tefilin' ? tefilinDay.describe(item, deps.tr, place, deps.locale) : core.describe(item, deps.tr, place, deps.locale);
                         var n = { id: ID_BASE + i, title: text.title, body: text.body, schedule: { at: new Date(item.at), allowWhileIdle: true } };
                         // Ce qu'on ouvre en touchant la notification (voir onOpen)
                         if (item.kind === 'omer') n.extra = { route: 'omer', mode: item.when === 'morning' ? 'morning' : 'evening', day: item.day };
                         else if (item.kind === 'hanouka') n.extra = { route: 'hanouka', night: item.night, friday: !!item.friday };
                         else if (item.kind === 'personal') n.extra = { route: 'dates' };
                         else if (item.kind === 'tefilin') n.extra = { route: 'tefilin' };
+                        else if (item.kind === 'hilloula') n.extra = { route: 'hilloulot' };
                         return n;
                     });
                     quotes.forEach(function (q, i) {
@@ -193,6 +203,25 @@
                 });
             });
         });
+    }
+
+    // Les rappels des hilloulot favorites : la veille au soir de la prochaine hilloula de chaque maître choisi. Rien sans favori, ou hors de l'app.
+    function favoriteItems(now) {
+        var core = deps.hilFavCore ? deps.hilFavCore() : null;
+        var cal = deps.hebrewCal ? deps.hebrewCal() : null;
+        var Z = deps.zmanimCore ? deps.zmanimCore() : null;
+        if (!core || !cal || !Z || !deps.favorites || !deps.hilloulot) return Promise.resolve([]);
+        var ids = core.normalize(deps.favorites());
+        if (!ids.length) return Promise.resolve([]);
+        return Promise.resolve(deps.hilloulot()).then(function (entries) {
+            if (!Array.isArray(entries)) return [];
+            var today = new Date(now);
+            var y = today.getFullYear(), m = today.getMonth() + 1, d = today.getDate();
+            var env = { now: now, today: { y: y, m: m, d: d }, fixedToday: cal.fixedOfGregorian(y, m, d), hebrewFromFixed: cal.hebrewFromFixed, hilloulotFor: Z.hilloulotFor };
+            return core.plan(ids, entries, env).map(function (x) {
+                return { at: x.at, kind: 'hilloula', title: deps.tr('tools.hil_fav_title', { name: deps.shortName(x.fr) }), body: deps.tr('tools.hil_fav_body', { name: x.fr }) };
+            });
+        }).catch(function () { return []; });
     }
 
     // Annule les anciens rappels et programme les prochains. Renvoie le nombre de rappels programmés (0 hors de l'app, sans autorisation ou sans rappel choisi).

@@ -24,6 +24,12 @@ test('bandeau : le jour, ce soir à défaut, la nuit après le coucher, rien sin
     assert.strictEqual(H.banner([], [], false), null);
 });
 
+test('bandeau : après la sortie des étoiles, la nuit en cours et jamais le lendemain soir', () => {
+    const a = [{ fr: 'A' }], b = [{ fr: 'B' }];
+    assert.strictEqual(H.banner([], b, false, true), null);
+    assert.deepStrictEqual(H.banner(a, b, false, true), { when: 'evening', entries: a });
+});
+
 test('fiche des tombeaux et réglage', () => {
     const kev = [{ id: 'x', hilId: 'rashi' }, { id: 'y', hilId: null }];
     assert.strictEqual(H.kevarimId({ id: 'rashi' }, kev), 'x');
