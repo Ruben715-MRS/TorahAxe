@@ -1218,7 +1218,7 @@ et replie|deux palmes|et demi|d’ici|et deux palmes|et demi|d’ici
 il se trouve|sa longueur|remplit|toute|la largeur|de|la table
 paroles de|Rabbi Yehouda|^
 Rabbi Méïr|^|dit
-la table|sa longueur|deux|^ (douze)|et sa largeur|six
+la table|sa longueur|deux (douze)|^|et sa largeur|six
 le pain de|les Faces|sa longueur|dix|et sa largeur|cinq
 il met|sa longueur|face à|la largeur|de|la table
 et replie|deux palmes|d’ici|et deux palmes|d’ici|et deux palmes|un espace|au milieu

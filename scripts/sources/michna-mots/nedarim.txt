@@ -82,7 +82,7 @@ il est interdit
 et ceux-ci|sont permis
 « profane|ce que je mangerai|de ce qui est à toi »
 « comme de la chair de|porc »
-« comme l’idole|^ »
+« comme l’idole »|^
 « comme des peaux|percées au cœur »
 « comme des charognes »
 « comme des bêtes déchirées »
