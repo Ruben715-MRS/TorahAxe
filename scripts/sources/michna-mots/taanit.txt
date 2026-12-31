@@ -33,10 +33,10 @@ d’automne|et de printemps|au premier
 au trois|de Mar‘hechvan|on demande|(annonce le complément)|les pluies
 Rabban Gamliel|^|dit
 au sept|de lui
-cinq|^ et dix (quinze)|jours|après|la fête
+cinq|et dix (quinze)|jours|après|la fête
 pour|qu’arrive|le dernier|d’Israël|au fleuve de|l’Euphrate
 # 1.4
-(quand) arrivait|sept|^ et dix (dix-sept)|de Mar‘hechvan|et ne… pas|sont tombées|les pluies
+(quand) arrivait|sept|et dix (dix-sept)|de Mar‘hechvan|et ne… pas|sont tombées|les pluies
 commençaient|les particuliers|à jeûner|trois|jeûnes
 on mange|et on boit|après la tombée de la nuit
 et on est permis|au travail|et au lavage|et à l’onction|et à chausser|la sandale|et à l’usage du|lit
@@ -53,7 +53,7 @@ et on est interdit|au travail|et au lavage|et à l’onction|et à chausser|la s
 et on ferme|(annonce le complément)|les bains
 (si) sont passés|ceux-ci|et ne… pas|ils ont été exaucés
 le tribunal de|loi|décrète|sur eux|encore|sept
-qui sont|trois|^ et dix (treize)|jeûnes|sur|la collectivité
+qui sont|trois|et dix (treize)|jeûnes|sur|la collectivité
 voici|ceux-ci|sont en plus|des|premiers
 qu’en ceux-ci|on sonne l’alarme|et on ferme|(annonce le complément)|les boutiques
 le deuxième (jour)|on entrouvre|avec|la tombée de la nuit
@@ -89,7 +89,7 @@ et qui a|à lui|des enfants
 et sa maison|est vide
 pour|que soit|son cœur|entier|à la prière
 et il dit|devant eux|vingt|et quatre|bénédictions
-les huit|^ et dix (dix-huit)|de chaque|jour
+les huit|et dix (dix-huit)|de chaque|jour
 et il ajoute|sur elles|encore|six
 # 2.3
 et ceux-ci|sont
@@ -395,7 +395,7 @@ au sept|de lui
 les fils de|Yonadav|fils de|Rekhav
 au dix|de lui
 les fils de|Senaa|fils de|Binyamine
-au cinq|^ et dix (quinze)|de lui
+au cinq|et dix (quinze)|de lui
 les fils de|Zatou|fils de|Yehouda
 et avec eux|des cohanim|et des Lévites|et tout|celui|qui s’est trompé|sur sa tribu
 et les fils des|voleurs de|pilon|les fils des|découpeurs de|figues sèches
@@ -407,8 +407,8 @@ au premier|de Téveth|revenaient|les fils de|Parosh|une seconde (fois)
 au premier|de Téveth|ne… pas|était|en lui|de maamad
 car était|en lui|le Hallel|et l’offrande du|moussaf|et l’offrande du|bois
 # 4.6
-cinq|choses|sont arrivées|à|nos pères|au sept|^ et dix (dix-sept)|de Tamouz|et cinq|au neuf|d’Av
-au sept|^ et dix (dix-sept)|de Tamouz|furent brisées|les Tables
+cinq|choses|sont arrivées|à|nos pères|au sept|et dix (dix-sept)|de Tamouz|et cinq|au neuf|d’Av
+au sept|et dix (dix-sept)|de Tamouz|furent brisées|les Tables
 et cessa|le sacrifice perpétuel
 et fut percée (la muraille)|la ville
 et a brûlé|Apostomos|(annonce le complément)|la Torah
@@ -431,7 +431,7 @@ Rabbi Yehouda|^|oblige|au retournement du|lit
 et ne… pas|ont approuvé|lui|les Sages
 # 4.8
 a dit|Rabban Chimone|^|fils de|Gamliel
-ne… pas|étaient|de jours|de fête|pour Israël|comme le cinq|^ et dix (quinze)|d’Av|et comme le jour de|Kippour
+ne… pas|étaient|de jours|de fête|pour Israël|comme le cinq|et dix (quinze)|d’Av|et comme le jour de|Kippour
 qu’en eux|les filles de|Jérusalem|sortaient|avec des vêtements de|blanc|empruntés
 pour ne… pas|faire honte à|(annonce le complément)|celle|qui n’a pas|à elle
 tous|les vêtements|exigent|une immersion

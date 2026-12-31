@@ -170,7 +170,7 @@ il la prit|avec la serviette|et la mangea|hors|de la soukka
 et ne… pas|il bénit|après elle
 # 2.6
 Rabbi Éliézer|^|dit
-quatre|^ de dix (quatorze)|repas|doit|l’homme|manger|dans la soukka
+quatre|de dix (quatorze)|repas|doit|l’homme|manger|dans la soukka
 un|le jour|et un|la nuit
 et les Sages|disent
 il n’y a pas|à la chose|de nombre fixé
@@ -518,8 +518,8 @@ et ne… pas|était|une cour|à Jérusalem|qui n’est pas|éclairée|par la lum
 les hommes pieux|et les hommes d’|action|étaient|dansant|devant eux|avec des torches|de|feu|qui sont dans leurs mains
 et disent|devant eux|des paroles de|chants|et louanges
 et les Lévites|avec des harpes|et avec des luths|et avec des cymbales|et avec des trompettes|et avec des instruments de|chant|sans|nombre
-sur|cinq|^ et dix (quinze)|marches|qui descendent|de la cour d’|Israël|à la cour des|femmes
-en face de|cinq|^ et dix (quinze)|cantiques des|montées|qui sont dans les Psaumes
+sur|cinq|et dix (quinze)|marches|qui descendent|de la cour d’|Israël|à la cour des|femmes
+en face de|cinq|et dix (quinze)|cantiques des|montées|qui sont dans les Psaumes
 que sur elles|les Lévites|se tiennent|avec les instruments de|chant|et disent|un chant
 et se sont tenus|deux|cohanim|à la porte|la supérieure|qui descend|de la cour d’|Israël|à la cour des|femmes
 et deux|trompettes|dans leurs mains
@@ -564,10 +564,10 @@ et neuf|pour les moussafim
 trois|pour faire cesser|(annonce le complément)|le peuple|de|le travail
 et trois|pour séparer|entre|le saint|et le profane
 # 5.6
-le jour|de fête|premier|de|la fête|étaient|là|trois|^ et dix (treize)|taureaux
+le jour|de fête|premier|de|la fête|étaient|là|trois|et dix (treize)|taureaux
 et des béliers|deux
 et un bouc|unique
-sont restés|là|quatre|^ et dix (quatorze)|agneaux|pour huit|gardes
+sont restés|là|quatre|et dix (quatorze)|agneaux|pour huit|gardes
 au jour|le premier
 six|offrent|deux|chacun
 et le reste|un|chacun

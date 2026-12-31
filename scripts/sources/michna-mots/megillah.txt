@@ -80,7 +80,7 @@ n’est pas|offert|sur la bama
 # 1.11
 il n’y a pas|entre|Chilo|à Jérusalem|que|qu’à Chilo|on mange|des choses saintes|légères|et la dîme|seconde|en tout|ce qui la voit
 et à Jérusalem|à l’intérieur|de|la muraille
-et ici|et ici|les choses saintes|^ très saintes|sont mangées|à l’intérieur|de|les rideaux (du Parvis)
+et ici|et ici|les choses saintes|très saintes|sont mangées|à l’intérieur|de|les rideaux (du Parvis)
 la sainteté de|Chilo|il y a|après elle|une permission
 et la sainteté de|Jérusalem|il n’y a pas|après elle|de permission
 # 2.1
