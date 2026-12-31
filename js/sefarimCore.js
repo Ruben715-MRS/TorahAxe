@@ -126,7 +126,7 @@
     // l'index sans rayon n'est pas perdu : il va dans « Autres livres » (shelves). Les noms français sont dans ui/fr.json (sefarim.shelf_*).
     var SHELVES = [
         { id: 'textes', he: 'תורה שבכתב ושבעל פה', items: ['@tanakh', '@michna', '@talmud', 'yerouchalmi'] },
-        { id: 'halakha', he: 'הלכה', items: ['rambam', 'kitsour', 'hinoukh', 'hafets-haim'] },
+        { id: 'halakha', he: 'הלכה', items: ['rambam', 'ittur', 'kitsour', 'hinoukh', 'hafets-haim'] },
         { id: 'moussar', he: 'מוסר', items: ['messilat', 'hovot', 'orhot', 'chaare-techouva', 'tomer', 'iggeret-haramban', '@avot'] },
         { id: 'pensee', he: 'מחשבה וחסידות', items: ['tanya', 'moharan', 'zohar', 'nefesh', 'kouzari', 'chemona-perakim'] },
         { id: 'midrash', he: 'מדרש', items: ['rabba', 'tanhouma', 'tanhouma-buber'] }

@@ -699,6 +699,789 @@
    ]
   },
   {
+   "id": "ittur",
+   "fr": "Séfer Ha’Ittour",
+   "he": "ספר העיטור",
+   "author": "Rabbi Yits’hak ben Abba Mari de Marseille (le Baal HaIttour), XIIe siècle",
+   "desc": "Un grand code de Provence : les actes et les contrats, le mariage et le divorce, la cacherout, la mila, les téfilines, les tsitsit et les fêtes. Hébreu et araméen, pour lecteurs avancés ; texte numérisé automatiquement, qui peut contenir des erreurs de lecture.",
+   "source": {
+    "name": "Dicta, ספר העיטור (Lemberg, 1860), numérisation automatique découpée en chapitres pour l’application",
+    "license": "CC-BY-SA",
+    "url": "https://library.dicta.org.il"
+   },
+   "credit": "dicta",
+   "groups": [
+    {
+     "fr": "Les dix traités des actes",
+     "he": "עשרה מאמרות"
+    },
+    {
+     "fr": "Lettre Tav (ת) : conditions et échanges",
+     "he": "אות ת"
+    },
+    {
+     "fr": "Lettre Chin (ש) : quittance, association, location",
+     "he": "אות ש"
+    },
+    {
+     "fr": "Lettre Qof (ק) : validation des actes et témoins",
+     "he": "אות ק"
+    },
+    {
+     "fr": "Lettre Pé (פ) : gages, dépôts, tutelle",
+     "he": "אות פ"
+    },
+    {
+     "fr": "Lettre Beth (ב) : vente aux enchères, annulation",
+     "he": "אות ב"
+    },
+    {
+     "fr": "Lettre Guimel (ג) : le guet",
+     "he": "אות ג"
+    },
+    {
+     "fr": "Lettres Zayin (ז) et Ayin (ע)",
+     "he": "אותיות ז ע"
+    },
+    {
+     "fr": "Lettre ’Heth (ח) : dettes et partages",
+     "he": "אות ח"
+    },
+    {
+     "fr": "Lettre Kaf (כ) : la kétouba",
+     "he": "אות כ"
+    },
+    {
+     "fr": "Lettre Mem (מ) : donations et ventes",
+     "he": "אות מ"
+    },
+    {
+     "fr": "Lettre Hé (ה) : aveux et procurations",
+     "he": "אות ה"
+    },
+    {
+     "fr": "Les kiddouchin",
+     "he": "קידושין"
+    },
+    {
+     "fr": "La cacherout et la che’hita",
+     "he": "שחיטה"
+    },
+    {
+     "fr": "La mila",
+     "he": "מילה"
+    },
+    {
+     "fr": "Les téfilines",
+     "he": "תפילין"
+    },
+    {
+     "fr": "La bénédiction des mariés",
+     "he": "ברכת חתנים"
+    },
+    {
+     "fr": "Les tsitsit",
+     "he": "ציצית"
+    },
+    {
+     "fr": "Les fêtes (Assérèt HaDibrot)",
+     "he": "עשרת הדברות"
+    }
+   ],
+   "parts": [
+    {
+     "id": "p1",
+     "fr": "Introduction de l’auteur",
+     "he": "הקדמה",
+     "group": -1,
+     "unit": "",
+     "chapters": [
+      6
+     ]
+    },
+    {
+     "id": "p2",
+     "fr": "Les dix traités",
+     "he": "מאמרות",
+     "group": 0,
+     "unit": "maamar",
+     "chapters": [
+      23,
+      25,
+      12,
+      26,
+      9,
+      11,
+      23,
+      24,
+      6,
+      35
+     ]
+    },
+    {
+     "id": "p3",
+     "fr": "Les conditions",
+     "he": "תנאין",
+     "group": 1,
+     "unit": "",
+     "chapters": [
+      3
+     ]
+    },
+    {
+     "id": "p4",
+     "fr": "L’échange",
+     "he": "תמורה",
+     "group": 1,
+     "unit": "",
+     "chapters": [
+      1
+     ]
+    },
+    {
+     "id": "p5",
+     "fr": "La quittance",
+     "he": "שובר",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      7
+     ]
+    },
+    {
+     "id": "p6",
+     "fr": "L’association",
+     "he": "שיתוף",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      10
+     ]
+    },
+    {
+     "id": "p7",
+     "fr": "Le tiers dépositaire : l’argent",
+     "he": "שלישות ממון",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      7
+     ]
+    },
+    {
+     "id": "p8",
+     "fr": "Le tiers dépositaire : le guet",
+     "he": "שלישות גט",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      30
+     ]
+    },
+    {
+     "id": "p9",
+     "fr": "L’usage",
+     "he": "שימוש",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      1
+     ]
+    },
+    {
+     "id": "p10",
+     "fr": "La location",
+     "he": "שכירות",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      13
+     ]
+    },
+    {
+     "id": "p11",
+     "fr": "L’ouverture et la saisie",
+     "he": "פתיחא ואדרכתא",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      7
+     ]
+    },
+    {
+     "id": "p12",
+     "fr": "L’évaluation",
+     "he": "שומא",
+     "group": 2,
+     "unit": "",
+     "chapters": [
+      1
+     ]
+    },
+    {
+     "id": "p13",
+     "fr": "La validation des actes",
+     "he": "קיום",
+     "group": 3,
+     "unit": "",
+     "chapters": [
+      22
+     ]
+    },
+    {
+     "id": "p14",
+     "fr": "La réception des témoignages",
+     "he": "קבלת העדות",
+     "group": 3,
+     "unit": "",
+     "chapters": [
+      43
+     ]
+    },
+    {
+     "id": "p15",
+     "fr": "La caution (kablanout)",
+     "he": "קבלנות",
+     "group": 3,
+     "unit": "",
+     "chapters": [
+      8
+     ]
+    },
+    {
+     "id": "p16",
+     "fr": "L’hypothèque",
+     "he": "אפותיקי",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      18
+     ]
+    },
+    {
+     "id": "p17",
+     "fr": "La décision",
+     "he": "פסיקתא",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      13
+     ]
+    },
+    {
+     "id": "p18",
+     "fr": "Le dépôt",
+     "he": "פקדון",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      33
+     ]
+    },
+    {
+     "id": "p19",
+     "fr": "La transaction",
+     "he": "פשרה",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      3
+     ]
+    },
+    {
+     "id": "p20",
+     "fr": "Le prouzboul",
+     "he": "פרוזבול",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      15
+     ]
+    },
+    {
+     "id": "p21",
+     "fr": "Le tuteur",
+     "he": "אפיטרופוס",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      10
+     ]
+    },
+    {
+     "id": "p22",
+     "fr": "Le jugement",
+     "he": "פסק דין",
+     "group": 4,
+     "unit": "",
+     "chapters": [
+      26
+     ]
+    },
+    {
+     "id": "p23",
+     "fr": "L’expertise et l’annonce",
+     "he": "ביקורת",
+     "group": 5,
+     "unit": "",
+     "chapters": [
+      3
+     ]
+    },
+    {
+     "id": "p24",
+     "fr": "L’annulation préalable",
+     "he": "ביטול מודעי",
+     "group": 5,
+     "unit": "",
+     "chapters": [
+      1
+     ]
+    },
+    {
+     "id": "p25",
+     "fr": "Le guet",
+     "he": "גט",
+     "group": 6,
+     "unit": "",
+     "chapters": [
+      9
+     ]
+    },
+    {
+     "id": "p26",
+     "fr": "La ’halitsa",
+     "he": "גט חליצה",
+     "group": 6,
+     "unit": "",
+     "chapters": [
+      27
+     ]
+    },
+    {
+     "id": "p27",
+     "fr": "L’affranchissement",
+     "he": "גט חירות",
+     "group": 6,
+     "unit": "",
+     "chapters": [
+      5
+     ]
+    },
+    {
+     "id": "p28",
+     "fr": "L’acquisition pour autrui",
+     "he": "זיכוי",
+     "group": 7,
+     "unit": "",
+     "chapters": [
+      9
+     ]
+    },
+    {
+     "id": "p29",
+     "fr": "Le garant",
+     "he": "ערב וערב קבלן",
+     "group": 7,
+     "unit": "",
+     "chapters": [
+      14
+     ]
+    },
+    {
+     "id": "p30",
+     "fr": "La dette",
+     "he": "חוב",
+     "group": 8,
+     "unit": "chapitre",
+     "chapters": [
+      24,
+      34,
+      16
+     ]
+    },
+    {
+     "id": "p31",
+     "fr": "Le partage des terrains",
+     "he": "חלוקת קרקעות",
+     "group": 8,
+     "unit": "",
+     "chapters": [
+      19
+     ]
+    },
+    {
+     "id": "p32",
+     "fr": "Le partage entre associés",
+     "he": "חלוקת שותפין",
+     "group": 8,
+     "unit": "",
+     "chapters": [
+      5
+     ]
+    },
+    {
+     "id": "p33",
+     "fr": "La kétouba",
+     "he": "כתובה",
+     "group": 9,
+     "unit": "",
+     "chapters": [
+      65
+     ]
+    },
+    {
+     "id": "p34",
+     "fr": "La bourse commune",
+     "he": "כיס",
+     "group": 9,
+     "unit": "",
+     "chapters": [
+      9
+     ]
+    },
+    {
+     "id": "p35",
+     "fr": "La protestation préalable",
+     "he": "מודעא",
+     "group": 10,
+     "unit": "",
+     "chapters": [
+      9
+     ]
+    },
+    {
+     "id": "p36",
+     "fr": "La contestation et la présomption de propriété",
+     "he": "מחאה וחזקה",
+     "group": 10,
+     "unit": "",
+     "chapters": [
+      70
+     ]
+    },
+    {
+     "id": "p37",
+     "fr": "La renonciation",
+     "he": "מחילה",
+     "group": 10,
+     "unit": "",
+     "chapters": [
+      8
+     ]
+    },
+    {
+     "id": "p38",
+     "fr": "La donation",
+     "he": "מתנה",
+     "group": 10,
+     "unit": "",
+     "chapters": [
+      51
+     ]
+    },
+    {
+     "id": "p39",
+     "fr": "La vente de terrains et d’actes",
+     "he": "מכירת קרקעות ושטרות",
+     "group": 10,
+     "unit": "",
+     "chapters": [
+      24
+     ]
+    },
+    {
+     "id": "p40",
+     "fr": "La femme rebelle",
+     "he": "מרד",
+     "group": 10,
+     "unit": "",
+     "chapters": [
+      22
+     ]
+    },
+    {
+     "id": "p41",
+     "fr": "L’aveu",
+     "he": "הודאה",
+     "group": 11,
+     "unit": "",
+     "chapters": [
+      8
+     ]
+    },
+    {
+     "id": "p42",
+     "fr": "La cession de créance",
+     "he": "המחאה",
+     "group": 11,
+     "unit": "",
+     "chapters": [
+      5
+     ]
+    },
+    {
+     "id": "p43",
+     "fr": "La procuration",
+     "he": "הרשאה",
+     "group": 11,
+     "unit": "",
+     "chapters": [
+      10
+     ]
+    },
+    {
+     "id": "p44",
+     "fr": "Le dépôt d’un acte au tribunal",
+     "he": "הטפסת שטר",
+     "group": 11,
+     "unit": "",
+     "chapters": [
+      4
+     ]
+    },
+    {
+     "id": "p45",
+     "fr": "Les kiddouchin",
+     "he": "קידושין",
+     "group": 12,
+     "unit": "",
+     "chapters": [
+      23
+     ]
+    },
+    {
+     "id": "p46",
+     "fr": "La préparation de la viande",
+     "he": "הכשר הבשר",
+     "group": 13,
+     "unit": "",
+     "chapters": [
+      89
+     ]
+    },
+    {
+     "id": "p47",
+     "fr": "La che’hita",
+     "he": "הלכות שחיטה",
+     "group": 13,
+     "unit": "",
+     "chapters": [
+      61
+     ]
+    },
+    {
+     "id": "p48",
+     "fr": "Les bêtes taref (téréfot)",
+     "he": "טריפות",
+     "group": 13,
+     "unit": "",
+     "chapters": [
+      79
+     ]
+    },
+    {
+     "id": "p49",
+     "fr": "Les signes des animaux permis",
+     "he": "סימני בהמה חיה ועוף",
+     "group": 13,
+     "unit": "",
+     "chapters": [
+      15
+     ]
+    },
+    {
+     "id": "p50",
+     "fr": "La couverture du sang",
+     "he": "כיסוי הדם",
+     "group": 13,
+     "unit": "",
+     "chapters": [
+      8
+     ]
+    },
+    {
+     "id": "p51",
+     "fr": "Récapitulation des téréfot",
+     "he": "כלל הטריפות",
+     "group": 13,
+     "unit": "",
+     "chapters": [
+      3
+     ]
+    },
+    {
+     "id": "p52",
+     "fr": "La mila",
+     "he": "מילה",
+     "group": 14,
+     "unit": "chapitre",
+     "chapters": [
+      7,
+      4,
+      12,
+      10
+     ]
+    },
+    {
+     "id": "p53",
+     "fr": "Les téfilines",
+     "he": "תפילין",
+     "group": 15,
+     "unit": "chapitre",
+     "chapters": [
+      5,
+      8,
+      11,
+      4,
+      8,
+      5,
+      2,
+      3
+     ]
+    },
+    {
+     "id": "p54",
+     "fr": "La bénédiction des mariés",
+     "he": "ברכת חתנים",
+     "group": 16,
+     "unit": "chapitre",
+     "chapters": [
+      4,
+      6,
+      1,
+      12
+     ]
+    },
+    {
+     "id": "p55",
+     "fr": "Les tsitsit",
+     "he": "ציצית",
+     "group": 17,
+     "unit": "chapitre",
+     "chapters": [
+      9,
+      7,
+      6
+     ]
+    },
+    {
+     "id": "p56",
+     "fr": "Le talit",
+     "he": "טלית",
+     "group": 17,
+     "unit": "chapitre",
+     "chapters": [
+      14,
+      9,
+      2
+     ]
+    },
+    {
+     "id": "p57",
+     "fr": "Qui est tenu aux tsitsit",
+     "he": "אדם",
+     "group": 17,
+     "unit": "chapitre",
+     "chapters": [
+      4,
+      12,
+      2
+     ]
+    },
+    {
+     "id": "p58",
+     "fr": "Introduction aux fêtes",
+     "he": "הקדמת המחבר",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      2
+     ]
+    },
+    {
+     "id": "p59",
+     "fr": "La soucca",
+     "he": "סוכה",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      43
+     ]
+    },
+    {
+     "id": "p60",
+     "fr": "Le loulav",
+     "he": "לולב",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      45
+     ]
+    },
+    {
+     "id": "p61",
+     "fr": "Le chofar et Roch Hachana",
+     "he": "שופר",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      26
+     ]
+    },
+    {
+     "id": "p62",
+     "fr": "Yom Kippour",
+     "he": "יום הכפורים",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      22
+     ]
+    },
+    {
+     "id": "p63",
+     "fr": "La Méguila",
+     "he": "מגלה",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      15
+     ]
+    },
+    {
+     "id": "p64",
+     "fr": "’Hanouka",
+     "he": "חנוכה",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      5
+     ]
+    },
+    {
+     "id": "p65",
+     "fr": "Pessa’h",
+     "he": "הפסח",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      72
+     ]
+    },
+    {
+     "id": "p66",
+     "fr": "Les jours de fête (Yom Tov)",
+     "he": "יום טוב",
+     "group": 18,
+     "unit": "",
+     "chapters": [
+      83
+     ]
+    }
+   ]
+  },
+  {
    "id": "tanya",
    "fr": "Tanya",
    "he": "תניא",

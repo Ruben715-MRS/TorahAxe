@@ -8372,6 +8372,7 @@
     "notes_open": "Beér Mayim 'Haïm ouvert",
     "notes_name": "Beér Mayim 'Haïm",
     "credits": "Texte hébreu : {source}. Crédit et licence de chaque version : voir sefaria.org.",
+    "credits_dicta": "Texte hébreu : {source}. Licence du texte : {license}.",
     "license_pd": "domaine public",
     "license_cc0": "CC0, domaine public",
     "license_unknown": "licence non précisée par Sefaria",
