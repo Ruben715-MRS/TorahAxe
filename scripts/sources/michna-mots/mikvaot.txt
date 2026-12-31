@@ -1,0 +1,966 @@
+# 1.1
+six|degrés|dans les mikvés
+celui-ci|au-dessus|de celui-là
+et celui-là|au-dessus|de celui-là
+les eaux des|flaques
+a bu|un impur|puis a bu|un pur
+il est impur
+a bu|un impur|puis a rempli|avec un récipient|pur
+il est impur
+a bu|un impur|et qu’est tombé|un pain|de|térouma
+si|on l’a rincé
+il est impur
+et si|ne… pas|on l’a rincé
+il est pur
+# 1.2
+il a rempli|avec un récipient|impur|puis a bu|un pur
+il est impur
+il a rempli|avec un récipient|impur|puis a rempli|avec un récipient|pur
+il est impur
+il a rempli|avec un récipient|impur|et qu’est tombé|un pain|de|térouma
+si|on l’a rincé
+il est impur
+et si|ne… pas|on l’a rincé
+il est pur
+# 1.3
+y sont tombées|des eaux|impures|puis a bu|un pur
+il est impur
+y sont tombées|des eaux|impures|puis a rempli|avec un récipient|pur
+il est impur
+y sont tombées|des eaux|impures|et qu’est tombé|un pain|de|térouma
+si|on l’a rincé
+il est impur
+et si|ne… pas|on l’a rincé
+il est pur
+Rabbi Chimone|^|dit
+soit|qu’on l’ait rincé|soit|qu’on ne… pas|l’ait rincé
+il est impur
+# 1.4
+(s’)est tombé|dedans|un mort
+ou|qu’a marché|dans celles-ci|l’impur
+puis a bu|un pur
+il est pur
+tant|les eaux des|flaques
+les eaux des|citernes
+les eaux des|fosses
+les eaux des|grottes
+les eaux de|ruissellement|qui ont cessé
+et les mikvés|où il n’y a pas|en eux|quarante|séa
+au temps des|pluies|tout|est pur
+(quand) ont cessé|les pluies
+les proches|de la ville|et de la route
+sont impures
+et les éloignées
+sont pures
+jusqu’à|ce qu’y passent|la plupart des|fils d’|homme
+# 1.5
+à partir de quand|leur pureté
+la maison de|Chamaï|disent
+dès qu’elles sont majoritaires|et débordent
+et la maison de|Hillel|disent
+(si) elles sont majoritaires|même si|^|^|qu’elles n’aient pas|débordé
+Rabbi Chimone|^|dit
+(si) elles ont débordé|même si|^|^|qu’elles ne soient pas|majoritaires
+elles sont valables|pour la ’halla|et pour prendre|d’elles|pour les mains
+# 1.6
+au-dessus|d’elles
+les eaux de|ruissellement|qui n’ont pas|cessé
+a bu|un impur|puis a bu|un pur
+il est pur
+a bu|un impur|puis a rempli|avec un récipient|pur
+il est pur
+a bu|un impur|et qu’est tombé|un pain|de|térouma
+même si|^|^|qu’on l’ait rincé
+il est pur
+il a rempli|avec un récipient|impur|puis a bu|un pur
+il est pur
+il a rempli|avec un récipient|impur|puis a rempli|avec un récipient|pur
+il est pur
+il a rempli|avec un récipient|impur|et qu’est tombé|un pain|de|térouma
+même si|^|^|qu’on l’ait rincé
+il est pur
+y sont tombées|des eaux|impures|puis a bu|un pur
+il est pur
+y sont tombées|des eaux|impures|puis a rempli|avec un récipient|pur
+il est pur
+y sont tombées|des eaux|impures|et qu’est tombé|un pain|de|térouma
+même si|^|^|qu’on l’ait rincé
+il est pur
+elles sont valables|pour la térouma|et pour prendre|d’elles|pour les mains
+# 1.7
+au-dessus|d’elles
+un mikvé|qui a|en lui|quarante|séa
+dans lequel|on s’immerge|et on immerge
+au-dessus|d’elles
+une source|dont les eaux|sont peu abondantes|et auxquelles se sont ajoutées|à elle|des eaux|puisées
+elle est égale|au mikvé|pour purifier|en eau stagnante
+et à la source|pour y immerger|en elle|avec toute|quantité
+# 1.8
+au-dessus|d’elles
+des eaux|salées
+qui|purifient|en coulant
+au-dessus|d’elles
+des eaux|vives
+avec lesquelles|l’immersion|pour les zavim
+et l’aspersion|pour les lépreux
+et valables|pour sanctifier|avec elles|l’eau de|purification
+# 2.1
+l’impur|qui est descendu|pour s’immerger
+un doute|s’il s’est immergé|un doute|s’il ne… pas|s’est immergé
+même|(s’)il s’est immergé
+un doute|s’il y a|en lui|quarante|séa|un doute|s’il n’y a pas|en lui
+deux|mikvés
+l’un|a|en lui|quarante|séa|et l’autre|qui n’a pas|en lui
+il s’est immergé|dans l’un|d’eux|et il ne… pas|sait|dans lequel|d’eux|il s’est immergé
+son doute|est impur
+# 2.2
+un mikvé|qu’on a mesuré|et trouvé|déficient
+toutes|les choses pures|qu’on a faites|sur|sa base|rétroactivement
+soit|dans un domaine|privé|soit|dans un domaine|public
+sont impures
+dans quoi|les paroles|sont dites
+pour une impureté|grave
+mais|pour une impureté|légère
+par exemple|s’il a mangé|des aliments|impurs
+et bu|des boissons|impures
+(ou que) sont entrées|sa tête|et sa majorité|dans des eaux|puisées
+ou|que sont tombés|sur|sa tête|et sur|sa majorité|trois|logs d’|eau|puisée
+et qu’il est descendu|pour s’immerger
+un doute|s’il s’est immergé|un doute|s’il ne… pas|s’est immergé
+même|(s’)il s’est immergé
+un doute|s’il y a|en lui|quarante|séa|un doute|s’il n’y a pas|en lui
+deux|mikvés
+l’un|a|en lui|quarante|séa
+et l’autre|qui n’a pas|en lui
+il s’est immergé|dans l’un|d’eux|et il ne… pas|sait|dans lequel|d’eux|il s’est immergé
+son doute|est pur
+Rabbi Yossé|^|déclare impur
+car Rabbi Yossé|^|dit
+toute|chose|qui|est présumée|impure
+toujours|elle|reste dans son invalidité
+jusqu’à|ce qu’il soit su|qu’elle s’est purifiée
+mais|son doute|pour devenir impur|et pour rendre impur
+est pur
+# 2.3
+les doutes d’|eau|puisée|qu’ont déclarés purs|les Sages
+un doute|si elle est tombée
+un doute|si ne… pas|elle est tombée
+même|(si) elle est tombée
+un doute|s’il y a|en eux|quarante|séa|un doute|s’il n’y a pas|en eux
+deux|mikvés
+l’un|a|en lui|quarante|séa|et l’autre|n’a pas|en lui
+elle est tombée|dans l’un|d’eux|et il ne… pas|sait|dans lequel|d’eux|elle est tombée
+son doute|est pur
+parce|qu’il a|pour lui|à quoi|l’attribuer
+(s’)ils étaient|les deux|inférieurs|à quarante|séa
+et qu’elle est tombée|dans l’un|d’eux|et il ne… pas|sait|dans lequel|d’eux|elle est tombée
+son doute|est impur
+parce|qu’il n’a pas|pour lui|à quoi|l’attribuer
+# 2.4
+Rabbi Éliézer|^|dit
+un reviit|d’eau|puisée|au début
+invalide|(annonce le complément)|le mikvé
+et trois|logs|sur|la surface de|l’eau
+et les Sages|disent
+soit|au début|soit|à la fin
+sa mesure|est de trois|logs
+# 2.5
+un mikvé|qui a|en lui|trois|creux|^|d’eau|puisée|d’|un log|un log
+si|il est su|que sont tombées|dedans|quarante|séa d’|eau|valable|avant|que ne… pas|elles atteignent|le creux|le troisième
+il est valable
+et si|non
+il est invalide
+et Rabbi Chimone|^|valide
+parce|qu’il|est comme un mikvé|contigu|à un mikvé
+# 2.6
+celui qui repousse|(annonce le complément)|la boue|sur les côtés|et qu’ont coulé|d’elle|trois|logs
+c’est valable
+(s’)il|la détachait|et qu’ont coulé|d’elle|trois|logs
+c’est invalide
+et Rabbi Chimone|^|valide
+parce|qu’il n’a pas|eu l’intention|de puiser
+# 2.7
+celui qui laisse|des jarres|au sommet de|le toit|pour les sécher|et qu’elles se sont remplies|d’eau
+Rabbi Éliézer|^|dit
+si|la saison des|pluies|c’est
+si|il y a|en elle|un peu d’|eau|dans la citerne
+qu’il les brise
+et si|non
+ne… pas|qu’il les brise
+Rabbi Yehochoua|^|dit
+d’une façon|ou|d’une autre|façon|qu’il les brise
+ou|les renverse
+mais|ne… pas|qu’il les vide
+# 2.8
+le plâtrier|qui a oublié|un pot|dans la citerne|et qui s’est rempli|d’eau
+si|étaient|les eaux|flottant|sur|le dessus|si peu que|ce soit
+qu’il le brise
+et si|non
+ne… pas|qu’il le brise
+paroles de|Rabbi Éliézer|^
+et Rabbi Yehochoua|^|dit
+d’une façon|ou|d’une autre|façon|qu’il le brise
+# 2.9
+celui qui range|des jarres|à l’intérieur de|la citerne|et qu’elles se sont remplies|d’eau
+même si|^|^|qu’a absorbé|la citerne|(annonce le complément)|ses eaux
+voici|celui-ci|les brise
+# 2.10
+un mikvé|qui a|en lui|quarante|séa|d’eau|et de boue
+Rabbi Éliézer|^|dit
+on immerge|dans l’eau|mais on ne… pas|immerge|dans la boue
+Rabbi Yehochoua|^|dit
+dans l’eau|et dans la boue
+dans quelle|boue|immerge-t-on
+dans une boue|que l’eau|surnage|sur|sa surface
+(si) était|l’eau|d’un côté|seul
+reconnaît|Rabbi Yehochoua|^|qu’on immerge|dans l’eau|mais on ne… pas|immerge|dans la boue
+de quelle|boue|ont-ils parlé
+d’une boue|où le roseau|s’enfonce|de lui-même
+paroles de|Rabbi Méïr|^
+Rabbi Yehouda|^|dit
+un endroit|où ne… pas|la tige de|la mesure|tient debout
+Abba|Élazar|fils de|Dolaï|dit
+un endroit|où le fil à plomb|s’enfonce
+Rabbi Éliézer|^|dit
+ce qui descend|dans la bouche d’|une jarre
+Rabbi Chimone|^|dit
+ce qui entre|dans le tube de|l’outre
+Rabbi Élazar|^|fils de|Tsadok|dit
+ce qui se mesure|au log
+# 3.1
+Rabbi Yossé|^|dit
+deux|mikvés|où il n’y a pas|en eux|quarante|séa
+et que sont tombés|dans celui-ci|un log|et demi|et dans celui-là|un log|et demi|et qu’ils se sont mêlés
+ils sont valables
+parce|que ne… pas|a été appelé|sur eux|le nom d’|invalide
+mais|un mikvé|qui n’a pas|en lui|quarante|séa|et que sont tombés|en lui|trois|logs|et qu’il a été divisé|en deux
+il est invalide
+parce|qu’a été appelé|sur lui|le nom d’|invalide
+et Rabbi Yehochoua|^|valide
+car|Rabbi Yehochoua|^|disait
+tout|mikvé|qui n’a pas|en lui|quarante|séa|et que sont tombés|en lui|trois|logs|et qu’il a manqué|ne serait-ce qu’|un kortov
+est valable
+parce|qu’ont manqué|à lui|trois|logs
+et les Sages|disent
+toujours|il|reste dans son invalidité
+jusqu’à|ce qu’il sorte|de lui|son plein contenu|et davantage
+# 3.2
+comment ?
+une citerne|qui est dans la cour|et que sont tombés|en elle|trois|logs
+toujours|elle|reste dans son invalidité
+jusqu’à|ce qu’il sorte|d’elle|son plein contenu|et davantage
+ou|jusqu’à|ce qu’il installe|dans la cour|quarante|séa|et que soient purifiées|les supérieures|par|les inférieures
+Rabbi Élazar|^|fils d’|Azaria|invalide
+à moins|^|que|il n’ait bouché
+# 3.3
+une citerne|qui|est pleine|d’eau|puisée|et le canal|y entre|^|et sort|d’elle
+toujours|elle|reste dans son invalidité
+jusqu’à|ce qu’on calcule|que ne… pas|est resté|de|les premières|trois|logs
+deux (personnes)|qui|versaient|dans le mikvé
+celui-ci|un log|et demi|et celui-là|un log|et demi
+celui qui tord|(annonce le complément)|son vêtement|et fait couler|de plusieurs endroits|nombreux
+et celui qui vide|d’|une cruche|et fait couler|de plusieurs endroits|nombreux
+Rabbi Akiva|^|valide
+et les Sages|invalident
+a dit|Rabbi Akiva|^
+ne… pas|ils ont dit|(plusieurs) versant
+mais|(un seul) versant
+ils ont dit|à lui
+ni|ainsi|et ni|ainsi|ils ont dit
+mais|que soient tombés|en lui|trois|logs
+# 3.4
+d’un récipient|unique
+de deux|ou de trois
+ils se cumulent
+et de quatre
+ne… pas|ils se cumulent
+un homme qui a eu|une pollution|malade|qu’ont versés|sur lui|neuf|kav|d’eau
+et un pur|que sont tombés|sur|sa tête|et sur|sa majorité|trois|logs d’|eau|puisée
+d’un récipient|unique
+de deux|ou de trois
+ils se cumulent
+de quatre
+ne… pas|ils se cumulent
+dans quoi|les paroles|sont dites
+au temps|qu’a commencé|le second|avant|que ne… pas|s’arrête|le premier
+et dans quoi|les paroles|sont dites
+au temps|où il n’a pas|eu l’intention|d’augmenter
+mais|(s’)il a eu l’intention|d’augmenter
+même|un kortov|dans toute|l’année
+se cumulent|jusqu’à trois|logs
+# 4.1
+celui qui place|des récipients|sous|la gouttière
+tant|des récipients|grands|que|des récipients|petits
+même|des ustensiles de|bouse
+des ustensiles de|pierre
+des ustensiles de|terre
+ils invalident|(annonce le complément)|le mikvé
+tant|celui qui les place|que|celui qui les oublie
+selon les paroles de|la maison de|Chamaï
+et la maison de|Hillel|déclarent purs|pour celui qui oublie
+dit|Rabbi Méïr|^
+on a voté|et ont eu la majorité|la maison de|Chamaï|sur|la maison de|Hillel
+et ils reconnaissent|pour celui qui oublie|dans la cour|que c’est|pur
+dit|Rabbi Yossé|^
+encore|la controverse|à sa place|demeure
+# 4.2
+celui qui place|une planche|sous|la gouttière
+si|il y a|à elle|un rebord
+elle invalide|(annonce le complément)|le mikvé
+et si|non
+elle n’est pas|invalidant|(annonce le complément)|le mikvé
+(s’)il l’a dressée|pour la rincer
+d’une façon|ou|d’une autre|façon|elle n’est pas|invalidant|(annonce le complément)|le mikvé
+# 4.3
+celui qui creuse|dans une gouttière|pour recueillir|les cailloux
+dans une (gouttière) de|bois
+si peu que|ce soit
+et dans une de|argile
+un reviit
+Rabbi Yossé|^|dit
+aussi|dans une de|argile
+si peu que|ce soit
+ne… pas|ils ont dit|un reviit|que|pour les débris d’|ustensiles d’|argile
+(si) étaient|des cailloux|remuant|dedans
+ils invalident|(annonce le complément)|le mikvé
+(si) est descendue|dedans|de la terre|et s’est tassée
+elle est valable
+un conduit|qui|est étroit|d’ici|et d’ici|et large|au|milieu
+ne… pas|il invalide
+parce|qu’il n’a pas|été fait|pour recevoir
+# 4.4
+des eaux|puisées|et des eaux de|pluie|qui se sont mêlées|dans la cour
+et dans le bassin
+et sur|les marches de|la grotte
+si|la majorité|est de|le valable
+c’est valable
+et si|la majorité|est de|l’invalide
+c’est invalide
+moitié|pour moitié
+c’est invalide
+quand cela ?
+au temps|où elles se mêlent|avant|que ne… pas|elles atteignent|le mikvé
+(si) elles étaient|coulant|à l’intérieur de|l’eau
+si|il est su|que sont tombées|dedans|quarante|séa|d’eau|valable
+avant|que ne… pas|soient descendus|dedans|trois|logs d’|eau|puisée
+c’est valable
+et si|non
+c’est invalide
+# 4.5
+l’abreuvoir|qui est dans le rocher
+on ne… pas|puise|d’elle
+et on ne… pas|sanctifie|en elle
+et on ne… pas|asperge|d’elle
+et elle n’a pas|besoin|d’un couvercle|scellé
+et elle n’est pas|invalidant|(annonce le complément)|le mikvé
+(si) c’était|un ustensile|et qu’on l’a fixé|avec de la chaux
+on puise|en elle
+et on sanctifie|en elle
+et on asperge|d’elle
+et elle requiert|un couvercle|scellé
+et elle invalide|(annonce le complément)|le mikvé
+(si) elle est percée|par en bas|ou|par|le côté|et elle ne… pas|peut|recevoir|d’eau|si peu que|ce soit
+elle est valable
+et combien|doit être|dans le trou
+comme le tube de|l’outre
+dit|Rabbi Yehouda|^|fils de|Betéra
+il y eut un fait|à l’abreuvoir de|Yéhou|qui|était à Jérusalem
+et il était|percé|comme le tube de|l’outre
+et étaient|toutes|les choses pures|qui sont à Jérusalem|faites|sur|sa base
+et ont envoyé|la maison de|Chamaï|et l’ont ébréché
+car la maison de|Chamaï|disent
+jusqu’à|ce qu’on ébrèche|sa majorité
+# 5.1
+une source|qu’on a fait passer|sur|le dessus de|l’abreuvoir
+est invalide
+(si) on l’a fait passer|sur|le dessus du|rebord|si peu que|ce soit
+c’est valable|au-delà|d’elle
+car la source|purifie|avec toute|quantité
+(si) on l’a fait passer|sur|le dessus d’|un bassin|et qu’on l’a interrompue
+voici|elle|est comme un mikvé
+(si) on est revenu|et l’a fait couler
+elle est invalide|pour les zavim|et pour les lépreux|et pour sanctifier|avec elles|l’eau de|purification
+jusqu’à|ce qu’il sache|que sont sorties|les premières
+# 5.2
+(si) on l’a fait passer|sur|le dessus d’|ustensiles|ou|sur|le dessus d’|un banc
+Rabbi Yehouda|^|dit
+voici|elle|est comme|qu’elle était
+Rabbi Yossé|^|dit
+voici|elle|est comme un mikvé
+pourvu seulement|qu’on ne… pas|immerge|sur|le dessus de|le banc
+# 5.3
+une source|qui|est étirée|comme un mille-pattes
+(si) on y a ajouté|sur elle|et qu’on l’a fait couler
+voici|elle|est comme|qu’elle était
+(si) elle était|stagnante|et qu’on y a ajouté|sur elle|et qu’on l’a fait couler
+elle est égale|à un mikvé|pour purifier|en eau stagnante
+et à une source|pour y immerger|en elle|avec toute|quantité
+# 5.4
+toutes|les mers|sont comme un mikvé
+car il est dit|(Genèse|1)
+et l’amas de|les eaux|il appela|mers
+paroles de|Rabbi Méïr|^
+Rabbi Yehouda|^|dit
+la mer|la grande|est comme un mikvé
+ne… pas|il est dit|mers
+sinon|qu’il y a|en elle|des espèces de|mers|nombreuses
+Rabbi Yossé|^|dit
+toutes|les mers|purifient|en coulant
+et sont invalides|pour les zavim|et pour les lépreux
+et pour sanctifier|avec elles|l’eau de|purification
+# 5.5
+les eaux qui coulent
+sont comme une source
+et les eaux qui gouttent
+sont comme un mikvé
+a témoigné|Rabbi Tsadok|^|sur|les eaux coulantes|qui sont majoritaires|sur|les gouttantes
+qu’elles|sont valables
+et des eaux gouttantes|qu’on a rendues|coulantes
+il appuie|même|un bâton
+même|un roseau
+même|un zav|et une zava
+descend|et s’immerge
+paroles de|Rabbi Yehouda|^
+Rabbi Yossé|^|dit
+toute|chose|qui|reçoit|l’impureté
+on ne… pas|fait couler|avec elle
+# 5.6
+une vague|qui s’est détachée|et en elle|quarante|séa
+et est tombée|sur|l’homme|et sur|les ustensiles
+ils sont purs
+tout|endroit|où il y a|en lui|quarante|séa
+on s’y immerge|et on immerge
+on immerge|dans des fossés|et dans des rigoles|et dans l’empreinte de|l’âne|mêlée|dans la plaine
+la maison de|Chamaï|disent
+on immerge|dans une averse torrentielle
+la maison de|Hillel|disent
+on ne… pas|immerge
+et ils reconnaissent|qu’il|barre (l’eau avec) des|ustensiles|et s’immerge|en elle
+et les ustensiles|avec lesquels il a barré|^
+ne… pas|sont immergés
+
+# 6.1
+tout|ce qui est mêlé|au mikvé
+est comme le mikvé
+les trous de|la grotte|et les fentes de|la grotte
+on immerge|en eux|tels qu’|ils sont
+le bassin de|la grotte
+on ne… pas|immerge|en lui|à moins|^|que|il ne soit|percé|comme le tube de|l’outre
+dit|Rabbi Yehouda|^
+quand cela ?
+au temps|où il|se tient|de lui-même
+mais|si|il ne… pas|se tient|de lui-même
+on immerge|en lui|tel qu’|il est
+# 6.2
+un seau|qui|est plein d’|ustensiles|et qu’on les a immergés
+voici|ceux-ci|sont purs
+et si|ne… pas|il est immergé
+ne sont pas|les eaux|mêlées
+jusqu’à|ce qu’elles soient|mêlées|comme le tube de|l’outre
+# 6.3
+trois|mikvés
+dans celui-ci|vingt|séa
+et dans celui-là|vingt|séa
+et dans celui-là|vingt|séa|d’eau|puisée
+et le puisé|est à|le côté
+et que sont descendus|trois|et se sont immergés|en eux|et qu’elles se sont mêlées
+les mikvés|sont purs|et les immergés|purs
+(si) était|le puisé|au milieu
+et que sont descendus|trois|et se sont immergés|en eux|et qu’elles se sont mêlées
+les mikvés|sont comme|qu’ils étaient
+et les immergés|comme|qu’ils étaient
+# 6.4
+l’éponge|et le seau|qui avaient|en eux|trois|logs d’|eau|et sont tombés|dans le mikvé
+ne… pas|ils l’ont invalidé
+car ne… pas|ils ont dit|que|trois|logs|qui sont tombés
+# 6.5
+le coffre|et la caisse|qui sont dans la mer
+on ne… pas|immerge|en eux
+à moins|^|que|ils ne soient|percés|comme le tube de|l’outre
+Rabbi Yehouda|^|dit
+dans un ustensile|grand
+quatre|palmes
+et dans un petit
+sa majorité
+si|c’était|un sac|ou|un panier
+on immerge|en eux|tels qu’|ils sont
+parce|que les eaux|sont mêlées
+(s’)ils étaient|placés|sous|la gouttière
+ils ne… pas|invalident|(annonce le complément)|le mikvé
+mais|on les immerge|eux|et on les remonte|eux|à leur façon
+# 6.6
+un tesson (de vase)|qui est dans le mikvé|et qu’on a immergé|en lui|(annonce le complément)|les ustensiles
+ils sont purifiés|de leur impureté
+mais|impurs|sur|la base de|l’ustensile d’|argile
+si|étaient|les eaux|flottant|sur|sa surface|si peu que|ce soit
+ils sont purs
+une source|qui sort|de|le four|et qu’il est descendu|et s’est immergé|dedans
+lui|est pur|mais ses mains|impures
+et si|il y avait|sur|sa surface|la hauteur de|ses mains
+aussi|ses mains|sont pures
+# 6.7
+la jonction des|mikvés
+est comme le tube de|l’outre
+selon son épaisseur|et son creux
+comme deux|doigts|retournant|à leur place
+un doute|s’il est comme le tube de|l’outre
+un doute|s’il n’est pas|comme le tube de|l’outre
+elle est invalide
+parce|qu’elle|est d’après|la Torah
+et de même|comme une olive|de|le mort|et comme une olive|de|la charogne|et comme une lentille|de|le rampant
+tout|ce qui tient|dans le tube de|l’outre
+le diminue
+Rabban|Chimone|fils de|Gamliel|dit
+tout|ce qui|est d’entre les créatures de|l’eau
+est pur
+# 6.8
+on purifie|(annonce le complément)|les mikvés
+le supérieur|par|l’inférieur
+et l’éloigné|par|le proche
+comment ?
+on apporte|un tuyau|d’|argile|ou|de|plomb
+et on met|sa main|dessous
+jusqu’à|ce qu’il|se remplisse|d’eau
+et on le tire|et on le fait toucher
+même|comme un cheveu
+cela suffit
+(si) il y avait|dans le supérieur|quarante|séa|et dans l’inférieur|il n’y a pas|rien
+on remplit|à l’épaule|et on verse|dans le supérieur
+jusqu’à|ce que descendent|dans l’inférieur|quarante|séa
+# 6.9
+un mur|qui est entre|deux|mikvés|et qui s’est fendu|en long
+il joint
+mais en large
+il ne… pas|joint
+jusqu’à|ce qu’il y ait|en un endroit|unique|comme le tube de|l’outre
+Rabbi Yehouda|^|dit
+à l’inverse|les choses
+(s’)ils se sont ouverts|l’un|dans|l’autre
+sur|la hauteur
+comme la pelure de|l’ail
+et sur|la largeur
+comme le tube de|l’outre
+# 6.10
+la bonde|qui est dans le bain
+au temps|où elle|est au milieu
+invalide
+à|le côté
+n’est pas|invalidant
+parce|qu’il|est comme un mikvé|contigu|à un mikvé
+paroles de|Rabbi Méïr|^
+et les Sages|disent
+si|reçoit|la baignoire|un reviit|avant|que ne… pas|elles atteignent|la bonde
+c’est valable
+et si|non
+c’est invalide
+Rabbi Élazar|^|fils de Rabbi|Tsadok|dit
+si|reçoit|la bonde|si peu que|ce soit
+c’est invalide
+# 6.11
+la cuve à purification|qui est dans le bain
+l’inférieure|pleine d’|eau puisée|et la supérieure|pleine d’|eau valable
+si|il y a|en face de|le trou|trois|logs
+c’est invalide
+combien|doit être|dans le trou|pour qu’il y ait|en lui|trois|logs
+un|de|trois|cent|vingtièmes du bassin
+paroles de|Rabbi Yossé|^
+et Rabbi Élazar|^|dit
+même|l’inférieure|pleine d’|eau valable|et la supérieure|pleine d’|eau puisée|et qu’il y a|à côté de|le trou|trois|logs
+c’est valable
+car ne… pas|ils ont dit|que|trois|logs|qui sont tombés
+# 7.1
+il y en a|qui complètent|(annonce le complément)|le mikvé|et ne… pas|invalident
+qui invalident|et ne… pas|complètent
+ne… pas|qui complètent|et ne… pas|invalident
+ceux-ci|complètent|et ne… pas|invalident
+la neige
+et la grêle
+et le givre
+et la glace
+et le sel
+et la boue|fluide
+a dit|Rabbi Akiva|^
+était|Rabbi Yichmaël|^|argumentant|contre moi|disant
+la neige|ne… pas|complète|(annonce le complément)|le mikvé
+et ont témoigné|les gens de|Médeba|en son nom|qu’il a dit|à eux
+sortez|et apportez|de la neige|et faites|un mikvé|dès le début
+Rabbi Yo’hanane|^|fils de|Nouri|dit
+la pierre de|la grêle
+est comme de l’eau
+comment|complètent-ils|et ne… pas|invalident
+un mikvé|qui a|en lui|quarante|séa|moins|une
+qu’est tombée|de ceux-ci|une séa|dedans|et l’a complété
+ils se trouvent|complétant|et ne… pas|invalidant
+# 7.2
+ceux-ci|invalident|et ne… pas|complètent
+l’eau
+soit|impure|soit|pure
+et l’eau de|conserves|et l’eau de|cuisson
+et la piquette|avant|que ne… pas|elle ait fermenté
+comment|invalident-ils|et ne… pas|complètent
+un mikvé|qui a|en lui|quarante|séa|moins|un kortov
+et qu’est tombé|d’eux|un kortov|dedans
+ne… pas|il l’a complété
+il l’invalide|par trois|logs
+mais|les autres|liquides
+et les jus de|fruits
+et la saumure
+et le murias (sauce de poisson)
+et la piquette|dès qu’elle a fermenté
+parfois|ils complètent|et parfois|qu’ils ne… pas|complètent
+comment ?
+un mikvé|qui a|en lui|quarante|séa|moins|une
+(si) est tombée|dedans|une séa|d’eux
+ne… pas|elle l’a complété
+(s’)il y avait|en lui|quarante|séa
+(et qu’)on a mis|une séa|et pris|une séa
+voici|celui-ci|est valable
+# 7.3
+on a rincé|en lui|des paniers d’|olives|et des paniers de|raisins
+et ils ont changé|(annonce le complément)|sa couleur
+il est valable
+Rabbi Yossé|^|dit
+l’eau de|teinture|invalide|lui|par trois|logs
+mais ne… pas|invalide|lui|par changement de|couleur
+(si) est tombé|dedans|du vin
+et du suc
+et qu’ils ont changé|(annonce le complément)|sa couleur
+il est invalide
+comment|fera-t-on
+on attend|pour lui|jusqu’à|ce que descendent|les pluies|et que reviennent|leurs couleurs|à la couleur de|l’eau
+(s’)il y avait|en lui|quarante|séa
+on remplit|à l’épaule|et on verse|dedans|jusqu’à|ce que reviennent|leurs couleurs|à la couleur de|l’eau
+# 7.4
+(si) est tombé|dedans|du vin|ou|du suc|et qu’ils ont changé|une partie de|sa couleur
+si|il n’y a pas|en lui|de couleur d’|eau|quarante|séa
+voici|celui-ci|ne… pas|s’immergera|en lui
+# 7.5
+trois|logs d’|eau
+et qu’est tombé|dedans|un kortov de|vin
+et voici que|leur couleur|est comme la couleur de|le vin
+et qu’ils sont tombés|dans un mikvé
+ne… pas|ils l’ont invalidé
+trois|logs d’|eau|moins|un kortov
+et qu’est tombé|dedans|un kortov de|lait
+et voici que|leur couleur|est comme la couleur de|l’eau
+et qu’ils sont tombés|dans un mikvé
+ne… pas|ils l’ont invalidé
+Rabbi Yo’hanane|^|fils de|Nouri|dit
+tout|va|d’après|la couleur
+# 7.6
+un mikvé|qui a|en lui|quarante|séa|exactement
+sont descendus|deux|et se sont immergés|l’un|après|l’autre
+le premier|est pur
+et le second|impur
+Rabbi Yehouda|^|dit
+si|étaient|les pieds|du|premier|touchant|à l’eau
+aussi|le second|est pur
+(s’)on a immergé|en lui|(annonce le complément)|une couverture épaisse|et qu’on l’a remontée
+(et qu’)une partie d’elle|touche|à l’eau
+c’est pur
+le coussin|et l’oreiller|de|cuir
+dès|qu’il a soulevé|leur ouverture|de|l’eau
+l’eau|qui est à l’intérieur|est puisée
+comment|fera-t-on
+on les immerge|et on remonte|eux|par la voie de|leur bas
+# 7.7
+(s’)on a immergé|en lui|(annonce le complément)|le lit
+même si|^|^|que ses pieds|s’enfoncent|dans la boue|épaisse
+il est pur
+parce|que l’eau|les devance
+un mikvé|dont les eaux|sont étalées (peu profondes)
+on presse|même|des fagots de|bois
+même|des fagots de|roseaux
+pour|que montent|les eaux
+et il descend|et s’immerge
+une aiguille|qui|est posée|sur|les marches de|la grotte
+(s’)il|faisait aller|et venir|dans l’eau
+dès|qu’est passée|sur elle|la vague
+elle est pure
+# 8.1
+la terre d’|Israël|est pure
+et ses mikvés|sont purs
+les mikvés des|nations|qui sont hors|de la Terre
+sont valables|pour les hommes ayant eu|une pollution
+même|(s’)ils ont été remplis|avec une chadouf
+ceux qui sont en terre d’|Israël
+qui sont hors|de la serrure (porte de la ville)
+sont valables|même|pour les nidot
+en deçà|de|la serrure
+sont valables|pour les hommes ayant eu|une pollution
+et invalides|pour tous|les impurs
+Rabbi Éliézer|^|dit
+les proches|de la ville|et de la route
+sont impurs
+à cause|de la lessive
+et les éloignés
+sont purs
+# 8.2
+voici|les hommes ayant eu|une pollution|qui|doivent|l’immersion
+(s’)il a vu|une eau|divisée|ou|trouble
+au début
+il est pur
+au milieu|et à la fin
+il est impur
+du début|et jusqu’à|la fin
+il est pur
+(des gouttes) blanches|et filantes
+il est impur
+Rabbi Yossé|^|dit
+les blanches|sont comme les troubles
+# 8.3
+celui qui émet|des gouttes|épaisses|depuis|le membre
+est impur
+paroles de|Rabbi Élazar|^|’Hisma
+celui qui a des pensées|la nuit|et s’est levé|et a trouvé|sa chair|chaude
+est impur
+celle qui rejette|une semence|au jour|troisième
+est pure
+paroles de|Rabbi Élazar|^|fils d’|Azaria
+Rabbi Yichmaël|^|dit
+parfois|que ce sont|quatre|périodes
+parfois|que ce sont|cinq
+parfois|que ce sont|six
+Rabbi Akiva|^|dit
+toujours|cinq
+# 8.4
+une non-Juive|qui a rejeté|une émission de|semence|d’un Israélite
+est impure
+une fille d’|Israël|qui a rejeté|une émission de|semence|d’un non-Juif
+est pure
+la femme|qui a eu des relations dans|sa maison
+et est descendue|et s’est immergée
+mais ne… pas|a nettoyé|(annonce le complément)|la maison (les parties intimes)
+c’est comme si|ne… pas|elle s’était immergée
+un homme qui a eu|une pollution|qui s’est immergé|sans|avoir uriné|(annonce le complément)|l’eau
+quand il urinera|(annonce le complément)|l’eau
+il sera impur
+Rabbi Yossé|^|dit
+chez un malade|et chez un vieillard
+il est impur
+chez un jeune|et chez un bien portant
+il est pur
+# 8.5
+une nida|qui a mis|des pièces|dans sa bouche|et est descendue|et s’est immergée
+est pure|de son impureté
+mais|impure|elle|sur|la base de|sa salive
+(si) elle a mis|ses cheveux|dans sa bouche
+serré|sa main
+pincé|ses lèvres
+c’est comme si|ne… pas|elle s’était immergée
+celui qui tient|un homme|ou des ustensiles|et les immerge
+ils sont impurs
+et si|il a rincé|(annonce le complément)|sa main|dans l’eau
+ils sont purs
+Rabbi Chimone|^|dit
+qu’il relâche
+pour|que vienne|sur eux|l’eau
+les parties|cachées
+les replis|du corps
+n’ont pas|besoin|que vienne|en eux|l’eau
+# 9.1
+voici (les choses)|qui font obstacle|chez l’homme
+les fils de|laine|et les fils de|lin|et les rubans|qui sont aux têtes des|jeunes filles
+Rabbi Yehouda|^|dit
+ceux de|laine|et de|cheveux|ne… pas|font obstacle
+parce|que l’eau|entre|en eux
+# 9.2
+les mèches collées de|le cœur (poitrine)|et la barbe
+et les parties|cachées|chez la femme
+la chassie|qui est hors|de l’œil
+et la croûte|qui est hors|de la plaie
+et le pansement|qui est sur elle
+et la résine|sèche
+et les croûtes d’|excrément|qui sont sur|sa chair
+et la pâte|qui est sous|l’ongle
+et les crasses roulées
+et la boue du|bourbier
+et la boue des|potiers
+et l’argile à repère|des chemins
+qu’est-ce que|la boue du|bourbier
+c’est|la boue des|puits
+car il est dit|(Psaumes|40)
+et il m’a fait monter|d’une fosse|de fracas|de la boue|du bourbier
+la boue des|potiers
+selon son sens
+Rabbi Yossé|^|déclare pur|pour celle des|potiers|et déclare impur|pour celle de|l’argile rouge
+et l’argile à repère|des chemins
+ce sont|les pieux de|les chemins
+qu’on ne… pas|s’immerge|avec elles|et on ne… pas|immerge|avec elles
+et les autres|de toutes|les boues
+on immerge|avec elle|quand elle|est humide
+et qu’on ne… pas|s’immerge|avec la poussière|qui est sur|ses pieds
+ne… pas|qu’on immerge|(annonce le complément)|la bouilloire|avec des charbons
+à moins|^|que|on n’ait frotté
+# 9.3
+voici (les choses)|qui ne… pas|font obstacle
+les mèches collées de|la tête
+et le creux|de l’aisselle
+et les parties|cachées|chez l’homme
+Rabbi Éliézer|^|dit
+tant|l’homme|que|la femme
+tout|ce dont on se soucie|de lui
+fait obstacle
+et ce dont ne… pas|on se soucie|de lui
+ne… pas|fait obstacle
+# 9.4
+la chassie|qui est dans l’œil
+et la croûte|qui est sur|la plaie
+et la résine|humide
+et les salissures d’|excrément|qui sont sur|sa chair
+et l’excrément|qui est sous|l’ongle
+et l’ongle|pendant
+le duvet|d’un|enfant
+n’est ni|impur|ni|ne rend impur
+la pellicule|qui est sur|la plaie
+est impure|et rend impur
+# 9.5
+voici (les choses)|qui font obstacle|sur les ustensiles
+la poix|et la myrrhe|sur des ustensiles de|verre
+soit|à l’intérieur|soit|à l’extérieur
+sur|la table|et sur|la planche|et sur|la couchette
+sur|les propres
+ils font obstacle
+sur|les souillés
+ils ne… pas|font obstacle
+sur|les lits d’|un maître de|maison
+ils font obstacle
+et sur|ceux d’|un pauvre
+ils ne… pas|font obstacle
+sur|un bât|d’|un maître de|maison
+il fait obstacle
+et sur|celui des|marchands d’outres
+il ne… pas|fait obstacle
+et sur|la housse de selle
+il fait obstacle
+Rabban|Chimone|fils de|Gamliel|dit
+jusqu’à|la taille d’un issar|italien
+# 9.6
+sur|les vêtements
+d’un côté|seul
+il ne… pas|fait obstacle
+des deux|côtés
+il fait obstacle
+Rabbi Yehouda|^|dit|au nom de|Rabbi Yichmaël|^
+même|d’un côté|seul
+Rabbi Yossé|^|dit
+ceux des|maçons
+d’un côté|seul
+et ceux d’un|ignorant
+des deux|côtés
+# 9.7
+un tablier|de|marchands de poix|et de|potiers|et de|élagueurs d’|arbres
+ne… pas|font obstacle
+Rabbi Yehouda|^|dit
+aussi|ceux des|cueilleurs de figues
+de même|pour les semblables
+ceci est|la règle
+tout|ce dont on se soucie|de lui
+fait obstacle
+et ce dont ne… pas|on se soucie|de lui
+il ne… pas|fait obstacle
+# 10.1
+tous|les manches de|les ustensiles|qu’on a fait entrer|non|selon leur façon
+ou|qu’on a fait entrer|selon leur façon|mais ne… pas|les a assujettis
+ou|qu’on les a assujettis|et qu’ils se sont cassés
+voici|ceux-ci|font obstacle
+un ustensile|qu’on a immergé|par la voie de|son ouverture
+c’est comme si|ne… pas|on l’avait immergé
+(si) on l’a immergé|à sa façon|sans|écoulement (zibborit)
+jusqu’à|ce qu’on l’incline|sur|son côté
+un ustensile|qui|est étroit|d’ici|et d’ici|et large|au|milieu
+il n’est pas|pur|jusqu’à|ce qu’on l’incline|sur|son côté
+un flacon|dont l’ouverture|est enfoncée
+il n’est pas|pur|jusqu’à|ce qu’on le perce|sur son côté
+un encrier|ordinaire
+il n’est pas|pur|jusqu’à|ce qu’on le perce|sur son côté
+et l’encrier|de|Yossef|le Cohen|était|percé|sur son côté
+# 10.2
+le coussin|et l’oreiller|de|cuir
+voici|ceux-ci|requièrent|que vienne|en eux|l’eau
+un coussin|rond
+et la balle
+et la forme à chaussure
+et l’amulette
+et le téfilin
+ne… pas|requièrent|que vienne|en eux|l’eau
+ceci est|la règle
+tout|ce qui n’est pas|sa façon|d’y faire entrer|et d’en faire sortir
+on les immerge|fermés
+# 10.3
+voici (les choses)|qui n’ont pas|besoin|que vienne|en elles|l’eau
+les nœuds du|pauvre
+et les fils de frange
+et la lanière|de|la sandale
+et le téfilin|de|la tête|au temps|où il|est ajusté
+et celui du|bras|au temps|où il ne… pas|monte|et descend
+et les oreilles (anses) de|l’outre
+et les anses de|la besace
+# 10.4
+voici (les choses)|qui|requièrent|que vienne|en elles|l’eau
+le nœud|qui est dans la cape|à l’épaule
+et l’ourlet|d’un|drap|il faut|étirer
+et le téfilin|de|la tête|au temps|où il n’est pas|ajusté
+et celui du|bras|au temps|où il|monte|et descend
+et les lacets|de|la sandale
+et des vêtements|qu’on a immergés|lavés
+jusqu’à|ce qu’ils fassent des bulles
+(si) on les a immergés|secs
+jusqu’à|ce qu’ils fassent des bulles|et se reposent|de leurs bulles
+# 10.5
+tous|les manches de|les ustensiles|qui|sont longs|et qu’on doit|raccourcir
+on les immerge|jusqu’à|l’endroit de|la mesure
+Rabbi Yehouda|^|dit
+jusqu’à|ce qu’on immerge|(annonce le complément)|tout entier
+la chaîne d’|un seau|grand
+quatre|palmes
+et d’un|petit
+dix
+on les immerge|jusqu’à|l’endroit de|la mesure
+Rabbi Tarfone|^|dit
+jusqu’à|ce qu’on immerge|(annonce le complément)|tout|l’anneau
+la corde|qui|est attachée|au panier|n’est pas|une liaison
+à moins|^|que|on ne l’ait cousue
+# 10.6
+la maison de|Chamaï|disent
+on ne… pas|immerge|du chaud|dans du froid|ni|du froid|dans du chaud
+ne… pas|de beaux|dans de mauvais|ni|de mauvais|dans de beaux
+la maison de|Hillel|disent
+on immerge
+un ustensile|qui|est plein de|liquides|et qu’on l’a immergé
+c’est comme si|ne… pas|on l’avait immergé
+(s’il est) plein d’|eau de|pieds (urine)
+on considère|eux|comme si|ils|sont de l’eau
+(s’il est) plein d’|eau de|purification
+jusqu’à|ce que soient majoritaires|les eaux|sur|l’eau de|purification
+Rabbi Yossé|^|dit
+même|un ustensile|qui contient|un kor|et il n’y a|en lui|que|un reviit
+c’est comme si|ne… pas|on l’avait immergé
+# 10.7
+tous|les aliments|se cumulent|pour invalider|(annonce le complément)|le corps|à environ un demi-|pras
+tous|les liquides|se cumulent|pour invalider|(annonce le complément)|le corps|à un reviit
+ceci est|une rigueur|pour celui qui boit|des liquides|impurs|plus que dans le mikvé
+qu’on a fait|en lui|les autres|liquides|comme de l’eau
+# 10.8
+(s’)il a mangé|des aliments|impurs
+et bu|des liquides|impurs
+s’est immergé|et les a vomis
+ils sont impurs
+parce|qu’ils ne sont pas|purs|dans le corps
+(s’)il a bu|de l’eau|impure
+s’est immergé|et l’a vomie
+elle est pure
+parce|qu’elle|est pure|dans le corps
+(s’)il a avalé|un anneau|pur
+est entré|dans la tente du|mort
+s’est aspergé|et de nouveau|et immergé|et l’a vomi
+voici|il|est comme|qu’il était
+(s’)il a avalé|un anneau|impur
+il s’immerge|et mange|de la térouma
+(s’)il l’a vomi
+il est impur|et l’a rendu impur
+une flèche|qui|est plantée|dans l’homme
+au temps|où elle|est visible
+elle fait obstacle
+et si|elle n’est pas|visible
+il s’immerge|et mange|de sa térouma
