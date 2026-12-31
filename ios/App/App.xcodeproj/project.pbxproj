@@ -37,6 +37,7 @@
 		A4C004000000000000000002 /* LaunchScreenFr.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A4C004000000000000000001 /* LaunchScreenFr.storyboard */; };
 		BB61CF6DC3CFFFBF61C248E4 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8179D18D201F2AB6534139 /* MainViewController.swift */; };
 		C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */; };
+		C0A55B11D0E1F2A3B4C5D6F8 /* GeolocationPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F11D0E1F2A3B4C5D6F8 /* GeolocationPlugin.swift */; };
 		C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */; };
 		C0A55B13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */; };
 		C0A55B15D0E1F2A3B4C5D6E7 /* reveil.wav in Resources */ = {isa = PBXBuildFile; fileRef = C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */; };
@@ -117,6 +118,7 @@
 		A4C004000000000000000001 /* LaunchScreenFr.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreenFr.storyboard; sourceTree = "<group>"; };
 		A8DD99332D7C6E731DF26CE5 /* TorahAxeWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TorahAxeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassPlugin.swift; sourceTree = "<group>"; };
+		C0A55F11D0E1F2A3B4C5D6F8 /* GeolocationPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeolocationPlugin.swift; sourceTree = "<group>"; };
 		C0A55F12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarExportPlugin.swift; sourceTree = "<group>"; };
 		C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudBackupPlugin.swift; sourceTree = "<group>"; };
 		C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = reveil.wav; sourceTree = "<group>"; };
@@ -206,6 +208,7 @@
 				A4C002000000000000000001 /* PrayerActivityAttributes.swift */,
 				A4C002000000000000000002 /* PrayerActivityCoordinator.swift */,
 				C0A55F11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift */,
+				C0A55F11D0E1F2A3B4C5D6F8 /* GeolocationPlugin.swift */,
 				C0A55F13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift */,
 				C0A55F15D0E1F2A3B4C5D6E7 /* reveil.wav */,
 				C0A55F20D0E1F2A3B4C5D6E7 /* reveil_yigdal.wav */,
@@ -419,6 +422,7 @@
 				A4C001000000000000000001 /* PrayerActivityAttributes.swift in Sources */,
 				A4C001000000000000000003 /* PrayerActivityCoordinator.swift in Sources */,
 				C0A55B11D0E1F2A3B4C5D6E7 /* CompassPlugin.swift in Sources */,
+				C0A55B11D0E1F2A3B4C5D6F8 /* GeolocationPlugin.swift in Sources */,
 				C0A55B13D0E1F2A3B4C5D6E7 /* CloudBackupPlugin.swift in Sources */,
 				C0A55B12D0E1F2A3B4C5D6E7 /* CalendarExportPlugin.swift in Sources */,
 			);

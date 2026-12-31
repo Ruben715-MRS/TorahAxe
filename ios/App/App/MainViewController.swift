@@ -11,6 +11,7 @@ class MainViewController: CAPBridgeViewController {
         if let content = webView?.configuration.userContentController { storageCopy.attach(to: content) }
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(CompassPlugin())
+        bridge?.registerPluginInstance(GeolocationPlugin())
         bridge?.registerPluginInstance(CalendarExportPlugin())
         bridge?.registerPluginInstance(CloudBackupPlugin())
     }

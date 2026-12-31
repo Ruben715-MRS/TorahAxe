@@ -140,3 +140,55 @@ test('choisir une ville à la main met le suivi des déplacements en pause', () 
     assert.equal(h.storage.get('zmanimPlaceGps'), 'false');
     assert.deepEqual(h.messages, ['tools.zm_follow_paused']);
 });
+
+const drace = { lat: 46.158, lon: 4.763 };
+function following(pos, status) {
+    const h = setup();
+    withLocation(h, pos);
+    h.context.TorahAxeLocation.status = () => Promise.resolve(status || 'granted');
+    h.context.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ city: 'Dracé' }) });
+    h.storage.set('zmanimFollow', 'true');
+    h.storage.set('zmanimAutoPos', JSON.stringify(marseille));
+    h.storage.set('zmanimPlace', JSON.stringify({ ...marseille, name: 'Marseille', elevation: 0, tz: 'Europe/Paris' }));
+    return h;
+}
+const placeName = h => JSON.parse(h.storage.get('zmanimPlace')).name;
+
+test('suivi actif : de Marseille à Dracé, le lieu change tout seul', async () => {
+    const h = following(drace);
+    h.context.zmAutoFollow();
+    for (let i = 0; i < 5; i++) await settle();
+    assert.equal(placeName(h), 'Dracé');
+    assert.deepEqual(h.messages, ['tools.zm_auto_moved']);
+});
+
+test('suivi actif : une lecture manquée est retentée au retour suivant, sans attendre dix minutes', async () => {
+    const h = following(null);
+    h.context.zmAutoFollow();
+    for (let i = 0; i < 5; i++) await settle();
+    assert.equal(placeName(h), 'Marseille');
+    h.context.TorahAxeLocation.currentPosition = () => Promise.resolve(drace);
+    h.context.zmAutoFollow();
+    for (let i = 0; i < 5; i++) await settle();
+    assert.equal(placeName(h), 'Dracé');
+});
+
+test('suivi actif sans accès à la position : l’app le dit, une seule fois', async () => {
+    const h = following(drace, 'prompt');
+    for (let n = 0; n < 2; n++) {
+        h.context.zmAutoFollow();
+        for (let i = 0; i < 5; i++) await settle();
+    }
+    assert.equal(placeName(h), 'Marseille');
+    assert.deepEqual(h.messages, ['tools.zm_gps_failed']);
+});
+
+test('le plugin Geolocation attendu par js/location.js est enregistré dans les deux apps', () => {
+    const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    assert.match(read('js/location.js'), /Plugins\.Geolocation/);
+    assert.match(read('ios/App/App/GeolocationPlugin.swift'), /jsName = "Geolocation"/);
+    assert.match(read('ios/App/App/MainViewController.swift'), /registerPluginInstance\(GeolocationPlugin\(\)\)/);
+    assert.match(read('ios/App/App.xcodeproj/project.pbxproj'), /GeolocationPlugin\.swift in Sources \*\/,/);
+    assert.match(read('android/app/src/main/java/com/torahaxe/app/GeolocationPlugin.java'), /name = "Geolocation"/);
+    assert.match(read('android/app/src/main/java/com/torahaxe/app/MainActivity.java'), /registerPlugin\(GeolocationPlugin\.class\)/);
+});

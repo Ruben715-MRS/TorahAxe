@@ -2,9 +2,9 @@
 // === TORAHAXE — LOCALISATION (se placer sur la carte de l'Atlas) ===
 // =========================================================================
 // Un seul usage : montrer au joueur où il se trouve sur la carte. La position reste
-// dans la mémoire de l'app : elle n'est ni enregistrée ni envoyée au serveur. Sur iPhone,
-// c'est le plugin @capacitor/geolocation (autorisation système) ; sur le web, l'API du
-// navigateur, qui demande elle-même l'autorisation.
+// dans la mémoire de l'app : elle n'est ni enregistrée ni envoyée au serveur. Sur iPhone et
+// Android, c'est le plugin natif Geolocation de l'app (GeolocationPlugin.swift et .java, autorisation
+// système) ; sur le web, l'API du navigateur, qui demande elle-même l'autorisation.
 //
 // Demandé une seule fois, à la première ouverture d'une carte (voir askOnce) : un refus
 // n'est jamais redemandé. Le bouton « Me localiser » reste disponible ensuite.

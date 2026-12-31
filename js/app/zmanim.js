@@ -455,6 +455,7 @@ const ZM_MOVE_KM = 25;
 const ZM_AUTO_EVERY_MS = 10 * 60 * 1000;
 let zmAutoBusy = false;
 let zmAutoLast = 0;
+let zmAutoWarned = false;   // l'accès à la position manque alors que le suivi est actif : dit une fois par ouverture de l'app
 
 function zmFollowOn() { return zmRead(ZM_KEYS.follow, false) === true; }
 
@@ -532,15 +533,20 @@ function zmAutoFollow() {
     zmAutoBusy = true;
     zmAutoLast = Date.now();
     TorahAxeLocation.status()
-        .then(s => (s === 'granted' ? TorahAxeLocation.currentPosition() : null))
+        .then(s => {
+            if (s === 'granted') return TorahAxeLocation.currentPosition();
+            if (!zmAutoWarned) { zmAutoWarned = true; showToast(t('tools.zm_gps_failed'), 6000); }
+            return null;
+        })
         .then(pos => {
             zmAutoBusy = false;
+            if (!pos) zmAutoLast = 0;   // pas de position (réseau, GPS, autorisation) : on réessaie dès le prochain retour sur l'app
             if (!pos || !zmFollowOn()) return;
             const last = zmRead(ZM_KEYS.autoPos, null);
             if (last && zmDistanceKm(last, pos) < ZM_MOVE_KM) return;
             zmApplyDetected(pos, !!last);   // un premier lieu est fixé sans annonce ; un déplacement est annoncé
         })
-        .catch(() => { zmAutoBusy = false; });
+        .catch(() => { zmAutoBusy = false; zmAutoLast = 0; });
 }
 
 // Bouton : activer demande la position une fois (le joueur a cliqué) ; désactiver arrête le suivi.
