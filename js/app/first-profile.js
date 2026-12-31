@@ -171,7 +171,7 @@ function profileWelcomeShow() {
     const r = profileChoices(t('welcome.rite_label'), PROFILE_RITES.map(x => ({ id: x[0], label: t(x[1]) })), rite, id => { rite = id; refresh(); });
     r.appendChild(profileNode('p', 'modal-desc', t('welcome.rite_note')));
 
-    const close = () => { profileWelcomeMark(); profileDomicileAskedMark(); overlay.remove(); };
+    const close = () => { profileDomicileAskedMark(); profileWelcomeMark(); overlay.remove(); };
     start.onclick = () => {
         if (!(gender && rite)) return;
         profileGenderSet(gender);
