@@ -49,7 +49,7 @@ function readerLookupLoadMorph(book) {
 
 // Le sens de chaque mot à sa place dans la Michna (data/michna/mots-<traité>.json, MichnaLexicon.placed). Traités faits : MICHNA_WORD_FILES.
 // Les fiches sont en français : dans une autre langue, le dictionnaire habituel répond.
-const MICHNA_WORD_FILES = ['berakhot', 'peah', 'demai', 'kilayim', 'sheviit', 'terumot', 'maasrot', 'maaser-sheni', 'challah', 'orlah', 'bikkurim', 'shabbat', 'eruvin', 'pesachim', 'shekalim', 'yoma', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan', 'chagigah', 'yevamot', 'ketubot', 'nedarim', 'nazir', 'sotah', 'gittin', 'kiddushin', 'bava-kamma', 'bava-metzia', 'bava-batra', 'sanhedrin', 'makkot', 'shevuot', 'eduyot', 'avodah-zarah', 'avot', 'horayot', 'zevachim', 'menachot', 'chullin', 'bekhorot', 'arakhin', 'temurah', 'keritot', 'meilah', 'tamid', 'middot', 'kinnim', 'kelim', 'oholot', 'negaim'];
+const MICHNA_WORD_FILES = ['berakhot', 'peah', 'demai', 'kilayim', 'sheviit', 'terumot', 'maasrot', 'maaser-sheni', 'challah', 'orlah', 'bikkurim', 'shabbat', 'eruvin', 'pesachim', 'shekalim', 'yoma', 'sukkah', 'beitzah', 'rosh-hashanah', 'taanit', 'megillah', 'moed-katan', 'chagigah', 'yevamot', 'ketubot', 'nedarim', 'nazir', 'sotah', 'gittin', 'kiddushin', 'bava-kamma', 'bava-metzia', 'bava-batra', 'sanhedrin', 'makkot', 'shevuot', 'eduyot', 'avodah-zarah', 'avot', 'horayot', 'zevachim', 'menachot', 'chullin', 'bekhorot', 'arakhin', 'temurah', 'keritot', 'meilah', 'tamid', 'middot', 'kinnim', 'kelim', 'oholot', 'negaim', 'parah'];
 const readerLookupWords = {};          // traité -> fichier ; false : indisponible
 const readerLookupWordsPending = {};
 // Rend une promesse tant que le fichier du traité ouvert n'est pas arrivé, sinon null.
