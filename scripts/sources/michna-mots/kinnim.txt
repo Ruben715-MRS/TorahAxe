@@ -1,0 +1,295 @@
+# 1.1
+l’expiatoire d’|oiseau|est fait|en bas
+et l’expiatoire d’|animal|en haut
+l’holocauste d’|oiseau|est fait|en haut
+et l’holocauste d’|animal|en bas
+si|on a changé|pour celui-ci|et pour celui-là
+c’est invalide
+l’ordre des|paires d’oiseaux|ainsi|est
+l’obligation
+un|expiatoire|et un|holocauste
+pour les vœux|et les offrandes volontaires
+toutes|sont des holocaustes
+qu’est-ce qu’|un vœu ?
+celui qui dit|voici|sur moi|un holocauste
+et qu’est-ce qu’|elle|une offrande volontaire ?
+celui qui dit|voici|celle-ci|est un holocauste
+quoi|entre|les vœux|aux offrandes volontaires ?
+mais|que les vœux
+(s’)ils sont morts|ou|ont été volés
+on est tenu|de leur remplacement
+et les offrandes volontaires
+(s’)elles sont mortes|ou|ont été volées
+on n’est pas|tenu|de leur remplacement
+# 1.2
+un expiatoire|qui s’est mêlé|à un holocauste|et un holocauste|à un expiatoire
+même|un|à une myriade
+mourront|tous
+un expiatoire|qui s’est mêlé|à une obligatoire
+n’est pas|valable|que|comme le nombre des|expiatoires|qui sont dans l’obligation
+et de même|un holocauste|qui s’est mêlé|à une obligatoire
+n’est pas|valable|que|comme le nombre des|holocaustes|qui sont dans l’obligation
+soit|que l’obligatoire|est nombreuse|et la volontaire|peu nombreuse
+soit|que la volontaire|est nombreuse|et l’obligatoire|peu nombreuse
+soit|que les deux|sont égales
+# 1.3
+de quoi|les paroles|sont dites ?
+pour l’obligatoire|et la volontaire
+mais|pour une obligatoire|qui se sont mêlées|l’une|à l’autre
+une|à celle-ci|et une|à celle-là
+deux|à celle-ci|et deux|à celle-là
+trois|à celle-ci|et trois|à celle-là
+la moitié|est valable|et la moitié|invalide
+une|à celle-ci|et deux|à celle-là
+et trois|à celle-là
+et dix|à celle-là
+et cent|à celle-là
+la minorité|est valable
+soit|d’une catégorie|unique
+soit|de deux|catégories
+soit|d’une femme|unique
+soit|de deux|femmes
+# 1.4
+comment|d’une catégorie|unique ?
+un accouchement|et un accouchement
+un flux|et un flux
+d’une catégorie|unique
+de deux|catégories
+un accouchement|et un flux
+comment|deux|femmes ?
+pour|celle-ci|un accouchement|et pour|celle-là|un accouchement
+pour|celle-ci|un flux|et pour|celle-là|un flux
+d’une catégorie|unique
+de deux|catégories
+pour|celle-ci|un accouchement|et pour|celle-là|un flux
+Rabbi Yossé|^|dit
+deux|femmes|qui ont acheté|leurs paires|en commun
+ou|qu’elles ont donné|le prix de|leurs paires|au Cohen
+pour celle|qu’il veut|le Cohen|offrira|l’expiatoire
+et pour celle|qu’il veut|le Cohen|offrira|l’holocauste
+soit|d’une catégorie|unique
+soit|de deux|catégories
+# 2.1
+une paire|indéterminée|qu’a envolé|d’elle|un oisillon|dans l’air
+ou|qu’il s’est envolé|parmi|les mortes
+ou|qu’est mort|l’un|d’eux
+il prendra|un compagnon|au second
+(s’)il s’est envolé|parmi|les destinées à être offertes
+il est invalide|et invalide|un|face à lui
+car l’oisillon|qui s’envole
+est invalide|et invalide|un|face à lui
+# 2.2
+comment ?
+deux|femmes
+à celle-ci|deux|paires|et à celle-là|deux|paires
+(s’)a volé|de celle-ci|à celle-là
+il invalide|un|par son départ
+(s’)il est revenu
+il invalide|un|par son retour
+(s’)il s’est envolé|et est revenu
+(s’)il s’est envolé|et est revenu
+ne… pas|il a fait perdre|rien
+car même|elles|mêlées
+il n’y a pas|moins|de deux
+# 2.3
+à celle-ci|une
+à celle-là|deux
+à celle-là|trois
+à celle-là|quatre
+à celle-là|cinq
+à celle-là|six
+à celle-là|sept
+(s’)il s’est envolé|de|la première|à la seconde
+à la troisième
+à la quatrième
+à la cinquième
+à la sixième
+à la septième
+(s’)il est revenu
+il invalide|un|par son départ|et un|par son retour
+la première|et la seconde|n’ont pas|à elles|rien
+la troisième|il y a|à elle|une
+la quatrième|il y a|à elle|deux
+la cinquième|il y a|à elle|trois
+la sixième|il y a|à elle|quatre
+la septième|il y a|à elle|six
+(s’)il s’est envolé|et est revenu
+il invalide|un|par son départ|et un|par son retour
+la troisième|et la quatrième|n’ont pas|à elles|rien
+la cinquième|il y a|à elle|une
+la sixième|il y a|à elle|deux
+la septième|il y a|à elle|cinq
+(s’)il s’est envolé|et est revenu
+il invalide|un|par son départ|et un|par son retour
+la cinquième|et la sixième|n’ont pas|à elles|rien
+la septième|il y a|à elle|quatre
+et certains|disent
+la septième|ne… pas|a perdu|rien
+et si|s’est envolé|de parmi|les mortes|à toutes
+voici|toutes|mourront
+# 2.4
+une paire|indéterminée|et une paire|précisée
+(s’)il s’est envolé|de|l’indéterminée|à la précisée
+il prendra|un compagnon|au second
+(s’)il est revenu
+ou|qu’il s’est envolé|de|la précisée|en premier
+voici|toutes|mourront
+# 2.5
+des expiatoires|d’ici|et des holocaustes|d’ici|et des indéterminées|au milieu
+(s’)il s’est envolé|de|le milieu|sur les côtés
+un|de ce côté|et un|de ce côté
+ne… pas|il a fait perdre|rien
+mais|qu’il dise
+celui-ci|qui est allé|auprès|des expiatoires
+est un expiatoire
+et celui-ci|qui est allé|auprès|des holocaustes
+est un holocauste
+(s’)il est revenu|au milieu
+les médians|mourront
+ceux-ci|seront offerts|comme expiatoires
+et ceux-là|seront offerts|comme holocaustes
+(s’)il est revenu|ou|qu’il s’est envolé|de|le milieu|sur les côtés
+voici|toutes|mourront
+on n’|apporte|des tourterelles|face à|des petits de|colombe
+et ne… pas|des petits de|colombe|face à|des tourterelles
+comment ?
+la femme|qui a apporté|son expiatoire|une tourterelle
+et son holocauste|un petit de|colombe
+elle doublera|et apportera|son holocauste|en tourterelle
+son holocauste|une tourterelle
+et son expiatoire|un petit de|colombe
+elle doublera|et apportera|son holocauste|en petit de|colombe
+Ben|Azaï|dit
+on suit|après|le premier
+la femme|qui a apporté|son expiatoire|et est morte
+apporteront|les héritiers|son holocauste
+son holocauste|et est morte
+ne… pas|apporteront|les héritiers|son expiatoire
+# 3.1
+de quoi|les paroles|sont dites ?
+pour un Cohen|qui consulte
+mais|pour un Cohen|qui ne… pas|consulte
+une|à celle-ci|et une|à celle-là
+deux|à celle-ci|et deux|à celle-là
+trois|à celle-ci|et trois|à celle-là
+(s’)il a fait|toutes|en haut
+la moitié|est valable|et la moitié|invalide
+toutes|en bas
+la moitié|est valable|et la moitié|invalide
+la moitié d’entre elles|en haut|et la moitié d’entre elles|en bas
+(annonce le complément)|celles d’en haut
+la moitié|est valable|et la moitié|invalide
+et (annonce le complément)|celles d’en bas
+la moitié|est valable|et la moitié|invalide
+# 3.2
+une|à celle-ci
+et deux|à celle-là
+et trois|à celle-là
+et dix|à celle-là
+et cent|à celle-là
+(s’)il a fait|toutes|en haut
+la moitié|est valable|et la moitié|invalide
+toutes|en bas
+la moitié|est valable|et la moitié|invalide
+la moitié d’entre elles|en haut|et la moitié d’entre elles|en bas
+la majorité|est valable
+ceci|est la règle
+tout|lieu|que tu|peux|partager|(annonce le complément)|les paires|et ne… pas|soient|de celles d’|une femme|unique
+soit|en haut|soit|en bas
+la moitié|est valable|et la moitié|invalide
+tout|lieu|que ne… pas|toi|peux|partager|(annonce le complément)|les paires|jusqu’à|ce qu’ils soient|de celles d’|une femme|unique
+soit|en haut|soit|en bas
+la majorité|est valable
+# 3.3
+un expiatoire|à celle-ci
+et un holocauste|à celle-là
+(s’)il a fait|toutes|en haut
+la moitié|est valable|et la moitié|invalide
+toutes|en bas
+la moitié|est valable|et la moitié|invalide
+la moitié d’entre elles|en haut|et la moitié d’entre elles|en bas
+les deux|sont invalides
+car je|dis
+l’expiatoire|a été offert|en haut|et l’holocauste|en bas
+# 3.4
+un expiatoire|et un holocauste|et une indéterminée|et une précisée
+(s’)il a fait|toutes|en haut
+la moitié|est valable|et la moitié|invalide
+toutes|en bas
+la moitié|est valable|et la moitié|invalide
+la moitié d’entre elles|en haut|et la moitié d’entre elles|en bas
+n’est pas|valable|que|l’indéterminée
+et elle|se partage|entre elles
+# 3.5
+un expiatoire|qui s’est mêlé|à une obligatoire
+n’est pas|valable|que|le nombre de|l’expiatoire|qui est dans l’obligation
+(s’il y a) une obligatoire|double|dans l’expiatoire
+la moitié|est valable|et la moitié|invalide
+et un expiatoire|double|dans l’obligatoire
+le nombre|qui est dans l’obligation|est valable
+et de même|un holocauste|qui s’est mêlé|à une obligatoire
+n’est pas|valable|que|le nombre de|les holocaustes|qui sont dans l’obligation
+(s’il y a) une obligatoire|double|dans l’holocauste
+la moitié|est valable|et la moitié|invalide
+un holocauste|double|dans l’obligatoire
+le nombre|qui est dans l’obligation|est valable
+# 3.6
+la femme|qui a dit
+voici|sur moi|une paire d’oiseaux|quand que j’enfanterai|un garçon
+(si) elle a enfanté|un garçon
+elle apporte|deux|paires
+une|pour son vœu|et une|pour son obligation
+(si) elle les a donnés|au Cohen
+et le Cohen|doit|faire|trois|oiseaux|en haut|et un|en bas
+ne… pas|il a fait|ainsi
+mais|il a fait|deux|en haut|et deux|en bas|et ne… pas|il a consulté
+elle doit|apporter|encore|un oiseau|un
+et il l’offrira|en haut
+d’une espèce|unique
+de deux|espèces
+elle apportera|deux
+(si) elle a précisé|son vœu
+elle doit|apporter|encore|trois|oiseaux
+d’une espèce|unique
+de deux|espèces
+elle apportera|quatre
+(si) elle a fixé|son vœu
+elle doit|apporter|encore|cinq|oiseaux
+d’une espèce|unique
+de deux|espèces
+elle apportera|six
+(si) elle les a donnés|au Cohen|et n’est pas|connu|quoi|elle a donné
+est allé|le Cohen|et a fait|et n’est pas|connu|quoi|il a fait
+elle doit|apporter|encore|quatre|oiseaux|pour son vœu
+et deux|pour son obligation
+et un expiatoire|un
+Ben|Azaï|dit
+deux|expiatoires
+a dit|Rabbi Yehochoua|^
+ceci|est|ce qu’on a dit
+quand qu’il|est vivant|sa voix|est une
+et quand qu’il|est mort|sa voix|est sept
+comment|sa voix|est sept ?
+ses deux|cornes
+deux|trompettes
+ses deux|pattes
+deux|flûtes
+sa peau
+pour le tambour
+ses entrailles
+pour les nebels
+les fils de|ses boyaux
+pour les harpes
+et certains|disent
+aussi|sa laine|pour le tekhélet
+Rabbi Chimone|^|fils de|Akachya|dit
+les anciens du|peuple de|le pays
+tout|temps|qu’ils vieillissent
+leur esprit|se trouble|sur eux
+car il est dit|Job|12
+« il ôte|la parole|aux hommes fidèles|et le discernement|des anciens|il prend »
+mais|les anciens de|Torah|ne sont pas|ainsi
+mais|tout|temps|qu’ils vieillissent
+leur esprit|se raffermit|sur eux
+car il est dit|(là-même)
+« chez les vieillards|la sagesse|et la longueur des|jours|l’intelligence »
