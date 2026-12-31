@@ -1007,12 +1007,12 @@ et s’|il est mort
 il rendra|à ses héritiers
 # 9.6
 (s’)il a donné|à lui|(annonce le complément)|le capital|et ne… pas|a donné|à lui|(annonce le complément)|le cinquième
-(s’)il a remis|à lui|^|le capital|et ne… pas|a remis|à lui|^|le cinquième
-(s’)il a remis|à lui|^|ceci|et|cela|sauf|moins|que la valeur d’|une perouta|sur le capital
+(s’)il a remis|à lui|sur|le capital|et ne… pas|a remis|à lui|sur|le cinquième
+(s’)il a remis|à lui|sur|ceci|et sur|cela|sauf|moins|que la valeur d’|une perouta|sur le capital
 il n’a pas|besoin|d’aller|à sa suite
 (s’)il a donné|à lui|(annonce le complément)|le cinquième|et ne… pas|a donné|à lui|(annonce le complément)|le capital
-(s’)il a remis|à lui|^|le cinquième|et ne… pas|a remis|à lui|^|le capital
-(s’)il a remis|à lui|^|ceci|et|cela|sauf|la valeur d’|une perouta|sur le capital
+(s’)il a remis|à lui|sur|le cinquième|et ne… pas|a remis|à lui|sur|le capital
+(s’)il a remis|à lui|sur|ceci|et sur|cela|sauf|la valeur d’|une perouta|sur le capital
 il a besoin|d’aller|à sa suite
 # 9.7
 (s’)il a donné|à lui|(annonce le complément)|le capital|et a juré|à lui|sur|le cinquième
