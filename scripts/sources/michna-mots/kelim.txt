@@ -50,19 +50,19 @@ ce|qu’|eux tous ne… pas|ils rendent impur
 dix|degrés d’impureté|sortent|de|l’homme
 celui auquel manque|l’expiation
 est interdit|pour les offrandes saintes|et permis|pour la térouma|et pour la dîme
-(s’)il redevient|^ est|immergé|du jour
+(s’)il redevient|être|immergé|du jour
 il est interdit|pour les offrandes saintes|et pour la térouma|et permis|pour la dîme
-(s’)il redevient|^ est|atteint d’|une émission séminale
+(s’)il redevient|être|atteint d’|une émission séminale
 il est interdit|pour les trois
-(s’)il redevient|^ est|cohabitant avec|une menstruante
+(s’)il redevient|être|cohabitant avec|une menstruante
 il rend impure|la couche|d’en dessous|comme celle du dessus
-(s’)il redevient|^ est|un homme au flux|qui a vu|deux|écoulements
+(s’)il redevient|être|un homme au flux|qui a vu|deux|écoulements
 il rend impurs|la couche|et le siège
 et il doit|s’immerger dans|des eaux|vives
 et il est dispensé|de|l’offrande
 (s’)il a vu|trois
 il est redevable|de l’offrande
-(s’)il redevient|^ est|lépreux|mis à l’écart
+(s’)il redevient|être|lépreux|mis à l’écart
 il rend impur|par son entrée
 et il est dispensé|de|le découvrement des cheveux|et de|la déchirure des vêtements|et de|le rasage|et de|les oiseaux
 et si|il était|déclaré impur avec certitude
@@ -270,7 +270,7 @@ sa mesure|est par des olives
 celui fait|pour les liquides
 sa mesure|est par des liquides
 celui fait|pour ceci|et pour cela
-on le place|^ sur lui|à sa rigueur|par des olives
+on place|lui|à sa rigueur|par des olives
 # 3.2
 une jarre
 sa mesure|est par des figues sèches
@@ -1025,7 +1025,7 @@ les os du|poisson|et sa peau
 les os d’|un animal|de la mer|et sa peau
 et les récipients de|bois|purs
 ils protègent|soit|par leurs ouvertures|soit|par leurs côtés
-soit|^ posés|sur|leurs fonds|soit|inclinés|sur|leurs côtés
+soit|posés|sur|leurs fonds|soit|inclinés|sur|leurs côtés
 (s’)ils étaient|renversés|sur|leurs ouvertures
 ils protègent|tout|ce qui est sous eux|jusqu’à|l’abîme
 Rabbi Éliézer|^|déclare impur
@@ -2490,7 +2490,7 @@ car dès leur début|ils ne… pas|reçoivent|l’impureté|jusqu’à|ce qu’i
 même si|^|^|que sont tombés|leurs bords|tout|ce qu’ils sont
 ils sont impurs
 # 20.3
-un bâton|qu’on a fait|manche de|^ -|à une hache
+un bâton|qu’on a fait|manche|^|à une hache
 est jonction|pour l’impureté|à l’heure du|travail
 le dévidoir
 est jonction|pour l’impureté|à l’heure du|travail
@@ -3113,7 +3113,7 @@ toutes|les outres|nouées
 sont pures
 # 26.5
 voici|les peaux|impures|de midras
-une peau|qu’on a destinée|^ -|à un tapis
+une peau|qu’on a destinée|à elle|à un tapis
 la peau du|tablier
 la peau du|tapis de lit
 la peau|de l’ânier
