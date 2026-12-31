@@ -157,3 +157,15 @@ test('’Hafets ’Haïm : le livre entier dans « Halakha », les notes de l\'a
     // Les gloses de l'auteur sont gardées, entre crochets.
     assert.ok(book.parts.some(p => JSON.stringify(require(path.join(dir, book.id, p.id + '.json'))).includes('[הגה')));
 });
+
+test('Séfer Ha’Ittour (texte de Dicta) : au rayon Halakha, sa propre mention, et les appels de note retirés au découpage', () => {
+    const book = S.find(index, 'ittur');
+    assert.strictEqual(S.shelfOf('ittur'), 'halakha');
+    assert.strictEqual(book.credit, 'dicta');
+    assert.strictEqual(book.source.license, 'CC-BY-SA');
+    const { clean, paragraphs } = require('../scripts/itturBook.js');
+    assert.strictEqual(clean('אמר (יז) רבא (שם) טרפה (א) ע"כ'), 'אמר רבא (שם) טרפה ע"כ');
+    const long = 'אמר רבא הלכה: '.repeat(200).trim();
+    assert.strictEqual(paragraphs(long).join(' '), long);
+    assert.ok(paragraphs(long).every(p => p.length < 1000));
+});
