@@ -251,8 +251,8 @@ TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre r
 
 ## Anglais (English, U.S.) — à coller dans la langue « English (U.S.) »
 
-- Support URL : https://torahaxe.vercel.app/support-en.html
-- Privacy Policy URL : https://torahaxe.vercel.app/privacy-en.html
+- Support URL : https://torahaxe.pages.dev/support-en.html
+- Privacy Policy URL : https://torahaxe.pages.dev/privacy-en.html
 
 ### Name (30)
 
@@ -620,8 +620,8 @@ judaïsme,torah,siddour,zmanim,chabbat,halakha,talmud,michna,tanakh,hébreu,para
 
 ## URL
 
-- Règles de confidentialité : https://torahaxe.vercel.app/privacy.html
-- Assistance : https://torahaxe.vercel.app/privacy.html, ou une page de contact dédiée (l'adresse de contact est historiaxe.app@gmail.com)
+- Règles de confidentialité : https://torahaxe.pages.dev/privacy.html
+- Assistance : https://torahaxe.pages.dev/privacy.html, ou une page de contact dédiée (l'adresse de contact est historiaxe.app@gmail.com)
 
 ## Confidentialité de l'app (« étiquettes »)
 

@@ -66,7 +66,7 @@ Captures d'écran téléphone : au moins 2 (16:9 ou 9:16, côté de 320 à 3840 
 - **Nom** : TorahAxe
 - **Description courte (80 car.)** : Siddour, zmanim, calendrier hébraïque et étude : la vie juive au quotidien.
 - **Catégorie** : Style de vie (ou Livres et références) ; application gratuite.
-- **Politique de confidentialité** : URL publique de `privacy.html` (site Vercel). **Contact support** : `support.html`.
+- **Politique de confidentialité** : https://torahaxe.pages.dev/privacy.html. **Contact support** : https://torahaxe.pages.dev/support.html (`scripts/buildPages.js`).
 - **Sécurité des données** : la position (approximative ou précise) sert uniquement à calculer les horaires, elle reste sur l'appareil ; à adapter à ce que fait réellement l'app. Calendrier : écriture dans un calendrier local « TorahAxe » à la demande de l'utilisateur.
 - **Classification du contenu** : questionnaire IARC (aucun contenu sensible attendu). **Public cible** : tout public, pas spécifiquement les enfants.
 

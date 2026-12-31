@@ -19,6 +19,7 @@ www/
 
 # Fichiers des packs prêts à envoyer sur le stockage (npm run packs:stage)
 packs-dist/
+dist-pages/
 
 # Version de la coquille hors-ligne, générée par scripts/build.js (voir sw.js)
 sw-version.js
