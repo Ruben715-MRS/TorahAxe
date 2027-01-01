@@ -84,7 +84,7 @@ TorahAxe est un outil d'étude et de pratique juive. Pour une décision de halak
 Nouveautés de la version 5.4
 
 Textes à télécharger
-• Le téléchargement du Talmud, de la Michna, de la Bibliothèque et des commentaires du Tanakh fonctionne de nouveau. Si la connexion faiblit, l'application réessaie d'elle-même.
+• Le téléchargement du Talmud, de la Michna, de la Bibliothèque et des commentaires du Tanakh fonctionne de nouveau. Si la connexion faiblit, l'application réessaie d'elle-même, et la progression reste affichée dans les réglages.
 
 Michna
 • Les 63 traités ont maintenant une traduction française.
@@ -311,7 +311,7 @@ New: ride the train of the weekly parashot around the Wheel of the Year, learn n
 What's new in version 5.4
 
 Texts to download
-• Downloading the Talmud, the Mishnah, the Library and the Tanakh commentaries works again. If the connection is weak, the app tries again by itself.
+• Downloading the Talmud, the Mishnah, the Library and the Tanakh commentaries works again. If the connection is weak, the app tries again by itself, and progress stays visible in Settings.
 
 Library
 • Sefer HaIttur by Rabbi Yitzchak ben Abba Mari of Marseille, in Hebrew.

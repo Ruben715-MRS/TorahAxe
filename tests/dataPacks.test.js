@@ -213,3 +213,21 @@ test('téléchargement : on finit par renoncer, et tout de suite si le fichier n
     await assert.rejects(read.window.fetch('data/a.json'), e => e.message === 'HTTP 503' && e.packId === 't');
     assert.strictEqual(read.calls(), 3);
 });
+
+test('Réglages : l\'avancement change la ligne du pack sans redessiner la page', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'settings.js'), 'utf8');
+    const part = src.slice(src.indexOf('const plBusy = {}'), src.indexOf('function plRemove('));
+    const row = { dataset: { head: 'Talmud · 72 Mo · ' }, textContent: '' };
+    let renders = 0, progress;
+    const ctx = require('vm').createContext({
+        tx: (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k]), apRender: () => { renders++; }, navigator: { onLine: true },
+        document: { querySelector: q => (q === '.pl-list [data-pack="talmud"]' ? row : null) },
+        TorahPacks: { downloadPack: (id, f) => { progress = f; return new Promise(() => {}); } }
+    });
+    require('vm').runInContext(part + ';plDownload("talmud");', ctx);
+    assert.strictEqual(renders, 1);
+    progress({ done: 3, total: 113 });
+    progress({ done: 4, total: 113 });
+    assert.strictEqual(renders, 1);
+    assert.strictEqual(row.textContent, 'Talmud · 72 Mo · Téléchargement… 4 sur 113');
+});

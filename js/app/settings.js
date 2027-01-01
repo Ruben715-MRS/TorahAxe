@@ -588,13 +588,20 @@ const plBusy = {};        // id du pack → { done, total } pendant son téléch
 let plConfirmId = '';     // pack dont la suppression attend une seconde pression
 let plMsg = '';
 function plMessage(text) { plMsg = text; apRender(); }
+// L'avancement change le seul texte de la ligne : redessiner la page à chaque fichier la laissait vide (elle relit d'abord l'état de tous les packs) et freinait le téléchargement.
+function plBusyText(p) { return tx('Téléchargement… {done} sur {v}', { done: p.done, v: p.total }); }
+function plProgress(id, p) {
+    plBusy[id] = p;
+    const info = document.querySelector('.pl-list [data-pack="' + id + '"]');
+    if (info) info.textContent = info.dataset.head + plBusyText(p);
+}
 function plDownload(id) {
     if (plBusy[id]) return;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) { plMessage(tx('Pas de connexion : le téléchargement est impossible pour le moment.')); return; }
     plMsg = '';
     plBusy[id] = { done: 0, total: 0 };
     apRender();
-    TorahPacks.downloadPack(id, function (p) { plBusy[id] = p; apRender(); }).then(function (r) {
+    TorahPacks.downloadPack(id, function (p) { plProgress(id, p); }).then(function (r) {
         delete plBusy[id];
         plMessage(r && r.failed ? tx('{failed} fichier(s) n\'ont pas pu être téléchargés. Vérifiez la connexion, puis réessayez\u00A0: ce qui est déjà arrivé est conservé.', { failed: r.failed }) : tx('Téléchargement terminé : ce texte est disponible sans connexion.'));
     }, function () { delete plBusy[id]; plMessage(tx('Le téléchargement a échoué. Vérifiez la connexion, puis réessayez.')); });
@@ -625,8 +632,10 @@ function plRender(body) {
                 const info = document.createElement('div');
                 info.className = 'modal-desc';
                 let status = st === 'full' ? tx('Sur l\'appareil') : (st === 'outdated' ? tx('Mise à jour disponible ({stale} fichier(s) corrigé(s))', { stale: prog.stale }) : (st === 'partial' ? tx('Partiel\u00A0: {have} sur {total} fichiers', { have: prog.have, total: prog.total }) : tx('Non téléchargé')));
-                if (busy) status = tx('Téléchargement… {done} sur {v}', { done: busy.done, v: busy.total || prog.total });
-                info.textContent = tx(pack.label) + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ' + status;
+                if (busy) status = plBusyText({ done: busy.done || prog.have, total: busy.total || prog.total });
+                info.dataset.pack = id;
+                info.dataset.head = tx(pack.label) + ' · ' + DataPacksCore.formatBytes(pack.bytes) + ' · ';
+                info.textContent = info.dataset.head + status;
                 row.appendChild(info);
                 if (!busy && st !== 'full') {
                     const dl = document.createElement('button');
