@@ -57,6 +57,10 @@ test('Chevat : le ruisseau et les oiseaux dans tout le mois, en boucle sans cout
 test('Nissan : « Ma Nichtana », vingt mesures justes, et plus « Véhi Chéamda »', () => {
     const box = { console, setTimeout, Date }; box.window = box; vm.runInNewContext(read('js/audio.js') + ';this.songs = FEAST_SONGS;', box); const { song, lead } = box.songs.nissan; assert.strictEqual(song.length, 20); assert.ok(!lead);
     song.forEach((bar, k) => assert.strictEqual(bar[0].reduce((a, q) => a + q[1], 0), 8, 'mesure ' + (k + 1)));
+    // « Halaïla hazé, halaïla hazé, koulo matsa » : la la la sol mi | fa ré ré ré fa | mi la do♯ mi | ré, deux fois.
+    const notes = k => song[k][0].map(q => q[0]).filter(q => q !== null); [12, 16].forEach(k => assert.strictEqual(JSON.stringify([0, 1, 2].map(j => notes(k + j))), '[[7,7,7,5,2],[3,0,0,0,3],[2,-5,-1,2]]')); assert.strictEqual(notes(15)[0], 0); assert.strictEqual(notes(19)[0], 0);
+    // Au piano : chaque touche se calcule, sonne tout de suite, puis s'éteint.
+    assert.strictEqual(box.songs.nissan.voice, 'piano'); const made = vm.runInNewContext('k => pianoKey({ createBuffer: (c, n) => { const d = new Float32Array(n); return { d, getChannelData: () => d }; } }, k).d', box); [110, 293.66, 587.33, 1046.5].forEach(f => { const d = made(f), e = (a, b) => { let s = 0; for (let i = Math.floor(a * 32000); i < b * 32000; i++) s += d[i] * d[i]; return s / (b - a); }; assert.ok(d.every(Number.isFinite)); assert.ok(d[0] === 0 && Math.abs(d[d.length - 1]) < 0.01, 'sans claquement'); assert.ok(e(0, 0.1) > 4 * e(1, 1.1), 'elle s’éteint'); });
     // Le début des deux partitions, en ré mineur : fa ré ré ré ré | fa ré ré ré la | do si♭ sol si♭ | la.
     assert.deepStrictEqual(JSON.parse(JSON.stringify(song.slice(0, 4).map(b => b[0].map(q => q[0])))), [[3, 0, 0, 0, 0], [3, 0, 0, 0, 7], [10, 8, 5, 8], [7, 7]]);
 });

@@ -445,7 +445,7 @@ test('les airs des fêtes : mesures pleines, premières notes de chacun, une seu
         assert.strictEqual(F.song.reduce((s, b) => s + sum(b[0]), 0), full * F.song.length + (id === 'days' ? 24 : 0), id);
         F.song.forEach((b, n) => { if (id !== 'days') assert.strictEqual(sum(b[0]), full, id + ', mesure ' + n); assert.ok(b[1] && b[2]); }); if (F.lead) assert.strictEqual(sum(F.lead), full, id);
         assert.strictEqual([0, 1].map(n => F.song[n][0].map(q => q[0] === null ? '-' : names[(q[0] + keys[id] + 12) % 12]).join(' ')).join(' | '), start[id]);
-        box.play(id, 1); assert.strictEqual(box.bands[id].on, null, id + ' : son coupé, rien'); assert.ok(read('js/audio.js').includes('function play' + id[0].toUpperCase() + id.slice(1) + "Band(level) { playWheelBand('" + id + "', level); }"));
+        box.play(id, 1); assert.strictEqual(box.bands[id].on, null, id + ' : son coupé, rien'); assert.ok(read('js/audio.js').includes('function play' + id[0].toUpperCase() + id.slice(1) + "Band(level) { ") && read('js/audio.js').includes("playWheelBand('" + id + "', level); }"));
     });
     const app = read('js/app/year-wheel.js'); Object.keys(box.bands).forEach(id => { const n = id[0].toUpperCase() + id.slice(1); assert.ok(app.includes("play" + n + "Band") && app.match(/function pause\(\).*/)[0].includes("'" + n + "'"), id); });
 });

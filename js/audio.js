@@ -437,7 +437,7 @@ function playElulBar(ctx, out, n, t) {
 // — « Vessama'hta be'haguékha » (Souccot), l'air populaire : deux partitions identiques, marquées « populaire » (MuseScore 15425380 et 21198496), et une troisième, 'Habad, pour les huit premières mesures (19937986).
 // — « Avinou Malkénou » (les dix jours), l'air populaire : MuseScore 20318863, marquée « trad », et israelinote.com, marquée « populaire », dont on garde la montée de la cinquième mesure.
 // — « Maoz Tsour » (Kislev), l'air ashkénaze courant : la partition de Wikipédia et les relevés de J. Chambers et de T. Traub.
-// — « Ma Nichtana » (Nissan), l'air d'Ephraïm Abileah (1881-1953), tiré de son oratorio « 'Hag ha'Hérout » (1936), dans le domaine public en France et en Israël depuis 2024 : les premières mesures sont celles de deux partitions identiques (tavisraeli.co.il et jewisheetmusic.com) ; la suite est relevée à l'oreille sur l'extrait joué au piano de ce second site. (Avant, « Véhi Chéamda » ; la chanson de Yonatan Razel, 2009, est protégée.)
+// — « Ma Nichtana » (Nissan), l'air d'Ephraïm Abileah (1881-1953), tiré de son oratorio « 'Hag ha'Hérout » (1936), dans le domaine public en France et en Israël depuis 2024 : trois partitions identiques pour le début (tavisraeli.co.il, jewisheetmusic.com et le recueil de Paul Hardy, pghardy.net) ; la fin, « halaïla hazé, koulo matsa », est celle de ce recueil et de l'enregistrement au piano de jewisheetmusic.com, qui concordent. Joué au piano. (Avant, « Véhi Chéamda » ; la chanson de Yonatan Razel, 2009, est protégée.)
 // — « Bar Yo'haï » (Lag BaOmer), l'air populaire : MuseScore 9041486 et 25202947, identiques ; et la variante d'israelinote.com pour le troisième tour.
 // — « Torat Hachem Témima » (Sim'hat Torah), l'air populaire : relevé à l'oreille sur l'enregistrement libre d'aish.com (« Simchat Torah Songs », n° 21), dont le début est celui des partitions de tavisraeli.co.il (« populaire ») et de jewisheetmusic.com.
 //   Les ornements du chanteur, dans la seconde partie, sont simplifiés.
@@ -466,7 +466,7 @@ const FEAST_SONGS = (function () {
         // « Ma nichtana halaïla hazé… », puis « chébekhol halélot… » sur le même air ; `last` : la levée de la phrase qui suit.
         const ask = last => [m([[3, 2], [0, 1], [0, 1], [0, 2], [0, 2]], Dm), m([[3, 2], [0, 1], [0, 1], [0, 2], [7, 2]], Dm), m([[10, 2], [8, 2], [5, 2], [8, 2]], C), m([[7, 6], [7, 2]], F), m([[10, 2], [8, 2], [5, 2], [8, 2]], C), m([[7, 6], ...last], F)];
         // « Halaïla hazé, halaïla hazé, koulo matsa ».
-        const night = last => [m([[7, 2], [7, 1], [7, 1], [5, 2], [2, 2]], Dm, A), m([[3, 2], [0, 1], [0, 1], [0, 2], [3, 2]], Dm), m([[2, 4], [-1, 2], [2, 2]], A), m([[0, 4], ...last], Dm)];
+        const night = last => [m([[7, 2], [7, 1], [7, 1], [5, 2], [2, 2]], Dm, C), m([[3, 2], [0, 1], [0, 1], [0, 2], [3, 2]], Dm), m([[2, 2], [-5, 2], [-1, 2], [2, 2]], A), m([[0, 4], ...last], Dm)];
         return [...ask([[0, 1], [0, 1]]), ...ask([[3, 2]]), ...night([[null, 2], [3, 2]]), ...night([[null, 4]])];
     })();
     const iyar = (function () {
@@ -491,30 +491,66 @@ const FEAST_SONGS = (function () {
         const lihyot = [m([[10, 2], [10, 1], [10, 1], [3, 2], [3, 2]], F), m([[5, 1], [7, 1], [8, 1], [10, 1], [7, 2], [5, 1], [3, 1]], C, F), m([[5, 2], [5, 2], [3, 2], [3, 1], [3, 1]], Gm, Dm), m([...end, [0, 4]], A, Dm)];
         return [...kol([[0, 3], [-5, 1]]), ...kol([[0, 4]]), ...od, ...od, ...lihyot, ...lihyot];
     })();
-    // `voice` : clarinette, chœur ou carillon ; `skin` : les coups de tambour, [croche, force], grave d'abord, puis le bord de la peau ; `clap` : l'accord sur les contretemps, avec le tambourin.
+    // `voice` : clarinette, chœur, carillon ou piano ; `skin` : les coups de tambour, [croche, force], grave d'abord, puis le bord de la peau ; `clap` : l'accord sur les contretemps, avec le tambourin.
     return {
         soucca: { song: soucca, top: 329.63, beat: 60 / 138, voice: 'reed', clap: true, skin: [[[0, 0.16], [4, 0.12]], []] },
         days: { song: days, top: 293.66, beat: 60 / 92, count: 3, voice: 'choir', lead: [[null, 4], [0, 2]], skin: [[[0, 0.1]], []] },
         kislev: { song: kislev, top: 349.23, beat: 60 / 108, voice: 'bells', skin: [[], []] },
-        nissan: { song: nissan, top: 293.66, beat: 60 / 104, voice: 'choir', skin: [[[0, 0.15], [4, 0.1]], []] },
+        nissan: { song: nissan, top: 293.66, beat: 60 / 104, voice: 'piano', loud: 0.48, skin: [[], []] },
         simha: { song: simha, top: 293.66, beat: 60 / 140, voice: 'reed', clap: true, skin: [[[0, 0.18], [4, 0.14]], []] },
         hatikva: { song: hatikva, top: 293.66, beat: 60 / 80, voice: 'choir', loud: 0.55, skin: [[[0, 0.1]], []] },
         iyar: { song: iyar, top: 440, beat: 60 / 104, voice: 'reed', skin: [[[0, 0.26], [4, 0.22]], [[1, 0.1], [3, 0.12], [6, 0.12], [7, 0.06]]] }
     };
 })();
+// Une corde de piano, calculée une fois par touche puis gardée : des harmoniques un peu trop hautes (la corde est raide), les aiguës s'éteignent d'abord, deux cordes presque à l'unisson, et le petit choc du marteau.
+const pianoKeys = {}, PIANO_RATE = 32000;
+function pianoKey(ctx, freq) {
+    const id = Math.round(12 * Math.log2(freq / 440)); if (pianoKeys[id]) return pianoKeys[id];
+    const long = Math.min(3.2, Math.max(1.6, 3.2 - id / 24)), n = Math.round(long * PIANO_RATE), buffer = ctx.createBuffer(1, n, PIANO_RATE), out = buffer.getChannelData(0), stiff = 0.00035 * Math.pow(2, id / 14);
+    for (let k = 1; k <= 22; k++) {
+        const f = k * freq * Math.sqrt(1 + stiff * k * k); if (f > 11000) break;
+        const size = Math.pow(k, -0.9) * Math.abs(Math.sin(Math.PI * k / 7.6)) * Math.exp(-f / 3400), fast = 2.2 + f / 480, slow = 0.55 + f / 2600;
+        [-0.22, 0.25].forEach((off, string) => {   // en hertz : un battement très lent entre les deux cordes
+            const w = 2 * Math.PI * (f + off * (1 + k * 0.15)) / PIANO_RATE, c = 2 * Math.cos(w), phase = k * 1.7 + string; let a = Math.sin(phase - w), b = Math.sin(phase), quick = 0.66 * size, still = 0.34 * size; const q = Math.exp(-fast / PIANO_RATE), s = Math.exp(-slow / PIANO_RATE);
+            for (let i = 0; i < n; i++) { out[i] += b * (quick + still); const d = c * b - a; a = b; b = d; quick *= q; still *= s; }
+        });
+    }
+    let knock = 0, seed = 7, peak = 0; for (let i = 0; i < PIANO_RATE * 0.05; i++) { seed = (seed * 16807) % 2147483647; knock += (seed / 1073741823.5 - 1 - knock) * 0.09; out[i] += knock * 0.5 * Math.exp(-i / (PIANO_RATE * 0.009)); }
+    for (let i = 0; i < n; i++) { out[i] *= Math.min(1, i / (PIANO_RATE * 0.0025)) * Math.min(1, (n - i) / (PIANO_RATE * 0.3)); peak = Math.max(peak, Math.abs(out[i])); }
+    for (let i = 0; i < n; i++) out[i] /= peak;
+    return (pianoKeys[id] = buffer);
+}
+// Avant le premier air, les touches se préparent deux par deux, d'un appel à l'autre, pour que l'image ne saute pas. Vrai quand tout est prêt.
+function tunePiano(id) {
+    const ctx = getAudioCtx(); if (!ctx) return true;
+    const F = FEAST_SONGS[id], need = new Set(); let made = 0;
+    F.song.forEach(bar => { bar[0].forEach(q => { if (q[0] !== null) need.add(q[0] + 12).add(q[0]); }); [bar[1], bar[2]].forEach(c => feastChord(F, c).forEach(q => need.add(q))); });
+    for (const q of need) { const freq = F.top * Math.pow(2, q / 12); if (pianoKeys[Math.round(12 * Math.log2(freq / 440))]) continue; if (made++ === 2) return false; pianoKey(ctx, freq); }
+    return true;
+}
+// Les quatre notes d'un accord, la basse toujours aux environs du la grave.
+function feastChord(F, c) { const root = c[0] + 12 * Math.round((Math.log2(110 / F.top) * 12 - c[0]) / 12); return [root, root + 7, root + 12, root + 12 + (c[1] ? 3 : 4)]; }
+// `long` : le temps où la touche reste enfoncée ; puis l'étouffoir retombe en douceur. Une note légère est aussi plus sourde.
+function playPianoKey(ctx, out, freq, at, long, volume) {
+    const source = ctx.createBufferSource(), soft = ctx.createBiquadFilter(), gain = ctx.createGain(), off = at + long + 0.12; source.buffer = pianoKey(ctx, freq);
+    soft.type = 'lowpass'; soft.frequency.value = 1800 + 15000 * volume; gain.gain.setValueAtTime(volume, at); gain.gain.setValueAtTime(volume, off); gain.gain.setTargetAtTime(0, off, 0.11); source.connect(soft); soft.connect(gain); gain.connect(out); source.start(at); source.stop(off + 0.8);
+}
 function playFeastBar(id, ctx, out, n, t) {
     const F = FEAST_SONGS[id], lead = F.lead && n === 0, k = F.lead ? n - 1 : n, bar = lead ? [F.lead] : F.song[k % F.song.length], count = F.count || 4, eighth = F.beat / 2, hz = q => F.top * Math.pow(2, q / 12), again = Math.floor(k / F.song.length) % 2;
-    const { voice, hiss, sing, pluck, drum } = bandTools(ctx, out);
+    const { voice, hiss, sing, pluck, drum } = bandTools(ctx, out), keys = F.voice === 'piano';
     let at = t; bar[0].forEach(([q, l]) => {
         const long = l * eighth * 0.94;
         if (q !== null && F.voice === 'reed') { voice('square', hz(q), at, long, 0.13, 2100, 0.014); voice('triangle', hz(q), at, long, 0.2, 5000, 0.014); if (again) voice('sawtooth', hz(q - 12), at, long, 0.04, 1800, 0.02); }
         if (q !== null && F.voice === 'choir') { sing(hz(q), at, long, 0.12, -6, 1500); sing(hz(q), at, long, 0.1, 7, 1300); sing(hz(q - 12), at, long, 0.13, 2, 900); if (again) sing(hz(q - 12), at, long, 0.08, -11, 1100); }
+        // Le piano : le chant à l'octave au-dessus, bien clair ; une fois sur deux, la main le double en dessous. Le premier temps est un peu appuyé.
+        if (q !== null && keys) { playPianoKey(ctx, out, hz(q + 12), at, long, at === t ? 0.34 : 0.29); if (again) playPianoKey(ctx, out, hz(q), at, long, 0.13); }
         if (q !== null && F.voice === 'bells') { voice('triangle', hz(q), at, long, 0.24, 3600, 0.02); voice('square', hz(q), at, long, 0.05, 1500, 0.03); pluck(hz(q + 12), at, 0.1, Math.max(0.7, long)); pluck(hz(q + 24), at, 0.03, 0.5); }
         at += l * eighth;
     });
     if (lead) return;
     (count === 3 ? [0] : [0, 1]).forEach(half => {
         const c = bar[1 + half], on = t + half * 2 * F.beat, third = c[1] ? 3 : 4, root = c[0] + 12 * Math.round((Math.log2(110 / F.top) * 12 - c[0]) / 12);   // la basse, toujours aux environs du la grave
+        if (keys) { feastChord(F, c).forEach((q, j) => playPianoKey(ctx, out, hz(q), on + j * eighth, (4 - j) * eighth, j ? 0.1 : 0.2)); return; }
         pluck(hz(root), on, 0.36, 1.2);
         if (F.clap) { pluck(hz(root + 7), on + F.beat, 0.24, 0.6); [1, 3].forEach(e => { [0, third, 7].forEach(q => voice('sawtooth', hz(root + 12 + q), on + e * eighth, eighth * 0.7, 0.045, 1900, 0.01)); hiss(on + e * eighth, 0.05, 0.07, 7500); }); hiss(on + F.beat, 0.07, 0.13, 6500); }
         else [7, 12, 12 + third].concat(count === 3 ? [19, 12 + third] : []).forEach((q, j) => pluck(hz(root + q), on + (j + 1) * eighth, 0.14, 0.7));
@@ -543,7 +579,7 @@ function playElulBand(level) { playWheelBand('elul', level); }
 function playSouccaBand(level) { playWheelBand('soucca', level); }
 function playDaysBand(level) { playWheelBand('days', level); }
 function playKislevBand(level) { playWheelBand('kislev', level); }
-function playNissanBand(level) { playWheelBand('nissan', level); }
+function playNissanBand(level) { if (level && !WHEEL_BANDS.nissan.on && !tunePiano('nissan')) return; playWheelBand('nissan', level); }
 function playSimhaBand(level) { playWheelBand('simha', level); }
 function playHatikvaBand(level) { playWheelBand('hatikva', level); }
 function playIyarBand(level) { playWheelBand('iyar', level); }
