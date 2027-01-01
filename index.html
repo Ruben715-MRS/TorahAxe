@@ -94,6 +94,18 @@
         </div>
     </div>
 
+    <!-- LA FICHE DES CHOVAVIM, ouverte par la ligne de l'accueil. js/app/chovavim.js. -->
+    <div class="reader-sheet" id="chov-sheet" role="dialog" aria-modal="true" aria-labelledby="chov-sheet-title" hidden>
+        <div class="reader-sheet-backdrop" onclick="readerSheetClose('chov-sheet')"></div>
+        <div class="reader-sheet-panel" tabindex="-1">
+            <div class="reader-sheet-head">
+                <h3 id="chov-sheet-title">Les Chovavim</h3>
+                <button type="button" class="reader-sheet-close" aria-label="Fermer" onclick="readerSheetClose('chov-sheet')">✕</button>
+            </div>
+            <div id="chov-sheet-body" class="chov-body"></div>
+        </div>
+    </div>
+
     <!-- ÉCRAN : ACCUEIL
          Quatre onglets (Aujourd'hui, Étude, Explorer, Jouer). Le contenu et la barre d'onglets sont construits par
          js/app/home.js ; la barre est dans cet écran : elle disparaît avec lui quand un outil s'ouvre. -->
@@ -1352,6 +1364,7 @@
     <script src="js/fastCore.js"></script>
     <script src="js/pourimCore.js"></script>
     <script src="js/touBichvatCore.js"></script>
+    <script src="js/chovavimCore.js"></script>
     <script src="js/pessahCore.js"></script>
     <script src="js/lagBaomerCore.js"></script>
     <script src="js/chavouotCore.js"></script>
@@ -1732,6 +1745,7 @@
     <script src="js/app/bar-mitsva.js"></script>
     <script src="js/app/games-translation.js"></script>
     <script src="js/app/shabbat-prep.js"></script>
+    <script src="js/app/chovavim.js"></script>
     <script src="js/app/home.js"></script>
     <script src="js/app/widgets.js"></script>
     <script src="js/app/update.js"></script>

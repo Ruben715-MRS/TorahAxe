@@ -2072,6 +2072,9 @@ function homeRenderToday(content) {
         content.appendChild(krow);
     }
 
+    // Les Chovavim : une ligne fine qui ouvre leur fiche (js/app/chovavim.js).
+    if (typeof homeChovavim === 'function') homeChovavim(content, day);
+
     // Les périodes à usages particuliers (Omer, Trois Semaines, Kippour) : une carte pleine largeur par période en cours ou qui commence demain, qui ouvre ses règles.
     if (typeof periodsTodayCards === 'function') {
         const per = periodsTodayCards(day).filter(c => !(holyEve && (c.id === holyEve || c.id === 'chabbat' || c.id === 'chabbatot')) && !(hanoukaNow && c.id === 'hanouka') && !(fast && (c.id === 'jeunes' || c.id === 'tichabav' || c.id === 'kippour')) && !(showPourim && c.id === 'pourim') && !(tbv && c.id === 'toubichvat') && !(pessah && c.id === 'pessah') && !((lag || omerRight) && c.id === 'omer') && !(chavouot && c.id === 'chavouot') && !(rh && c.id === 'roshhachana') && !(bhm && c.id === 'troissemaines') && !(souccot && c.id === 'souccot'));

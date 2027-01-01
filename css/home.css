@@ -368,6 +368,16 @@ div.home-card:active { background: var(--surface); }
 .home-hil-names { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 :root[data-theme="dark"] .home-content .home-hil { background: rgba(224, 169, 46, 0.18); color: var(--text-dark); }
 #tool-kev-fiche .kev-card { scroll-margin-top: 80px; }
+
+/* --- Chovavim : la ligne fine et sa fiche --- */
+.home-content .home-chov { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 8px 14px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
+.home-chov-week { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted-text); }
+.home-chov-arrow { flex: none; font-size: 20px; line-height: 1; }
+.chov-body { display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.chov-body p, .chov-body h4 { margin: 0; }
+.chov-body .chov-he { text-align: center; font-size: 26px; }
+.chov-body .chov-until { text-align: center; color: var(--muted-text); }
+.chov-body .chov-deeds { margin: 0; padding-inline-start: 20px; list-style: disc; }
 .hil-body { display: flex; flex-direction: column; gap: 12px; }
 .hil-body section.zm-hil { padding: 14px; gap: 12px; }
 .hil-body .hil-entry { display: flex; align-items: center; gap: 6px; }

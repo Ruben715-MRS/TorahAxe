@@ -7501,6 +7501,27 @@
     "siddur_title_sefarade": "Hanouka : l'allumage, Maoz Tsour et Yochev Besséter",
     "load_error": "Le texte n'a pas pu être chargé."
   },
+  "chov": {
+    "title": "Chovavim",
+    "week": "· semaine de {name}",
+    "sheet_title": "Les Chovavim",
+    "until": "De Chemot à Michpatim · jusqu'au {date}",
+    "until_leap": "De Chemot à Tetsavé · jusqu'au {date}",
+    "name_label": "Le nom",
+    "name_text": "Les initiales de Chemot, Vaéra, Bo, Béchala'h, Yitro et Michpatim.",
+    "name_leap": "Les initiales de Chemot, Vaéra, Bo, Béchala'h, Yitro et Michpatim. Les années embolismiques, comme celle-ci, on ajoute Térouma et Tetsavé.",
+    "sense_label": "Le sens",
+    "sense_text": "Une période propice à la téchouva, en particulier pour la kedoucha, d'après la tradition du Ari zal. « Revenez, enfants rebelles » (Jérémie 3:14).",
+    "deeds_label": "Les choses bien à faire",
+    "deed_study": "Renforcer l'étude et la prière",
+    "deed_tsedaka": "Donner la tsedaka",
+    "deed_speech": "Veiller à sa parole et à son regard",
+    "deed_resolve": "Choisir une petite résolution",
+    "deed_tehilim": "Réciter des Téhilim",
+    "fast_label": "Le jeûne",
+    "fast_text": "Certains jeûnent, ce n'est pas l'usage de tous ; on peut le remplacer par la tsedaka. Demandez à votre rav.",
+    "tehilim": "Lire les Téhilim du jour"
+  },
   "tbv": {
     "label_eve": "Tou Bichvat · ce soir",
     "label_day": "Tou Bichvat · aujourd'hui",
