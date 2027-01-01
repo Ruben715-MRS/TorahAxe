@@ -437,7 +437,7 @@ function playElulBar(ctx, out, n, t) {
 // — « Vessama'hta be'haguékha » (Souccot), l'air populaire : deux partitions identiques, marquées « populaire » (MuseScore 15425380 et 21198496), et une troisième, 'Habad, pour les huit premières mesures (19937986).
 // — « Avinou Malkénou » (les dix jours), l'air populaire : MuseScore 20318863, marquée « trad », et israelinote.com, marquée « populaire », dont on garde la montée de la cinquième mesure.
 // — « Maoz Tsour » (Kislev), l'air ashkénaze courant : la partition de Wikipédia et les relevés de J. Chambers et de T. Traub.
-// — « Véhi Chéamda » (Nissan), l'air traditionnel : la partition « version traditionnelle » de zemereshet.co.il (chant n° 405). La chanson de Yonatan Razel (2009), la plus connue aujourd'hui, est protégée : ne pas la reprendre ici.
+// — « Ma Nichtana » (Nissan), l'air d'Ephraïm Abileah (1881-1953), tiré de son oratorio « 'Hag ha'Hérout » (1936), dans le domaine public en France et en Israël depuis 2024 : les premières mesures sont celles de deux partitions identiques (tavisraeli.co.il et jewisheetmusic.com) ; la suite est relevée à l'oreille sur l'extrait joué au piano de ce second site. (Avant, « Véhi Chéamda » ; la chanson de Yonatan Razel, 2009, est protégée.)
 // — « Bar Yo'haï » (Lag BaOmer), l'air populaire : MuseScore 9041486 et 25202947, identiques ; et la variante d'israelinote.com pour le troisième tour.
 // — « Torat Hachem Témima » (Sim'hat Torah), l'air populaire : relevé à l'oreille sur l'enregistrement libre d'aish.com (« Simchat Torah Songs », n° 21), dont le début est celui des partitions de tavisraeli.co.il (« populaire ») et de jewisheetmusic.com.
 //   Les ornements du chanteur, dans la seconde partie, sont simplifiés.
@@ -462,12 +462,12 @@ const FEAST_SONGS = (function () {
             rise, fall, leap, m([[4, 2], [5, 2], [7, 4]], F, C), rise, fall, leap, m([[4, 2], [2, 2], [0, 4]], C, F)];
     })();
     const nissan = (function () {
-        const Em = [0, 1], B = [-5], Am = [5, 1], G = [3];
-        const vehi = [m([[3, 3], [2, 1], [2, 1.5], [2, 0.5], [2, 1], [-5, 1]], Em, B), m([[3, 3], [2, 1], [0, 1.5], [0, 0.5], [0, 2]], Em), m([[3, 1.5], [3, 0.5], [3, 2], [5, 2], [3, 1], [2, 1]], Em, Am)];
-        const one = [m([[3, 2], [3, 2], [5, 2], [3, 1], [2, 1]], Em, Am), m([[3, 4], [7, 3], [0, 1]], Em), m([[3, 2], [3, 2], [2, 2], [2, 1], [0, 1]], Em, B)];
-        return [...vehi, m([[3, 4], [3, 3], [-5, 1]], G), ...vehi, m([[0, 4], [0, 3], [0, 1]], Em), ...one, m([[5, 2], [3, 2], [3, 2], [3, 1], [0, 1]], Am, Em), ...one, m([[3, 2], [0, 2], [0, 2], [0, 2]], Em),
-            m([[8, 2], [8, 3], [8, 0.5], [8, 0.5], [8, 2]], Am), m([[10, 2], [7, 2], [7, 2], [7, 1.5], [7, 0.5]], G), m([[8, 2], [5, 2], [5, 2], [5, 1], [5, 1]], Am), m([[7, 2], [3, 2], [3, 2], [3, 1], [0, 1]], Em),
-            ...one, m([[5, 2], [3, 2], [3, 3], [0, 1]], Am, Em), ...one, m([[3, 2], [0, 2], [0, 3], [-5, 1]], Em)];
+        const Dm = [0, 1], C = [-2], F = [3], A = [-5];
+        // « Ma nichtana halaïla hazé… », puis « chébekhol halélot… » sur le même air ; `last` : la levée de la phrase qui suit.
+        const ask = last => [m([[3, 2], [0, 1], [0, 1], [0, 2], [0, 2]], Dm), m([[3, 2], [0, 1], [0, 1], [0, 2], [7, 2]], Dm), m([[10, 2], [8, 2], [5, 2], [8, 2]], C), m([[7, 6], [7, 2]], F), m([[10, 2], [8, 2], [5, 2], [8, 2]], C), m([[7, 6], ...last], F)];
+        // « Halaïla hazé, halaïla hazé, koulo matsa ».
+        const night = last => [m([[7, 2], [7, 1], [7, 1], [5, 2], [2, 2]], Dm, A), m([[3, 2], [0, 1], [0, 1], [0, 2], [3, 2]], Dm), m([[2, 4], [-1, 2], [2, 2]], A), m([[0, 4], ...last], Dm)];
+        return [...ask([[0, 1], [0, 1]]), ...ask([[3, 2]]), ...night([[null, 2], [3, 2]]), ...night([[null, 4]])];
     })();
     const iyar = (function () {
         const Am = [0, 1], Dm = [5, 1], Gm = [-2, 1], E = [-5];
@@ -496,7 +496,7 @@ const FEAST_SONGS = (function () {
         soucca: { song: soucca, top: 329.63, beat: 60 / 138, voice: 'reed', clap: true, skin: [[[0, 0.16], [4, 0.12]], []] },
         days: { song: days, top: 293.66, beat: 60 / 92, count: 3, voice: 'choir', lead: [[null, 4], [0, 2]], skin: [[[0, 0.1]], []] },
         kislev: { song: kislev, top: 349.23, beat: 60 / 108, voice: 'bells', skin: [[], []] },
-        nissan: { song: nissan, top: 329.63, beat: 60 / 116, voice: 'choir', lead: [[null, 7], [-5, 1]], skin: [[[0, 0.15], [4, 0.1]], []] },
+        nissan: { song: nissan, top: 293.66, beat: 60 / 104, voice: 'choir', skin: [[[0, 0.15], [4, 0.1]], []] },
         simha: { song: simha, top: 293.66, beat: 60 / 140, voice: 'reed', clap: true, skin: [[[0, 0.18], [4, 0.14]], []] },
         hatikva: { song: hatikva, top: 293.66, beat: 60 / 80, voice: 'choir', loud: 0.55, skin: [[[0, 0.1]], []] },
         iyar: { song: iyar, top: 440, beat: 60 / 104, voice: 'reed', skin: [[[0, 0.26], [4, 0.22]], [[1, 0.1], [3, 0.12], [6, 0.12], [7, 0.06]]] }

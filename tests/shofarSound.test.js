@@ -54,3 +54,9 @@ test('Chevat : le ruisseau et les oiseaux dans tout le mois, en boucle sans cout
     const size = fs.statSync(path.join(__dirname, '../assets/sounds/foret.m4a')).size; assert.ok(size > 4e5 && size < 1.2e6, 'un extrait, pas les trois heures : ' + size);
     const s = read('js/app/year-wheel.js'); assert.match(s, /playForestBand: on && near4 \? inside\(SHEVAT\)/); assert.match(s.match(/function pause\(\).*/)[0], /'Forest'.*loadForestSound', false|loadForestSound', false/); assert.match(read('js/audio.js'), /loopStart = loop\[0\]/);
 });
+test('Nissan : « Ma Nichtana », vingt mesures justes, et plus « Véhi Chéamda »', () => {
+    const box = { console, setTimeout, Date }; box.window = box; vm.runInNewContext(read('js/audio.js') + ';this.songs = FEAST_SONGS;', box); const { song, lead } = box.songs.nissan; assert.strictEqual(song.length, 20); assert.ok(!lead);
+    song.forEach((bar, k) => assert.strictEqual(bar[0].reduce((a, q) => a + q[1], 0), 8, 'mesure ' + (k + 1)));
+    // Le début des deux partitions, en ré mineur : fa ré ré ré ré | fa ré ré ré la | do si♭ sol si♭ | la.
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(song.slice(0, 4).map(b => b[0].map(q => q[0])))), [[3, 0, 0, 0, 0], [3, 0, 0, 0, 7], [10, 8, 5, 8], [7, 7]]);
+});

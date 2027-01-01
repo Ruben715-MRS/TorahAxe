@@ -438,8 +438,8 @@ test('la musique d’Éloul : « Adon HaSeli’hot », note pour note, et le r
 });
 test('les airs des fêtes : mesures pleines, premières notes de chacun, une seule levée, et le réglage du son', () => {
     const box = {}; require('node:vm').runInNewContext(read('js/audio.js') + ';this.songs = FEAST_SONGS; this.bands = WHEEL_BANDS; this.play = playWheelBand;', Object.assign(box, { appSettings: { sound: false }, console, setTimeout }));
-    const names = 'do do# ré mib mi fa fa# sol lab la sib si'.split(' '), keys = { soucca: 4, days: 2, kislev: 5, nissan: 4, iyar: 9, simha: 2, hatikva: 2 }, long = { soucca: 16, days: 32, kislev: 20, nissan: 28, iyar: 16, simha: 32, hatikva: 20 };
-    const start = { soucca: 'mi si do si | mi si do si', days: 'fa# fa# fa# | sol fa# mib', kislev: 'fa do fa sib | la sol fa do', nissan: 'sol fa# fa# fa# fa# si | sol fa# mi mi mi', iyar: 'do ré do la | ré ré ré si do - si la', simha: 'ré fa fa la sol fa | sol fa', hatikva: 'ré mi fa sol la la | sib la sib ré la' };
+    const names = 'do do# ré mib mi fa fa# sol lab la sib si'.split(' '), keys = { soucca: 4, days: 2, kislev: 5, nissan: 2, iyar: 9, simha: 2, hatikva: 2 }, long = { soucca: 16, days: 32, kislev: 20, nissan: 20, iyar: 16, simha: 32, hatikva: 20 };
+    const start = { soucca: 'mi si do si | mi si do si', days: 'fa# fa# fa# | sol fa# mib', kislev: 'fa do fa sib | la sol fa do', nissan: 'fa ré ré ré ré | fa ré ré ré la', iyar: 'do ré do la | ré ré ré si do - si la', simha: 'ré fa fa la sol fa | sol fa', hatikva: 'ré mi fa sol la la | sib la sib ré la' };
     Object.keys(keys).forEach(id => {
         const F = box.songs[id], full = (F.count || 4) * 2, sum = b => b.reduce((s, q) => s + q[1], 0); assert.strictEqual(F.song.length, long[id], id); assert.ok(Math.abs(Math.log2(F.top / 261.63) * 12 - keys[id]) % 12 < 0.05, id);
         assert.strictEqual(F.song.reduce((s, b) => s + sum(b[0]), 0), full * F.song.length + (id === 'days' ? 24 : 0), id);
