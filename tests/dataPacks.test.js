@@ -156,3 +156,60 @@ test('percent : borné entre 0 et 100, sûr si le total est nul', () => {
     assert.strictEqual(C.percent(5, 4), 100);
     assert.strictEqual(C.percent(-1, 4), 0);
 });
+
+test('retryDelay : seuls les échecs passagers se retentent, de plus en plus tard', () => {
+    assert.deepStrictEqual([1, 2, 3, 4, 5].map(n => C.retryDelay(n, 429, 4, 0)), [1000, 2000, 4000, 8000, null]);
+    assert.strictEqual(C.retryDelay(3, 429, 2, 0), null);
+    [0, 408, 500, 503].forEach(s => assert.strictEqual(C.retryDelay(1, s, 2, 0), 1000, String(s)));
+    [402, 403, 404].forEach(s => assert.strictEqual(C.retryDelay(1, s, 2, 0), null, String(s)));
+    assert.strictEqual(C.retryDelay(1, 429, 2, 1), 1500);
+});
+
+// Le vrai js/app/data-packs.js, avec un stockage et un réseau simulés ; les attentes sont notées mais pas subies. `answer(n)` : la n-ième réponse du réseau.
+function runPacks(answer, onLine) {
+    const vm = require('vm');
+    const manifest = { format: 1, base: 'https://x/', packs: { t: { label: 'T', bytes: 2, files: { 'a.json': 2 }, hashes: { 'a.json': 'h1' } } } };
+    const store = {}, ls = {}, waits = [];
+    let calls = 0;
+    const need = p => (p in store ? Promise.resolve({ data: store[p] }) : Promise.reject(new Error('absent')));
+    const Filesystem = { stat: o => need(o.path), readFile: o => need(o.path), writeFile: o => { store[o.path] = o.data; return Promise.resolve(); } };
+    const window = {
+        fetch: url => (url === 'data/packs.json' ? Promise.resolve(new Response(JSON.stringify(manifest))) : Promise.resolve().then(() => answer(++calls))),
+        Capacitor: { isNativePlatform: () => true, Plugins: { Filesystem } }
+    };
+    const ctx = vm.createContext({
+        window, Response, DataPacksCore: C, UI_LANG: 'fr', tx: s => s, t: s => s, navigator: { onLine: onLine !== false }, document: { baseURI: 'capacitor://localhost/' },
+        localStorage: { getItem: k => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = v; } },
+        setTimeout: (f, ms) => { waits.push(ms); setImmediate(f); }
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'data-packs.js'), 'utf8') + ';globalThis.packs = TorahPacks;', ctx);
+    return { packs: ctx.packs, window, store, waits, calls: () => calls };
+}
+
+test('téléchargement d\'un pack : refus passager, coupure et fichier tronqué sont retentés', async () => {
+    const a = runPacks(n => {
+        if (n === 1) return new Response('', { status: 429 });
+        if (n === 2) throw new TypeError('Failed to fetch');
+        return new Response(n === 3 ? '{"a":' : '{}');
+    });
+    assert.strictEqual((await a.packs.downloadPack('t')).failed, 0);
+    assert.strictEqual(a.calls(), 4);
+    assert.strictEqual(a.waits.length, 3);
+    assert.strictEqual(a.store['packs/a.json'], '{}');
+    assert.strictEqual((await a.packs.status('t')).complete, true);
+});
+
+test('téléchargement : on finit par renoncer, et tout de suite si le fichier n\'existe pas ou sans connexion', async () => {
+    const busy = runPacks(() => new Response('', { status: 429 }));
+    assert.strictEqual((await busy.packs.downloadPack('t')).failed, 1);
+    assert.strictEqual(busy.calls(), 5);
+    const gone = runPacks(() => new Response('', { status: 404 }));
+    assert.strictEqual((await gone.packs.downloadPack('t')).failed, 1);
+    assert.strictEqual(gone.calls(), 1);
+    const offline = runPacks(() => { throw new TypeError('Failed to fetch'); }, false);
+    assert.strictEqual((await offline.packs.downloadPack('t')).failed, 1);
+    assert.strictEqual(offline.calls(), 1);
+    const read = runPacks(() => new Response('', { status: 503 }));
+    await assert.rejects(read.window.fetch('data/a.json'), e => e.message === 'HTTP 503' && e.packId === 't');
+    assert.strictEqual(read.calls(), 3);
+});
