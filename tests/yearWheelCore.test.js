@@ -793,3 +793,14 @@ test('Chevat : ’Honi, l’homme qui plante, le vieux caroubier et le jeune', (
     // Ils regardent le jeune plant.
     who.forEach(f => { const a = Math.atan2(h.young[1] - f[3], h.young[0] - f[2]); assert.ok(Math.cos(a - f[4]) > 0.85, f[0]); }); assert.ok(S.TRAIL.path.some(p => Q.placeAt('Shevat', p) && Q.placeAt('Shevat', p)[0] === 'honi'));
 });
+test('Tou Bichvat : la table est garnie dès l’arrivée, et garde un plateau libre pour chacune des sept espèces', () => {
+    const T = S.TABLE, MAT = S.KIT.MAT, m = S.spread(new globalThis.Gl3d.Mesh()); assert.ok(new Set(T.dishes.map(d => d[0])).size >= 14, 'des fruits variés'); assert.ok(m.i.length / 3 < 32000, 'assez léger : ' + m.i.length / 3); assert.ok(m.v.every(Number.isFinite));
+    // Tout tient sur la nappe, et rien ne s’y enfonce.
+    for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === MAT.fruit || m.v[k + 9] === MAT.gold) { assert.ok(Math.abs(m.v[k]) < T.long / 2 && Math.abs(m.v[k + 2]) < T.deep / 2, 'dépasse de la table'); assert.ok(m.v[k + 1] > T.top - 0.01, 'dans la table'); }
+    // Les plats ne se touchent pas, et laissent libres les sept plateaux.
+    T.dishes.forEach((a, k) => { T.dishes.slice(k + 1).forEach(b => assert.ok(Math.hypot(a[1] - b[1], a[2] - b[2]) > (a[3] === b[3] ? T.rim(a[0]) + T.rim(b[0]) : 2.05), a[0] + ' et ' + b[0])); T.spots.forEach(p => assert.ok(Math.hypot(a[1] - p[1], a[2]) > 1.75, a[0] + ' sur le plateau ' + p[0])); });
+    assert.deepStrictEqual(T.spots.map(p => p[0]).sort(), Q.QUESTS.Shevat.items.map(q => q.id).sort());
+    Q.QUESTS.Shevat.items.forEach(q => { const f = S.ITEMS[q.id](); let low = 9; for (let k = 0; k < f.v.length; k += 14) low = Math.min(low, f.v[k + 1]); const y = T.place(q.id)[1] + low * T.size - C.monthGround(10, T.u, 0) + 0.05 - T.top; assert.ok(y > -0.02 && y < 0.12, q.id + ' : posée à ' + y); });
+    // Le sol est plat sous les quatre pieds.
+    [-1, 1].forEach(a => [-1, 1].forEach(b => assert.ok(Math.abs(C.monthGround(10, T.u + a * 3, b * 8) - C.monthGround(10, T.u, 0)) < 0.05, 'un pied en l’air')));
+});

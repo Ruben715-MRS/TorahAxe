@@ -411,7 +411,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         },
         Shevat(m, on) {
             // La forêt et le verger sont dans js/yearWheelForest.js ('Shevat:forest', 'Shevat:orchard').
-            on(s => { table(s, 11, 5, 2.3, COL.linen); goblet(s, -4.4, 2.35, 0, 0.5); goblet(s, 4.4, 2.35, 0, 0.5, COL.brass); }, 240, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, -12);
+            on(s => { table(s, S.TABLE.long, S.TABLE.deep, S.TABLE.high, COL.linen); S.spread(s); }, S.TABLE.u, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, -12);
             [[206, 0], [402, 24], [400, -26]].forEach((p, k) => { on(s => S.youngAlmond(s, k + 2), p[0], p[1]); soft(m, () => S.fallen(m, 10, p[0], p[1], 8, 110, k + 4)); }); soft(m, () => S.fallen(m, 10, 366, 0, 27, 1100, 9)); wild(m, 10, 340, [lin('#8fb05a'), lin('#a3bd68')], [lin('#f1cdd6'), lin('#e8e2f0'), lin('#c33b32')], (u, v) => S.TRAIL.off(u, v) > S.TRAIL.wide + 1 && C.brook(u, v)[0] > 2);
         },
         // Le banquet est une forme à part : quand on lui tourne le dos, on ne le dessine pas.
@@ -483,7 +483,7 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
         // La date écrite, comme Ye'hezkel l'a reçu : « écris la date de ce jour ».
         Tevet: () => { const m = new M(), y = C.monthGround(9, 258, 0); put(m, s => { [0, PI].forEach(a => put(s, q => plate(q, 'י׳ בטבת', 15), [0, 11, a ? -0.5 : 0.5], { yaw: a })); s.style(COL.wood, MAT.wood); [-9, 9].forEach(x => s.box(x - 0.45, -1, -0.45, x + 0.45, 16, 0.45, 0.1)); s.box(-10, 15.4, -0.6, 10, 16.4, 0.6, 0.1); s.style(COL.brass, MAT.gold); [-6.6, 6.6].forEach(x => s.rod([x, 13, 0], [x, 15.6, 0], 0.14, 6)); }, [0, y, -258]); return m; },
         // La table est servie : les sept espèces.
-        Shevat: () => { const m = new M(), y = C.monthGround(10, 240, 0) + 2.3; Q.QUESTS.Shevat.items.forEach((q, k) => put(m, s => { const f = ITEMS[q.id](); s.v = f.v; s.i = f.i; s.n = f.n; }, [-3.3 + k * 1.1, y, -240 + (k % 2 ? 1.2 : -1)], { size: 0.62 })); return m; }
+        Shevat: () => { const m = new M(); Q.QUESTS.Shevat.items.forEach(q => put(m, s => { const f = ITEMS[q.id](); s.v = f.v; s.i = f.i; s.n = f.n; }, S.TABLE.place(q.id), { size: S.TABLE.size })); return m; }
     };
 
     Object.assign(S, { dayTile, TREATS: { table, basket, bottle, hamantash }, sevivon, spun, NEAR, near, ITEMS, AFTER, FLAME_AT: { Sivan: TOP.stele, Tamuz: TOP.stele, Av: TOP.stele, Tevet: TOP.stele, Elul: TOP.lantern - 0.3, Adar: TOP.lantern - 0.3 } });

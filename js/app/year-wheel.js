@@ -481,6 +481,8 @@ const YearWheel = (function () {
             }
             // Chevat : des pétales tombent de l'amandier.
             if (id === 'Shevat' && !over && a < 0.5) { const w = C.toWorld(i, 366, 0); out.petals.push([w[0], C.ground(w[0], w[1]), w[1], 26, 24, calm() ? 0.25 : 1]); }
+            // La table de Tou Bichvat : chaque espèce trouvée est déjà dans son plateau, sans attendre la fin de la quête (après, c'est `AFTER.Shevat`).
+            if (id === 'Shevat' && !over && a < 0.6 && !after.Shevat) s.got.forEach(t => { const p = S.TABLE.place(t), w = C.toWorld(i, -p[2], p[0]); put(t, w, p[1], C.axisOf(i), S.TABLE.size); });
             if (!over) q.items.forEach(t => {
                 const w = C.toWorld(i, t.u, t.v), y = C.ground(w[0], w[1]), got = s.got.indexOf(t.id) >= 0, d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d > 170) return;
                 if (q.kind === 'gather') { if (!got) { put(q.form === 'fruit' || !q.form ? t.id : q.form, w, y + 0.15 + 0.12 * Math.sin(clock * 2 + t.u), clock * 0.7 + t.u, 1.15); if (d < 26) out.marks.push([w[0], y + 0.6, w[1], 0.8]); } }
