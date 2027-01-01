@@ -54,7 +54,7 @@
     // Les pétales tombés, à plat sous un arbre planté en (u, v) du mois i : serrés au pied, rares plus loin.
     function fallen(m, i, u, v, reach, n, seed) {
         const rnd = random(seed); for (let k = 0; k < n; k++) { const a = rnd() * TAU, r = reach * (0.16 + 0.84 * Math.pow(rnd(), 0.75)), x = v + cos(a) * r, z = -u + sin(a) * r, y = h => C.monthGround(i, -h[1], h[0]), t = rnd() * TAU, w = 0.34 + rnd() * 0.26, e = [cos(t) * w, 0, sin(t) * w], f = [-sin(t) * w, 0, cos(t) * w];
-            const lift = q => V.add([x, y([x, z]) + 0.05, z], [q[0], y([x + q[0], z + q[2]]) - y([x, z]), q[2]]), first = m.n; m.style(PETALS[k % 4], MAT.bloom); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => m.vertex(lift(V.add(V.mul(e, q[0]), V.mul(f, q[1]))), [0, 1, 0], (k % 500) * 8 + q[0] * 1.5, q[1] * 1.5)); m.quad(first, first + 1, first + 2, first + 3); }
+            const lift = q => V.add([x, y([x, z]) + 0.09, z], [q[0], y([x + q[0], z + q[2]]) - y([x, z]), q[2]]), first = m.n; m.style(PETALS[k % 4], MAT.bloom); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => m.vertex(lift(V.add(V.mul(e, q[0]), V.mul(f, q[1]))), [0, 1, 0], (k % 500) * 8 + q[0] * 1.5, q[1] * 1.5)); m.quad(first, first + 1, first + 2, first + 3); }
         return m;
     }
     const smooth = C.smooth, GIANT = { size: 1, limbs: 5, levels: 4, seed: 3, dense: 1.15, spray: 1.15 }, SMALL = { size: 0.36, limbs: 4, levels: 3, dense: 1.7, spray: 0.66 };

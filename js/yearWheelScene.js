@@ -8,7 +8,7 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, V = G.V, C = root.YearWheelCore, S = root.AliyaGameScene, W = root.YearWheelWonders, B = S.shaders, lin = S.lin;
-    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52, bloom: 56, bark: 57, leaves: 58, trail: 59 }, W.MAT);
+    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52, bloom: 56, bark: 57, leaves: 58, trail: 59, brook: 60, bank: 61 }, W.MAT);
     const { sin, cos, PI, max, min, abs, hypot } = Math, TAU = PI * 2, R = C.R, T = C.TOWER;
     const mix = (a, b, k) => a + (b - a) * k, smooth = C.smooth, noise = C.noise;
     const COL = { stone: lin('#e6c288'), wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
@@ -71,9 +71,22 @@ ${W.glsl.top}void main(){
   base*=.86+.2*h;base=mix(base,mix(vec3(.62,.1,.2),base,smoothstep(.06,.24,r)),smoothstep(.5,.15,w));if(r<.055&&w<.2)base=vec3(.75,.5,.12);
   N=normalize(N+(vec3(h,h2,fract(h*7.))-.5)*.7);thin=.75;rough=.8;ao=1.05+.45*smoothstep(-.7,.8,vNor.y);}
  else if(vMat==59){
-  // Un sentier de terre battue : ses bords se perdent dans l'herbe. vUv.x : de -1 à 1, d'un bord à l'autre.
-  float r=noise(P*1.3),f=noise(P*3.1),e=abs(vUv.x)+(noise(P*.55)-.5)*.5+(f-.5)*.3;if(e>.7+.22*noise(P*9.)+.14*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;
-  base=vec3(.5,.37,.22)*(.7+.3*r+.22*f*near)*mix(.86,1.08,smoothstep(.1,.5,abs(vUv.x)));base=mix(base,vec3(.56,.49,.38),smoothstep(.74,.8,noise(P*2.1))*near*.5);N=bump(N,P,f*.06*near);}
+  // Un sentier de terre battue, de la terre du chemin rond : ses bords et ses deux bouts se perdent. vUv.x : de -1 à 1, d'un bord à l'autre ; vUv.y : la distance au bout le plus proche.
+  float r=noise(P*1.3),f=noise(P*3.1),e=abs(vUv.x)+.9*smoothstep(3.2,.4,vUv.y)+(noise(P*.55)-.5)*.5+(f-.5)*.3;if(e>.7+.22*noise(P*9.)+.14*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;
+  base=vec3(.64,.485,.3)*(.74+.26*noise(P*.35)+.1*r+.2*f*near)*mix(mix(.84,1.04,smoothstep(.1,.5,abs(vUv.x))),1.,smoothstep(8.,2.,vUv.y));N=bump(N,P,f*.06*near);rough=.95;}
+ else if(vMat==60){
+  // L'eau du ruisseau : on devine les cailloux du fond, des rides descendent le courant, et le bord s'éclaire. vUv.x : le chemin depuis la source ; vUv.y : la distance au bord (négative dans l'eau).
+  // Dans la mare (après 111 coudées), plus de courant : de petites rides qui vont en tous sens.
+  float q=vUv.x*.55-uTime*1.1,calm=smoothstep(104.,114.,vUv.x),a=mix(noise(vec3(q,vUv.y*1.6,uTime*.25)),noise(vec3(P.xz*.75+uTime*.12,uTime*.45)),calm),b=mix(noise(vec3(q*2.7,vUv.y*3.7,uTime*.5+7.)),noise(vec3(P.xz*2.1-uTime*.2,uTime*.7)),calm),bed=noise(vec3(P.xz*1.9,4.)),in2=smoothstep(0.,-1.7,vUv.y);
+  base=mix(vec3(.2,.2,.13),vec3(.02,.11,.12),in2)*(.7+.6*smoothstep(.45,.62,bed)*(1.-.6*in2));float foam=smoothstep(.62,.78,a*.6+b*.4)*.55*near*(1.-.85*calm)+smoothstep(-.4,.05,vUv.y+(a-.5)*.5)*.35;
+  // La source (vUv.x négatif) : un filet qui tombe, blanc d'écume, aux bords déchirés.
+  if(vUv.x<0.){float s1=noise(vec3(vUv.y*5.,P.y*1.3+uTime*5.,2.)),s2=noise(vec3(vUv.y*13.,P.y*2.6+uTime*8.,9.));if(-vUv.y<.25+.55*s1)discard;foam=.35+.75*smoothstep(.35,.7,s1*.6+s2*.4);}
+  base=mix(base,vec3(.8,.9,.9),clamp(foam,0.,.85));
+  N=bump(N,P,(a*.22+b*.08)*max(near,.15));rough=mix(.07,.6,clamp(foam,0.,1.));float f=pow(1.-max(dot(N,Vw),0.),3.);extra=(uHor*.55+uZen*.45)*(.1+.65*f)*(1.-foam*.6);}
+ else if(vMat==61){
+  // La berge : de la terre humide et du gravier au bord de l'eau, de l'herbe au-dessus. vUv.x : la distance à l'eau.
+  float r=noise(P*.35),f=noise(P*2.7),p=noise(P*4.3);vec3 mud=mix(vec3(.2,.145,.09),vec3(.42,.34,.24),smoothstep(-.2,.7,vUv.x+(r-.5)*.6))*(.7+.5*p);vec3 grass=vCol*vec3(.37,.5,.17)*(.66+.42*fbm(P*.08)+.22*r+.16*f);
+  base=mix(mud,grass,smoothstep(.55,1.05,vUv.x+(f-.5)*.7));if(vUv.x>1.35+.5*f)discard;N=bump(N,P,p*.07*near);rough=.95;}
  else if(vMat==58){
   if(vNor.y<.999&&dist<6.+3.*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;   // une branche devant la caméra ne bouche pas la vue
   // Le feuillage (js/yearWheelForest.js) : vUv.y dit la découpe (0 aiguilles, 1 feuilles étroites, 2 ovales, 3 à cinq lobes, 4 très fines, 5 des épis debout, 6 ovales et fleurs blanches).
@@ -199,7 +212,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
     // Une case est dessinée sur `w` par `h`, puis serrée à `tall` points de haut : toute l'image tient en 4096 points, ce que tous les téléphones acceptent.
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
-        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'י״ט בכסלו', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב', 'שבת קודש', 'ארז', 'ברוש', 'שיטה', 'הדס', 'זית',
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'י״ט בכסלו', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב', 'שבת קודש', 'ארז', 'ברוש', 'שיטה', 'הדס', 'זית', 'חרוב',
         'מצרים', 'גושן', 'פיתום', 'רעמסס', 'פרעה']);   // les cinq derniers : le pays d'Égypte (js/egyptGameScene.js)
     const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, tall: 141, page: 980, prayer: 700 };
     // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.

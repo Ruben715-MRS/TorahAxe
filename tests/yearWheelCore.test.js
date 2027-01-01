@@ -762,3 +762,34 @@ test('la forêt de Chevat : cinq espèces, un sentier dégagé jusqu’à l’am
     // Assez léger : de près comme de loin.
     const of = m => m.i.length / 3; assert.ok(of(S.near('Shevat:forest')) < 52000 && of(S.near('Shevat:orchard')) < 62000, of(S.near('Shevat:forest')) + ' ' + of(S.near('Shevat:orchard'))); Object.keys(S.FAR).forEach(id => assert.ok(S.NEAR[id] && of(S.FAR[id]()) < 6000, id));
 });
+test('Chevat : le sentier traverse toute la zone, du chemin rond au chemin rond, et ses deux bouts s’y fondent', () => {
+    const p = S.TRAIL.path, a = p[0], b = p[p.length - 1]; [a, b].forEach(q => assert.ok(Math.abs(q[0] - C.R.path) < 6, 'un bout loin du chemin rond : ' + q)); assert.ok(a[1] > 40 && b[1] < -40);
+    // Aucun angle brusque.
+    for (let k = 2; k < p.length; k++) { const d = Math.abs(Math.atan2(p[k][1] - p[k - 1][1], p[k][0] - p[k - 1][0]) - Math.atan2(p[k - 1][1] - p[k - 2][1], p[k - 1][0] - p[k - 2][0])); assert.ok(Math.min(d, C.TAU - d) < 0.35, 'un angle en ' + p[k]); }
+    S.FOREST.concat(S.ORCHARD).forEach(t => assert.ok(S.TRAIL.off(t.u, t.v) > 3.4, t.kind + ' sur le sentier'));
+});
+test('Chevat : le ruisseau est à plat entre ses berges, sans arbre dedans, et le pont le passe au sec', () => {
+    const B = C.BROOK, near = (u, v) => Math.hypot(u - S.BRIDGE.at[0], v - S.BRIDGE.at[1]);
+    for (let u = 316; u < 416; u += 1.5) for (let v = -10; v < 92; v += 1.5) if (C.brook(u, v)[0] < 1.5) assert.ok(Math.abs(C.monthGround(B.i, u, v)) < 0.03, 'le sol penche en ' + [u, v]);
+    S.FOREST.concat(S.ORCHARD).forEach(t => assert.ok(C.brook(t.u, t.v)[0] > 2.5, t.kind + ' dans l’eau')); assert.ok(C.brook(...B.pond)[0] < -5);
+    // Sur le sentier, on traverse l’eau sans jamais y mettre les pieds, et l’on monte bien sur le pont.
+    const path = S.TRAIL.path.filter(q => near(...q) < 12); [path, path.slice().reverse()].forEach(way => { const w = C.walker(...C.toWorld(10, ...way[0])); let top = 0; way.slice(1).forEach(q => { const t = C.toWorld(10, ...q); for (let n = 0; n < 60 && Math.hypot(t[0] - w.x, t[1] - w.z) > 0.6; n++) { const d = [t[0] - w.x, t[1] - w.z], l = Math.hypot(...d); solid.step(w, [d[0] / l, d[1] / l], 1 / 30, false); const at = C.toLocal(10, w.x, w.z); top = Math.max(top, w.y); if (C.brook(...at)[0] < 0) assert.ok(w.y > 0.5, 'les pieds dans l’eau en ' + at); } }); assert.ok(top > 1.2, 'le pont : ' + top); });
+    // Les garde-corps arrêtent : depuis le milieu du pont, on ne tombe pas sur les côtés.
+    [-1, 1].forEach(s => { const w = C.walker(...C.toWorld(10, ...S.BRIDGE.at)); w.y = solid.floorAt(w.x, w.z, 3); const t = C.toWorld(10, S.BRIDGE.at[0] - S.BRIDGE.dir[1] * 9 * s, S.BRIDGE.at[1] + S.BRIDGE.dir[0] * 9 * s); for (let n = 0; n < 60; n++) { const d = [t[0] - w.x, t[1] - w.z], l = Math.hypot(...d); solid.step(w, [d[0] / l, d[1] / l], 1 / 30, false); } assert.ok(w.y > 0.5, 'tombé du pont'); });
+    // Et l’on peut entrer dans le ruisseau et en ressortir à pied, tout du long, dans les deux sens.
+    let count = 0; for (let k = 1; k < B.bends.length - 1; k++) for (const f of [0.2, 0.5, 0.8]) for (const s of [-1, 1]) {
+        const a = B.bends[k], b = B.bends[k + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), c = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n = [-(b[1] - a[1]) / l * s * 5, (b[0] - a[0]) / l * s * 5], p = C.toWorld(10, c[0] - n[0], c[1] - n[1]), t = C.toWorld(10, c[0] + n[0], c[1] + n[1]), w = C.walker(...p); if (solid.touching(p[0], p[1], 0) || solid.touching(t[0], t[1], 0)) continue;   // un arbre ou le pont
+        for (let q = 0; q < 80; q++) { const d = [t[0] - w.x, t[1] - w.z], L = Math.hypot(...d); if (L < 1) break; solid.step(w, [d[0] / L, d[1] / L], 1 / 30, false); } assert.ok(Math.hypot(t[0] - w.x, t[1] - w.z) < 1.2, 'coincé dans le ruisseau en ' + c); count++;
+    }
+    assert.ok(count > 20, count + ' traversées');
+});
+test('Chevat : la face des écriteaux et le pont sont dans le bon sens', () => {
+    const turn = yaw => { const m = new globalThis.Gl3d.Mesh(); S.KIT.put(m, s => s.vertex([0, 0, 1], [0, 1, 0]), [0, 0, 0], { yaw }); return [-m.v[2], m.v[0]]; };   // où va la face (+z), en [u, v]
+    S.TRAIL.named.forEach(q => { const f = turn(q.yaw), k = S.TRAIL.path.indexOf(q.path) - 4, d = [S.TRAIL.path[k][0] - q.sign[0], S.TRAIL.path[k][1] - q.sign[1]]; assert.ok((f[0] * d[0] + f[1] * d[1]) / Math.hypot(...d) > 0.99, q.id); });
+    const f = turn(S.facing(S.BRIDGE.dir, [0, 0])); assert.ok(Math.abs(f[0] * S.BRIDGE.dir[0] + f[1] * S.BRIDGE.dir[1]) > 0.99);
+});
+test('Chevat : ’Honi, l’homme qui plante, le vieux caroubier et le jeune', () => {
+    const h = S.HONI, who = Q.FOLK.Shevat.filter(f => f[1] === 'at'); assert.strictEqual(who.length, 2); who.forEach(f => assert.ok(Math.hypot(f[2] - h.young[0], f[3] - h.young[1]) < 5)); assert.strictEqual(S.ORCHARD.filter(t => t.kind === 'carob').length, 1);
+    // Ils regardent le jeune plant.
+    who.forEach(f => { const a = Math.atan2(h.young[1] - f[3], h.young[0] - f[2]); assert.ok(Math.cos(a - f[4]) > 0.85, f[0]); }); assert.ok(S.TRAIL.path.some(p => Q.placeAt('Shevat', p) && Q.placeAt('Shevat', p)[0] === 'honi'));
+});

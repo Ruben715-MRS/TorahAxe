@@ -382,6 +382,12 @@ const YearWheel = (function () {
         });
         if (jobs.length && frames % 2 === 0) jobs.shift()();
     }
+    // En Chevat, on peut entrer dans le ruisseau : l'eau jaillit un peu sous les pas.
+    function wade() {
+        if (mode !== 'play' || !me.landed || me.y > 0.3 || C.monthAt(me.x, me.z) !== C.BROOK.i) return []; const p = C.toLocal(C.BROOK.i, me.x, me.z); if (C.brook(p[0], p[1])[0] > -0.2) return [];
+        const out = [], go = me.moved ? 1 : 0.25; for (let k = 0; k < 9; k++) { const q = (clock * 2.1 + k * 0.618) % 1, a = k * 2.4 + Math.floor(clock * 2.1 + k * 0.618) * 1.3, r = 0.35 + q * 0.8; out.push([me.x + Math.cos(a) * r, C.BROOK.deep + 0.08 + go * 1.9 * q * (1 - q), me.z + Math.sin(a) * r, 0.16 + 0.22 * q, 1.1, 1.2, 1.25, 0.6 * go * (1 - q), 0, 0]); }
+        return out;
+    }
     // Les gens des mois que l'on voit de près : [forme, x, z, cap, pas, élan, taille].
     let seenFolk = [], folkFrame = -1;
     function folk() {
@@ -447,7 +453,7 @@ const YearWheel = (function () {
         if (mode === 'play' && here === 0) C.HAMETS.forEach(h => { if (search.found.indexOf(h.id) >= 0) return; const w = C.toWorld(0, h.u, h.v), d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d < 24) marks.push([w[0], C.ground(w[0], w[1]) + 0.6, w[1], 0.75]); });
         const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || ((inAv > 0.05 || hope > 0.05) && [porch[0], 44, porch[1]]) || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
-            ms, camera: c, parts, puffs: S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, steam, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit }), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
+            ms, camera: c, parts, puffs: wade().concat(S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, steam, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit })), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
             uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2, uPhoto: 3,
                 uStorm: gloom, uBurn: st.burn * flick, uChar: fire.soot, uBlaze: inAv > 0.05 ? 0.6 * inAv : Math.min(1, st.burn) * mix(0.35, 0.62, ember),
                 // La grande clarté dans le ciel : au-dessus du Sinaï, ou, en Av, derrière le feu.

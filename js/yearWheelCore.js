@@ -206,11 +206,22 @@
     const nearSoucca = p => smooth(22, 5, Math.hypot(Math.max(0, Math.abs(p[0] - SOUCCA.u) - SOUCCA.deep), Math.max(0, Math.abs(p[1] - SOUCCA.v) - SOUCCA.wide)));
     // Les mois dont le décor a changé de côté quand l'année est passée de droite à gauche : leur relief a suivi, si bien que chaque objet a gardé son sol. Nissan, Sivan et Éloul n'ont pas bougé.
     const TURNED = [1, 3, 4, 6, 7, 8, 9, 10, 11];
+    // Le ruisseau de Chevat : de sa source, au pied du mur, jusqu'à sa mare, devant l'amandier. `half` : la demi-largeur de l'eau ; `deep` : sa hauteur au-dessus du sol, entre deux berges.
+    const BROOK = { i: 10, bends: [[409, 84], [403, 80], [395, 73.5], [385, 68.5], [373, 65], [361, 58], [351, 47], [344, 35], [338, 22], [332, 10]], pond: [329, 1], r: 7.5, half: 1.9, deep: 0.16 };
+    // À quelle distance de l'eau : négatif dans l'eau ; et le chemin parcouru depuis la source.
+    function brook(u, v) {
+        let best = 1e9, along = 0, s = 0; const B = BROOK.bends;
+        for (let k = 0; k < B.length - 1; k++) { const du = B[k + 1][0] - B[k][0], dv = B[k + 1][1] - B[k][1], l = Math.hypot(du, dv), t = Math.max(0, Math.min(1, ((u - B[k][0]) * du + (v - B[k][1]) * dv) / (l * l))), d = Math.hypot(u - B[k][0] - du * t, v - B[k][1] - dv * t); if (d < best) { best = d; along = s + t * l; } s += l; }
+        const stream = best - BROOK.half - 0.3 * Math.sin(along * 0.37) - 0.2 * Math.sin(along * 0.9), p = Math.hypot(u - BROOK.pond[0], v - BROOK.pond[1]), pond = p - BROOK.r - 0.5 * Math.sin(Math.atan2(v - BROOK.pond[1], u - BROOK.pond[0]) * 3);
+        // Là où le ruisseau entre dans la mare, les deux bords se rejoignent en arrondi.
+        const k = 2.5, h = Math.max(0, Math.min(1, 0.5 + (pond - stream) / (2 * k))); return [pond + (stream - pond) * h - k * h * (1 - h), pond < stream ? s + Math.max(0, BROOK.r - p) : along];
+    }
     // Le chemin rond, les bords de chaque mois et l'entrée sur la place restent plats.
     function relief(i, u, v) {
         const half = u * Math.tan(SECTOR / 2);
         const free = smooth(9, 30, Math.abs(u - R.path)) * smooth(0, 14, u - R.plaza) * smooth(0, 14, R.edge - u) * smooth(0, 22, half - Math.abs(v));
         let h = free * noise(u / 21 + i * 7, (TURNED.indexOf(i) >= 0 ? -v : v) / 21 + i * 3) * (i === 0 ? 0.7 : 1);
+        if (i === BROOK.i) h *= smooth(9, 22, brook(u, v)[0]);
         FLAT.forEach(q => { if (q[0] === i) h *= smooth(0, 7, Math.max(Math.abs(u - q[1]) - q[3], Math.abs(v - q[2]) - q[4])); });
         return h;
     }
@@ -497,5 +508,5 @@
         if (!good) return entry(month); const b = a + good[2] / good[1], x = Math.sin(b) * good[1], z = -Math.cos(b) * good[1]; return walker(x, z, b - Math.PI / 2 - 0.4, at.heightAt(x, z));
     }
 
-    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, EXPRESS, express, bookStop, announce, STOPS, stopNear, byTrack, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
+    return { BOOKS, PARACHOT, PARACHA_NAMES, TRAIN, SEAT, seatY, EXPRESS, express, bookStop, announce, STOPS, stopNear, byTrack, nearestStop, landing, firstStop, RIM_TOP, stopsOf, train, ride, CELL_NAME, parachaCell, BANNER, FIELD, tilth, SEVIVON, DONUTS, FLAG, SECOND, BROOK, brook, relief, GRID, HILOULA, SOUCCA, SPECIES, nearSoucca, TAU, SECTOR, R, MONTHS, BALCONY, TOWER, SEA, NISAN, SINAI, TEMPLE, templeAt, PLATE, HAMETS, PLACES, RUN, axisOf, angleAt, monthAt, toWorld, toLocal, placeOf, rampAngle, rampY, rampY2, rampY3, onThird, CORNER, HUT, hutAt, CLIMB, climbAngle, climbAt, climbLamps, JOINT, NIGHTS, POURIM, CUPS, third, thirdAt, nightAngle, nightFlames, PHOTO, HANOUKA, MEGUILA, sheafAngle, omerAt, omerParts, tishriAt, TISHRI, feastOf, DESK, DAY, HOUSE770, DAYS, DAY_NAMES, dayLine, dayAt, TABLE, summitAt, monthGround, sinaiRise, ground, world, walking, walker, entry, search, pick, complete, nearest, lookAt, placeOfDate, noise, smooth };
 }));

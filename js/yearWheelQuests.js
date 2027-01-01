@@ -50,7 +50,7 @@
             places: [['oil', 238, 0, 13], ['sevivon', C.SEVIVON.u, C.SEVIVON.v, 12], ['beignets', C.DONUTS.u, C.DONUTS.v, 12], ['habad', C.HOUSE770.u - 9, C.HOUSE770.v, 17, 'sefOpenTanya']]
         },
         Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, 0], [354, -28]]), places: [['last', 206, 32, 13, 'openHanouka'], ['esther', 210, -34, 15], ['camp', 336, 18, 13]] },
-        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, 34], [203, -36], [256, 46], [242, -45], [272, -44], [329, -56], [390, -67]]), places: [['almond', 366, 0, 19], ['forest', 312, 57, 7], ['cypress', 326.5, 56.3, 6.5], ['myrtle', 348, 71.5, 6.5], ['cedar', 378.5, 86.8, 6.5], ['acacia', 397.2, 60.5, 6.5], ['olive', 377, 41, 6.5]] },
+        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, 34], [203, -36], [256, 46], [242, -45], [272, -44], [329, -56], [390, -67]]), places: [['almond', 366, 0, 19], ['forest', 312, 57, 7], ['cypress', 326.5, 56.3, 6.5], ['myrtle', 348, 71.5, 6.5], ['cedar', 378.5, 86.8, 6.5], ['acacia', 397.2, 60.5, 6.5], ['olive', 377, 41, 6.5], ['brook', 395.8, 74.2, 6], ['honi', 347, -30, 7.5]] },
         Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[254, -29], [330, -52], [330, 52], [320, 16]]), places: [['seven', 262, 52, 13]] }
     };
     // Les années de treize mois, Pourim se fête en Adar II : le geste final est au bout du balcon.
@@ -119,7 +119,8 @@
         Heshvan: [['manB', 'line', 401.5, 62, 401.5, -62, 0]],
         Kislev: [['manA', 'at', 352, -9, 0.2], ['womanA', 'at', 351, 10, -0.2], ['kid', 'at', 349, -5, 0], ['kid', 'at', 348, 5, 0]],
         Tevet: [['manC', 'at', 358, 14, 0.4], ['womanB', 'at', 223, -29, Math.PI]],
-        Shevat: ring(['kid', 'womanB', 'kid', 'manA', 'kid'], 366, 0, 13),
+        // Au pied du jeune caroubier : 'Honi, debout, et l'homme qui vient de le planter (Taanit 23a).
+        Shevat: ring(['kid', 'womanB', 'kid', 'manA', 'kid'], 366, 0, 13).concat([['manC', 'at', 342.6, -25.6, -0.5], ['manB', 'at', 345.6, -31.4, 1.7]]),
         // En Adar, la fête a commencé avant que l'on arrive : la ronde autour de la couronne, le grand banquet, et ceux qui attendent la lecture de la Méguila. Les six premiers entrent dans la danse à la fin de la quête.
         Adar: ring(['kid', 'manB', 'womanA', 'kid', 'manC', 'kid'], 236, 0, 20)
             .concat(ring(['danceA', 'king', 'manB', 'queen', 'danceB', 'jester', 'toastA', 'kid', 'danceC', 'manC', 'queen', 'womanA'], 236, 0, 16).map(f => (f[1] = 'dance', f)), feasters(), listeners())
