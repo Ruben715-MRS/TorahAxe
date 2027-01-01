@@ -565,7 +565,7 @@
                         'Ce n’est pas nécessaire avant le pain',
                         'Avec un récipient, et « acher yatsar »'
                     ],
-                    explain: 'On verse l’eau avec un récipient sur toute la main, et l’on dit la même bénédiction que le matin. Selon Maran, une fois suffit si toute la main est couverte ; l’usage répandu est de verser deux fois sur chaque main.',
+                    explain: 'On verse l’eau avec un récipient sur toute la main, et l’on dit la même bénédiction que le matin. Selon Maran, une fois suffit si toute la main est couverte ; l’usage est de verser trois fois sur chaque main.',
                     src: 'Choulhan Aroukh, Ora’h ’Haïm 158 à 162',
                     review: false
                 },
