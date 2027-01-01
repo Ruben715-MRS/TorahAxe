@@ -424,12 +424,12 @@
                 if (item.remind.morning && o.fixed - fromFixed <= horizon) {
                     var d = civilOfFixed(o.fixed);
                     var netz = Z.rounded(Z.zmanim(place, d.year, d.month, d.day, zmanimOpts), 'netz');
-                    if (netz !== null && netz > fromMs) out.push({ at: netz, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'morning', years: o.years, time: netz });
+                    if (netz !== null && netz > fromMs) out.push({ at: netz, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'morning', day: o.fixed, years: o.years, time: netz });
                 }
                 if (item.remind.eve) {
                     var e = civilOfFixed(o.fixed - 1);
                     var t = Z.rounded(Z.zmanim(place, e.year, e.month, e.day, zmanimOpts), s.eveAt);
-                    if (t !== null && t > fromMs && o.fixed - 1 - fromFixed <= horizon) out.push({ at: t, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'eve', years: o.years, time: t });
+                    if (t !== null && t > fromMs && o.fixed - 1 - fromFixed <= horizon) out.push({ at: t, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'eve', day: o.fixed, years: o.years, time: t });
                 }
             });
         });
@@ -440,7 +440,7 @@
                 if (u.step.id === 'year12' || u.step.id === 'pause') return;
                 var e = civilOfFixed(u.fixed - 1);
                 var t = Z.rounded(Z.zmanim(place, e.year, e.month, e.day, zmanimOpts), s.eveAt);
-                if (t !== null && t > fromMs) out.push({ at: t, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'step', step: u.step.id, years: 0, time: t });
+                if (t !== null && t > fromMs) out.push({ at: t, kind: 'personal', id: item.id, type: item.type, name: item.name, when: 'step', day: u.fixed, step: u.step.id, years: 0, time: t });
             });
         });
         // Le rappel quotidien du kaddich, à l'heure choisie pour chaque père ou mère, sur 14 jours : un endeuillé qui n'ouvre pas l'application une semaine le reçoit encore.
@@ -462,6 +462,11 @@
     // { title, body } d'un rappel. `tr(clé, params)` : la traduction (ui/fr.json, dates.rem_*) ; `term` : « Hazkara » ou « Yahrzeit » (le rite choisi).
     function describe(item, tr, term) {
         if (item.when === 'kaddish') return { title: tr('dates.rem_kaddish_title', { name: item.name }), body: tr('dates.rem_kaddish_body_' + item.phase, { name: item.name, month: item.month, term: term }) };
+        // Avancé avant Chabbat ou la fête (js/holyQuietCore.js) : la date elle-même tombe pendant.
+        if (item.early) {
+            var early = item.when === 'step' ? 'dates.rem_step_early' : 'dates.rem_' + item.type + '_early';
+            return { title: tr(early + '_title', { name: item.name, term: term }), body: tr(early + '_body', { name: item.name, years: item.years, term: term }) };
+        }
         if (item.when === 'step') return { title: tr('dates.rem_step_' + item.step + '_title', { name: item.name }), body: tr('dates.rem_step_' + item.step + '_body', { name: item.name }) };
         var key = 'dates.rem_' + item.type + '_' + item.when;
         return { title: tr(key + '_title', { name: item.name, term: term }), body: tr(key + '_body', { name: item.name, years: item.years, term: term }) };

@@ -5,8 +5,10 @@
 // Le calcul est dans js/zmanimReminderCore.js (pur) ; ici, seulement le dialogue avec le plugin Capacitor @capacitor/local-notifications.
 // Tout se passe SUR L'APPAREIL : rien n'est envoyé nulle part. Hors de l'app iPhone (navigateur), il n'y a pas de plugin : rien n'est programmé,
 // et l'écran des réglages le dit.
-// iOS garde au plus 64 notifications en attente : on n'en programme que les plus proches (7 jours, 40 au plus) et l'on recalcule à chaque
-// ouverture de l'app, à chaque retour au premier plan et après chaque changement de réglage, de lieu ou d'opinion.
+// Aucun rappel ne sonne pendant Chabbat ni les fêtes (js/holyQuietCore.js), sauf le réveil de Chabbat, demandé exprès.
+// iOS garde au plus 64 notifications en attente : les rappels courants couvrent les 7 prochains jours (40 au plus), les dates personnelles
+// les 13 prochains mois (au moins la moitié des places libres leur est réservée s'il le faut). Tout est recalculé à chaque ouverture de
+// l'app, à chaque retour au premier plan et après chaque changement de réglage, de lieu ou d'opinion.
 // Les identifiants de nos notifications sont dans une plage réservée (ID_BASE…), pour n'annuler que les nôtres. Les rappels de citation (js/quoteReminderCore.js) ont la leur, juste après.
 // Testé dans tests/notifications.test.js (plugin simulé).
 
@@ -18,6 +20,7 @@
             return c && c.isNativePlatform && c.isNativePlatform() && c.Plugins && c.Plugins.LocalNotifications ? c.Plugins.LocalNotifications : null;
         },
         core: function () { return root.ZmanimReminderCore; },
+        quietCore: function () { return root.HolyQuietCore; },
         settings: function () { try { return JSON.parse(root.localStorage.getItem('zmanimReminders') || 'null'); } catch (e) { return null; } },
         place: function () { try { return root.ZmanimCore.normalizePlace(JSON.parse(root.localStorage.getItem('zmanimPlace') || 'null')); } catch (e) { return null; } },
         opts: function () { return typeof root.zmStoredOpts === 'function' ? root.zmStoredOpts() : {}; },
@@ -77,6 +80,7 @@
     var IOS_MAX = 63;            // iOS garde 64 notifications en attente ; une place reste libre pour un rappel d'essai
     var HORIZON_DAYS = 7;
     var HANOUKA_HORIZON_DAYS = 10;
+    var DATES_HORIZON_DAYS = 400;   // plus d'une année hébraïque embolismique : chaque date a son prochain rappel
     var chain = Promise.resolve();   // les programmations se suivent : jamais deux à la fois
 
     function isSupported() { return !!deps.plugin(); }
@@ -155,31 +159,41 @@
         var settings = core.normalize(deps.settings());
         var place = deps.place();
         var israelNow = deps.israel ? deps.israel() : undefined;
-        var zmanimItems = core.anyEnabled(settings) && place ? core.plan(settings, place, deps.opts(), deps.now(), HORIZON_DAYS, israelNow) : [];
+        var now = deps.now();
+        var quietCore = deps.quietCore ? deps.quietCore() : null;
+        var quiet = quietCore ? quietCore.create({ place: place, opts: deps.opts(), israel: israelNow }) : null;
+        var from = quiet ? quiet.planFrom(now) : now;
+        var hush = function (items) { return quiet ? quiet.filter(items, now) : items; };
+        var zmanimItems = core.anyEnabled(settings) && place ? core.plan(settings, place, deps.opts(), from, HORIZON_DAYS, israelNow) : [];
         // Hanouka dure 8 soirs : on programme ses rappels sur 10 jours, pour que toute la fête soit couverte même si l'app n'est pas rouverte pendant une semaine.
         if (core.anyEnabled(settings) && settings.hanouka.on && place) {
             var have = {};
             zmanimItems.forEach(function (x) { if (x.kind === 'hanouka') have[x.night] = true; });
-            core.plan({ on: true, hanouka: { on: true }, candles: { on: false }, omer: { on: false } }, place, deps.opts(), deps.now(), HANOUKA_HORIZON_DAYS, israelNow)
+            core.plan({ on: true, hanouka: { on: true }, candles: { on: false }, omer: { on: false } }, place, deps.opts(), from, HANOUKA_HORIZON_DAYS, israelNow)
                 .filter(function (x) { return x.kind === 'hanouka' && !have[x.night]; })
                 .forEach(function (x) { zmanimItems.push(x); });
         }
         // Les rappels des dates personnelles ne dépendent pas du réglage des Zmanim : ils ont leur choix par date. Ils ont besoin du lieu (lever du soleil, coucher, sortie des étoiles).
         var dates = deps.datesCore ? deps.datesCore() : null;
         var rite = deps.rite ? deps.rite() : 'sefarade';
-        var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), deps.now(), HORIZON_DAYS, rite, israelNow) : [];
+        var personalItems = dates && place && deps.dates ? dates.plan(deps.dates(), place, deps.opts(), from, DATES_HORIZON_DAYS, rite, israelNow) : [];
         var tefilinDay = deps.tefilinCore ? deps.tefilinCore() : null;
-        var tefilinItems = tefilinDay && place && deps.tefilin ? tefilinDay.plan(deps.tefilin(), place, deps.opts(), deps.now(), HORIZON_DAYS, israelNow) : [];
-        var allItems = zmanimItems.concat(personalItems, tefilinItems).sort(function (a, b) { return a.at - b.at; });
+        var tefilinItems = tefilinDay && place && deps.tefilin ? tefilinDay.plan(deps.tefilin(), place, deps.opts(), from, HORIZON_DAYS, israelNow) : [];
         var wake = wakePlan(place, israelNow);
         var term = deps.tr(rite === 'ashkenaze' ? 'dates.term_yahrzeit' : 'dates.term_hazkara');
-        var quoteP = deps.quoteItems ? deps.quoteItems(deps.now()) : Promise.resolve([]);
-        var favP = favoriteItems(deps.now());
+        var quoteP = deps.quoteItems ? deps.quoteItems(from) : Promise.resolve([]);
+        var favP = favoriteItems(from);
         return Promise.all([pendingOurs(p), quoteP, setAndroidAlarms(wake), favP]).then(function (r) {
-            var old = r[0], quotes = (r[1] || []).slice(0, QUOTE_ID_SPAN);
-            var all = allItems.concat(r[3] || []).sort(function (a, b) { return a.at - b.at; });
+            var old = r[0], quotes = hush(r[1] || []).slice(0, QUOTE_ID_SPAN);
             // Le réveil passe avant tout le reste : les rappels se partagent les places qu'il laisse.
-            var items = all.slice(0, Math.max(0, Math.min(core.MAX_PENDING, IOS_MAX - wake.notes.length - quotes.length)));
+            var slots = Math.max(0, IOS_MAX - wake.notes.length - quotes.length);
+            // Les dates personnelles (hors kaddich quotidien) vont loin : la moitié des places leur est gardée si les rappels courants les prennent toutes.
+            var isDate = function (x) { return x.kind === 'personal' && x.when !== 'kaddish'; };
+            var far = hush(personalItems.filter(isDate));
+            var near = hush(zmanimItems.concat(personalItems.filter(function (x) { return !isDate(x); }), tefilinItems, r[3] || []));
+            var nearCount = Math.min(near.length, core.MAX_PENDING);
+            var farCount = Math.min(far.length, Math.max(slots - nearCount, Math.floor(slots / 2)));
+            var items = near.slice(0, Math.min(nearCount, slots - farCount)).concat(far.slice(0, farCount)).sort(function (a, b) { return a.at - b.at; });
             return Promise.resolve(old.length ? p.cancel({ notifications: old }) : null).then(function () {
                 if (!items.length && !quotes.length && !wake.notes.length) return 0;
                 return permission().then(function (state) {
