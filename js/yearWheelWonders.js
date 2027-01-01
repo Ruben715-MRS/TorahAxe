@@ -238,9 +238,9 @@ float scrolls(vec2 q){vec2 c=floor(q),f=fract(q)-.5;float s=mod(c.x+c.y,2.)*2.-1
         const m = new M(); for (let k = 0; k < n; k++) { const x = near01(k * 3 + 1), z = near01(k * 3 + 2), w = 0.75 + 0.7 * near01(k * 3 + 5), first = m.n; m.style([1, 1, 1], MAT.rain, near01(k + 0.5), near01(k * 5 + 8)); [[-1, 0], [1, 0], [1, 1], [-1, 1]].forEach(q => m.vertex([x, q[1] * w, z], [0, 1, 0], q[0], q[1])); m.quad(first, first + 1, first + 2, first + 3); }
         return m;
     }
-    // `n` flocons. aPos.y : la taille ; aAnim : [rang de 0 à 1, départ] ; aUv : le coin du carré.
-    function flakes(n) {
-        const m = new M(); for (let k = 0; k < n; k++) { const x = near01(k * 3 + 11), z = near01(k * 3 + 12), w = 0.8 + 0.7 * near01(k * 3 + 15), first = m.n; m.style([1, 1, 1], MAT.snow, near01(k + 0.7), near01(k * 5 + 18)); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => m.vertex([x, w, z], [0, 1, 0], q[0], q[1])); m.quad(first, first + 1, first + 2, first + 3); }
+    // `n` flocons, ou des pétales (`color`, `size`). aPos.y : la taille ; aAnim : [rang de 0 à 1, départ] ; aUv : le coin du carré.
+    function flakes(n, color, size) {
+        const m = new M(); for (let k = 0; k < n; k++) { const x = near01(k * 3 + 11), z = near01(k * 3 + 12), w = (0.8 + 0.7 * near01(k * 3 + 15)) * (size || 1), first = m.n; m.style(color || [1, 1, 1], MAT.snow, near01(k + 0.7), near01(k * 5 + 18)); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(q => m.vertex([x, w, z], [0, 1, 0], q[0], q[1])); m.quad(first, first + 1, first + 2, first + 3); }
         return m;
     }
     // Où une goutte touche le sol : de petits éclats, chacun à une place nouvelle à chaque fois.

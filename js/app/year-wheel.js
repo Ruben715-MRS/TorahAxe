@@ -438,6 +438,7 @@ const YearWheel = (function () {
         if (forms.sefer) { const y = C.TOWER.scroll + (calm() ? 0 : 1.1 * Math.sin(clock * 0.7)); add(forms.sefer.mesh, [0, y, 0], forms.sefer.r + 1, [0, y, 0, C.axisOf(0) + Math.PI + (calm() ? 0 : clock * 0.14)], undefined, forms.sefer.faces); }
         const high = !over && C.summitAt(me) ? 1 : 0; summit += (high - summit) * near(2, dt);
         fx.snows.forEach(q => { if (forms.flakes) add(forms.flakes.mesh, [q[0], q[1] + q[3] / 2, q[2]], Math.hypot(q[4], q[3]), [q[0], q[1], q[2], q[3]], [q[5], 0, 0, q[4]], forms.flakes.faces, true); });
+        fx.petals.forEach(q => { if (forms.petals) add(forms.petals.mesh, [q[0], q[1] + q[3] / 2, q[2]], Math.hypot(q[4], q[3]), [q[0], q[1], q[2], q[3]], [q[5], 0, 0, q[4]], forms.petals.faces, true); });
         fx.rains.forEach(q => { if (forms.drops) add(forms.drops.mesh, [q[0], q[1] + q[3] / 2, q[2]], Math.hypot(q[4], q[3]), [q[0], q[1], q[2], q[3]], [q[5], 0, 0, q[4]], forms.drops.faces, true); });
         if (!over && aboard) living(hero + 'Sit', me.x, me.y, me.z, me.yaw, 0, 0, C.SEAT.s); else if (!over) living(hero, me.x, me.y, me.z, me.yaw, stride, gait, 0.86);
         // Une lueur sur les morceaux tout proches ; avec un indice, une colonne de lumière sur le plus proche.
@@ -458,7 +459,7 @@ const YearWheel = (function () {
     const HOLDERS = [-32, -24, -16, -8, 8, 16, 24, 32], wicks = HOLDERS.map(() => 0);
     // Ce qui bouge dans les quêtes : les objets à trouver, les flammes, le grand feu, la pluie, la fête. `light` : la lumière qui éclaire les alentours.
     function effects(add, over) {
-        const out = { marks: [], candles: [], fires: [], clouds: [], rains: [], snows: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
+        const out = { marks: [], candles: [], fires: [], clouds: [], rains: [], snows: [], petals: [], rain: null, party: null, light: null }, put = (form, w, y, yaw, s) => { const f = forms[form]; if (f) add(f.mesh, [w[0], y + 1, w[1]], 3 * s, [w[0], y, w[1], yaw || 0], [0, 0, s, 0], f.faces); };
         // Les bougies posées dans le décor : le chamach, la table de Chabbat, la recherche du 'hamets…
         fixed.concat(Object.values(detail)).forEach(p => (p.flames || []).forEach(f => out.candles.push(f)));
         C.MONTHS.forEach((m, i) => { if (over && finished(i)) { const p = C.toWorld(i, 443, 0); for (let k = 0; k < 4; k++) out.marks.push([p[0], 12 + k * 9, p[1], 9 - k]); } });
@@ -472,6 +473,8 @@ const YearWheel = (function () {
                 if (much > 0.02) out.snows.push([me.x, me.y - 4, me.z, 22, 15, 0.75 * much], [me.x, me.y - 4, me.z, 38, 38, much]);
                 if (a < 0.6) [[-50, 372, 19], [38, 384, 21], [-8, 330, 18], [54, 300, 16], [-44, 286, 16], [10, 240, 15]].forEach((n, k) => { const p = C.toWorld(i, n[1], n[0] + 6 * Math.sin(clock * 0.05 + k)); out.clouds.push([p[0], 47 + k % 3 * 2, p[1], n[2]]); });
             }
+            // Chevat : des pétales tombent de l'amandier.
+            if (id === 'Shevat' && !over && a < 0.5) { const w = C.toWorld(i, 366, 0); out.petals.push([w[0], C.ground(w[0], w[1]), w[1], 26, 24, calm() ? 0.25 : 1]); }
             if (!over) q.items.forEach(t => {
                 const w = C.toWorld(i, t.u, t.v), y = C.ground(w[0], w[1]), got = s.got.indexOf(t.id) >= 0, d = Math.hypot(w[0] - me.x, w[1] - me.z); if (d > 170) return;
                 if (q.kind === 'gather') { if (!got) { put(q.form === 'fruit' || !q.form ? t.id : q.form, w, y + 0.15 + 0.12 * Math.sin(clock * 2 + t.u), clock * 0.7 + t.u, 1.15); if (d < 26) out.marks.push([w[0], y + 0.6, w[1], 0.8]); } }
@@ -595,7 +598,7 @@ const YearWheel = (function () {
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { const m = S.PEOPLE[id](); forms[id] = make(m); forms[id + '~'] = make(S.thin(m, 0.12)); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
-        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.sevivon = make(S.sevivon()); world.bake(S.spun(), 0, [spinAt[0], C.ground(spinAt[0], spinAt[1]), spinAt[1]]); }, () => { forms.drops = make(S.drops(1600)); }, () => { forms.flakes = make(S.flakes(2200)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
+        work.push(() => { forms.sefer = make(S.sefer()); [-1, 1].forEach(c => { forms['leaf' + c] = make(S.leaf(c)); }); }, () => { forms.hamets = make(S.hamets()); }, () => { forms.sevivon = make(S.sevivon()); world.bake(S.spun(), 0, [spinAt[0], C.ground(spinAt[0], spinAt[1]), spinAt[1]]); }, () => { forms.drops = make(S.drops(1600)); }, () => { forms.flakes = make(S.flakes(2200)); }, () => { forms.petals = make(S.flakes(320, [1, 0.72, 0.79], 2.1)); }, () => { detail.mount = make(S.mount(), C.axisOf(SIVAN)); });
         Object.keys(S.ITEMS).forEach(id => work.push(() => { forms[id] = make(S.ITEMS[id]()); }));
         restore(); if (back) search = back.search; Object.keys(S.AFTER).forEach(id => { if (quests[id].done) work.push(() => { after[id] = make(S.AFTER[id](), C.axisOf(rank(id))); }); });
         for (let i = 0; i < 12; i++) work.push(keep(S.TRAIN.rails, C.axisOf(i))); C.TRAIN.open.forEach(i => work.push(keep(() => S.TRAIN.stops(i), C.axisOf(i)))); work.push(() => { forms.engine = make(S.TRAIN.engine()); }, () => { ['boy', 'girl', 'kid'].forEach(id => { const m = S.TRAIN.sit(S.PEOPLE[id](), id === 'girl'); forms[id + 'Sit'] = make(m); if (id === 'kid') forms['kidSit~'] = make(S.thin(m, 0.12)); }); }); C.BOOKS.forEach((b, k) => work.push(() => { forms['wagon' + k] = make(S.TRAIN.wagon(k)); }));
