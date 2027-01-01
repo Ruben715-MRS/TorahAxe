@@ -9,9 +9,9 @@ const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const steps = id => N.CASES.find(c => c.id === id).steps;
 const pours = id => steps(id).filter(s => s.pose === 'pour' || s.pose === 'tap').map(s => s.on);
 
-test('au réveil en alternant, avant le pain deux fois de suite, la bénédiction avant d\'essuyer', () => {
+test('au réveil en alternant, avant le pain trois fois de suite, la bénédiction avant d\'essuyer', () => {
     assert.deepStrictEqual(pours('reveil'), ['right', 'left', 'right', 'left', 'right', 'left']);
-    assert.deepStrictEqual(pours('pain'), ['right', 'right', 'left', 'left']);
+    assert.deepStrictEqual(pours('pain'), ['right', 'right', 'right', 'left', 'left', 'left']);
     ['reveil', 'pain'].forEach(id => {
         const poses = steps(id).map(s => s.pose);
         assert.ok(poses.indexOf('raise') < poses.indexOf('dry'));

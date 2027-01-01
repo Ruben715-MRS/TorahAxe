@@ -41,10 +41,12 @@
         { pose: 'take', title: 'Remplir le kéli et le prendre', text: 'Les mains sont propres et l\'on retire ses bagues : rien ne doit séparer l\'eau de la peau.' },
         { pose: 'pass', title: 'Le passer dans la main gauche', text: 'La gauche va verser sur la droite.' },
         { pose: 'pour', on: 'right', title: 'Main droite, 1re fois', text: 'L\'eau doit couvrir toute la main.' },
-        { pose: 'pour', on: 'right', title: 'Main droite, 2e fois', text: 'On verse deux fois de suite sur la même main : c\'est l\'usage répandu.' },
+        { pose: 'pour', on: 'right', title: 'Main droite, 2e fois', text: 'On verse de suite sur la même main, sans alterner.' },
+        { pose: 'pour', on: 'right', title: 'Main droite, 3e fois', text: 'Trois fois de suite sur la main droite.' },
         { pose: 'take', title: 'Passer le kéli dans la main droite', text: 'C\'est maintenant au tour de la gauche.' },
         { pose: 'pour', on: 'left', title: 'Main gauche, 1re fois', text: 'L\'eau doit couvrir toute la main.' },
-        { pose: 'pour', on: 'left', title: 'Main gauche, 2e fois', text: 'D\'autres versent trois fois : suivez l\'usage de votre famille.' },
+        { pose: 'pour', on: 'left', title: 'Main gauche, 2e fois', text: 'Encore sur la même main.' },
+        { pose: 'pour', on: 'left', title: 'Main gauche, 3e fois', text: 'Trois fois de suite sur la main gauche.' },
         { pose: 'raise', bless: 'netila', title: 'Frotter les mains et dire la bénédiction', text: 'On la dit avant de s\'essuyer.' },
         { pose: 'dry', title: 'Bien s\'essuyer les mains', text: 'À partir de maintenant, on ne parle plus jusqu\'à Hamotsi.' },
         { pose: 'bread', title: 'Dire Hamotsi et manger le pain', text: 'On se met à table et l\'on dit Hamotsi sans attendre.' }
@@ -74,7 +76,7 @@
     var CASES = [
         { id: 'reveil', label: 'Réveil', steps: STEPS, know: KNOW },
         { id: 'pain', label: 'Avant le pain', steps: PAIN, know: [
-            { title: 'Combien d\'eau ?', text: 'On verse avec un récipient sur toute la main. Selon Maran, une fois suffit si toute la main est couverte ; l\'usage répandu est de verser deux fois sur chaque main.', src: 'Choulhan Aroukh, Ora\'h \'Haïm 158 à 162' },
+            { title: 'Combien d\'eau ?', text: 'On verse avec un récipient sur toute la main. Selon Maran, une fois suffit si toute la main est couverte ; l\'usage est de verser trois fois sur chaque main.', src: 'Choulhan Aroukh, Ora\'h \'Haïm 158 à 162' },
             { title: 'Ne pas s\'interrompre', text: 'Entre l\'ablution et Hamotsi, on évite de parler.', src: 'Choulhan Aroukh, Ora\'h \'Haïm 166' },
             { title: 'Un tout petit morceau', text: 'Pour moins qu\'un kabeitsa de pain (le volume d\'un œuf), on se lave sans bénédiction. Hamotsi se dit, lui, sur n\'importe quelle quantité.', src: 'Choulhan Aroukh, Ora\'h \'Haïm 158:2' }
         ] },
@@ -88,7 +90,7 @@
         head: ['', 'Réveil', 'Avant le pain', 'Toilettes'],
         rows: [
             ['Kéli', 'Oui', 'Oui', 'Non'],
-            ['Par main', '3 fois', '2 fois (usage répandu)', '1 fois suffit'],
+            ['Par main', '3 fois', '3 fois', '1 fois suffit'],
             ['Ordre', 'En alternant', 'La droite, puis la gauche', 'Les deux mains'],
             ['On dit', 'Al nétilat yadaïm', 'Al nétilat yadaïm', 'Acher yatsar'],
             ['Ensuite', 'On s\'essuie', 'Ne pas parler jusqu\'à Hamotsi', 'Rien d\'autre']
