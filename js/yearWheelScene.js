@@ -151,7 +151,9 @@ ${W.glsl.top}void main(){
  else if(vMat==34){
   // La mer de nuages, sous la roue.
   float t=uTime*.6;vec3 q=vec3(P.x*.0052+t*.004,0.,P.z*.0052);float n=fbm(q),n2=fbm(q*3.3+vec3(0.,t*.01,0.));float h=n+.32*n2,l=clamp((h-fbm(q+vec3(uSun.x,0.,uSun.z)*.12)-.32*n2)*3.2+.55,0.,1.);
-  base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));o=vec4(mix(base,skyLite(normalize(vec3(-Vw.x,.03,-Vw.z)))*.95,fogc),1.);return;}
+  base=mix(uZen*.55+uHor*.6,uHor*.8+uSunC*.34,l)*(.8+.5*h);float fogc=1.-exp(-pow(dist*.00052,1.6));
+  // Au loin, elle prend exactement la couleur du ciel au même endroit (voir skyFs, plus bas) : on ne voit pas où elle s'arrête.
+  float up=-Vw.y;o=vec4(mix(base,skyLite(vec3(-Vw.x,.5*(up+sqrt(up*up+.0016)),-Vw.z)),fogc),1.);return;}
  // La photo du 3 Tamouz (js/app/year-wheel.js) : ses couleurs, éclairées quand le soleil est derrière.
  else if(vMat==55){base=texture(uPhoto,vUv).rgb;rough=.9;extra=base*mix(1.5,0.,smoothstep(0.,.35,dot(N,uSun)));}
  else if(vMat==46){float g=texture(uAtlas,vUv).r;base=mix(base*(.8+.3*noise(P*5.)),vec3(.86,.6,.25),g);metal=g*.8;rough=mix(.85,.4,g);N=bump(N,P,g*.05*near);}
@@ -187,7 +189,10 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
         // La flamme d'une bougie (genre 1,3), dans W.glsl.candle.
         .replace('else if(vK.x<1.5){', 'else if(vK.x>1.2&&vK.x<1.5){${CANDLE}}\n else if(vK.x<1.5){'.replace('${CANDLE}', W.glsl.candle));
     // Le ciel couvert (uStorm) et la grande clarté (uHalo) viennent du « Don de la Torah ».
-    const shaders = Object.assign({}, B, { sceneVs, sceneFs, puffFs, skyFs: root.SinaiGameScene.shaders.skyFs });
+    // Le ciel : le même que celui du Sinaï, mais il passe en douceur sous l'horizon, sans ligne, là où la mer de nuages le rejoint.
+    const HORIZON = 'vec3(d.x,max(d.y,0.),d.z)', skyFs = root.SinaiGameScene.shaders.skyFs.replace(HORIZON, 'vec3(d.x,.5*(d.y+sqrt(d.y*d.y+.0016)),d.z)');
+    if (skyFs === root.SinaiGameScene.shaders.skyFs) throw new Error('programme du ciel : ' + HORIZON);
+    const shaders = Object.assign({}, B, { sceneVs, sceneFs, puffFs, skyFs });
 
     // --- Des outils de sculpteur ----------------------------------------------------------------------------------------------------------------------------------
     // Pose une petite forme dans une grande : `draw(m)` la fait autour de l'origine ; `o` : { yaw, tilt (vers l'avant), roll, size }.
@@ -558,7 +563,9 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     const LIGHT = { sun: V.norm([-0.74, 0.86, -0.3]), sunC: [4.9, 3.9, 2.65], zen: [0.09, 0.3, 0.78], hor: [0.62, 0.72, 0.86], gnd: [0.4, 0.32, 0.21], exp: 0.6 };
 // Un ciel couvert : `gloom` de 0 (le matin clair) à 1 ; `fire` : l'orage du Sinaï, plus sombre et plus chaud que celui de la pluie.
     const RAINY = { sunC: [1.5, 1.4, 1.25], zen: [0.1, 0.15, 0.24], hor: [0.36, 0.41, 0.48], gnd: [0.22, 0.19, 0.15], exp: 0.74 }, STORMY = { sunC: [1.15, 0.86, 0.68], zen: [0.05, 0.06, 0.11], hor: [0.24, 0.2, 0.22], gnd: [0.12, 0.09, 0.075], exp: 0.95 };
-    function light(gloom, fire) { if (!gloom) return LIGHT; const out = { sun: LIGHT.sun }; ['sunC', 'zen', 'hor', 'gnd'].forEach(k => { out[k] = V.mix(LIGHT[k], V.mix(RAINY[k], STORMY[k], fire), gloom); }); out.exp = mix(LIGHT.exp, mix(RAINY.exp, STORMY.exp, fire), gloom); return out; }
+    // À l'accueil, on regarde la roue d'en haut : on ne voit que le bas du ciel, le plus pâle. On lui donne un vrai bleu.
+    const ABOVE = Object.assign({}, LIGHT, { zen: [0.03, 0.3, 1.25], hor: [0.36, 0.74, 1.4] });
+    function light(gloom, fire, above) { if (above) return ABOVE; if (!gloom) return LIGHT; const out = { sun: LIGHT.sun }; ['sunC', 'zen', 'hor', 'gnd'].forEach(k => { out[k] = V.mix(LIGHT[k], V.mix(RAINY[k], STORMY[k], fire), gloom); }); out.exp = mix(LIGHT.exp, mix(RAINY.exp, STORMY.exp, fire), gloom); return out; }
     // `s` : { near : on voit Nissan de près, burn (0 à 1), marks : [[x, y, z, taille]], peak (0 à 1 : on est au sommet de la tour) }.
     // Les couleurs des confettis, et combien de secondes vit une gerbe.
     const PAPER = ['#e0392f', '#f2b21f', '#2f8fd9', '#a044c0', '#4cab3c', '#f07ab0'].map(lin), BURST = 6;

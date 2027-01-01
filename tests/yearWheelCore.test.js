@@ -804,3 +804,9 @@ test('Tou Bichvat : la table est garnie dès l’arrivée, et garde un plateau l
     // Le sol est plat sous les quatre pieds.
     [-1, 1].forEach(a => [-1, 1].forEach(b => assert.ok(Math.abs(C.monthGround(10, T.u + a * 3, b * 8) - C.monthGround(10, T.u, 0)) < 0.05, 'un pied en l’air')));
 });
+test('l’accueil : un ciel bleu, sans ligne à l’horizon', () => {
+    const L = S.light(0, 0, true); assert.ok(L.hor[2] > L.hor[0] * 2.5 && L.zen[2] > L.zen[0] * 10, 'bleu, pas gris'); assert.strictEqual(S.light(0, 0).hor[0], 0.62, 'les mois gardent leur lumière');
+    // La mer de nuages et le ciel suivent la même formule à l'horizon.
+    assert.ok(S.shaders.skyFs.includes('.5*(d.y+sqrt(d.y*d.y+.0016))')); assert.ok(S.shaders.sceneFs.includes('.5*(up+sqrt(up*up+.0016))'));
+    assert.match(read('js/app/year-wheel.js'), /S\.light\(gloom, ember, over\)/); assert.match(read('js/app/year-wheel.js'), /st\.halo \* \(over \? 0 :/);
+});

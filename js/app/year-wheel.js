@@ -417,7 +417,7 @@ const YearWheel = (function () {
         const snowy = mode === 'play' ? inMonth(rank('Tevet')) : 0;   // la neige de Tévet : un ciel blanc, un peu couvert
         gloom += (Math.max(stormy, rainy, smoky, snowy * 0.4) * 0.9 - gloom) * near(1.6, dt); if (gloom < 0.002) gloom = 0; ember += ((Math.max(stormy, smoky) > Math.max(rainy, snowy * 0.4) ? 1 : 0) - ember) * near(3, dt); thunderstorm(st);
         const flash = bolt && !calm() ? Math.max(0, 1 - (clock - bolt.at) / 0.4) : 0;
-        const c = camera(dt), L = S.light(gloom, ember), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, over = mode === 'title', size = over ? 480 : 74;
+        const c = camera(dt), over = mode === 'title', L = S.light(gloom, ember, over), fwd = V.norm(V.sub(c.target, c.eye)), flat = Math.hypot(fwd[0], fwd[2]) || 1, size = over ? 480 : 74;
         const focus = over ? [0, 20, 0] : [me.x + fwd[0] / flat * 42, me.y, me.z + fwd[2] / flat * 42], grid = size / 16, center = focus.map(v => Math.round(v / grid) * grid), key = center.join();
         const shadows = over ? frames < 4 || frames % 6 === 0 : key !== snap || frames % 2 === 0; snap = key;
         const seen = Gl3d.frustum(c, canvas.clientWidth / Math.max(1, canvas.clientHeight)), parts = []; drawn.parts = drawn.faces = 0;
@@ -456,10 +456,10 @@ const YearWheel = (function () {
         const F = C.NISAN.fire, hearth = C.toWorld(0, F.u, F.v), fp = summit > 0.02 ? [0, C.TOWER.scroll - 10, 0] : fx.light || ((inAv > 0.05 || hope > 0.05) && [porch[0], 44, porch[1]]) || [hearth[0], 6, hearth[1]], heat = clamp(1 - (clock - burnAt) / 14, 0, 1), flick = 1 + 0.08 * Math.sin(clock * 11) + 0.05 * Math.sin(clock * 17.3);
         vp = engine.frame({
             ms, camera: c, parts, puffs: wade().concat(S.puffs(clock, { near: !!(detail.food && detail.food.mesh), burn: heat, marks, fires: fx.fires, candles: fx.candles, rain: fx.rain, clouds: fx.clouds, steam, party: fx.party, bursts: over ? [] : pops.map(p => ({ x: p.x, y: p.y, z: p.z, age: clock - p.at, seed: p.seed, much: p.much })), sinai, blaze, peak: summit })), shadows, light: { dir: L.sun, center, size, reach: over ? 900 : 260 },
-            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2, uPhoto: 3,
+            uniforms: { uSun: L.sun, uSunC: V.add(L.sunC, V.mul([1.5, 1.6, 2.1], flash * flash * gloom)), uZen: L.zen, uHor: L.hor, uGnd: L.gnd, uTime: clock, uNight: 0, uFog: over ? 0.0002 : 0.00046, uFireP: fp, uFireC: summit > 0.02 ? V.mul([15, 11.5, 6.6], summit) : hope > 0.05 && inAv <= 0.05 ? V.mul([34, 25, 14], hope) : V.mul([5, 2.2, 0.7], flick * (fx.light ? 0.5 : inAv > 0.05 ? 8 * inAv : 0.5 + heat)), uPillarC: [0, 0, 0], uLampP: [0, 0, 0], uAtlas: 2, uPhoto: 3,
                 uStorm: gloom, uBurn: st.burn * flick, uChar: fire.soot, uBlaze: inAv > 0.05 ? 0.6 * inAv : Math.min(1, st.burn) * mix(0.35, 0.62, ember),
                 // La grande clarté dans le ciel : au-dessus du Sinaï, ou, en Av, derrière le feu.
-                uHalo: V.norm(V.sub(inAv > 0.05 ? [house[0], 52, house[1]] : [peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(inAv > 0.05 ? 0.5 * inAv * flick : st.halo * (over ? 0.25 : inMonth(SIVAN))), uHaloC: inAv > 0.05 ? [2, 0.55, 0.14] : given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
+                uHalo: V.norm(V.sub(inAv > 0.05 ? [house[0], 52, house[1]] : [peak[0], PEAK.high + 26, peak[1]], c.eye)).concat(inAv > 0.05 ? 0.5 * inAv * flick : st.halo * (over ? 0 : inMonth(SIVAN))), uHaloC: inAv > 0.05 ? [2, 0.55, 0.14] : given() < 0 ? [2, 0.9, 0.32] : [1.8, 1.25, 0.62] },
             post: { cut: 1.2, uniforms: { uExposure: L.exp * (over ? 1.25 : 1) * (1 - dark), uBloom: 0.12, uFlash: 0.1 * flash * flash * gloom } }
         });
     }
