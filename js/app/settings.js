@@ -945,6 +945,7 @@ const AB_CREDITS = [
     tx('Siddour, Michna et Targoum Onkelos : Sefaria, surtout l’édition Torat Emet (CC-BY-NC : usage non commercial) ; détail sous chaque texte.'),
     tx('Tikkoun : tikkun.io (licence MIT), d\'après l\'API Sefaria.'),
     tx('Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.'),
+    tx('Piano de « Ma Nichtana » (La roue de l’année) : notes du Salamander Grand Piano d’Alexander Holm (licence CC BY 3.0), arrangement TorahAxe.'),
     tx('Textes français, résumés, titres et outils : TorahAxe.')
 ];
 function abRender(body) {

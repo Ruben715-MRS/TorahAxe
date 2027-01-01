@@ -10198,6 +10198,7 @@ window.TORAHAXE_UI = {
   "Siddour, Michna et Targoum Onkelos : Sefaria, surtout l’édition Torat Emet (CC-BY-NC : usage non commercial) ; détail sous chaque texte.": "Siddur, Mishnah and Targum Onkelos: Sefaria, mostly the Torat Emet edition (CC BY-NC: non-commercial use); details under each text.",
   "Tikkoun : tikkun.io (licence MIT), d'après l'API Sefaria.": "Tikkun: tikkun.io (MIT license), based on the Sefaria API.",
   "Cartes et frontières : Natural Earth (domaine public) ; cartes affichées avec MapLibre.": "Maps and borders: Natural Earth (public domain); maps displayed with MapLibre.",
+  "Piano de « Ma Nichtana » (La roue de l’année) : notes du Salamander Grand Piano d’Alexander Holm (licence CC BY 3.0), arrangement TorahAxe.": "Piano in “Ma Nishtana” (The Wheel of the Year): notes from the Salamander Grand Piano by Alexander Holm (CC BY 3.0 licence), arrangement by TorahAxe.",
   "Textes français, résumés, titres et outils : TorahAxe.": "French texts, summaries, titles and tools: TorahAxis.",
   "TorahAxe, version {AB_VERSION}": "TorahAxis, version {AB_VERSION}",
   "Règles de confidentialité ›": "Privacy policy ›",

@@ -55,12 +55,15 @@ test('Chevat : le ruisseau et les oiseaux dans tout le mois, en boucle sans cout
     const s = read('js/app/year-wheel.js'); assert.match(s, /playForestBand: on && near4 \? inside\(SHEVAT\)/); assert.match(s.match(/function pause\(\).*/)[0], /'Forest'.*loadForestSound', false|loadForestSound', false/); assert.match(read('js/audio.js'), /loopStart = loop\[0\]/);
 });
 test('Nissan : « Ma Nichtana », vingt mesures justes, et plus « Véhi Chéamda »', () => {
-    const box = { console, setTimeout, Date }; box.window = box; vm.runInNewContext(read('js/audio.js') + ';this.songs = FEAST_SONGS;', box); const { song, lead } = box.songs.nissan; assert.strictEqual(song.length, 20); assert.ok(!lead);
+    const { SONG: song, perform } = require('../scripts/build_ma_nichtana.js'); assert.strictEqual(song.length, 20);
     song.forEach((bar, k) => assert.strictEqual(bar[0].reduce((a, q) => a + q[1], 0), 8, 'mesure ' + (k + 1)));
     // « Halaïla hazé, halaïla hazé, koulo matsa » : la la la sol mi | fa ré ré ré fa | mi la do♯ mi | ré, deux fois.
     const notes = k => song[k][0].map(q => q[0]).filter(q => q !== null); [12, 16].forEach(k => assert.strictEqual(JSON.stringify([0, 1, 2].map(j => notes(k + j))), '[[7,7,7,5,2],[3,0,0,0,3],[2,-5,-1,2]]')); assert.strictEqual(notes(15)[0], 0); assert.strictEqual(notes(19)[0], 0);
-    // Au piano : chaque touche se calcule, sonne tout de suite, puis s'éteint.
-    assert.strictEqual(box.songs.nissan.voice, 'piano'); const made = vm.runInNewContext('k => pianoKey({ createBuffer: (c, n) => { const d = new Float32Array(n); return { d, getChannelData: () => d }; } }, k).d', box); [110, 293.66, 587.33, 1046.5].forEach(f => { const d = made(f), e = (a, b) => { let s = 0; for (let i = Math.floor(a * 32000); i < b * 32000; i++) s += d[i] * d[i]; return s / (b - a); }; assert.ok(d.every(Number.isFinite)); assert.ok(d[0] === 0 && Math.abs(d[d.length - 1]) < 0.01, 'sans claquement'); assert.ok(e(0, 0.1) > 4 * e(1, 1.1), 'elle s’éteint'); });
+    // Jouées par un pianiste : deux tours, toutes les notes dans l'ordre de l'air, et des forces qui varient.
+    const played = perform(), tune = song.flatMap(b => b[0].map(q => q[0]).filter(q => q !== null)), top = played.notes.filter(k => k.force > 6.1 && k.key >= 57); assert.ok(new Set(top.map(k => k.force.toFixed(2))).size > 40); assert.ok(played.notes.every(k => k.on > 0.25 && k.off > k.on && k.on < played.end && k.force > 1 && k.force < 12)); tune.forEach((q, j) => assert.ok(played.notes.some(k => k.key === 62 + q) && played.notes.some(k => k.key === 74 + q), 'note ' + j));
+    // Le fichier : la boucle du jeu est celle que le script a calculée ; et l'auteur du piano est cité.
+    const audio = read('js/audio.js'), cut = audio.match(/nichtana\.m4a', [\d.]+, \[([\d.]+), ([\d.]+)\]/); assert.strictEqual(+cut[1], 0.25); assert.ok(Math.abs(+cut[2] - played.end) < 0.001, 'boucle : ' + played.end); const size = fs.statSync(path.join(__dirname, '../assets/sounds/nichtana.m4a')).size; assert.ok(size > 6e5 && size < 1.5e6, 'taille ' + size); assert.match(read('js/app/settings.js'), /Salamander Grand Piano d’Alexander Holm \(licence CC BY 3\.0\)/); assert.doesNotMatch(audio, /pianoKey/);
+    const app = read('js/app/year-wheel.js'); assert.match(app, /playNissanBand: on && near5 \? inside\(0\)/); assert.match(app.match(/function pause\(\).*/)[0], /'Nissan'.*loadNichtanaSong', false/);
     // Le début des deux partitions, en ré mineur : fa ré ré ré ré | fa ré ré ré la | do si♭ sol si♭ | la.
     assert.deepStrictEqual(JSON.parse(JSON.stringify(song.slice(0, 4).map(b => b[0].map(q => q[0])))), [[3, 0, 0, 0, 0], [3, 0, 0, 0, 7], [10, 8, 5, 8], [7, 7]]);
 });
