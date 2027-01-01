@@ -2491,6 +2491,9 @@ function sdRenderReader(body) {
         sdAddPhonetics(content);
         sdMarkSounds(content);
         sdAddTsedaka(content);
+        // Le Tikoun Haklali lu jusqu'au bout : « Fait aujourd'hui » (la marque de sa ligne dans « Tous les Téhilim »).
+        const haklali = sdView.ids.includes('tikoun-haklali-fin') && tehilimHaklaliButton();
+        if (haklali) content.appendChild(haklali);
         sdAddNav(wrap);
         sdAddInterFab(wrap);
         if (!bar.querySelector('.sd-parts')) { const tabs = sdPartsNav(); if (tabs) bar.insertBefore(tabs, bar.querySelector('.sd-read-prog')); }

@@ -90,6 +90,41 @@ function tehilimGo(offset, plan) {
 // Les cinq livres des Psaumes : [premier, dernier].
 const TEHILIM_BOOKS = [[1, 41], [42, 72], [73, 89], [90, 106], [107, 150]];
 const TEHILIM_ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+// Le Tikoun Haklali fait aujourd'hui : on garde le seul jour hébraïque coché. À part du suivi d'étude (ce ne sont pas les Téhilim du jour), mais coupé avec lui.
+const TEHILIM_HAKLALI_KEY = 'torahaxe_haklali_v1';
+function tehilimHaklaliDone() {
+    try { return studyOn() && Number(localStorage.getItem(TEHILIM_HAKLALI_KEY)) === tehilimToday().fixed; } catch (e) { return false; }
+}
+// Le bouton à la fin du texte (js/app/siddur.js) ; null si le suivi d'étude est coupé. Un second appui décoche.
+function tehilimHaklaliButton() {
+    if (!studyOn()) return null;
+    const b = tehilimEl('button', 'settings-link-btn chem-read');
+    b.type = 'button';
+    b.id = 'sd-haklali-done';
+    b.lang = UI_LANG;
+    b.dir = 'ltr';
+    const show = () => {
+        const done = tehilimHaklaliDone();
+        b.classList.toggle('is-done', done);
+        b.setAttribute('aria-pressed', done ? 'true' : 'false');
+        b.textContent = t(done ? 'tehilim.haklali_done' : 'tehilim.haklali_todo');
+    };
+    b.onclick = () => {
+        try {
+            if (tehilimHaklaliDone()) localStorage.removeItem(TEHILIM_HAKLALI_KEY);
+            else localStorage.setItem(TEHILIM_HAKLALI_KEY, String(tehilimToday().fixed));
+        } catch (e) { /* le bouton reste utilisable */ }
+        show();
+    };
+    show();
+    return b;
+}
+// La ligne de « Tous les Téhilim » : au retour du siddour, la page est redessinée pour montrer la marque.
+function tehilimOpenHaklali() {
+    openSiddurPrayer('tikoun-haklali', 'screen-tehilim');
+    toolReturnActions.siddur = tehilimRenderPick;
+}
+
 // Le dernier psaume ouvert à la suite, pour « Reprendre ».
 const TEHILIM_RESUME_KEY = 'torahaxe_tehilim_resume_v1';
 function tehilimResume() {
@@ -148,7 +183,7 @@ function tehilimRenderPick() {
     // Avec « Reprendre » : le Tikoun Haklali, qui ouvre le texte du siddour et en revient ici.
     const top = uiList();
     if (resume) top.appendChild(uiLinkRow({ id: 'tehilim-resume', title: t('tehilim.resume', { n: resume }), onClick: () => tehilimRead(resume) }));
-    top.appendChild(uiLinkRow({ id: 'tehilim-haklali', title: t('tehilim.haklali'), sub: t('tehilim.haklali_sub'), onClick: () => openSiddurPrayer('tikoun-haklali', 'screen-tehilim') }));
+    top.appendChild(uiLinkRow({ id: 'tehilim-haklali', title: t('tehilim.haklali'), sub: t(tehilimHaklaliDone() ? 'tehilim.haklali_done' : 'tehilim.haklali_sub'), onClick: tehilimOpenHaklali }));
     body.appendChild(top);
 
     const tabs = tehilimEl('div', 'teh-tabs');

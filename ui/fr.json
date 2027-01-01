@@ -320,6 +320,8 @@
     "resume": "Reprendre au psaume {n}",
     "haklali": "Tikoun Haklali",
     "haklali_sub": "10 psaumes",
+    "haklali_todo": "J'ai fait le Tikoun Haklali",
+    "haklali_done": "Fait aujourd'hui ✓",
     "psalms_list": "Psaumes {list}",
     "range": "Psaumes {a}–{b}",
     "range_one": "Psaume {n} · v. {a}–{b}",
