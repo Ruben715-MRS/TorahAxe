@@ -85,7 +85,7 @@ const HOME_ENTRIES = {
     specialReadings: { he: 'קריאות', fr: tx('Lectures'), desc: tx('Torah, maftir et haftara des fêtes, des jeûnes et des Chabbatot spéciaux, avec le découpage en montées'), kw: tx('lectures spéciales lecture torah maftir haftara haftarot montées aliyot aliyah roch hodech roch hachana kippour souccot hol hamoed hochaana rabba chemini atseret simhat torah hanouca dix tevet chekalim zakhor para hahodech hagadol pourim jeûne guedalia esther pessah chavouot tamouz ticha beav tikkoun'), ico: 'lectures', short: tx('Torah et haftara des fêtes'), run: homeTool('specialReadings') },
     periods: { he: 'זמנים', fr: tx('Périodes'), desc: tx('Chabbat, fêtes, Omer, Trois Semaines, jeûnes : ce qui est interdit, permis ou obligatoire, selon votre rite'), kw: 'chabbat chabbath shabbat roch hodech rosh chodesh pessah pessah souccot chavouot hanouka pourim roch hachana kippour omer ben hametsarim trois semaines tamouz av tisha tichabav jeune interdit permis deuil coutumes musique coiffure cheveux barbe mariage viande vin hamets kitniyot rite', ico: 'periods', short: 'Interdit, permis, obligatoire', run: homeTool('periods') },
     measures: { he: 'מידות', fr: tx('Mesures'), desc: tx('Poids, volumes, distances et monnaies de la Bible'), kw: tx('coudée poids volumes monnaies chékel'), ico: 'measures', short: tx('Poids, volumes, monnaies'), run: homeTool('measures') },
-    personalDates: { he: 'תאריכים', fr: tx('Dates personnelles'), desc: tx('Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels'), kw: tx('hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification'), ico: 'dates', short: tx('Hazkara, anniversaires'), run: () => openDates('screen-main') },
+    personalDates: { he: 'תאריכים', fr: tx('Dates personnelles'), desc: tx('Hazkara, anniversaires hébraïques, bar et bat-mitsva, avec rappels'), kw: tx('hazkara azkara yahrzeit yartzeit yahrtzeit anniversaire décès naissance bar mitsva bat mitsva date hébraïque rappel notification'), ico: 'dates', mini: tx('Mes dates'), short: tx('Hazkara, anniversaires'), run: () => openDates('screen-main') },
     progress: { he: 'התקדמות', fr: tx('Ma progression'), desc: tx('Siyoumim, médailles, série, niveaux et badges'), kw: tx('progression série jours niveaux badges statistiques succès siyoum siyoumim diplôme médailles récompenses maîtrise hadran'), ex: { kind: 'bars', q: tx('Siyoumim · médailles') }, run: () => openProgress('screen-main') },
     frCivile: { he: 'דורות', fr: tx('Peuple juif, années civiles'), desc: tx('Placez les événements sur la frise, en années civiles'), kw: tx('frise histoire chronologie'), ex: { kind: 'timeline', years: ['70', '1492', '1948'] }, run: () => playFriseTheme('thm_histoire_juive_civile') },
     frHebraique: { he: 'דורות', fr: tx('Peuple juif, années hébraïques'), desc: tx('Les mêmes événements, datés selon le calendrier hébraïque'), kw: tx('frise histoire chronologie'), ex: { kind: 'timeline', years: ['3830', '5252', '5708'] }, run: () => playFriseTheme('thm_histoire_juive_hebraique') },
@@ -127,7 +127,11 @@ const HOME_LAYOUT = {
         { id: 'sages', title: tx('Maîtres et lignées'), as: 'games', ids: ['genealogy', 'transmission', 'kabbale', 'hassidout', 'kevarim', 'hilloulot', 'metiers'] },
         { id: 'geographie', title: tx('Lieux et temps'), as: 'games', ids: ['chronologie', 'biblical', 'mishkan', 'hebrewCalendar'] },
         { id: 'halakha', title: tx('Lois et pratique'), as: 'games', ids: ['halakha'] },
-        { id: 'halakha', title: tx('Lois et pratique'), as: 'mini', ids: ['korbanot', 'tsaraat', 'statuts', 'foodlaws', 'benedictions', 'tsitsit', 'tefilin', 'mezouza', 'netila', 'periods', 'specialReadings', 'measures', 'tsedaka', 'deuil', 'personalDates', 'records'], untitled: true },
+        // Les cartes compactes, par groupes de quatre : deux rangées pleines sur téléphone, une seule sur iPad.
+        { id: 'halakha', title: tx('Chaque jour'), as: 'mini', ids: ['netila', 'tsitsit', 'tefilin', 'benedictions'] },
+        { id: 'halakha', title: tx('À la maison'), as: 'mini', ids: ['mezouza', 'foodlaws', 'statuts', 'tsedaka'] },
+        { id: 'halakha', title: tx('Calendrier et vie'), as: 'mini', ids: ['periods', 'specialReadings', 'deuil', 'personalDates'] },
+        { id: 'halakha', title: tx('Torah et Temple'), as: 'mini', ids: ['korbanot', 'tsaraat', 'measures', 'records'] },
         { promo: 'tools' }
     ],
     // Les jeux sont rangés par thème (Hébreu, Tanakh, Sages, Halakha, Histoire) : un jeu de plus = un id dans la bonne section. Une section sans jeu n'est
@@ -726,7 +730,7 @@ function homeMiniCards(entries, sectionId) {
         ico.appendChild(svg);
         b.appendChild(ico);
         const text = hEl('span', 'home-mini-text');
-        text.appendChild(hEl('span', 'fr', entry.fr));
+        text.appendChild(hEl('span', 'fr', entry.mini || entry.fr));
         text.appendChild(hEl('span', 'desc', entry.short || entry.desc));
         b.appendChild(text);
         b.setAttribute('aria-label', entry.fr + ' : ' + entry.desc);
@@ -774,7 +778,7 @@ function homeSection(content, section) {
         return;
     }
     // `untitled` : la suite de la section précédente. Le bandeau du Chemin porte déjà son nom : pas de titre au-dessus.
-    if (!section.untitled && section.as !== 'banner') content.appendChild(hEl('h2', 'home-section-title', section.title));
+    if (!section.untitled && section.as !== 'banner') content.appendChild(section.as === 'mini' ? hEl('h3', 'home-mini-title', section.title) : hEl('h2', 'home-section-title', section.title));
     if (section.as === 'rows') { content.appendChild(homeRows(entries, section.subs && section.subs())); return; }
     if (section.as === 'games') {
         const cards = homeGameCards(entries, section.subs && section.subs(), section.id);

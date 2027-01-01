@@ -63,6 +63,6 @@ test('le branchement : l\'écran, les scripts, l\'outil et la carte de l\'Explor
     assert.match(tools, /tsitsit: \(\) => toolTsitsitInit\(\)/);
     const home = read('js/app/home.js');
     assert.match(home, /tsitsit: \{ he: 'ציצית'/);
-    assert.match(home, /'tsitsit', 'tefilin', 'mezouza'/);
+    assert.match(home, /as: 'mini', ids: \[[^\]]*'tsitsit'/);
     assert.doesNotMatch(read('js/app/tsitsit.js') + read('js/tsitsitCore.js'), /innerHTML/);
 });

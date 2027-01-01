@@ -817,6 +817,7 @@ div.home-card:active { background: var(--surface); }
 .home-spines i::after { top: 22%; }
 
 /* Explorer : les lois et la pratique, en cartes compactes à pictogramme (homeMiniCards). */
+.home-mini-title { margin: 4px 4px -6px; font-size: 13px; font-weight: 700; color: var(--muted-text); }
 .home-minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .home-mini {
     display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px;
@@ -875,7 +876,7 @@ div.home-card:active { background: var(--surface); }
     .home-text-art .home-art { width: 140px; height: 82px; }
     .home-spines { height: 76px; gap: 5px; }
     .home-spines i { width: 15px; }
-    .home-minis { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .home-minis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 }
 @media (min-width: 1200px) {
     .home-games { grid-template-columns: repeat(4, minmax(0, 1fr)); }

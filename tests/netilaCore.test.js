@@ -30,6 +30,6 @@ test('l\'outil est branché : écran, scripts, ouverture et carte d\'Explorer', 
     assert.match(html, /id="screen-tool-netila"/);
     assert.ok(html.indexOf('js/netilaCore.js') > 0 && html.indexOf('js/app/netila.js') > html.indexOf('js/netilaCore.js'));
     assert.match(read('js/app/tools.js'), /netila: \(\) => toolNetilaInit\(\)/);
-    assert.match(read('js/app/home.js'), /'mezouza', 'netila'/);
+    assert.match(read('js/app/home.js'), /as: 'mini', ids: \[[^\]]*'netila'/);
     assert.doesNotMatch(read('js/app/netila.js'), /innerHTML/);
 });

@@ -74,7 +74,7 @@ test('le branchement : l\'écran, les scripts, l\'outil et la carte de l\'Explor
     assert.match(tools, /mezouza: \(\) => toolMezouzaInit\(\)/);
     const home = read('js/app/home.js');
     assert.match(home, /mezouza: \{ he: 'מזוזה'/);
-    assert.match(home, /'tefilin', 'mezouza'/);
+    assert.match(home, /as: 'mini', ids: \[[^\]]*'mezouza'/);
     const screen = read('js/app/mezouza.js');
     assert.match(screen, /toolReturns\.tanakh = 'screen-tool-mezouza'/);
     assert.doesNotMatch(screen + read('js/mezouzaCore.js'), /📿|innerHTML/);

@@ -95,7 +95,7 @@ test('le branchement : la carte remplace le Kotel, qui reste accessible ailleurs
     assert.ok(html.indexOf('js/tsedakaCore.js') > 0 && html.indexOf('js/app/tsedaka.js') > html.indexOf('js/tsedakaCore.js'));
     assert.match(tools, /tsedaka: 'screen-tool-tsedaka'/);
     assert.match(tools, /tsedaka: \(\) => toolTsedakaInit\(\)/);
-    const laws = home.match(/id: 'halakha', title: 'Lois et pratique', as: 'mini', ids: \[([^\]]*)\]/)[1];
+    const laws = [...home.matchAll(/as: 'mini', ids: \[([^\]]*)\]/g)].map(m => m[1]).join(', ');
     assert.match(laws, /'tsedaka'/);
     assert.doesNotMatch(laws, /'kotel'/);
     assert.match(home, /hButton\('home-hero-compass', homeTool\('kotel'\)\)/);
