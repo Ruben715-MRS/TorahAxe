@@ -727,3 +727,13 @@ test('on marche jusqu’au mur qui porte le train, sans y entrer, et l’on peut
     }
     assert.ok(close > tries * 0.93, close + ' sur ' + tries);
 });
+test('l’amandier géant : des branches qui se touchent, des fleurs sur les rameaux, un tronc où l’on n’entre pas', () => {
+    const MAT = S.KIT.MAT, m = S.giantAlmond(new globalThis.Gl3d.Mesh()), bark = points(m, MAT.bark, 0, 0, 99), bloom = points(m, MAT.bloom, 0, 0, 99), cells = new Set(bark.map(p => p.map(v => Math.round(v / 2)).join()));
+    assert.ok(m.v.every(Number.isFinite)); assert.ok(m.i.length / 3 < 45000, 'assez léger pour un téléphone : ' + m.i.length / 3);
+    const top = Math.max(...bloom.map(p => p[1])), low = Math.min(...bloom.map(p => p[1])); assert.ok(top > 35 && top < 50 && low > 8, low + ' à ' + top);
+    // Chaque bouquet est près d’un rameau.
+    for (let k = 0; k < bloom.length; k += 4) { const c = [0, 1, 2].map(q => (bloom[k][q] + bloom[k + 2][q]) / 2), r = c.map(v => Math.round(v / 2)); let ok = false; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) ok = ok || cells.has([r[0] + a, r[1] + b, r[2] + d].join()); assert.ok(ok, 'bouquet en l’air ' + c); }
+    // Des fleurs de tous les côtés.
+    assert.strictEqual(new Set(bloom.map(p => Math.floor((Math.atan2(p[2], p[0]) + Math.PI) / (Math.PI / 4) * 0.9999))).size, 8);
+    const t = C.toWorld(10, 366, 0); for (let k = 0; k < 24; k++) for (const jump of [false, true]) { const a = k / 24 * C.TAU, w = C.walker(t[0] + Math.sin(a) * 12, t[1] - Math.cos(a) * 12); for (let n = 0; n < 150; n++) { const d = [t[0] - w.x, t[1] - w.z], l = Math.hypot(...d) || 1; solid.step(w, [d[0] / l, d[1] / l], 1 / 30, jump && n % 25 === 5); const b = S.giantAxis(Math.max(0, w.y)), p = C.toLocal(10, w.x, w.z); assert.ok(w.y > 10 || Math.hypot(p[1] - b[0], 366 - p[0] - b[2]) > 1.9, 'dans le tronc, cap ' + k + ', à ' + w.y); } }
+});

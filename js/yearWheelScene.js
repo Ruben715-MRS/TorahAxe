@@ -8,7 +8,7 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, V = G.V, C = root.YearWheelCore, S = root.AliyaGameScene, W = root.YearWheelWonders, B = S.shaders, lin = S.lin;
-    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52 }, W.MAT);
+    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52, bloom: 56, bark: 57 }, W.MAT);
     const { sin, cos, PI, max, min, abs, hypot } = Math, TAU = PI * 2, R = C.R, T = C.TOWER;
     const mix = (a, b, k) => a + (b - a) * k, smooth = C.smooth, noise = C.noise;
     const COL = { stone: lin('#e6c288'), wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
@@ -46,11 +46,11 @@ float shadowAt(vec3 P,vec3 N,float off){vec4 q=uLightVP*vec4(P+N*off,1.);vec3 s=
  float a=0.;s.z-=.0008;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
 vec2 blocks(vec2 p,vec2 size){p/=size;float row=floor(p.y);p.x+=hash(vec3(row,3.,7.))*3.;vec2 i=floor(p),f=fract(p);vec2 e=min(f,1.-f)*size;return vec2(smoothstep(.02,.16,min(e.x,e.y)),hash(vec3(i,1.)));}
 ${W.glsl.top}void main(){
- vec3 P=vWorld,E=uEye-P;float dist=length(E);vec3 Vw=E/dist;vec3 N=normalize(vNor);if(vMat!=5&&vMat!=34&&dot(N,Vw)<0.)N=-N;vec3 G0=N;
+ vec3 P=vWorld,E=uEye-P;float dist=length(E);vec3 Vw=E/dist;vec3 N=normalize(vNor);if(vMat!=5&&vMat!=34&&vMat!=56&&dot(N,Vw)<0.)N=-N;vec3 G0=N;
  vec3 base=vCol,extra=vec3(0.),fires=vec3(0.);float metal=0.,rough=.85,thin=0.,ao=1.,near=smoothstep(110.,12.,dist);
  vec2 face=abs(N.y)>.6?P.xz:abs(N.x)>abs(N.z)?P.zy:P.xy;
  if(vMat==42){o=vec4(uHor*.85+uZen*.35+uSunC*.05+.05,1.);return;}
- if(vMat==54){float r=length(vUv)*(1.+.22*sin(atan(vUv.y,vUv.x)*6.));if(r>1.)discard;o=vec4((uHor*.5+uSunC*.4+.75)*mix(1.,.8,r*r),1.);return;}
+ if(vMat==54){float r=length(vUv)*(1.+.22*sin(atan(vUv.y,vUv.x)*6.));if(r>1.)discard;o=vec4(vCol*(uHor*.5+uSunC*.4+.75)*mix(1.,.8,r*r),1.);return;}
  if(vMat==39){o=vec4(base*(vUv.x>0.?1.+.12*sin(uTime*7.+P.x*3.):1.),1.);return;}
  if(vMat==45){
   // Le parchemin du Séfer Torah : une clarté qui bouge lentement, et des lettres noires (« feu noir sur feu blanc »). vUv.x < 0 : le dos, sans lettres.
@@ -62,6 +62,17 @@ ${W.glsl.top}void main(){
   base*=mix(1.,.8+.34*b.y,far)*(.82+.34*g);base*=mix(1.,mix(.58,1.,b.x),far);N=bump(N,P,(b.x*.09+g*.06)*near);rough=vMat==11||vMat==47?.4:.85;}
  else if(vMat==3){float g=fbm(P*.8);base*=.78+.4*g;N=bump(N,P,g*.1*near);}
  else if(vMat==4){float n=noise(P*5.3),q=noise(P*11.);float rim=clamp(dot(normalize(vNor),Vw),-1.,1.);if(dist<160.&&n*.65+q*.35>.42+abs(rim)*.75)discard;base*=.45+.75*n+.35*q;thin=.45;N=normalize(N+(vec3(noise(P*4.1),noise(P*4.7+9.),noise(P*4.3+4.))-.5)*1.5);ao=.55+.45*smoothstep(-.6,.7,vNor.y);}
+ else if(vMat==56){
+  // Un bouquet d'amandier : neuf cases, une fleur à cinq pétales dans chacune ; de loin, une simple touche claire.
+  if(vNor.y<.999&&abs(dot(normalize(cross(dFdx(P),dFdy(P))),Vw))<.16)discard;
+  vec2 l=vUv-vec2(8.*floor(vUv.x/8.+.5),0.);float w=max(fwidth(l.x),fwidth(l.y)),h=hash(vec3(floor(vUv+.5),3.)),h2=hash(vec3(floor(vUv+.5),11.));
+  vec2 f=vUv-floor(vUv+.5)-(vec2(h,h2)-.5)*.3;float r=length(f),petal=.3+.17*abs(cos(atan(f.y,f.x)*2.5+h*6.));
+  float shape=h2>(vNor.y<.999?.14:.62)?petal-r:-1.,blur=1.25*(.6+.5*hash(vec3(floor(vUv*2.),5.)))-length(l);if(mix(shape,blur,smoothstep(.25,.6,w))<0.)discard;
+  base*=.86+.2*h;base=mix(base,mix(vec3(.62,.1,.2),base,smoothstep(.06,.24,r)),smoothstep(.5,.15,w));if(r<.055&&w<.2)base=vec3(.75,.5,.12);
+  N=normalize(N+(vec3(h,h2,fract(h*7.))-.5)*.7);thin=.75;rough=.8;ao=1.05+.45*smoothstep(-.7,.8,vNor.y);}
+ else if(vMat==57){
+  // L'écorce de l'amandier : sombre, fendue dans la longueur.
+  float a=noise(P*vec3(1.7,.3,1.7)),b=noise(P*vec3(5.,1.1,5.)),crack=smoothstep(.3,.56,a*.6+b*.4);base*=mix(.34,1.12,crack)*(.82+.34*noise(P*8.));N=bump(N,P,crack*.24*near);rough=.95;}
  else if(vMat==5){
   // Le sol d'un mois ; vUv.x : la distance au chemin rond ; vUv.y : l'herbe (0) ou la roche (1).
   float r=noise(P*.35),f=noise(P*2.7),f2=fbm(P*.08);base*=.66+.42*f2+.22*r+.16*f*near;
@@ -332,7 +343,7 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
             put(m, root.YearWheelScene.house770, [C.HOUSE770.v, 0, -C.HOUSE770.u]);   // le 19 Kislev (js/yearWheel770.js)
         },
         9(m) { put(m, s => cityWall(s, 120, 22, 8, null, 9), [0, 0, -372]); for (let k = 0; k < 9; k++) { const v = -56 + k * 14; m.style(lin('#6e5b48'), MAT.cloth).lathe(v, -(336 + 5 * sin(k * 2)), [[4.4, 0], [0.4, 7], [0, 7.4]], 8); } },   // Tévet : Jérusalem assiégée, les tentes devant
-        10(m) { put(m, s => { s.style(S.COL.bark, MAT.wood).tube([[0, -1, 0], [1.5, 10, 0], [-1, 20, 1], [0, 28, 0]], t => 4 - 2.2 * t, 10); for (let k = 0; k < 9; k++) { const a = k * 2.399, r = 11 + (k % 3) * 4, y = 27 + (k % 4) * 4; s.style(S.COL.bark, MAT.wood).tube([[0, 18, 0], [cos(a) * r * 0.5, y - 5, sin(a) * r * 0.5], [cos(a) * r, y, sin(a) * r]], t => 1.5 - t, 7); s.style(lin(k % 3 ? '#f1cdd6' : '#fbeef0'), MAT.leaf).ball(cos(a) * r, y + 2, sin(a) * r, 7 + (k % 2) * 2, 14, 0.8); } }, [0, 0, -366]); },   // Chevat : l'amandier en fleur
+        10(m) { put(m, root.YearWheelScene.giantAlmond, [0, C.monthGround(10, 366, 0), -366]); },   // Chevat : l'amandier en fleur (js/yearWheelTrees.js)
         11(m) { put(m, s => { s.style(COL.wood, MAT.wood).box(-32, 0, -10, 32, 4, 10, 0.4); put(s, q => scroll(q, 5.2), [0, 26, 0], { tilt: -0.12 }); }, [0, 0, -370]); put(m, s => { stand(s, 10, 4); cushion(s, 7.4, 4); put(s, q => crown(q, 2.1), [0, 6, 0]); }, [0, 0, -236]); }   // Adar : la méguila et la couronne
     };
     // `hard` : à partir d'où la forme arrête le marcheur (le sol, lui, est dans YearWheelCore) ; `soft` : ce que l'on traverse, comme l'herbe.
