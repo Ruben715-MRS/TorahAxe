@@ -408,3 +408,15 @@ test('rappel du kaddich : le samedi soir après la sortie des étoiles, et rien 
     assert.ok(during.length > 0 && during.every(r => r.phase === 'resume' && r.at > Date.UTC(c.year, c.month - 1, c.day + 3)));
 });
 
+
+test('partage : le message porte la date civile, la date hébraïque et la veille, jamais la note', () => {
+    const tr = (k, p) => k + JSON.stringify(p || {});
+    const item = { type: 'hazkara', name: 'Élie', note: 'secret' };
+    const text = P.shareMessage(item, { fixed: 100, hebrew: 'H' }, tr, 'Azkara', f => 'jour' + f, h => 'héb' + h);
+    assert.match(text, /share_message/);
+    assert.match(text, /share_hazkara/);
+    assert.match(text, /jour100/);
+    assert.match(text, /jour99/);
+    assert.match(text, /hébH/);
+    assert.ok(!text.includes('secret'));
+});

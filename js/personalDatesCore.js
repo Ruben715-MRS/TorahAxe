@@ -472,11 +472,20 @@
         return { title: tr(key + '_title', { name: item.name, term: term }), body: tr(key + '_body', { name: item.name, years: item.years, term: term }) };
     }
 
+    // Le message d'une date à partager (WhatsApp) : l'intitulé, le jour civil et hébraïque, la veille au soir. Ni la note ni l'âge : ils restent sur l'appareil.
+    // `occ` : une occurrence ; `civilText(fixed)` et `hebrewText(h)` : les dates écrites, fournies par l'écran.
+    function shareMessage(item, occ, tr, term, civilText, hebrewText) {
+        return tr('dates.share_message', {
+            title: tr('dates.share_' + item.type, { name: item.name, term: term }),
+            civil: civilText(occ.fixed), hebrew: hebrewText(occ.hebrew), eve: civilText(occ.fixed - 1)
+        });
+    }
+
     return {
         TYPES: TYPES, RITES: RITES, ADAR_CHOICES: ADAR_CHOICES, MAX_ITEMS: MAX_ITEMS,
         hebrewOfCivil: hebrewOfCivil, monthDays: monthDays, isValidHebrew: isValidHebrew, resolve: resolve, daysIn: daysIn, occurrences: occurrences, next: next, upcoming: upcoming,
         barBatMitsva: barBatMitsva, parashaOfShabbat: parashaOfShabbat, emptyStore: emptyStore, normalizeStore: normalizeStore, addItem: addItem, updateItem: updateItem, removeItem: removeItem,
-        plan: plan, describe: describe,
+        plan: plan, describe: describe, shareMessage: shareMessage,
         addHebrewMonths: addHebrewMonths, cemeteryAvoid: cemeteryAvoid, nextCemeteryDay: nextCemeteryDay, mourning: mourning, upcomingSteps: upcomingSteps, kaddishStatus: kaddishStatus
     };
 }));

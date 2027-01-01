@@ -378,6 +378,10 @@ function datesRenderFormNow() {
     toolClear(body);
     const redraw = () => datesRenderForm();
 
+    // Une date déjà enregistrée : l'envoyer à la famille, en tête de fiche.
+    const share = f.id ? datesShareButton(f.id) : null;
+    if (share) body.appendChild(share);
+
     body.appendChild(dField(t('dates.f_type'), dSelect(PersonalDatesCore.TYPES.map(ty => [ty, datesTypeLabel(ty)]), f.type, v => {
         f.type = v;
         if (!f.id) { f.eve = v === 'hazkara'; f.morning = v !== 'hazkara'; }
@@ -477,6 +481,21 @@ function datesRenderFormNow() {
         if (datesDeleteAsk) body.appendChild(dEl('p', 'tool-small', t('dates.delete_confirm')));
     } else actions.classList.add('is-single');
     body.appendChild(actions);
+}
+
+// « Partager sur WhatsApp » : la prochaine occurrence de la date enregistrée, en un message que l'utilisateur envoie lui-même à qui il veut. null s'il n'y en a pas.
+function datesShareButton(id) {
+    const item = datesStore().items.find(x => x.id === id);
+    const occ = item ? PersonalDatesCore.next(item, datesTodayFixed(), riteGet()) : null;
+    if (!occ) return null;
+    const button = dEl('button', 'settings-link-btn dates-share', t('dates.share_whatsapp'));
+    button.type = 'button';
+    button.id = 'dates-share';
+    button.onclick = () => {
+        const text = PersonalDatesCore.shareMessage(item, occ, t, datesTerm(), fixed => datesCivilText(datesFixedCivil(fixed)), datesHebrewText);
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    };
+    return button;
 }
 
 // Les champs de la date (civile, ou hébraïque), puis ce qui en dépend.

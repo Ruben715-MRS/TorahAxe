@@ -21044,6 +21044,7 @@ button.cycle-book:focus-visible { outline: 2px solid var(--cycle); outline-offse
 /* « Dates personnelles » : les boutons du formulaire (Enregistrer plein sur toute la largeur ; Annuler et Supprimer côte à côte à parts égales). */
 .dates-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .dates-actions-row.is-single { grid-template-columns: 1fr; }
+.settings-link-btn.dates-share { width: 100%; min-height: 48px; text-align: center; margin-bottom: 10px; }
 .dates-action-secondary { min-height: 44px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 9999px; background: var(--surface); color: var(--text-dark); font: inherit; font-size: 15px; font-weight: 600; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dates-action-secondary:active { opacity: 0.7; }
 .dates-action-secondary.is-danger { color: var(--danger-red-text); border-color: currentColor; }
