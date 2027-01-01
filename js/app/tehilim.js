@@ -145,11 +145,11 @@ function tehilimRenderPick() {
     body.textContent = '';
 
     const resume = tehilimResume();
-    if (resume) {
-        const list = uiList();
-        list.appendChild(uiLinkRow({ id: 'tehilim-resume', title: t('tehilim.resume', { n: resume }), onClick: () => tehilimRead(resume) }));
-        body.appendChild(list);
-    }
+    // Avec « Reprendre » : le Tikoun Haklali, qui ouvre le texte du siddour et en revient ici.
+    const top = uiList();
+    if (resume) top.appendChild(uiLinkRow({ id: 'tehilim-resume', title: t('tehilim.resume', { n: resume }), onClick: () => tehilimRead(resume) }));
+    top.appendChild(uiLinkRow({ id: 'tehilim-haklali', title: t('tehilim.haklali'), sub: t('tehilim.haklali_sub'), onClick: () => openSiddurPrayer('tikoun-haklali', 'screen-tehilim') }));
+    body.appendChild(top);
 
     const tabs = tehilimEl('div', 'teh-tabs');
     tabs.setAttribute('role', 'group');

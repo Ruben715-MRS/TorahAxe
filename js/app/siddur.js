@@ -1012,9 +1012,11 @@ function sdReadingHe(reading) {
     return only ? sdShortHe(only.section.he) : '';
 }
 // Depuis l'accueil : ouvre le siddour directement sur une prière (chacharit, minha, arvit), ou sur des sections.
-function openSiddurPrayer(groupId) {
+// `from` : comme pour openSiddurSections, l'écran auquel le retour de la lecture ramène directement.
+function openSiddurPrayer(groupId, from) {
     sdPending = { group: groupId };
-    openTool('siddur', 'screen-main');
+    openTool('siddur', from || 'screen-main');
+    if (from) sdDirectBack = true;
 }
 // `from` : l'écran à retrouver au retour (l'accueil par défaut). Donné, le retour de la lecture y ramène directement, sans passer par l'accueil du siddour.
 function openSiddurSections(ids, title, trim, rayon, from) {

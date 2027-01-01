@@ -318,6 +318,8 @@
     "pick_intent": "Par intention",
     "book": "Livre {n}",
     "resume": "Reprendre au psaume {n}",
+    "haklali": "Tikoun Haklali",
+    "haklali_sub": "10 psaumes",
     "psalms_list": "Psaumes {list}",
     "range": "Psaumes {a}–{b}",
     "range_one": "Psaume {n} · v. {a}–{b}",
