@@ -8,8 +8,8 @@ const config: CapacitorConfig = {
   webDir: 'www',
   server: {
     androidScheme: 'https',
-    // Domaine du site Vercel de TorahAxe, à ajuster une fois déployé.
-    allowNavigation: ['torahaxe.vercel.app'],
+    // Domaine du site de TorahAxe (Cloudflare Pages).
+    allowNavigation: ['torahaxe.pages.dev'],
   },
   ios: {
     // Les marges de sécurité sont gérées par le CSS (body, env(safe-area-inset-*)) :

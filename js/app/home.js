@@ -8,7 +8,7 @@
 
 // Où mène le lien HistoriAxe : dans l'application iPhone de TorahAxe, la fiche App Store ; sur Android et sur le site de TorahAxe, le site d'HistoriAxe.
 const HOME_PROMO_APP_STORE_URL = 'https://apps.apple.com/fr/app/historiaxe/id6827736918';
-const HOME_PROMO_WEB_URL = 'https://histori-axe.vercel.app';
+const HOME_PROMO_WEB_URL = 'https://historiaxe.pages.dev';
 const homePromoUrl = () => {
     try {
         const cap = window.Capacitor;

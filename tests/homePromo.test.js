@@ -13,12 +13,12 @@ const block = home.slice(start, end);
 const urlIn = (windowObj) => vm.runInNewContext(block + '; homePromoUrl()', { window: windowObj });
 
 test('sur le site web, le lien mène au site d\'HistoriAxe', () => {
-    assert.strictEqual(urlIn({}), 'https://histori-axe.vercel.app');
-    assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => false } }), 'https://histori-axe.vercel.app');
+    assert.strictEqual(urlIn({}), 'https://historiaxe.pages.dev');
+    assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => false } }), 'https://historiaxe.pages.dev');
 });
 
 test('dans l\'application Android, le lien mène au site d\'HistoriAxe', () => {
-    assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => true, getPlatform: () => 'android' } }), 'https://histori-axe.vercel.app');
+    assert.strictEqual(urlIn({ Capacitor: { isNativePlatform: () => true, getPlatform: () => 'android' } }), 'https://historiaxe.pages.dev');
 });
 
 test('dans l\'application iPhone, le lien reste la fiche App Store', () => {
