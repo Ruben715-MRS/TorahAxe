@@ -4,7 +4,7 @@ let made = null;
 module.exports = function yearWheelWorld() {
     if (made) return made;
     globalThis.self = globalThis;
-    ['mishkanCore', 'mishkanGameCore', 'gl3d', 'mishkanGameScene', 'aliyaGameCore', 'aliyaGameScene', 'kippurGameCore', 'kippurGameScene', 'seaGameCore', 'seaGameScene', 'sinaiGameCore', 'sinaiGameScene', 'yearWheelCore', 'yearWheelQuests', 'yearWheelWonders', 'yearWheelScene', 'yearWheelMonths', 'yearWheel770', 'yearWheelTower', 'yearWheelTrain', 'yearWheelTrees']
+    ['mishkanCore', 'mishkanGameCore', 'gl3d', 'mishkanGameScene', 'aliyaGameCore', 'aliyaGameScene', 'kippurGameCore', 'kippurGameScene', 'seaGameCore', 'seaGameScene', 'sinaiGameCore', 'sinaiGameScene', 'yearWheelCore', 'yearWheelQuests', 'yearWheelWonders', 'yearWheelScene', 'yearWheelMonths', 'yearWheel770', 'yearWheelTower', 'yearWheelTrain', 'yearWheelTrees', 'yearWheelForest']
         .forEach(f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, '..', 'js', f + '.js'), 'utf8'), { filename: f + '.js' }));
     const C = globalThis.YearWheelCore, S = globalThis.YearWheelScene, world = C.world(true), faces = {}, times = {};
     const add = (name, mesh, yaw, at) => { const t = performance.now(); faces[name] = mesh.i.length / 3; world.bake(mesh, yaw, at); times[name] = performance.now() - t; };

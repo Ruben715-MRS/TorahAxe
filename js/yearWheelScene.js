@@ -8,7 +8,7 @@
 (function (root) {
     'use strict';
     const G = root.Gl3d, M = G.Mesh, V = G.V, C = root.YearWheelCore, S = root.AliyaGameScene, W = root.YearWheelWonders, B = S.shaders, lin = S.lin;
-    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52, bloom: 56, bark: 57 }, W.MAT);
+    const MAT = Object.assign({}, S.MAT, { sea: 30, sign: 31, matsa: 32, ashlar: 33, cloud: 34, gem: 36, glow: 39, wing: 40, letters: 45, stitched: 46, flag: 49, print: 52, bloom: 56, bark: 57, leaves: 58, trail: 59 }, W.MAT);
     const { sin, cos, PI, max, min, abs, hypot } = Math, TAU = PI * 2, R = C.R, T = C.TOWER;
     const mix = (a, b, k) => a + (b - a) * k, smooth = C.smooth, noise = C.noise;
     const COL = { stone: lin('#e6c288'), wood: lin('#94602f'), dark: lin('#4a2d1b'), brass: [0.86, 0.6, 0.24], brick: lin('#c9a679'), pale: lin('#e4cfa6'), red: lin('#8f1f1a'), linen: lin('#f2ead9'), silver: [0.86, 0.87, 0.9], gem: [0.03, 0.55, 0.5], parchment: lin('#ecdcb4'), leaf: lin('#5f8a3c') };
@@ -35,7 +35,7 @@ void main(){
  if(vMat==49){float x=aUv.x,g=.75+.25*sin(uTime*.7)+.12*sin(uTime*1.9),w=x*9.5-uTime*5.2+aUv.y*.9,a=smoothstep(0.,.3,x)*(.8+1.1*x)*g,b=x*17.-uTime*8.3-aUv.y*1.6;
   p.z+=a*(sin(w)+.28*sin(b));p.y-=x*x*(1.5-.8*g)+.16*a*sin(w*.6+2.);p.x-=x*x*.9;float d=a*(9.5*cos(w)+4.8*cos(b))/19.25;n=normalize(vec3(-d,-a*(.9*cos(w)-.45*cos(b))/14.,1.));}
  float c=cos(uPlace.w),s=sin(uPlace.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+uPlace.xyz;n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);
- if(vMat==4)p+=vec3(.06,.02,.05)*sin(uTime*1.4+p.x*.7+p.z*.5+p.y*.9);
+ if(vMat==4||vMat==58)p+=vec3(.06,.02,.05)*sin(uTime*1.4+p.x*.7+p.z*.5+p.y*.9);
  vNor=n;vWorld=p;gl_Position=uVP*vec4(p,1.);
 }`;
     const sceneFs = `
@@ -46,7 +46,7 @@ float shadowAt(vec3 P,vec3 N,float off){vec4 q=uLightVP*vec4(P+N*off,1.);vec3 s=
  float a=0.;s.z-=.0008;for(int k=0;k<9;k++){vec2 d=vec2(float(k%3)-1.,float(k/3)-1.)*uTexel*1.15;a+=texture(uShadow,vec3(s.xy+d,s.z));}return mix(1.,a/9.,edge);}
 vec2 blocks(vec2 p,vec2 size){p/=size;float row=floor(p.y);p.x+=hash(vec3(row,3.,7.))*3.;vec2 i=floor(p),f=fract(p);vec2 e=min(f,1.-f)*size;return vec2(smoothstep(.02,.16,min(e.x,e.y)),hash(vec3(i,1.)));}
 ${W.glsl.top}void main(){
- vec3 P=vWorld,E=uEye-P;float dist=length(E);vec3 Vw=E/dist;vec3 N=normalize(vNor);if(vMat!=5&&vMat!=34&&vMat!=56&&dot(N,Vw)<0.)N=-N;vec3 G0=N;
+ vec3 P=vWorld,E=uEye-P;float dist=length(E);vec3 Vw=E/dist;vec3 N=normalize(vNor);if(vMat!=5&&vMat!=34&&vMat!=56&&vMat!=58&&dot(N,Vw)<0.)N=-N;vec3 G0=N;
  vec3 base=vCol,extra=vec3(0.),fires=vec3(0.);float metal=0.,rough=.85,thin=0.,ao=1.,near=smoothstep(110.,12.,dist);
  vec2 face=abs(N.y)>.6?P.xz:abs(N.x)>abs(N.z)?P.zy:P.xy;
  if(vMat==42){o=vec4(uHor*.85+uZen*.35+uSunC*.05+.05,1.);return;}
@@ -70,8 +70,34 @@ ${W.glsl.top}void main(){
   float shape=h2>(vNor.y<.999?.14:.62)?petal-r:-1.,blur=1.25*(.6+.5*hash(vec3(floor(vUv*2.),5.)))-length(l);if(mix(shape,blur,smoothstep(.25,.6,w))<0.)discard;
   base*=.86+.2*h;base=mix(base,mix(vec3(.62,.1,.2),base,smoothstep(.06,.24,r)),smoothstep(.5,.15,w));if(r<.055&&w<.2)base=vec3(.75,.5,.12);
   N=normalize(N+(vec3(h,h2,fract(h*7.))-.5)*.7);thin=.75;rough=.8;ao=1.05+.45*smoothstep(-.7,.8,vNor.y);}
+ else if(vMat==59){
+  // Un sentier de terre battue : ses bords se perdent dans l'herbe. vUv.x : de -1 à 1, d'un bord à l'autre.
+  float r=noise(P*1.3),f=noise(P*3.1),e=abs(vUv.x)+(noise(P*.55)-.5)*.5+(f-.5)*.3;if(e>.7+.22*noise(P*9.)+.14*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;
+  base=vec3(.5,.37,.22)*(.7+.3*r+.22*f*near)*mix(.86,1.08,smoothstep(.1,.5,abs(vUv.x)));base=mix(base,vec3(.56,.49,.38),smoothstep(.74,.8,noise(P*2.1))*near*.5);N=bump(N,P,f*.06*near);}
+ else if(vMat==58){
+  if(vNor.y<.999&&dist<6.+3.*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;   // une branche devant la caméra ne bouche pas la vue
+  // Le feuillage (js/yearWheelForest.js) : vUv.y dit la découpe (0 aiguilles, 1 feuilles étroites, 2 ovales, 3 à cinq lobes, 4 très fines, 5 des épis debout, 6 ovales et fleurs blanches).
+  float kind=floor(vUv.y/8.+.5);vec2 l=vUv-8.*floor(vUv/8.+.5);float flatOn=step(.999,vNor.y),shape,h,ww=0.;
+  if(kind==5.){
+   vec2 q=vec2(l.x*4.,l.y);float id=floor(q.x);h=hash(vec3(id,floor(vUv.x/8.+.5),2.));float top=.75+.7*h,x=fract(q.x)-.5+(h-.5)*.3+.12*sin(l.y*1.6+h*6.),w=fwidth(q.x);ww=w;
+   float ear=smoothstep(top-.85,top-.6,l.y)*step(l.y,top);shape=l.y>top?-1.:mix(.075,.3-.1*abs(fract(l.y*6.)-.5),ear)+w*.35-abs(x);base*=mix(.72,1.12,ear)*(.8+.3*h)*mix(.55,1.,smoothstep(-1.5,.2,l.y));
+  }else{
+   if(flatOn<.5&&abs(dot(normalize(cross(dFdx(P),dFdy(P))),Vw))<.13)discard;
+   vec2 g=kind==4.?l*2.2+20.:kind==6.?l*1.35+20.:kind==1.?l*1.6+20.:l+20.;vec2 c=floor(g+.5);ww=max(fwidth(g.x),fwidth(g.y));h=hash(vec3(c,kind+floor(vUv.x/8.+.5)*.37));float h2=hash(vec3(c,11.+kind));
+   vec2 f=g-c-(vec2(h,h2)-.5)*.34;float a=h*6.283,r=length(f),t=atan(f.y,f.x);vec2 q=vec2(cos(a)*f.x+sin(a)*f.y,cos(a)*f.y-sin(a)*f.x);float vein=1.;
+   if(kind==0.)shape=.5*(.3+.7*abs(cos(t*5.5+a)))-r;
+   else if(kind==1.){vec2 p=vec2(.36*q.x+.93*q.y,.36*q.y-.93*q.x);shape=max(1.-length(q/vec2(.56,.13)),1.-length(p/vec2(.52,.12)))*.3;}
+   else if(kind==3.){shape=.37+.13*cos(t*5.+a)-r;vein=.8+.2*smoothstep(0.,.05,abs(sin(t*2.5+a*.5))*r);}
+   else{shape=(1.-length(q/vec2(.56,kind==4.?.3:.33)))*.3;vein=.82+.18*smoothstep(0.,.05,abs(q.y));}
+   if(flatOn>.5&&h2<.55)shape=-1.;
+   base*=(.74+.5*h)*mix(1.,vein,near);
+   if(kind==6.&&h2>.84&&r<.4){base=r<.1?vec3(.8,.62,.2):vec3(.92,.93,.88);shape=.27+.1*cos(t*5.)-r;}
+   float blur=1.55*(.55+.5*hash(vec3(floor(vUv*2.),5.)))-length(l);shape=mix(shape,blur,smoothstep(.3,.75,ww));
+  }
+  if(shape<0.)discard;N=normalize(N+(vec3(h,fract(h*7.),fract(h*13.))-.5)*.6);thin=.55;rough=.75;ao=.78+.34*smoothstep(-.6,.8,vNor.y);}
  else if(vMat==57){
   // L'écorce de l'amandier : sombre, fendue dans la longueur.
+  if(dist<6.+3.*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;
   float a=noise(P*vec3(1.7,.3,1.7)),b=noise(P*vec3(5.,1.1,5.)),crack=smoothstep(.3,.56,a*.6+b*.4);base*=mix(.34,1.12,crack)*(.82+.34*noise(P*8.));N=bump(N,P,crack*.24*near);rough=.95;}
  else if(vMat==5){
   // Le sol d'un mois ; vUv.x : la distance au chemin rond ; vUv.y : l'herbe (0) ou la roche (1).
@@ -92,7 +118,7 @@ ${W.glsl.top}void main(){
  else if(vMat==7){float w=noise(P*vec3(4.,1.2,4.)),q=noise(P*26.);base*=.78+.26*w+.12*q*near;thin=.15;N=bump(N,P,w*.05*near);}
  else if(vMat==8){thin=.12;rough=.6;base*=.94+.1*noise(P*7.);}
  else if(vMat==9){float w=noise(P*vec3(9.,2.,9.));base*=.6+.6*w;thin=.35;N=bump(N,P,w*.05*near);}
- else if(vMat==12){float w=noise(P*5.);base*=.78+.36*w;rough=.36;thin=.12;}
+ else if(vMat==12){if(dist<5.+2.*hash(vec3(floor(gl_FragCoord.xy),1.)))discard;float w=noise(P*5.);base*=.78+.36*w;rough=.36;thin=.12;}
  else if(vMat==13){vec2 q=vUv*vec2(1.,1.);float over=step(.5,fract((floor(q.x)+floor(q.y))*.5));vec2 f=fract(q)-.5;float h=over>.5?1.-2.*abs(f.y):1.-2.*abs(f.x)*.8;base*=.45+.7*h;N=bump(N,P,h*.12*near);rough=.7;}
  else if(vMat==30){
   // L'eau : sombre en bas, claire en haut ; elle ruisselle le long des murs, et l'écume suit la crête (vUv.x : le bord 0 à 1).
@@ -173,9 +199,9 @@ ${W.glsl.matter}${W.glsl.scorch} float NV=clamp(dot(N,Vw),.03,1.),NL=dot(N,uSun)
     // Un atlas de 4 colonnes : une case par nom. L'écran le dessine avec la police de l'application, puis l'envoie à la carte graphique (engine.texture).
     // Une case est dessinée sur `w` par `h`, puis serrée à `tall` points de haut : toute l'image tient en 4096 points, ce que tous les téléphones acceptent.
     const NAMES = C.MONTHS.map(q => q.he).concat(['אדר ב׳', 'פסח', 'ספירת העומר', 'שבועות', 'ראש השנה', 'סוכות', 'שבת', 'ים סוף',
-        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'י״ט בכסלו', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב', 'שבת קודש',
+        'ל״ג בעומר', 'פסח שני', 'א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ז׳', 'ח׳', 'ט׳', 'י׳', 'רות', 'ביכורים', 'י״ז בתמוז', 'ט׳ באב', 'סליחות', 'כיפור', 'שמחת תורה', 'רחל', 'נח', 'י״ט בכסלו', 'נ', 'ג', 'ה', 'ש', 'ח׳ בטבת', 'ט׳ בטבת', 'י׳ בטבת', 'אסתר', 'ט״ו בשבט', 'פורים', 'ז׳ באדר', 'יום העצמאות', 'ט״ו באב', 'שבת קודש', 'ארז', 'ברוש', 'שיטה', 'הדס', 'זית',
         'מצרים', 'גושן', 'פיתום', 'רעמסס', 'פרעה']);   // les cinq derniers : le pays d'Égypte (js/egyptGameScene.js)
-    const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, tall: 150, page: 980, prayer: 700 };
+    const ATLAS = { cols: 4, rows: Math.ceil(NAMES.length / 4), w: 512, h: 160, tall: 141, page: 980, prayer: 700 };
     // Sous les noms, la page du Séfer Torah (js/yearWheelTower.js), sur toute la largeur et haute de `page` ; `names` : la part de l'image qui revient aux noms.
     ATLAS.high = ATLAS.rows * ATLAS.tall + ATLAS.page + ATLAS.prayer; ATLAS.names = ATLAS.rows * ATLAS.tall / ATLAS.high;
     // Tout en bas, les deux pages du livre des Seli'hot (js/yearWheelMonths.js). `book` : où elles commencent.

@@ -50,7 +50,7 @@
             places: [['oil', 238, 0, 13], ['sevivon', C.SEVIVON.u, C.SEVIVON.v, 12], ['beignets', C.DONUTS.u, C.DONUTS.v, 12], ['habad', C.HOUSE770.u - 9, C.HOUSE770.v, 17, 'sefOpenTanya']]
         },
         Tevet: { kind: 'light', told: true, reach: 7, end: [240, 0, 13], items: spots(['8', '9', '10'], [[326, 46], [326, 0], [354, -28]]), places: [['last', 206, 32, 13, 'openHanouka'], ['esther', 210, -34, 15], ['camp', 336, 18, 13]] },
-        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, 34], [203, -36], [258, 50], [258, -54], [330, 62], [330, -62], [392, -66]]), places: [['almond', 366, 0, 19]] },
+        Shevat: { kind: 'gather', told: true, form: 'fruit', end: [240, 0, 13], items: spots(['wheat', 'barley', 'grape', 'fig', 'pomegranate', 'olive', 'date'], [[203, 34], [203, -36], [256, 46], [242, -45], [272, -44], [329, -56], [390, -67]]), places: [['almond', 366, 0, 19], ['forest', 312, 57, 7], ['cypress', 326.5, 56.3, 6.5], ['myrtle', 348, 71.5, 6.5], ['cedar', 378.5, 86.8, 6.5], ['acacia', 397.2, 60.5, 6.5], ['olive', 377, 41, 6.5]] },
         Adar: { kind: 'light', told: true, reach: 7, end: [236, 0, 17], items: spots(['meguila', 'manot', 'matanot', 'michte'], [[254, -29], [330, -52], [330, 52], [320, 16]]), places: [['seven', 262, 52, 13]] }
     };
     // Les années de treize mois, Pourim se fête en Adar II : le geste final est au bout du balcon.

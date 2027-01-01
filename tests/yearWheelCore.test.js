@@ -378,8 +378,8 @@ test('« Voir Pessah » et les autres : hors saison, chaque écran décrit la 
 // Les morceaux d'une forme dont la matière est `mat`, dans un rayon autour d'un point : [x, y, z] de chaque sommet.
 const points = (m, mat, x, z, r) => { const out = []; for (let k = 0; k < m.v.length; k += 14) if (m.v[k + 9] === mat && Math.hypot(m.v[k] - x, m.v[k + 2] - z) < r) out.push([m.v[k], m.v[k + 1], m.v[k + 2]]); return out; };
 test('les fruits d’un arbre sont sur son feuillage, et tout autour', () => {
-    const MAT = S.KIT.MAT, shevat = S.near('Shevat'), tishri = S.near('Tishri');
-    [[shevat, 264, -58], [shevat, 336, 66], [shevat, 337, -66], [tishri, 206, -40.5]].forEach(([m, u, v]) => {
+    const MAT = S.KIT.MAT, tishri = S.near('Tishri');
+    [[tishri, 206, -40.5]].forEach(([m, u, v]) => {
         const leaf = points(m, MAT.leaf, v, -u, 7), fruit = points(m, MAT.fruit, v, -u, 7).filter(p => p[1] > 2.5), c = [0, 1, 2].map(q => leaf.reduce((s, p) => s + p[q], 0) / leaf.length), name = u + ' ' + v;
         assert.ok(fruit.length > 300, name + ' : des fruits');
         // Aucun fruit en l'air : il y a toujours des feuilles à côté.
@@ -736,4 +736,29 @@ test('l’amandier géant : des branches qui se touchent, des fleurs sur les ram
     // Des fleurs de tous les côtés.
     assert.strictEqual(new Set(bloom.map(p => Math.floor((Math.atan2(p[2], p[0]) + Math.PI) / (Math.PI / 4) * 0.9999))).size, 8);
     const t = C.toWorld(10, 366, 0); for (let k = 0; k < 24; k++) for (const jump of [false, true]) { const a = k / 24 * C.TAU, w = C.walker(t[0] + Math.sin(a) * 12, t[1] - Math.cos(a) * 12); for (let n = 0; n < 150; n++) { const d = [t[0] - w.x, t[1] - w.z], l = Math.hypot(...d) || 1; solid.step(w, [d[0] / l, d[1] / l], 1 / 30, jump && n % 25 === 5); const b = S.giantAxis(Math.max(0, w.y)), p = C.toLocal(10, w.x, w.z); assert.ok(w.y > 10 || Math.hypot(p[1] - b[0], 366 - p[0] - b[2]) > 1.9, 'dans le tronc, cap ' + k + ', à ' + w.y); } }
+});
+test('le verger de Chevat : les sept espèces en rangées, et chaque fruit touche ses feuilles', () => {
+    const MAT = S.KIT.MAT, kinds = S.ORCHARD.reduce((n, t) => { n[t.kind] = (n[t.kind] || 0) + 1; return n; }, {});
+    ['fig', 'pomegranate', 'olive', 'palm', 'vine'].forEach(k => assert.ok(kinds[k] >= 6, k + ' : ' + kinds[k]));
+    ['fig', 'pomegranate', 'olive'].forEach(k => [1, 2, 3].forEach(seed => {
+        let s = seed * 99; const m = new globalThis.Gl3d.Mesh(); S.TREES[k](m, () => (s = s * 16807 % 2147483647) / 2147483647, true);
+        const leaf = points(m, MAT.leaves, 0, 0, 20), fruit = points(m, MAT.fruit, 0, 0, 20); assert.ok(fruit.length > 250, k + ' : des fruits');
+        fruit.forEach(p => assert.ok(leaf.some(q => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1.75), k + ' : un fruit en l’air'));
+        assert.strictEqual(new Set(fruit.map(p => Math.floor((Math.atan2(p[2], p[0]) + Math.PI) / (Math.PI / 4) * 0.9999))).size, 8, k + ' : des fruits de tous les côtés');
+    }));
+});
+test('la forêt de Chevat : cinq espèces, un sentier dégagé jusqu’à l’amandier, et des troncs où l’on n’entre pas', () => {
+    const kinds = S.FOREST.reduce((n, t) => { n[t.kind] = (n[t.kind] || 0) + 1; return n; }, {}), T = S.TRAIL; assert.deepStrictEqual(Object.keys(kinds).sort(), ['acacia', 'cedar', 'cypress', 'myrtle', 'olive']); assert.ok(S.FOREST.length > 90, 'une vraie forêt : ' + S.FOREST.length);
+    // Tout reste dans le mois, loin du bord, du chemin rond et du train.
+    S.FOREST.concat(S.ORCHARD).forEach(t => assert.ok(Math.abs(t.u - C.R.path) > 13 && t.u < 413 && Math.abs(t.v) < t.u * Math.tan(C.SECTOR / 2) - 6, t.kind + ' ' + [t.u, t.v]));
+    // On suit le sentier d'un bout à l'autre, dans les deux sens, sans être arrêté.
+    [T.path, T.path.slice().reverse()].forEach(path => { const p0 = C.toWorld(10, ...path[0]), w = C.walker(...p0); path.slice(1).forEach(q => { const t = C.toWorld(10, ...q); let n = 0; while (Math.hypot(t[0] - w.x, t[1] - w.z) > 0.9 && n++ < 60) { const d = [t[0] - w.x, t[1] - w.z], l = Math.hypot(...d); solid.step(w, [d[0] / l, d[1] / l], 1 / 30, false); } assert.ok(n < 60, 'arrêté sur le sentier en ' + q); }); });
+    // Chaque écriteau est près du sentier, son arbre derrière, et son panneau s'ouvre depuis le sentier.
+    T.named.forEach(q => { assert.strictEqual(Q.placeAt('Shevat', q.path)[0], q.id); assert.ok(S.NAMES.includes(q.he)); assert.ok(S.FOREST.some(t => t.kind === q.id && Math.hypot(t.u - q.sign[0], t.v - q.sign[1]) < 7)); });
+    // On court et l'on saute contre chaque arbre, de quatre côtés : on ne se retrouve jamais dans le bois.
+    S.FOREST.concat(S.ORCHARD.filter(t => t.kind !== 'vine')).forEach(t => { const c = C.toWorld(10, t.u, t.v); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4, w = C.walker(c[0] + Math.sin(a) * 4.5, c[1] + Math.cos(a) * 4.5); if (solid.touching(w.x, w.z, C.ground(w.x, w.z))) continue; for (let n = 0; n < 60; n++) { const d = [c[0] - w.x, c[1] - w.z], l = Math.hypot(...d) || 1; solid.step(w, [d[0] / l, d[1] / l], 1 / 30, n % 25 === 5); } assert.ok(Math.hypot(w.x - c[0], w.z - c[1]) > 0.35 || w.y > 2, t.kind + ' : dans le tronc'); } });
+    // De loin, les vignes sont dans le même sens que de près : en rangées, le long du chemin.
+    const wide = m => { const p = points(m, MAT0, 40, -249, 5.2); return Math.max(...p.map(q => q[2])) - Math.min(...p.map(q => q[2])); }, MAT0 = S.KIT.MAT.leaf; assert.ok(wide(S.FAR['Shevat:garden']()) < 2, 'vignes de travers');
+    // Assez léger : de près comme de loin.
+    const of = m => m.i.length / 3; assert.ok(of(S.near('Shevat:forest')) < 52000 && of(S.near('Shevat:orchard')) < 62000, of(S.near('Shevat:forest')) + ' ' + of(S.near('Shevat:orchard'))); Object.keys(S.FAR).forEach(id => assert.ok(S.NEAR[id] && of(S.FAR[id]()) < 6000, id));
 });

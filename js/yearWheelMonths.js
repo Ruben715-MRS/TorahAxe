@@ -410,12 +410,9 @@ const text = page(0.06, c > 0 ? 0.55 : 0.8), bands = []; let done = 0; m.style([
             wild(m, 9, 130, [lin('#8c989e'), lin('#a3aeb4')], []);
         },
         Shevat(m, on) {
-            const e = [lin('#d59f3e'), lin('#d8bd72')]; soft(m, () => { ears(m, 44, -200, 10, e[0], false, 7.5, 170); ears(m, -46, -200, 10, e[1], true, 7.5, 150); });
-            on(vine, 263, 52, -0.2);
-            on(s => roundTree(s, 0, 0, 0, lin('#4f8037'), 4, (x, y, z) => FRUITS.fig(s, x, y, z, 1.3)), 264, -58); on(s => roundTree(s, 0, 0, 0, lin('#5d8a3a'), 6, (x, y, z, k) => { put(s, q => FRUITS.pomegranate(q, 0, 0, 0, 1.1), [x, y, z], { yaw: k, tilt: PI - 0.25 }); }), 336, 66);
-            on(s => { A.oliveTree(s, 0, 0, 0, 1.75, random(8)); laden(s, leaves(s), 80, (x, y, z, k) => nut(s.style(BERRY.olive[k % 3], MAT.fruit), x, y, z, 0.19, 1.35, k, 0.9)); }, 337, -66); on(s => { const p = S.palm(2)(); s.v = p.v.slice(); s.i = p.i.slice(); s.n = p.n; }, 398, -70);
+            // La forêt et le verger sont dans js/yearWheelForest.js ('Shevat:forest', 'Shevat:orchard').
             on(s => { table(s, 11, 5, 2.3, COL.linen); goblet(s, -4.4, 2.35, 0, 0.5); goblet(s, 4.4, 2.35, 0, 0.5, COL.brass); }, 240, 0); on(s => { s.style(COL.wood, MAT.wood).box(-0.35, 0, -0.35, 0.35, 7, 0.35, 0.05); put(s, q => plate(q, 'ט״ו בשבט', 7), [0, 6, 0.5]); }, 246, -12);
-            [[206, 0], [398, 60], [400, -26]].forEach((p, k) => { on(s => S.youngAlmond(s, k + 2), p[0], p[1]); soft(m, () => S.fallen(m, 10, p[0], p[1], 8, 110, k + 4)); }); soft(m, () => S.fallen(m, 10, 366, 0, 27, 1100, 9)); wild(m, 10, 340, [lin('#8fb05a'), lin('#a3bd68')], [lin('#f1cdd6'), lin('#e8e2f0'), lin('#c33b32')]);
+            [[206, 0], [402, 24], [400, -26]].forEach((p, k) => { on(s => S.youngAlmond(s, k + 2), p[0], p[1]); soft(m, () => S.fallen(m, 10, p[0], p[1], 8, 110, k + 4)); }); soft(m, () => S.fallen(m, 10, 366, 0, 27, 1100, 9)); wild(m, 10, 340, [lin('#8fb05a'), lin('#a3bd68')], [lin('#f1cdd6'), lin('#e8e2f0'), lin('#c33b32')], (u, v) => S.TRAIL.off(u, v) > S.TRAIL.wide + 1);
         },
         // Le banquet est une forme à part : quand on lui tourne le dos, on ne le dessine pas.
         'Adar:banquet'(m, on) { on(banquet, Q.FEAST.u, 0); },

@@ -13,7 +13,7 @@ const YearWheel = (function () {
     // Les écrans en 3D : on rend d'abord la mémoire de la carte graphique.
     const IN_3D = ['openEgyptGame', 'openSeaGame', 'openSinaiGame', 'openKippurGame', 'openArkGame'];
 
-    let root, canvas, engine, ui = {}, world, fixed = [], detail = {}, after = {}, baked = {}, forms = {}, jobs = [];
+    let root, canvas, engine, ui = {}, world, fixed = [], afar = {}, detail = {}, after = {}, baked = {}, forms = {}, jobs = [];
     let mode = 'title', me, search = C.search(), quests = Q.load(), doneAt = {}, told = null, clock = 0, last = 0, running = false, frames = 0, snap = '', vp = null;
     let cam, stick = [0, 0], jump = false, dragged = -9, dark = 1, passing = null, hintUntil = -1, burnAt = -99, noteKey = '', here = null, today = 0, back = null, onLeft = null, wired = false, hero = 'boy', order = 'Nisan', gait = 0, stride = 0, spy = null, gloom = 0, ember = 0, summit = 0;
     // À bord du train des parachiot ?
@@ -414,7 +414,7 @@ const YearWheel = (function () {
         const shadows = over ? frames < 4 || frames % 6 === 0 : key !== snap || frames % 2 === 0; snap = key;
         const seen = Gl3d.frustum(c, canvas.clientWidth / Math.max(1, canvas.clientHeight)), parts = []; drawn.parts = drawn.faces = 0;
         const add = (f, at, r, place, pace, tris, bare) => { const shade = !bare && shadows && Math.hypot(at[0] - center[0], at[2] - center[2]) < r + size, inside = seen(at, r); if (!inside && !shade) return; parts.push({ mesh: f, place, gait: pace, noShadow: !shade, hidden: !inside }); drawn.parts++; drawn.faces += tris || 0; };
-        fixed.concat(Object.values(detail), Object.values(after)).forEach(p => { if (p.mesh && p !== detail.mount) add(p.mesh, p.center, p.r, p.place, undefined, p.faces); });
+        fixed.concat(Object.keys(afar).filter(id => !(detail[id] && detail[id].mesh)).map(id => afar[id]), Object.values(detail), Object.values(after)).forEach(p => { if (p.mesh && p !== detail.mount) add(p.mesh, p.center, p.r, p.place, undefined, p.faces); });
         const living = (id, x, y, z, yaw, step, g, s) => { if (forms[id] && s > 0.05) add(forms[id].mesh, [x, y + 1.8, z], 3, [x, y, z, yaw], [step, g, s, 0], forms[id].faces); };
         const close2 = Math.abs(turnTo(C.axisOf(0), C.angleAt(me.x, me.z))) < 1 || over;
         if (detail.houses && detail.houses.mesh) {
@@ -546,7 +546,7 @@ const YearWheel = (function () {
         if (!root) return;
         pause(); mode = 'title'; aboard = false; jobs = []; Object.keys(keys).forEach(k => { keys[k] = false; });
         const gl = engine && canvas.getContext('webgl2'), lose = gl && gl.getExtension('WEBGL_lose_context');
-        engine = canvas = null; fixed = []; detail = {}; after = {}; forms = {};
+        engine = canvas = null; fixed = []; afar = {}; detail = {}; after = {}; forms = {};
         if (lose) lose.loseContext();
         root.replaceChildren(); root = null;
     }
@@ -595,6 +595,7 @@ const YearWheel = (function () {
         for (let i = 0; i < 12; i++) { const a = C.axisOf(i); work.push(keep(() => S.month(i), a, 'month' + i), keep(() => S.rimPart(i), a), keep(() => S.gate(i), C.axisOf(i - 0.5), 'gate' + i)); }
         // Les murs et les garde-corps de la tour sont dans YearWheelCore ; ses objets se lisent sur les formes.
         Object.keys(S.TOWER).forEach(id => work.push(keep(S.TOWER[id], 0, id === 'base' ? '' : 'tower-' + id)));
+        Object.keys(S.FAR).forEach(id => work.push(() => { afar[id] = make(S.FAR[id](), C.axisOf(rank(id.split(':')[0]))); }));
         ['water1', 'water2'].forEach(id => work.push(() => { detail[id] = make(S.NISAN[id](), C.axisOf(0)); }));
         Object.keys(S.PEOPLE).forEach(id => work.push(() => { const m = S.PEOPLE[id](); forms[id] = make(m); forms[id + '~'] = make(S.thin(m, 0.12)); }));
         [1, 2].forEach(n => work.push(() => { const m = S.palm(n)(); forms['palm' + n] = make(m); C.NISAN.palms.forEach((p, k) => { if (1 + k % 2 !== n) return; const w = C.toWorld(0, p[0], p[1]); world.bake(m, 0, [w[0], C.ground(w[0], w[1]), w[1]]); }); }));
