@@ -77,9 +77,9 @@ const OFF = { on: false, candles: { on: false }, omer: { on: false }, roshChodes
 test('dates personnelles : programmées même quand les rappels des Zmanim sont désactivés, avec le terme du rite', async () => {
     const state = { permission: 'granted', pending: [] };
     const { api, plugin } = build(state, OFF, { datesCore: () => Dates, dates: () => HAZKARA, rite: () => 'ashkenaze' });
-    assert.strictEqual(await api.scheduleZmanim(), 2);
+    assert.strictEqual(await api.scheduleZmanim(), 4);   // cette année et la suivante : les dates sont programmées sur 400 jours
     const list = plugin.calls.schedule[0].notifications;
-    assert.strictEqual(list.length, 2);
+    assert.strictEqual(list.length, 4);
     assert.match(list[0].title, /dates\.rem_hazkara_eve_title.*"term":"dates\.term_yahrzeit"/);
     assert.match(list[1].title, /dates\.rem_hazkara_morning_title/);
     assert.ok(list[0].schedule.at < list[1].schedule.at);
