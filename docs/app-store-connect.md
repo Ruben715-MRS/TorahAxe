@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : la tour des fêtes monte jusqu'à Pourim, visitez les campements des douze tribus autour du Michkan, et reprenez votre plan d'étude là où vous en êtes.
+Nouveau : touchez un mot de la Michna pour son sens exact, lisez les 63 traités en français, et montez dans le train des parachiot sur la roue de l'année.
 
 ## Description (4 000)
 
@@ -70,6 +70,46 @@ VOS DONNÉES
 Pas de compte, pas de publicité, pas de suivi : tout reste sur votre appareil (sauvegarde iCloud facultative). L'essentiel fonctionne sans connexion ; les grands textes se téléchargent à la demande.
 
 TorahAxe est un outil d'étude et de pratique juive. Pour une décision de halakha, consultez votre rav.
+
+## Version 5.4 (build 16)
+
+- Version : 5.4
+- Build : 16
+- Catégorie : Référence
+- Identifiant : com.torahaxe.app
+- Langues : français et anglais
+
+## Quoi de neuf dans la version 5.4 (4 000)
+
+Nouveautés de la version 5.4
+
+Textes à télécharger
+• Le téléchargement du Talmud, de la Michna, de la Bibliothèque et des commentaires du Tanakh fonctionne de nouveau. Si la connexion faiblit, l'application réessaie d'elle-même.
+
+Michna
+• Les 63 traités ont maintenant une traduction française.
+• Touchez un mot : son sens s'affiche tel qu'il est employé à cet endroit, dans les 63 traités.
+
+Bibliothèque
+• Le Séfer Ha'Ittour de Rabbi Yits'hak ben Abba Mari de Marseille, en hébreu.
+
+Explorer
+• Nétilat : l'ablution du réveil, avant le pain et après les toilettes, avec une animation et un tableau qui les compare.
+• Hilloulot : une carte pour y accéder, et un rappel la veille au soir pour jusqu'à dix maîtres favoris.
+• « Lois et pratique » est rangé en quatre groupes.
+
+Téhilim
+• Un raccourci vers le Tikoun Haklali.
+
+Jeux
+• La roue de l'année : montez dans le train des parachiot, descendez où vous voulez, ou prenez la ligne expresse, de livre en livre.
+• Bâtis le Michkan : des images et une main qui guide, pour jouer sans savoir lire.
+
+Corrections
+• Zmanim : le suivi de vos déplacements change bien de lieu.
+• Hilloulot : après la sortie des étoiles, « ce soir » n'annonce plus le lendemain.
+
+TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
 
 ## Version 5.3 (build 15)
 
@@ -264,39 +304,33 @@ Siddur, Zmanim, study & games
 
 ### Promotional Text (170)
 
-New: the festival tower now climbs to Purim, visit the camps of the twelve tribes around the Mishkan, and pick up your study plan right where you are.
+New: ride the train of the weekly parashot around the Wheel of the Year, learn netilat yadayim step by step, and get reminders for your favorite hillulot.
 
 ### What's New in This Version (4,000)
 
-What's new in version 5.3
+What's new in version 5.4
 
-The Wheel of the Year
-• The great tower grows: a third ramp leads to Chanukah, with its eight nights, then to Purim and the Megillah.
-• The tower and the rim of the wheel now have the color of Jerusalem stone, with midnight blue plaques and golden letters.
-• Livelier months: snow in Tevet, ploughed fields in Cheshvan, the decorated sukkah and the four species in Tishrei, the Simchat Torah circle dance, 770 and doughnuts in Kislev, Pesach Sheni in Iyar, the 3rd of Tammuz.
-• Start the map at Nisan or at Tishrei, and use the cross to shrink messages to their title.
+Texts to download
+• Downloading the Talmud, the Mishnah, the Library and the Tanakh commentaries works again. If the connection is weak, the app tries again by itself.
 
-3D adventures
-• Mishkan: visit the camps of the twelve tribes and the Levites around the courtyard.
-• Mishkan and Going Up to Jerusalem: play as a boy or a girl, or see through their eyes. Your chosen view is better kept during the visit.
-• Temple and Yom Kippur: the passage between the two curtains is wider.
-• Giving of the Torah: real thunder at Mount Sinai.
+Library
+• Sefer HaIttur by Rabbi Yitzchak ben Abba Mari of Marseille, in Hebrew.
 
-Study
-• Study plans: books are sorted by category, you choose the pace, you can start where you already are and check off tractates you have studied.
-• Mishnah Yomit, Daf Yomi and Mitzvah of the day: a button at the end of the text to mark it as read.
+Explore
+• Netilat yadayim: on waking, before bread and after the restroom, with an animation and a table comparing them.
+• Hillulot (Yahrzeits): a card to open the page, and a reminder the evening before for up to ten favorite masters.
+• "Laws and practice" is now arranged in four groups.
 
-Prayer
-• Your name's verse: two names are now possible, and the verse also appears in the Ashkenaz and Chabad Amidah.
+Tehillim
+• A shortcut to Tikkun HaKlali.
 
-Also
-• "Play": an illustrated card for each section, then a page for each one.
-• Hillulot: 67 masters added.
+Games
+• The Wheel of the Year: ride the train of the weekly parashot, get off wherever you like, or take the express line from book to book.
+• Build the Mishkan: pictures and a guiding hand, so children can play without reading.
 
 Fixes
-• Chanukah: the blessings now display correctly in the Ashkenaz and Chabad rites.
-• Omer: the text follows a change of rite.
-• Tikkun: lines use the full width again.
+• Zmanim: following your travels now really changes the location.
+• Hillulot: after nightfall, "tonight" no longer announces the next day.
 
 TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
 

@@ -196,13 +196,27 @@ const TorahPacks = (() => {
             .catch(() => null);
     }
 
+    const READ_RETRIES = 2, PACK_RETRIES = 4;   // un texte ouvert à l'écran n'attend que quelques secondes ; un pack entier peut patienter davantage
+    // Le texte d'un fichier distant, redemandé après un échec passager (DataPacksCore.retryDelay). Hors connexion, on renonce tout de suite.
+    function fetchText(rel, retries, attempt) {
+        const n = attempt || 1;
+        let status = 0;
+        return realFetch(DataPacksCore.remoteUrl(manifest, rel))
+            .then(r => { status = r.status; if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+            .then(text => { status = 0; JSON.parse(text); return text; })   // jamais de fichier tronqué sur l'appareil
+            .catch(e => {
+                const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+                const wait = offline ? null : DataPacksCore.retryDelay(n, status === 200 ? 0 : status, retries, Math.random());
+                if (wait === null) throw e;
+                return new Promise(ok => setTimeout(ok, wait)).then(() => fetchText(rel, retries, n + 1));
+            });
+    }
+
     // Télécharge un fichier et le range ; résout son texte. Un seul téléchargement à la fois par fichier.
-    function download(rel) {
+    function download(rel, retries) {
         if (!pending[rel]) {
-            pending[rel] = realFetch(DataPacksCore.remoteUrl(manifest, rel))
-                .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+            pending[rel] = fetchText(rel, retries === undefined ? READ_RETRIES : retries)
                 .then(text => {
-                    JSON.parse(text);   // jamais de fichier tronqué sur l'appareil
                     return fs().writeFile({ path: DataPacksCore.localPath(rel), directory: DIRECTORY, encoding: 'utf8', data: text, recursive: true }).then(() => {
                         const rec = recorded();
                         const h = DataPacksCore.hashOf(manifest, rel);
@@ -260,7 +274,7 @@ const TorahPacks = (() => {
             if (!st) return { failed: 0 };
             const todo = st.missing.slice();
             let done = st.have, failed = 0;
-            const worker = () => (todo.length ? download(todo.shift()).catch(() => { failed++; }).then(() => { done++; if (onProgress) onProgress({ done, total: st.total }); return worker(); }) : Promise.resolve());
+            const worker = () => (todo.length ? download(todo.shift(), PACK_RETRIES).catch(() => { failed++; }).then(() => { done++; if (onProgress) onProgress({ done, total: st.total }); return worker(); }) : Promise.resolve());
             return Promise.all([worker(), worker(), worker(), worker()]).then(() => ({ failed }));
         });
     }

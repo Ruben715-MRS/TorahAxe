@@ -128,5 +128,14 @@
         return Math.max(0, Math.min(100, Math.round(done * 100 / total)));
     }
 
-    return { FORMAT: FORMAT, forLang: forLang, state: state, percent: percent, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
+    // Attente (ms) avant de redemander un fichier après l'échec n° `attempt` (1, 2…), ou null s'il faut renoncer. `status` : le code HTTP, 0 pour une coupure ou un fichier tronqué.
+    // Seuls les échecs passagers se retentent : le stockage (Cloudflare R2, adresse r2.dev) répond 429 quand on va trop vite. `random` (0 à 1) décale les fichiers demandés ensemble.
+    var RETRY_DELAYS = [1000, 2000, 4000, 8000];
+    function retryDelay(attempt, status, maxRetries, random) {
+        if (!(status === 0 || status === 408 || status === 429 || status >= 500)) return null;
+        if (attempt > Math.min(maxRetries, RETRY_DELAYS.length)) return null;
+        return Math.round(RETRY_DELAYS[attempt - 1] * (1 + (random || 0) / 2));
+    }
+
+    return { FORMAT: FORMAT, retryDelay: retryDelay, forLang: forLang, state: state, percent: percent, LOCAL_DIR: LOCAL_DIR, dataPath: dataPath, valid: valid, packOf: packOf, localPath: localPath, remoteUrl: remoteUrl, progress: progress, hashOf: hashOf, isCurrent: isCurrent, formatBytes: formatBytes };
 }));
