@@ -34,3 +34,23 @@ test('staleCaches : anciennes coquilles et anciens formats de données, jamais l
     const names = [cur, O.shellCacheName('old'), O.DATA_CACHE, 'torahaxe-data-v0', 'historiaxe-data-v1.0.224', 'autre-app'];
     assert.deepStrictEqual(O.staleCaches(names, cur), [O.shellCacheName('old'), 'torahaxe-data-v0']);
 });
+
+test('withoutRedirect : une réponse redirigée (/index.html vers / chez Cloudflare Pages) perd sa marque, contenu et type gardés', async () => {
+    const res = new Response('<p>TorahAxe</p>', { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    Object.defineProperty(res, 'redirected', { value: true });
+    const out = await O.withoutRedirect(res);
+    assert.strictEqual(out.redirected, false);
+    assert.strictEqual(out.status, 200);
+    assert.strictEqual(out.headers.get('content-type'), 'text/html; charset=utf-8');
+    assert.strictEqual(await out.text(), '<p>TorahAxe</p>');
+});
+
+test('withoutRedirect : une réponse directe est rendue telle quelle', async () => {
+    const res = new Response('x');
+    assert.strictEqual(await O.withoutRedirect(res), res);
+});
+
+test('sw.js : toute réponse rangée dans la coquille passe par withoutRedirect', () => {
+    const sw = require('node:fs').readFileSync(require('node:path').join(__dirname, '../sw.js'), 'utf8');
+    assert.match(sw, /cache\.put\(keyOf\(rel\), await O\.withoutRedirect\(res\)\)/);
+});
