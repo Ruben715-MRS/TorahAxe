@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const vm = require('node:vm');
 const Mirror = require('../js/storageMirror');
 
 class FakeStorage {
@@ -27,7 +28,144 @@ function launch(storage, session, file, now = 1000) {
     });
     return app;
 }
-const settings = { torahaxe_welcome_v1: '1', zmanimPlace: '{"name":"Marseille"}', zmanimReminders: '{"on":true}' };
+const settings = {
+    torahaxe_welcome_v1: '1', torahaxe_domicile_asked_v1: '1', torahaxe_domicile_v1: 'diaspora',
+    torahaxe_gender_v1: 'm', torahaxe_rite_v1: 'sefarade', zmanimPlace: '{"name":"Marseille"}',
+    zmanimReminders: '{"on":true}', torahaxe_dates_v1: '[{"day":5,"month":2}]'
+};
+
+function assertProfile(storage) {
+    // Utilise la vraie décision de l'accueil, avant toute intervention de l'utilisateur.
+    const context = vm.createContext({ localStorage: storage });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/app/first-profile.js'), 'utf8'), context);
+    context.profileWelcomeShow = () => assert.fail('La fiche a été reposée');
+    context.profileDomicileAskShow = () => assert.fail('Le domicile a été redemandé');
+    context.profileWelcomeMaybeShow();
+    for (const [k, v] of Object.entries(settings)) assert.strictEqual(storage.getItem(k), v, k);
+}
+
+test('redémarrages successifs : une date de copie intacte ne garantit pas la présence des réglages', () => {
+    let file = { ...settings, [Mirror.MARK]: '1234' };
+    for (const keys of [[], ['torahaxe_welcome_v1'], ['torahaxe_welcome_v1', 'torahaxe_domicile_asked_v1']]) {
+        const storage = new FakeStorage();
+        storage.setItem(Mirror.MARK, file[Mirror.MARK]);
+        for (const k of keys) storage.setItem(k, settings[k]);
+        file = launch(storage, new FakeStorage(), file).file;
+        assertProfile(storage);
+        for (const k of Object.keys(settings)) assert.strictEqual(file[k], settings[k]);
+    }
+});
+
+test('après une perte partielle, les valeurs locales encore présentes sont conservées à date égale', () => {
+    const storage = new FakeStorage();
+    storage.setItem(Mirror.MARK, '1234');
+    storage.setItem('zmanimPlace', 'Paris');
+    const app = launch(storage, new FakeStorage(), { ...settings, [Mirror.MARK]: '1234' });
+    assert.strictEqual(app.file.zmanimPlace, 'Paris');
+    assert.strictEqual(app.file.torahaxe_welcome_v1, '1');
+});
+
+test('WebKit recharge la page avec une session intacte mais sans réglages : la dernière copie prime', () => {
+    const session = new FakeStorage(), storage = new FakeStorage();
+    const initial = { ...settings, zmanimPlace: 'ancienne', [Mirror.MARK]: '100' };
+    const first = launch(storage, session, initial);
+    storage.setItem('zmanimPlace', settings.zmanimPlace);
+    first.mirror.flush();
+    const next = new FakeStorage();
+    launch(next, session, initial);
+    assertProfile(next);
+});
+
+test('la copie iPhone fonctionne même si le stockage de session est indisponible', () => {
+    const fail = () => { throw new Error('Session inaccessible'); };
+    for (const session of [null, { getItem: fail, setItem: fail }, { getItem: () => null, setItem: fail }]) {
+        const storage = new FakeStorage();
+        launch(storage, session, settings);
+        assertProfile(storage);
+    }
+});
+
+test('une perte de la fiche en cours de séance ne remplace pas la bonne copie par un profil incomplet', () => {
+    const storage = new FakeStorage();
+    const app = launch(storage, new FakeStorage(), settings);
+    storage.m.delete('torahaxe_welcome_v1');
+    storage.m.delete('torahaxe_dates_v1');
+    app.mirror.flush();
+    assert.strictEqual(app.file.torahaxe_welcome_v1, '1');
+    assert.strictEqual(app.file.torahaxe_dates_v1, settings.torahaxe_dates_v1);
+});
+
+// Exécute aussi la partie du script qui s'installe dans la page et échange avec le pont de l'iPhone.
+function webView({ file, readFailed = false, blocked = false, full = false } = {}) {
+    class Storage extends FakeStorage {
+        setItem(k, v) {
+            if (full) throw new Error('Quota atteint');
+            super.setItem(k, v);
+        }
+    }
+    const messages = [], listeners = {}, local = new Storage();
+    const page = {
+        Storage, __axeStorageCopy: file, __axeStorageReadFailed: readFailed,
+        get localStorage() { if (blocked) throw new Error('Stockage indisponible'); return local; },
+        get sessionStorage() { throw new Error('Session indisponible'); },
+        webkit: { messageHandlers: { axeStorage: { postMessage: m => messages.push(m) } } },
+        setTimeout: () => 1, clearTimeout() {},
+        addEventListener: (name, fn) => { listeners[name] = fn; },
+        document: { addEventListener() {} }
+    };
+    vm.runInNewContext(fs.readFileSync(require.resolve('../js/storageMirror'), 'utf8'), { self: page });
+    return { storage: page.localStorage, messages, listeners };
+}
+
+test('iPhone : le fichier reste utilisable quand WebKit refuse les lectures ou les écritures', () => {
+    for (const options of [{ blocked: true }, { full: true }]) {
+        const { storage, messages, listeners } = webView({ file: settings, ...options });
+        assertProfile(storage);
+        storage.setItem('zmanimPlace', 'Paris');
+        listeners.pagehide();
+        assert.strictEqual(messages.at(-1).entries.zmanimPlace, 'Paris');
+        storage.clear();
+        assert.strictEqual(messages.at(-1).reset, true);
+        assert.deepStrictEqual(Object.keys(messages.at(-1).entries), [Mirror.MARK]);
+    }
+});
+
+test('iPhone : une lecture native impossible ne donne pas une date plus récente au stockage vide', () => {
+    const { storage, messages, listeners } = webView({ readFailed: true });
+    storage.setItem('torahaxe_lang', 'fr');
+    storage.removeItem('zmanimPlace');
+    listeners.pagehide();
+    assert.strictEqual(messages.length, 0);
+    assert.strictEqual(storage.getItem(Mirror.MARK), null);
+    launch(storage, new FakeStorage(), { ...settings, [Mirror.MARK]: '123' });
+    assertProfile(storage);
+});
+
+test('iPhone : au premier lancement le profil est sauvegardé dès la validation de la fiche', () => {
+    const { storage, messages } = webView();
+    assert.strictEqual(storage.getItem('torahaxe_welcome_v1'), null);
+    for (const [k, v] of Object.entries(settings)) if (k !== 'torahaxe_welcome_v1') storage.setItem(k, v);
+    storage.setItem('torahaxe_welcome_v1', '1');
+    const last = messages.at(-1);
+    assert.strictEqual(last.reset, false);
+    const next = new FakeStorage();
+    launch(next, new FakeStorage(), last.entries);
+    assertProfile(next);
+});
+
+test('une suppression de réglage avant fermeture et un effacement total restent volontaires', () => {
+    const storage = new FakeStorage();
+    const first = launch(storage, new FakeStorage(), settings);
+    storage.removeItem('torahaxe_gender_v1');
+    const next = launch(storage, new FakeStorage(), first.file);   // arrêt avant le prochain envoi
+    assert.strictEqual(storage.getItem('torahaxe_gender_v1'), null);
+    storage.clear();
+    const old = new FakeStorage();
+    old.m = new Map(Object.entries(settings));   // des données sans date, antérieures à la copie de sécurité
+    launch(old, new FakeStorage(), next.file);
+    assert.strictEqual(old.getItem('torahaxe_welcome_v1'), null);
+    assert.strictEqual(old.getItem('torahaxe_dates_v1'), null);
+});
 
 test('un stockage perdu (mise à jour) retrouve la fiche d\'accueil, la ville et les rappels', () => {
     const storage = new FakeStorage();

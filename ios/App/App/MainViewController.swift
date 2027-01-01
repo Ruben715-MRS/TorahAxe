@@ -8,7 +8,9 @@ class MainViewController: CAPBridgeViewController {
 
     override open func capacitorDidLoad() {
         // Avant le chargement de la page : js/storageMirror.js y trouve la copie des réglages.
-        if let content = webView?.configuration.userContentController { storageCopy.attach(to: content) }
+        if let content = webView?.configuration.userContentController, let origin = bridge?.config.localURL {
+            storageCopy.attach(to: content, origin: origin)
+        }
         bridge?.registerPluginInstance(WidgetBridgePlugin())
         bridge?.registerPluginInstance(CompassPlugin())
         bridge?.registerPluginInstance(GeolocationPlugin())
@@ -60,18 +62,52 @@ private final class StorageCopy: NSObject, WKScriptMessageHandler {
     private let queue = DispatchQueue(label: "com.torahaxe.app.storage-copy")
     private let file = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("storage-copy.json")
+    private var appOrigin: URL?
+    private var readFailed = false
 
-    func attach(to content: WKUserContentController) {
-        if let data = try? Data(contentsOf: file),
-           (try? JSONSerialization.jsonObject(with: data)) is [String: String],
-           let json = String(data: data, encoding: .utf8) {
-            content.addUserScript(WKUserScript(source: "window.__axeStorageCopy = \(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    // La WebView autorise aussi des pages distantes : seule la page embarquée reçoit les réglages.
+    private func inject(_ script: String, into content: WKUserContentController) {
+        guard let origin = appOrigin else { return }
+        let source = """
+        if (location.protocol === '\(origin.scheme ?? ""):' && location.host === '\(origin.host ?? "")') {
+            \(script)
+        }
+        """
+        content.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
+
+    func attach(to content: WKUserContentController, origin: URL) {
+        appOrigin = origin
+        do {
+            let data = try Data(contentsOf: file)
+            if (try? JSONSerialization.jsonObject(with: data)) is [String: String],
+               let json = String(data: data, encoding: .utf8) {
+                inject("window.__axeStorageCopy = \(json);", into: content)
+            }
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            // Première installation ou mise à jour depuis une version sans copie.
+        } catch {
+            // Un fichier temporairement inaccessible ne doit pas être remplacé par les valeurs par défaut.
+            readFailed = true
+            inject("window.__axeStorageReadFailed = true;", into: content)
         }
         content.add(self, name: "axeStorage")
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.frameInfo.isMainFrame, let entries = message.body as? [String: String] else { return }
+        let origin = message.frameInfo.securityOrigin
+        guard message.frameInfo.isMainFrame, let appOrigin,
+              origin.protocol == appOrigin.scheme, origin.host == appOrigin.host, origin.port == (appOrigin.port ?? 0),
+              let body = message.body as? [String: Any], let entries = body["entries"] as? [String: String] else { return }
+        if body["reset"] as? Bool == true {
+            // Au rechargement, annuler l'injection du début de séance même si les deux stockages
+            // WebKit sont indisponibles. Le fichier ne contient alors que la date d'effacement.
+            guard let data = try? JSONSerialization.data(withJSONObject: entries),
+                  let json = String(data: data, encoding: .utf8) else { return }
+            inject("window.__axeStorageReadFailed = false; window.__axeStorageCopy = \(json);", into: userContentController)
+            readFailed = false
+        }
+        guard !readFailed else { return }
         let file = self.file
         queue.async {
             guard let data = try? JSONSerialization.data(withJSONObject: entries) else { return }
