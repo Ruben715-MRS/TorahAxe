@@ -31,7 +31,7 @@ self.addEventListener('install', event => {
             await pool(CFG.files, 8, async rel => {
                 const res = await fresh(keyOf(rel));
                 if (!res.ok) throw new Error(rel + ' : ' + res.status);
-                await cache.put(keyOf(rel), res);
+                await cache.put(keyOf(rel), await O.withoutRedirect(res));
             });
         } catch (e) {
             await caches.delete(SHELL_CACHE);   // coquille incomplète : on ne la garde pas, l'ancienne version continue, on réessaiera à la prochaine visite

@@ -48,5 +48,14 @@
         });
     }
 
-    return { PREFIX: PREFIX, DATA_CACHE: DATA_CACHE, DATA_FORMAT: DATA_FORMAT, shellCacheName: shellCacheName, relativePath: relativePath, classify: classify, staleCaches: staleCaches };
+    // Copie neuve d'une réponse obtenue après une redirection (Cloudflare Pages renvoie /index.html vers /) : les navigateurs refusent d'ouvrir une page
+    // avec une réponse redirigée rendue par un service worker (site inaccessible dès la deuxième visite). Les autres réponses passent telles quelles.
+    function withoutRedirect(res) {
+        if (!res.redirected) return Promise.resolve(res);
+        return res.blob().then(function (body) {
+            return new Response(body, { status: res.status, statusText: res.statusText, headers: res.headers });
+        });
+    }
+
+    return { PREFIX: PREFIX, DATA_CACHE: DATA_CACHE, DATA_FORMAT: DATA_FORMAT, shellCacheName: shellCacheName, relativePath: relativePath, classify: classify, staleCaches: staleCaches, withoutRedirect: withoutRedirect };
 }));
