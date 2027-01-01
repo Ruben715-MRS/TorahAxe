@@ -241,7 +241,7 @@ function loadShalomSong(wanted) { return shalomSong.load(wanted); }
 function playShalomBand(level) { shalomSong.play(level); }
 // Le ruisseau et les oiseaux de la forêt, dans tout le mois de Chevat : une minute qui tourne sans couture (la fin est fondue dans le début, et le fichier déborde d'un quart de seconde de chaque côté).
 // Extrait (à 1 h 07) d'un enregistrement de trois heures remis par Ruben : « Forest River Nature Sounds - Gentle Stream with Birdsong ». Auteur et droits d'utilisation à confirmer.
-const forestSound = longSong('assets/sounds/foret.m4a', 1, [0.25, 60.25]);
+const forestSound = longSong('assets/sounds/foret.m4a', 0.6, [0.25, 60.25]);
 function loadForestSound(wanted) { return forestSound.load(wanted); }
 function playForestBand(level) { forestSound.play(level); }
 
