@@ -48,3 +48,9 @@ test('le portrait du Rabbi, en Tamouz : le chant tourne en boucle, se tait quand
     assert.match(read('js/app/year-wheel.js'), /playShalomBand: atTop/); assert.match(read('js/app/year-wheel.js').match(/function pause\(\).*/)[0], /'Shalom'.*loadShalomSong', false/);
     const s = read('js/app/year-wheel.js'); assert.match(s, /playMashiachBand: on && near3/); assert.match(s.match(/function pause\(\).*/)[0], /'Mashiach'.*loadMashiachSong', false/);
 });
+test('Chevat : le ruisseau et les oiseaux dans tout le mois, en boucle sans couture, et hors de la mémoire ailleurs', async () => {
+    const { box, log } = room(true); box.playForestBand(0); assert.deepStrictEqual(log, []); box.loadForestSound(true); await wait(); box.playForestBand(0.4); box.playForestBand(1); box.playForestBand(0); assert.deepStrictEqual(log.map(l => l[0]), ['fetch', 'start', 'stop']); assert.strictEqual(log[0][1], 'assets/sounds/foret.m4a');
+    box.loadForestSound(false); box.playForestBand(1); assert.strictEqual(log.filter(l => l[0] === 'fetch').length, 2, 'rechargé au retour'); const mute = room(false); mute.box.loadForestSound(true); mute.box.playForestBand(1); await wait(); assert.deepStrictEqual(mute.log, []);
+    const size = fs.statSync(path.join(__dirname, '../assets/sounds/foret.m4a')).size; assert.ok(size > 4e5 && size < 1.2e6, 'un extrait, pas les trois heures : ' + size);
+    const s = read('js/app/year-wheel.js'); assert.match(s, /playForestBand: on && near4 \? inside\(SHEVAT\)/); assert.match(s.match(/function pause\(\).*/)[0], /'Forest'.*loadForestSound', false|loadForestSound', false/); assert.match(read('js/audio.js'), /loopStart = loop\[0\]/);
+});

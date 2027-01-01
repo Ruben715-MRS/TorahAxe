@@ -206,7 +206,8 @@ function stopSinaiThunder(fade) {
 // --- LES LONGS ENREGISTREMENTS DE « LA ROUE DE L'ANNÉE » ---
 // Un chant qui tourne en boucle, plus ou moins fort selon la distance. Décodé, il pèse lourd : on ne le garde que pendant qu'on est tout près (`load(false)` le libère).
 // Les fichiers ont été remis par Ruben. Droits sur les airs et sur les enregistrements à confirmer.
-function longSong(file, loud) {
+// `loop` : [début, fin] de la boucle, en secondes, quand le fichier dépasse un peu des deux côtés.
+function longSong(file, loud, loop) {
     let buffer = null, loading = null, on = null;
     function load(wanted = true) {
         if (!wanted) { buffer = loading = null; return Promise.resolve(); }
@@ -223,7 +224,7 @@ function longSong(file, loud) {
             if (!level) { const old = on; on = null; old.out.gain.cancelScheduledValues(now); old.out.gain.setTargetAtTime(0, now, 0.25); old.source.stop(now + 1.5); old.source.onended = () => old.out.disconnect(); return; }
             if (!on) {
                 if (!buffer) { load(); return; }
-                const source = ctx.createBufferSource(), out = ctx.createGain(); source.buffer = buffer; source.loop = true; out.gain.value = 0; source.connect(out); out.connect(ctx.destination); source.start(now + 0.02); on = { source, out };
+                const source = ctx.createBufferSource(), out = ctx.createGain(); source.buffer = buffer; source.loop = true; if (loop) { source.loopStart = loop[0]; source.loopEnd = loop[1]; } out.gain.value = 0; source.connect(out); out.connect(ctx.destination); source.start(now + 0.02); on = { source, out };
             }
             on.out.gain.setTargetAtTime(level * loud, now, 0.3);
         } catch (e) {}
@@ -238,6 +239,11 @@ function playMashiachBand(level) { mashiachSong.play(level); }
 const shalomSong = longSong('assets/sounds/chalom-alehem.m4a', 0.78);
 function loadShalomSong(wanted) { return shalomSong.load(wanted); }
 function playShalomBand(level) { shalomSong.play(level); }
+// Le ruisseau et les oiseaux de la forêt, dans tout le mois de Chevat : une minute qui tourne sans couture (la fin est fondue dans le début, et le fichier déborde d'un quart de seconde de chaque côté).
+// Extrait (à 1 h 07) d'un enregistrement de trois heures remis par Ruben : « Forest River Nature Sounds - Gentle Stream with Birdsong ». Auteur et droits d'utilisation à confirmer.
+const forestSound = longSong('assets/sounds/foret.m4a', 1, [0.25, 60.25]);
+function loadForestSound(wanted) { return forestSound.load(wanted); }
+function playForestBand(level) { forestSound.play(level); }
 
 // Une pièce qui tombe dans la boîte de tsédaka : deux tintements brefs.
 function playCoinSound() {
