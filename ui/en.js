@@ -4525,6 +4525,27 @@ window.TORAHAXE_UI = {
   "dateinput": {
    "pick": "Choose in the calendar"
   },
+  "chov": {
+   "title": "Shovavim",
+   "week": "· week of {name}",
+   "sheet_title": "Shovavim",
+   "until": "From Shemot to Mishpatim · until {date}",
+   "until_leap": "From Shemot to Tetzaveh · until {date}",
+   "name_label": "The name",
+   "name_text": "The initials of Shemot, Va'eira, Bo, Beshalach, Yitro and Mishpatim.",
+   "name_leap": "The initials of Shemot, Va'eira, Bo, Beshalach, Yitro and Mishpatim. In leap years, like this one, Terumah and Tetzaveh are added.",
+   "sense_label": "The meaning",
+   "sense_text": "A favorable time for teshuvah, especially for kedushah, according to the tradition of the Arizal. “Return, wayward children” (Jeremiah 3:14).",
+   "deeds_label": "Good things to do",
+   "deed_study": "Strengthen study and prayer",
+   "deed_tsedaka": "Give tzedakah",
+   "deed_speech": "Guard your speech and your eyes",
+   "deed_resolve": "Choose one small resolution",
+   "deed_tehilim": "Say Tehillim",
+   "fast_label": "Fasting",
+   "fast_text": "Some fast, though it is not everyone's custom; it can be replaced by tzedakah. Ask your rabbi.",
+   "tehilim": "Read today's Tehillim"
+  },
   "dates": {
    "add": "Add a date",
    "born_line": "Born on {hebrew}",
@@ -6022,6 +6043,10 @@ window.TORAHAXE_UI = {
    "bar_siddur": "Siddur"
   },
   "tehilim": {
+   "haklali": "Tikkun HaKlali",
+   "haklali_sub": "10 psalms",
+   "haklali_todo": "I said the Tikkun HaKlali",
+   "haklali_done": "Done today ✓",
    "back_today": "Back to today's psalms",
    "count": "{n} psalms",
    "day_next": "Next day",

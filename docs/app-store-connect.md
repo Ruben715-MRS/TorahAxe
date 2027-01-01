@@ -12,7 +12,7 @@ Siddour, Zmanim, étude et jeux
 
 ## Texte promotionnel (170)
 
-Nouveau : touchez un mot de la Michna pour son sens exact, lisez les 63 traités en français, et montez dans le train des parachiot sur la roue de l'année.
+Nouveau : la forêt de Chevat et la table de Tou Bichvat sur la roue de l'année, le sens des mots de la Michna d'un toucher, et les Chovavim sur l'accueil.
 
 ## Description (4 000)
 
@@ -83,30 +83,38 @@ TorahAxe est un outil d'étude et de pratique juive. Pour une décision de halak
 
 Nouveautés de la version 5.4
 
-Textes à télécharger
-• Le téléchargement du Talmud, de la Michna, de la Bibliothèque et des commentaires du Tanakh fonctionne de nouveau. Si la connexion faiblit, l'application réessaie d'elle-même, et la progression reste affichée dans les réglages.
+La roue de l'année
+• Chevat : un amandier géant en fleur, la forêt d'Israël avec son sentier, son ruisseau et ses oiseaux, le verger des sept espèces et la table de Tou Bichvat.
+• Le train des parachiot : montez à bord, descendez où vous voulez, ou prenez la ligne expresse, de livre en livre.
+• Nissan : l'air de « Ma Nichtana ».
+• Un ciel bleu à l'accueil du jeu.
 
 Michna
 • Les 63 traités ont maintenant une traduction française.
 • Touchez un mot : son sens s'affiche tel qu'il est employé à cet endroit, dans les 63 traités.
 
-Bibliothèque
-• Le Séfer Ha'Ittour de Rabbi Yits'hak ben Abba Mari de Marseille, en hébreu.
+Sur l'accueil et au fil de l'année
+• Les Chovavim : une ligne pendant la période, avec son sens, les choses bien à faire et le jeûne.
+• Dates personnelles : partagez une date sur WhatsApp.
+• Rappels : plus rien pendant Chabbat et les fêtes, et vos dates sont programmées des mois à l'avance.
 
 Explorer
 • Nétilat : l'ablution du réveil, avant le pain et après les toilettes, avec une animation et un tableau qui les compare.
 • Hilloulot : une carte pour y accéder, et un rappel la veille au soir pour jusqu'à dix maîtres favoris.
 • « Lois et pratique » est rangé en quatre groupes.
 
-Téhilim
-• Un raccourci vers le Tikoun Haklali.
-
-Jeux
-• La roue de l'année : montez dans le train des parachiot, descendez où vous voulez, ou prenez la ligne expresse, de livre en livre.
+Téhilim, bibliothèque et jeux
+• Le Tikoun Haklali : un raccourci, à cocher « Fait aujourd'hui ».
+• Le Séfer Ha'Ittour de Rabbi Yits'hak ben Abba Mari de Marseille, en hébreu.
 • Bâtis le Michkan : des images et une main qui guide, pour jouer sans savoir lire.
+
+Textes à télécharger
+• Le téléchargement du Talmud, de la Michna, de la Bibliothèque et des commentaires du Tanakh fonctionne de nouveau. Si la connexion faiblit, l'application réessaie d'elle-même, et la progression s'affiche dans les réglages.
 
 Corrections
 • Zmanim : le suivi de vos déplacements change bien de lieu.
+• iPhone : votre profil et vos réglages sont mieux retrouvés au redémarrage.
+• Sauvegarde iCloud : une écriture interrompue ne met plus la sauvegarde en pause à tort.
 • Hilloulot : après la sortie des étoiles, « ce soir » n'annonce plus le lendemain.
 
 TorahAxe est un outil d'étude. Pour une décision de halakha, consultez votre rav.
@@ -304,32 +312,40 @@ Siddur, Zmanim, study & games
 
 ### Promotional Text (170)
 
-New: ride the train of the weekly parashot around the Wheel of the Year, learn netilat yadayim step by step, and get reminders for your favorite hillulot.
+New: the Shevat forest and Tu BiShvat table on the Wheel of the Year, the train of the weekly parashot, Shovavim on the home screen and reminders for hillulot.
 
 ### What's New in This Version (4,000)
 
 What's new in version 5.4
 
-Texts to download
-• Downloading the Talmud, the Mishnah, the Library and the Tanakh commentaries works again. If the connection is weak, the app tries again by itself, and progress stays visible in Settings.
+The Wheel of the Year
+• Shevat: a giant almond tree in blossom, the Forest of Israel with its path, stream and birds, the orchard of the seven species and the Tu BiShvat table.
+• The train of the weekly parashot: hop on, get off wherever you like, or take the express line from book to book.
+• Nisan: the tune of "Mah Nishtanah".
+• A blue sky on the game's opening screen.
 
-Library
-• Sefer HaIttur by Rabbi Yitzchak ben Abba Mari of Marseille, in Hebrew.
+Home screen and through the year
+• Shovavim: a line on the home screen during the period, with its meaning, good things to do and the fast.
+• Personal dates: share a date on WhatsApp.
+• Reminders: nothing during Shabbat and festivals, and your dates are scheduled months ahead.
 
 Explore
 • Netilat yadayim: on waking, before bread and after the restroom, with an animation and a table comparing them.
 • Hillulot (Yahrzeits): a card to open the page, and a reminder the evening before for up to ten favorite masters.
 • "Laws and practice" is now arranged in four groups.
 
-Tehillim
-• A shortcut to Tikkun HaKlali.
-
-Games
-• The Wheel of the Year: ride the train of the weekly parashot, get off wherever you like, or take the express line from book to book.
+Tehillim, library and games
+• Tikkun HaKlali: a shortcut, and you can mark it done for the day.
+• Sefer HaIttur by Rabbi Yitzchak ben Abba Mari of Marseille, in Hebrew.
 • Build the Mishkan: pictures and a guiding hand, so children can play without reading.
+
+Texts to download
+• Downloading the Talmud, the Mishnah, the Library and the Tanakh commentaries works again. If the connection is weak, the app tries again by itself, and progress shows in Settings.
 
 Fixes
 • Zmanim: following your travels now really changes the location.
+• iPhone: your profile and settings are better recovered after a restart.
+• iCloud backup: an interrupted write no longer pauses the backup by mistake.
 • Hillulot: after nightfall, "tonight" no longer announces the next day.
 
 TorahAxis is a study tool. For a halachic ruling, consult your rabbi.
