@@ -2743,6 +2743,14 @@ textarea.form-input {
     text-align: justify;
 }
 
+/* Mes données : la sauvegarde iCloud en pause doit se voir. */
+.modal-desc.cb-paused {
+    color: var(--danger-red-text);
+    font-weight: 600;
+    text-align: left;
+    margin-bottom: 0;
+}
+
 .modal-link {
     color: var(--primary-blue);
     text-decoration: none;

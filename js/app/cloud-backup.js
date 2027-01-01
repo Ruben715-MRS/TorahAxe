@@ -27,6 +27,7 @@ function cbSave(force) {
         const code = await trMakeCode(CloudBackupCore.filter(dtEntries()));
         if (code.length > CloudBackupCore.MAX_CHARS) { cbNote = tx('La sauvegarde dépasse la place disponible dans iCloud : utilisez « Sauvegarder ».'); return; }
         const value = { date: new Date().toISOString(), code: code };
+        cbSetState({ on: true, seen: cbState().seen, pending: value.date });   // avant d'écrire : la suite peut ne jamais s'exécuter
         await cbPlugin().write({ value: JSON.stringify(value) });
         cbRemote = value;
         cbSetState({ on: true, seen: value.date });
@@ -50,9 +51,14 @@ function cbSection() {
     if (cbRemote === undefined) { cbRead().then(apRender, () => { cbRemote = null; cbAvailable = false; apRender(); }); return box; }
     const st = cbState();
     if (!cbAvailable) { line(tx('Sauvegarde iCloud : connectez-vous à iCloud dans les réglages de l\'iPhone.')); return box; }
-    const other = !!cbRemote && cbRemote.date !== st.seen;
+    const other = CloudBackupCore.foreign(cbRemote, st);
+    const paused = st.on && other;
+    if (paused) {
+        line(tx('Sauvegarde automatique en pause\u00A0: la copie d\'iCloud vient d\'un autre appareil ou d\'avant une réinstallation. «\u00A0Remplacer par cet appareil\u00A0» garde les données d\'ici, «\u00A0Restaurer depuis iCloud\u00A0» reprend celles de la copie.'));
+        box.lastChild.classList.add('cb-paused');
+    }
     const buttons = [dtButton(st.on ? tx('Désactiver iCloud') : tx('Sauvegarder dans iCloud'), () => {
-        cbSetState({ on: !st.on, seen: st.seen });
+        cbSetState({ on: !st.on, seen: st.seen, pending: st.pending });
         cbAsk = ''; cbNote = '';
         if (st.on) apRender(); else cbSave(false).then(apRender);
     })];
@@ -69,9 +75,9 @@ function cbSection() {
             cbAsk = '';
             cbRestore();
         })];
-        if (st.on && other) more.push(dtButton(tx('Remplacer par cet appareil'), () => cbSave(true).then(apRender)));
+        if (paused) more.push(dtButton(tx('Remplacer par cet appareil'), () => cbSave(true).then(apRender)));
         box.appendChild(dtActionRow(more));
-        line(tx('Dernière sauvegarde iCloud\u00A0: {v}{v2}', { v: cbDate(cbRemote.date), v2: other ? tx(' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).') : '.' }));
+        line(tx('Dernière sauvegarde iCloud\u00A0: {v}{v2}', { v: cbDate(cbRemote.date), v2: other && !paused ? tx(' (faite par un autre appareil ou avant une réinstallation ; rien n\'est écrasé sans votre accord).') : '.' }));
     } else line(st.on ? tx('iCloud est activé.') : tx('Sauvegarde automatique dans votre iCloud, sans compte dans TorahAxe.'));
     if (cbNote) line(cbNote);
     return box;

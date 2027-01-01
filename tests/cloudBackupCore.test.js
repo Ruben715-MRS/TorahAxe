@@ -29,3 +29,10 @@ test('sauvegarde iCloud : on n\'écrase jamais la sauvegarde d\'un autre apparei
     assert.strictEqual(C.decide({ date: 'a', code: 'x' }, { on: true, seen: 'a' }), 'write');
     assert.deepStrictEqual([C.parse('nul'), C.parse('{"date":1}'), C.parse('{"date":"a","code":"x"}')], [null, null, { date: 'a', code: 'x' }]);
 });
+
+test('sauvegarde iCloud : une écriture interrompue avant la suite reste reconnue comme la nôtre', () => {
+    const st = C.state('{"on":true,"seen":"a","pending":"b"}');
+    assert.strictEqual(C.decide({ date: 'b', code: 'x' }, st), 'write');   // écrite, puis application fermée
+    assert.strictEqual(C.decide({ date: 'a', code: 'x' }, st), 'write');   // jamais écrite
+    assert.strictEqual(C.decide({ date: 'c', code: 'x' }, st), 'conflict');
+});

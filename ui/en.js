@@ -10328,6 +10328,7 @@ window.TORAHAXE_UI = {
   "Confirmer la restauration": "Confirm restore",
   "Restaurer depuis iCloud": "Restore from iCloud",
   "Remplacer par cet appareil": "Replace with this device",
+  "Sauvegarde automatique en pause\u00A0: la copie d'iCloud vient d'un autre appareil ou d'avant une réinstallation. «\u00A0Remplacer par cet appareil\u00A0» garde les données d'ici, «\u00A0Restaurer depuis iCloud\u00A0» reprend celles de la copie.": "Automatic backup is paused: the iCloud copy comes from another device or from before a reinstall. “Replace with this device” keeps the data here, “Restore from iCloud” brings back the copy's.",
   "Dernière sauvegarde iCloud : {v}{v2}": "Last iCloud backup: {v}{v2}",
   " (faite par un autre appareil ou avant une réinstallation ; rien n'est écrasé sans votre accord).": " (made by another device or before a reinstall; nothing is overwritten without your agreement).",
   "iCloud est activé.": "iCloud is on.",

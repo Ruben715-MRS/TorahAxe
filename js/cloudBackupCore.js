@@ -1,6 +1,6 @@
 // Sauvegardes automatiques (iCloud sur iPhone et iPad, sauvegarde Google sur Android), sans compte dans l'application : ce qui part, et quand on a le droit d'écrire. Pur : testé dans tests/cloudBackupCore.test.js.
-// La valeur rangée dans iCloud est { date, code } ; `code` est le code de transfert habituel (js/app/transfer.js). Sur l'appareil, on garde { on, seen } : `seen` est la date de la dernière
-// sauvegarde que cet appareil a écrite ou reprise. Une autre date dans iCloud vient d'un autre appareil : on ne l'écrase jamais sans que la personne le demande.
+// La valeur rangée dans iCloud est { date, code } ; `code` est le code de transfert habituel (js/app/transfer.js). Sur l'appareil, on garde { on, seen, pending } : `seen` est la date de la dernière
+// sauvegarde que cet appareil a écrite ou reprise, `pending` celle d'une écriture lancée (notée avant d'écrire : iOS peut fermer l'application avant la suite). Une autre date dans iCloud vient d'un autre appareil : on ne l'écrase jamais sans que la personne le demande.
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.CloudBackupCore = factory();
@@ -52,12 +52,15 @@
         } catch (e) { return null; }
     }
     function state(raw) {
-        try { var v = JSON.parse(raw) || {}; return { on: v.on === true, seen: typeof v.seen === 'string' ? v.seen : '' }; } catch (e) { return { on: false, seen: '' }; }
+        var text = function (x) { return typeof x === 'string' ? x : ''; };
+        try { var v = JSON.parse(raw) || {}; return { on: v.on === true, seen: text(v.seen), pending: text(v.pending) }; } catch (e) { return { on: false, seen: '', pending: '' }; }
     }
+    // La sauvegarde d'iCloud vient-elle d'ailleurs (autre appareil, réinstallation) ?
+    function foreign(remote, st) { return !!remote && remote.date !== st.seen && remote.date !== st.pending; }
     // Peut-on écrire ? 'off' | 'conflict' (la sauvegarde d'iCloud vient d'ailleurs) | 'write'.
     function decide(remote, st) {
         if (!st.on) return 'off';
-        return remote && remote.date !== st.seen ? 'conflict' : 'write';
+        return foreign(remote, st) ? 'conflict' : 'write';
     }
-    return { STATE_KEY: STATE_KEY, MAX_CHARS: MAX_CHARS, SAVED: SAVED, EXCLUDED: EXCLUDED, isSaved: isSaved, filter: filter, isFresh: isFresh, parse: parse, state: state, decide: decide };
+    return { STATE_KEY: STATE_KEY, MAX_CHARS: MAX_CHARS, SAVED: SAVED, EXCLUDED: EXCLUDED, isSaved: isSaved, filter: filter, isFresh: isFresh, parse: parse, state: state, foreign: foreign, decide: decide };
 }));
